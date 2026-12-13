@@ -177,3 +177,8 @@ DATE: 2026-12-13
 TOOL: Stair & Railing Calculator with Code Check (stair-railing-calculator)
 TYPE: NEW TOOL
 PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a professional sky-blue choli standing on a freshly built wooden staircase inside a bright modern home, one hand on a sleek handrail, holding a folded set of stair plans, beside a glowing tablet showing riser and tread numbers with green check marks and a side-elevation drawing, a carpenter's square and 2x12 stringer board leaning nearby; bold clean typography at top: "BUILD STAIRS THAT PASS CODE.", tool title "Stair & Railing Calculator", bullet highlights: "Riser • Tread • Stringer • IRC Checks • Baluster Count • Live Elevation", and CTA "Search: toolsmaya.com".
+
+DATE: 2026-12-13
+TOOL: Tire Size & Wheel Fitment Calculator (tire-size-wheel-fitment-calculator)
+TYPE: NEW TOOL
+PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a professional graphite-grey choli kneeling beside a silver sports car in a bright tire shop, holding a tire tread depth gauge, a stack of two different tires behind her and a glowing tablet showing a side-by-side tire diameter comparison with a green "FITMENT OK" badge and speedometer correction numbers; bold clean typography at top: "FIND THE RIGHT FIT.", tool title "Tire Size & Wheel Fitment Calculator", bullet highlights: "Diameter • Speedometer Error • Offset Poke • Revs/Mile • Fitment Flags • 100% Private", and CTA "Search: toolsmaya.com".
