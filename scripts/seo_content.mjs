@@ -6160,6 +6160,36 @@ export const TOOL_CONTENT = {
       scenario: 'A traveler spent 20 days in France in August and 21 days in Italy in October, then planned a 53-day winter stay starting December 1.',
       result: 'The calculator flagged a +4 day overstay in the rolling 180-day window, allowing the traveler to shorten the winter trip to 49 days and avoid a Schengen ban.'
     }
+  },
+  'hotel-vs-airbnb-true-cost-calculator': {
+    tagline: 'Compare the true total cost of a hotel vs an Airbnb or vacation rental including resort fees, cleaning fees, service fees, and taxes.',
+    intro: [
+      'A $155/night vacation rental often looks cheaper than a $180/night hotel — until you reach checkout and see a $95 cleaning fee, 14% service fee, and local occupancy taxes. Meanwhile, hotels frequently add mandatory daily resort fees and parking charges.',
+      'Our Hotel vs Airbnb True Cost & Resort Fee Calculator runs 100% locally in your browser across 16 global currencies. Enter the nightly rates and fees for both options to see the true per-night cost, total stay cost, and exact savings.'
+    ],
+    features: [
+      'Side-by-side true total and true per-night cost comparison',
+      'Accounts for hotel resort fees, parking, and taxes vs Airbnb cleaning and service fees',
+      '16 global currencies supported (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, and more)',
+      'One-click CSV report export with live progress indicator',
+      '100% client-side, no sign-up, no ads'
+    ],
+    steps: [
+      'Select your currency and enter the number of nights for your stay.',
+      'Enter the hotel nightly rate, daily resort/amenity fee, parking, and tax percentage.',
+      'Enter the Airbnb/rental nightly rate, one-time cleaning fee, service fee %, and occupancy tax %.',
+      'Review the True Cost Comparison card to see which option saves you more money.'
+    ],
+    faqs: [
+      ['Why is a lower nightly rate on Airbnb sometimes more expensive than a hotel?', 'One-time cleaning fees and percentage-based service fees can add 25%–45% to short stays of 1 to 4 nights, making a hotel cheaper overall.'],
+      ['Does this tool upload my trip or pricing data?', 'No. All calculations and CSV exports run 100% locally in your browser.'],
+      ['Can I use currencies other than USD?', 'Yes. 16 global currencies are supported including EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, and more.']
+    ],
+    caseStudy: {
+      title: '5-night stay comparison: $180 hotel vs $155 Airbnb',
+      scenario: 'A traveler compared a $180/night hotel ($35 resort fee, $25 parking, 14% tax) against a $155/night Airbnb ($95 cleaning fee, 14.2% service fee, 12% tax) for 5 nights.',
+      result: 'The calculator showed the Airbnb true total was $1,097.24 ($219.45/night) vs $1,350.50 ($270.10/night) for the hotel — saving $253.26.'
+    }
   }
 };
 

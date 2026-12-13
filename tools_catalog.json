@@ -5398,6 +5398,27 @@
       "createdAt": "2026-12-13",
       "rankDate": "2026-12-13",
       "needsFix": false
+    },
+    {
+      "id": 252,
+      "slug": "hotel-vs-airbnb-true-cost-calculator",
+      "name": "Hotel vs Airbnb True Cost & Resort Fee Calculator",
+      "category": "Hotel & Booking",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6\"/></svg>",
+      "description": "Compare the true total cost of a hotel vs an Airbnb or vacation rental including resort fees, cleaning fees, service fees, parking, and taxes across 16 currencies.",
+      "features": [
+        "True per-night and total stay cost comparison",
+        "Includes hidden resort fees, cleaning fees, service fees, parking, and taxes",
+        "16 global currencies supported",
+        "One-click CSV report export with live progress",
+        "100% client-side, no sign-up, no ads"
+      ],
+      "searchVolume": "~28K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-13",
+      "createdAt": "2026-12-13",
+      "rankDate": "2026-12-13",
+      "needsFix": false
     }
   ]
 }
