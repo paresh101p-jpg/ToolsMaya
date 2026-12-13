@@ -6282,6 +6282,44 @@ export const TOOL_CONTENT = {
         scenario: 'A clinician needs the BSA for an adult who is 175 cm tall and weighs 70 kg before calculating a weight-based dose.',
         result: 'Mosteller gives 1.85 m², DuBois & DuBois 1.83 m², Haycock 1.83 m², Gehan & George 1.84 m², and Boyd 1.83 m² — a narrow range the clinician can use as a cross-check.'
       }
+    },
+    'one-rep-max-calculator': {
+      tagline: "One Rep Max (1RM) Calculator — estimate your max lift with five proven formulas, free and private in your browser.",
+      intro: [
+        "One Rep Max (1RM) Calculator is a focused, no-nonsense utility for a task that should not need an app install or an account. Enter the weight you lifted and the number of reps, pick a formula, and read your estimated one-rep max — all on your device.",
+        "Everything is calculated locally in your browser, so you can try as many variations as you like without worrying about privacy. No values are uploaded or stored anywhere, and there is no sign-up, no ads, and no daily limit."
+      ],
+      features: [
+        "Five 1RM formulas: Epley, Brzycki, Lombardi, Mayhew and O'Conner — switch between them and compare results side by side.",
+        "Weight and reps to estimated one-rep max, with a kg / lbs toggle that converts your inputs automatically.",
+        "Rep-to-max reference table for common rep ranges (1 to 12 reps) at a glance.",
+        "Working set percentages from 60% to 95% of your estimated 1RM, useful for planning training sessions.",
+        "Pick your lift — bench press, squat, deadlift, overhead press, barbell row or custom — and label your result.",
+        "Autosaves your last lift, unit, formula and weight in this browser so the page picks up where you left off.",
+        "100% client-side, no sign-up, no ads, works offline."
+      ],
+      steps: [
+        'Choose your unit — Metric (kg) or Imperial (lb) — at the top.',
+        'Pick your lift (bench press, squat, deadlift, overhead press, barbell row or custom).',
+        'Enter the weight you lifted and the number of reps you completed with it.',
+        'Select a 1RM formula (Epley is the default) or compare all five at once.',
+        'Read your estimated one-rep max and the matching working-set percentages below.',
+        'Use the rep-to-max table to see how the estimate changes across rep ranges.',
+        'Change any input and every result recalculates immediately.'
+      ],
+      faqs: [
+        ['What is a one rep max?', "A one rep max (1RM) is the maximum weight you can lift for a single repetition of a given exercise with good form. It is a common measure of maximal strength."],
+        ['Which formula should I use?', "Epley is the most widely used and is accurate for most rep ranges. Brzycki tends to be more conservative at higher reps. Lombardi suits lower rep ranges. Compare all five and use the average as a planning baseline."],
+        ['Is this tool free?', 'Yes. All five formulas, unit switching, the rep-to-max table, working sets and offline use are free with no account, no watermark and no daily limit.'],
+        ['Does it upload my lifting data?', 'No. The calculator runs entirely in your browser and never sends your inputs to a Tools Maya server.'],
+        ['Can I use it on a phone?', 'Yes. The layout fits small screens, and Tools Maya can be installed as a web app for one-tap access at the gym.'],
+        ['Are the results exact?', 'No. These are estimates. Your true 1RM depends on fatigue, technique, rest and the specific exercise. Use the results to guide training, and build up to heavy loads safely.']
+      ],
+      caseStudy: {
+        title: 'Planning a bench press session',
+        scenario: 'A lifter benched 100 kg for 5 reps and wants to pick working-set weights for the next session.',
+        result: "Epley estimates a 1RM of 116.7 kg. The tool suggests working sets of 70 kg (60%), 76 kg (65%), 82 kg (70%) and 90 kg (75% of 1RM), which the lifter can load directly onto the bar."
+      }
     }
   }
 };

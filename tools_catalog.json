@@ -5480,6 +5480,28 @@
       "createdAt": "2026-12-13",
       "rankDate": "2026-12-13",
       "needsFix": false
+    },
+    {
+      "id": 258,
+      "slug": "one-rep-max-calculator",
+      "name": "One Rep Max (1RM) Calculator",
+      "category": "Health & Fitness",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"2\" rx=\"1\"/><rect x=\"6\" y=\"3\" width=\"3\" height=\"4\" rx=\"1\"/><rect x=\"15\" y=\"3\" width=\"3\" height=\"4\" rx=\"1\"/><rect x=\"6\" y=\"17\" width=\"3\" height=\"4\" rx=\"1\"/><rect x=\"15\" y=\"17\" width=\"3\" height=\"4\" rx=\"1\"/></svg>",
+      "description": "Estimate your one-rep max (1RM) for bench press, squat, deadlift and other lifts using Epley, Brzycki, Lombardi, Mayhew and O'Conner formulas. Switch between kg and lbs, see a rep-to-max table, and plan working sets — 100% private, no sign-up.",
+      "features": [
+        "Five 1RM formulas: Epley, Brzycki, Lombardi, Mayhew and O'Conner",
+        "Weight and reps to estimated one-rep max (kg / lbs toggle)",
+        "Rep-to-max reference table for common rep ranges",
+        "Working set percentages (60–95%) for programming",
+        "Autosaves your last lift in this browser",
+        "100% client-side, no sign-up, no ads"
+      ],
+      "searchVolume": "~55K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-13",
+      "createdAt": "2026-12-13",
+      "rankDate": "2026-12-13",
+      "needsFix": false
     }
   ]
 }
