@@ -90,7 +90,7 @@ for (const lang of LANGUAGES) {
 </html>`;
 
   fs.writeFileSync(path.join(langDir, 'index.html'), homeHtml);
-  newSitemapUrls.push({ loc: `${SITE}/${lang.code}/`, lastmod: today });
+  newSitemapUrls.push({ loc: `${SITE}/${lang.code}/`, lastmod: today, image: `${SITE}/assets/og/home.png` });
 
   // 2. Generate /<lang>/tools/<slug>.html
   for (const t of liveTools) {
@@ -148,7 +148,7 @@ for (const lang of LANGUAGES) {
 </html>`;
 
     fs.writeFileSync(path.join(toolsDir, `${t.slug}.html`), toolHtml);
-    newSitemapUrls.push({ loc: toolUrl, lastmod: t.updatedAt || today });
+    newSitemapUrls.push({ loc: toolUrl, lastmod: t.updatedAt || today, image: `${SITE}/assets/og/tool-${t.slug}.png` });
   }
 }
 
@@ -158,7 +158,7 @@ if (fs.existsSync('sitemap.xml')) {
   const existingLocs = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
   const toAdd = newSitemapUrls
     .filter((u) => !existingLocs.has(u.loc))
-    .map((u) => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n  </url>`)
+    .map((u) => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <image:image><image:loc>${u.image}</image:loc></image:image>\n  </url>`)
     .join('\n');
 
   if (toAdd) {

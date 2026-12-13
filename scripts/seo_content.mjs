@@ -971,6 +971,38 @@ export const TOOL_CONTENT = {
       ['Does it work on a phone?', 'Yes. The layout stacks cleanly on small screens and Tools Maya can be installed as a web app.']
     ]
   },
+  'ev-range-charging-time-calculator': {
+    tagline: 'EV driving range and charging time calculator — battery kWh, charge %, efficiency and charger power, all in your browser.',
+    intro: [
+      'Electric vehicles make range anxiety and charging time the two questions every driver asks before a trip. This calculator turns battery size, current and target charge, real-world efficiency and charger power into plain answers: how much energy you need, how long each charger type takes, how much range you gain, and what it costs at home versus a public charger.',
+      'Everything runs locally in your browser — no account, no upload and no ad. It works for cars, bikes, scooters and any EV, with miles or kilometres, and it includes charging-efficiency loss so the numbers match the real wall rather than an idealised lab figure.'
+    ],
+    features: [
+      ['Driving range from battery and efficiency', 'Enter battery capacity (kWh) and your vehicle’s real-world efficiency (mi/kWh or km/kWh) to see full-range distance.'],
+      ['Charging time by charger type', 'Compare home Level 2 (11 kW), public AC (22 kW) and DC fast 50 / 150 / 350 kW, plus a custom kW input — for any charge-from-to percentage.'],
+      ['Energy and efficiency built in', 'See kWh needed for your session and the extra energy drawn from the wall once charging efficiency loss is included.'],
+      ['Cost comparison', 'Per-charge cost at your home rate versus the public rate, with a monthly estimate based on charges per month.'],
+      ['Metric and imperial', 'Switch between miles/kWh and kilometres/kWh without re-entering anything.'],
+      ['100% local and private', 'No signup, no upload, no ads — every calculation stays in your browser.']
+    ],
+    steps: [
+      'Enter your EV battery capacity in kWh and set the current and target charge percentages.',
+      'Enter your vehicle efficiency (mi/kWh or km/kWh) and pick miles or kilometres.',
+      'Set the charging efficiency loss and your home and public electricity rates.',
+      'Press Calculate and read the energy needed, added range, cost and time for each charger.',
+      'Review the charging-time table to pick the right charger for your stop.',
+      'Change any input and the results update instantly.'
+    ],
+    faqs: [
+      ['Is the EV range and charging calculator free?', 'Yes. There is no account, no ads and no daily limit.'],
+      ['Is my data uploaded anywhere?', 'No. Every calculation runs locally in your browser tab; nothing is sent to a server.'],
+      ['What efficiency should I use?', 'Most EVs deliver about 3.0–4.5 mi/kWh (5–7 km/kWh). Smaller EVs, bikes and scooters often do more; heavier SUVs do less.'],
+      ['Why does charging efficiency matter?', 'Some energy is lost as heat between the wall and the battery, so you draw more kWh from the charger than the battery actually stores.'],
+      ['How accurate are the DC fast-charge times?', 'They are estimates at constant power. Real DC sessions slow down as the battery fills, especially past 80%, so treat them as a guide.'],
+      ['Does it work on a phone?', 'Yes. The layout stacks cleanly on small screens and Tools Maya can be installed as a web app.'],
+      ['Can I add my own charger power?', 'Yes. Enter a custom kW value and it is added as an extra row in the charging-time table.']
+    ]
+  },
   'personal-loan-calculator': {
     tagline: "Personal Loan Calculator — free, private, and instant browser tool by Tools Maya.",
     intro: [
