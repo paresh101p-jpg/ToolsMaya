@@ -5419,6 +5419,26 @@
       "createdAt": "2026-12-13",
       "rankDate": "2026-12-13",
       "needsFix": false
+    },
+    {
+      "id": 253,
+      "slug": "recipe-scaler-unit-converter",
+      "name": "Recipe Scaler & Kitchen Unit Converter",
+      "category": "Food & Cooking",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z\"/><line x1=\"6\" y1=\"17\" x2=\"18\" y2=\"17\"/></svg>",
+      "description": "Scale any recipe up or down by servings or multiplier, convert kitchen units (cups, tbsp, tsp, ml, grams, oz, lbs), and export CSV prep lists — 100% private.",
+      "features": [
+        "Instant recipe scaling by original vs target servings",
+        "Built-in kitchen volume & weight unit converter",
+        "One-click CSV prep list export with live progress",
+        "100% client-side, no sign-up, no ads"
+      ],
+      "searchVolume": "~35K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-13",
+      "createdAt": "2026-12-13",
+      "rankDate": "2026-12-13",
+      "needsFix": false
     }
   ]
 }

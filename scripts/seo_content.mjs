@@ -6190,6 +6190,35 @@ export const TOOL_CONTENT = {
       scenario: 'A traveler compared a $180/night hotel ($35 resort fee, $25 parking, 14% tax) against a $155/night Airbnb ($95 cleaning fee, 14.2% service fee, 12% tax) for 5 nights.',
       result: 'The calculator showed the Airbnb true total was $1,097.24 ($219.45/night) vs $1,350.50 ($270.10/night) for the hotel — saving $253.26.'
     }
+  },
+  'recipe-scaler-unit-converter': {
+    tagline: 'Scale any recipe up or down by servings and convert between cups, tablespoons, teaspoons, milliliters, grams, and ounces.',
+    intro: [
+      'Doubling a cake recipe or halving a dinner for two is easy until you hit 2.5 cups of flour or 1.5 teaspoons of baking powder. Doing kitchen math on the fly leads to mistakes, and many recipe-scaling apps lock unlimited recipes or unit conversions behind paid subscriptions.',
+      'Our Recipe Scaler & Kitchen Unit Converter runs 100% locally in your browser with zero sign-up and zero ads. Enter your original and target servings, add your ingredients, convert between US and metric kitchen units, and export a clean CSV prep list.'
+    ],
+    features: [
+      'Instant recipe scaling by original vs target servings',
+      'Built-in kitchen volume and weight unit converter (cups, tbsp, tsp, ml, l, g, kg, oz, lb)',
+      'One-click CSV prep list export with live progress indicator',
+      '100% client-side, no sign-up, no ads'
+    ],
+    steps: [
+      'Enter the Original Servings and your Target Servings.',
+      'Add each ingredient with its original quantity and unit.',
+      'Read the Scaled column for exact adjusted amounts, or use the Quick Kitchen Unit Converter below.',
+      'Click Export CSV to download a printable prep sheet.'
+    ],
+    faqs: [
+      ['How do I scale a recipe from 4 servings to 10?', 'Set Original Servings to 4 and Target Servings to 10. The tool automatically applies a 2.5x multiplier to every ingredient.'],
+      ['Does this tool upload my recipes?', 'No. Everything runs 100% locally in your browser.'],
+      ['Can I convert between cups and milliliters?', 'Yes. Use the Quick Kitchen Unit Converter section to convert between cups, tbsp, tsp, ml, and liters, or between grams, kg, oz, and lbs.']
+    ],
+    caseStudy: {
+      title: 'Scaling a 4-serving pancake recipe for a 10-person brunch',
+      scenario: 'A home cook needed to scale a 4-serving recipe (2.5 cups flour, 150g sugar, 300ml milk, 2 tsp baking powder) to 10 servings.',
+      result: 'The scaler applied a 2.5x multiplier in one second — 6.25 cups flour, 375g sugar, 750ml milk, and 5 tsp baking powder — with zero mental math errors.'
+    }
   }
 };
 
