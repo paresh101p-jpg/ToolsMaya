@@ -1,0 +1,39 @@
+name: Daily Discord Auto-Post
+
+on:
+  schedule:
+    # Runs every day at 11:00 UTC (IST 16:30)
+    - cron: '0 11 * * *'
+  workflow_dispatch:  # manual trigger also allowed
+
+permissions:
+  contents: write
+
+jobs:
+  post-to-discord:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Discord daily auto-post (1 post)
+        run: node scripts/discord_post.mjs
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+
+      - name: Commit updated state file
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add scripts/discord_state.json
+          git commit -m "chore: update Discord post state" || echo "No changes to commit"
+          git push origin master || echo "No changes to push"
