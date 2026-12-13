@@ -260,10 +260,12 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Hotel vs Airbnb True Cost & Resort Fee Calculator](https://toolsmaya.com/?tool=hotel-vs-airbnb-true-cost-calculator): Compare the true total cost of a hotel vs an Airbnb or vacation rental including resort fees, cleaning fees, service fees, parking, and taxes across 16 currencies.
 - [Recipe Scaler & Kitchen Unit Converter](https://toolsmaya.com/?tool=recipe-scaler-unit-converter): Scale any recipe up or down by servings or multiplier, convert kitchen units (cups, tbsp, tsp, ml, grams, oz, lbs), and export CSV prep lists — 100% private.
 - [Recipe Nutrition & Macro Per-Serving Calculator](https://toolsmaya.com/?tool=recipe-nutrition-macro-calculator): Calculate exact per-serving calories, protein, carbs, and fat for any recipe using built-in ingredients and export CSV nutrition reports — 100% private.
+- [Body Surface Area (BSA) Calculator](https://toolsmaya.com/?tool=body-surface-area-calculator): Calculate body surface area in m² using Mosteller, DuBois, Haycock, Gehan & George, and Boyd formulas — metric and imperial, 100% private.
 
 ## Guides
 
 - [Blueprint Scale Converter — Floor Plan Scale Calculator](https://toolsmaya.com/blog/blueprint-scale-converter-floor-plan): Guide: Convert blueprint and drawing measurements to real-world sizes (and back) using standard architectural and engineering scale ratios such as 1:50.
+- [Body Surface Area Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/body-surface-area-calculator): Guide: Calculate body surface area in m² using Mosteller, DuBois, Haycock, Gehan and George, and Boyd formulas — metric and imperial, 100% private.
 - [Car Insurance Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/car-insurance-calculator): Guide: Calculate car insurance annual premium with driver age, vehicle year, violations, mileage, coverage level and discounts. 100% local. Free, private.
 - [EV Range & Charging Time Calculator Guide | Tools Maya](https://toolsmaya.com/blog/ev-range-charging-time-calculator): Guide: Estimate EV driving range and charging time from battery size, current and target charge, vehicle efficiency and charger power. Home, public and DC.
 - [Hotel vs Airbnb True Cost & Resort Fee Calculator Guide |](https://toolsmaya.com/blog/hotel-vs-airbnb-true-cost-calculator): Guide: Compare the true total cost of a hotel vs an Airbnb or vacation rental including resort fees, cleaning fees, service fees, parking, and taxes across.

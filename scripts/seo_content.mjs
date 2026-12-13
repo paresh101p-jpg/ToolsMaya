@@ -6247,6 +6247,41 @@ export const TOOL_CONTENT = {
       title: 'Meal-prepping 4 high-protein chicken & rice bowls',
       scenario: 'A home cook combined 300g chicken breast, 400g cooked rice, and 2 tbsp olive oil divided into 4 servings.',
       result: 'The calculator showed 313 kcal, 26.0g protein, 28.0g carbs, and 9.8g fat per bowl in seconds.'
+    },
+    'body-surface-area-calculator': {
+      tagline: 'Free body surface area (BSA) calculator using five clinical formulas — Mosteller, DuBois & DuBois, Haycock, Gehan & George, and Boyd — with metric and imperial units.',
+      intro: [
+        'Doctors and nurses use body surface area to size medication doses, especially chemotherapy and other weight-based treatments. Most free BSA calculators show just one formula and are cluttered with ads or push a mobile app. This page computes five established formulas at once — Mosteller (the common standard), DuBois & DuBois (the classic), Haycock (often better for children and obese adults), Gehan & George, and Boyd — so you can compare them side by side.',
+        'Everything runs in your browser. Enter height and weight in metric (cm, kg) or imperial (in, lb), pick a formula, and the result in square metres updates instantly. Nothing is uploaded, no account is needed, and the page works offline once loaded. It is built for quick, private health checks on any phone or desktop.'
+      ],
+      features: [
+        ['Five BSA formulas', 'Mosteller, DuBois & DuBois, Haycock, Gehan & George, and Boyd — each result shown with a one-line note on when it is best used.'],
+        ['Metric and imperial', 'Switch between centimetres/kilograms and inches/pounds with instant conversion; no manual maths required.'],
+        ['One-tap copy', 'Copy any BSA result to the clipboard with a single tap for notes or records.'],
+        ['Autosave', 'Your height, weight, unit and formula choice save in this browser, so the page picks up where you left off.'],
+        ['100% local and private', 'All calculations happen on your device. No uploads, no sign-up, no ads, and it works offline.']
+      ],
+      steps: [
+        'Choose Metric (cm, kg) or Imperial (in, lb) at the top.',
+        'Enter your height and weight. Values can include decimals.',
+        'Select a formula, or compare all five results at once.',
+        'Read the primary result (Mosteller) and the BMI line below it.',
+        'Tap Copy on any result you want to save or share.',
+        'Change any input and every result recalculates immediately.'
+      ],
+      faqs: [
+        ['What is body surface area?', "BSA is the estimated surface area of a person's body in square metres (m²). Clinicians use it to scale medication doses, especially chemotherapy, so the dose fits the person rather than only their weight."],
+        ['Which formula should I use?', 'Mosteller is the most common and easiest to verify by hand. DuBois & DuBois is the classic reference. Haycock is often preferred for children and very large adults. When in doubt, use Mosteller and confirm with a clinician.'],
+        ['Is this tool free?', 'Yes. All five formulas, unit switching, copy buttons and offline use are free with no account, no watermark and no daily limit.'],
+        ['Does it upload my height and weight?', 'No. The calculator runs entirely in your browser and never sends your inputs to a Tools Maya server.'],
+        ['Can I use it on a phone?', 'Yes. The layout fits small screens, and Tools Maya can be installed as a web app for one-tap access.'],
+        ['Can I rely on this for medical dosing?', 'No. This is an informational calculator, not medical advice. Always confirm doses with a qualified clinician before any treatment.']
+      ],
+      caseStudy: {
+        title: 'Checking a chemotherapy BSA dose',
+        scenario: 'A clinician needs the BSA for an adult who is 175 cm tall and weighs 70 kg before calculating a weight-based dose.',
+        result: 'Mosteller gives 1.85 m², DuBois & DuBois 1.83 m², Haycock 1.83 m², Gehan & George 1.84 m², and Boyd 1.83 m² — a narrow range the clinician can use as a cross-check.'
+      }
     }
   }
 };

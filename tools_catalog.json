@@ -5459,6 +5459,27 @@
       "createdAt": "2026-12-13",
       "rankDate": "2026-12-13",
       "needsFix": false
+    },
+    {
+      "id": 257,
+      "slug": "body-surface-area-calculator",
+      "name": "Body Surface Area (BSA) Calculator",
+      "category": "Health & Fitness",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6M12 12l2 2M12 12l-2 2\"/></svg>",
+      "description": "Calculate body surface area in m² using Mosteller, DuBois, Haycock, Gehan & George, and Boyd formulas — metric and imperial, 100% private.",
+      "features": [
+        "Five BSA formulas: Mosteller, DuBois & DuBois, Haycock, Gehan & George, Boyd",
+        "Metric (cm, kg) and imperial (in, lb) units with instant conversion",
+        "Copy each result with one tap",
+        "Autosaves your inputs in this browser",
+        "100% client-side, no sign-up, no ads"
+      ],
+      "searchVolume": "~35K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-13",
+      "createdAt": "2026-12-13",
+      "rankDate": "2026-12-13",
+      "needsFix": false
     }
   ]
 }
