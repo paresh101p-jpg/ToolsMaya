@@ -6130,6 +6130,36 @@ export const TOOL_CONTENT = {
       scenario: 'Three friends traveled to Tokyo and Kyoto: Alex paid $540 for the hotel in USD, Maya paid ¥18,000 for sushi in JPY, and Sam paid $270 for Shinkansen tickets in USD.',
       result: 'The splitter converted all expenses to USD, calculated the exact per-person share, and showed that Maya owed Alex $189.40 and Sam owed Alex $40.60 — settling the entire trip in just two transfers.'
     }
+  },
+  'schengen-90-180-day-calculator': {
+    tagline: 'Calculate your exact rolling 180-day Schengen Area stay, check remaining visa-free days out of 90, and prevent overstays.',
+    intro: [
+      'The Schengen 90/180-day rule is one of the most misunderstood travel regulations in Europe. It does not reset on January 1 or on each new entry — instead, on any given day, you cannot have spent more than 90 days inside the Schengen Area within the preceding 180-day rolling window.',
+      'Our Schengen 90/180-Day Visa Calculator runs 100% locally in your browser with zero email walls and zero ads. Add your past and planned trips, pick any future entry date, and immediately see your days used, days remaining, overstay alerts, and export a clean CSV report.'
+    ],
+    features: [
+      'Exact rolling 180-day window calculation following official EU short-stay rules',
+      'Instant overstay alert and remaining visa-free days counter',
+      'Support for multiple past and planned Schengen trips',
+      'One-click CSV report export with live progress indicator',
+      '100% client-side execution — your travel dates never leave your browser'
+    ],
+    steps: [
+      'Select your Evaluation / Entry Check Date (today or your next planned arrival).',
+      'Add your past and planned Schengen Area trips with entry and exit dates.',
+      'Check the Schengen 90/180 Allowance Status card for days used and days remaining.',
+      'Export a CSV report if you want a printable record for your visa or border check.'
+    ],
+    faqs: [
+      ['How does the Schengen 90/180-day rule work?', 'You may stay up to 90 days in any 180-day rolling period. Both your entry day and exit day count as full days in the Schengen Area.'],
+      ['Does this calculator upload my travel dates?', 'No. All date math and CSV generation run 100% locally in your browser.'],
+      ['Can I check a future planned trip?', 'Yes. Set the Check Date to your planned exit or entry date and add your upcoming trip to see if you stay within the 90-day limit.']
+    ],
+    caseStudy: {
+      title: 'Avoiding a 4-day overstay on a winter Europe trip',
+      scenario: 'A traveler spent 20 days in France in August and 21 days in Italy in October, then planned a 53-day winter stay starting December 1.',
+      result: 'The calculator flagged a +4 day overstay in the rolling 180-day window, allowing the traveler to shorten the winter trip to 49 days and avoid a Schengen ban.'
+    }
   }
 };
 

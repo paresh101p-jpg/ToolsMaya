@@ -5377,6 +5377,27 @@
       "createdAt": "2026-12-13",
       "rankDate": "2026-12-13",
       "needsFix": false
+    },
+    {
+      "id": 251,
+      "slug": "schengen-90-180-day-calculator",
+      "name": "Schengen 90/180-Day Visa Calculator & Overstay Checker",
+      "category": "Visa & Immigration",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/></svg>",
+      "description": "Calculate your exact rolling 180-day Schengen Area stay, check remaining visa-free days out of 90, detect overstays, and export CSV reports — 100% private.",
+      "features": [
+        "Exact rolling 180-day window calculation",
+        "Instant overstay alert and remaining days counter",
+        "Add multiple past and planned Schengen trips",
+        "One-click CSV report export with live progress",
+        "100% client-side, no email wall, no ads"
+      ],
+      "searchVolume": "~45K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-13",
+      "createdAt": "2026-12-13",
+      "rankDate": "2026-12-13",
+      "needsFix": false
     }
   ]
 }
