@@ -6219,6 +6219,35 @@ export const TOOL_CONTENT = {
       scenario: 'A home cook needed to scale a 4-serving recipe (2.5 cups flour, 150g sugar, 300ml milk, 2 tsp baking powder) to 10 servings.',
       result: 'The scaler applied a 2.5x multiplier in one second — 6.25 cups flour, 375g sugar, 750ml milk, and 5 tsp baking powder — with zero mental math errors.'
     }
+  },
+  'recipe-nutrition-macro-calculator': {
+    tagline: 'Calculate exact per-serving calories, protein, carbs, and fat for any recipe with instant CSV export.',
+    intro: [
+      'Knowing the exact calories and macros per serving of a homemade meal is essential for meal prep, fitness tracking, and food blogging — yet most recipe nutrition calculators lock exports or unlimited recipes behind monthly subscriptions.',
+      'Our Recipe Nutrition & Macro Per-Serving Calculator runs 100% locally in your browser with zero sign-up and zero ads. Set your total servings, add ingredients, and immediately see per-serving calories, protein, carbs, and fat.'
+    ],
+    features: [
+      'Instant per-serving calories, protein, carbs, and fat breakdown',
+      'Built-in common ingredient presets for fast meal-prep math',
+      'One-click CSV nutrition report export with live progress indicator',
+      '100% client-side, no sign-up, no ads'
+    ],
+    steps: [
+      'Enter the Total Servings your recipe makes.',
+      'Select an ingredient preset and quantity, then click Add Ingredient.',
+      'Review the Per-Serving Nutrition Summary card for calories, protein, carbs, and fat.',
+      'Click Export CSV to download a printable nutrition breakdown.'
+    ],
+    faqs: [
+      ['How are per-serving macros calculated?', 'Total calories, protein, carbs, and fat across all ingredients are divided by your Total Servings count.'],
+      ['Does this tool upload my recipes?', 'No. All calculations and CSV exports run 100% locally in your browser.'],
+      ['Is it free to export the nutrition CSV?', 'Yes. Export as many CSV nutrition reports as you need for free.']
+    ],
+    caseStudy: {
+      title: 'Meal-prepping 4 high-protein chicken & rice bowls',
+      scenario: 'A home cook combined 300g chicken breast, 400g cooked rice, and 2 tbsp olive oil divided into 4 servings.',
+      result: 'The calculator showed 313 kcal, 26.0g protein, 28.0g carbs, and 9.8g fat per bowl in seconds.'
+    }
   }
 };
 

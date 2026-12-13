@@ -5439,6 +5439,26 @@
       "createdAt": "2026-12-13",
       "rankDate": "2026-12-13",
       "needsFix": false
+    },
+    {
+      "id": 254,
+      "slug": "recipe-nutrition-macro-calculator",
+      "name": "Recipe Nutrition & Macro Per-Serving Calculator",
+      "category": "Recipe & Nutrition",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z\"/><path d=\"M12 12V6M12 12l4 2\"/></svg>",
+      "description": "Calculate exact per-serving calories, protein, carbs, and fat for any recipe using built-in ingredients and export CSV nutrition reports — 100% private.",
+      "features": [
+        "Instant per-serving calories, protein, carbs, and fat breakdown",
+        "Built-in common ingredient presets",
+        "One-click CSV nutrition report export with live progress",
+        "100% client-side, no sign-up, no ads"
+      ],
+      "searchVolume": "~30K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-13",
+      "createdAt": "2026-12-13",
+      "rankDate": "2026-12-13",
+      "needsFix": false
     }
   ]
 }
