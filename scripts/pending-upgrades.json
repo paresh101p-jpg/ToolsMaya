@@ -15,9 +15,22 @@
         "State Minimum vs Recommended Comparison: side-by-side comparison of bare-minimum legal coverage versus recommended full coverage limits."
       ],
       "discoveredAt": "2026-12-12T11:02:19.187Z"
+    },
+    {
+      "slug": "refinance-calculator",
+      "name": "Refinance Calculator",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-05",
+      "missingFeatures": [
+        "Cash-out refinancing: calculate additional cash received alongside the new loan amount.",
+        "Amortization schedule: side-by-side year-by-year principal and interest breakdown for old vs new loans.",
+        "Tax deduction impact: estimate changes in mortgage interest deductions after refinancing.",
+        "Bi-weekly payments option: simulate switching to accelerated payment schedules to save on interest."
+      ],
+      "discoveredAt": "2026-12-13T02:51:12.905Z"
     }
   ],
   "checkedToday": {
-    "car-insurance-calculator": "2026-12-12"
+    "refinance-calculator": "2026-12-13"
   }
 }
