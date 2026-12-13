@@ -156,14 +156,14 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/car-insurance-calculator</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-car-insurance-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/refinance-calculator</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-refinance-calculator.png</image:loc></image:image>
@@ -1786,6 +1786,20 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-blueprint-scale-converter-floor-plan.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/car-insurance-calculator</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-car-insurance-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/refinance-calculator</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-refinance-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/2d-floor-plan-room-layout-designer</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
@@ -3382,13 +3396,6 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-auto-loan-calculator.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://toolsmaya.com/blog/car-insurance-calculator</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-car-insurance-calculator.png</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://toolsmaya.com/blog/color-picker</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -3471,13 +3478,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-number-generator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/refinance-calculator</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-refinance-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/text-to-speech</loc>

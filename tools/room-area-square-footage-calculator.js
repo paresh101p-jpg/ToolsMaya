@@ -196,16 +196,20 @@ export function mount(container) {
         style: inputStyle + ';width:110px;',
         events: { input: (e) => { room.width = nz(e.target.value); compute(); } }
       }),
-      el('select', {
-        style: inputStyle + ';width:110px;',
-        events: { change: (e) => { room.unit = e.target.value; compute(); } }
-      }, [
-        el('option', { value: 'ft', text: 'ft' }),
-        el('option', { value: 'm', text: 'm' })
-      ]),
+      (() => {
+        const unitField = el('select', {
+          style: inputStyle + ';width:110px;',
+          events: { change: (e) => { room.unit = e.target.value; compute(); } }
+        }, [
+          el('option', { value: 'ft', text: 'ft' }),
+          el('option', { value: 'm', text: 'm' })
+        ]);
+        unitField.value = room.unit || 'ft';
+        return unitField;
+      })(),
       el('label', { style: 'display:flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--text);cursor:pointer;' }, [
         extToggle,
-        el('span', ['L-shape / extension'])
+        el('span', {}, ['L-shape / extension'])
       ]),
       extFields,
       removeBtn

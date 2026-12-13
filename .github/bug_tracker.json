@@ -103169,10 +103169,11 @@
       "evidence": "\"0\" did not match the Name production",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
       "id": "1cf6d1d00735",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-12T15:14:37.618Z",
       "lastSeenAt": "2026-12-13T08:26:59.764Z",
-      "reopenedAt": "2026-12-12T19:25:55.693Z"
+      "reopenedAt": "2026-12-12T19:25:55.693Z",
+      "fixedAt": "2026-12-13T08:57:10.000Z"
     },
     {
       "type": "tool",

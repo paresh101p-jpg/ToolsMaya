@@ -826,43 +826,78 @@ export const TOOL_CONTENT = {
     ]
   },
   'car-insurance-calculator': {
-    tagline: "Car Insurance Calculator — free, private, and instant browser tool by Tools Maya.",
+    tagline: 'Car insurance calculator — estimate your annual and monthly premium from state, ZIP, vehicle, mileage, credit tier, coverage, deductible and discounts.',
     intro: [
-      "Car Insurance Calculator helps you make smarter money decisions without handing your numbers to a third party. Enter your own figures and get instant totals, schedules, and trade-offs — all calculated locally in your browser.",
-      "No sign-up, no quote forms, and no data uploaded. Whether you are comparing loan offers, planning tax, or estimating monthly payments, everything stays on your device and nothing is stored on a server."
+      'Car insurance quotes take forever and every insurer asks for the same details. This calculator gives you a realistic estimate in seconds from the factors that actually move your premium: your state and ZIP region, the vehicle make and model, its safety rating and age, your age, annual mileage, credit tier, violations, coverage level and deductible.',
+      'It also compares your state\'s legal minimum liability limits with recommended full coverage, so you can see exactly what the extra protection costs per year and per month. Everything runs in your browser — no quote form, no email, no data uploaded.'
     ],
     features: [
-
+      ['All 50 states + DC', 'Average premiums and the legal minimum liability limits for every state.'],
+      ['ZIP code region factor', 'Local rate differences based on your ZIP code area.'],
+      ['Vehicle make and model database', 'Pick from popular makes and models with repair-cost factors.'],
+      ['Safety rating and vehicle year', '2 to 5-star ratings and vehicle age adjust the estimate.'],
+      ['Credit tier impact', 'Excellent, good, fair or poor credit changes the premium.'],
+      ['Mileage and commute', 'Daily commute and annual mileage set your usage band.'],
+      ['Deductible selector', '$250, $500, $1,000 or $2,000 with matching premium effect.'],
+      ['Discount stacking', 'Bundle, multi-vehicle, safe driver, good student, paid in full and telematics.'],
+      ['Minimum vs full coverage', 'Side-by-side comparison of state minimum and recommended full coverage.'],
+      ['Factor breakdown', 'See every multiplier and base value behind the final number.'],
+      ['100% private', 'No upload, no sign-up, no quote request — all math stays in your browser.']
     ],
     steps: [
-      "Open Car Insurance Calculator and start from the default values.",
-      "Enter your own amounts, rates, or dates from your statement or bill.",
-      "Change one variable at a time to see how the result moves.",
-      "Read the breakdown, not just the headline figure.",
-      "Copy or print the result for your records."
+      'Choose your state and enter your ZIP code.',
+      'Select the vehicle make, model, year and safety rating.',
+      'Enter driver age, daily commute, other annual miles, credit tier and violations.',
+      'Pick a coverage level, deductible and the number of vehicles on the policy.',
+      'Tick the discounts you qualify for and read the annual and monthly estimate.',
+      'Compare the state-minimum row with full coverage to see the cost of better protection.'
     ],
     faqs: [
-
+      ['Is the car insurance calculator free?', 'Yes. There is no account, no quote request and no daily limit.'],
+      ['Is my data uploaded?', 'No. Every calculation runs locally in your browser tab.'],
+      ['Is this a real insurance quote?', 'No. It is an educational estimate built from state averages and common rating factors. Real quotes vary by insurer, address and claims history, so compare at least three insurers.'],
+      ['Which states are included?', 'All 50 US states plus the District of Columbia, each with its legal minimum liability limits.'],
+      ['Why does my ZIP code matter?', 'Insurers price by territory: urban areas with more traffic and theft usually cost more than rural areas.'],
+      ['How do discounts work?', 'Qualifying discounts are added together and capped at 45%, then applied to the subtotal.'],
+      ['Does it work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app.']
     ]
   },
   'refinance-calculator': {
-    tagline: "Refinance Calculator — free, private, and instant browser tool by Tools Maya.",
+    tagline: 'Refinance calculator — compare current vs new mortgage, cash-out, closing costs, break-even, interest savings, tax impact and bi-weekly payoffs.',
     intro: [
-      "Refinance Calculator helps you make smarter money decisions without handing your numbers to a third party. Enter your own figures and get instant totals, schedules, and trade-offs — all calculated locally in your browser.",
-      "No sign-up, no quote forms, and no data uploaded. Whether you are comparing loan offers, planning tax, or estimating monthly payments, everything stays on your device and nothing is stored on a server."
+      'A refinance can lower your payment, shorten your term or free up cash — but it can also reset your clock and add thousands in closing costs. This calculator compares your current mortgage with the refinance offer side by side so the trade-offs are obvious before you call a lender.',
+      'Enter your remaining balance, rate and term, then the new rate, term, closing costs and any cash-out amount. You will see the new payment, monthly savings, break-even month, lifetime interest saved, the first-year tax-deduction change at your bracket, LTV and PMI risk, and a year-by-year amortization table for both loans. Everything runs in your browser — nothing is uploaded.'
     ],
     features: [
-
+      ['Side-by-side comparison', 'Current balance, rate and remaining term against the new loan.'],
+      ['Cash-out refinance', 'Add the cash you take out to the new loan amount.'],
+      ['Closing costs', 'Pay them at signing or roll them into the new loan.'],
+      ['Break-even point', 'Months until monthly savings recover the upfront closing costs.'],
+      ['Lifetime interest saved', 'Total interest on the old loan versus the new one.'],
+      ['Year-by-year amortization', 'Balance and interest for both loans in one comparison table.'],
+      ['Tax deduction impact', 'First-year mortgage interest deduction change at your tax bracket.'],
+      ['Bi-weekly payments', 'Compare 13 payments a year against the standard monthly schedule.'],
+      ['LTV and PMI check', 'Flags when the new loan goes above 80% of the home value.'],
+      ['CSV export', 'Download the year-by-year comparison for your records.'],
+      ['100% private', 'No upload, no sign-up — all math stays in your browser.']
     ],
     steps: [
-      "Open Refinance Calculator and start from the default values.",
-      "Enter your own amounts, rates, or dates from your statement or bill.",
-      "Change one variable at a time to see how the result moves.",
-      "Read the breakdown, not just the headline figure.",
-      "Copy or print the result for your records."
+      'Enter your remaining balance, current rate, remaining term and home value.',
+      'Add your tax bracket for the deduction comparison.',
+      'Enter the new rate, new term, closing costs and any cash-out amount.',
+      'Choose whether closing costs are paid upfront or rolled into the loan.',
+      'Tick bi-weekly payments to compare the accelerated payoff.',
+      'Read the savings, break-even, LTV and year-by-year amortization table.'
     ],
     faqs: [
-
+      ['Is the refinance calculator free?', 'Yes. There is no account, no email and no daily limit.'],
+      ['Is my mortgage data uploaded?', 'No. Every calculation runs locally in your browser tab.'],
+      ['What is a break-even point?', 'It divides the closing costs you pay upfront by the monthly payment savings. If closing costs are $5,000 and you save $300 a month, the refinance pays for itself in about 17 months.'],
+      ['Should I choose a 30-year or 15-year refinance?', 'A shorter term usually raises the monthly payment but cuts lifetime interest. A longer term lowers the payment but can increase total interest — this calculator shows both effects.'],
+      ['What is cash-out refinancing?', 'You borrow more than your current balance and receive the difference in cash, usually at the new mortgage rate. The new LTV check shows whether PMI may apply.'],
+      ['Does it include taxes and insurance?', 'No. The payment shown is principal and interest only. Add property tax, insurance, HOA and PMI separately for a full monthly outflow.'],
+      ['How does the tax deduction estimate work?', 'It multiplies the interest paid in the first 12 months by your marginal tax bracket, then compares the old and new loans. It is an estimate, not tax advice.'],
+      ['Does it work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app.']
     ]
   },
   'personal-loan-calculator': {
