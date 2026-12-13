@@ -936,6 +936,41 @@ export const TOOL_CONTENT = {
       ['Does it work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app.']
     ]
   },
+  'tire-size-wheel-fitment-calculator': {
+    tagline: 'Tire size and wheel fitment calculator — diameter, speedometer error, offset poke and inner clearance, all in your browser.',
+    intro: [
+      'Changing a tire size is never just a cosmetic choice. A taller or wider tire changes your speedometer, your effective gearing, your ride height and the space between the wheel and the fender. This calculator puts the stock size and the new size side by side and turns them into the numbers that actually matter: overall diameter, sidewall height, circumference, revolutions per mile and the exact percentage your speedometer will be off.',
+      'It goes further than a basic tire comparison. Enter the wheel width and offset (ET) for both setups and it works out how far the outer lip pokes toward the fender, how much inner clearance you lose toward the strut, the backspace and the ride height change, then flags the combinations that commonly rub. A scaled side view and an offset top view make the difference obvious. Everything runs locally in your browser, so nothing about your car is uploaded.'
+    ],
+    features: [
+      ['Stock vs new comparison', 'Two complete metric sizes side by side, with diameter, sidewall, width and circumference.'],
+      ['Speedometer correction', 'See the actual speed for every indicated speed from 20 to 90 mph, or the km/h equivalents.'],
+      ['Revs per mile and km', 'Compare tire revolutions so you can judge gearing and odometer drift.'],
+      ['Offset and poke math', 'Wheel width plus ET gives outer poke, inner clearance loss and backspace for both setups.'],
+      ['Fitment flags', 'Automatic notes when diameter, tread width, rim jump or clearance goes past common safe limits.'],
+      ['Scaled drawings', 'A side-view diameter comparison and a top-view offset diagram that update as you type.'],
+      ['Inches or millimetres', 'Switch the length display and the speed unit at any time without re-entering anything.'],
+      ['Copy summary', 'Copy the full comparison to send to a tire shop, forum or mechanic.']
+    ],
+    steps: [
+      'Enter your current tire size: width in mm, aspect ratio and rim diameter in inches.',
+      'Add the current wheel width and offset (ET) from the wheel spec or the back of the spoke.',
+      'Enter the new tire size and the new wheel width and offset.',
+      'Read the diameter, sidewall and revs-per-mile comparison cards.',
+      'Check the speedometer table to see how far off your indicated speed will be.',
+      'Review the fitment notes, then use the drawings or the copy summary before you buy.'
+    ],
+    faqs: [
+      ['Is the tire size calculator free?', 'Yes. There is no account, no ads and no limit on how many sizes you compare.'],
+      ['Is my data uploaded?', 'No. Every calculation and drawing runs locally in your browser tab.'],
+      ['What does 205/55R16 mean?', '205 is the tire width in millimetres, 55 is the sidewall height as a percentage of the width, and R16 is the wheel diameter in inches.'],
+      ['How much can I change tire diameter?', 'Most shops recommend staying within about 3% of the original diameter. Beyond that the speedometer, ABS and gearing can be noticeably affected, and clearance becomes a real risk.'],
+      ['What is wheel offset (ET)?', 'Offset is the distance in millimetres from the wheel centreline to the mounting face. A lower ET pushes the wheel outward, which increases poke; a higher ET pulls it inward, which reduces inner clearance.'],
+      ['Will a wider tire rub?', 'It can. The tool shows how much the outer lip moves out and how much inner clearance you lose. A change above roughly 20 mm of poke or 15 mm of inner loss deserves a physical test fit.'],
+      ['Does it work for inch or flotation sizes?', 'This version compares metric sizes. Convert a flotation size such as 31x10.5R15 to its metric equivalent first, then enter it here.'],
+      ['Does it work on a phone?', 'Yes. The layout stacks cleanly on small screens and Tools Maya can be installed as a web app.']
+    ]
+  },
   'personal-loan-calculator': {
     tagline: "Personal Loan Calculator — free, private, and instant browser tool by Tools Maya.",
     intro: [

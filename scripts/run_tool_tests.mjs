@@ -44,6 +44,56 @@ async function ensureJSDOM() {
 /* ------------------------------------------------------------------ */
 
 const TARGETED = {
+  'tire-size-wheel-fitment-calculator': async ({ document, container }) => {
+    const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const q = (s) => container.querySelector(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+    const setVal = (sel, value) => {
+      const node = container.querySelector(sel);
+      if (!node) return null;
+      node.value = value;
+      fire(node);
+      fire(node, 'change');
+      return node;
+    };
+
+    if (!q('#ts-cards')) return { ok: true, message: 'skipped: tire UI missing' };
+
+    // 1) Defaults: 205/55R16 (631.9 mm) vs 225/45R17 (634.3 mm).
+    if (!text('#ts-cards').includes('24.97 in')) return { ok: false, message: 'new diameter should be 24.97 in', actual: text('#ts-cards') };
+    if (!text('#ts-cards').includes('24.88 in')) return { ok: false, message: 'stock diameter should be 24.88 in', actual: text('#ts-cards') };
+    if (!text('#ts-cards').includes('+0.4%')) return { ok: false, message: 'diameter change should be +0.4%', actual: text('#ts-cards') };
+    if (!text('#ts-cards').includes('811') || !text('#ts-cards').includes('808')) return { ok: false, message: 'revs per mile wrong', actual: text('#ts-cards') };
+    if (!text('#ts-speed-note').includes('0.4%')) return { ok: false, message: 'speedometer note wrong', actual: text('#ts-speed-note') };
+    if (!text('#ts-speed-table').includes('20.1 mph')) return { ok: false, message: '20 mph should read 20.1 actual', actual: text('#ts-speed-table') };
+
+    // 2) Unit switch converts display without changing the result.
+    setVal('#ts-length-unit', 'mm');
+    if (!text('#ts-cards').includes('634.3 mm')) return { ok: false, message: 'mm display should show 634.3 mm', actual: text('#ts-cards') };
+
+    // 3) 7J ET45 -> 8J ET35 gives +22.7 mm poke and +2.7 mm inner loss.
+    if (!text('#ts-fitment').includes('+22.7 mm') || !text('#ts-fitment').includes('+2.7 mm')) {
+      return { ok: false, message: 'poke / inner clearance math wrong', actual: text('#ts-fitment') };
+    }
+    if (!text('#ts-fitment').includes('Fitment notes')) return { ok: false, message: 'poke over 20 mm should raise a fitment note', actual: text('#ts-fitment') };
+
+    setVal('#ts-speed-unit', 'kmh');
+    if (!text('#ts-speed-table').includes('30.1 km/h')) return { ok: false, message: 'km/h table wrong', actual: text('#ts-speed-table') };
+
+    // 4) Oversized tire triggers the 3% warning.
+    setVal('#ts-n-width', '235');
+    setVal('#ts-n-aspect', '75');
+    setVal('#ts-n-rim', '17');
+    if (!text('#ts-fitment').includes('over the usual 3% limit')) {
+      return { ok: false, message: 'oversized tire should warn about 3% diameter limit', actual: text('#ts-fitment') };
+    }
+
+    // 5) Copy action reports a status without throwing.
+    q('#ts-copy').click();
+    if (!text('#ts-status')) return { ok: false, message: 'copy gave no status', actual: '(empty)' };
+
+    return { ok: true };
+  },
   'break-even-roas-dropshipping-profit-calculator': async ({ document, container }) => {
     const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
     const q = (s) => container.querySelector(s);

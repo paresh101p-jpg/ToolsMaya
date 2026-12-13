@@ -5287,6 +5287,30 @@
         "100% local: nothing is uploaded."
       ],
       "needsFix": false
+    },
+    {
+      "id": 247,
+      "slug": "tire-size-wheel-fitment-calculator",
+      "name": "Tire Size & Wheel Fitment Calculator",
+      "category": "Automotive & Car",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='3.2'/><path d='M12 3v3.4M12 17.6V21M3 12h3.4M17.6 12H21M5.6 5.6l2.4 2.4M16 16l2.4 2.4M18.4 5.6L16 8M8 16l-2.4 2.4'/></svg>",
+      "description": "Compare tire sizes side by side: overall diameter, sidewall, revs per mile, speedometer error, plus wheel offset poke and inner clearance. 100% local.",
+      "status": "live",
+      "updatedAt": "2026-12-13",
+      "createdAt": "2026-12-13",
+      "rankDate": "2026-12-13",
+      "searchVolume": 90000,
+      "features": [
+        "Stock vs new tire comparison from metric sizes such as 205/55R16 and 225/45R17.",
+        "Overall diameter, sidewall height, circumference, revs per mile and revs per km.",
+        "Speedometer correction table in mph or km/h at everyday speeds.",
+        "Wheel width and offset (ET) fitment: outer poke, inner clearance loss and backspace.",
+        "Automatic fitment notes for diameter, width, rim jump and clearance risks.",
+        "Scaled side-view tire drawing and a top-view offset diagram.",
+        "Ride height change and gearing impact in inches or millimetres.",
+        "Copy summary — no upload, no sign-up, no ads."
+      ],
+      "needsFix": false
     }
   ]
 }

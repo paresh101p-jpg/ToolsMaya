@@ -42,6 +42,9 @@ ACCENTS = {
     "Real Estate & Property": "#22d3ee",
     "Home & Interior": "#a3e635",
     "Construction & Renovation": "#fb923c",
+    "Architecture & Floor Plan": "#38bdf8",
+    "Automotive & Car": "#f97316",
+    "Bike & EV Tools": "#22c55e",
     "Tools Maya": "#818cf8",
 }
 
