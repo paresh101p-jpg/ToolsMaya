@@ -1003,6 +1003,40 @@ export const TOOL_CONTENT = {
       ['Can I add my own charger power?', 'Yes. Enter a custom kW value and it is added as an extra row in the charging-time table.']
     ]
   },
+  'motorcycle-loan-emi-calculator': {
+    tagline: 'Motorcycle loan EMI calculator — down payment, insurance, road tax, on-road price and amortization, all in your browser.',
+    intro: [
+      'Buying a motorcycle on loan means more than just the ex-showroom price. Down payment, insurance and road tax push the on-road price higher, and the monthly EMI depends on the full loan amount. This calculator turns bike price, down payment, interest rate, tenure, insurance and road tax into clear numbers: monthly EMI, total interest, total payable and a month-by-month amortization schedule.',
+      'Everything runs locally in your browser — no account, no upload and no ad. It supports 15 currencies including Indian Rupee (lakhs/crores), US Dollar, Euro, Pound and Gulf currencies, and it lets you compare two bike loan offers side by side, test prepayment scenarios, and export or share your results.'
+    ],
+    features: [
+      ['EMI from on-road price', 'Enter ex-showroom price, down payment %, interest rate and tenure to get the monthly EMI, total interest and total payable.'],
+      ['Down payment, insurance and road tax', 'Insurance and road tax are added to the bike price so the loan amount reflects the true on-road cost, not just the showroom figure.'],
+      ['Amortization schedule', 'See every month broken down into EMI, interest, principal and remaining balance, with prepayment rows shown where they apply.'],
+      ['Prepayment / extra payment', 'Model a one-time prepayment at any month or recurring extra monthly payments to see interest saved and months shaved off the tenure.'],
+      ['Compare two loan offers', 'Run a second scenario side by side with a difference column so you can pick the better bike loan deal.'],
+      ['15 currencies', 'INR (lakhs/crores), USD, EUR, GBP, AUD, CAD, SGD, AED, SAR, QAR, KWD, BHD, OMR, JOD, PKR, BDT — auto-formatted per country.'],
+      ['Copy, export, share', 'Copy the result text, download the amortization schedule as CSV, copy a shareable result link — no signup, no upload, no ads.']
+    ],
+    steps: [
+      'Enter the motorcycle ex-showroom price and select your currency.',
+      'Set the down payment percentage, annual interest rate and loan tenure in years.',
+      'Add insurance % and road tax % so the on-road price and loan amount are accurate.',
+      'Press Calculate to see the monthly EMI, total interest and total payable immediately.',
+      'Review the month-by-month amortization table to understand how each payment splits between interest and principal.',
+      'Optionally add a one-time prepayment or extra monthly payment to see interest saved and tenure reduced.',
+      'Compare a second bike loan offer side by side, then copy, export CSV or share your result.'
+    ],
+    faqs: [
+      ['Is the motorcycle loan EMI calculator free?', 'Yes. There is no account, no ads and no daily limit.'],
+      ['Is my data uploaded anywhere?', 'No. Every calculation runs locally in your browser tab; nothing is sent to a server.'],
+      ['What does on-road price mean?', 'On-road price is ex-showroom price plus insurance, road tax and other charges. This calculator includes insurance and road tax in the loan amount.'],
+      ['Which currencies are supported?', '15 currencies including INR (with lakhs/crores formatting), USD, EUR, GBP, AUD, CAD, SGD, AED, SAR, QAR, KWD, BHD, OMR, JOD, PKR and BDT.'],
+      ['Can I compare two bike loan offers?', 'Yes. Use the compare panel to run a second scenario with different price, rate, tenure, down payment, insurance or road tax and see the difference.'],
+      ['Does prepayment reduce the tenure?', 'Yes. A one-time prepayment or recurring extra monthly payment lowers total interest and can shorten the loan tenure.'],
+      ['Does it work on a phone?', 'Yes. The layout stacks cleanly on small screens and Tools Maya can be installed as a web app.']
+    ]
+  },
   'personal-loan-calculator': {
     tagline: "Personal Loan Calculator — free, private, and instant browser tool by Tools Maya.",
     intro: [

@@ -5333,6 +5333,29 @@
         "Instant results, runs entirely in your browser — no upload, no sign-up, no ads."
       ],
       "needsFix": false
+    },
+    {
+      "id": 249,
+      "slug": "motorcycle-loan-emi-calculator",
+      "name": "Motorcycle Loan EMI Calculator",
+      "category": "Bike & EV Tools",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='6' cy='18' r='2'/><circle cx='18' cy='18' r='2'/><path d='M12 18h-2M6 18v-4M18 18v-4M6 14h12M14 6l2 2M6 18h16'/><path d='M9 18h2M16 14h2'/></svg>",
+      "description": "Calculate motorcycle loan monthly EMI, total interest, down payment, insurance, road tax and on-road price. Compare bike loan offers side by side with amortization schedule. 100% local, no sign-up, no ads.",
+      "status": "live",
+      "updatedAt": "2026-12-13",
+      "createdAt": "2026-12-13",
+      "rankDate": "2026-12-13",
+      "searchVolume": 80000,
+      "features": [
+        "Monthly EMI, total interest and total payable from bike on-road price, down payment, interest rate and tenure.",
+        "Down payment, insurance and road tax added to the loan amount for true on-road cost.",
+        "Amortization schedule with month-by-month principal and interest breakdown.",
+        "Prepayment / extra payment: one-time or recurring to reduce tenure and interest.",
+        "Side-by-side comparison of two bike loan offers with difference column.",
+        "Multi-currency: INR (lakhs/crores), USD, EUR, GBP, AUD, CAD, SGD, AED, SAR, QAR, KWD, BHD, OMR, JOD, PKR, BDT — 15 countries.",
+        "Copy result, export amortization CSV, shareable result link — no upload, no sign-up, no ads."
+      ],
+      "needsFix": false
     }
   ]
 }

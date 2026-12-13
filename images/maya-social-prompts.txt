@@ -187,3 +187,8 @@ DATE: 2026-12-13
 TOOL: EV Range & Charging Time Calculator (ev-range-charging-time-calculator)
 TYPE: NEW TOOL
 PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) standing beside a sleek white electric car at a modern charging station, holding a glowing tablet showing an EV range estimate with "240 miles" and charging time numbers; a green battery icon and "0% to 80% in 25 min" badge; bold clean typography at top: "CHARGE SMARTER.", tool title "EV Range & Charging Time Calculator", bullet highlights: "Range Estimate • Charging Time • Home vs Public • Cost Comparison • 100% Private", and CTA "Search: toolsmaya.com".
+
+DATE: 2026-12-13
+TOOL: Motorcycle Loan EMI Calculator (motorcycle-loan-emi-calculator)
+TYPE: NEW TOOL
+PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a professional graphite-grey choli standing in a bright bike showroom beside a matte-black motorcycle, holding a glowing tablet showing a clean EMI breakdown with monthly payment, down payment, insurance and road tax; a green "LOAN APPROVED" badge and "₹8,900/month" figure; bold clean typography at top: "RIDE SMARTER.", tool title "Motorcycle Loan EMI Calculator", bullet highlights: "Down Payment • Insurance • Road Tax • Amortization • Prepayment • 15 Currencies", and CTA "Search: toolsmaya.com".

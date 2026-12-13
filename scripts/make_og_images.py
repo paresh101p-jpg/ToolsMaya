@@ -246,32 +246,40 @@ def make_logo():
 
 
 def main():
+    force = "--force" in __import__("sys").argv
     catalog = json.loads((ROOT / "tools_catalog.json").read_text(encoding="utf-8"))
     tools = {t["slug"]: t for t in catalog["tools"] if t["status"] == "live"}
 
-    render(
-        OUT / "home.png",
-        "1000+ free tools that never upload your files",
-        "Tools Maya",
-        "100% local utilities",
-    )
-    render(
-        OUT / "blog.png",
-        "Guides for every Tools Maya utility",
-        "Tools Maya",
-        "Tools Maya blog",
-    )
+    if force or not (OUT / "home.png").exists():
+        render(
+            OUT / "home.png",
+            "1000+ free tools that never upload your files",
+            "Tools Maya",
+            "100% local utilities",
+        )
+    if force or not (OUT / "blog.png").exists():
+        render(
+            OUT / "blog.png",
+            "Guides for every Tools Maya utility",
+            "Tools Maya",
+            "Tools Maya blog",
+        )
 
     for slug, tool in tools.items():
-        render(
-            OUT / f"tool-{slug}.png",
-            tool["name"],
-            tool["category"],
-            tool["category"],
-        )
+        out_path = OUT / f"tool-{slug}.png"
+        if force or not out_path.exists():
+            render(
+                out_path,
+                tool["name"],
+                tool["category"],
+                tool["category"],
+            )
 
     for blog in sorted((ROOT / "blog").glob("*.html")):
         if blog.name == "index.html":
+            continue
+        out_path = OUT / f"{blog.stem}.png"
+        if not force and out_path.exists():
             continue
         source = blog.read_text(encoding="utf-8")
         title_match = re.search(r"<title>(.*?)</title>", source, re.S)
@@ -281,13 +289,14 @@ def main():
         # keep cards readable: drop the trailing " - ..." tail after a colon
         title = re.sub(r":\s.*$", "", title).strip() or title
         render(
-            OUT / f"{blog.stem}.png",
+            out_path,
             title,
             clean(cat_match.group(1)) if cat_match else "Tools Maya",
             "Free guide",
         )
 
-    make_logo()
+    if force or not (OUT / "logo.png").exists():
+        make_logo()
 
 
 if __name__ == "__main__":
