@@ -5356,6 +5356,27 @@
         "Copy result, export amortization CSV, shareable result link — no upload, no sign-up, no ads."
       ],
       "needsFix": false
+    },
+    {
+      "id": 250,
+      "slug": "trip-budget-expense-splitter",
+      "name": "Trip Budget & Group Expense Splitter",
+      "category": "Travel & Trip Planning",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>",
+      "description": "Split group travel expenses across friends, calculate minimum-transfer settlements (who owes whom), track trip budgets in 16 global currencies, and export CSV/JSON reports.",
+      "features": [
+        "Minimum-transfer settlement algorithm (who owes whom)",
+        "16 global currencies with automatic conversion to base currency",
+        "Live trip budget cap & percentage used tracker",
+        "One-click CSV and JSON report export with live progress",
+        "100% client-side, no sign-up, no ads"
+      ],
+      "searchVolume": "~22K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-13",
+      "createdAt": "2026-12-13",
+      "rankDate": "2026-12-13",
+      "needsFix": false
     }
   ]
 }

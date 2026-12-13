@@ -6097,6 +6097,39 @@ export const TOOL_CONTENT = {
       scenario: 'A homeowner measured a wall as 86 millimetres on a 1:100 kitchen floor plan. The converter showed the real-world length as 8.6 metres, which matched the cabinet run the fitter had quoted.',
       result: 'Because the drawing measurement was confirmed before ordering, the cabinets arrived the right length and no return or re-cut was needed.'
     }
+  },
+  'trip-budget-expense-splitter': {
+    tagline: 'Split group travel expenses across friends in 16 global currencies and see who owes whom with minimum transfers.',
+    intro: [
+      'Group trips are memorable until it is time to settle the bill. When one friend books the hotel in USD, another pays for dinner in JPY, and a third covers train tickets in EUR, tracking who owes whom in a spreadsheet quickly turns into a headache. Many popular expense-splitting apps now lock multi-currency conversion, unlimited daily entries, or CSV exports behind paid subscriptions.',
+      'The Trip Budget & Group Expense Splitter on Tools Maya runs 100% locally in your browser with zero sign-up, zero ads, and no daily limits. Add travelers, log expenses in any of 16 global currencies, track your overall trip budget cap, and instantly compute the minimum number of transfers needed to settle every balance.'
+    ],
+    features: [
+      'Minimum-transfer settlement algorithm that simplifies group debts into the fewest possible payments',
+      '16 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, THB, VND, BRL, TRY) with automatic base-currency conversion',
+      'Live trip budget cap tracker with percentage-used progress bar',
+      'One-click CSV and JSON report exports with live progress indicator',
+      '100% client-side execution — your trip expenses never leave your device'
+    ],
+    steps: [
+      'Enter your trip name, choose your base currency, and set an optional total budget cap.',
+      'Add every traveler in your group under Travelers in Group.',
+      'Log each expense with its description, amount, currency, category, and who paid.',
+      'Review the Budget & Settlement Summary to see total spend, per-person average, and exact Who Owes Whom transfers.',
+      'Export a clean CSV spreadsheet or JSON backup whenever you are ready to settle up.'
+    ],
+    faqs: [
+      ['Is the Trip Budget & Group Expense Splitter completely free?', 'Yes. Unlike freemium apps that limit daily expenses or charge for multi-currency support, Tools Maya is 100% free with no sign-up or ads.'],
+      ['Does it upload my trip or financial data to a server?', 'No. Every calculation, currency conversion, and CSV/JSON export happens locally in your browser.'],
+      ['How does the minimum-transfer settlement work?', 'It nets each traveler’s total paid against their fair share and pairs the largest debtors with the largest creditors so everyone settles in the fewest possible payments.'],
+      ['Can I log expenses in different currencies on the same trip?', 'Yes. Each expense can be logged in any of the 16 supported global currencies and is automatically converted to your chosen base currency.'],
+      ['Does it work on mobile phones?', 'Yes. The interface is responsive and the expense table scrolls smoothly on mobile screens.']
+    ],
+    caseStudy: {
+      title: 'Settling a 3-person Japan trip in 30 seconds',
+      scenario: 'Three friends traveled to Tokyo and Kyoto: Alex paid $540 for the hotel in USD, Maya paid ¥18,000 for sushi in JPY, and Sam paid $270 for Shinkansen tickets in USD.',
+      result: 'The splitter converted all expenses to USD, calculated the exact per-person share, and showed that Maya owed Alex $189.40 and Sam owed Alex $40.60 — settling the entire trip in just two transfers.'
+    }
   }
 };
 
