@@ -1,5 +1,16 @@
 {
-  "generatedAt": "2026-12-13T17:42:53.751Z",
-  "count": 0,
-  "tools": {}
+  "generatedAt": "2026-12-13T18:46:00.336Z",
+  "count": 1,
+  "tools": {
+    "body-surface-area-calculator": {
+      "name": "Body Surface Area (BSA) Calculator",
+      "category": "Health & Fitness",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "HIGH: eval() used in tools/body-surface-area-calculator.js"
+      ]
+    }
+  }
 }
