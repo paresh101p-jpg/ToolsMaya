@@ -1,0 +1,40 @@
+name: Daily Mastodon Auto-Post
+
+on:
+  schedule:
+    # Runs every day at 12:00 UTC (IST 17:30)
+    - cron: '0 12 * * *'
+  workflow_dispatch:  # manual trigger also allowed
+
+permissions:
+  contents: write
+
+jobs:
+  post-to-mastodon:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Mastodon daily auto-post (1 post)
+        run: node scripts/mastodon_post.mjs
+        env:
+          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
+          MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
+
+      - name: Commit updated state file
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add scripts/mastodon_state.json
+          git commit -m "chore: update Mastodon post state" || echo "No changes to commit"
+          git push origin master || echo "No changes to push"
