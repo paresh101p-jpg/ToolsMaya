@@ -900,6 +900,42 @@ export const TOOL_CONTENT = {
       ['Does it work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app.']
     ]
   },
+  'stair-railing-calculator': {
+    tagline: 'Stair calculator — risers, treads, run, stringer length, IRC code checks, railing take-off and a live side elevation, all in your browser.',
+    intro: [
+      'Building or inspecting a staircase starts with a few numbers: the floor-to-floor rise, a comfortable riser height, a safe tread depth and a stringer long enough to carry every step. This calculator turns those numbers into a complete stair layout in seconds, including the total run, stringer length, pitch angle and a material take-off for treads, risers and 2x12 stringers.',
+      'It also checks the layout against the most commonly cited IRC limits for residential stairs — maximum 7.75-inch risers, minimum 10-inch treads, 36-inch minimum width, 34 to 38-inch handrails, nosing limits and the 4-inch baluster sphere rule — and draws a side elevation you can copy to a contractor. Everything runs locally in your browser; nothing is uploaded.'
+    ],
+    features: [
+      ['Risers and treads', 'Enter the total rise and a target riser height, or fix the number of steps, and get uniform risers.'],
+      ['Total run and stringer', 'Run, stringer tip-to-tip length, pitch angle and slope percentage update instantly.'],
+      ['IRC code checks', 'Riser height, tread depth, stair width, handrail height, nosing and baluster spacing with pass or fail.'],
+      ['Railing take-off', 'Handrail length per side, baluster count at your chosen spacing and newel posts.'],
+      ['Material list', 'Treads, riser boards and 2x12 stringer boards with practical board lengths.'],
+      ['Live side elevation', 'A scaled drawing with rise, run and angle labels that changes as you type.'],
+      ['Inches or centimetres', 'Switch units at any time and every value converts with the labels.'],
+      ['Copy summary', 'Send the layout and code results to a contractor or inspector in one tap.'],
+      ['100% private', 'No upload, no sign-up, no ads — all math stays in your browser.']
+    ],
+    steps: [
+      'Enter the total rise from finished floor to finished floor.',
+      'Choose a target riser height, or switch to a fixed number of steps.',
+      'Set the tread depth, stair width, nosing, handrail height and baluster gap.',
+      'Read the riser count, run, stringer length and pitch angle.',
+      'Review the IRC code checks and fix anything marked with a red cross.',
+      'Use the material take-off and side elevation for your build or permit drawing.'
+    ],
+    faqs: [
+      ['Is the stair calculator free?', 'Yes. There is no account, no ads and no daily limit.'],
+      ['Is my data uploaded?', 'No. Every calculation runs locally in your browser tab.'],
+      ['What is the maximum riser height for stairs?', 'The IRC limit for most residential stairs is 7.75 inches (197 mm) with a minimum 10-inch tread. Local codes can be stricter, so confirm with your building department.'],
+      ['How long should my stair stringer be?', 'The stringer length is the diagonal from the bottom of the first riser to the top of the last: the square root of run squared plus total rise squared. This tool shows the exact cut length and adds a practical board allowance.'],
+      ['How many balusters do I need?', 'Space them so a 4-inch sphere cannot pass through. This calculator counts balusters from your run and gap, then doubles the count for both sides of the stair.'],
+      ['Does it handle L-shaped or curved stairs?', 'It calculates a straight run. For L-shaped or curved stairs, calculate each straight flight separately and add a landing.'],
+      ['Can I use centimetres?', 'Yes. Switch the units selector to centimetres and every length converts, while the code checks still use the IRC inch limits internally.'],
+      ['Does it work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app.']
+    ]
+  },
   'personal-loan-calculator': {
     tagline: "Personal Loan Calculator — free, private, and instant browser tool by Tools Maya.",
     intro: [

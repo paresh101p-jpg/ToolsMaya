@@ -5263,6 +5263,30 @@
       "createdAt": "2026-12-13",
       "rankDate": "2026-12-13",
       "needsFix": false
+    },
+    {
+      "id": 246,
+      "slug": "stair-railing-calculator",
+      "name": "Stair & Railing Calculator with Code Check",
+      "category": "Architecture & Floor Plan",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M2 21h4v-4h4v-4h4V9h4V5h4'/><path d='M6 21v-4h4v-4h4V9h4'/></svg>",
+      "description": "Calculate stair risers, treads, run, stringer length and pitch, check IRC code limits, get a railing and baluster take-off and a live side elevation. 100% local.",
+      "status": "live",
+      "updatedAt": "2026-12-13",
+      "createdAt": "2026-12-13",
+      "rankDate": "2026-12-13",
+      "searchVolume": 40000,
+      "features": [
+        "Riser and tread calculation from total rise, with target riser height or a fixed step count.",
+        "Total run, stringer length and pitch angle in inches or centimetres.",
+        "IRC-style code checks: riser height, tread depth, stair width, handrail height, nosing and baluster gap.",
+        "Railing take-off: handrail length, baluster count at your spacing, newel posts.",
+        "Material list: treads, riser boards, stringer boards and board lengths.",
+        "Live side-elevation drawing with dimensions that updates as you type.",
+        "Copy summary for contractors and inspectors.",
+        "100% local: nothing is uploaded."
+      ],
+      "needsFix": false
     }
   ]
 }
