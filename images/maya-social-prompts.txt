@@ -286,3 +286,8 @@ DATE: 2026-12-14
 TOOL: Grocery Unit Price Comparison Calculator
 TYPE: Instagram/Facebook 3:4
 PROMPT: A bright 3:4 grocery flat-lay with two differently sized pasta packs, a price tag and a small calculator on a fresh green background, soft emerald studio light, clean modern shopping editorial style, no text, smart and practical mood.
+
+DATE: 2026-12-14
+TOOL: Recipe Cost & Profit Margin Calculator (https://toolsmaya.com/?tool=recipe-cost-profit-margin-calculator)
+TYPE: 3:4 Instagram/Facebook Reel & Carousel Cover
+PROMPT: Warm editorial flat-lay photography of a sunlit artisan bakery counter with fresh chocolate chip cookies on parchment, a brass kitchen scale, measuring spoons, and a sleek tablet displaying a clean recipe cost & profit margin breakdown in USD and INR, soft morning light, shallow depth of field, 3:4 vertical composition, no text overlay.
