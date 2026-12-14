@@ -1,3 +1,7 @@
+export function mount(container) {
+  return renderBabyMilestonesCalculator(container);
+}
+
 export function renderBabyMilestonesCalculator(container) {
   container.innerHTML = `
     <div style="max-width: 900px; margin: 0 auto; padding: 20px; font-family: system-ui, -apple-system, sans-serif;">

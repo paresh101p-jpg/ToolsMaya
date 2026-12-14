@@ -1,19 +1,7 @@
 {
   "generatedAt": "2026-12-14T11:32:24.374Z",
-  "count": 2,
+  "count": 1,
   "tools": {
-    "baby-growth-percentile-calculator": {
-      "name": "Baby Growth Percentile Calculator",
-      "category": "Baby & Kids",
-      "status": "live",
-      "beta": true,
-      "reason": "4 open issue(s)",
-      "issues": [
-        "HIGH: Interaction error: Baby Growth Percentile Calculator",
-        "HIGH: Interaction error: Baby Growth Percentile Calculator",
-        "HIGH: Interaction error: Baby Growth Percentile Calculator"
-      ]
-    },
     "baby-milestones-growth-percentile-calculator": {
       "name": "Baby Milestones & Growth Percentile Calculator",
       "category": "Baby & Kids",

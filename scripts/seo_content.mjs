@@ -32,6 +32,34 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'capsule-wardrobe-outfit-combiner': {
+    tagline: 'Plan a minimalist capsule wardrobe, mix and match outfits, and see your real cost per look instantly.',
+    intro: 'A capsule wardrobe is a small, intentional set of interchangeable clothing pieces built around a neutral color palette. Instead of owning a closet full of outfits that never match, you keep a handful of tops, bottoms, layers and shoes that work together in dozens of combinations. This Capsule Wardrobe Outfit Combiner helps you design that smaller wardrobe, track what you spend, and discover mix-and-match looks in seconds.\n\nAdd items with their category, color palette and cost, choose your local currency, and the tool calculates your total spend, the number of possible outfits, and your true cost per outfit. A live efficiency score shows how close you are to the classic 20-30 item capsule, while the outfit generator pairs your tops, bottoms, layers and footwear into ready-to-wear combinations. Everything runs 100% in your browser, so your wardrobe and budget stay completely private.',
+    features: [
+      'Add wardrobe items by category, color palette, cost and global currency',
+      'Live capsule efficiency score against the classic 20-30 item target',
+      'Instant calculation of total spend, possible outfits and cost per outfit',
+      'One-click outfit generator that mixes tops, bottoms, layers and footwear',
+      'Starter capsule preset to see a balanced wardrobe in seconds',
+      '100% client-side and private with no sign-up, ads or uploads'
+    ],
+    steps: [
+      'Use the starter capsule preset or add your own clothing items with category, color and cost.',
+      'Select your currency so total spend and cost per outfit display correctly.',
+      'Watch the efficiency score, total spend and possible outfit count update live as you add items.',
+      'Click Generate Outfits to see ready-to-wear mix-and-match combinations.',
+      'Remove any item instantly with the delete button and rebalance your capsule.'
+    ],
+    faqs: [
+      { q: 'Is this capsule wardrobe planner free?', a: 'Yes, 100% free with no subscriptions, ads, sign-up or hidden paywalls.' },
+      { q: 'Does my wardrobe data get uploaded anywhere?', a: 'No. Every calculation and combination runs locally in your browser. Nothing is uploaded, stored on a server or shared.' },
+      { q: 'Which currencies are supported?', a: 'USD, EUR, GBP, INR, CAD, AUD, JPY and SGD are included, covering shoppers in the US, Europe, India, Canada, Australia, Japan and Southeast Asia.' },
+      { q: 'What is a good capsule efficiency score?', a: 'A score near 100% means you are close to the classic 20-30 item capsule size. Smaller wardrobes are still valid; the score is a guide, not a rule.' },
+      { q: 'Does the tool work on mobile?', a: 'Yes. The layout and tables are responsive, so you can plan your wardrobe on any phone or tablet.' },
+      { q: 'How is cost per outfit calculated?', a: 'Total wardrobe spend is divided by the number of unique combinations your tops, bottoms, layers and shoes can create.' }
+    ]
+  },
+
   'free-ai-resume-builder-with-ats-score-checker': {
     tagline: 'Free resume builder with a live ATS score, keyword gap analysis and optional AI rewriting on your own API key.',
     intro: [
