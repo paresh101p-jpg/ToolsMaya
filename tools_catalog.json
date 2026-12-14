@@ -5680,6 +5680,28 @@
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
       "needsFix": false
+    },
+    {
+      "id": 266,
+      "slug": "beard-growth-timeline-planner",
+      "name": "Beard Growth Timeline & Trimming Planner",
+      "category": "Men's Grooming & Style",
+      "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 4v16m-6-4h12M6 8h12\"/></svg>",
+      "description": "Estimate beard growth milestones, goal date, trimming schedule and grooming costs in your local currency. Private and free.",
+      "features": [
+        "Projected growth timeline with milestone table",
+        "Goal date and time-to-goal estimate",
+        "Trimming cycle by target style",
+        "Global currency and country support",
+        "Live 0-100% progress indicator",
+        "100% client-side with no sign-up"
+      ],
+      "searchVolume": "~40K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-14",
+      "createdAt": "2026-12-14",
+      "rankDate": "2026-12-14",
+      "needsFix": false
     }
   ]
 }

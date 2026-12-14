@@ -60,6 +60,34 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'beard-growth-timeline-planner': {
+    tagline: 'Estimate beard growth milestones, goal date, trimming schedule and grooming costs in your local currency.',
+    intro: 'Growing a beard takes patience, and most online guides give generic timelines without accounting for where you are starting from. This Beard Growth Timeline and Trimming Planner takes your current length, a realistic growth rate and your target length, then projects how many weeks or months you need and roughly when you will get there. It also lays out one-week, one-month, two-month, three-month, six-month and twelve-month checkpoints so you know what care each stage needs.\n\nBeyond the timeline, the planner suggests a trimming rhythm for your chosen goal style — stubble, short boxed, medium full or long full — and estimates your total product spend in your local currency. It supports currencies across the US, Europe, India, the Gulf, Asia and Latin America, runs entirely in your browser, and never sends your details to a server.',
+    features: [
+      'Projected time-to-goal and goal date from current beard length',
+      'Six growth checkpoints with expected length, stage and care action',
+      'Trimming cycle recommendation for stubble, short, medium or long styles',
+      'Monthly product budget and total cost in 17 world currencies',
+      'Live 0-100% progress indicator while your plan is generated',
+      '100% client-side, free and private with no sign-up'
+    ],
+    steps: [
+      'Enter your current beard length and the target length in millimetres.',
+      'Choose a growth rate, start date, goal style and your local currency.',
+      'Add an estimated monthly spend on beard oil, balm or other products.',
+      'Click Generate My Growth Plan and watch the live progress reach 100%.',
+      'Read your time to goal, goal date, trimming cycle and full milestone table.'
+    ],
+    faqs: [
+      { q: 'Is the beard growth estimate accurate?', a: 'It is a practical projection based on an average growth rate of about 12 mm per month. Genetics, age, health, diet and grooming habits all affect real results.' },
+      { q: 'Is my data uploaded anywhere?', a: 'No. Every calculation happens in your browser. Nothing is stored on a server or shared with third parties.' },
+      { q: 'Which currencies are supported?', a: 'USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SAR, SGD, CHF, CNY, BRL, RUB, IDR, TRY and VND are supported.' },
+      { q: 'How often should I trim while growing a beard?', a: 'Stubble needs a trim every 2-3 days, short styles every 1-2 weeks, medium beards every 3-4 weeks and long beards every 4-6 weeks.' },
+      { q: 'Can I use this on a phone?', a: 'Yes. The layout and milestone table are responsive and scroll horizontally on small screens.' },
+      { q: 'Does this tool cost anything?', a: 'No, it is completely free with no ads, account or hidden paywall.' }
+    ]
+  },
+
   'free-ai-resume-builder-with-ats-score-checker': {
     tagline: 'Free resume builder with a live ATS score, keyword gap analysis and optional AI rewriting on your own API key.',
     intro: [
