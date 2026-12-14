@@ -5943,6 +5943,28 @@
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
       "needsFix": false
+    },
+    {
+      "id": 278,
+      "slug": "ovulation-calculator-fertile-window",
+      "name": "Ovulation Calculator & Fertile Window",
+      "category": "Pregnancy & Parenting",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21s-7.5-4.35-10.2-8.7C.33 9.96 1.02 7.2 3.06 5.16A5.5 5.5 0 0 1 12 6.1a5.5 5.5 0 0 1 8.94-.94c2.04 2.04 2.73 4.8 1.26 7.14C19.5 16.65 12 21 12 21z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/></svg>",
+      "description": "Estimate ovulation day, fertile window, peak fertility and next period dates from your last period and cycle length. See upcoming cycles in a clear table. 100% client-side, no sign-up, no ads.",
+      "features": [
+        "Ovulation day and 6-day fertile window estimate",
+        "Peak fertility and next period prediction",
+        "Upcoming cycles table (1-6 cycles)",
+        "Adjustable cycle and period length",
+        "Copy shareable result link, local storage, offline-friendly",
+        "No API, no signup, 100% client-side and private"
+      ],
+      "searchVolume": "~200K+/mo",
+      "status": "live",
+      "updatedAt": "2026-12-14",
+      "createdAt": "2026-12-14",
+      "rankDate": "2026-12-14",
+      "needsFix": false
     }
   ]
 }

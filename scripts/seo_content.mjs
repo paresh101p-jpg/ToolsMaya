@@ -6964,6 +6964,36 @@ export const TOOL_CONTENT = {
       ['Can I use it offline?', 'Yes. Once loaded, the tool works without an internet connection.'],
       ['Do I need an API key?', 'No. There is no backend or AI involved — it is a local timer built with plain JavaScript.']
     ]
+  },
+  'ovulation-calculator-fertile-window': {
+    tagline: 'Know your fertile window without handing your cycle data to an app.',
+    intro: [
+      'When you are trying to conceive, timing matters — but most period apps want an account, push ads, or lock predictions behind a subscription. This ovulation calculator gives you a clear estimate of your ovulation day, fertile window, and next period using the dates you already know.',
+      'Enter the first day of your last period and your average cycle length. You will see your most likely ovulation day, the six-day fertile window, peak fertility dates, and a simple table for upcoming cycles. Everything runs in your browser. No sign-up, no uploads, and no tracking.'
+    ],
+    features: [
+      'Estimates ovulation day from your last period and cycle length',
+      'Shows the 6-day fertile window and peak fertility days',
+      'Predicts your next period start date',
+      'Upcoming cycles table for 1 to 6 months ahead',
+      'Adjustable cycle length (20–45 days) and period length',
+      'Copy a shareable result link, saved locally, works offline'
+    ],
+    steps: [
+      'Pick the first day of your last period (LMP) on the calendar.',
+      'Enter your average cycle length (28 days is common, but yours may differ).',
+      'Adjust period length and how many cycles you want to see.',
+      'Tap Calculate to see ovulation, fertile window, peak days, and next period.',
+      'Use Copy result link to save or share the estimate privately.'
+    ],
+    faqs: [
+      ['How does the ovulation calculator work?', 'It estimates ovulation as about 14 days before your next expected period. The fertile window covers the five days before ovulation plus ovulation day, because sperm can survive for several days.'],
+      ['Is this ovulation calculator free?', 'Yes. It is free to use with no ads, no sign-up, and no paywall.'],
+      ['Is my cycle data private?', 'Yes. Your dates stay in your browser. Nothing is uploaded to Tools Maya or any server.'],
+      ['How accurate is an ovulation estimate?', 'It is a helpful estimate based on averages. Stress, illness, travel, and hormonal changes can shift ovulation. For precise tracking, combine this with ovulation tests or guidance from a clinician.'],
+      ['Can I use it for irregular cycles?', 'You can, but treat the result as a rough guide. If your cycle length varies a lot, use your shortest and longest cycles to plan a wider fertile window and talk with a healthcare provider.'],
+      ['Does it work on my phone?', 'Yes. The calculator is mobile-friendly and works offline after the page loads.']
+    ]
   }
 };
 
