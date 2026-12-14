@@ -5546,6 +5546,29 @@
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
       "needsFix": false
+    },
+    {
+      "id": 261,
+      "slug": "pregnancy-weight-gain-tracker",
+      "name": "Pregnancy Weight Gain Tracker",
+      "category": "Pregnancy & Parenting",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5\"/><path d=\"M9 12l2 2 4-4M12 22V2\"/></svg>",
+      "description": "Track recommended pregnancy weight gain by pre-pregnancy BMI using IOM 2009 guidelines, for single or twin pregnancies, with metric / imperial units, week-by-week target weight, a weekly log saved in your browser and a live progress bar — 100% private, no sign-up.",
+      "features": [
+        "IOM 2009 total weight-gain range by pre-pregnancy BMI (underweight, normal, overweight, obese)",
+        "Singleton and twin pregnancy modes",
+        "Metric (kg/cm) and imperial (lb/inch) unit toggle with instant conversion",
+        "Week-by-week suggested weight and weekly gain rate in the 2nd–3rd trimester",
+        "Weekly weight log saved to localStorage — nothing leaves your browser",
+        "Live progress bar toward the mid-range goal",
+        "Print and reset controls, works offline"
+      ],
+      "searchVolume": "~35K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-14",
+      "createdAt": "2026-12-14",
+      "rankDate": "2026-12-14",
+      "needsFix": false
     }
   ]
 }

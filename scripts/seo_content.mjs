@@ -6395,6 +6395,44 @@ export const TOOL_CONTENT = {
         scenario: 'A 70 kg person doing 45 minutes of Vinyasa Yoga wants to know roughly how many calories they burned.',
         result: "Vinyasa MET ≈ 4: 4 × 70 kg × 0.75 h = 210 kcal. The tool shows ≈ 210 kcal total and ≈ 4.7 kcal per minute."
       }
+    },
+    'pregnancy-weight-gain-tracker': {
+      tagline: "Pregnancy Weight Gain Tracker — IOM 2009 weight-gain targets by pre-pregnancy BMI, single or twin, with metric/imperial units and a browser-based weekly log.",
+      intro: [
+        "How much weight you should gain in pregnancy depends on your starting BMI, not a single number for everyone. The U.S. Institute of Medicine (IOM) 2009 guidelines give a total range — about 28–40 lb if you start underweight, 25–35 lb at a normal weight, 15–25 lb if overweight, and 11–20 lb if obese — plus a steady weekly gain through the second and third trimesters.",
+        "Enter your pre-pregnancy weight and height, pick metric or imperial units, choose single or twin pregnancy, and see your recommended total range, weekly rate and a suggested weight at your current week. A weekly log saved in your browser (never uploaded) and a live progress bar help you stay on track — all calculated locally, with no sign-up, no ads and no data leaving your device."
+      ],
+      features: [
+        "IOM 2009 total weight-gain range by pre-pregnancy BMI: underweight, normal weight, overweight and obese.",
+        "Singleton and twin pregnancy modes, with a clinician note where IOM gives no fixed underweight-twin range.",
+        "Metric (kg / cm) and imperial (lb / inch) toggle with instant conversion on every input.",
+        "Week-by-week suggested weight: minimal gain in the first trimester, then a steady weekly rate through the second and third trimesters.",
+        "Weekly weight log saved to localStorage in your own browser — nothing is uploaded, stored or shared.",
+        "Live progress bar showing where you sit against the mid-range goal, plus print and reset controls.",
+        "100% client-side, no sign-up, no ads, works offline, and is not a substitute for medical advice."
+      ],
+      steps: [
+        'Choose your unit — Metric (kg / cm) or Imperial (lb / inch) — at the top.',
+        'Enter your pre-pregnancy weight and height.',
+        'Pick Single pregnancy or Twins, and your current pregnancy week (1–42).',
+        'Read your BMI, category, recommended total gain and weekly rate below.',
+        'Optionally enter your current weight to see the live progress bar against the mid-range goal.',
+        'Add each weigh-in to the weekly log, then print or reset anytime.'
+      ],
+      faqs: [
+        ['Is the pregnancy weight gain tracker free?', 'Yes. The calculator, BMI category, weight-gain range, weekly log, progress bar, print and offline use are all free with no account, no watermark and no daily limit.'],
+        ['Does it upload my weight or pregnancy details?', 'No. Everything runs in your browser. Your weekly log is saved to localStorage on your own device and is never sent to a Tools Maya server.'],
+        ['Which guidelines does it use?', 'The ranges follow the U.S. Institute of Medicine (IOM) 2009 recommendations for total gestational weight gain based on pre-pregnancy BMI.'],
+        ['Can I use it for a twin pregnancy?', 'Yes — choose Twins for twin-specific ranges. IOM does not publish a fixed underweight-twin range, so the tool shows a clinician note in that case.'],
+        ['Does it work on a phone?', 'Yes. The layout is responsive for small screens, and Tools Maya can be installed as a web app for one-tap access.'],
+        ['Is this medical advice?', 'No. It is a general screening aid based on population averages. Your actual target depends on your health history — confirm with your obstetrician or midwife.'],
+        ['Can I use it offline?', 'Yes. Once loaded, the tool works entirely offline in your browser.']
+      ],
+      caseStudy: {
+        title: 'Checking weight gain at 24 weeks',
+        scenario: 'A 68 kg, 165 cm person with a normal pre-pregnancy BMI is 24 weeks along and wants to know whether their gain is on track.',
+        result: 'BMI ≈ 25.0 (upper edge of normal / overweight boundary depending on rounding), normal range gain 11.5–16 kg, ≈ 0.45 kg per week after week 13. At week 24 the tool suggests roughly 68 + 2 + 0.45 × 11 ≈ 77 kg as a mid-range target, and the progress bar fills as each weekly weigh-in is logged.'
+      }
     }
   }
 };
