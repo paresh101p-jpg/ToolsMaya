@@ -53,8 +53,7 @@ for (const lang of LANGUAGES) {
     .replace(/<head>/i, `<head>\n  <base href="/" />`)
     .replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(ui.homeTitle)}</title>`)
     .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${esc(ui.homeDesc)}" />`)
-    .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${SITE}/${lang.code}/" />\n  ${buildHreflangs('')}`)
-    .replace(/<\/head>/i, `  <script>window.__TM_LANG__=${JSON.stringify(lang.code)};window.__TM_UI__=${JSON.stringify(ui)};</script>\n</head>`);
+    .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${SITE}/${lang.code}/" />\n  ${buildHreflangs('')}`);
 
   fs.writeFileSync(path.join(langDir, 'index.html'), homeHtml);
   newSitemapUrls.push({ loc: `${SITE}/${lang.code}/`, lastmod: today, image: `${SITE}/assets/og/home.png` });

@@ -84,31 +84,40 @@ const toolDescs = liveTools.map((t) => t.description || '');
 
 for (const lang of LANGUAGES) {
   const outPath = path.join('i18n', `${lang.code}.json`);
+  let existing = { lang: lang.code, ui: {}, categories: {}, tools: {} };
   if (fs.existsSync(outPath)) {
-    console.log(`Skipping ${lang.code} (already exists)`);
+    try { existing = JSON.parse(fs.readFileSync(outPath, 'utf8')); } catch {}
+  }
+  const missingCats = categories.filter((c) => !existing.categories?.[c]);
+  const missingTools = liveTools.filter((t) => !existing.tools?.[t.slug]?.name);
+  const missingStatic = staticKeys.filter((k) => !existing.ui?.[k]);
+
+  if (!missingCats.length && !missingTools.length && !missingStatic.length) {
+    console.log(`Up to date: ${lang.code}`);
     continue;
   }
-  console.log(`Translating ${lang.code} (${lang.nativeName})...`);
+
+  console.log(`Updating ${lang.code} (${lang.nativeName}): +${missingTools.length} tools, +${missingCats.length} cats...`);
   const tl = lang.code === 'zh' ? 'zh-CN' : lang.code;
   const [trStatic, trCats, trNames, trDescs] = await Promise.all([
-    translateBatch(staticVals, tl),
-    translateBatch(categories, tl),
-    translateBatch(toolNames, tl),
-    translateBatch(toolDescs, tl)
+    translateBatch(missingStatic.map((k) => STATIC_UI_KEYS[k]), tl),
+    translateBatch(missingCats, tl),
+    translateBatch(missingTools.map((t) => t.name), tl),
+    translateBatch(missingTools.map((t) => t.description || ''), tl)
   ]);
 
-  const ui = { ...(UI_STRINGS[lang.code] || {}) };
-  staticKeys.forEach((k, idx) => {
+  const ui = { ...(existing.ui || {}), ...(UI_STRINGS[lang.code] || {}) };
+  missingStatic.forEach((k, idx) => {
     ui[k] = trStatic[idx] || STATIC_UI_KEYS[k];
   });
 
-  const catMap = {};
-  categories.forEach((c, idx) => {
+  const catMap = { ...(existing.categories || {}) };
+  missingCats.forEach((c, idx) => {
     catMap[c] = trCats[idx] || c;
   });
 
-  const tools = {};
-  liveTools.forEach((t, idx) => {
+  const tools = { ...(existing.tools || {}) };
+  missingTools.forEach((t, idx) => {
     tools[t.slug] = {
       name: trNames[idx] || t.name,
       description: trDescs[idx] || t.description

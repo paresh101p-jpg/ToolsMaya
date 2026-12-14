@@ -212,11 +212,13 @@ function trCat(cat) {
 }
 
 async function init() {
-  const lang = typeof window !== 'undefined' && window.__TM_LANG__;
+  const pathLangMatch = typeof window !== 'undefined' && window.location && /^\/(es|pt|hi|fr|de|ar|ja|zh|id|ko|ru|tr|vi|it|pl)(\/|$)/.exec(window.location.pathname);
+  const docLang = typeof document !== 'undefined' && document.documentElement && document.documentElement.lang;
+  const lang = (pathLangMatch && pathLangMatch[1]) || (docLang && docLang !== 'en' ? docLang : '');
   const [res, , i18nRes] = await Promise.all([
     fetch('tools_catalog.json', { cache: 'no-store' }),
     loadToolStatus(),
-    lang ? fetch(`i18n/${encodeURIComponent(lang)}.json`, { cache: 'no-store' }).catch(() => null) : Promise.resolve(null)
+    lang ? fetch(`/i18n/${encodeURIComponent(lang)}.json`, { cache: 'no-store' }).catch(() => null) : Promise.resolve(null)
   ]);
   catalog = await res.json();
   if (i18nRes && i18nRes.ok) {
@@ -235,13 +237,30 @@ async function init() {
 
   const liveCount = catalog.tools.filter((t) => t.status === 'live').length;
   if (el('search-tool-count')) el('search-tool-count').textContent = `${liveCount} ${trUi('toolsWord', 'Tools')}`;
-  if (el('search-input')) el('search-input').placeholder = trUi('searchPlaceholder', 'Search tools (e.g. password, fraction, PDF, passport)...');
+  if (el('search-input')) {
+    const sp = trUi('searchPlaceholder', '');
+    el('search-input').placeholder = sp || (lang ? `${trUi('toolsWord', 'Tools')} (${liveCount})...` : 'Search tools (e.g. password, fraction, PDF, passport)...');
+  }
   const heroH1 = document.querySelector('.hero h1');
   if (heroH1 && trUi('siteTagline', '')) heroH1.textContent = trUi('siteTagline', heroH1.textContent);
   const heroP = document.querySelector('.hero p');
   if (heroP && trUi('privacyNote', '')) heroP.textContent = trUi('privacyNote', heroP.textContent);
-  const navAll = el('nav-all-tools');
-  if (navAll && trUi('allTools', '')) navAll.textContent = trUi('allTools', navAll.textContent);
+  if (lang) {
+    const navAll = document.querySelector('.topbar-actions a[href="/tools/"]');
+    if (navAll) navAll.textContent = trUi('allTools', navAll.textContent);
+    const navAi = el('free-ai-tools-btn');
+    if (navAi) navAi.textContent = `✨ ${trUi('freeAiTools', 'Free AI Tools')}`;
+    const navBlog = document.querySelector('.topbar-actions a[href="/blog/"]');
+    if (navBlog) navBlog.textContent = trUi('blog', navBlog.textContent);
+    const navAbout = document.querySelector('.topbar-actions a[href="about.html"]');
+    if (navAbout) navAbout.textContent = trUi('about', navAbout.textContent);
+    const navContact = document.querySelector('.topbar-actions a[href="contact.html"]');
+    if (navContact) navContact.textContent = trUi('contact', navContact.textContent);
+    const navInstall = el('install-btn');
+    if (navInstall) navInstall.textContent = trUi('installApp', navInstall.textContent);
+    const navTheme = el('theme-toggle');
+    if (navTheme) navTheme.textContent = trUi('theme', navTheme.textContent);
+  }
 
   renderCategories();
   renderGrid();
