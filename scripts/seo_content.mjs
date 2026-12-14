@@ -6934,6 +6934,36 @@ export const TOOL_CONTENT = {
       ['Which distances are supported?', 'Any distance. Quick presets include 5K, 10K, half marathon and marathon, plus a custom distance field.'],
       ['Can I adjust the Riegel exponent?', 'Yes. The default is 1.06, but you can tweak it between 0.5 and 1.5 to match your own endurance profile.']
     ]
+  },
+  'breathing-exercise-timer': {
+    tagline: 'Breathing Exercise Timer — free, private, guided breath cycles in your browser.',
+    intro: [
+      'Slow, controlled breathing is one of the fastest ways to calm your nervous system, yet most apps lock timers and sounds behind a subscription. The Breathing Exercise Timer gives you guided 4-7-8, box, equal and custom breathing patterns with a visual breath circle and audio cues — completely free.',
+      'Pick a pattern, set your cycle count and breath duration, then press start. The expanding circle shows when to inhale, hold and exhale, with a soft tone at each phase. Everything runs 100% in your browser — no uploads, no sign-up, no ads, and no API key required.'
+    ],
+    features: [
+      '4-7-8, box, equal and custom breathing patterns',
+      'Visual expanding and contracting breath circle',
+      'Audio tone cues at the start of each phase',
+      'Adjustable cycle count and seconds per unit',
+      'Copy shareable link, local storage, offline-friendly',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Choose a breathing pattern: 4-7-8, Box, Equal or Custom.',
+      'Set the number of cycles and seconds per breath unit.',
+      'Toggle sound on or off for the phase cues.',
+      'Tap Start and follow the expanding circle for inhale, hold and exhale.',
+      'Tap Copy result link to save or share your current settings.'
+    ],
+    faqs: [
+      ['What is 4-7-8 breathing?', 'Inhale for 4 seconds, hold for 7, exhale for 8. It is a relaxing breath technique often used to ease stress and help with sleep.'],
+      ['Is this breathing timer free?', 'Yes. It is 100% free with no ads, sign-up, subscriptions or hidden paywalls.'],
+      ['Does it work on mobile?', 'Yes. The layout is responsive and works on any phone or tablet.'],
+      ['Is my data private?', 'Completely. Everything runs locally in your browser. Nothing is uploaded or stored on a server.'],
+      ['Can I use it offline?', 'Yes. Once loaded, the tool works without an internet connection.'],
+      ['Do I need an API key?', 'No. There is no backend or AI involved — it is a local timer built with plain JavaScript.']
+    ]
   }
 };
 

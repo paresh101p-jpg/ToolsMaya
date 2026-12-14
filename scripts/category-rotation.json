@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "lastIndex": 38,
-  "lastCategory": "Recipe & Nutrition",
-  "totalRuns": 46,
-  "nextIndex": 39,
-  "nextCategory": "Health & Fitness",
-  "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip 'All'). Update lastIndex/lastCategory/nextIndex after each run. Statistics & Data was picked out of order on 2026-12-11, so the pointer stays at slot 15. Index pointer aligned to each category's real index on 2026-12-14.",
+  "lastIndex": 40,
+  "lastCategory": "Yoga & Meditation",
+  "totalRuns": 47,
+  "nextIndex": 41,
+  "nextCategory": "Pregnancy & Parenting",
+  "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
       "index": 1,
@@ -282,10 +282,10 @@
     },
     "Yoga & Meditation": {
       "index": 40,
-      "toolsAdded": 1,
+      "toolsAdded": 2,
       "lastPicked": "2026-12-14",
       "lastResult": "built",
-      "lastSlug": "yoga-calorie-burn-calculator"
+      "lastSlug": "breathing-exercise-timer"
     },
     "Pregnancy & Parenting": {
       "index": 41,
