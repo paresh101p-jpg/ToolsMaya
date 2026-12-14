@@ -282,7 +282,7 @@ export function mount(container) {
         </div>
       </div>
       <style>
-        .pm-wrap{position:fixed;z-index:999999;inset:0;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;}
+        .pm-wrap{position:absolute;z-index:999999;inset:0;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;}
         .pm-overlay{position:absolute;inset:0;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);}
         .pm-modal{position:relative;padding:20px;border-radius:12px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1),0 8px 10px -6px rgba(0,0,0,0.1);max-width:92vw;max-height:90vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px;}
         .pm-close{position:absolute;top:8px;right:10px;background:none;border:none;font-size:1.4rem;line-height:1;cursor:pointer;color:${c.text};opacity:0.6;padding:2px 6px;border-radius:4px;}
@@ -321,7 +321,7 @@ export function mount(container) {
 <!-- Include the CSS and JS blocks below in your page -->`;
 
     const css = `/* Popup & Modal Generator styles */
-.pm-wrap{position:fixed;z-index:999999;inset:0;display:none;align-items:center;justify-content:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;}
+.pm-wrap{position:absolute;z-index:999999;inset:0;display:none;align-items:center;justify-content:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;}
 .pm-wrap.open{display:flex;}
 .pm-overlay{position:absolute;inset:0;background:${c.overlay};backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);}
 .pm-modal{position:relative;width:${c.width}px;max-width:92vw;max-height:90vh;overflow-y:auto;background:${c.modalBg};color:${c.text};padding:20px;border-radius:12px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1),0 8px 10px -6px rgba(0,0,0,0.1);${animationCss(c.animation).replace('animation:','--ani:').replace(';',';animation:')}}
@@ -418,3 +418,4 @@ ${animationCss(c.animation).split(';').filter(Boolean).map(r=>r.trim()).join(';\
 
   updateAll();
 }
+
