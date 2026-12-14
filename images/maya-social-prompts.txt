@@ -236,3 +236,8 @@ PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm sm
 TOOL: Baby Milestones & Growth Percentile Calculator (Baby & Kids)
 TYPE: Baby growth tracker + WHO percentile + milestones
 PROMPT: 3:4 Instagram/Facebook post, modern clean parenting design, headline "Track Baby Growth (0–60m) — Free & Private", soft pastel colors (mint/teal + warm white), show cards: Weight, Length, Head Circumference percentiles + milestone checklist mockup, subtle WHO badge, bottom CTA "Use free tool → ToolsMaya.com", minimal icons, no clutter, mobile-first look, high readability.
+
+DATE: 2026-12-14
+TOOL: Capsule Wardrobe Outfit Combiner
+TYPE: Instagram/Facebook 3:4
+PROMPT: A stylish flat-lay of a minimalist capsule wardrobe arranged in a clean 3:4 grid — neutral white linen shirt, beige chinos, black tee, olive jacket, white sneakers and tan loafers on a soft warm cream background, soft studio lighting, subtle rose accent ribbon, modern editorial fashion photography, no text, high detail, vibrant yet calm composition.
