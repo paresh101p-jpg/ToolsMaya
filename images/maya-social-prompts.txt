@@ -226,3 +226,8 @@ DATE: 2026-12-14
 TOOL: Baby Growth Percentile Calculator (bug fix) + 15-language blog link fixes
 TYPE: BUG FIX
 PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, bird-vine tattoo on left chest) in a calm pediatric clinic corner with a WHO growth chart on the wall, wearing a soft sage-green choli with cream trim and matching bottoms, holding a tablet showing a baby percentile result card with color-coded bands (green average, orange low/high, red very low/very high) and a progress bar at 60th percentile; bold clean typography: "FIXED: GROWTH TRACKER NOW WORKS", sub-text "Baby Growth Percentile Calculator — WHO standards, metric/imperial, offline log, printable", and "3,500+ language blog links repaired" badge, CTA "toolsmaya.com".
+
+DATE: 2026-12-14
+TOOL: Contraction Timer (contraction-timer)
+TYPE: NEW TOOL
+PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a calm cozy maternity room with soft warm lights and a hospital bag nearby, wearing a soft lavender choli with cream bottoms, holding a glowing phone showing a contraction timer screen with a big "00:45" timer, green "5-1-1 GUIDANCE" badge, and a simple contraction history list; bold clean typography at top: "TIME EVERY CONTRACTION.", tool title "Contraction Timer — Free & Private", bullet highlights: "One-Tap Start/Stop • Duration & Frequency • 5-1-1 Guidance • Private Log • 100% Client-Side", and CTA "Search: toolsmaya.com".
