@@ -131,7 +131,7 @@ export function mount(container){
     const row = el('div'); row.className='cgpa-row'; row.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end;min-width:0;';
     const nameIn = el('input'); nameIn.type='text'; nameIn.placeholder='Course (optional)'; nameIn.value=name; nameIn.style.cssText=inputStyle;
     const crIn = el('input'); crIn.className='cgpa-credits'; crIn.type='number'; crIn.min='0'; crIn.step='0.5'; crIn.value=credits; crIn.style.cssText=inputStyle;
-    const gc = gradeControl(scale, render); gc.setValue(grade);
+    const gc = gradeControl(scale, render); if (grade !== '') gc.setValue(grade);
     const rm = el('button'); rm.type='button'; rm.textContent='✕'; rm.style.cssText='padding:9px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);cursor:pointer;font-size:0.85rem;min-width:0;';
     rm.addEventListener('click',()=>{
       const i=rows.indexOf(row); if(i>=0){rows.splice(i,1);row.remove();render();}

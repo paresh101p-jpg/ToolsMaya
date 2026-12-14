@@ -707,7 +707,7 @@ export function mount(container) {
       renderRefi(model);
       drawChart(model);
       renderTable(model);
-      setStatus(`${model.months} payments · ${fmtCur(model.totalInterest, m ? m.currency : currency)} interest`, false);
+      setStatus(`${model.months} payments · ${fmtCur(model.totalInterest, model ? model.currency : currency)} interest`, false);
     }, 0);
   };
 

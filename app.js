@@ -203,13 +203,45 @@ function injectToolJsonLd(tool, url) {
   document.head.appendChild(script);
 }
 
+let tmI18n = null;
+function trUi(key, fallback) {
+  return (tmI18n && tmI18n.ui && tmI18n.ui[key]) || (typeof window !== 'undefined' && window.__TM_UI__ && window.__TM_UI__[key]) || fallback;
+}
+function trCat(cat) {
+  return (tmI18n && tmI18n.categories && tmI18n.categories[cat]) || cat;
+}
+
 async function init() {
-  const [res] = await Promise.all([fetch('tools_catalog.json', { cache: 'no-store' }), loadToolStatus()]);
+  const lang = typeof window !== 'undefined' && window.__TM_LANG__;
+  const [res, , i18nRes] = await Promise.all([
+    fetch('tools_catalog.json', { cache: 'no-store' }),
+    loadToolStatus(),
+    lang ? fetch(`i18n/${encodeURIComponent(lang)}.json`, { cache: 'no-store' }).catch(() => null) : Promise.resolve(null)
+  ]);
   catalog = await res.json();
+  if (i18nRes && i18nRes.ok) {
+    try { tmI18n = await i18nRes.json(); } catch {}
+  }
+  if (tmI18n && tmI18n.tools) {
+    catalog.tools.forEach((t) => {
+      const tr = tmI18n.tools[t.slug];
+      if (tr) {
+        t._enName = t.name;
+        if (tr.name) t.name = tr.name;
+        if (tr.description) t.description = tr.description;
+      }
+    });
+  }
 
   const liveCount = catalog.tools.filter((t) => t.status === 'live').length;
-  if (el('search-tool-count')) el('search-tool-count').textContent = `${liveCount} Tools`;
-  if (el('search-input')) el('search-input').placeholder = 'Search tools (e.g. password, fraction, PDF, passport)...';
+  if (el('search-tool-count')) el('search-tool-count').textContent = `${liveCount} ${trUi('toolsWord', 'Tools')}`;
+  if (el('search-input')) el('search-input').placeholder = trUi('searchPlaceholder', 'Search tools (e.g. password, fraction, PDF, passport)...');
+  const heroH1 = document.querySelector('.hero h1');
+  if (heroH1 && trUi('siteTagline', '')) heroH1.textContent = trUi('siteTagline', heroH1.textContent);
+  const heroP = document.querySelector('.hero p');
+  if (heroP && trUi('privacyNote', '')) heroP.textContent = trUi('privacyNote', heroP.textContent);
+  const navAll = el('nav-all-tools');
+  if (navAll && trUi('allTools', '')) navAll.textContent = trUi('allTools', navAll.textContent);
 
   renderCategories();
   renderGrid();
@@ -471,19 +503,19 @@ function renderCategories() {
   const uniqueCats = [...new Set(catalog.tools.filter((t) => isToolVisible(t)).map((t) => t.category))];
   uniqueCats.sort((a, b) => (counts[b] || 0) - (counts[a] || 0));
 
-  addChip('All', 'All', activeCategory === 'All' && activeSort === 'popular', 'popular');
-  addChip(null, 'Latest', activeSort === 'latest', 'latest');
-  addChip(null, 'Top Trending Tools', activeSort === 'trending', 'trending');
+  addChip('All', trUi('all', 'All'), activeCategory === 'All' && activeSort === 'popular', 'popular');
+  addChip(null, trUi('latest', 'Latest'), activeSort === 'latest', 'latest');
+  addChip(null, trUi('topTrending', 'Top Trending Tools'), activeSort === 'trending', 'trending');
 
   uniqueCats.slice(0, 4).forEach((cat) => {
-    addChip(cat, cat, cat === activeCategory, 'popular');
+    addChip(cat, trCat(cat), cat === activeCategory, 'popular');
   });
 
   // "View All Categories" card view at the end of the category list.
   if (uniqueCats.length > 0) {
     const allBtn = document.createElement('button');
     allBtn.className = 'cat-tab view-all-btn';
-    allBtn.textContent = `📂 View All Categories (${uniqueCats.length})`;
+    allBtn.textContent = `📂 ${trUi('viewAllCats', 'View All Categories')} (${uniqueCats.length})`;
     allBtn.title = 'Browse every category as cards';
     allBtn.onclick = () => {
       viewCategories = true;
@@ -507,7 +539,7 @@ function createCategoryCard(cat) {
   card.style.setProperty('--cat-color-2', c2);
   card.innerHTML = `
     <div class="cc-badge">${getCatEmoji(cat)}</div>
-    <h3>${escapeHtml(cat)}</h3>
+    <h3>${escapeHtml(trCat(cat))}</h3>
     <p class="cc-count">${count} tool${count !== 1 ? 's' : ''}</p>
   `;
   card.onclick = () => {
@@ -563,9 +595,9 @@ function createToolCard(tool, issueSlugs) {
         <span class="tc-ico">${tool.icon || ''}</span>
         <span class="tc-tags">
           ${isBeta ? '<span class="tc-chip beta">Beta</span>' : ''}
-          <span class="tc-chip">${tool.category}</span>
+          <span class="tc-chip">${trCat(tool.category)}</span>
         </span>
-        <span class="tc-open" style="margin-left:auto;white-space:nowrap;">Open <span class="tc-arrow">&rarr;</span></span>
+        <span class="tc-open" style="margin-left:auto;white-space:nowrap;">${trUi('open', 'Open')} <span class="tc-arrow">&rarr;</span></span>
       </div>
       <h3>${tool.name}</h3>
       <p>${tool.description}</p>
@@ -1196,18 +1228,4 @@ if (typeof window !== 'undefined' && window.MayaShare && !window.KiloShare) {
 
 // Load shared Free AI Key Bar across all pages
 if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"]')) { const s = document.createElement('script'); s.src = '/ai-provider.js'; s.defer = true; document.head.appendChild(s); }
-
-// Apply localized UI strings on 15-language pages (/hi/, /es/, etc.)
-(function applyTMi18n() {
-  const ui = typeof window !== 'undefined' && window.__TM_UI__;
-  if (!ui) return;
-  const searchEl = document.getElementById('search-input');
-  if (searchEl && ui.searchPlaceholder) searchEl.placeholder = ui.searchPlaceholder;
-  const heroH1 = document.querySelector('.hero h1');
-  if (heroH1 && ui.siteTagline) heroH1.textContent = ui.siteTagline;
-  const heroP = document.querySelector('.hero p');
-  if (heroP && ui.privacyNote) heroP.textContent = ui.privacyNote;
-  const allBtn = document.getElementById('nav-all-tools');
-  if (allBtn && ui.allTools) allBtn.textContent = ui.allTools;
-})();
 
