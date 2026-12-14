@@ -6,7 +6,7 @@
   <description>Step-by-step guides, examples and FAQs for free privacy-first browser tools: PDF redaction, image conversion, US converters, passport photos and mortgage maths.</description>
   <language>en-US</language>
   <copyright>© 2026 Tools Maya</copyright>
-  <lastBuildDate>Sun, 13 Dec 2026 09:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 09:00:00 GMT</lastBuildDate>
   <generator>Tools Maya build_seo.mjs</generator>
   <atom:link href="https://toolsmaya.com/feed.xml" rel="self" type="application/rss+xml" />
   <image>
@@ -14,6 +14,17 @@
     <title>Tools Maya Blog</title>
     <link>https://toolsmaya.com/blog/</link>
   </image>
+  <item>
+    <title>Waist-to-Height Ratio Health Calculator Guide | Tools Maya</title>
+    <link>https://toolsmaya.com/blog/waist-to-height-ratio-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/waist-to-height-ratio-calculator</guid>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>Health &amp; Fitness</category>
+    <description>Guide: Calculate your Waist-to-Height Ratio (WHtR) — waist circumference divided by height — a simple, evidence-based screening metric for abdominal fat and.</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-waist-to-height-ratio-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-waist-to-height-ratio-calculator.png" width="1200" height="630" />
+  </item>
   <item>
     <title>Blueprint Scale Converter — Floor Plan Scale Calculator</title>
     <link>https://toolsmaya.com/blog/blueprint-scale-converter-floor-plan</link>

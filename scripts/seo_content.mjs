@@ -6320,6 +6320,44 @@ export const TOOL_CONTENT = {
         scenario: 'A lifter benched 100 kg for 5 reps and wants to pick working-set weights for the next session.',
         result: "Epley estimates a 1RM of 116.7 kg. The tool suggests working sets of 70 kg (60%), 76 kg (65%), 82 kg (70%) and 90 kg (75% of 1RM), which the lifter can load directly onto the bar."
       }
+    },
+    'waist-to-height-ratio-calculator': {
+      tagline: "Waist-to-Height Ratio Health Calculator — screen abdominal-fat risk in seconds, free and private in your browser.",
+      intro: [
+        "Waist-to-Height Ratio (WHtR) is a simple, evidence-based screening number: waist circumference divided by height. It is increasingly used as a faster, more practical signal of abdominal fat and cardiometabolic risk than BMI alone.",
+        "Enter your waist and height, pick metric or inches, and read your ratio with a color-coded risk band and your healthy target waist size — all calculated locally on your device. Nothing is uploaded, and there is no sign-up, no ads, and no daily limit."
+      ],
+      features: [
+        "Waist-to-Height Ratio (WHtR) from waist and height in the same units.",
+        "Color-coded risk band: healthy, increased risk, or higher risk, based on the widely cited 0.5 threshold.",
+        "Healthy target waist size (height × 0.5) shown right beside your result.",
+        "Metric (cm) and imperial (inches) toggle that converts your inputs automatically.",
+        "Age-aware screening notes and keep-waist-under-half-height guidance.",
+        "Shareable result link plus autosaved inputs so the page remembers where you left off.",
+        "100% client-side, no sign-up, no ads, works offline."
+      ],
+      steps: [
+        'Pick your unit — Metric (cm) or Imperial (inches) — at the top.',
+        'Measure your waist at the top of your hip bone, breathing out normally.',
+        'Enter your waist and your height (without shoes).',
+        'Read your WHtR ratio and the color-coded risk band below.',
+        'Check your healthy target waist size — aim to keep your waist under half your height.',
+        'Use the shareable link to save or send your result, then change any input to recalculate instantly.'
+      ],
+      faqs: [
+        ['What is waist-to-height ratio?', "It is your waist circumference divided by your height, using the same units for both. A WHtR under 0.5 generally signals lower abdominal-fat risk."],
+        ['Is WHtR better than BMI?', "WHtR focuses on where fat is stored (around the waist) rather than weight alone, which many health bodies consider a more useful screen for cardiometabolic risk. It complements, not replaces, BMI."],
+        ['Is this tool free?', 'Yes. The ratio, risk band, target waist, unit switching, shareable link and offline use are free with no account, no watermark and no daily limit.'],
+        ['Does it upload my measurements?', 'No. The calculator runs entirely in your browser and never sends your inputs to a Tools Maya server.'],
+        ['Can I use it on a phone?', 'Yes. The layout fits small screens, and Tools Maya can be installed as a web app for one-tap access.'],
+        ['Are the results medical advice?', 'No. This is a screening estimate, not a diagnosis. Verify any health concern with a qualified clinician.'],
+        ['What waist measurement should I use?', 'Measure at the top of your hip bone, usually level with your belly button, breathing out normally, and measure height without shoes.']
+      ],
+      caseStudy: {
+        title: 'Checking abdominal-fat risk',
+        scenario: 'A 34-year-old with a 94 cm waist and 176 cm height wants to know if their waist size is a health concern.',
+        result: "WHtR = 94 / 176 = 0.534 — the tool shows the 'increased risk' band and a healthy target waist of 88 cm, giving a clear, actionable goal to bring the ratio under 0.5."
+      }
     }
   }
 };

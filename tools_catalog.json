@@ -5502,6 +5502,29 @@
       "createdAt": "2026-12-13",
       "rankDate": "2026-12-13",
       "needsFix": false
+    },
+    {
+      "id": 259,
+      "slug": "waist-to-height-ratio-calculator",
+      "name": "Waist-to-Height Ratio Health Calculator",
+      "category": "Health & Fitness",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"11\" r=\"7\"/><path d=\"M5 11h14\"/><path d=\"M12 4v14\"/></svg>",
+      "description": "Calculate your Waist-to-Height Ratio (WHtR) — waist circumference divided by height — a simple, evidence-based screening metric for abdominal fat and cardiometabolic risk. Metric and imperial units, color-coded risk band, and your healthy target waist size — 100% private, no sign-up.",
+      "features": [
+        "Waist-to-Height Ratio (WHtR) from waist and height in the same units",
+        "Color-coded risk band: healthy / increased risk / higher risk",
+        "Healthy target waist size (height × 0.5) shown alongside your result",
+        "Metric (cm) and imperial (inches) unit toggle with instant conversion",
+        "Age-aware screening notes and keep-waist-under-half-height guidance",
+        "Shareable result link and autosaved inputs in this browser",
+        "100% client-side, no sign-up, no ads, works offline"
+      ],
+      "searchVolume": "~90K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-14",
+      "createdAt": "2026-12-14",
+      "rankDate": "2026-12-14",
+      "needsFix": false
     }
   ]
 }
