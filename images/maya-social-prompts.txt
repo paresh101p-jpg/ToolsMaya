@@ -302,3 +302,8 @@ DATE: 2026-12-14
 TOOL: Breathing Exercise Timer (https://toolsmaya.com/?tool=breathing-exercise-timer)
 TYPE: Instagram/Facebook 3:4
 PROMPT: A calm 3:4 flat-lay of a smooth river stone, a lit candle, a small singing bowl and a closed-eye silhouette on a soft mist-blue background, gentle natural studio light, subtle breath-inhale-exhale wave motifs, premium mindful wellness editorial style, no text, soothing and balanced mood.
+
+DATE: 2026-12-14
+TOOL: Ovulation Calculator & Fertile Window (https://toolsmaya.com/?tool=ovulation-calculator-fertile-window)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A soft 3:4 flat-lay of a minimalist calendar, a pink peony, a cup of herbal tea and a small heart-shaped note on a blush background, gentle morning studio light, subtle cycle and fertility window motifs, premium warm women's wellness editorial style, no text, calm and hopeful mood.
