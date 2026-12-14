@@ -221,3 +221,8 @@ DATE: 2026-12-14
 TOOL: Popup & Modal Generator (popup-modal-generator)
 TYPE: NEW TOOL
 PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a bright modern developer studio with dual monitors showing code editors and a glowing modal design panel, wearing a crisp indigo-blue choli with silver trim and cream bottoms, holding a sleek tablet that displays a clean popup modal preview with a rounded card, overlay background and two action buttons; bold clean typography at top: "BUILD POPUPS IN SECONDS.", tool title "Popup & Modal Generator — Free & Private", bullet highlights: "5 Modal Types • 7 Placements • 5 Animations • Light & Dark • Copy-Ready Code", and CTA "Search: toolsmaya.com".
+
+DATE: 2026-12-14
+TOOL: Baby Growth Percentile Calculator (bug fix) + 15-language blog link fixes
+TYPE: BUG FIX
+PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, bird-vine tattoo on left chest) in a calm pediatric clinic corner with a WHO growth chart on the wall, wearing a soft sage-green choli with cream trim and matching bottoms, holding a tablet showing a baby percentile result card with color-coded bands (green average, orange low/high, red very low/very high) and a progress bar at 60th percentile; bold clean typography: "FIXED: GROWTH TRACKER NOW WORKS", sub-text "Baby Growth Percentile Calculator — WHO standards, metric/imperial, offline log, printable", and "3,500+ language blog links repaired" badge, CTA "toolsmaya.com".
