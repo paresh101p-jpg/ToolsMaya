@@ -271,3 +271,8 @@ DATE: 2026-12-14
 TOOL: Jet Lag Recovery Planner
 TYPE: Instagram/Facebook 3:4
 PROMPT: A sleek 3:4 travel flat-lay with a small globe, airplane window view and a sleep mask on a soft indigo background, subtle sun and moon icons, gentle sky-blue studio light, clean modern travel editorial style, no text, calm and restorative mood.
+
+DATE: 2026-12-14
+TOOL: Passport Validity & Visa Expiry Checker
+TYPE: Instagram/Facebook 3:4
+PROMPT: A tidy 3:4 flat-lay of an open passport, a small calendar and a boarding pass on a clean blue background, soft indigo studio lighting, subtle checkmark and calendar motifs, premium modern travel editorial style, no text, reassuring and organized mood.
