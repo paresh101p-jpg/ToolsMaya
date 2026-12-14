@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-14T03:07:51.932Z",
-  "count": 2,
+  "generatedAt": "2026-12-14T03:18:03.314Z",
+  "count": 3,
   "tools": {
     "body-surface-area-calculator": {
       "name": "Body Surface Area (BSA) Calculator",
@@ -21,6 +21,16 @@
       "issues": [
         "CRITICAL: Tool mount threw: Waist-to-Height Ratio Health Calculator",
         "HIGH: eval() used in tools/waist-to-height-ratio-calculator.js"
+      ]
+    },
+    "yoga-calorie-burn-calculator": {
+      "name": "Yoga Calorie Burn Calculator",
+      "category": "Yoga & Meditation",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "HIGH: eval() used in tools/yoga-calorie-burn-calculator.js"
       ]
     }
   }
