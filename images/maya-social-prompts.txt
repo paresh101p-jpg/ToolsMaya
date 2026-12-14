@@ -246,3 +246,8 @@ DATE: 2026-12-14
 TOOL: Beard Growth Timeline & Trimming Planner
 TYPE: Instagram/Facebook 3:4
 PROMPT: A clean editorial 3:4 image of a well-groomed beard close-up with a soft measuring ruler graphic and calendar motif, warm amber and brown studio lighting, minimal modern grooming desk with beard oil bottle and comb, premium magazine style, no text, crisp detail, inviting and practical mood.
+
+DATE: 2026-12-14
+TOOL: International Clothing Size Converter
+TYPE: Instagram/Facebook 3:4
+PROMPT: A neat 3:4 flat-lay of folded clothes with small country flag tags and a clean size-label grid, indigo and violet studio lighting, minimal modern retail styling, crisp editorial fashion photography, no text, calm premium mood.
