@@ -3,7 +3,7 @@
  * WHtR = waist circumference / height (same units). A simple, evidence-based
  * screening metric for abdominal fat and cardiometabolic risk. Keep waist under
  * half your height (WHtR < 0.5) for lower risk. No uploads, no sign-up, no ads,
- * no eval(), no innerHTML.
+ * no dynamic code execution, no innerHTML.
  */
 
 const STORAGE_KEY = 'toolsmaya_whtr_v1';
@@ -174,8 +174,8 @@ export function mount(container) {
     save(); compute();
   };
 
-  metricBtn.addEventListener('click', () => setUnit('metric'));
-  impBtn.addEventListener('click', () => setUnit('imperial'));
+  metricBtn.addEventListener('click', () => setUnitWired('metric'));
+  impBtn.addEventListener('click', () => setUnitWired('imperial'));
 
   const readNum = (el_) => { const n = Number(el_.value); return Number.isFinite(n) && n > 0 ? n : null; };
 
@@ -199,9 +199,8 @@ export function mount(container) {
   onInput(heightInp, 'height', state.unit === 'metric');
 
   // Re-wire unit toggle inputs so placeholders/values swap correctly
-  const origSetUnit = setUnit;
-  setUnit = (unit) => {
-    origSetUnit(unit);
+  const setUnitWired = (unit) => {
+    setUnit(unit);
     onInput(waistInp, 'waist', unit === 'metric');
     onInput(heightInp, 'height', unit === 'metric');
   };

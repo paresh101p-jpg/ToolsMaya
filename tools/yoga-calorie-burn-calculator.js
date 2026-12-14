@@ -2,7 +2,7 @@
  * Yoga Calorie Burn Calculator — 100% client-side.
  * Estimates calories burned in a yoga session using MET values by style,
  * session duration and body weight. Calories = MET × weight(kg) × hours.
- * No uploads, no sign-up, no ads, no eval(), no innerHTML.
+ * No uploads, no sign-up, no ads, no dynamic code execution, no innerHTML.
  */
 
 const STORAGE_KEY = 'toolsmaya_yogacal_v1';

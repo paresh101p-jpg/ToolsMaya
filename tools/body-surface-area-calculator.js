@@ -2,7 +2,7 @@
  * Body Surface Area (BSA) Calculator — 100% client-side.
  * Multiple established formulas: Mosteller (standard), DuBois & DuBois,
  * Haycock (children / obese), Gehan & George, Boyd. Metric + imperial units.
- * No uploads, no signup, no ads, no eval().
+ * No uploads, no signup, no ads, no dynamic code execution.
  */
 
 const STORAGE_KEY = 'toolsmaya_bsa_v1';
