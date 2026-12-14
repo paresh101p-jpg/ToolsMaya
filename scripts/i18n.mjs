@@ -18,7 +18,12 @@ export const LANGUAGES = [
   { code: 'nl', name: 'Dutch', nativeName: 'Nederlands', dir: 'ltr', ogLocale: 'nl_NL' },
   { code: 'sv', name: 'Swedish', nativeName: 'Svenska', dir: 'ltr', ogLocale: 'sv_SE' },
   { code: 'da', name: 'Danish', nativeName: 'Dansk', dir: 'ltr', ogLocale: 'da_DK' },
-  { code: 'no', name: 'Norwegian', nativeName: 'Norsk', dir: 'ltr', ogLocale: 'nb_NO' }
+  { code: 'no', name: 'Norwegian', nativeName: 'Norsk', dir: 'ltr', ogLocale: 'nb_NO' },
+  { code: 'fi', name: 'Finnish', nativeName: 'Suomi', dir: 'ltr', ogLocale: 'fi_FI' },
+  { code: 'he', name: 'Hebrew', nativeName: 'עברית', dir: 'rtl', ogLocale: 'he_IL' },
+  { code: 'cs', name: 'Czech', nativeName: 'Čeština', dir: 'ltr', ogLocale: 'cs_CZ' },
+  { code: 'el', name: 'Greek', nativeName: 'Ελληνικά', dir: 'ltr', ogLocale: 'el_GR' },
+  { code: 'th', name: 'Thai', nativeName: 'ไทย', dir: 'ltr', ogLocale: 'th_TH' }
 ];
 
 export const UI_STRINGS = {
@@ -211,5 +216,55 @@ export const UI_STRINGS = {
     featuresTitle: 'Hovedfunksjoner',
     homeTitle: 'Tools Maya — Gratis og private nettverktøy',
     homeDesc: '100+ gratis nettverktøy for PDF, økonomi, bilder og utviklere som kjører lokalt i nettleseren din.'
+  },
+  fi: {
+    siteTagline: 'Ilmaiset ja yksityiset selaintyökalut',
+    openTool: 'Avaa työkalu ilmaiseksi →',
+    allTools: 'Kaikki työkalut',
+    freeBadge: '100% Ilmainen • Ei rekisteröitymistä • Yksityinen',
+    privacyNote: 'Kaikki toimii paikallisesti selaimessasi. Tiedostoja ei ladata palvelimille.',
+    featuresTitle: 'Tärkeimmät ominaisuudet',
+    homeTitle: 'Tools Maya — Ilmaiset ja yksityiset verkkotyökalut',
+    homeDesc: '100+ ilmaista verkkotyökalua PDF-, talous-, kuva- ja kehittäjätarpeisiin suoraan selaimessasi.'
+  },
+  he: {
+    siteTagline: 'כלי דפדפן חינמיים ופרטיים',
+    openTool: 'פתח כלי בחינם ←',
+    allTools: 'כל הכלים',
+    freeBadge: '100% חינם • ללא הרשמה • פרטי',
+    privacyNote: 'הכל פועל מקומית בדפדפן שלך. אף קובץ לא מועלה לשרתים.',
+    featuresTitle: 'תכונות עיקריות',
+    homeTitle: 'Tools Maya — כלים מקוונים חינמיים ופרטיים',
+    homeDesc: 'מעל 100 כלים חינמיים ל-PDF, פיננסים, תמונות ומפתחים הפועלים בדפדפן ללא העלאת קבצים.'
+  },
+  cs: {
+    siteTagline: 'Bezplatné a soukromé nástroje v prohlížeči',
+    openTool: 'Otevřít nástroj zdarma →',
+    allTools: 'Všechny nástroje',
+    freeBadge: '100% Zdarma • Bez registrace • Soukromé',
+    privacyNote: 'Vše běží lokálně ve vašem prohlížeči. Žádné soubory se nenahrávají na servery.',
+    featuresTitle: 'Hlavní funkce',
+    homeTitle: 'Tools Maya — Bezplatné a soukromé online nástroje',
+    homeDesc: '100+ bezplatných online nástrojů pro PDF, finance, obrázky a vývojáře přímo ve vašem prohlížeči.'
+  },
+  el: {
+    siteTagline: 'Δωρεάν και ιδιωτικά εργαλεία προγράμματος περιήγησης',
+    openTool: 'Άνοιγμα εργαλείου δωρεάν →',
+    allTools: 'Όλα τα εργαλεία',
+    freeBadge: '100% Δωρεάν • Χωρίς εγγραφή • Ιδιωτικό',
+    privacyNote: 'Όλα εκτελούνται τοπικά στον browser σας. Κανένα αρχείο δεν ανεβαίνει σε διακομιστές.',
+    featuresTitle: 'Κύρια χαρακτηριστικά',
+    homeTitle: 'Tools Maya — Δωρεάν και ιδιωτικά online εργαλεία',
+    homeDesc: '100+ δωρεάν online εργαλεία για PDF, οικονομικά, εικόνες και προγραμματιστές τοπικά στον browser σας.'
+  },
+  th: {
+    siteTagline: 'เครื่องมือเบราว์เซอร์ฟรีและเป็นส่วนตัว',
+    openTool: 'เปิดเครื่องมือฟรี →',
+    allTools: 'เครื่องมือทั้งหมด',
+    freeBadge: 'ฟรี 100% • ไม่ต้องสมัคร • เป็นส่วนตัว',
+    privacyNote: 'ทุกอย่างทำงานในเบราว์เซอร์ของคุณ ไม่มีการอัปโหลดไฟล์ไปยังเซิร์ฟเวอร์',
+    featuresTitle: 'คุณสมบัติหลัก',
+    homeTitle: 'Tools Maya — เครื่องมือออนไลน์ฟรีและเป็นส่วนตัว',
+    homeDesc: 'เครื่องมือออนไลน์ฟรีมากกว่า 100 รายการสำหรับ PDF การเงิน รูปภาพ และนักพัฒนาที่ทำงานในเบราว์เซอร์ของคุณ'
   }
 };
