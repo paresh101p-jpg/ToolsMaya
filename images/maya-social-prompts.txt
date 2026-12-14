@@ -261,3 +261,8 @@ DATE: 2026-12-14
 TOOL: Ring Size Converter & Measurement Guide
 TYPE: Instagram/Facebook 3:4
 PROMPT: An elegant 3:4 flat-lay of a single gold ring beside a slim measuring tape and a small ruler, on a soft blush-cream background with warm rose studio lighting, minimal luxury jewelry editorial style, crisp detail, no text, calm premium gifting mood.
+
+DATE: 2026-12-14
+TOOL: Dog Age to Human Years Calculator
+TYPE: Instagram/Facebook 3:4
+PROMPT: A cheerful 3:4 portrait of a happy golden retriever puppy beside a friendly illustrated calendar and paw prints, soft sky-blue studio background, warm natural light, clean modern pet-care editorial style, no text, joyful and trustworthy mood.
