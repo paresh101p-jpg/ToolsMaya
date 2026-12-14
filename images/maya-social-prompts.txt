@@ -251,3 +251,8 @@ DATE: 2026-12-14
 TOOL: International Clothing Size Converter
 TYPE: Instagram/Facebook 3:4
 PROMPT: A neat 3:4 flat-lay of folded clothes with small country flag tags and a clean size-label grid, indigo and violet studio lighting, minimal modern retail styling, crisp editorial fashion photography, no text, calm premium mood.
+
+DATE: 2026-12-14
+TOOL: Skincare Routine Builder & Product Expiry Tracker
+TYPE: Instagram/Facebook 3:4
+PROMPT: A serene 3:4 flat-lay of minimal skincare bottles, a small calendar card and fresh green leaves on a soft mint background, gentle emerald studio light, clean spa aesthetic, premium editorial product photography, no text, calm and trustworthy mood.
