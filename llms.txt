@@ -278,6 +278,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Jet Lag Recovery Planner](https://toolsmaya.com/?tool=jet-lag-recovery-planner): Calculate your time shift and get a day-by-day sleep and light-exposure jet lag plan using browser timezone data. Private and free.
 - [Passport Validity & Visa Expiry Checker](https://toolsmaya.com/?tool=passport-validity-visa-expiry-checker): Check passport validity against destination rules and travel dates, plus visa expiry overlap. Private, free and 100% client-side.
 - [Vacation Rental Host Earnings Calculator](https://toolsmaya.com/?tool=vacation-rental-host-earnings-calculator): Estimate Airbnb or VRBO host earnings with occupancy, platform fees, taxes, cleaning income and fixed costs in local currency.
+- [Grocery Unit Price Comparison Calculator](https://toolsmaya.com/?tool=grocery-unit-price-comparison-calculator): Compare grocery pack sizes by true price per kg, litre or item, with unit conversion and best-value highlighting. Private and free.
 
 ## Guides
 
@@ -287,6 +288,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Capsule Wardrobe Outfit Combiner: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/capsule-wardrobe-outfit-combiner): Guide: Build a minimalist capsule wardrobe, mix and match items, track efficiency scores, and plan outfits with global currency support. Free, private and.
 - [Contraction Timer: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/contraction-timer): Guide: Time labor contractions with one tap. Track duration and frequency automatically, see 5-1-1 hospital guidance, keep a private history log saved in.
 - [Dog Age to Human Years Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/dog-age-human-years-calculator): Guide: Convert dog years to human years with size and breed presets, life stage, senior threshold and a year-by-year table. Private and free.
+- [Grocery Unit Price Comparison Calculator Guide | Tools Maya](https://toolsmaya.com/blog/grocery-unit-price-comparison-calculator): Guide: Compare grocery pack sizes by true price per kg, litre or item, with unit conversion and best-value highlighting. Private and free. Free, private and.
 - [International Clothing Size Converter Guide | Tools Maya](https://toolsmaya.com/blog/international-clothing-size-converter): Guide: Convert clothing sizes across US, UK, EU, Italy, Japan, Korea, India, Brazil and Russia, plus measurement-based size finder. Free, private and instant.
 - [Jet Lag Recovery Planner: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/jet-lag-recovery-planner): Guide: Calculate your time shift and get a day-by-day sleep and light-exposure jet lag plan using browser timezone data. Private and free. Free, private and.
 - [Passport Validity & Visa Expiry Checker Guide | Tools Maya](https://toolsmaya.com/blog/passport-validity-visa-expiry-checker): Guide: Check passport validity against destination rules and travel dates, plus visa expiry overlap. Private, free and 100% client-side. Free, private and.

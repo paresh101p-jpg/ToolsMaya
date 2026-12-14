@@ -284,6 +284,34 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'grocery-unit-price-comparison-calculator': {
+    tagline: 'Compare grocery pack sizes by true price per kilogram, litre or item and find the best value instantly.',
+    intro: 'A bigger pack is not always cheaper. Supermarket shelves make comparison hard by mixing grams, kilograms, ounces, millilitres and litres. This calculator normalizes every item to a single base — cost per kilogram, per litre or per item — so you can see which pack actually gives you more for your money. Add as many products as you like, in any supported unit, and the best value in each measurement type is highlighted automatically.\n\nPrices and quantities stay in your browser, and you can switch between ten currencies to plan a shop at home or abroad. A live progress indicator confirms each comparison, and the results table shows pack size, price and unit price side by side. It is completely free, private and works on any phone or desktop.',
+    features: [
+      'Compare unlimited grocery items side by side',
+      'Supports g, kg, oz, lb, ml, L, fl oz and single items',
+      'Best-value badge for each measurement type',
+      'Ten global currencies with automatic price formatting',
+      'Live 0-100% progress indicator during comparison',
+      '100% client-side with no sign-up or upload'
+    ],
+    steps: [
+      'Add a product name, its shelf price, the pack quantity and the unit.',
+      'Repeat for every pack size or brand you want to compare.',
+      'Choose your currency from the settings panel.',
+      'Click Compare Prices and watch the live progress reach 100%.',
+      'Read the unit price for each item and pick the one marked Best value.'
+    ],
+    faqs: [
+      { q: 'What is a unit price?', a: 'It is the cost of one standard unit — one kilogram, one litre or one item — calculated from the pack price and size. It makes different pack sizes directly comparable.' },
+      { q: 'Which units are supported?', a: 'Grams, kilograms, ounces and pounds for mass; millilitres, litres and fluid ounces for volume; and "each" for counted items.' },
+      { q: 'Can I compare mass and volume items together?', a: 'The table shows all items, but the best-value badge is awarded within each measurement type so you never compare unlike things.' },
+      { q: 'Is my shopping list uploaded?', a: 'No. All calculations happen in your browser and nothing is stored or shared.' },
+      { q: 'Does it work offline?', a: 'Yes, once the page is loaded no network connection is needed.' },
+      { q: 'Is it free?', a: 'Yes, 100% free with no ads, sign-up or paywall.' }
+    ]
+  },
+
   'free-ai-resume-builder-with-ats-score-checker': {
     tagline: 'Free resume builder with a live ATS score, keyword gap analysis and optional AI rewriting on your own API key.',
     intro: [

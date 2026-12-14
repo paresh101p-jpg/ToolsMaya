@@ -5856,6 +5856,28 @@
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
       "needsFix": false
+    },
+    {
+      "id": 274,
+      "slug": "grocery-unit-price-comparison-calculator",
+      "name": "Grocery Unit Price Comparison Calculator",
+      "category": "Food & Cooking",
+      "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3 3h2l2 12h10l2-8H7\"/><circle cx=\"9\" cy=\"20\" r=\"1\"/><circle cx=\"18\" cy=\"20\" r=\"1\"/></svg>",
+      "description": "Compare grocery pack sizes by true price per kg, litre or item, with unit conversion and best-value highlighting. Private and free.",
+      "features": [
+        "Compare unlimited items side by side",
+        "Normalizes g, kg, oz, lb, ml, L and fl oz",
+        "Best value highlighted per measurement type",
+        "Ten global currencies",
+        "Live 0-100% progress indicator",
+        "100% client-side with no sign-up"
+      ],
+      "searchVolume": "~55K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-14",
+      "createdAt": "2026-12-14",
+      "rankDate": "2026-12-14",
+      "needsFix": false
     }
   ]
 }
