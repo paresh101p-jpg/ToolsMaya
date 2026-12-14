@@ -206,3 +206,8 @@ DATE: 2026-12-14
 TOOL: Yoga Calorie Burn Calculator (yoga-calorie-burn-calculator)
 TYPE: NEW TOOL
 PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a bright yoga studio with soft wooden floors and hanging plants, wearing a terracotta choli and cream leggings, holding a glowing tablet showing a calorie burn result with a green "210 KCAL" badge and a rolled yoga mat beside her; bold clean typography at top: "FLOW, BURN, BALANCE.", tool title "Yoga Calorie Burn Calculator", bullet highlights: "Style × MET • Duration • Weight • Per-Minute Rate • 100% Private", and CTA "Search: toolsmaya.com".
+
+DATE: 2026-12-14
+TOOL: Pregnancy Weight Gain Tracker (pregnancy-weight-gain-tracker)
+TYPE: NEW TOOL
+PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a calm pastel maternity studio with soft flowing drapes and a hanging plant, wearing a soft sage-green choli with cream bottoms, holding a glowing tablet showing a clean pregnancy weight-gain tracker result with a green "ON TRACK" badge and a week-by-week progress bar; bold clean typography at top: "GAIN RIGHT, FEEL STRONG.", tool title "Pregnancy Weight Gain Tracker", bullet highlights: "IOM 2009 BMI Ranges • Single or Twin • Metric & Imperial • Weekly Log • 100% Private", and CTA "Search: toolsmaya.com".
