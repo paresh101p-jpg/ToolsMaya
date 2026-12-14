@@ -5724,6 +5724,28 @@
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
       "needsFix": false
+    },
+    {
+      "id": 268,
+      "slug": "skincare-routine-expiry-tracker",
+      "name": "Skincare Routine Builder & Product Expiry Tracker",
+      "category": "Beauty & Skincare",
+      "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 3c3 4 5 6 5 10a5 5 0 01-10 0c0-4 2-6 5-10z\"/></svg>",
+      "description": "Build a personalized AM/PM skincare routine and track opened product expiry dates from the PAO symbol. Private and free.",
+      "features": [
+        "AM and PM routine builder by skin type",
+        "Concern-based product step suggestions",
+        "PAO product expiry tracker",
+        "Fresh, use soon and expired status labels",
+        "Live 0-100% progress indicator",
+        "100% client-side with no sign-up"
+      ],
+      "searchVolume": "~32K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-14",
+      "createdAt": "2026-12-14",
+      "rankDate": "2026-12-14",
+      "needsFix": false
     }
   ]
 }

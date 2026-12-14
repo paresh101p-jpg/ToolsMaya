@@ -116,6 +116,34 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'skincare-routine-expiry-tracker': {
+    tagline: 'Build a personalized AM/PM skincare routine and track opened product expiry dates from the PAO symbol.',
+    intro: 'A good skincare routine does not need a shelf full of products — it needs the right steps in the right order. This builder creates a simple morning and evening plan based on your skin type and main concerns, from gentle cleansing to treatment, moisturizer and daily SPF. You can see exactly how many steps belong in each routine and why they are there.\n\nThe built-in expiry tracker solves another common problem: knowing when an opened serum or moisturizer has passed its PAO (Period After Opening) date. Add a product, its opening date and the PAO months printed on the pack, and the tool calculates the expiry date and shows Fresh, Use soon or Expired status. Everything runs in your browser, so your skin details and product list stay completely private.',
+    features: [
+      'Morning and evening routine steps tailored to five skin types',
+      'Concern-based additions for acne, aging, dark spots, dryness, redness and texture',
+      'Product expiry tracker using 3M, 6M, 12M and 24M PAO periods',
+      'Fresh, Use soon and Expired status labels with days remaining',
+      'Live 0-100% progress indicator while generating a routine',
+      '100% client-side, free and private'
+    ],
+    steps: [
+      'Select your skin type and tick your main skin concerns.',
+      'Click Build My Routine and watch the live progress reach 100%.',
+      'Follow the numbered morning and evening step lists in order.',
+      'Add an opened product with its name, opening date and PAO months.',
+      'Check the expiry tracker regularly and replace products marked Use soon or Expired.'
+    ],
+    faqs: [
+      { q: 'Is this skincare advice medical?', a: 'No. It is a general educational guide based on common skincare routines. Consult a dermatologist for persistent or serious skin conditions.' },
+      { q: 'What does PAO mean?', a: 'PAO stands for Period After Opening. The 6M symbol, for example, means the product should be used within six months after you first open it.' },
+      { q: 'Does the tool store my product list?', a: 'No. Everything is calculated in your browser during the session and nothing is uploaded or shared.' },
+      { q: 'Can I use it on a phone?', a: 'Yes. The layout stacks on small screens and the product table scrolls horizontally.' },
+      { q: 'How often should I change my routine?', a: 'Give a new routine at least four weeks unless irritation occurs, then adjust based on how your skin responds.' },
+      { q: 'Is it free?', a: 'Yes, 100% free with no ads, account or paywall.' }
+    ]
+  },
+
   'free-ai-resume-builder-with-ats-score-checker': {
     tagline: 'Free resume builder with a live ATS score, keyword gap analysis and optional AI rewriting on your own API key.',
     intro: [
