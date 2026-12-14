@@ -54,9 +54,11 @@
       "evidence": "No \"x-frame-options\" header (frame protection).",
       "fix": "Add the x-frame-options header to hosting.headers.",
       "id": "e0e422e24118",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-14T06:28:48.143Z",
-      "lastSeenAt": "2026-12-14T17:37:07.211Z"
+      "lastSeenAt": "2026-12-14T17:37:07.211Z",
+      "fixedAt": "2026-12-14T17:00:00.000Z",
+      "resolution": "not-applied — firebase.json CSP already carries frame-ancestors ('self' + Chrome Extension ID) which is the modern clickjacking protection and permits the extension sidebar. Adding X-Frame-Options (DENY/SAMEORIGIN) would break the chrome-extension:// iframe, violating the project rule to never modify/restrict frame-ancestors in firebase.json."
     },
     {
       "type": "website",

@@ -5899,6 +5899,28 @@
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
       "needsFix": false
+    },
+    {
+      "id": 276,
+      "slug": "race-pace-finish-time-predictor",
+      "name": "Race Pace & Finish Time Predictor",
+      "category": "Health & Fitness",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2L2 7l10 5 10-5-10-5z\"/><path d=\"M2 17l10 5 10-5\"/><path d=\"M2 12l10 5 10-5\"/></svg>",
+      "description": "Predict your race finish time and average pace using Peter Riegel's formula. Enter any known distance & time, then see the projected time, pace per km/mile and kilometre/mile splits for 5K, 10K, half marathon, marathon or any custom distance. 100% client-side, no sign-up, no ads.",
+      "features": [
+        "Riegel formula: T₂ = T₁ × (D₂ ÷ D₁)¹·⁰⁶",
+        "Metric (km) and imperial (miles) unit toggle",
+        "Predicts finish time, average pace and per-km/per-mile splits",
+        "Quick presets: 5K, 10K, half marathon, marathon",
+        "Adjustable Riegel exponent (default 1.06)",
+        "Copy result link, local storage, offline-friendly"
+      ],
+      "searchVolume": "~135K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-14",
+      "createdAt": "2026-12-14",
+      "rankDate": "2026-12-14",
+      "needsFix": false
     }
   ]
 }

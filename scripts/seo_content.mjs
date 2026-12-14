@@ -6903,6 +6903,37 @@ export const TOOL_CONTENT = {
         result: "The generator produces copy-ready HTML, CSS and JavaScript for a bottom-anchored dark cookie banner with fade animation. The owner copies the three code blocks, pastes them into the site template, and the banner is live within minutes — no developer needed."
       }
     }
+  },
+
+  'race-pace-finish-time-predictor': {
+    tagline: 'Race Pace & Finish Time Predictor — free, private, and instant browser tool by Tools Maya.',
+    intro: [
+      'Every runner has asked the same question: "If I can run 5 km in 25 minutes, what time can I expect for a 10 km or a marathon?" The Race Pace & Finish Time Predictor answers that using Peter Riegel’s proven formula, T₂ = T₁ × (D₂ ÷ D₁)¹·⁰⁶, which scales a known time to any target distance.',
+      'Enter any known distance and time, pick your target distance, and the tool instantly predicts your finish time, average pace per kilometre or mile, and kilometre/mile split times. Quick presets cover 5K, 10K, half marathon and marathon. Everything runs 100% in your browser — no uploads, no sign-up, no ads, and no API key required.'
+    ],
+    features: [
+      'Riegel formula: T₂ = T₁ × (D₂ ÷ D₁)¹·⁰⁶ for accurate time scaling',
+      'Metric (km) and imperial (miles) unit toggle',
+      'Predicts finish time, average pace and per-km / per-mile splits',
+      'Quick presets: 5K, 10K, half marathon (21.1 km), marathon (42.195 km)',
+      'Adjustable Riegel exponent (default 1.06, tweakable from 0.5 to 1.5)',
+      'Copy result link, local storage, offline-friendly, 100% private'
+    ],
+    steps: [
+      'Choose Metric (km) or Imperial (miles) as your unit.',
+      'Enter a known distance you have already run and the time it took (hours, minutes, seconds).',
+      'Enter your target race distance (or pick a quick preset).',
+      'Read the predicted finish time, average pace and kilometre/mile splits instantly.',
+      'Tap Copy result link to save or share your prediction with the inputs included.'
+    ],
+    faqs: [
+      ['What is the Riegel formula?', 'T₂ = T₁ × (D₂ ÷ D₁)¹·⁰⁶. It predicts the time for a new distance based on a known time and distance, using an exponent of 1.06 that accounts for fatigue over longer distances.'],
+      ['Is this race pace predictor free?', 'Yes. It is 100% free with no ads, sign-up, subscriptions or hidden paywalls.'],
+      ['Does it work on mobile?', 'Yes. The layout is responsive and works on any phone or tablet.'],
+      ['Is my data private?', 'Completely. All calculations run locally in your browser. Nothing is uploaded or stored on a server.'],
+      ['Which distances are supported?', 'Any distance. Quick presets include 5K, 10K, half marathon and marathon, plus a custom distance field.'],
+      ['Can I adjust the Riegel exponent?', 'Yes. The default is 1.06, but you can tweak it between 0.5 and 1.5 to match your own endurance profile.']
+    ]
   }
 };
 
