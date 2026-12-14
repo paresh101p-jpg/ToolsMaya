@@ -228,6 +228,34 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'passport-validity-visa-expiry-checker': {
+    tagline: 'Check passport validity against destination rules and travel dates, plus visa expiry overlap, right in your browser.',
+    intro: 'Many countries require your passport to stay valid for six months — sometimes three — after your planned return date. Getting this wrong can mean being denied boarding, even if your passport is valid on the day you fly. This checker compares your passport expiry date with your trip dates and the common validity rule for 15 destinations, then tells you clearly whether your documents look good or need attention.\n\nYou can also add a visa or residence permit expiry date to confirm it covers the whole trip. The tool shows how many days remain on your passport, the exact date you need to be valid until, and individual pass or warning messages for every check. All dates stay in your browser — nothing is uploaded. Requirements change, so always confirm with the destination\'s embassy or your airline before booking.',
+    features: [
+      '15 destination presets including the Schengen 3-month and general 6-month rules',
+      'Passport days remaining and expiry-date summary',
+      'Trip-date overlap checks for passport and visa',
+      'Clear pass or attention-needed messages for every rule',
+      'Live 0-100% progress indicator while checking',
+      '100% client-side, free and private'
+    ],
+    steps: [
+      'Select your destination from the preset list.',
+      'Enter your trip start and return dates.',
+      'Add your passport issue and expiry dates, and an optional visa expiry date.',
+      'Click Check My Documents and watch the live progress reach 100%.',
+      'Read the overall status and the detailed pass or warning messages.'
+    ],
+    faqs: [
+      { q: 'What is the six-month passport rule?', a: 'Many countries require your passport to remain valid for at least six months beyond your planned return date. Some, like the Schengen Area, commonly use three months.' },
+      { q: 'What does this checker verify?', a: 'It checks that your passport is currently valid, covers the whole trip, meets the selected destination\'s extra-months rule, and that an optional visa covers the trip dates.' },
+      { q: 'Is this legal or travel advice?', a: 'No. It is a planning aid based on common rules. Always verify current requirements with the destination\'s embassy or your airline.' },
+      { q: 'Does it store my passport details?', a: 'No. All dates are processed in your browser and never uploaded or saved.' },
+      { q: 'Does it work on mobile?', a: 'Yes. The layout stacks on small screens and every result stays readable.' },
+      { q: 'Is it free?', a: 'Yes, 100% free with no ads, sign-up or paywall.' }
+    ]
+  },
+
   'free-ai-resume-builder-with-ats-score-checker': {
     tagline: 'Free resume builder with a live ATS score, keyword gap analysis and optional AI rewriting on your own API key.',
     intro: [

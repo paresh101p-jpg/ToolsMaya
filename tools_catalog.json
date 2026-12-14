@@ -5812,6 +5812,28 @@
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
       "needsFix": false
+    },
+    {
+      "id": 272,
+      "slug": "passport-validity-visa-expiry-checker",
+      "name": "Passport Validity & Visa Expiry Checker",
+      "category": "Visa & Immigration",
+      "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/><path d=\"M8 17h8\"/></svg>",
+      "description": "Check passport validity against destination rules and travel dates, plus visa expiry overlap. Private, free and 100% client-side.",
+      "features": [
+        "15 destination validity-rule presets",
+        "Passport expiry and days-remaining calculation",
+        "6-month and 3-month rule checks",
+        "Visa expiry overlap warning",
+        "Clear pass or attention-needed results",
+        "100% client-side with no sign-up"
+      ],
+      "searchVolume": "~25K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-14",
+      "createdAt": "2026-12-14",
+      "rankDate": "2026-12-14",
+      "needsFix": false
     }
   ]
 }
