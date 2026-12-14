@@ -129,7 +129,7 @@ export function mount(container) {
       <section style="${cardStyle};">
         <h3 style="margin:0 0 10px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
           <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/><path d="M12 22V2"/></svg>
-          Child &amp; measurement details
+          Child & measurement details
         </h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;min-width:0;">
           <div>
@@ -280,7 +280,7 @@ export function mount(container) {
 
     ageReadout.textContent = age
       ? `${age.y}y ${age.m}m ${age.d}d  (≈ ${age.totalMonths.toFixed(1)} months)`
-      : 'Enter birth &amp; measurement date';
+      : 'Enter birth & measurement date';
 
     const results = {};
     const inRange = age && age.totalMonths >= 0 && age.totalMonths <= 24;
