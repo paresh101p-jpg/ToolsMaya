@@ -266,3 +266,8 @@ DATE: 2026-12-14
 TOOL: Dog Age to Human Years Calculator
 TYPE: Instagram/Facebook 3:4
 PROMPT: A cheerful 3:4 portrait of a happy golden retriever puppy beside a friendly illustrated calendar and paw prints, soft sky-blue studio background, warm natural light, clean modern pet-care editorial style, no text, joyful and trustworthy mood.
+
+DATE: 2026-12-14
+TOOL: Jet Lag Recovery Planner
+TYPE: Instagram/Facebook 3:4
+PROMPT: A sleek 3:4 travel flat-lay with a small globe, airplane window view and a sleep mask on a soft indigo background, subtle sun and moon icons, gentle sky-blue studio light, clean modern travel editorial style, no text, calm and restorative mood.
