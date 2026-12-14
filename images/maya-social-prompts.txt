@@ -211,3 +211,8 @@ DATE: 2026-12-14
 TOOL: Pregnancy Weight Gain Tracker (pregnancy-weight-gain-tracker)
 TYPE: NEW TOOL
 PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a calm pastel maternity studio with soft flowing drapes and a hanging plant, wearing a soft sage-green choli with cream bottoms, holding a glowing tablet showing a clean pregnancy weight-gain tracker result with a green "ON TRACK" badge and a week-by-week progress bar; bold clean typography at top: "GAIN RIGHT, FEEL STRONG.", tool title "Pregnancy Weight Gain Tracker", bullet highlights: "IOM 2009 BMI Ranges • Single or Twin • Metric & Imperial • Weekly Log • 100% Private", and CTA "Search: toolsmaya.com".
+
+DATE: 2026-12-14
+TOOL: Baby Growth Percentile Calculator (baby-growth-percentile-calculator)
+TYPE: NEW TOOL
+PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a soft pastel baby studio with gentle mobiles hanging above and a soft rug on the floor, wearing a soft pastel-pink choli with cream bottoms, holding a glowing tablet showing a clean baby growth percentile chart with a green "ON TRACK" badge and a progress bar from 0-100th percentile; bold clean typography at top: "IS MY BABY GROWING RIGHT?", tool title "Baby Growth Percentile Calculator — WHO Standards", bullet highlights: "0–24 Months • Weight & Length • Head Circumference • BMI • Metric & Imperial • 100% Private", and CTA "Search: toolsmaya.com".
