@@ -6433,6 +6433,43 @@ export const TOOL_CONTENT = {
         scenario: 'A 68 kg, 165 cm person with a normal pre-pregnancy BMI is 24 weeks along and wants to know whether their gain is on track.',
         result: 'BMI ≈ 25.0 (upper edge of normal / overweight boundary depending on rounding), normal range gain 11.5–16 kg, ≈ 0.45 kg per week after week 13. At week 24 the tool suggests roughly 68 + 2 + 0.45 × 11 ≈ 77 kg as a mid-range target, and the progress bar fills as each weekly weigh-in is logged.'
       }
+    },
+    'baby-growth-percentile-calculator': {
+      tagline: "Baby Growth Percentile Calculator — WHO Child Growth Standards (0–24 months) percentiles and z-scores for weight, length, head circumference and BMI, computed locally in your browser.",
+      intro: [
+        "A baby's growth is best understood by comparing measurements to a reference population, not to a single number. The World Health Organization (WHO) Child Growth Standards describe how healthy children grow from birth to 24 months, broken down by sex and age in completed months.",
+        "Enter your child's sex, birth date and measurement date, then add weight, length or height and head circumference. The tool uses the WHO LMS method to work out weight-for-age, length-for-age, head-circumference-for-age, weight-for-length and BMI-for-age percentiles and z-scores — all calculated in your browser, with nothing uploaded and no sign-up required."
+      ],
+      features: [
+        ["WHO Child Growth Standards (0–24 months)", "Percentiles and z-scores using the WHO LMS reference curves, matched by age and sex."],
+        ["Five growth indicators", "Weight-for-age, length/height-for-age, head-circumference-for-age, weight-for-length and BMI-for-age."],
+        ["Metric and imperial units", "kg/cm and lb/inch toggle with instant conversion on every input."],
+        ["Live percentile bands", "Color-coded results and a 0–100th percentile progress bar for every measurement."],
+        ["Saved growth log", "Save measurements to your own browser (localStorage) and track growth over time — nothing leaves your device."],
+        ["Print and offline", "Printable record and reset controls; the tool works offline once loaded."]
+      ],
+      steps: [
+        'Choose Metric (kg, cm) or Imperial (lb, in) units at the top.',
+        "Enter the child's sex, date of birth and the date the measurements were taken.",
+        'Enter weight, length or height, and head circumference.',
+        'Read the percentile, z-score and color-coded band for each indicator below.',
+        'Save the measurement to your browser log to track growth across visits.',
+        'Print the record or share it with your pediatrician.'
+      ],
+      faqs: [
+        ['Is the baby growth percentile calculator free?', 'Yes. The calculator, percentiles, unit switching, growth log, print and offline use are free with no account, no watermark and no daily limit.'],
+        ['Does it upload my child\u2019s measurements?', 'No. Everything runs in your browser. The saved growth log stays in localStorage on your own device and is never sent to a Tools Maya server.'],
+        ['Which standards does it use?', 'The World Health Organization (WHO) Child Growth Standards for children from birth to 24 months, using the LMS method.'],
+        ['Can I use it for a child older than 2 years?', 'The WHO reference curves in this tool cover 0–24 months. Results beyond that range are extrapolated and less reliable — consult a pediatrician.'],
+        ['What does a percentile mean?', 'The 60th percentile means 60% of children the same age and sex measure less. Percentiles track growth patterns; a single measurement is not a diagnosis.'],
+        ['Does it work on a phone and offline?', 'Yes. The layout fits small screens, Tools Maya can be installed as a web app, and the tool works offline once loaded.'],
+        ['Is this medical advice?', 'No. It is a screening reference based on population averages. Always discuss your child\u2019s growth with a pediatrician or health worker.']
+      ],
+      caseStudy: {
+        title: "Checking a 6-month-old\u2019s growth",
+        scenario: 'A baby boy born on 1 January is measured on 1 July (about 6 months old): he weighs 7.9 kg, is 67.6 cm long and has a 43.0 cm head circumference.',
+        result: "The tool plots him at about the 50th percentile for weight and length and roughly the 53rd for head circumference — right on the WHO median — and shows z-scores near 0, so his growth is tracking the reference average."
+      }
     }
   }
 };

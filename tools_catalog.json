@@ -5569,6 +5569,29 @@
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
       "needsFix": false
+    },
+    {
+      "id": 262,
+      "slug": "baby-growth-percentile-calculator",
+      "name": "Baby Growth Percentile Calculator",
+      "category": "Baby & Kids",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3L1 9l2 2v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9l2-2zM9 19H4l2-3 2 3M15 19h5l2-3-2-3\"/></svg>",
+      "description": "Track a baby's growth against the WHO Child Growth Standards (0–24 months). Computes weight-for-age, length/height-for-age, weight-for-length, head-circumference-for-age and BMI-for-age percentiles and z-scores locally in your browser, with metric/imperial units, a saved growth log and a printable record.",
+      "features": [
+        "WHO Child Growth Standards (0–24 months) percentiles and z-scores using the LMS method",
+        "Weight-for-age, length/height-for-age, head-circumference-for-age, BMI-for-age and weight-for-length",
+        "Metric (kg/cm) and imperial (lb/inch) toggle with instant conversion",
+        "Age from birth and measurement dates, shown in years/months/days",
+        "Color-coded percentile bands and live progress bars for every result",
+        "Growth log saved to your browser — nothing is uploaded or stored on a server",
+        "Printable record and reset controls, works offline"
+      ],
+      "searchVolume": "~25K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-14",
+      "createdAt": "2026-12-14",
+      "rankDate": "2026-12-14",
+      "needsFix": false
     }
   ]
 }

@@ -45,6 +45,7 @@ ACCENTS = {
     "Architecture & Floor Plan": "#38bdf8",
     "Automotive & Car": "#f97316",
     "Bike & EV Tools": "#22c55e",
+    "Baby & Kids": "#f472b6",
     "Tools Maya": "#818cf8",
 }
 
