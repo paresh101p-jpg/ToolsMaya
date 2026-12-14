@@ -243,7 +243,7 @@ export function mount(container) {
     setLabel('#bg-w-label', 'Weight', 'Weight (lb)');
     setLabel('#bg-l-label', 'Length / height', 'Length / height (in)');
     setLabel('#bg-h-label', 'Head circumference', 'Head circumference (in)');
-    runAll();
+    renderResults();
   }
   q('#unit-metric').addEventListener('change', refreshUnits);
   q('#unit-imperial').addEventListener('change', refreshUnits);

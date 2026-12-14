@@ -149,7 +149,7 @@ for (const tool of targetTools) {
       return `
     <a href="/blog/${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};padding:0;overflow:hidden;display:flex;flex-direction:column;">
       <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
-        <img src="../assets/og/tool-${t.slug}.png" alt="${esc(t.name)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" data-hide-on-error />
+        <img src="/assets/og/tool-${t.slug}.png" alt="${esc(t.name)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" data-hide-on-error />
       </div>
       <div style="padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;">
         <div><span class="cat-tab active" style="--cat-color:${c1};--cat-color-2:${c2};font-size:0.75rem;padding:4px 10px;display:inline-block;">${esc(t.category)}</span></div>
@@ -255,9 +255,9 @@ for (const tool of targetTools) {
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="${SITE}/blog/${tool.slug}" />
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
-  <link rel="stylesheet" href="../styles.css" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
   <script type="application/ld+json">${JSON.stringify(articleSchema)}</script>
   <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
   <script type="application/ld+json">${JSON.stringify(appSchema)}</script>
@@ -296,11 +296,11 @@ for (const tool of targetTools) {
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="../" class="brand"><img src="/Logo/logo.png" alt="Logo" class="brand-logo" /><span class="brand-name">Tools Maya</span></a>
+      <a href="/" class="brand"><img src="/Logo/logo.png" alt="Logo" class="brand-logo" /><span class="brand-name">Tools Maya</span></a>
       <div class="topbar-actions">
-        <a href="../" class="btn-ghost" style="text-decoration:none;">All Tools</a>
-        <a href="./" class="btn-ghost" style="text-decoration:none;">Guides</a>
-        <a href="../about.html" class="btn-ghost" style="text-decoration:none;">About</a>
+        <a href="/" class="btn-ghost" style="text-decoration:none;">All Tools</a>
+        <a href="/blog/" class="btn-ghost" style="text-decoration:none;">Guides</a>
+        <a href="/about.html" class="btn-ghost" style="text-decoration:none;">About</a>
       </div>
     </div>
   </header>
@@ -310,7 +310,7 @@ for (const tool of targetTools) {
         <span class="badge-local">${esc(tool.category)}</span>
         <h1 style="margin:12px 0 6px;font-size:1.8rem;">${esc(tool.name)}: Complete Guide, Benefits &amp; Best Practices</h1>
         <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Last updated: ${c.updated} &middot; 100% local-first browser utility</p>
-        <a href="../?tool=${tool.slug}" class="btn-primary" style="display:inline-block;text-decoration:none;" data-open-tool="${tool.slug}">Open ${esc(tool.name)} &rarr;</a>
+        <a href="/?tool=${tool.slug}" class="btn-primary" style="display:inline-block;text-decoration:none;" data-open-tool="${tool.slug}">Open ${esc(tool.name)} &rarr;</a>
       </div>
 
       <section>
@@ -418,16 +418,16 @@ for (const tool of targetTools) {
     <div class="container footer-inner">
       <span>&copy; 2026 Tools Maya. 100% local-first browser utilities.</span>
       <nav class="footer-links">
-        <a href="../tools/">All tools</a>
-        <a href="./">Guides</a>
-        <a href="../about.html">About</a>
-        <a href="../privacy-policy.html">Privacy Policy</a>
-        <a href="../terms.html">Terms</a>
-        <a href="../contact.html">Contact</a>
+        <a href="/tools/">All tools</a>
+        <a href="/blog/">Guides</a>
+        <a href="/about.html">About</a>
+        <a href="/privacy-policy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/contact.html">Contact</a>
       </nav>
     </div>
   </footer>
-  <script src="../blog.js" defer></script>
+  <script src="/blog.js" defer></script>
 </body>
 </html>`;
 
