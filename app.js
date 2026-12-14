@@ -1197,3 +1197,17 @@ if (typeof window !== 'undefined' && window.MayaShare && !window.KiloShare) {
 // Load shared Free AI Key Bar across all pages
 if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"]')) { const s = document.createElement('script'); s.src = '/ai-provider.js'; s.defer = true; document.head.appendChild(s); }
 
+// Apply localized UI strings on 15-language pages (/hi/, /es/, etc.)
+(function applyTMi18n() {
+  const ui = typeof window !== 'undefined' && window.__TM_UI__;
+  if (!ui) return;
+  const searchEl = document.getElementById('search-input');
+  if (searchEl && ui.searchPlaceholder) searchEl.placeholder = ui.searchPlaceholder;
+  const heroH1 = document.querySelector('.hero h1');
+  if (heroH1 && ui.siteTagline) heroH1.textContent = ui.siteTagline;
+  const heroP = document.querySelector('.hero p');
+  if (heroP && ui.privacyNote) heroP.textContent = ui.privacyNote;
+  const allBtn = document.getElementById('nav-all-tools');
+  if (allBtn && ui.allTools) allBtn.textContent = ui.allTools;
+})();
+
