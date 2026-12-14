@@ -5638,6 +5638,27 @@
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
       "needsFix": false
+    },
+    {
+      "id": null,
+      "slug": "baby-milestones-growth-percentile-calculator",
+      "name": "Baby Milestones & Growth Percentile Calculator",
+      "category": "Baby & Kids",
+      "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/></svg>",
+      "description": "Track WHO child growth percentiles (weight, length, head circumference) and milestone checklist month-by-month.",
+      "features": [
+        "WHO Growth Standards",
+        "Weight & Length Percentiles",
+        "Head Circumference",
+        "Milestone Checklist",
+        "100% Free & Private"
+      ],
+      "searchVolume": "~35K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-14",
+      "createdAt": "2026-12-14",
+      "rankDate": "2026-12-14",
+      "needsFix": false
     }
   ]
 }

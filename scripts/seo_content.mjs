@@ -7,6 +7,31 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  'baby-milestones-growth-percentile-calculator': {
+    tagline: 'Track WHO child growth percentiles, weight, length, head circumference and monthly developmental milestones.',
+    intro: 'Monitoring your infant or toddler growth is vital for ensuring proper nutrition and development. The Baby Milestones & Growth Percentile Calculator uses World Health Organization (WHO) child growth standards to calculate weight-for-age, length-for-age, and head circumference percentiles for boys and girls from birth to 60 months.\n\nAlong with growth percentiles, this free tool features an interactive month-by-month developmental milestones checklist covering motor skills, communication, and social interaction, helping parents track every crucial milestone with confidence.',
+    features: [
+      'WHO Growth Standards for boys and girls (0-60 months)',
+      'Weight-for-age, length-for-age, and head circumference percentiles',
+      'Interactive month-by-month developmental milestone checklist',
+      'Instant percentile status indicators (Healthy Range, Above/Below Average)',
+      '100% Client-side privacy with no data uploaded or stored'
+    ],
+    steps: [
+      'Enter your baby name, gender, and age in months.',
+      'Enter current anthropometric measurements (weight in kg, length/height in cm, and head circumference in cm).',
+      'Click Calculate Growth & Check Milestones to instantly compute WHO percentiles.',
+      'Review your child percentile status and check off achieved developmental milestones.'
+    ],
+    faqs: [
+      { q: 'Are these percentiles based on WHO standards?', a: 'Yes, calculations follow official World Health Organization child growth standards for infants and children up to 5 years of age.' },
+      { q: 'Is my baby data kept private?', a: 'Completely private. All calculations run locally in your web browser. No personal health data is ever saved or transmitted to any server.' },
+      { q: 'What does the percentile number mean?', a: 'A 50th percentile means your baby is right at the median for their age and gender among healthy children in WHO reference studies.' },
+      { q: 'Is this tool free to use?', a: 'Yes, 100% free with no hidden paywalls, subscriptions, or ads.' },
+      { q: 'How often should I track growth?', a: 'Monthly tracking during the first year and quarterly during the second year helps you spot steady developmental trends for pediatrician discussions.' }
+    ]
+  },
+
   'free-ai-resume-builder-with-ats-score-checker': {
     tagline: 'Free resume builder with a live ATS score, keyword gap analysis and optional AI rewriting on your own API key.',
     intro: [

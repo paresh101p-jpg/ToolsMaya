@@ -524,15 +524,20 @@ export function buildContent(tool) {
   const category = tool.category;
 
   // --- Intro: richer auto-generated copy when no curated entry exists ---
-  const intro = curated?.intro?.length
-    ? curated.intro.map(escapeText)
-    : [
-        escapeText(tool.description),
-        escapeText(`${name} runs entirely in your browser. Nothing you enter is uploaded to a server, and no account is required. It works on mobile and desktop, and Tools Maya can be installed as a web app for one-tap access.`),
-        escapeText(`Use ${name} for quick, private ${category.toLowerCase()} tasks without leaving your tab. Change any input and the result updates instantly.`),
-        escapeText(`Built for ${category.toLowerCase()}, ${name} gives you a clear breakdown so you can understand and trust the result.`),
-        escapeText(`Whether you are a student, professional, or everyday user, ${name} saves time and keeps your data private.`),
-      ];
+  let intro = [];
+  if (Array.isArray(curated?.intro) && curated.intro.length) {
+    intro = curated.intro.map(escapeText);
+  } else if (typeof curated?.intro === 'string' && curated.intro.trim()) {
+    intro = curated.intro.split(/\n\n+/).map(s => escapeText(s));
+  } else {
+    intro = [
+      escapeText(tool.description),
+      escapeText(`${name} runs entirely in your browser. Nothing you enter is uploaded to a server, and no account is required. It works on mobile and desktop, and Tools Maya can be installed as a web app for one-tap access.`),
+      escapeText(`Use ${name} for quick, private ${category.toLowerCase()} tasks without leaving your tab. Change any input and the result updates instantly.`),
+      escapeText(`Built for ${category.toLowerCase()}, ${name} gives you a clear breakdown so you can understand and trust the result.`),
+      escapeText(`Whether you are a student, professional, or everyday user, ${name} saves time and keeps your data private.`),
+    ];
+  }
 
   const tagline = escapeText(curated?.tagline || tool.description.split(/(?<=[.!?])\s/)[0] || tool.description);
 
@@ -576,8 +581,14 @@ export function buildContent(tool) {
     result: `The page shows you the result with a clear breakdown, so you can see exactly how the number was calculated and trust the output.`,
   };
 
+  const rawFaqs = Array.isArray(curated?.faqs) ? curated.faqs : [];
+  const parsedFaqs = rawFaqs.map((f) => {
+    if (Array.isArray(f)) return [escapeText(f[0]), escapeText(f[1] || '')];
+    if (f && typeof f === 'object') return [escapeText(f.q || f.question || ''), escapeText(f.a || f.answer || '')];
+    return null;
+  }).filter(Boolean);
   const faqs = [
-    ...(curated?.faqs || []).map(([q, a]) => [escapeText(q), escapeText(a)]),
+    ...parsedFaqs,
     [`Is ${name} really free?`, 'Yes. There is no account, no watermark and no daily limit.'],
     [`Does ${name} upload my data?`, 'No. The tool runs in your browser and does not send your inputs to a Tools Maya server.'],
     [`Does ${name} work on a phone?`, 'Yes. The layout is responsive and Tools Maya can be installed as a web app.'],
