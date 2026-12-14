@@ -5965,6 +5965,28 @@
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
       "needsFix": false
+    },
+    {
+      "id": 279,
+      "slug": "baby-sleep-schedule-wake-window-calculator",
+      "name": "Baby Sleep Schedule & Wake Window Calculator",
+      "category": "Baby & Toddler",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/><path d=\"M17 4h.01M19 8h.01M15 8h.01\"/></svg>",
+      "description": "Find age-appropriate baby wake windows, nap counts, and sleep schedules from newborn to 5 years. Enter age or birth date for a gentle, practical schedule guide. 100% client-side, no sign-up, no ads.",
+      "features": [
+        "Wake windows by age from newborn to 5 years",
+        "Suggested naps, day sleep, night sleep and bedtime",
+        "Use age in months or birth date",
+        "Full age-by-age sleep schedule table",
+        "Copy shareable result link, local storage, offline-friendly",
+        "No API, no signup, 100% client-side and private"
+      ],
+      "searchVolume": "~90K+/mo",
+      "status": "live",
+      "updatedAt": "2026-12-14",
+      "createdAt": "2026-12-14",
+      "rankDate": "2026-12-14",
+      "needsFix": false
     }
   ]
 }

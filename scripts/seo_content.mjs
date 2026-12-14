@@ -6994,6 +6994,36 @@ export const TOOL_CONTENT = {
       ['Can I use it for irregular cycles?', 'You can, but treat the result as a rough guide. If your cycle length varies a lot, use your shortest and longest cycles to plan a wider fertile window and talk with a healthcare provider.'],
       ['Does it work on my phone?', 'Yes. The calculator is mobile-friendly and works offline after the page loads.']
     ]
+  },
+  'baby-sleep-schedule-wake-window-calculator': {
+    tagline: 'Gentle wake windows and sleep schedules, without another paid baby app.',
+    intro: [
+      'When your baby is fussy and you are running on broken sleep, guessing the next nap can feel impossible. This baby sleep schedule and wake window calculator gives you a calm, age-based starting point so you can plan naps and bedtime with less guesswork.',
+      'Enter your baby’s age in months or use a birth date. You’ll get a recommended wake window, nap count, daytime sleep, night sleep, and a simple age-by-age schedule table. Everything runs in your browser — no account, no uploads, and no tracking.'
+    ],
+    features: [
+      'Wake windows by age from newborn to 5 years',
+      'Suggested naps, daytime sleep, night sleep, and bedtime',
+      'Enter age in months or calculate from birth date',
+      'Full age-by-age sleep schedule table with your row highlighted',
+      'Copy a shareable result link, saved locally, works offline',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Choose whether to enter age in months or a birth date.',
+      'Enter your baby’s age (or select the birth date).',
+      'Tap Show sleep schedule to see the recommended wake window and nap plan.',
+      'Check the age-by-age table for what usually comes next.',
+      'Use Copy result link to save the schedule or share it with a caregiver.'
+    ],
+    faqs: [
+      ['What is a wake window for babies?', 'A wake window is the amount of time your baby can comfortably stay awake between sleeps. It usually gets longer as babies grow.'],
+      ['Is this baby sleep calculator free?', 'Yes. It is free with no ads, no sign-up, and no paywall.'],
+      ['Is my baby’s information private?', 'Yes. The age you enter stays in your browser. Nothing is uploaded to Tools Maya.'],
+      ['Are wake windows exact?', 'No. They are general ranges. Some babies need shorter or longer windows depending on temperament, growth spurts, and daily routines.'],
+      ['What if my baby was born premature?', 'For preemies, many pediatricians suggest adjusting age based on due date. Use this as a gentle guide and check with your pediatrician for personal advice.'],
+      ['Does this replace medical advice?', 'No. It is practical guidance only. If you have concerns about sleep, feeding, or development, talk with a qualified child health professional.']
+    ]
   }
 };
 
