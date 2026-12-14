@@ -200,6 +200,34 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'jet-lag-recovery-planner': {
+    tagline: 'Calculate your time shift and get a day-by-day sleep and light-exposure jet lag plan, entirely in your browser.',
+    intro: 'Crossing several time zones leaves your body clock out of sync with the local clock. This planner reads the timezone data already built into your browser, works out the exact hour difference between your departure and arrival cities, and tells you whether you are flying east or west. From there it builds a practical adjustment plan with suggested bedtimes, wake times and light-exposure windows for the days before and after your flight.\n\nThe guidance follows a simple principle: eastward travel calls for earlier sleep and morning daylight, while westward travel calls for later sleep and evening daylight. The plan is a general wellness guide, not medical advice, and it never sends your route or dates to a server. Pick your timezones, choose a travel date and build your plan in seconds.',
+    features: [
+      '17 common IANA timezone presets across the Americas, Europe, Africa, Asia and Oceania',
+      'Automatic east or west time-shift detection with daylight-saving awareness',
+      'Day-by-day bedtime and wake-time schedule before and after travel',
+      'Morning versus evening light-exposure recommendations',
+      'Live 0-100% progress indicator and quick travel tips',
+      '100% client-side with no API, account or upload'
+    ],
+    steps: [
+      'Choose the timezone you are departing from and the one you are travelling to.',
+      'Select your travel date so daylight-saving differences are handled correctly.',
+      'Click Build My Jet Lag Plan and watch the live progress reach 100%.',
+      'Read the time shift, adjustment days and personalized quick advice.',
+      'Follow the day-by-day bedtime, wake and light schedule in the table.'
+    ],
+    faqs: [
+      { q: 'How is the time shift calculated?', a: 'The tool reads the UTC offset of both selected timezones on your travel date using your browser\'s built-in timezone database, then finds the shortest difference between them.' },
+      { q: 'Do I need an API key or internet connection?', a: 'No. Timezone data comes from the browser itself, so the whole planner works offline once the page is loaded.' },
+      { q: 'How many days does it take to recover from jet lag?', a: 'A common rule is about one day per hour of time shift. This planner uses a slightly gentler estimate and spreads the adjustment across the days before and after travel.' },
+      { q: 'Should I seek morning or evening light?', a: 'Generally seek morning light after flying east and evening light after flying west. The plan shows the right window for each day.' },
+      { q: 'Is this medical advice?', a: 'No. It is a general wellness guide. For sleep disorders or medication questions, speak to a doctor before travelling.' },
+      { q: 'Is my travel data uploaded?', a: 'No. Your route and dates stay in your browser and nothing is stored or shared.' }
+    ]
+  },
+
   'free-ai-resume-builder-with-ats-score-checker': {
     tagline: 'Free resume builder with a live ATS score, keyword gap analysis and optional AI rewriting on your own API key.',
     intro: [

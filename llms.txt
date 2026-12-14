@@ -275,6 +275,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Skincare Routine Builder & Product Expiry Tracker](https://toolsmaya.com/?tool=skincare-routine-expiry-tracker): Build a personalized AM/PM skincare routine and track opened product expiry dates from the PAO symbol. Private and free.
 - [Ring Size Converter & Measurement Guide](https://toolsmaya.com/?tool=ring-size-converter-measurement-guide): Convert ring sizes across US, UK, EU, Japan, China and India, or find your size from diameter, circumference or string measurements. Private and free.
 - [Dog Age to Human Years Calculator](https://toolsmaya.com/?tool=dog-age-human-years-calculator): Convert dog years to human years with size and breed presets, life stage, senior threshold and a year-by-year table. Private and free.
+- [Jet Lag Recovery Planner](https://toolsmaya.com/?tool=jet-lag-recovery-planner): Calculate your time shift and get a day-by-day sleep and light-exposure jet lag plan using browser timezone data. Private and free.
 
 ## Guides
 
@@ -285,6 +286,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Contraction Timer: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/contraction-timer): Guide: Time labor contractions with one tap. Track duration and frequency automatically, see 5-1-1 hospital guidance, keep a private history log saved in.
 - [Dog Age to Human Years Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/dog-age-human-years-calculator): Guide: Convert dog years to human years with size and breed presets, life stage, senior threshold and a year-by-year table. Private and free.
 - [International Clothing Size Converter Guide | Tools Maya](https://toolsmaya.com/blog/international-clothing-size-converter): Guide: Convert clothing sizes across US, UK, EU, Italy, Japan, Korea, India, Brazil and Russia, plus measurement-based size finder. Free, private and instant.
+- [Jet Lag Recovery Planner: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/jet-lag-recovery-planner): Guide: Calculate your time shift and get a day-by-day sleep and light-exposure jet lag plan using browser timezone data. Private and free. Free, private and.
 - [Popup & Modal Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/popup-modal-generator): Guide: Design customizable HTML/CSS popup modals and alert dialogs — center, top, bottom or corner placement, fade/slide/scale/bounce animations, light and.
 - [Pregnancy Weight Gain Tracker: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/pregnancy-weight-gain-tracker): Guide: Track recommended pregnancy weight gain by pre-pregnancy BMI using IOM 2009 guidelines, for single or twin pregnancies, with metric / imperial units.
 - [Ring Size Converter & Measurement Guide Guide | Tools Maya](https://toolsmaya.com/blog/ring-size-converter-measurement-guide): Guide: Convert ring sizes across US, UK, EU, Japan, China and India, or find your size from diameter, circumference or string measurements. Private and free.
