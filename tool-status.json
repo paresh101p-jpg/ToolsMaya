@@ -1,16 +1,5 @@
 {
-  "generatedAt": "2026-12-14T18:43:42.189Z",
-  "count": 1,
-  "tools": {
-    "breathing-exercise-timer": {
-      "name": "Breathing Exercise Timer",
-      "category": "Yoga & Meditation",
-      "status": "live",
-      "beta": true,
-      "reason": "1 open issue(s)",
-      "issues": [
-        "HIGH: Tool has no mount(): Breathing Exercise Timer"
-      ]
-    }
-  }
+  "generatedAt": "2026-12-14T19:10:13.236Z",
+  "count": 0,
+  "tools": {}
 }
