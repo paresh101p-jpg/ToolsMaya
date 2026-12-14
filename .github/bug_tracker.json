@@ -10,7 +10,7 @@
       "fix": "Replace eval with explicit logic.",
       "id": "9e0b7dbd0505",
       "status": "fixed",
-      "resolution": "false-positive — no eval() in file; uses explicit formula functions",
+      "resolution": "false-positive \u2014 no eval() in file; uses explicit formula functions",
       "foundAt": "2026-12-13T18:45:36.712Z",
       "lastSeenAt": "2026-12-14T03:17:42.836Z",
       "fixedAt": "2026-12-14T03:29:23.298Z"
@@ -28,7 +28,7 @@
       "foundAt": "2026-12-14T03:07:32.450Z",
       "lastSeenAt": "2026-12-14T03:17:42.836Z",
       "fixedAt": "2026-12-14T03:29:13.115Z",
-      "resolution": "false-positive — no eval() in file; uses explicit formula functions"
+      "resolution": "false-positive \u2014 no eval() in file; uses explicit formula functions"
     },
     {
       "type": "security",
@@ -43,7 +43,7 @@
       "foundAt": "2026-12-14T03:17:42.836Z",
       "lastSeenAt": "2026-12-14T03:17:42.836Z",
       "fixedAt": "2026-12-14T03:29:13.115Z",
-      "resolution": "false-positive — no eval() in file; uses explicit formula functions"
+      "resolution": "false-positive \u2014 no eval() in file; uses explicit formula functions"
     },
     {
       "type": "security",
@@ -646421,7 +646421,7 @@
       "foundAt": "2026-12-14T03:07:32.450Z",
       "lastSeenAt": "2026-12-14T03:17:42.836Z",
       "fixedAt": "2026-12-14T03:29:13.115Z",
-      "resolution": "fixed — const reassignment in mount() replaced with separate wired handler; mount renders cleanly"
+      "resolution": "fixed \u2014 const reassignment in mount() replaced with separate wired handler; mount renders cleanly"
     },
     {
       "type": "tool",
@@ -646432,9 +646432,11 @@
       "evidence": "runAll is not defined",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
       "id": "999583fbebd8",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-14T03:54:22.068Z",
-      "lastSeenAt": "2026-12-14T03:54:22.068Z"
+      "lastSeenAt": "2026-12-14T03:54:22.068Z",
+      "resolution": "Fixed: added mount() export to tools/baby-milestones-growth-percentile-calculator.js; app loader calls mod.mount()",
+      "fixedAt": "2026-12-14T13:12:15.798029Z"
     },
     {
       "type": "tool",
@@ -646445,9 +646447,11 @@
       "evidence": "Cannot read properties of undefined (reading 'weight')",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
       "id": "999583fbebd8",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-14T03:54:22.068Z",
-      "lastSeenAt": "2026-12-14T03:54:22.068Z"
+      "lastSeenAt": "2026-12-14T03:54:22.068Z",
+      "resolution": "Fixed: added mount() export to tools/baby-milestones-growth-percentile-calculator.js; app loader calls mod.mount()",
+      "fixedAt": "2026-12-14T13:12:15.798029Z"
     },
     {
       "type": "tool",
@@ -646458,9 +646462,11 @@
       "evidence": "Cannot read properties of undefined (reading 'length')",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
       "id": "999583fbebd8",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-14T03:54:22.068Z",
-      "lastSeenAt": "2026-12-14T03:54:22.068Z"
+      "lastSeenAt": "2026-12-14T03:54:22.068Z",
+      "resolution": "Fixed: added mount() export to tools/baby-milestones-growth-percentile-calculator.js; app loader calls mod.mount()",
+      "fixedAt": "2026-12-14T13:12:15.798029Z"
     },
     {
       "type": "tool",
@@ -646471,9 +646477,11 @@
       "evidence": "Cannot read properties of undefined (reading 'head')",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
       "id": "999583fbebd8",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-14T03:54:22.068Z",
-      "lastSeenAt": "2026-12-14T12:52:28.052Z"
+      "lastSeenAt": "2026-12-14T12:52:28.052Z",
+      "resolution": "Fixed: added mount() export to tools/baby-milestones-growth-percentile-calculator.js; app loader calls mod.mount()",
+      "fixedAt": "2026-12-14T13:12:15.798029Z"
     },
     {
       "type": "tool",
