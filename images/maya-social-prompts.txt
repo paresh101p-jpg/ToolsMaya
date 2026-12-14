@@ -276,3 +276,8 @@ DATE: 2026-12-14
 TOOL: Passport Validity & Visa Expiry Checker
 TYPE: Instagram/Facebook 3:4
 PROMPT: A tidy 3:4 flat-lay of an open passport, a small calendar and a boarding pass on a clean blue background, soft indigo studio lighting, subtle checkmark and calendar motifs, premium modern travel editorial style, no text, reassuring and organized mood.
+
+DATE: 2026-12-14
+TOOL: Vacation Rental Host Earnings Calculator
+TYPE: Instagram/Facebook 3:4
+PROMPT: A polished 3:4 flat-lay of a small key, a rental listing mockup card and a calculator on a soft violet background, warm purple studio light, clean modern hosting and finance editorial style, no text, confident and organized mood.
