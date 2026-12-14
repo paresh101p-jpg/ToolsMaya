@@ -6358,6 +6358,43 @@ export const TOOL_CONTENT = {
         scenario: 'A 34-year-old with a 94 cm waist and 176 cm height wants to know if their waist size is a health concern.',
         result: "WHtR = 94 / 176 = 0.534 — the tool shows the 'increased risk' band and a healthy target waist of 88 cm, giving a clear, actionable goal to bring the ratio under 0.5."
       }
+    },
+    'yoga-calorie-burn-calculator': {
+      tagline: "Yoga Calorie Burn Calculator — estimate calories burned in a yoga session by style, weight and duration, free and private in your browser.",
+      intro: [
+        "Yoga burns more than you think — and it depends heavily on the style. A vigorous Power Yoga class torches far more calories than a gentle Yin or Restorative session, even at the same length.",
+        "Pick your yoga style, enter your body weight and session length, and read an MET-based calorie estimate plus per-minute burn rate — all calculated locally on your device. Nothing is uploaded, and there is no sign-up, no ads, and no daily limit."
+      ],
+      features: [
+        "Calories burned by yoga style (Hatha, Yin/Restorative, Kundalini, Vinyasa/Flow, Ashtanga, Power, Hot/Bikram) using MET values.",
+        "Session duration in minutes plus body weight with metric (kg) / imperial (lb) toggle.",
+        "Per-minute burn rate shown alongside the session total.",
+        "MET-based estimate explained: calories = MET × weight(kg) × hours.",
+        "Shareable result link plus autosaved inputs so the page remembers where you left off.",
+        "100% client-side, no sign-up, no ads, works offline."
+      ],
+      steps: [
+        'Pick your unit — Metric (kg) or Imperial (lb) — at the top.',
+        'Choose your yoga style from the dropdown.',
+        'Enter your body weight and session duration in minutes.',
+        'Read your estimated calories burned and per-minute rate below.',
+        'Check the style note to see how intense that yoga style typically is.',
+        'Use the shareable link to save or send your result, then change any input to recalculate instantly.'
+      ],
+      faqs: [
+        ['How is yoga calorie burn estimated?', "Using MET (Metabolic Equivalent of Task) values: calories burned = MET × body weight in kg × duration in hours. Each yoga style has its own MET value."],
+        ['Which yoga style burns the most calories?', "Power Yoga and Hot/Bikram Yoga (MET ≈ 5) typically burn the most, followed by Vinyasa/Flow and Ashtanga (MET ≈ 4). Yin/Restorative burns the least (MET ≈ 2)."],
+        ['Is this tool free?', 'Yes. The estimate, style selection, unit switching, shareable link and offline use are free with no account, no watermark and no daily limit.'],
+        ['Does it upload my weight or duration?', 'No. The calculator runs entirely in your browser and never sends your inputs to a Tools Maya server.'],
+        ['Can I use it on a phone?', 'Yes. The layout fits small screens, and Tools Maya can be installed as a web app for one-tap access.'],
+        ['Are the results exact?', 'No. This is an estimate based on average MET values; actual burn varies by intensity, experience and body composition. It is not medical advice.'],
+        ['Does yoga count as exercise?', 'Yes — yoga builds strength, flexibility and balance while burning calories, with gentler styles offering recovery benefits too.']
+      ],
+      caseStudy: {
+        title: 'Estimating a Vinyasa session burn',
+        scenario: 'A 70 kg person doing 45 minutes of Vinyasa Yoga wants to know roughly how many calories they burned.',
+        result: "Vinyasa MET ≈ 4: 4 × 70 kg × 0.75 h = 210 kcal. The tool shows ≈ 210 kcal total and ≈ 4.7 kcal per minute."
+      }
     }
   }
 };

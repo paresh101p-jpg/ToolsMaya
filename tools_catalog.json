@@ -5525,6 +5525,27 @@
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
       "needsFix": false
+    },
+    {
+      "id": 260,
+      "slug": "yoga-calorie-burn-calculator",
+      "name": "Yoga Calorie Burn Calculator",
+      "category": "Yoga & Meditation",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5\"/><path d=\"M9 12l2 2 4-4M12 22V2\"/></svg>",
+      "description": "Estimate calories burned during a yoga session based on yoga style (Hatha, Vinyasa, Ashtanga, Power, Yin, Restorative, Hot, Kundalini), duration and body weight — MET-based, 100% private, no sign-up.",
+      "features": [
+        "Calories burned by yoga style using MET values",
+        "Duration in minutes plus body weight (kg / lbs toggle)",
+        "Per-minute burn rate and session total",
+        "Shareable result link and autosaved inputs",
+        "100% client-side, no sign-up, no ads, works offline"
+      ],
+      "searchVolume": "~85K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-14",
+      "createdAt": "2026-12-14",
+      "rankDate": "2026-12-14",
+      "needsFix": false
     }
   ]
 }
