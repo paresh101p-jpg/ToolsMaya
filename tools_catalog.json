@@ -5834,6 +5834,28 @@
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
       "needsFix": false
+    },
+    {
+      "id": 273,
+      "slug": "vacation-rental-host-earnings-calculator",
+      "name": "Vacation Rental Host Earnings Calculator",
+      "category": "Hotel & Booking",
+      "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3 10l9-6 9 6v10H3V10z\"/><path d=\"M9 20v-6h6v6\"/></svg>",
+      "description": "Estimate Airbnb or VRBO host earnings with occupancy, platform fees, taxes, cleaning income and fixed costs in local currency.",
+      "features": [
+        "Occupancy and average-stay based nightly revenue",
+        "Cleaning fee income per booking",
+        "Platform fee and occupancy tax deductions",
+        "Monthly fixed costs and annual net estimate",
+        "Net per booked night in 10 global currencies",
+        "100% client-side with no sign-up"
+      ],
+      "searchVolume": "~35K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-14",
+      "createdAt": "2026-12-14",
+      "rankDate": "2026-12-14",
+      "needsFix": false
     }
   ]
 }

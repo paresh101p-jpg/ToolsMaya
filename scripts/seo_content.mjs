@@ -256,6 +256,34 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'vacation-rental-host-earnings-calculator': {
+    tagline: 'Estimate vacation rental host earnings after platform fees, taxes, cleaning income and fixed monthly costs.',
+    intro: 'A nightly rate on a booking site is not what a host actually takes home. Platform fees, occupancy tax, cleaning costs and fixed expenses all eat into the result. This calculator turns your nightly rate, occupancy and average stay into a realistic monthly net estimate, including cleaning-fee income and deductions for the platform fee and local tax. It also projects annual earnings and your true net per booked night.\n\nChoose your currency from ten global options and see a clear line-by-line breakdown of revenue and deductions. Whether you are considering listing a spare room or comparing a second property, the tool gives you a quick, private answer — all calculations happen in your browser and nothing is uploaded.',
+    features: [
+      'Occupancy and average-stay based monthly revenue',
+      'Cleaning fee income calculated per booking',
+      'Platform fee and occupancy tax deductions',
+      'Fixed monthly cost input for mortgage, utilities and management',
+      'Monthly net, annual net and net per booked night in ten currencies',
+      '100% client-side, free and private'
+    ],
+    steps: [
+      'Enter your nightly rate, expected occupancy percentage and average stay length.',
+      'Add your cleaning fee, platform fee percentage, occupancy tax and fixed monthly costs.',
+      'Choose your local currency.',
+      'Click Calculate My Earnings and watch the live progress reach 100%.',
+      'Review monthly net, annual projection and the full line-by-line breakdown.'
+    ],
+    faqs: [
+      { q: 'How is occupancy handled?', a: 'Booked nights per month are estimated as 30 days multiplied by your occupancy percentage. Dividing by average stay gives the number of bookings.' },
+      { q: 'Are cleaning fees included?', a: 'Yes. Cleaning fee per booking is multiplied by the estimated number of bookings and added to gross revenue.' },
+      { q: 'Can I use this for Airbnb and VRBO?', a: 'Yes. Enter the platform fee percentage that matches your listing and any local occupancy tax you collect or pay.' },
+      { q: 'How accurate is the estimate?', a: 'It is a planning figure based on your inputs. Seasonality, ratings, local rules and real expenses will change the outcome.' },
+      { q: 'Is my listing data uploaded?', a: 'No. Everything is calculated in your browser and nothing is stored or shared.' },
+      { q: 'Is it free?', a: 'Yes, 100% free with no ads, sign-up or paywall.' }
+    ]
+  },
+
   'free-ai-resume-builder-with-ats-score-checker': {
     tagline: 'Free resume builder with a live ATS score, keyword gap analysis and optional AI rewriting on your own API key.',
     intro: [

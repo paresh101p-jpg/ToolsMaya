@@ -277,6 +277,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Dog Age to Human Years Calculator](https://toolsmaya.com/?tool=dog-age-human-years-calculator): Convert dog years to human years with size and breed presets, life stage, senior threshold and a year-by-year table. Private and free.
 - [Jet Lag Recovery Planner](https://toolsmaya.com/?tool=jet-lag-recovery-planner): Calculate your time shift and get a day-by-day sleep and light-exposure jet lag plan using browser timezone data. Private and free.
 - [Passport Validity & Visa Expiry Checker](https://toolsmaya.com/?tool=passport-validity-visa-expiry-checker): Check passport validity against destination rules and travel dates, plus visa expiry overlap. Private, free and 100% client-side.
+- [Vacation Rental Host Earnings Calculator](https://toolsmaya.com/?tool=vacation-rental-host-earnings-calculator): Estimate Airbnb or VRBO host earnings with occupancy, platform fees, taxes, cleaning income and fixed costs in local currency.
 
 ## Guides
 
@@ -293,6 +294,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Pregnancy Weight Gain Tracker: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/pregnancy-weight-gain-tracker): Guide: Track recommended pregnancy weight gain by pre-pregnancy BMI using IOM 2009 guidelines, for single or twin pregnancies, with metric / imperial units.
 - [Ring Size Converter & Measurement Guide Guide | Tools Maya](https://toolsmaya.com/blog/ring-size-converter-measurement-guide): Guide: Convert ring sizes across US, UK, EU, Japan, China and India, or find your size from diameter, circumference or string measurements. Private and free.
 - [Skincare Routine Builder & Product Expiry Tracker Guide |](https://toolsmaya.com/blog/skincare-routine-expiry-tracker): Guide: Build a personalized AM/PM skincare routine and track opened product expiry dates from the PAO symbol. Private and free. Free, private and instant.
+- [Vacation Rental Host Earnings Calculator Guide | Tools Maya](https://toolsmaya.com/blog/vacation-rental-host-earnings-calculator): Guide: Estimate Airbnb or VRBO host earnings with occupancy, platform fees, taxes, cleaning income and fixed costs in local currency. Free, private and.
 - [Waist-to-Height Ratio Health Calculator Guide | Tools Maya](https://toolsmaya.com/blog/waist-to-height-ratio-calculator): Guide: Calculate your Waist-to-Height Ratio (WHtR) — waist circumference divided by height — a simple, evidence-based screening metric for abdominal fat and.
 - [Yoga Calorie Burn Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/yoga-calorie-burn-calculator): Guide: Estimate calories burned during a yoga session based on yoga style (Hatha, Vinyasa, Ashtanga, Power, Yin, Restorative, Hot, Kundalini), duration and.
 - [Blueprint Scale Converter — Floor Plan Scale Calculator](https://toolsmaya.com/blog/blueprint-scale-converter-floor-plan): Guide: Convert blueprint and drawing measurements to real-world sizes (and back) using standard architectural and engineering scale ratios such as 1:50.
