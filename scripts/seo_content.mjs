@@ -6525,6 +6525,57 @@ export const TOOL_CONTENT = {
       result: 'The scaler applied a 2.5x multiplier in one second — 6.25 cups flour, 375g sugar, 750ml milk, and 5 tsp baking powder — with zero mental math errors.'
     }
   },
+  'recipe-cost-profit-margin-calculator': {
+    tagline: 'Price your recipes accurately by calculating ingredient cost, waste %, packaging, and profit margin in 15+ currencies.',
+    intro: [
+      'Pricing homemade food, bakery boxes, or meal-prep bowls by guesswork is the fastest way to lose money on every order. A 500g bag of flour costs one price, your recipe uses 360g, and you still have to factor in butter, chocolate chips, boxes, and oven time.',
+      'I built this Recipe Cost & Profit Margin Calculator so home bakers, cloud kitchens, and meal-prep creators can get exact batch costs and selling prices in seconds — without paying $20/month for recipe costing software or uploading private recipes to someone else’s server.'
+    ],
+    features: [
+      '15+ global currencies including USD, EUR, GBP, INR, CAD, AUD, JPY, AED, and SGD',
+      'Automatic unit conversion across g, kg, oz, lb, ml, L, and pieces',
+      'Per-ingredient waste and trim percentage adjustment for realistic yield math',
+      'Batch packaging, labor/overhead, and target profit margin pricing',
+      'Live Food Cost % health indicator and one-click CSV cost sheet export'
+    ],
+    steps: [
+      'Choose your local currency and enter your recipe name, batch servings, and target profit margin %.',
+      'Add each ingredient with its package price, package size, and the exact quantity used in your recipe.',
+      'Set a waste % for ingredients that lose weight during peeling, trimming, or cooking (for example, 10% on chicken breast).',
+      'Enter your batch packaging cost and labor or utility overhead to see your true cost per serving.',
+      'Review your suggested selling price and Food Cost %, then export a clean CSV cost sheet for your records.'
+    ],
+    faqs: [
+      {
+        q: 'How do you calculate the cost of a recipe per serving?',
+        a: 'Divide each ingredient’s package cost by its package size, multiply by the quantity used (adjusted for waste %), sum all ingredients plus packaging and overhead, and divide by the number of servings.'
+      },
+      {
+        q: 'What is a healthy Food Cost % for a bakery or food business?',
+        a: 'Most profitable bakeries, cafes, and cloud kitchens aim for a Food Cost % between 25% and 32%. Anything above 35% usually means your selling price is too low or ingredient waste is eating your margin.'
+      },
+      {
+        q: 'Why does waste percentage matter in recipe costing?',
+        a: 'If you buy 1 kg of raw chicken or vegetables and lose 10% to trimming, you actually pay more per usable gram. Adding a 10% waste factor prevents underpricing.'
+      },
+      {
+        q: 'Can I mix different units like kg and grams?',
+        a: 'Yes. The calculator automatically converts between g, kg, oz, and lb for weight, and between ml and L for volume, so you can buy in bulk and measure in grams.'
+      },
+      {
+        q: 'Is my recipe data saved on any server?',
+        a: 'No. Everything runs 100% locally in your browser. Your recipes, supplier prices, and margins never leave your device.'
+      },
+      {
+        q: 'Can I export my recipe cost breakdown?',
+        a: 'Yes. Click Export Cost Sheet (CSV) to download a spreadsheet-ready breakdown of every ingredient, overhead cost, and suggested selling price.'
+      }
+    ],
+    caseStudy: {
+      scenario: 'A home baker in Austin prices a 12-count batch of artisan chocolate chip cookies.',
+      result: 'Ingredients total $10.42, packaging is $1.80, and overhead is $2.50 ($14.72 batch cost, or $1.23 per cookie). At a 65% target margin, the suggested selling price is $3.51 per cookie with a healthy 24.7% food cost.'
+    }
+  },
   'recipe-nutrition-macro-calculator': {
     tagline: 'Calculate exact per-serving calories, protein, carbs, and fat for any recipe with instant CSV export.',
     intro: [

@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "lastIndex": 37,
-  "lastCategory": "Food & Cooking",
-  "totalRuns": 45,
-  "nextIndex": 38,
-  "nextCategory": "Recipe & Nutrition",
+  "lastIndex": 38,
+  "lastCategory": "Recipe & Nutrition",
+  "totalRuns": 46,
+  "nextIndex": 39,
+  "nextCategory": "Health & Fitness",
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip 'All'). Update lastIndex/lastCategory/nextIndex after each run. Statistics & Data was picked out of order on 2026-12-11, so the pointer stays at slot 15. Index pointer aligned to each category's real index on 2026-12-14.",
   "categories": {
     "US Finance & Tax": {
@@ -268,10 +268,10 @@
     },
     "Recipe & Nutrition": {
       "index": 38,
-      "toolsAdded": 1,
-      "lastPicked": "2026-12-13",
+      "toolsAdded": 2,
+      "lastPicked": "2026-12-14",
       "lastResult": "added",
-      "lastSlug": "recipe-nutrition-macro-calculator"
+      "lastSlug": "recipe-cost-profit-margin-calculator"
     },
     "Health & Fitness": {
       "index": 39,

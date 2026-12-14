@@ -5878,6 +5878,27 @@
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
       "needsFix": false
+    },
+    {
+      "id": 275,
+      "slug": "recipe-cost-profit-margin-calculator",
+      "name": "Recipe Cost & Profit Margin Calculator",
+      "category": "Recipe & Nutrition",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>",
+      "description": "Calculate exact ingredient cost, waste/yield, packaging, cost per serving, food cost %, and suggested selling price in 15+ global currencies.",
+      "features": [
+        "15+ global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, etc.)",
+        "Automatic unit conversion (g/kg/oz/lb and ml/L) with waste % adjustment",
+        "Batch packaging, labor/overhead, and target profit margin pricing",
+        "Real-time Food Cost % health indicator & CSV cost sheet export",
+        "100% client-side and private — no sign-up or data upload"
+      ],
+      "searchVolume": "16K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-14",
+      "createdAt": "2026-12-14",
+      "rankDate": "2026-12-14",
+      "needsFix": false
     }
   ]
 }
