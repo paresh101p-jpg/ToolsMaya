@@ -291,3 +291,8 @@ DATE: 2026-12-14
 TOOL: Recipe Cost & Profit Margin Calculator (https://toolsmaya.com/?tool=recipe-cost-profit-margin-calculator)
 TYPE: 3:4 Instagram/Facebook Reel & Carousel Cover
 PROMPT: Warm editorial flat-lay photography of a sunlit artisan bakery counter with fresh chocolate chip cookies on parchment, a brass kitchen scale, measuring spoons, and a sleek tablet displaying a clean recipe cost & profit margin breakdown in USD and INR, soft morning light, shallow depth of field, 3:4 vertical composition, no text overlay.
+
+DATE: 2026-12-14
+TOOL: Race Pace & Finish Time Predictor (https://toolsmaya.com/?tool=race-pace-finish-time-predictor)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A clean 3:4 flat-lay of running shoes, a stopwatch, a water bottle and a race bib on a soft sage-green background, soft natural studio light, subtle pace-split and finish-line motifs, premium modern fitness editorial style, no text, motivating and organized mood.
