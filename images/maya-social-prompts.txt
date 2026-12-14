@@ -281,3 +281,8 @@ DATE: 2026-12-14
 TOOL: Vacation Rental Host Earnings Calculator
 TYPE: Instagram/Facebook 3:4
 PROMPT: A polished 3:4 flat-lay of a small key, a rental listing mockup card and a calculator on a soft violet background, warm purple studio light, clean modern hosting and finance editorial style, no text, confident and organized mood.
+
+DATE: 2026-12-14
+TOOL: Grocery Unit Price Comparison Calculator
+TYPE: Instagram/Facebook 3:4
+PROMPT: A bright 3:4 grocery flat-lay with two differently sized pasta packs, a price tag and a small calculator on a fresh green background, soft emerald studio light, clean modern shopping editorial style, no text, smart and practical mood.
