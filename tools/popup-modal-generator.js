@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Popup & Modal Generator — 100% client-side.
  * Design customizable HTML/CSS popup modals (center, top, bottom, corners),
  * pick animations and colors, preview live, and copy the ready-to-paste code.
@@ -138,7 +138,7 @@ export function mount(container) {
           Live preview
         </h3>
         <div id="pm-preview" style="position:relative;overflow:hidden;flex:1;min-height:300px;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;">
-          <div id="pm-modal-preview" style="display:none;position:absolute;"></div>
+          <div id="pm-modal-preview" style="display:none;position:absolute;inset:0;"></div>
           <p id="pm-empty-preview" style="font-size:0.8rem;color:var(--muted);">Preview appears here as you change settings.</p>
         </div>
       </section>
@@ -288,7 +288,7 @@ export function mount(container) {
       <style>
         .pm-wrap{position:absolute;z-index:999999;inset:0;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;}
         .pm-overlay{position:absolute;inset:0;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);}
-        .pm-modal{position:relative;padding:20px;border-radius:12px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1),0 8px 10px -6px rgba(0,0,0,0.1);max-width:92vw;max-height:90vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px;}
+        .pm-modal{position:relative;box-sizing:border-box;padding:20px;border-radius:12px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1),0 8px 10px -6px rgba(0,0,0,0.1);max-width:calc(100% - 24px);max-height:calc(100% - 24px);overflow-y:auto;display:flex;flex-direction:column;gap:12px;}
         .pm-close{position:absolute;top:8px;right:10px;background:none;border:none;font-size:1.4rem;line-height:1;cursor:pointer;color:${c.text};opacity:0.6;padding:2px 6px;border-radius:4px;}
         .pm-close:hover{opacity:1;background:rgba(0,0,0,0.1);}
         .pm-title{font-weight:700;font-size:1.1rem;margin:0;}
