@@ -14,7 +14,11 @@ export const LANGUAGES = [
   { code: 'tr', name: 'Turkish', nativeName: 'Türkçe', dir: 'ltr', ogLocale: 'tr_TR' },
   { code: 'vi', name: 'Vietnamese', nativeName: 'Tiếng Việt', dir: 'ltr', ogLocale: 'vi_VN' },
   { code: 'it', name: 'Italian', nativeName: 'Italiano', dir: 'ltr', ogLocale: 'it_IT' },
-  { code: 'pl', name: 'Polish', nativeName: 'Polski', dir: 'ltr', ogLocale: 'pl_PL' }
+  { code: 'pl', name: 'Polish', nativeName: 'Polski', dir: 'ltr', ogLocale: 'pl_PL' },
+  { code: 'nl', name: 'Dutch', nativeName: 'Nederlands', dir: 'ltr', ogLocale: 'nl_NL' },
+  { code: 'sv', name: 'Swedish', nativeName: 'Svenska', dir: 'ltr', ogLocale: 'sv_SE' },
+  { code: 'da', name: 'Danish', nativeName: 'Dansk', dir: 'ltr', ogLocale: 'da_DK' },
+  { code: 'no', name: 'Norwegian', nativeName: 'Norsk', dir: 'ltr', ogLocale: 'nb_NO' }
 ];
 
 export const UI_STRINGS = {
@@ -167,5 +171,45 @@ export const UI_STRINGS = {
     featuresTitle: 'Główne funkcje',
     homeTitle: 'Tools Maya — Darmowe i prywatne narzędzia online',
     homeDesc: 'Ponad 100 darmowych narzędzi do PDF, finansów, obrazów i dla programistów działających lokalnie w przeglądarce.'
+  },
+  nl: {
+    siteTagline: 'Gratis en privé-browsertools',
+    openTool: 'Gratis tool openen →',
+    allTools: 'Alle tools',
+    freeBadge: '100% Gratis • Geen aanmelding • Privé',
+    privacyNote: 'Alles werkt lokaal in uw browser. Er worden geen bestanden naar servers geüpload.',
+    featuresTitle: 'Belangrijkste functies',
+    homeTitle: 'Tools Maya — Gratis en privé online tools',
+    homeDesc: '100+ gratis online tools voor PDF, financiën, afbeeldingen en ontwikkelaars die lokaal in uw browser werken.'
+  },
+  sv: {
+    siteTagline: 'Gratis och privata webbläsarverktyg',
+    openTool: 'Öppna verktyg gratis →',
+    allTools: 'Alla verktyg',
+    freeBadge: '100% Gratis • Ingen registrering • Privat',
+    privacyNote: 'Allt körs lokalt i din webbläsare. Inga filer laddas upp till servrar.',
+    featuresTitle: 'Huvudfunktioner',
+    homeTitle: 'Tools Maya — Gratis och privata onlineverktyg',
+    homeDesc: '100+ gratis onlineverktyg för PDF, ekonomi, bilder och utvecklare som fungerar lokalt i din webbläsare.'
+  },
+  da: {
+    siteTagline: 'Gratis og private browserværktøjer',
+    openTool: 'Åbn værktøj gratis →',
+    allTools: 'Alle værktøjer',
+    freeBadge: '100% Gratis • Ingen tilmelding • Privat',
+    privacyNote: 'Alt kører lokalt i din browser. Ingen filer uploades til servere.',
+    featuresTitle: 'Nøglefunktioner',
+    homeTitle: 'Tools Maya — Gratis og private onlineværktøjer',
+    homeDesc: '100+ gratis onlineværktøjer til PDF, økonomi, billeder og udviklere, der kører lokalt i din browser.'
+  },
+  no: {
+    siteTagline: 'Gratis og private nettleserverktøy',
+    openTool: 'Åpne verktøy gratis →',
+    allTools: 'Alle verktøy',
+    freeBadge: '100% Gratis • Ingen registrering • Privat',
+    privacyNote: 'Alt kjører lokalt i nettleseren din. Ingen filer lastes opp til servere.',
+    featuresTitle: 'Hovedfunksjoner',
+    homeTitle: 'Tools Maya — Gratis og private nettverktøy',
+    homeDesc: '100+ gratis nettverktøy for PDF, økonomi, bilder og utviklere som kjører lokalt i nettleseren din.'
   }
 };

@@ -212,7 +212,7 @@ function trCat(cat) {
 }
 
 async function init() {
-  const pathLangMatch = typeof window !== 'undefined' && window.location && /^\/(es|pt|hi|fr|de|ar|ja|zh|id|ko|ru|tr|vi|it|pl)(\/|$)/.exec(window.location.pathname);
+  const pathLangMatch = typeof window !== 'undefined' && window.location && /^\/(es|pt|hi|fr|de|ar|ja|zh|id|ko|ru|tr|vi|it|pl|nl|sv|da|no)(\/|$)/.exec(window.location.pathname);
   const docLang = typeof document !== 'undefined' && document.documentElement && document.documentElement.lang;
   const lang = (pathLangMatch && pathLangMatch[1]) || (docLang && docLang !== 'en' ? docLang : '');
   const [res, , i18nRes] = await Promise.all([
