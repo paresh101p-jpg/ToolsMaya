@@ -5702,6 +5702,28 @@
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
       "needsFix": false
+    },
+    {
+      "id": 267,
+      "slug": "international-clothing-size-converter",
+      "name": "International Clothing Size Converter",
+      "category": "Fashion & Clothing",
+      "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3 6l6-3 3 3 3-3 6 3-3 5-3-2v11H9V9L6 11 3 6z\"/></svg>",
+      "description": "Convert clothing sizes across US, UK, EU, Italy, Japan, Korea, India, Brazil and Russia, plus measurement-based size finder.",
+      "features": [
+        "9 international size systems",
+        "Women, men and kids charts",
+        "Measurement-based best-fit finder",
+        "Live 0-100% progress indicator",
+        "Global country coverage",
+        "100% client-side and private"
+      ],
+      "searchVolume": "~70K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-14",
+      "createdAt": "2026-12-14",
+      "rankDate": "2026-12-14",
+      "needsFix": false
     }
   ]
 }

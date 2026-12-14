@@ -88,6 +88,34 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'international-clothing-size-converter': {
+    tagline: 'Convert clothing sizes across US, UK, EU, Italy, Japan, Korea, India, Brazil and Russia, with a measurement-based fit finder.',
+    intro: 'Buying clothes from another country often means guessing whether a US 8 is a UK 12, an EU 36 or a Japanese 9. This International Clothing Size Converter removes the guesswork by mapping your size across nine major size systems for women, men and kids. Choose your department, source country and current size, then see the equivalent label for every other region in one clear table.\n\nIf you do not know your size yet, enter bust, waist and hip measurements in centimetres and the tool suggests a balanced women\'s dress size, then converts it worldwide. A live progress indicator shows the conversion in real time, and everything runs locally in your browser with no account, upload or tracking.',
+    features: [
+      'Nine size systems: US, UK, EU, Italy, Japan, Korea, India, Brazil and Russia',
+      'Separate charts for women, men and kids',
+      'Measurement-based best-fit suggestion from bust, waist and hips',
+      'Live 0-100% progress indicator during conversion',
+      'Mobile-friendly results table that scrolls horizontally',
+      '100% client-side, free and private'
+    ],
+    steps: [
+      'Choose Women, Men or Kids as the department.',
+      'Select the size system and size label you already wear.',
+      'Click Convert Size and watch the live progress reach 100%.',
+      'Read the equivalent size for each country in the results table.',
+      'Optionally enter bust, waist and hip measurements to get a recommended size.'
+    ],
+    faqs: [
+      { q: 'How accurate are international clothing size conversions?', a: 'They follow common standard size charts, but labels vary by brand, fit and garment type. Always check the retailer\'s own chart before ordering.' },
+      { q: 'Which countries are covered?', a: 'US, UK, EU, Italy, Japan, South Korea, India, Brazil and Russia are covered for women, men and kids.' },
+      { q: 'Can I find my size from body measurements?', a: 'Yes. Enter bust, waist and hip measurements in centimetres and the tool suggests a women\'s size based on the average of bust and hips, adjusted for waist.' },
+      { q: 'Is my data uploaded anywhere?', a: 'No. All charts and calculations run in your browser. No measurements or selections leave your device.' },
+      { q: 'Does it work on mobile?', a: 'Yes. The controls stack on small screens and the results table scrolls horizontally instead of squashing.' },
+      { q: 'Is the tool free?', a: 'Yes, 100% free with no ads, sign-up or paywall.' }
+    ]
+  },
+
   'free-ai-resume-builder-with-ats-score-checker': {
     tagline: 'Free resume builder with a live ATS score, keyword gap analysis and optional AI rewriting on your own API key.',
     intro: [
