@@ -116,6 +116,19 @@ for (const lang of LANGUAGES) {
     fs.writeFileSync(path.join(toolsDir, `${t.slug}.html`), toolHtml);
     newSitemapUrls.push({ loc: toolUrl, lastmod: t.updatedAt || today, image: `${SITE}/assets/og/tool-${t.slug}.png` });
   }
+
+  // 2b. Generate /<lang>/<static>.html for 6 core static pages
+  const staticPages = ['about.html', 'contact.html', 'faq.html', 'privacy-policy.html', 'terms.html', 'disclaimer.html'];
+  for (const sp of staticPages) {
+    if (!fs.existsSync(sp)) continue;
+    const rawSp = fs.readFileSync(sp, 'utf8');
+    const spHtml = rawSp
+      .replace(/<html[^>]*>/i, `<html lang="${lang.code}" dir="${lang.dir}">`)
+      .replace(/<head>/i, `<head>\n  <base href="/" />`)
+      .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${SITE}/${lang.code}/${sp}" />\n  ${buildHreflangs(sp)}`);
+    fs.writeFileSync(path.join(langDir, sp), spHtml);
+    newSitemapUrls.push({ loc: `${SITE}/${lang.code}/${sp}`, lastmod: today, image: `${SITE}/assets/og/home.png` });
+  }
 }
 
 // 3. Merge i18n URLs into sitemap.xml
