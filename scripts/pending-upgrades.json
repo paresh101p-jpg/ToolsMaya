@@ -1,19 +1,5 @@
 {
-  "tools": [
-    {
-      "slug": "personal-loan-calculator",
-      "name": "Personal Loan Calculator",
-      "category": "US Finance & Tax",
-      "updatedAt": "2026-12-05",
-      "missingFeatures": [
-        "Debt-to-Income (DTI) Ratio: assess borrower eligibility based on monthly income and existing debts",
-        "Loan Comparison Tool: side-by-side comparison of multiple loan offers with different terms and APRs",
-        "Origination Fee Inclusion: factor upfront loan fees into the total cost and true APR",
-        "Payoff Date Estimator: calculate the exact calendar month and year the loan will be fully paid off"
-      ],
-      "discoveredAt": "2026-12-14T07:49:31.163Z"
-    }
-  ],
+  "tools": [],
   "checkedToday": {
     "personal-loan-calculator": "2026-12-14"
   }
