@@ -241,3 +241,8 @@ DATE: 2026-12-14
 TOOL: Capsule Wardrobe Outfit Combiner
 TYPE: Instagram/Facebook 3:4
 PROMPT: A stylish flat-lay of a minimalist capsule wardrobe arranged in a clean 3:4 grid — neutral white linen shirt, beige chinos, black tee, olive jacket, white sneakers and tan loafers on a soft warm cream background, soft studio lighting, subtle rose accent ribbon, modern editorial fashion photography, no text, high detail, vibrant yet calm composition.
+
+DATE: 2026-12-14
+TOOL: Beard Growth Timeline & Trimming Planner
+TYPE: Instagram/Facebook 3:4
+PROMPT: A clean editorial 3:4 image of a well-groomed beard close-up with a soft measuring ruler graphic and calendar motif, warm amber and brown studio lighting, minimal modern grooming desk with beard oil bottle and comb, premium magazine style, no text, crisp detail, inviting and practical mood.
