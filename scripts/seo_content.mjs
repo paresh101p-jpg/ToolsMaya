@@ -7024,6 +7024,36 @@ export const TOOL_CONTENT = {
       ['What if my baby was born premature?', 'For preemies, many pediatricians suggest adjusting age based on due date. Use this as a gentle guide and check with your pediatrician for personal advice.'],
       ['Does this replace medical advice?', 'No. It is practical guidance only. If you have concerns about sleep, feeding, or development, talk with a qualified child health professional.']
     ]
+  },
+  'period-calculator-next-period-predictor': {
+    tagline: 'Know when your next period is due — without giving an app your cycle data.',
+    intro: [
+      'Wondering when your next period will start? Guessing can make planning trips, workouts, or even a quiet weekend harder than it needs to be. This period calculator gives you a clear estimate based on the dates you already know.',
+      'Enter the first day of your last period, your average cycle length, and how long your period usually lasts. You’ll see your next period start and end dates, your current cycle day, days until your next period, and a table of upcoming cycles. Everything runs in your browser — no account, no uploads, and no tracking.'
+    ],
+    features: [
+      'Predicts next period start and end dates',
+      'Shows current cycle day and days until next period',
+      'Upcoming cycles table with ovulation and fertile window estimates',
+      'Adjustable cycle length (20–45 days) and period length',
+      'Copy a shareable result link, saved locally, works offline',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Select the first day of your last period.',
+      'Enter your average cycle length and usual period length.',
+      'Choose how many future cycles you want to see.',
+      'Tap Calculate to see your next period dates and cycle-day countdown.',
+      'Use Copy result link to save or share your estimate privately.'
+    ],
+    faqs: [
+      ['How does the period calculator predict my next period?', 'It adds your average cycle length to the first day of your last period to estimate the next start date. The period end date is based on the period length you enter.'],
+      ['Is this period calculator free?', 'Yes. It is free with no ads, no sign-up, and no paywall.'],
+      ['Is my period data private?', 'Yes. Your dates stay in your browser. Nothing is uploaded to Tools Maya.'],
+      ['Why can my period come early or late?', 'Stress, illness, travel, sleep changes, weight changes, and hormones can shift your cycle. Treat the result as a helpful estimate, not a guarantee.'],
+      ['Can I use this for contraception?', 'No. This tool is for planning and awareness only. It should not be used as birth control or for medical diagnosis.'],
+      ['Does it work on mobile and offline?', 'Yes. It is mobile-friendly and works offline after the page loads.']
+    ]
   }
 };
 
