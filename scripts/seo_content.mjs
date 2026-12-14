@@ -172,6 +172,34 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'dog-age-human-years-calculator': {
+    tagline: 'Convert dog years to human years with size and breed presets, life stage and a year-by-year table.',
+    intro: 'The old "one dog year equals seven human years" rule is far too simple. Puppies mature quickly in their first two years, and small dogs generally live longer than large breeds. This calculator uses a size-aware formula: the first year counts as 15 human years, the second as 9, then each following year adds 4 to 7 human years depending on your dog\'s size. Pick a breed preset or set the size manually and get a realistic human-age equivalent in seconds.\n\nAlongside the number, the tool shows your dog\'s life stage, when it is likely to become a senior, an approximate lifespan and a life-journey progress bar. A full year-by-year conversion table makes it easy to see how ageing changes over time. It is a friendly educational guide, runs entirely in your browser and never sends your dog\'s details anywhere.',
+    features: [
+      'Size-aware formula: first year 15, second year 9, then size-based increments',
+      '20 common breed presets that set the size automatically',
+      'Years and months input for precise age entry',
+      'Puppy, adolescent, adult and senior life-stage labels',
+      'Life-journey progress bar, expected lifespan and senior threshold',
+      '100% client-side, free and private'
+    ],
+    steps: [
+      'Choose a breed preset, or choose Mixed breed and set the size category manually.',
+      'Enter your dog\'s age in years and months.',
+      'Click Calculate Human Age and watch the live progress reach 100%.',
+      'Read the human-age equivalent, life stage, senior threshold and journey progress.',
+      'Scroll to the year-by-year table to see how the conversion changes with age.'
+    ],
+    faqs: [
+      { q: 'Is one dog year really seven human years?', a: 'No. That rule is a rough approximation. Dogs mature fastest in their first two years, and size affects ageing — small breeds tend to live longer than giant breeds.' },
+      { q: 'What formula does this calculator use?', a: 'The first dog year equals 15 human years, the second adds 9, then each later year adds 4 for small, 5 for medium, 6 for large or 7 for giant dogs.' },
+      { q: 'When does my dog become a senior?', a: 'It varies by size: roughly 9 years for small, 7 for medium, 6 for large and 5 for giant breeds. The tool shows the threshold for your selection.' },
+      { q: 'Is this veterinary advice?', a: 'No. It is a general educational guide. Ageing depends on breed, diet, exercise and healthcare, so ask your vet about your dog specifically.' },
+      { q: 'Is my dog\'s data uploaded?', a: 'No. Every calculation happens locally in your browser and nothing is stored or shared.' },
+      { q: 'Is it free?', a: 'Yes, 100% free with no ads, sign-up or paywall.' }
+    ]
+  },
+
   'free-ai-resume-builder-with-ats-score-checker': {
     tagline: 'Free resume builder with a live ATS score, keyword gap analysis and optional AI rewriting on your own API key.',
     intro: [
