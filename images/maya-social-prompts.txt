@@ -192,3 +192,12 @@ DATE: 2026-12-13
 TOOL: Motorcycle Loan EMI Calculator (motorcycle-loan-emi-calculator)
 TYPE: NEW TOOL
 PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a professional graphite-grey choli standing in a bright bike showroom beside a matte-black motorcycle, holding a glowing tablet showing a clean EMI breakdown with monthly payment, down payment, insurance and road tax; a green "LOAN APPROVED" badge and "₹8,900/month" figure; bold clean typography at top: "RIDE SMARTER.", tool title "Motorcycle Loan EMI Calculator", bullet highlights: "Down Payment • Insurance • Road Tax • Amortization • Prepayment • 15 Currencies", and CTA "Search: toolsmaya.com".
+
+DATE: 2026-12-14
+TOOL: Waist-to-Height Ratio Health Calculator (waist-to-height-ratio-calculator)
+TYPE: NEW TOOL
+PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a bright modern home gym wearing an olive-green choli and matching bottoms, holding a glowing tablet showing a clean Waist-to-Height Ratio result with a green "HEALTHY" badge and a measuring tape around her waist; bold clean typography at top: "KEEP YOUR WAIST UNDER HALF YOUR HEIGHT.", tool title "Waist-to-Height Ratio Health Calculator", bullet highlights: "WHtR Ratio • Risk Band • Target Waist • Metric & Imperial • 100
+DATE: 2026-12-14
+TOOL: Waist-to-Height Ratio Health Calculator (waist-to-height-ratio-calculator)
+TYPE: NEW TOOL
+PROMPT: 3:4 Instagram/Facebook post featuring Maya (same reference face, warm smile, natural proportions, choli neckline, and bird-vine tattoo on left chest) in a bright modern home gym wearing an olive-green choli and matching bottoms, holding a glowing tablet showing a clean Waist-to-Height Ratio result with a green "HEALTHY" badge and a measuring tape around her waist; bold clean typography at top: "KEEP YOUR WAIST UNDER HALF YOUR HEIGHT.", tool title "Waist-to-Height Ratio Health Calculator", bullet highlights: "WHtR Ratio • Risk Band • Target Waist • Metric & Imperial • 100% Private", and CTA "Search: toolsmaya.com".
