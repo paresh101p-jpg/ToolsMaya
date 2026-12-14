@@ -256,3 +256,8 @@ DATE: 2026-12-14
 TOOL: Skincare Routine Builder & Product Expiry Tracker
 TYPE: Instagram/Facebook 3:4
 PROMPT: A serene 3:4 flat-lay of minimal skincare bottles, a small calendar card and fresh green leaves on a soft mint background, gentle emerald studio light, clean spa aesthetic, premium editorial product photography, no text, calm and trustworthy mood.
+
+DATE: 2026-12-14
+TOOL: Ring Size Converter & Measurement Guide
+TYPE: Instagram/Facebook 3:4
+PROMPT: An elegant 3:4 flat-lay of a single gold ring beside a slim measuring tape and a small ruler, on a soft blush-cream background with warm rose studio lighting, minimal luxury jewelry editorial style, crisp detail, no text, calm premium gifting mood.
