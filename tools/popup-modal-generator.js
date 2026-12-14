@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Popup & Modal Generator — 100% client-side.
  * Design customizable HTML/CSS popup modals (center, top, bottom, corners),
  * pick animations and colors, preview live, and copy the ready-to-paste code.
@@ -134,7 +134,7 @@ export function mount(container) {
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           Live preview
         </h3>
-        <div id="pm-preview" style="display:flex;align-items:center;justify-content:center;height:150px;background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;position:relative;overflow:hidden;">
+        <div id="pm-preview" style="position:relative;overflow:hidden;min-height:220px;display:flex;align-items:center;justify-content:center;height:150px;background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;position:relative;overflow:hidden;">
           <div id="pm-modal-preview" style="display:none;position:absolute;"></div>
           <p id="pm-empty-preview" style="font-size:0.8rem;color:var(--muted);">Preview appears here as you change settings.</p>
         </div>
