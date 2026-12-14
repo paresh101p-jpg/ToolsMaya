@@ -1,9 +1,6 @@
 // Tools Maya — Breathing Exercise Timer (4-7-8, Box, Equal, Custom)
 // 100% client-side, no API, no signup, no ads, no eval, no innerHTML with untrusted input.
-(function () {
-  'use strict';
-
-  const PATTERNS = [
+const PATTERNS = [
     { id: '4-7-8', name: '4-7-8 Relaxing Breath', phases: [4, 7, 8, 0], labels: ['Inhale', 'Hold', 'Exhale', ''] },
     { id: 'box', name: 'Box Breathing', phases: [4, 4, 4, 4], labels: ['Inhale', 'Hold', 'Exhale', 'Hold'] },
     { id: 'equal', name: 'Equal Breathing', phases: [4, 4, 4, 4], labels: ['Inhale', 'Exhale', 'Inhale', 'Exhale'] },
@@ -30,7 +27,7 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  function mount(container) {
+export function mount(container) {
     if (!container) return;
     container.innerHTML = '';
     const prefs = loadPrefs();
@@ -311,7 +308,3 @@
 
     reset();
   }
-
-  window.toolsmaya = window.toolsmaya || {};
-  window.toolsmaya.breathingExerciseTimer = { mount };
-})();
