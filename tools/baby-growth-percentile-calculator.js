@@ -255,7 +255,7 @@ export function mount(container) {
     return Number.isFinite(v) ? v : fallback;
   }
 
-  function sex() { return q('#bg-sex').value; }
+  function sex() { return q('#bg-sex').value === 'girl' ? 'girls' : 'boys'; }
 
   function readInputs() {
     const dob = q('#bg-dob').value;

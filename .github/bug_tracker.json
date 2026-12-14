@@ -10,7 +10,7 @@
       "fix": "Replace eval with explicit logic.",
       "id": "9e0b7dbd0505",
       "status": "fixed",
-      "resolution": "false-positive — no eval() in file; uses explicit formula functions",
+      "resolution": "false-positive \u2014 no eval() in file; uses explicit formula functions",
       "foundAt": "2026-12-13T18:45:36.712Z",
       "lastSeenAt": "2026-12-14T03:17:42.836Z",
       "fixedAt": "2026-12-14T03:29:23.298Z"
@@ -28,7 +28,7 @@
       "foundAt": "2026-12-14T03:07:32.450Z",
       "lastSeenAt": "2026-12-14T03:17:42.836Z",
       "fixedAt": "2026-12-14T03:29:13.115Z",
-      "resolution": "false-positive — no eval() in file; uses explicit formula functions"
+      "resolution": "false-positive \u2014 no eval() in file; uses explicit formula functions"
     },
     {
       "type": "security",
@@ -43,7 +43,7 @@
       "foundAt": "2026-12-14T03:17:42.836Z",
       "lastSeenAt": "2026-12-14T03:17:42.836Z",
       "fixedAt": "2026-12-14T03:29:13.115Z",
-      "resolution": "false-positive — no eval() in file; uses explicit formula functions"
+      "resolution": "false-positive \u2014 no eval() in file; uses explicit formula functions"
     },
     {
       "type": "security",
@@ -646733,7 +646733,7 @@
       "foundAt": "2026-12-14T03:07:32.450Z",
       "lastSeenAt": "2026-12-14T03:17:42.836Z",
       "fixedAt": "2026-12-14T03:29:13.115Z",
-      "resolution": "fixed — const reassignment in mount() replaced with separate wired handler; mount renders cleanly"
+      "resolution": "fixed \u2014 const reassignment in mount() replaced with separate wired handler; mount renders cleanly"
     },
     {
       "type": "tool",
@@ -646789,11 +646789,11 @@
       "evidence": "Cannot read properties of undefined (reading 'head')",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
       "id": "999583fbebd8",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-14T03:54:22.068Z",
       "lastSeenAt": "2026-12-14T13:16:13.444Z",
-      "resolution": "Fixed: added mount() export to tools/baby-milestones-growth-percentile-calculator.js; app loader calls mod.mount()",
-      "reopenedAt": "2026-12-14T13:16:13.444Z"
+      "resolution": "Fixed: mapped sex select values boy/girl to WHO MEDIAN keys boys/girls in tools/baby-growth-percentile-calculator.js",
+      "fixedAt": "2026-12-14T13:17:50.014118Z"
     },
     {
       "type": "tool",
