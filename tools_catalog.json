@@ -5592,6 +5592,30 @@
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
       "needsFix": false
+    },
+    {
+      "id": 263,
+      "slug": "popup-modal-generator",
+      "name": "Popup & Modal Generator",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"12\"/><line x1=\"8\" y1=\"16\" x2=\"8\" y2=\"16\"/></svg>",
+      "description": "Design customizable HTML/CSS popup modals and alert dialogs — center, top, bottom or corner placement, fade/slide/scale/bounce animations, light and dark themes, editable title/message/buttons, live preview, and copy-ready HTML, CSS and JavaScript code. 100% client-side, no sign-up, no ads, works offline.",
+      "features": [
+        "Five modal types: standard popup, alert, confirm dialog, cookie consent banner and newsletter signup",
+        "Seven placement options: center, top, bottom, top-left, top-right, bottom-left, bottom-right",
+        "Five entrance animations: fade, slide, scale, bounce and none",
+        "Light and dark themes with customizable modal background, accent and text colors",
+        "Custom width, editable title, message, primary and secondary button labels",
+        "Live preview that updates as you change settings",
+        "Copy-ready HTML, CSS and JavaScript code blocks plus an all-in-one copy button",
+        "100% client-side code generation — nothing uploaded, no sign-up, works offline"
+      ],
+      "searchVolume": "~18K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-14",
+      "createdAt": "2026-12-14",
+      "rankDate": "2026-12-14",
+      "needsFix": false
     }
   ]
 }

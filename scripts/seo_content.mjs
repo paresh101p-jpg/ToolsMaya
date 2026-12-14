@@ -6470,6 +6470,44 @@ export const TOOL_CONTENT = {
         scenario: 'A baby boy born on 1 January is measured on 1 July (about 6 months old): he weighs 7.9 kg, is 67.6 cm long and has a 43.0 cm head circumference.',
         result: "The tool plots him at about the 50th percentile for weight and length and roughly the 53rd for head circumference — right on the WHO median — and shows z-scores near 0, so his growth is tracking the reference average."
       }
+    },
+    'popup-modal-generator': {
+      tagline: "Popup & Modal Generator — design customizable HTML/CSS popup modals, alert dialogs, cookie banners and newsletter signup popups with live preview and copy-ready code, all in your browser.",
+      intro: [
+        "Popups and modal dialogs are one of the most common UI patterns on the web, but building them from scratch means writing positioning, animation, overlay and accessibility code by hand. The Popup & Modal Generator lets you design a complete modal visually and exports the ready-to-paste HTML, CSS and JavaScript.",
+        "Pick a modal type (standard popup, alert, confirm dialog, cookie consent banner or newsletter signup), choose a placement and entrance animation, set light or dark theme, customize colors and width, edit the title, message and button labels, then preview the result live. When you are happy with the design, copy the generated code blocks and drop them into your site — everything is created in your browser with nothing uploaded."
+      ],
+      features: [
+        ["Five modal types", "Standard popup, alert, confirm dialog, cookie consent banner and newsletter signup."],
+        ["Seven placement options", "Center, top, bottom, top-left, top-right, bottom-left and bottom-right."],
+        ["Five entrance animations", "Fade, slide, scale, bounce and none, with live preview."],
+        ["Light and dark themes", "Customizable modal background, accent color and text color for either theme."],
+        ["Editable content", "Custom title, message, primary button and optional secondary button labels."],
+        ["Copy-ready code", "Separate HTML, CSS and JavaScript blocks plus an all-in-one copy button."],
+        ["100% client-side", "Code is generated entirely in your browser — nothing uploaded, no sign-up, works offline."]
+      ],
+      steps: [
+        "Choose a modal type: popup, alert, confirm, cookie consent or newsletter signup.",
+        "Select a placement (center, top, bottom or a corner) and an entrance animation.",
+        "Pick light or dark theme and set the modal background, accent and text colors.",
+        "Set the width and edit the title, message and button labels.",
+        "Watch the live preview update as you change settings.",
+        "Copy the HTML, CSS and JavaScript code blocks and paste them into your site."
+      ],
+      faqs: [
+        ["Is the Popup & Modal Generator free?", "Yes. The generator, live preview, code export and copy features are free with no account, no watermark and no daily limit."],
+        ["Does it upload my designs?", "No. Everything runs in your browser. The generated code is created locally and is never sent to a Tools Maya server."],
+        ["What can I build with it?", "Standard popups, alert dialogs, confirm dialogs, cookie consent banners and newsletter signup modals — any modal that overlays page content."],
+        ["Do I need to write CSS?", "No. The tool generates all the CSS for you, including positioning, animations, overlay and button styles."],
+        ["Does the generated code work on mobile?", "Yes. The generated CSS uses responsive max-width and max-height constraints so modals fit small screens."],
+        ["Can I use it offline?", "Yes. Once the tool page loads, the generator works entirely offline."],
+        ["Is the code production-ready?", "The generated HTML/CSS/JS is a solid starting point. You may want to adjust z-index, accessibility attributes or integration with your site's existing modal logic before production use."]
+      ],
+      caseStudy: {
+        title: "Cookie consent banner for a small business site",
+        scenario: "A local bakery needs a GDPR-friendly cookie consent banner at the bottom of its website. The owner picks the cookie consent type, bottom placement, dark theme, edits the message to 'We use cookies to improve your experience', and sets the primary button to 'Accept' and secondary to 'Settings'.",
+        result: "The generator produces copy-ready HTML, CSS and JavaScript for a bottom-anchored dark cookie banner with fade animation. The owner copies the three code blocks, pastes them into the site template, and the banner is live within minutes — no developer needed."
+      }
     }
   }
 };
