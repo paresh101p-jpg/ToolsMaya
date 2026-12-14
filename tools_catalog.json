@@ -5616,6 +5616,28 @@
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
       "needsFix": false
+    },
+    {
+      "id": 264,
+      "slug": "contraction-timer",
+      "name": "Contraction Timer",
+      "category": "Pregnancy & Parenting",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l2 2\"/><path d=\"M10 2h4\"/><path d=\"M12 2v3\"/></svg>",
+      "description": "Time labor contractions with one tap. Track duration and frequency automatically, see 5-1-1 hospital guidance, keep a private history log saved in your browser, and copy a summary for your doctor or midwife — 100% client-side, no sign-up, no ads.",
+      "features": [
+        "One-tap start/stop contraction timer with live duration",
+        "Automatic duration and frequency calculation for each contraction",
+        "5-1-1 labor guidance with clear, non-diagnostic prompts",
+        "Private history log saved in localStorage (nothing leaves your browser)",
+        "Optional notes per contraction and copyable summary for your provider",
+        "Undo/delete/clear controls and works offline on mobile and desktop"
+      ],
+      "searchVolume": "~50K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-14",
+      "createdAt": "2026-12-14",
+      "rankDate": "2026-12-14",
+      "needsFix": false
     }
   ]
 }

@@ -6434,6 +6434,44 @@ export const TOOL_CONTENT = {
         result: 'BMI ≈ 25.0 (upper edge of normal / overweight boundary depending on rounding), normal range gain 11.5–16 kg, ≈ 0.45 kg per week after week 13. At week 24 the tool suggests roughly 68 + 2 + 0.45 × 11 ≈ 77 kg as a mid-range target, and the progress bar fills as each weekly weigh-in is logged.'
       }
     },
+    'contraction-timer': {
+      tagline: "Contraction Timer — time labor contractions, track duration and frequency, and get 5-1-1 guidance with a private browser-saved log.",
+      intro: [
+        "When contractions start, knowing how long they last and how far apart they are matters. The common 5-1-1 guideline (contractions about 5 minutes apart, lasting about 1 minute, for about 1 hour) helps many people decide when to call their doctor or midwife — but timing by hand is stressful.",
+        "This Contraction Timer lets you tap once to start and stop each contraction. It automatically calculates duration and the gap since the previous contraction, keeps a private history log in your browser, and shows a clear 5-1-1 pattern summary you can copy for your provider. Everything runs 100% client-side with no sign-up, no ads, and no data uploaded."
+      ],
+      features: [
+        "One-tap Start/Stop timer with a live duration counter.",
+        "Automatic duration and frequency (time between contractions) calculation.",
+        "5-1-1 labor pattern guidance with calm, non-diagnostic prompts.",
+        "Private contraction history saved in localStorage on your device only.",
+        "Optional notes per contraction (intensity, water broke, back pain, etc.).",
+        "Copyable summary for your doctor/midwife, plus undo/delete/clear controls.",
+        "Works offline on mobile and desktop with no account required."
+      ],
+      steps: [
+        'Tap "Start Contraction" when a contraction begins.',
+        'Tap "Stop Contraction" when it ends — duration is saved automatically.',
+        'Repeat for each contraction to build an accurate pattern.',
+        'Watch the summary for average duration, average frequency, and last-hour count.',
+        'Read the 5-1-1 guidance and contact your provider when the pattern matches their advice.',
+        'Use "Copy Summary" to share your timing log with your doctor or midwife.'
+      ],
+      faqs: [
+        ['Is the contraction timer free?', 'Yes. The timer, history log, 5-1-1 guidance, copy summary and offline use are all free with no account, no watermark and no daily limit.'],
+        ['Does it upload my contraction data?', 'No. Everything runs in your browser. Your contraction log is saved to localStorage on your own device and is never sent to a Tools Maya server.'],
+        ['What is the 5-1-1 rule?', 'A common guideline: contractions about 5 minutes apart, lasting about 1 minute each, for about 1 hour. Your provider may give you different instructions — always follow them.'],
+        ['Can I add notes to contractions?', 'Yes. You can type an optional note before stopping a contraction, such as intensity, back pain, or water breaking.'],
+        ['Does it work on a phone and offline?', 'Yes. The layout is mobile-friendly, and the tool works offline once loaded. You can also install Tools Maya as a web app.'],
+        ['Is this medical advice?', 'No. This is a timing and information tool only. It is not a diagnosis. Contact your doctor, midwife, or emergency services if you are worried or have warning signs.'],
+        ['Can I share my contraction log with my doctor?', 'Yes. Use the Copy Summary button to copy a plain-text summary you can paste into a message or show at the hospital.']
+      ],
+      caseStudy: {
+        title: 'Timing contractions before heading to the hospital',
+        scenario: 'A first-time parent notices contractions in the evening and wants to know whether they are getting regular.',
+        result: 'After timing 6 contractions, the tool shows an average duration of 55 seconds and an average frequency of 6 minutes over the last hour. The 5-1-1 guidance suggests the pattern is getting closer and reminds them to call their provider for next steps.'
+      }
+    },
     'baby-growth-percentile-calculator': {
       tagline: "Baby Growth Percentile Calculator — WHO Child Growth Standards (0–24 months) percentiles and z-scores for weight, length, head circumference and BMI, computed locally in your browser.",
       intro: [
