@@ -144,6 +144,34 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'ring-size-converter-measurement-guide': {
+    tagline: 'Convert ring sizes across US, UK, EU, Japan, China and India, or find your size from a millimetre measurement.',
+    intro: 'Ring sizes are labelled differently in every country, which makes buying an engagement ring or a gift from abroad surprisingly confusing. This Ring Size Converter maps any US, UK, EU, Japanese, Chinese or Indian size to its equivalents across all six systems in one clean table. It also shows the exact inner diameter and circumference in millimetres so you can verify a size against a physical ring you already own.\n\nIf you do not know your size, measure the inside diameter of a ring with a ruler, wrap a thin string around your finger and measure the overlap, or measure the inner circumference directly. Enter the number in millimetres and the tool finds the closest standard size. A live progress indicator shows the conversion in real time, everything works on mobile, and no measurements ever leave your browser.',
+    features: [
+      'Six systems: US, UK, EU, Japan, China and India',
+      'Convert from a known size in any system',
+      'Find a size from diameter, circumference or string length in mm',
+      'Exact inner diameter and circumference shown for every size',
+      'Live 0-100% progress indicator during conversion',
+      '100% client-side, free and private'
+    ],
+    steps: [
+      'Choose your existing size system and the size you currently wear.',
+      'Click Convert Size and watch the live progress reach 100%.',
+      'Read the equivalent labels for the other five countries in the results table.',
+      'Or select a measurement type, enter the length in millimetres and click Find My Ring Size.',
+      'Note the diameter and circumference, then confirm with a ring sizer before ordering.'
+    ],
+    faqs: [
+      { q: 'How accurate are ring size conversions?', a: 'They follow common standard size charts, but labels differ slightly between brands and countries. Use the millimetre values to cross-check and confirm with a physical ring sizer when possible.' },
+      { q: 'Which countries are covered?', a: 'US, UK, EU, Japan, China and India ring sizes are covered in a single aligned chart.' },
+      { q: 'How do I measure my ring size with a string?', a: 'Wrap a thin string snugly around the base of your finger, mark where it overlaps, lay it flat and measure that length in millimetres. Enter it as string length to get the closest size.' },
+      { q: 'Should I measure diameter or circumference?', a: 'Either works. Inner diameter is the distance across the inside of the ring, while circumference is the distance around it. Enter whichever you can measure more reliably.' },
+      { q: 'Is my measurement uploaded anywhere?', a: 'No. Every conversion happens locally in your browser. Nothing is stored on a server or shared.' },
+      { q: 'Is the tool free?', a: 'Yes, 100% free with no ads, sign-up or paywall.' }
+    ]
+  },
+
   'free-ai-resume-builder-with-ats-score-checker': {
     tagline: 'Free resume builder with a live ATS score, keyword gap analysis and optional AI rewriting on your own API key.',
     intro: [

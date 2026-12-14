@@ -5746,6 +5746,28 @@
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
       "needsFix": false
+    },
+    {
+      "id": 269,
+      "slug": "ring-size-converter-measurement-guide",
+      "name": "Ring Size Converter & Measurement Guide",
+      "category": "Jewelry & Accessories",
+      "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/></svg>",
+      "description": "Convert ring sizes across US, UK, EU, Japan, China and India, or find your size from diameter, circumference or string measurements. Private and free.",
+      "features": [
+        "6 international ring size systems",
+        "Convert by source size or physical measurement",
+        "Diameter and circumference in millimetres",
+        "String measurement method guide",
+        "Live 0-100% progress indicator",
+        "100% client-side with no sign-up"
+      ],
+      "searchVolume": "~90K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-14",
+      "createdAt": "2026-12-14",
+      "rankDate": "2026-12-14",
+      "needsFix": false
     }
   ]
 }

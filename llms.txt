@@ -273,6 +273,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Beard Growth Timeline & Trimming Planner](https://toolsmaya.com/?tool=beard-growth-timeline-planner): Estimate beard growth milestones, goal date, trimming schedule and grooming costs in your local currency. Private and free.
 - [International Clothing Size Converter](https://toolsmaya.com/?tool=international-clothing-size-converter): Convert clothing sizes across US, UK, EU, Italy, Japan, Korea, India, Brazil and Russia, plus measurement-based size finder.
 - [Skincare Routine Builder & Product Expiry Tracker](https://toolsmaya.com/?tool=skincare-routine-expiry-tracker): Build a personalized AM/PM skincare routine and track opened product expiry dates from the PAO symbol. Private and free.
+- [Ring Size Converter & Measurement Guide](https://toolsmaya.com/?tool=ring-size-converter-measurement-guide): Convert ring sizes across US, UK, EU, Japan, China and India, or find your size from diameter, circumference or string measurements. Private and free.
 
 ## Guides
 
@@ -284,6 +285,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [International Clothing Size Converter Guide | Tools Maya](https://toolsmaya.com/blog/international-clothing-size-converter): Guide: Convert clothing sizes across US, UK, EU, Italy, Japan, Korea, India, Brazil and Russia, plus measurement-based size finder. Free, private and instant.
 - [Popup & Modal Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/popup-modal-generator): Guide: Design customizable HTML/CSS popup modals and alert dialogs — center, top, bottom or corner placement, fade/slide/scale/bounce animations, light and.
 - [Pregnancy Weight Gain Tracker: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/pregnancy-weight-gain-tracker): Guide: Track recommended pregnancy weight gain by pre-pregnancy BMI using IOM 2009 guidelines, for single or twin pregnancies, with metric / imperial units.
+- [Ring Size Converter & Measurement Guide Guide | Tools Maya](https://toolsmaya.com/blog/ring-size-converter-measurement-guide): Guide: Convert ring sizes across US, UK, EU, Japan, China and India, or find your size from diameter, circumference or string measurements. Private and free.
 - [Skincare Routine Builder & Product Expiry Tracker Guide |](https://toolsmaya.com/blog/skincare-routine-expiry-tracker): Guide: Build a personalized AM/PM skincare routine and track opened product expiry dates from the PAO symbol. Private and free. Free, private and instant.
 - [Waist-to-Height Ratio Health Calculator Guide | Tools Maya](https://toolsmaya.com/blog/waist-to-height-ratio-calculator): Guide: Calculate your Waist-to-Height Ratio (WHtR) — waist circumference divided by height — a simple, evidence-based screening metric for abdominal fat and.
 - [Yoga Calorie Burn Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/yoga-calorie-burn-calculator): Guide: Estimate calories burned during a yoga session based on yoga style (Hatha, Vinyasa, Ashtanga, Power, Yin, Restorative, Hot, Kundalini), duration and.
