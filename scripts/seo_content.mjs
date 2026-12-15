@@ -7236,6 +7236,39 @@ export const TOOL_CONTENT = {
       ['Can I use it offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.'],
       ['What format is the download?', 'The processed video downloads as a WebM file.'] 
     ]
+  },
+
+  'audio-joiner-merger': {
+    tagline: 'Merge multiple audio files into one WAV file, right in your browser.',
+    intro: [
+      'Need to combine several audio clips — MP3, WAV, OGG or AAC — into a single file without installing software or uploading anything? This free audio joiner lets you add multiple files, arrange their order, set a gap between tracks, and merge everything into one WAV download.',
+      'Everything happens locally in your browser using the Web Audio API. No file is ever sent to a server, no account is required, and there are no ads or file-size paywalls. It works offline once the page is loaded.'
+    ],
+    features: [
+      'Merge multiple audio files into one continuous track',
+      'Supports MP3, WAV, OGG, AAC and most browser audio formats',
+      'Reorder files with move up/down buttons',
+      'Adjustable gap between tracks (0-30 seconds)',
+      'Optional volume normalization',
+      'Live progress while decoding and rendering',
+      'Download as WAV and copy a shareable result link',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Tap Choose audio files and select the tracks you want to merge.',
+      'Use the move up/down buttons to set the playback order.',
+      'Optionally set a gap between tracks and turn on volume normalization.',
+      'Tap Join audio and watch the live progress bar.',
+      'Download the merged WAV file or copy a shareable result link.'
+    ],
+    faqs: [
+      ['Is this audio joiner free?', 'Yes. It is free with no ads, no sign-up and no paywall.'],
+      ['Which audio formats are supported?', 'MP3, WAV, OGG and AAC, plus most formats your browser can decode.'],
+      ['Is my audio uploaded anywhere?', 'No. Everything is processed locally in your browser. Nothing is sent to a server.'],
+      ['What format is the download?', 'The merged audio downloads as a WAV file.'],
+      ['Can I reorder the tracks?', 'Yes. Use the move up and move down buttons next to each file.'],
+      ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.'] 
+    ]
   }
 };
 

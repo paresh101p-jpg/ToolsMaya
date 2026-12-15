@@ -6142,6 +6142,30 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 287,
+      "slug": "audio-joiner-merger",
+      "name": "Audio Joiner & Merger",
+      "category": "Audio & Music",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1 9v2m13 0v2m-1-4v2m13 4v-2m-1-4v-2m13 8v-2m-1-4v2m13-8v2m1-4v-2m-1 4v-2m13 4v-2m-1-4v2m13 0v2m1-4v-2m-1 4v2m13-4v-2m-1 4v2m13 0v2m1-4v-2m-1 4v2m13-4v-2m-1 4v2m13 0v2\"/></svg>",
+      "description": "Join multiple audio files (MP3, WAV, OGG, AAC) into one WAV file. Arrange order, set gap between tracks, optional volume normalization. 100% client-side, no sign-up, no ads.",
+      "features": [
+        "Merge multiple audio files into one",
+        "Supports MP3, WAV, OGG, AAC and most browser audio formats",
+        "Drag-free reorder with move up/down buttons",
+        "Adjustable gap between tracks (0-30 seconds)",
+        "Optional volume normalization",
+        "Live progress during decode and render",
+        "Download as WAV, copy shareable link, works offline",
+        "No API, no signup, 100% client-side and private"
+      ],
+      "searchVolume": "~12K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }
