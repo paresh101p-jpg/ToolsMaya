@@ -434,3 +434,8 @@ DATE: 2026-12-15
 TOOL: Electricity Bill & Energy Cost Calculator (https://toolsmaya.com/?tool=electricity-bill-calculator)
 TYPE: Instagram/Facebook 3:4
 PROMPT: A clean 3:4 modern desk scene with a laptop showing a house with a lightning bolt, rupee symbol and coins, calculator, notebook and a monthly bill paper, soft professional lighting, subtle energy motifs (house, lightning bolt, rupee sign, coin stack), premium editorial style, no text, organized and wealth-building mood.
+
+DATE: 2026-12-15
+TOOL: Torque Calculator (https://toolsmaya.com/?tool=torque-calculator)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A clean 3:4 modern desk scene with a laptop showing a wrench turning a bolt with a rotation arrow, calculator, notebook and a torque wrench, soft professional lighting, subtle mechanical motifs (wrench, bolt, rotation arrow, N·m symbol), premium editorial style, no text, organized and wealth-building mood.
