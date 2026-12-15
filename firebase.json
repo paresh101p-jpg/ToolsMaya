@@ -28,6 +28,15 @@
     ],
     "headers": [
       {
+        "source": "/tools_catalog.json",
+        "headers": [
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          }
+        ]
+      },
+      {
         "source": "**",
         "headers": [
           {
