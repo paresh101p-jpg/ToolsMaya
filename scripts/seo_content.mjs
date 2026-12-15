@@ -7054,6 +7054,36 @@ export const TOOL_CONTENT = {
       ['Can I use this for contraception?', 'No. This tool is for planning and awareness only. It should not be used as birth control or for medical diagnosis.'],
       ['Does it work on mobile and offline?', 'Yes. It is mobile-friendly and works offline after the page loads.']
     ]
+  },
+  'cologne-cost-per-spray-calculator': {
+    tagline: 'See what every spray really costs before your favorite bottle runs out.',
+    intro: [
+      'A nice cologne can feel like a small daily luxury — until you realize the bottle is half empty and you have no idea how long it will last. This calculator breaks the price down to cost per spray, per day, and per year so you can spend with confidence.',
+      'Enter your bottle price, size, and how many sprays you use. You’ll get total sprays, cost per spray, daily and monthly cost, and an estimate of how long the bottle will last. Pick from top global currencies. Everything runs in your browser — no account, no uploads, and no tracking.'
+    ],
+    features: [
+      'Cost per spray, per day, per month, and per year',
+      'Bottle longevity estimate in days, weeks, and months',
+      'Adjustable sprays per ml and sprays-per-day routine',
+      'Top global currencies including USD, EUR, GBP, INR, CAD, AUD, JPY, AED',
+      'Copy a shareable result link, saved locally, works offline',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Enter the bottle price and choose your currency.',
+      'Add the bottle size in ml and sprays per ml (10 is a common estimate).',
+      'Set how many sprays you use per day and how many days per week.',
+      'Tap Calculate to see cost per spray and how long the bottle will last.',
+      'Use Copy result link to save or compare different colognes.'
+    ],
+    faqs: [
+      ['How many sprays are in a 100 ml cologne bottle?', 'A common estimate is about 8–12 sprays per ml, so a 100 ml bottle gives roughly 800–1,200 sprays. The exact number depends on the atomizer.'],
+      ['Is this cologne calculator free?', 'Yes. It is free with no ads, no sign-up, and no paywall.'],
+      ['Which currencies are supported?', 'You can choose from top global currencies like USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, BRL, MXN, and ZAR.'],
+      ['Is my data private?', 'Yes. Your inputs stay in your browser. Nothing is uploaded to Tools Maya.'],
+      ['How can I make a bottle last longer?', 'Use fewer sprays, apply to pulse points, and avoid overspraying clothes. The calculator helps you see how small changes affect longevity and cost.'],
+      ['Does it work on mobile?', 'Yes. It is mobile-friendly and works offline after the page loads.']
+    ]
   }
 };
 

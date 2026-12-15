@@ -6,7 +6,7 @@
   <description>Step-by-step guides, examples and FAQs for free privacy-first browser tools: PDF redaction, image conversion, US converters, passport photos and mortgage maths.</description>
   <language>en-US</language>
   <copyright>© 2026 Tools Maya</copyright>
-  <lastBuildDate>Mon, 14 Dec 2026 09:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 09:00:00 GMT</lastBuildDate>
   <generator>Tools Maya build_seo.mjs</generator>
   <atom:link href="https://toolsmaya.com/feed.xml" rel="self" type="application/rss+xml" />
   <image>
@@ -14,6 +14,17 @@
     <title>Tools Maya Blog</title>
     <link>https://toolsmaya.com/blog/</link>
   </image>
+  <item>
+    <title>Cologne Cost Per Spray &amp; Bottle Longevity Calculator Guide</title>
+    <link>https://toolsmaya.com/blog/cologne-cost-per-spray-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/cologne-cost-per-spray-calculator</guid>
+    <pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>Men's Grooming</category>
+    <description>Guide: Calculate cologne cost per spray, cost per day/month/year, and how long a bottle will last based on size, price, and your spray routine. Supports top.</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-cologne-cost-per-spray-calculator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-cologne-cost-per-spray-calculator.png" width="1200" height="630" />
+  </item>
   <item>
     <title>Baby Growth Percentile Calculator: Free Tool, Examples &amp; FAQ</title>
     <link>https://toolsmaya.com/blog/baby-growth-percentile-calculator</link>

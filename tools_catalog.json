@@ -6009,6 +6009,28 @@
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
       "needsFix": false
+    },
+    {
+      "id": 281,
+      "slug": "cologne-cost-per-spray-calculator",
+      "name": "Cologne Cost Per Spray & Bottle Longevity Calculator",
+      "category": "Men's Grooming",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 3h6v3H9z\"/><path d=\"M10 6h4v2h-4z\"/><rect x=\"7\" y=\"8\" width=\"10\" height=\"13\" rx=\"2\"/><path d=\"M17 10h2v3h-2\"/></svg>",
+      "description": "Calculate cologne cost per spray, cost per day/month/year, and how long a bottle will last based on size, price, and your spray routine. Supports top global currencies. 100% client-side, no sign-up, no ads.",
+      "features": [
+        "Cost per spray, day, month and year",
+        "Bottle longevity in days, weeks and months",
+        "Adjustable sprays per ml and sprays per day",
+        "Top global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, more)",
+        "Copy shareable result link, local storage, offline-friendly",
+        "No API, no signup, 100% client-side and private"
+      ],
+      "searchVolume": "~25K+/mo",
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }
