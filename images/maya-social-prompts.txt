@@ -322,3 +322,8 @@ DATE: 2026-12-15
 TOOL: Cologne Cost Per Spray & Bottle Longevity Calculator (https://toolsmaya.com/?tool=cologne-cost-per-spray-calculator)
 TYPE: Instagram/Facebook 3:4
 PROMPT: A sleek 3:4 flat-lay of a glass cologne bottle, a leather watch strap and a folded white shirt cuff on a charcoal background, crisp studio side light, subtle mist and value-comparison motifs, premium modern men's grooming editorial style, no text, confident and refined mood.
+
+DATE: 2026-12-15
+TOOL: Shoe Size Converter (US, UK, EU, CM) (https://toolsmaya.com/?tool=shoe-size-converter-us-uk-eu-cm)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A clean 3:4 flat-lay of stylish sneakers, a measuring tape and a small size tag on a soft teal background, bright studio light, subtle US-UK-EU size chart motifs, premium modern fashion editorial style, no text, fresh and practical mood.
