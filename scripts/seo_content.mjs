@@ -7368,6 +7368,39 @@ export const TOOL_CONTENT = {
       ['What is the DHL/FedEx/UPS divisor?', 'Commonly 139 in³/lb or 5000 cm³/kg; USPS uses 1728 in³/lb for cubic pricing. Always confirm your carrier’s current divisor.'],
       ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.'] 
     ]
+  },
+
+  'freight-density-class-calculator': {
+    tagline: 'Calculate freight density and estimate NMFC class for LTL shipping — free and private.',
+    intro: [
+      'LTL carriers price freight by density and class. This free calculator takes your shipment dimensions, weight and piece count, works out the density in lbs/ft³ or kg/m³, and estimates the NMFC freight class so you can quote and book shipments with confidence.',
+      'Everything runs in your browser — no shipment details are uploaded, no account is needed, and there are no ads or paywalls. It works offline once loaded. A copyable link and PNG label download make it easy to share estimates with your team or carrier.'
+    ],
+    features: [
+      'Freight density = total weight ÷ total volume',
+      'Output in lbs/ft³ or kg/m³',
+      'Estimated NMFC freight class (density-based tiers)',
+      'Supports inches or centimetres',
+      'Supports pounds or kilograms',
+      'Multiple pieces / pallets quantity',
+      'Copy a shareable result link, works offline',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Choose your dimensions unit (inches or centimetres).',
+      'Enter length, width and height per piece.',
+      'Enter the weight per piece and choose lb or kg.',
+      'Set the number of pieces or pallets.',
+      'Read the density and estimated freight class, then copy the link or download the label.'
+    ],
+    faqs: [
+      ['Is this freight class calculator free?', 'Yes. It is free with no ads, no sign-up and no paywall.'],
+      ['How is freight class estimated?', 'From density (weight ÷ volume) using standard density-based class tiers.'],
+      ['Is my shipment data uploaded anywhere?', 'No. Everything is processed locally in your browser. Nothing is sent to a server.'],
+      ['Which units are supported?', 'Inches or centimetres for dimensions; pounds or kilograms for weight.'],
+      ['Is the freight class guaranteed?', 'It is an estimate based on density only. Actual NMFC class also depends on stowability, handling and liability — confirm with your carrier.'],
+      ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.'] 
+    ]
   }
 };
 
