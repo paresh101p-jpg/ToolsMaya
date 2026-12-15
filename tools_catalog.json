@@ -6976,6 +6976,27 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 319,
+      "slug": "free-online-teleprompter",
+      "name": "Free Online Teleprompter — Script Scroll, Mirror & Fullscreen",
+      "category": "News & Media Tools",
+      "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M8 21h8\"/><path d=\"M7 8h10\"/><path d=\"M7 12h7\"/></svg>",
+      "description": "Free online teleprompter for creators, presenters and news readers. Paste your script, auto-scroll at your speed, mirror for beam-splitter setups, go fullscreen, and read naturally. 100% private in your browser — no uploads, no sign-up.",
+      "features": [
+        "Smooth auto-scroll with adjustable speed, font size, line height and reading width",
+        "Mirror horizontal/vertical for beam-splitter teleprompter glass setups",
+        "Fullscreen reading mode with countdown timer (0/3/5/10 seconds)",
+        "Live progress %, elapsed and remaining time while you read",
+        "Save script locally, copy to clipboard, or export as .txt — 100% client-side"
+      ],
+      "searchVolume": 60000,
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }

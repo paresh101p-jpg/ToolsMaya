@@ -8365,6 +8365,33 @@ export const TOOL_CONTENT = {
       { q: 'Does it work offline?', a: 'Yes. Once the page loads, the converter works offline in your browser.' }
     ]
   },
+  'free-online-teleprompter': {
+    tagline: 'Read your script naturally on screen with smooth auto-scroll, mirror mode, and fullscreen — free and private.',
+    intro: "A good take often falls apart for one simple reason: your eyes keep darting away from the camera to check your notes. A teleprompter fixes that. It keeps your words right where you need them, so you can speak like yourself instead of reading like a robot.\n\nMaya built this free online teleprompter for creators, teachers, founders, and anyone who has to talk to a camera without losing their place. Paste your script, pick a comfortable speed, and press Play. Need a beam-splitter setup? Flip the text horizontally or vertically. Recording on a laptop? Go fullscreen and use the countdown to settle in. Your script stays on your device — nothing is uploaded, and there is no account to create.",
+    features: [
+      'Smooth auto-scroll with adjustable speed (very slow to very fast)',
+      'Font size, line height, and reading width controls for comfortable reading',
+      'Mirror horizontal and vertical for beam-splitter teleprompter glass',
+      'Fullscreen mode with a 0/3/5/10 second countdown before scrolling starts',
+      'Live progress %, elapsed time, and remaining time while you read',
+      'Save script locally, copy to clipboard, or export as a .txt file — 100% client-side'
+    ],
+    steps: [
+      'Paste or type your script into the editor on the left.',
+      'Set your scroll speed, font size, and (if needed) mirror/flip for your teleprompter rig.',
+      'Choose a countdown, then press Play. Use Fullscreen when you are ready to record.',
+      'Pause anytime, reset to the top, and save or export your script when you are done.'
+    ],
+    faqs: [
+      { q: 'Is this online teleprompter really free?', a: 'Yes. It is completely free with no sign-up, no ads, and no usage limits. Everything runs in your browser.' },
+      { q: 'Is my script private?', a: 'Yes. Your script never leaves your device. Nothing is uploaded to any server. When you click “Save locally”, it is stored only in your browser on this device.' },
+      { q: 'Can I use this with a beam-splitter teleprompter?', a: 'Yes. Turn on Mirror horizontal (and Mirror vertical if your rig needs it) so the reflected text reads correctly through the glass.' },
+      { q: 'Does the teleprompter work on a phone or tablet?', a: 'Yes. The layout adapts to small screens, so you can read from a phone or tablet. For the steadiest reading, place the device close to the camera lens.' },
+      { q: 'How do I control the scroll speed?', a: 'Pick a speed from Very slow to Very fast before or during your session. A good starting point is Slow or Medium, then adjust until it matches your natural speaking pace.' },
+      { q: 'Can I use it offline?', a: 'Yes. Once the page has loaded, the teleprompter works offline in your browser. You can keep reading even without an internet connection.' },
+      { q: 'What is the countdown for?', a: 'The countdown (0, 3, 5, or 10 seconds) gives you a moment to look at the lens and settle before the script starts scrolling.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

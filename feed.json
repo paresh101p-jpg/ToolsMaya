@@ -15,6 +15,78 @@
   ],
   "items": [
     {
+      "id": "https://toolsmaya.com/blog/50-30-20-budget-rule-calculator",
+      "url": "https://toolsmaya.com/blog/50-30-20-budget-rule-calculator",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-50-30-20-budget-rule-calculator.png",
+      "date_published": "2026-12-15T09:00:00Z",
+      "date_modified": "2026-12-15T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/audio-speed-pitch-changer",
+      "url": "https://toolsmaya.com/blog/audio-speed-pitch-changer",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-audio-speed-pitch-changer.png",
+      "date_published": "2026-12-15T09:00:00Z",
+      "date_modified": "2026-12-15T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/christmas-gift-budget-calculator",
+      "url": "https://toolsmaya.com/blog/christmas-gift-budget-calculator",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png",
+      "date_published": "2026-12-15T09:00:00Z",
+      "date_modified": "2026-12-15T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/life-insurance-coverage-calculator",
+      "url": "https://toolsmaya.com/blog/life-insurance-coverage-calculator",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-life-insurance-coverage-calculator.png",
+      "date_published": "2026-12-15T09:00:00Z",
+      "date_modified": "2026-12-15T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/401k-contribution-match-calculator",
       "url": "https://toolsmaya.com/blog/401k-contribution-match-calculator",
       "title": "401(k) Contribution & Employer Match Calculator Guide |",
@@ -33,24 +105,6 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/50-30-20-budget-rule-calculator",
-      "url": "https://toolsmaya.com/blog/50-30-20-budget-rule-calculator",
-      "title": "50/30/20 Budget Rule Calculator: Free Tool, Examples & FAQ",
-      "summary": "Guide: Split your monthly after-tax income into needs (50%), wants (30%) and savings/debt (20%) with adjustable percentages. Free, private and instant.",
-      "image": "https://toolsmaya.com/assets/og/tool-50-30-20-budget-rule-calculator.png",
-      "date_published": "2026-12-15T09:00:00Z",
-      "date_modified": "2026-12-15T09:00:00Z",
-      "tags": [
-        "Budgeting & Savings"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
       "id": "https://toolsmaya.com/blog/audio-joiner-merger",
       "url": "https://toolsmaya.com/blog/audio-joiner-merger",
       "title": "Audio Joiner & Merger: Free Tool, Examples, Tips & FAQ",
@@ -60,24 +114,6 @@
       "date_modified": "2026-12-15T09:00:00Z",
       "tags": [
         "Audio & Music"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/audio-speed-pitch-changer",
-      "url": "https://toolsmaya.com/blog/audio-speed-pitch-changer",
-      "title": "Audio Speed & Pitch Changer: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Change playback speed (0.25x to 3x) and shift pitch (semitones) of any audio file. Real-time preview, progress bar, WAV download. 100% client-side.",
-      "image": "https://toolsmaya.com/assets/og/tool-audio-speed-pitch-changer.png",
-      "date_published": "2026-12-15T09:00:00Z",
-      "date_modified": "2026-12-15T09:00:00Z",
-      "tags": [
-        "Podcasting & Streaming"
       ],
       "authors": [
         {
@@ -128,24 +164,6 @@
       "title": "Christmas Dinner Party Planner: Free Tool, Examples & FAQ",
       "summary": "Guide: Plan your Christmas dinner party. Enter guest count, dishes, and budget to calculate food quantities per person, total cost, and a shopping.",
       "image": "https://toolsmaya.com/assets/og/tool-christmas-dinner-party-planner.png",
-      "date_published": "2026-12-15T09:00:00Z",
-      "date_modified": "2026-12-15T09:00:00Z",
-      "tags": [
-        "Festival & Holiday"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/christmas-gift-budget-calculator",
-      "url": "https://toolsmaya.com/blog/christmas-gift-budget-calculator",
-      "title": "Christmas Gift Budget Calculator: Free Tool, Examples & FAQ",
-      "summary": "Guide: Plan your Christmas gift budget. Enter total budget, number of people, and per-person spending limits. Calculates remaining balance, per-person.",
-      "image": "https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png",
       "date_published": "2026-12-15T09:00:00Z",
       "date_modified": "2026-12-15T09:00:00Z",
       "tags": [
@@ -303,6 +321,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/free-online-teleprompter",
+      "url": "https://toolsmaya.com/blog/free-online-teleprompter",
+      "title": "Free Online Teleprompter — Script Scroll, Mirror &",
+      "summary": "Guide: Free online teleprompter for creators, presenters and news readers. Paste your script, auto-scroll at your speed, mirror for beam-splitter setups, go.",
+      "image": "https://toolsmaya.com/assets/og/tool-free-online-teleprompter.png",
+      "date_published": "2026-12-15T09:00:00Z",
+      "date_modified": "2026-12-15T09:00:00Z",
+      "tags": [
+        "News & Media Tools"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/freight-density-class-calculator",
       "url": "https://toolsmaya.com/blog/freight-density-class-calculator",
       "title": "Freight Density & Class Calculator Guide | Tools Maya",
@@ -348,24 +384,6 @@
       "date_modified": "2026-12-15T09:00:00Z",
       "tags": [
         "Civil & Surveying"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/life-insurance-coverage-calculator",
-      "url": "https://toolsmaya.com/blog/life-insurance-coverage-calculator",
-      "title": "Life Insurance Coverage Calculator Guide | Tools Maya",
-      "summary": "Guide: Estimate recommended life insurance coverage using the Human Life Value approach. Enter annual income, working years left, debts, future expenses.",
-      "image": "https://toolsmaya.com/assets/og/tool-life-insurance-coverage-calculator.png",
-      "date_published": "2026-12-15T09:00:00Z",
-      "date_modified": "2026-12-15T09:00:00Z",
-      "tags": [
-        "Insurance Tools"
       ],
       "authors": [
         {
@@ -735,15 +753,15 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/baby-growth-percentile-calculator",
-      "url": "https://toolsmaya.com/blog/baby-growth-percentile-calculator",
-      "title": "Baby Growth Percentile Calculator: Free Tool, Examples & FAQ",
-      "summary": "Guide: Track a baby's growth against the WHO Child Growth Standards (0–24 months). Computes weight-for-age, length/height-for-age, weight-for-length.",
-      "image": "https://toolsmaya.com/assets/og/tool-baby-growth-percentile-calculator.png",
+      "id": "https://toolsmaya.com/blog/baby-milestones-growth-percentile-calculator",
+      "url": "https://toolsmaya.com/blog/baby-milestones-growth-percentile-calculator",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-baby-milestones-growth-percentile-calculator.png",
       "date_published": "2026-12-14T09:00:00Z",
       "date_modified": "2026-12-14T09:00:00Z",
       "tags": [
-        "Baby & Kids"
+        "Tools Maya"
       ],
       "authors": [
         {
@@ -753,11 +771,83 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/baby-milestones-growth-percentile-calculator",
-      "url": "https://toolsmaya.com/blog/baby-milestones-growth-percentile-calculator",
-      "title": "Baby Milestones & Growth Percentile Calculator Guide |",
-      "summary": "Guide: Track WHO child growth percentiles (weight, length, head circumference) and milestone checklist month-by-month. Free, private and instant.",
-      "image": "https://toolsmaya.com/assets/og/tool-baby-milestones-growth-percentile-calculator.png",
+      "id": "https://toolsmaya.com/blog/jet-lag-recovery-planner",
+      "url": "https://toolsmaya.com/blog/jet-lag-recovery-planner",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-jet-lag-recovery-planner.png",
+      "date_published": "2026-12-14T09:00:00Z",
+      "date_modified": "2026-12-14T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/race-pace-finish-time-predictor",
+      "url": "https://toolsmaya.com/blog/race-pace-finish-time-predictor",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-race-pace-finish-time-predictor.png",
+      "date_published": "2026-12-14T09:00:00Z",
+      "date_modified": "2026-12-14T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/skincare-routine-expiry-tracker",
+      "url": "https://toolsmaya.com/blog/skincare-routine-expiry-tracker",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-skincare-routine-expiry-tracker.png",
+      "date_published": "2026-12-14T09:00:00Z",
+      "date_modified": "2026-12-14T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/vacation-rental-host-earnings-calculator",
+      "url": "https://toolsmaya.com/blog/vacation-rental-host-earnings-calculator",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.png",
+      "date_published": "2026-12-14T09:00:00Z",
+      "date_modified": "2026-12-14T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/baby-growth-percentile-calculator",
+      "url": "https://toolsmaya.com/blog/baby-growth-percentile-calculator",
+      "title": "Baby Growth Percentile Calculator: Free Tool, Examples & FAQ",
+      "summary": "Guide: Track a baby's growth against the WHO Child Growth Standards (0–24 months). Computes weight-for-age, length/height-for-age, weight-for-length.",
+      "image": "https://toolsmaya.com/assets/og/tool-baby-growth-percentile-calculator.png",
       "date_published": "2026-12-14T09:00:00Z",
       "date_modified": "2026-12-14T09:00:00Z",
       "tags": [
@@ -915,24 +1005,6 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/jet-lag-recovery-planner",
-      "url": "https://toolsmaya.com/blog/jet-lag-recovery-planner",
-      "title": "Jet Lag Recovery Planner: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Calculate your time shift and get a day-by-day sleep and light-exposure jet lag plan using browser timezone data. Private and free. Free, private and.",
-      "image": "https://toolsmaya.com/assets/og/tool-jet-lag-recovery-planner.png",
-      "date_published": "2026-12-14T09:00:00Z",
-      "date_modified": "2026-12-14T09:00:00Z",
-      "tags": [
-        "Travel & Trip Planning"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
       "id": "https://toolsmaya.com/blog/ovulation-calculator-fertile-window",
       "url": "https://toolsmaya.com/blog/ovulation-calculator-fertile-window",
       "title": "Ovulation Calculator & Fertile Window Guide | Tools Maya",
@@ -1023,24 +1095,6 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/race-pace-finish-time-predictor",
-      "url": "https://toolsmaya.com/blog/race-pace-finish-time-predictor",
-      "title": "Race Pace & Finish Time Predictor: Free Tool, Examples & FAQ",
-      "summary": "Guide: Predict your race finish time and average pace using Peter Riegel's formula. Enter any known distance and time, then see the projected time, pace per.",
-      "image": "https://toolsmaya.com/assets/og/tool-race-pace-finish-time-predictor.png",
-      "date_published": "2026-12-14T09:00:00Z",
-      "date_modified": "2026-12-14T09:00:00Z",
-      "tags": [
-        "Health & Fitness"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
       "id": "https://toolsmaya.com/blog/recipe-cost-profit-margin-calculator",
       "url": "https://toolsmaya.com/blog/recipe-cost-profit-margin-calculator",
       "title": "Recipe Cost & Profit Margin Calculator Guide | Tools Maya",
@@ -1068,42 +1122,6 @@
       "date_modified": "2026-12-14T09:00:00Z",
       "tags": [
         "Jewelry & Accessories"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/skincare-routine-expiry-tracker",
-      "url": "https://toolsmaya.com/blog/skincare-routine-expiry-tracker",
-      "title": "Skincare Routine Builder & Product Expiry Tracker Guide |",
-      "summary": "Guide: Build a personalized AM/PM skincare routine and track opened product expiry dates from the PAO symbol. Private and free. Free, private and instant.",
-      "image": "https://toolsmaya.com/assets/og/tool-skincare-routine-expiry-tracker.png",
-      "date_published": "2026-12-14T09:00:00Z",
-      "date_modified": "2026-12-14T09:00:00Z",
-      "tags": [
-        "Beauty & Skincare"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/vacation-rental-host-earnings-calculator",
-      "url": "https://toolsmaya.com/blog/vacation-rental-host-earnings-calculator",
-      "title": "Vacation Rental Host Earnings Calculator Guide | Tools Maya",
-      "summary": "Guide: Estimate Airbnb or VRBO host earnings with occupancy, platform fees, taxes, cleaning income and fixed costs in local currency. Free, private and.",
-      "image": "https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.png",
-      "date_published": "2026-12-14T09:00:00Z",
-      "date_modified": "2026-12-14T09:00:00Z",
-      "tags": [
-        "Hotel & Booking"
       ],
       "authors": [
         {
@@ -1589,7 +1607,7 @@
       "date_published": "2026-12-12T09:00:00Z",
       "date_modified": "2026-12-12T09:00:00Z",
       "tags": [
-        "Health & Fitness"
+        "Tools Maya"
       ],
       "authors": [
         {
@@ -1905,6 +1923,78 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/minecraft-breeding-calculator",
+      "url": "https://toolsmaya.com/blog/minecraft-breeding-calculator",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-minecraft-breeding-calculator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/minecraft-coordinate-distance",
+      "url": "https://toolsmaya.com/blog/minecraft-coordinate-distance",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-minecraft-coordinate-distance.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/minecraft-sensitivity-converter",
+      "url": "https://toolsmaya.com/blog/minecraft-sensitivity-converter",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-minecraft-sensitivity-converter.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/roblox-robux-calculator",
+      "url": "https://toolsmaya.com/blog/roblox-robux-calculator",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-roblox-robux-calculator.png",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/ab-test-significance-calculator-with-revenue-impact",
       "url": "https://toolsmaya.com/blog/ab-test-significance-calculator-with-revenue-impact",
       "title": "A/B Test Significance Calculator with Revenue Impact Guide",
@@ -2211,47 +2301,11 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/minecraft-breeding-calculator",
-      "url": "https://toolsmaya.com/blog/minecraft-breeding-calculator",
-      "title": "Minecraft Breeding Calculator: Free Tool, Examples & FAQ",
-      "summary": "Guide: Calculate food needed to breed animals and grow babies in Minecraft. Plan your farm with exact food counts, pairs, growth time, and cooldown — 100%.",
-      "image": "https://toolsmaya.com/assets/og/tool-minecraft-breeding-calculator.png",
-      "date_published": "2026-12-11T09:00:00Z",
-      "date_modified": "2026-12-11T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
       "id": "https://toolsmaya.com/blog/minecraft-circle-generator",
       "url": "https://toolsmaya.com/blog/minecraft-circle-generator",
       "title": "Minecraft Circle Generator: Free Tool, Examples, Tips & FAQ",
       "summary": "Guide: Generate perfect circles and ovals for Minecraft builds with block coordinates. Place green blocks in-game to create towers, domes, and pixel art .",
       "image": "https://toolsmaya.com/assets/og/tool-minecraft-circle-generator.png",
-      "date_published": "2026-12-11T09:00:00Z",
-      "date_modified": "2026-12-11T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/minecraft-coordinate-distance",
-      "url": "https://toolsmaya.com/blog/minecraft-coordinate-distance",
-      "title": "Minecraft Coordinate Distance: Free Tool, Examples & FAQ",
-      "summary": "Guide: Calculate the distance between two block coordinates in Minecraft. Includes 3D distance, horizontal distance, vertical difference, and nether.",
-      "image": "https://toolsmaya.com/assets/og/tool-minecraft-coordinate-distance.png",
       "date_published": "2026-12-11T09:00:00Z",
       "date_modified": "2026-12-11T09:00:00Z",
       "tags": [
@@ -2306,24 +2360,6 @@
       "title": "Minecraft Seed Analyzer: Free Tool, Examples, Tips & FAQ",
       "summary": "Guide: Analyze Minecraft world seeds, convert block↔chunk coordinates, and get structure hints — 100% local, no sign-up, no watermark. Free, private and.",
       "image": "https://toolsmaya.com/assets/og/tool-minecraft-seed-analyzer.png",
-      "date_published": "2026-12-11T09:00:00Z",
-      "date_modified": "2026-12-11T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/minecraft-sensitivity-converter",
-      "url": "https://toolsmaya.com/blog/minecraft-sensitivity-converter",
-      "title": "Minecraft Sensitivity Converter: Free Tool, Examples & FAQ",
-      "summary": "Guide: Convert mouse sensitivity between Minecraft and other games like CS:GO, Valorant, Fortnite, Apex, Overwatch. Match your aim across titles — 100%.",
-      "image": "https://toolsmaya.com/assets/og/tool-minecraft-sensitivity-converter.png",
       "date_published": "2026-12-11T09:00:00Z",
       "date_modified": "2026-12-11T09:00:00Z",
       "tags": [
@@ -2553,24 +2589,6 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/roblox-robux-calculator",
-      "url": "https://toolsmaya.com/blog/roblox-robux-calculator",
-      "title": "Roblox Robux Calculator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Convert Robux to USD and USD to Robux. Includes Roblox Premium payout estimates — 100% local, no sign-up, no watermark. Free, private and instant.",
-      "image": "https://toolsmaya.com/assets/og/tool-roblox-robux-calculator.png",
-      "date_published": "2026-12-11T09:00:00Z",
-      "date_modified": "2026-12-11T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
       "id": "https://toolsmaya.com/blog/roblox-trade-calculator",
       "url": "https://toolsmaya.com/blog/roblox-trade-calculator",
       "title": "Roblox Trade Calculator: Free Tool, Examples, Tips & FAQ",
@@ -2633,7 +2651,7 @@
       "date_published": "2026-12-11T09:00:00Z",
       "date_modified": "2026-12-11T09:00:00Z",
       "tags": [
-        "Business & Startup"
+        "Tools Maya"
       ],
       "authors": [
         {
@@ -2688,6 +2706,24 @@
       "date_modified": "2026-12-11T09:00:00Z",
       "tags": [
         "Students & Education"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/valorant-edpi-calculator",
+      "url": "https://toolsmaya.com/blog/valorant-edpi-calculator",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-valorant-edpi-calculator.png",
+      "date_published": "2026-12-10T09:00:00Z",
+      "date_modified": "2026-12-10T09:00:00Z",
+      "tags": [
+        "Tools Maya"
       ],
       "authors": [
         {
@@ -2859,15 +2895,33 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/valorant-edpi-calculator",
-      "url": "https://toolsmaya.com/blog/valorant-edpi-calculator",
-      "title": "Valorant eDPI Calculator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Calculate Valorant eDPI (DPI × sensitivity), cm/360, and in/360. See where your aim sensitivity sits vs common pro ranges. 100% private, runs in your.",
-      "image": "https://toolsmaya.com/assets/og/tool-valorant-edpi-calculator.png",
-      "date_published": "2026-12-10T09:00:00Z",
-      "date_modified": "2026-12-10T09:00:00Z",
+      "id": "https://toolsmaya.com/blog/ai-text-cleaner",
+      "url": "https://toolsmaya.com/blog/ai-text-cleaner",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-ai-text-cleaner.png",
+      "date_published": "2026-12-09T09:00:00Z",
+      "date_modified": "2026-12-09T09:00:00Z",
       "tags": [
-        "Gaming & Fun"
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/css-minifier",
+      "url": "https://toolsmaya.com/blog/css-minifier",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-css-minifier.png",
+      "date_published": "2026-12-09T09:00:00Z",
+      "date_modified": "2026-12-09T09:00:00Z",
+      "tags": [
+        "Tools Maya"
       ],
       "authors": [
         {
@@ -2900,24 +2954,6 @@
       "title": "AI Math Solver & Step-by-Step Equation Explainer Guide |",
       "summary": "Guide: Solve arithmetic, linear equations, and word problems with instant step-by-step explanations. 100% client-side with optional BYOK Gemini AI.",
       "image": "https://toolsmaya.com/assets/og/tool-ai-math-solver-step-by-step-equation-explainer.png",
-      "date_published": "2026-12-09T09:00:00Z",
-      "date_modified": "2026-12-09T09:00:00Z",
-      "tags": [
-        "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/ai-text-cleaner",
-      "url": "https://toolsmaya.com/blog/ai-text-cleaner",
-      "title": "AI Text Cleaner & Markdown Stripper Guide | Tools Maya",
-      "summary": "Guide: Strip ChatGPT, Gemini, and Claude markdown (**bold**, # headings, code blocks), extra spaces, and AI filler text in 1 click — 100% offline.",
-      "image": "https://toolsmaya.com/assets/og/tool-ai-text-cleaner.png",
       "date_published": "2026-12-09T09:00:00Z",
       "date_modified": "2026-12-09T09:00:00Z",
       "tags": [
@@ -2990,24 +3026,6 @@
       "title": "Cron Expression Generator & Explainer Guide | Tools Maya",
       "summary": "Guide: Build, validate, and explain 5-field cron expressions with interactive presets and next 5 scheduled run times. Free, private and instant.",
       "image": "https://toolsmaya.com/assets/og/tool-cron-expression-generator.png",
-      "date_published": "2026-12-09T09:00:00Z",
-      "date_modified": "2026-12-09T09:00:00Z",
-      "tags": [
-        "Developer & Security"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/css-minifier",
-      "url": "https://toolsmaya.com/blog/css-minifier",
-      "title": "CSS Minifier Guide: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Minify CSS by removing comments and whitespace to shrink file size. Live preview as you type — 100% local, no sign-up. Free, private and instant.",
-      "image": "https://toolsmaya.com/assets/og/tool-css-minifier.png",
       "date_published": "2026-12-09T09:00:00Z",
       "date_modified": "2026-12-09T09:00:00Z",
       "tags": [
@@ -3399,6 +3417,78 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/compound-interest-calculator",
+      "url": "https://toolsmaya.com/blog/compound-interest-calculator",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-compound-interest-calculator.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/dti-ratio-calculator",
+      "url": "https://toolsmaya.com/blog/dti-ratio-calculator",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-dti-ratio-calculator.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/inflation-calculator",
+      "url": "https://toolsmaya.com/blog/inflation-calculator",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-inflation-calculator.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/qr-code-scanner",
+      "url": "https://toolsmaya.com/blog/qr-code-scanner",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-qr-code-scanner.png",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2026-12-08T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/budget-calculator",
       "url": "https://toolsmaya.com/blog/budget-calculator",
       "title": "50/30/20 Budget Calculator: Free Tool, Examples, Tips & FAQ",
@@ -3615,24 +3705,6 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/compound-interest-calculator",
-      "url": "https://toolsmaya.com/blog/compound-interest-calculator",
-      "title": "Compound Interest Calculator: Free Tool, Examples & FAQ",
-      "summary": "Guide: Calculate compound interest growth with monthly contributions, compounding frequency, inflation-adjusted real value, and year-by-year CSV export.",
-      "image": "https://toolsmaya.com/assets/og/tool-compound-interest-calculator.png",
-      "date_published": "2026-12-08T09:00:00Z",
-      "date_modified": "2026-12-08T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
       "id": "https://toolsmaya.com/blog/css-gradient-generator",
       "url": "https://toolsmaya.com/blog/css-gradient-generator",
       "title": "CSS Gradient Generator: Free Tool, Examples, Tips & FAQ",
@@ -3656,24 +3728,6 @@
       "title": "Debt Snowball vs. Avalanche Calculator Guide | Tools Maya",
       "summary": "Guide: Compare Debt Snowball (smallest balance first) vs. Debt Avalanche (highest APR first) payoff timeline and total interest paid — 100% locally.",
       "image": "https://toolsmaya.com/assets/og/tool-debt-snowball-calculator.png",
-      "date_published": "2026-12-08T09:00:00Z",
-      "date_modified": "2026-12-08T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/dti-ratio-calculator",
-      "url": "https://toolsmaya.com/blog/dti-ratio-calculator",
-      "title": "Debt-to-Income Ratio Calculator: Free Tool, Examples & FAQ",
-      "summary": "Guide: Calculate front-end and back-end Debt-to-Income (DTI) ratios with Conventional, FHA, and VA lender benchmarks, multi-currency support, and max.",
-      "image": "https://toolsmaya.com/assets/og/tool-dti-ratio-calculator.png",
       "date_published": "2026-12-08T09:00:00Z",
       "date_modified": "2026-12-08T09:00:00Z",
       "tags": [
@@ -3813,24 +3867,6 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/inflation-calculator",
-      "url": "https://toolsmaya.com/blog/inflation-calculator",
-      "title": "Inflation & Purchasing Power Calculator Guide | Tools Maya",
-      "summary": "Guide: Calculate future cost of goods, cumulative inflation, and purchasing power erosion over time with custom or preset inflation rates — 100% locally.",
-      "image": "https://toolsmaya.com/assets/og/tool-inflation-calculator.png",
-      "date_published": "2026-12-08T09:00:00Z",
-      "date_modified": "2026-12-08T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
       "id": "https://toolsmaya.com/blog/keyword-density-checker",
       "url": "https://toolsmaya.com/blog/keyword-density-checker",
       "title": "Keyword Density & Readability Analyzer Guide | Tools Maya",
@@ -3930,24 +3966,6 @@
       "date_modified": "2026-12-08T09:00:00Z",
       "tags": [
         "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/qr-code-scanner",
-      "url": "https://toolsmaya.com/blog/qr-code-scanner",
-      "title": "QR Code Scanner Guide: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Scan QR codes and barcodes from any uploaded image or live camera 100% locally in your browser with instant URL and text copy. Free, private and.",
-      "image": "https://toolsmaya.com/assets/og/tool-qr-code-scanner.png",
-      "date_published": "2026-12-08T09:00:00Z",
-      "date_modified": "2026-12-08T09:00:00Z",
-      "tags": [
-        "General Utilities"
       ],
       "authors": [
         {
@@ -4191,6 +4209,78 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/color-palette-generator",
+      "url": "https://toolsmaya.com/blog/color-palette-generator",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-color-palette-generator.png",
+      "date_published": "2026-12-07T09:00:00Z",
+      "date_modified": "2026-12-07T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/credit-card-utilization-calculator",
+      "url": "https://toolsmaya.com/blog/credit-card-utilization-calculator",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-credit-card-utilization-calculator.png",
+      "date_published": "2026-12-07T09:00:00Z",
+      "date_modified": "2026-12-07T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/emergency-fund-calculator",
+      "url": "https://toolsmaya.com/blog/emergency-fund-calculator",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-emergency-fund-calculator.png",
+      "date_published": "2026-12-07T09:00:00Z",
+      "date_modified": "2026-12-07T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/json-formatter",
+      "url": "https://toolsmaya.com/blog/json-formatter",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-json-formatter.png",
+      "date_published": "2026-12-07T09:00:00Z",
+      "date_modified": "2026-12-07T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/base64",
       "url": "https://toolsmaya.com/blog/base64",
       "title": "Base64 Encode & Decode: Free Tool, Examples, Tips & FAQ",
@@ -4245,83 +4335,11 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/color-palette-generator",
-      "url": "https://toolsmaya.com/blog/color-palette-generator",
-      "title": "Color Palette Generator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Generate harmonious color palettes (monochromatic, analogous, complementary, triadic, tetradic) from a base color, with export (CSS/SCSS/JSON/PNG).",
-      "image": "https://toolsmaya.com/assets/og/tool-color-palette-generator.png",
-      "date_published": "2026-12-07T09:00:00Z",
-      "date_modified": "2026-12-07T09:00:00Z",
-      "tags": [
-        "Developer & Security"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/credit-card-utilization-calculator",
-      "url": "https://toolsmaya.com/blog/credit-card-utilization-calculator",
-      "title": "Credit Card Utilization Calculator Guide | Tools Maya",
-      "summary": "Guide: Enter each credit card's balance and limit to compute per-card and overall credit utilization (balance ÷ limit). Shows a color-coded gauge and.",
-      "image": "https://toolsmaya.com/assets/og/tool-credit-card-utilization-calculator.png",
-      "date_published": "2026-12-07T09:00:00Z",
-      "date_modified": "2026-12-07T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
       "id": "https://toolsmaya.com/blog/css-box-shadow-generator",
       "url": "https://toolsmaya.com/blog/css-box-shadow-generator",
       "title": "CSS Box Shadow Generator: Free Tool, Examples, Tips & FAQ",
       "summary": "Guide: Build box-shadow CSS with a live preview. Set horizontal and vertical offsets, blur and spread, pick a color, and toggle inset. The generated rule.",
       "image": "https://toolsmaya.com/assets/og/tool-css-box-shadow-generator.png",
-      "date_published": "2026-12-07T09:00:00Z",
-      "date_modified": "2026-12-07T09:00:00Z",
-      "tags": [
-        "Developer & Security"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/emergency-fund-calculator",
-      "url": "https://toolsmaya.com/blog/emergency-fund-calculator",
-      "title": "Emergency Fund Calculator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Calculate your 3/6/9/12-month emergency fund target from monthly expenses, track progress from current savings and monthly contributions, adjust for.",
-      "image": "https://toolsmaya.com/assets/og/tool-emergency-fund-calculator.png",
-      "date_published": "2026-12-07T09:00:00Z",
-      "date_modified": "2026-12-07T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/json-formatter",
-      "url": "https://toolsmaya.com/blog/json-formatter",
-      "title": "JSON Formatter & Validator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Format, validate, explore and convert JSON: collapsible tree view, JSONPath queries, CSV, XML, YAML and TypeScript export — 100% local in your browser.",
-      "image": "https://toolsmaya.com/assets/og/tool-json-formatter.png",
       "date_published": "2026-12-07T09:00:00Z",
       "date_modified": "2026-12-07T09:00:00Z",
       "tags": [
@@ -4470,6 +4488,96 @@
       "date_modified": "2026-12-07T09:00:00Z",
       "tags": [
         "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/emi-calculator",
+      "url": "https://toolsmaya.com/blog/emi-calculator",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-emi-calculator.png",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-06T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/gta-6-fps-performance-estimator",
+      "url": "https://toolsmaya.com/blog/gta-6-fps-performance-estimator",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-gta-6-fps-performance-estimator.png",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-06T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/gta-6-pc-requirements-checker",
+      "url": "https://toolsmaya.com/blog/gta-6-pc-requirements-checker",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-gta-6-pc-requirements-checker.png",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-06T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/gta-6-weapon-dps-vs-armor",
+      "url": "https://toolsmaya.com/blog/gta-6-weapon-dps-vs-armor",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-gta-6-weapon-dps-vs-armor.png",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-06T09:00:00Z",
+      "tags": [
+        "Tools Maya"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/hourly-to-salary-overtime",
+      "url": "https://toolsmaya.com/blog/hourly-to-salary-overtime",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-hourly-to-salary-overtime.png",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-06T09:00:00Z",
+      "tags": [
+        "Tools Maya"
       ],
       "authors": [
         {
@@ -4713,24 +4821,6 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/gta-6-fps-performance-estimator",
-      "url": "https://toolsmaya.com/blog/gta-6-fps-performance-estimator",
-      "title": "GTA 6 FPS Performance Estimator: Free Tool, Examples & FAQ",
-      "summary": "Guide: Estimate GTA 6 FPS for your PC setup and get a settings action plan to improve performance. Free, private and instant. No sign-up, no uploads.",
-      "image": "https://toolsmaya.com/assets/og/tool-gta-6-fps-performance-estimator.png",
-      "date_published": "2026-12-06T09:00:00Z",
-      "date_modified": "2026-12-06T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
       "id": "https://toolsmaya.com/blog/gta-6-fuel-range-planner",
       "url": "https://toolsmaya.com/blog/gta-6-fuel-range-planner",
       "title": "GTA 6 Fuel Range Planner: Free Tool, Examples, Tips & FAQ",
@@ -4934,24 +5024,6 @@
       "title": "GTA 6 Nightclub Tracker: Free Tool, Examples, Tips & FAQ",
       "summary": "Guide: Track GTA 6 nightclub popularity and safe income. See when to collect and when to promote. Free, private and instant. No sign-up, no uploads.",
       "image": "https://toolsmaya.com/assets/og/tool-gta-6-nightclub-tracker.png",
-      "date_published": "2026-12-06T09:00:00Z",
-      "date_modified": "2026-12-06T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/gta-6-pc-requirements-checker",
-      "url": "https://toolsmaya.com/blog/gta-6-pc-requirements-checker",
-      "title": "GTA 6 PC Requirements Checker: Free Tool, Examples & FAQ",
-      "summary": "Guide: Check if your PC can run GTA 6 and get a practical upgrade priority plan for smooth gameplay. Free, private and instant. No sign-up, no uploads.",
-      "image": "https://toolsmaya.com/assets/og/tool-gta-6-pc-requirements-checker.png",
       "date_published": "2026-12-06T09:00:00Z",
       "date_modified": "2026-12-06T09:00:00Z",
       "tags": [
@@ -5271,24 +5343,6 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/gta-6-weapon-dps-vs-armor",
-      "url": "https://toolsmaya.com/blog/gta-6-weapon-dps-vs-armor",
-      "title": "GTA 6 Weapon DPS vs Armor: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Compare GTA 6 weapon DPS against enemy armor. See shots-to-kill and time-to-kill before a fight. Free, private and instant. No sign-up, no uploads.",
-      "image": "https://toolsmaya.com/assets/og/tool-gta-6-weapon-dps-vs-armor.png",
-      "date_published": "2026-12-06T09:00:00Z",
-      "date_modified": "2026-12-06T09:00:00Z",
-      "tags": [
-        "Gaming & Fun"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
       "id": "https://toolsmaya.com/blog/gta-6-weapon-loadout-builder",
       "url": "https://toolsmaya.com/blog/gta-6-weapon-loadout-builder",
       "title": "GTA 6 Weapon Loadout Builder: Free Tool, Examples & FAQ",
@@ -5334,24 +5388,6 @@
       "date_modified": "2026-12-06T09:00:00Z",
       "tags": [
         "Developer & Security"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/emi-calculator",
-      "url": "https://toolsmaya.com/blog/emi-calculator",
-      "title": "Loan EMI Calculator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Calculate loan EMI (Equated Monthly Installment), total interest, total payable, and amortization schedule — home, car, personal loan — 100% local.",
-      "image": "https://toolsmaya.com/assets/og/tool-emi-calculator.png",
-      "date_published": "2026-12-06T09:00:00Z",
-      "date_modified": "2026-12-06T09:00:00Z",
-      "tags": [
-        "General Utilities"
       ],
       "authors": [
         {
@@ -5433,24 +5469,6 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/hourly-to-salary-overtime",
-      "url": "https://toolsmaya.com/blog/hourly-to-salary-overtime",
-      "title": "US Hourly to Salary & Overtime Calculator Guide | Tools Maya",
-      "summary": "Guide: Convert hourly wage to annual salary with 1.5x overtime pay, weekly and monthly breakdown plus federal tax bracket estimates — 100% local, no uploads.",
-      "image": "https://toolsmaya.com/assets/og/tool-hourly-to-salary-overtime.png",
-      "date_published": "2026-12-06T09:00:00Z",
-      "date_modified": "2026-12-06T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
       "id": "https://toolsmaya.com/blog/us-sales-tax-calculator",
       "url": "https://toolsmaya.com/blog/us-sales-tax-calculator",
       "title": "US Sales Tax Calculator: Free Tool, Examples, Tips & FAQ",
@@ -5505,15 +5523,15 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/auto-loan-calculator",
-      "url": "https://toolsmaya.com/blog/auto-loan-calculator",
-      "title": "Auto Loan Calculator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Monthly car payment with down payment, trade-in, sales tax, fees, APR and term — plus extra-payment savings and a full amortization schedule. 100%.",
-      "image": "https://toolsmaya.com/assets/og/tool-auto-loan-calculator.png",
+      "id": "https://toolsmaya.com/blog/color-picker",
+      "url": "https://toolsmaya.com/blog/color-picker",
+      "title": "",
+      "summary": "",
+      "image": "https://toolsmaya.com/assets/og/tool-color-picker.png",
       "date_published": "2026-12-05T09:00:00Z",
       "date_modified": "2026-12-05T09:00:00Z",
       "tags": [
-        "US Finance & Tax"
+        "Tools Maya"
       ],
       "authors": [
         {
@@ -5523,15 +5541,15 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/color-picker",
-      "url": "https://toolsmaya.com/blog/color-picker",
-      "title": "Color Picker Guide: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Live color picker with HEX, RGB, HSL, HSV and CMYK conversions, color swatches/palette and copy-to-clipboard — 100% client-side, no sign-up, no ads.",
-      "image": "https://toolsmaya.com/assets/og/tool-color-picker.png",
+      "id": "https://toolsmaya.com/blog/auto-loan-calculator",
+      "url": "https://toolsmaya.com/blog/auto-loan-calculator",
+      "title": "Auto Loan Calculator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Monthly car payment with down payment, trade-in, sales tax, fees, APR and term — plus extra-payment savings and a full amortization schedule. 100%.",
+      "image": "https://toolsmaya.com/assets/og/tool-auto-loan-calculator.png",
       "date_published": "2026-12-05T09:00:00Z",
       "date_modified": "2026-12-05T09:00:00Z",
       "tags": [
-        "Developer & Security"
+        "US Finance & Tax"
       ],
       "authors": [
         {
