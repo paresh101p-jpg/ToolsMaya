@@ -793,10 +793,10 @@
     },
     "Festival & Holiday": {
       "index": 113,
-      "toolsAdded": 0,
-      "lastPicked": null,
-      "lastResult": null,
-      "lastSlug": null
+      "toolsAdded": 1,
+      "lastPicked": "2026-12-15",
+      "lastResult": "built",
+      "lastSlug": "secret-santa-gift-exchange-generator"
     },
     "News & Media Tools": {
       "index": 114,
