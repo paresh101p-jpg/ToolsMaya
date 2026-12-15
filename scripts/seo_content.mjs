@@ -7144,6 +7144,36 @@ export const TOOL_CONTENT = {
       ['How often should I reapply sunscreen?', 'General guidance is every 2 hours, and after swimming, sweating, or towel drying. Follow your product label and dermatologist advice.'],
       ['Does this replace medical advice?', 'No. It is general guidance only. For skin conditions or personalized advice, consult a dermatologist or healthcare professional.']
     ]
+  },
+  'bracelet-bangle-size-calculator': {
+    tagline: 'Get the right bracelet or bangle size before you buy or gift.',
+    intro: [
+      'A bracelet that pinches or a bangle that will not slide on is frustrating — especially when it was meant to be a gift. This bracelet and bangle size calculator helps you turn a simple wrist measurement into a confident size choice.',
+      'Measure your wrist, choose snug, comfort, or loose fit, and select bracelet or bangle. You’ll get a recommended size, length or diameter in cm and inches, plus a quick reference chart. Everything runs in your browser — no account, no uploads, and no tracking.'
+    ],
+    features: [
+      'Bracelet and bangle size recommendations from wrist measurement',
+      'Snug, comfort, and loose fit allowance options',
+      'Results in cm and inches with a clear size label',
+      'Quick reference chart for common wrist sizes',
+      'Copy a shareable result link, saved locally, works offline',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Measure your wrist with a soft tape or string.',
+      'Enter the measurement and choose cm or inches.',
+      'Pick your fit (snug, comfort, loose) and jewelry type.',
+      'Tap Calculate size to see the recommended size and measurements.',
+      'Use Copy result link to save or share the size.'
+    ],
+    faqs: [
+      ['How do I measure my wrist for a bracelet?', 'Wrap a soft measuring tape around your wrist bone where you normally wear a bracelet. Keep it snug but not tight, then add comfort allowance.'],
+      ['What is the difference between bracelet and bangle sizing?', 'Bracelets are usually sized by length/circumference. Bangles are rigid, so you need an inner diameter that can pass over your hand.'],
+      ['Is this bracelet size calculator free?', 'Yes. It is free with no ads, no sign-up, and no paywall.'],
+      ['Is my data private?', 'Yes. Your measurements stay in your browser. Nothing is uploaded to Tools Maya.'],
+      ['Are sizes the same for every brand?', 'No. Brands and styles vary. Use this as a practical guide and check the seller’s size chart when available.'],
+      ['Does it work on mobile?', 'Yes. It is mobile-friendly and works offline after the page loads.']
+    ]
   }
 };
 

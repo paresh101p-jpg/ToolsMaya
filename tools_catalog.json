@@ -6075,6 +6075,28 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 284,
+      "slug": "bracelet-bangle-size-calculator",
+      "name": "Bracelet & Bangle Size Calculator",
+      "category": "Jewelry & Accessories",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"7\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 5v2M12 17v2M5 12h2M17 12h2\"/></svg>",
+      "description": "Find your bracelet or bangle size from wrist measurement. Get recommended length, diameter and size label in cm/inches. 100% client-side, no sign-up, no ads.",
+      "features": [
+        "Bracelet and bangle size from wrist measurement",
+        "Snug, comfort and loose fit options",
+        "Results in cm and inches with size label",
+        "Quick reference chart for common wrist sizes",
+        "Copy shareable result link, local storage, offline-friendly",
+        "No API, no signup, 100% client-side and private"
+      ],
+      "searchVolume": "~40K+/mo",
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }

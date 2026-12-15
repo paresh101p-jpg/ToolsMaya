@@ -288,9 +288,11 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Cologne Cost Per Spray & Bottle Longevity Calculator](https://toolsmaya.com/?tool=cologne-cost-per-spray-calculator): Calculate cologne cost per spray, cost per day/month/year, and how long a bottle will last based on size, price, and your spray routine. Supports top global currencies. 100% client-side, no sign-up, no ads.
 - [Shoe Size Converter (US, UK, EU, CM)](https://toolsmaya.com/?tool=shoe-size-converter-us-uk-eu-cm): Convert shoe sizes between US, UK, EU and CM for women, men and kids. See the closest match and a full size chart. 100% client-side, no sign-up, no ads.
 - [Sunscreen Amount Calculator (Face & Body)](https://toolsmaya.com/?tool=sunscreen-amount-calculator): Calculate how much sunscreen to apply for face, neck, arms, legs or full body using the 2 mg/cm² guideline. See ml, teaspoons and applications per bottle. 100% client-side, no sign-up, no ads.
+- [Bracelet & Bangle Size Calculator](https://toolsmaya.com/?tool=bracelet-bangle-size-calculator): Find your bracelet or bangle size from wrist measurement. Get recommended length, diameter and size label in cm/inches. 100% client-side, no sign-up, no ads.
 
 ## Guides
 
+- [Bracelet & Bangle Size Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/bracelet-bangle-size-calculator): Guide: Find your bracelet or bangle size from wrist measurement. Get recommended length, diameter and size label in cm/inches. 100% client-side, no sign-up.
 - [Cologne Cost Per Spray & Bottle Longevity Calculator Guide](https://toolsmaya.com/blog/cologne-cost-per-spray-calculator): Guide: Calculate cologne cost per spray, cost per day/month/year, and how long a bottle will last based on size, price, and your spray routine. Supports top.
 - [Shoe Size Converter: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/shoe-size-converter-us-uk-eu-cm): Guide: Convert shoe sizes between US, UK, EU and CM for women, men and kids. See the closest match and a full size chart. 100% client-side, no sign-up, no.
 - [Sunscreen Amount Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/sunscreen-amount-calculator): Guide: Calculate how much sunscreen to apply for face, neck, arms, legs or full body using the 2 mg/cm² guideline. See ml, teaspoons and applications per.
