@@ -372,3 +372,8 @@ DATE: 2026-12-15
 TOOL: Freight Density & Class Calculator (https://toolsmaya.com/?tool=freight-density-class-calculator)
 TYPE: Instagram/Facebook 3:4
 PROMPT: A clean 3:4 warehouse scene with a pallet wrapped in stretch film, forklift in background, measuring tape and clipboard, industrial blue and amber lighting, subtle density/class motifs (lbs/ft³, NMFC class), premium logistics editorial style, no text, organized and professional mood.
+
+DATE: 2026-12-15
+TOOL: Contract Payment Schedule Calculator (https://toolsmaya.com/?tool=contract-payment-schedule-calculator)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A clean 3:4 office desk scene with a printed service contract, calculator, pen and calendar, professional business lighting, subtle payment schedule motifs (installments, due dates, balance), premium corporate editorial style, no text, organized and professional mood.
