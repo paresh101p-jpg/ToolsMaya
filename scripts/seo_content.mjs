@@ -7679,6 +7679,45 @@ export const TOOL_CONTENT = {
       ['Which currencies does it support?', 'USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY and SAR are supported for display.'],
       ['Is this financial advice?', 'No — this is an estimation and planning tool only. Your actual budget depends on your obligations, goals and local cost of living. Consider consulting a qualified financial professional.']
     ]
+  },
+
+  '401k-contribution-match-calculator': {
+    tagline: 'Calculate your 401(k) contribution, employer match and total annual savings based on salary and match rules.',
+    intro: [
+      'Not sure how much you and your employer are putting into your 401(k) each year? This free 401(k) Contribution & Employer Match Calculator takes your annual salary, your contribution percentage, your employer\'s match percentage and match cap, and works out exactly how much goes into your retirement account — monthly, per pay period and annually.',
+      'Enter your salary, set your contribution %, choose the employer match % and the salary cap, and the tool builds a per-pay-period / monthly / annual breakdown plus a take-home impact row. Everything runs locally in your browser — no salary details are uploaded, no account is needed, and there are no ads or paywalls. A live progress indicator runs while calculating, and you can download the full plan as a CSV file.'
+    ],
+    features: [
+      'Enter annual salary and your 401(k) contribution percentage',
+      'Employer match percentage with a salary-based cap',
+      'Your contribution vs employer match vs total per year',
+      'Per pay period, monthly and annual breakdown table',
+      'Take-home pay impact after your 401(k) contribution',
+      'Export the full plan to CSV for your records',
+      'Global currency support: USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY and SAR',
+      'Live percentage progress indicator while calculating',
+      'Reset to defaults with one click',
+      '100% client-side, free and private — no signup, no server upload, no ads'
+    ],
+    steps: [
+      'Enter your gross annual salary.',
+      'Choose your display currency from the dropdown.',
+      'Set your 401(k) contribution percentage with the slider.',
+      'Set the employer match percentage.',
+      'Set the employer match cap (% of salary).',
+      'Review your contribution, employer match and total per year.',
+      'Check the take-home impact row.',
+      'Download the plan as a CSV file.'
+    ],
+    faqs: [
+      ['Is this 401(k) calculator free?', 'Yes. It is completely free with no ads, no sign-up and no paywall.'],
+      ['Is my salary data uploaded anywhere?', 'No. All calculations run locally in your web browser. Nothing is sent to or stored on any server.'],
+      ['What is an employer match?', 'An employer match is money your employer contributes to your 401(k) based on your own contributions, up to a limit (for example, 50% of your contribution up to 6% of your salary).'],
+      ['Can I change the match cap?', 'Yes — drag the slider to set the maximum % of salary your employer will match.'],
+      ['Can I download my plan?', 'Yes — click Export CSV to download your full 401(k) plan as a spreadsheet-compatible file.'],
+      ['Which currencies does it support?', 'USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY and SAR are supported for display.'],
+      ['Is this financial or tax advice?', 'No — this is an estimation and planning tool only. 401(k) rules, contribution limits and tax treatment vary by country and employer plan. Consult a qualified financial or tax professional before making retirement decisions.']
+    ]
   }
 };
 

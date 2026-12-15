@@ -6454,6 +6454,32 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 299,
+      "slug": "401k-contribution-match-calculator",
+      "name": "401(k) Contribution & Employer Match Calculator",
+      "category": "Retirement & Pension",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M22 7H2\"/><path d=\"M16 21V5l-4 5\"/></svg>",
+      "description": "Calculate your 401(k) contribution, employer match and total annual savings based on salary and match rules.",
+      "features": [
+        "Enter annual salary and your contribution percentage",
+        "Employer match percentage with salary-based cap",
+        "Your contribution vs employer match vs total per year",
+        "Monthly, per-pay-period and annual breakdown",
+        "Total 401(k) and take-home impact table",
+        "Export full plan to CSV",
+        "Global currency support (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
+        "Live percentage progress indicator",
+        "Reset to defaults button",
+        "100% client-side, free, private — no signup, no server upload, no ads"
+      ],
+      "searchVolume": "~22K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }
