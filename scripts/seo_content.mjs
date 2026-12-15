@@ -7302,6 +7302,39 @@ export const TOOL_CONTENT = {
       ['Does changing speed also change pitch?', 'Yes — the Speed control changes both speed and pitch. Use the Pitch control to transpose semitones independently.'],
       ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.'] 
     ]
+  },
+
+  'print-bleed-safe-area-calculator': {
+    tagline: 'Calculate print bleed, trim size and safe area — free and private.',
+    intro: [
+      'Designing for print? Get your bleed, trim and safe area right before you send files to the printer. This free calculator lets you enter your trim size, bleed margin and safe-area margin, then shows the total canvas size, safe-area size and pixel dimensions at your chosen DPI.',
+      'Everything runs in your browser — no file is uploaded, no account is needed, and there are no ads or paywalls. It works offline once loaded. A visual canvas diagram and PNG download make it easy to hand off correct specs to your print provider.'
+    ],
+    features: [
+      'Calculate total canvas size (trim + bleed on all sides)',
+      'Calculate safe area size (trim − safe margin on all sides)',
+      'Supports inches, millimetres and pixels units',
+      'Custom DPI for pixel dimension output',
+      'Visual bleed / trim / safe-area canvas diagram',
+      'Download diagram as PNG',
+      'Copy a shareable result link, works offline',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Choose your unit (inches, millimetres or pixels).',
+      'Enter the trim width and height of your print piece.',
+      'Set the bleed and safe-area margins for each side.',
+      'Optionally set the DPI for pixel dimensions.',
+      'Read the results, view the diagram, and download it as PNG.'
+    ],
+    faqs: [
+      ['Is this print bleed calculator free?', 'Yes. It is free with no ads, no sign-up and no paywall.'],
+      ['Which units are supported?', 'Inches, millimetres and pixels (with custom DPI).'],
+      ['Is my design uploaded anywhere?', 'No. Everything is processed locally in your browser. Nothing is sent to a server.'],
+      ['What is bleed?', 'Bleed is the area added beyond the trim edge so the print extends to the edge after trimming.'],
+      ['What is the safe area?', 'The safe area sits inside the trim edge and keeps important content away from the trim line so nothing gets cut off.'],
+      ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.'] 
+    ]
   }
 };
 
