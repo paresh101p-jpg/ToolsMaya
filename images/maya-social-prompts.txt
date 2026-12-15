@@ -429,3 +429,8 @@ DATE: 2026-12-15
 TOOL: Ohm's Law Calculator (https://toolsmaya.com/?tool=ohms-law-calculator)
 TYPE: Instagram/Facebook 3:4
 PROMPT: A clean 3:4 modern desk scene with a laptop showing a circuit diagram with battery, resistor and glowing bulb, calculator, notebook and coins, soft professional lighting, subtle electricity motifs (circuit, voltage/current/resistance symbols, bulb glow), premium editorial style, no text, organized and wealth-building mood.
+
+DATE: 2026-12-15
+TOOL: Electricity Bill & Energy Cost Calculator (https://toolsmaya.com/?tool=electricity-bill-calculator)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A clean 3:4 modern desk scene with a laptop showing a house with a lightning bolt, rupee symbol and coins, calculator, notebook and a monthly bill paper, soft professional lighting, subtle energy motifs (house, lightning bolt, rupee sign, coin stack), premium editorial style, no text, organized and wealth-building mood.
