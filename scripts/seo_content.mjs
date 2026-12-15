@@ -7467,6 +7467,39 @@ export const TOOL_CONTENT = {
       ['Can I download the schedule?', 'Yes — download it as a plain-text .txt file, or copy the shareable link to your clipboard.'],
       ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.']
     ]
+  },
+
+  'life-insurance-coverage-calculator': {
+    tagline: 'Estimate recommended life insurance coverage — free and private.',
+    intro: [
+      'Wondering how much life cover you actually need? This free calculator uses the Human Life Value approach: annual income, years to retirement, outstanding debt, future expenses, existing coverage and savings are combined to work out a recommended sum assured.',
+      'Everything runs in your browser — no personal or financial details are uploaded, no account is needed, and there are no ads or paywalls. It works offline once loaded. A copyable link and .txt summary download make it easy to discuss with your advisor or family.'
+    ],
+    features: [
+      'Human Life Value = annual income × years to retirement × multiplier',
+      'Total needs = HLV + outstanding debt + future expenses',
+      'Net recommended cover = total needs − existing coverage − savings',
+      'Multiple currencies: USD, INR, EUR, GBP, CAD, AUD',
+      'Adjustable income multiplier and years to retirement',
+      'Copy a shareable result link, works offline',
+      'Download summary as .txt',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Enter your annual income and choose a currency.',
+      'Set years to retirement and the income multiplier.',
+      'Enter outstanding debt, future expenses, existing coverage and current savings.',
+      'Read the Human Life Value, net coverage need and coverage gap.',
+      'Copy the link or download the .txt summary.'
+    ],
+    faqs: [
+      ['Is this life insurance calculator free?', 'Yes. It is free with no ads, no sign-up and no paywall.'],
+      ['Is the result a guaranteed cover amount?', 'No — this is an estimation tool only and does not constitute financial or insurance advice. Consult a qualified advisor before buying any policy.'],
+      ['Is my data uploaded anywhere?', 'No. Everything is processed locally in your browser. Nothing is sent to a server.'],
+      ['What is the Human Life Value approach?', "It estimates cover based on the economic value of your future earnings (income × working years left), plus debts and future expenses, minus existing cover and savings."],
+      ['Can I download the summary?', 'Yes — download it as a plain-text .txt file, or copy the shareable link to your clipboard.'],
+      ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.']
+    ]
   }
 };
 

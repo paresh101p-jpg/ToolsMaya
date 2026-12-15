@@ -6310,6 +6310,30 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 294,
+      "slug": "life-insurance-coverage-calculator",
+      "name": "Life Insurance Coverage Calculator",
+      "category": "Insurance Tools",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12h20\"/><path d=\"M2 8h20\"/><path d=\"M2 16h20\"/><rect x=\"3\" y=\"3\" width=\"7\" height=\"10\" rx=\"2\" ry=\"2\"/><path d=\"M12 3v18\"/></svg>",
+      "description": "Estimate recommended life insurance coverage using the Human Life Value approach. Enter annual income, working years left, debts, future expenses, existing cover and savings. 100% client-side, no sign-up, no ads.",
+      "features": [
+        "Human Life Value = annual income \u00d7 years to retirement \u00d7 multiplier",
+        "Total needs = HLV + outstanding debt + future expenses",
+        "Net recommended cover = total needs \u2212 existing coverage \u2212 savings",
+        "Multiple currencies: USD, INR, EUR, GBP, CAD, AUD",
+        "Adjustable income multiplier and years to retirement",
+        "Copy shareable result link, works offline",
+        "Download summary as .txt",
+        "No API, no signup, 100% client-side and private"
+      ],
+      "searchVolume": "~7K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }
