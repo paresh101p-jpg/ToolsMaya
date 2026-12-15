@@ -409,3 +409,8 @@ DATE: 2026-12-15
 TOOL: 401(k) Contribution & Employer Match Calculator (https://toolsmaya.com/?tool=401k-contribution-match-calculator)
 TYPE: Instagram/Facebook 3:4
 PROMPT: A clean 3:4 modern office scene with a laptop showing a 401(k) growth bar chart, calculator, notebook and coins, soft professional lighting, subtle retirement motifs (upward bar chart, percentage, coin stack), premium editorial style, no text, organized and wealth-building mood.
+
+DATE: 2026-12-15
+TOOL: Currency Converter & Exchange Fee Calculator (https://toolsmaya.com/?tool=currency-converter-exchange-fee-calculator)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A clean 3:4 modern desk scene with a laptop showing currency symbols ($ € £ ₹ ¥) and arrows, calculator, notebook and stacked coins, soft professional lighting, subtle finance/forex motifs (currency symbols, percentage, coin stack), premium editorial style, no text, organized and wealth-building mood.
