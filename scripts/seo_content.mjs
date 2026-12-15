@@ -8448,6 +8448,34 @@ export const TOOL_CONTENT = {
       { q: 'Can I make a lineup on my phone?', a: 'Yes. The editor and pitch preview work on mobile. For the easiest editing, type names in the form and then download the PNG when it looks right.' }
     ]
   },
+
+  'obs-streaming-bitrate-calculator': {
+    tagline: 'Find the right OBS bitrate for Twitch, YouTube, or Kick without guessing — free and private.',
+    intro: "Dropping frames mid-stream feels awful, and blurry gameplay looks even worse. Most bitrate advice online is either vague (\"just use 6000\") or ignores the real limits: your upload speed, the platform cap, and how much motion your game has.\n\nMaya built this OBS streaming bitrate calculator to give you a number you can actually use. Pick your platform, resolution, FPS, encoder, and content type, and you will get a recommended video bitrate, a BPP quality score, and a clear upload headroom check. It also shows OBS-ready settings and a recording size estimate. Everything runs in your browser — no account, no uploads.",
+    features: [
+      'Recommended video and audio bitrate for Twitch, YouTube, Kick, Facebook, or custom ingest',
+      'BPP (bits-per-pixel) quality score so you know if motion will look clean or blocky',
+      'Upload headroom check using the 70% rule to reduce dropped frames',
+      'Encoder-aware suggestions (x264, NVENC/AMF/QuickSync, AV1) with practical notes',
+      'OBS-ready settings summary plus recording/storage estimate (MB/min, GB/hr)',
+      'Copy summary or export as .txt — 100% client-side and private'
+    ],
+    steps: [
+      'Choose your platform (Twitch, YouTube, Kick, Facebook) and set resolution/FPS.',
+      'Select motion level and encoder, then enter your upload speed (Mbps).',
+      'Click “Calculate bitrate” to see the recommended video/audio bitrate and BPP quality score.',
+      'Copy the OBS-ready settings or export the summary, and adjust if your upload headroom is tight.'
+    ],
+    faqs: [
+      { q: 'What bitrate should I use for Twitch in OBS?', a: 'Twitch commonly caps video bitrate around 6000 kbps for most streamers. For 1080p 60fps fast gameplay that is often tight, so many streamers use 936p or 720p at 60fps for a cleaner look. This calculator recommends a bitrate based on your exact settings and the Twitch cap.' },
+      { q: 'What is BPP in streaming?', a: 'BPP (bits per pixel) measures how many bits you give each pixel per second. Higher BPP usually means cleaner motion and fewer compression blocks. As a rough guide, around 0.09–0.12 is good for H.264 live streaming, and fast games need more.' },
+      { q: 'How much upload speed do I need for streaming?', a: 'A safe rule is to keep your total stream bitrate under about 70% of your upload speed. For example, a 6000 kbps video + 160 kbps audio stream (6.16 Mbps total) needs roughly 8.8 Mbps upload headroom.' },
+      { q: 'Is NVENC or x264 better for OBS?', a: 'x264 can look slightly better at the same bitrate but uses your CPU. NVENC/AMF/QuickSync uses your GPU and is easier on most gaming PCs. AV1 can look better at lower bitrates but needs newer hardware and platform support.' },
+      { q: 'Why does my stream look pixelated during fast motion?', a: 'Fast motion (FPS, racing, sports) needs more bitrate per pixel. If your BPP is low or you hit a platform cap, the encoder compresses harder and blocks appear. Lowering resolution/FPS or increasing bitrate usually fixes it.' },
+      { q: 'Is this bitrate calculator private?', a: 'Yes. All calculations run in your browser. Your settings are not uploaded to any server. Saved preferences (if used) stay in your local browser storage.' },
+      { q: 'What keyframe interval should I use?', a: 'Most platforms recommend a 2-second keyframe interval for live streaming. This tool shows that recommendation in the OBS settings summary.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

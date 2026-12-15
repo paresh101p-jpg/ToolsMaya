@@ -7039,6 +7039,27 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 322,
+      "slug": "obs-streaming-bitrate-calculator",
+      "name": "Streaming Bitrate Calculator for OBS (Twitch, YouTube, Kick)",
+      "category": "Esports & Streaming Games",
+      "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 12 2 2l6 20 4-9 9-4z\"/><path d=\"m14 10 4 4\"/></svg>",
+      "description": "Find the best OBS streaming bitrate for Twitch, YouTube, Kick, or Facebook. Get recommended video/audio bitrate, BPP quality score, upload headroom check, and recording size estimate. Free, private, 100% client-side.",
+      "features": [
+        "Recommended video/audio bitrate for Twitch, YouTube, Kick, Facebook, or custom",
+        "BPP quality score with motion, FPS, resolution, and encoder (x264/NVENC/AV1) inputs",
+        "Upload speed headroom check (70% rule) to avoid dropped frames",
+        "OBS-ready settings summary: CBR, keyframe interval, encoder notes",
+        "Recording/storage estimate + copy/export summary — 100% client-side"
+      ],
+      "searchVolume": 70000,
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }
