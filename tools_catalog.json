@@ -6664,6 +6664,32 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 307,
+      "slug": "mole-mass-converter-solution-dilution",
+      "name": "Mole Mass Converter & Solution Dilution Calculator",
+      "category": "Chemistry & Lab",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><path d='M12 6v6l4 2'/><path d='M5 12h14'/><path d='M9 16h6'/></svg>",
+      "description": "Convert between moles, mass, and molarity for chemistry solutions. Calculate dilution (M₁V₁ = M₂V₂), percent solutions, and PPM. Includes molar mass lookup for common elements and compounds. 100% client-side, no signup.",
+      "features": [
+        "Mole ↔ mass ↔ molarity conversion with atomic weight lookup",
+        "Solution dilution calculator: M₁V₁ = M₂V₂ formula",
+        "Percent solution (w/v, w/w, v/v) preparation",
+        "PPM (parts per million) converter for dilute solutions",
+        "Molar mass calculator for common elements and compounds",
+        "Step-by-step calculation breakdown with units",
+        "Live percentage progress indicator during calculation",
+        "Shareable result link and downloadable .txt summary",
+        "Mobile-safe responsive layout",
+        "No API, no signup, 100% client-side and private"
+      ],
+      "searchVolume": "~15K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }

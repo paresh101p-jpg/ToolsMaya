@@ -7992,7 +7992,43 @@ export const TOOL_CONTENT = {
       ['Can I download or share results?', 'Yes — copy a shareable link to your clipboard or download the full summary as a plain-text .txt file.'],
       ['Does it work offline?', 'Yes. Once the page loads, the calculator works offline in your browser.']
     ]
+  },
+  'mole-mass-converter-solution-dilution': {
+    tagline: 'Convert moles, mass, molarity — plus dilution, percent solution, and PPM — free and private.',
+    intro: [
+      'Working in a chemistry lab or studying chemistry? This Mole Mass Converter & Solution Dilution Calculator helps you convert between moles, mass, and molarity, calculate solution dilution using M₁V₁ = M₂V₂, prepare percent solutions, and convert to PPM. Includes a molar mass lookup for common elements and compounds.',
+      'Everything runs locally in your browser — no values are uploaded, no account is needed, and there are no ads or paywalls. A live progress indicator runs while calculating, and you can download the result as a .txt file. Works on mobile and desktop, and offline once loaded.'
+    ],
+    features: [
+      'Mole → mass → molarity conversion with atomic weight lookup',
+      'Solution dilution calculator: M₁V₁ = M₂V₂ formula',
+      'Percent solution preparation (w/v, w/w, v/v)',
+      'PPM (parts per million) converter for dilute solutions',
+      'Molar mass calculator for common elements and compounds',
+      'Step-by-step calculation breakdown with units',
+      'Live percentage progress indicator during calculation',
+      'Shareable result link and downloadable .txt summary',
+      'Mobile-safe responsive layout',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Choose a calculator mode: Mole → Mass → Molarity, Solution Dilution, Percent Solution, or PPM Converter.',
+      'Enter your known values (mass, moles, molarity, volume, or formula).',
+      'For dilution, enter any 3 of 4 values to solve for the 4th.',
+      'Click Calculate to see instant results with units.',
+      'Review the step-by-step breakdown and relationships.',
+      'Download the result summary as a plain-text .txt file.'
+    ],
+    faqs: [
+      ['Is this chemistry calculator free?', 'Yes. It is completely free with no ads, no sign-up, and no usage limits.'],
+      ['Is my data private?', 'Yes. All calculations run 100% locally in your browser. No chemical data is uploaded or stored anywhere.'],
+      ['What formulas does it support?', 'Common elements (H, O, Na, Cl, Fe, etc.) and compounds (H2O, NaCl, CO2, C6H12O6, etc.) are built into the molar mass lookup.'],
+      ['How does dilution calculation work?', 'It uses M₁V₁ = M₂V₂: initial molarity times initial volume equals final molarity times final volume. Enter any 3 values to find the 4th.'],
+      ['What is PPM?', 'PPM (parts per million) measures very dilute concentrations — 1 ppm = 1 mg of solute per kg of solution.'],
+      ['Does it work offline?', 'Yes. Once the page loads, the calculator works offline in your browser.']
+    ]
   }
+
 };
 
 
