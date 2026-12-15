@@ -6429,6 +6429,31 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 298,
+      "slug": "50-30-20-budget-rule-calculator",
+      "name": "50/30/20 Budget Rule Calculator",
+      "category": "Budgeting & Savings",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M22 7H2\"/><path d=\"M13 3v10l5-5z\"/></svg>",
+      "description": "Split your monthly after-tax income into needs (50%), wants (30%) and savings/debt (20%) with adjustable percentages.",
+      "features": [
+        "50/30/20 budget rule applied to monthly income",
+        "Adjustable percentage sliders for each category",
+        "Monthly, annual and weekly breakdown per category",
+        "Total percentage validator (warns if not 100%)",
+        "Export full plan to CSV",
+        "Global currency support (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
+        "Live percentage progress indicator",
+        "Reset to defaults button",
+        "100% client-side, free, private — no signup, no server upload, no ads"
+      ],
+      "searchVolume": "~18K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }

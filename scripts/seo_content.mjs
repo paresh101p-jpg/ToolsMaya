@@ -7642,6 +7642,43 @@ export const TOOL_CONTENT = {
       ['Does it work on mobile?', 'Yes. The layout and breakdown table are responsive, so you can track your crypto positions on any phone or tablet.'],
       ['Is this financial or tax advice?', 'No — this is an estimation and planning tool only. Crypto prices are volatile and tax rules vary by country. Consult a qualified professional before making investment or tax decisions.']
     ]
+  },
+
+  '50-30-20-budget-rule-calculator': {
+    tagline: 'Split monthly after-tax income into needs (50%), wants (30%) and savings/debt (20%) with adjustable percentages.',
+    intro: [
+      'Not sure how to divide your paycheck each month? The 50/30/20 budget rule is a simple, time-tested framework: spend 50% of your after-tax income on needs, 30% on wants, and put 20% toward savings or debt repayment. This free 50/30/20 Budget Rule Calculator does the math for you and shows monthly, annual and weekly amounts for every category.',
+      'Enter your monthly take-home pay, pick your currency, and tweak the percentage sliders if your situation calls for a different split. The tool validates that your percentages add up to 100%, builds a category breakdown table, and lets you export the plan as a CSV file. Everything runs locally in your browser — no income details are uploaded, no account is needed, and there are no ads or paywalls.'
+    ],
+    features: [
+      '50/30/20 budget rule applied to monthly after-tax income',
+      'Adjustable percentage sliders for needs, wants and savings/debt',
+      'Monthly, annual and weekly amount per category',
+      'Total percentage validator — turns green at 100%, red otherwise',
+      'Export the full budget plan to CSV',
+      'Global currency support: USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY and SAR',
+      'Live percentage progress indicator while calculating',
+      'Reset to defaults with one click',
+      '100% client-side, free and private — no signup, no server upload, no ads'
+    ],
+    steps: [
+      'Enter your monthly after-tax (take-home) income.',
+      'Choose your display currency from the dropdown.',
+      'Review the default 50% needs / 30% wants / 20% savings split.',
+      'Drag the sliders to adjust percentages if your situation needs a different split.',
+      'Watch the total percentage — it should add up to 100%.',
+      'Read the monthly, annual and weekly amounts for each category.',
+      'Download the plan as a CSV file.'
+    ],
+    faqs: [
+      ['Is this budget calculator free?', 'Yes. It is completely free with no ads, no sign-up and no paywall.'],
+      ['Is my income data uploaded anywhere?', 'No. All calculations run locally in your web browser. Nothing is sent to or stored on any server.'],
+      ['What is the 50/30/20 rule?', 'It is a simple budgeting guideline: 50% of after-tax income for needs, 30% for wants, and 20% for savings or debt repayment.'],
+      ['Can I change the percentages?', 'Yes — drag the sliders to set your own split. The validator shows whether the total adds up to 100%.'],
+      ['Can I download my budget?', 'Yes — click Export CSV to download your full plan as a spreadsheet-compatible file.'],
+      ['Which currencies does it support?', 'USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY and SAR are supported for display.'],
+      ['Is this financial advice?', 'No — this is an estimation and planning tool only. Your actual budget depends on your obligations, goals and local cost of living. Consider consulting a qualified financial professional.']
+    ]
   }
 };
 

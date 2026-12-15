@@ -303,9 +303,11 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Debt Payoff Strategy Calculator — Snowball vs Avalanche](https://toolsmaya.com/?tool=debt-payoff-strategy-calculator): Compare debt payoff strategies — snowball (smallest balance first) vs avalanche (highest interest first). Enter multiple debts with balance, APR and minimum payment, then see payoff dates, total interest and money saved with each method. 100% local, no sign-up.
 - [Dividend Yield & Reinvestment (DRIP) Calculator](https://toolsmaya.com/?tool=dividend-yield-reinvestment-calculator): Calculate long-term dividend growth, compound returns, and portfolio value with DRIP enabled.
 - [Crypto Dollar-Cost Averaging (DCA) & Profit Calculator](https://toolsmaya.com/?tool=crypto-dca-profit-calculator): Work out your average cost, total coins, current value and profit/loss across multiple crypto purchases. 100% client-side, free and private.
+- [50/30/20 Budget Rule Calculator](https://toolsmaya.com/?tool=50-30-20-budget-rule-calculator): Split your monthly after-tax income into needs (50%), wants (30%) and savings/debt (20%) with adjustable percentages.
 
 ## Guides
 
+- [50/30/20 Budget Rule Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/50-30-20-budget-rule-calculator): Guide: Split your monthly after-tax income into needs (50%), wants (30%) and savings/debt (20%) with adjustable percentages. Free, private and instant.
 - [Audio Joiner & Merger: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/audio-joiner-merger): Guide: Join multiple audio files (MP3, WAV, OGG, AAC) into one WAV file. Arrange order, set gap between tracks, optional volume normalization. 100%.
 - [Audio Speed & Pitch Changer: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/audio-speed-pitch-changer): Guide: Change playback speed (0.25x to 3x) and shift pitch (semitones) of any audio file. Real-time preview, progress bar, WAV download. 100% client-side.
 - [Bracelet & Bangle Size Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/bracelet-bangle-size-calculator): Guide: Find your bracelet or bangle size from wrist measurement. Get recommended length, diameter and size label in cm/inches. 100% client-side, no sign-up.
