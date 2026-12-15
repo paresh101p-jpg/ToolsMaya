@@ -347,3 +347,8 @@ DATE: 2026-12-15
 TOOL: Social Media Video Cropper & Resizer (https://toolsmaya.com/?tool=social-media-video-cropper)
 TYPE: Instagram/Facebook 3:4
 PROMPT: A vibrant 3:4 flat-lay of a smartphone playing a vertical video, surrounded by social media icons, film reels and a clapperboard on a gradient purple-blue background, bold creative studio light, subtle video-aspect-ratio motifs (9:16, 1:1, 16:9), premium creator-economy editorial style, no text, dynamic and energetic mood.
+
+DATE: 2026-12-15
+TOOL: Audio Joiner & Merger (https://toolsmaya.com/?tool=audio-joiner-merger)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A warm 3:4 lifestyle shot of headphones, a vinyl record and a vintage cassette recorder on a wooden table, soft golden hour light, subtle sound-wave and audio-editing motifs, premium music-producer editorial style, no text, calm and creative mood.
