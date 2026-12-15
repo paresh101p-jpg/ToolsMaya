@@ -394,3 +394,8 @@ DATE: 2026-12-15
 TOOL: Dividend Yield & Reinvestment (DRIP) Calculator (https://toolsmaya.com/?tool=dividend-yield-reinvestment-calculator)
 TYPE: Instagram/Facebook 3:4
 PROMPT: A clean 3:4 modern home office scene with a laptop showing a rising dividend growth chart, a calculator, a small potted plant and a stack of coins, soft natural window light, subtle finance/compounding motifs (upward curve, percentage, dividend payout), premium editorial style, no text, organized and wealth-building mood.
+
+DATE: 2026-12-15
+TOOL: Crypto Dollar-Cost Averaging (DCA) & Profit Calculator (https://toolsmaya.com/?tool=crypto-dca-profit-calculator)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A clean 3:4 modern desk scene with a laptop showing crypto charts and a rising DCA curve, calculator, notebook and stacked coins, soft professional lighting, subtle finance/compounding motifs (upward curve, percentage, coin stack), premium editorial style, no text, organized and wealth-building mood.
