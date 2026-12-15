@@ -114,7 +114,9 @@ for (const lang of LANGUAGES) {
 </html>`;
 
     fs.writeFileSync(path.join(toolsDir, `${t.slug}.html`), toolHtml);
-    newSitemapUrls.push({ loc: toolUrl, lastmod: t.updatedAt || today, image: `${SITE}/assets/og/tool-${t.slug}.png` });
+    const ogImgRel = `assets/og/tool-${t.slug}.png`;
+    const ogImgUrl = fs.existsSync(ogImgRel) ? `${SITE}/${ogImgRel}` : `${SITE}/assets/og/home.png`;
+    newSitemapUrls.push({ loc: toolUrl, lastmod: t.updatedAt || today, image: ogImgUrl });
   }
 
   // 2b. Generate /<lang>/<static>.html for 6 core static pages
