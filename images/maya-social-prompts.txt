@@ -439,3 +439,9 @@ DATE: 2026-12-15
 TOOL: Torque Calculator (https://toolsmaya.com/?tool=torque-calculator)
 TYPE: Instagram/Facebook 3:4
 PROMPT: A clean 3:4 modern desk scene with a laptop showing a wrench turning a bolt with a rotation arrow, calculator, notebook and a torque wrench, soft professional lighting, subtle mechanical motifs (wrench, bolt, rotation arrow, N·m symbol), premium editorial style, no text, organized and wealth-building mood.
+
+DATE: 2026-12-15
+TOOL: Debt Payoff Strategy Calculator — Snowball vs Avalanche (https://toolsmaya.com/?tool=debt-payoff-strategy-calculator)
+TYPE: NEW TOOL
+PROMPT: A clean 3:4 modern desk scene featuring Maya (same reference face, warm confident smile, natural proportions, choli neckline, bird-vine tattoo on left chest) wearing a deep teal embroidered choli with gold trim and soft cream bottoms, standing at a bright home office desk with a laptop showing a side-by-side snowball vs avalanche debt comparison — two columns with balance bars, APR percentages and payoff dates. A notebook with debt names and minimum payments, a calculator, and a green "DEBT-FREE DATE" badge on screen. Soft morning window light, shallow depth of field, premium editorial finance photography.
+# Create a premium 3:4 Instagram and Facebook social post. Large bold 3D typography across the top: "WHICH DEBT FIRST?" in white with a thick deep-teal outline and subtle glow. Below it a clean line: "Debt Payoff Strategy Calculator — Snowball vs Avalanche". On the lower third, four short bullet highlights with small check icons: "Add multiple debts", "Snowball vs Avalanche", "Interest saved", "Debt-free date". Bottom bar in deep teal with white text: "Search: toolsmaya.com". High contrast, tidy layout, all text spelled correctly and clearly legible, no watermark, no gibberish text.
