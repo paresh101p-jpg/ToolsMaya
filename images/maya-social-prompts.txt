@@ -424,3 +424,8 @@ DATE: 2026-12-15
 TOOL: Mean, Median, Mode & Standard Deviation Calculator (https://toolsmaya.com/?tool=mean-median-mode-std-calculator)
 TYPE: Instagram/Facebook 3:4
 PROMPT: A clean 3:4 modern desk scene with a laptop showing a histogram bar chart, calculator, notebook and coins, soft professional lighting, subtle statistics motifs (bar chart, mean/median/mode numbers, coin stack), premium editorial style, no text, organized and wealth-building mood.
+
+DATE: 2026-12-15
+TOOL: Ohm's Law Calculator (https://toolsmaya.com/?tool=ohms-law-calculator)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A clean 3:4 modern desk scene with a laptop showing a circuit diagram with battery, resistor and glowing bulb, calculator, notebook and coins, soft professional lighting, subtle electricity motifs (circuit, voltage/current/resistance symbols, bulb glow), premium editorial style, no text, organized and wealth-building mood.
