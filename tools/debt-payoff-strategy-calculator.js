@@ -210,7 +210,14 @@ export function mount(container) {
   // ---------- Header card ----------
   const headCard = document.createElement('div'); headCard.className = 'dps-card';
   const headTitle = document.createElement('div'); headTitle.className = 'dps-title';
-  headTitle.innerHTML = '<span aria-hidden="true">💳</span> Debt Payoff Strategy Calculator <em>— Snowball vs Avalanche</em>';
+  const icon = document.createElement('span');
+  icon.setAttribute('aria-hidden','true');
+  icon.textContent = '💳';
+  headTitle.appendChild(icon);
+  headTitle.appendChild(document.createTextNode(' Debt Payoff Strategy Calculator '));
+  const em = document.createElement('em');
+  em.textContent = '— Snowball vs Avalanche';
+  headTitle.appendChild(em);
   headCard.appendChild(headTitle);
   const headNote = document.createElement('div'); headNote.className = 'dps-note';
   headNote.textContent = 'Enter your debts (credit cards, personal loans, medical bills, etc.) with balance, APR and minimum monthly payment. Compare snowball vs avalanche to see which gets you debt-free faster and saves more interest. Everything runs in your browser — nothing is uploaded.';
@@ -468,8 +475,12 @@ export function mount(container) {
       const p = snowball.perDebt.find(x => x.name === d.name);
       const line = document.createElement('div');
       line.style.cssText = 'margin-bottom:4px;display:flex;justify-content:space-between;gap:10px;';
-      line.innerHTML = '<span>' + (idx + 1) + '. ' + (d.name || 'Debt') + ' — ' + fmtMoney(d.balance, cur) + ' @ ' + d.apr.toFixed(2) + '%</span>' +
-        '<span>' + (p && p.payoffMonth !== null ? 'Month ' + p.payoffMonth : '—') + '</span>';
+      const left = document.createElement('span');
+      left.textContent = (idx + 1) + '. ' + (d.name || 'Debt') + ' — ' + fmtMoney(d.balance, cur) + ' @ ' + d.apr.toFixed(2) + '%';
+      const right = document.createElement('span');
+      right.textContent = (p && p.payoffMonth !== null ? 'Month ' + p.payoffMonth : '—');
+      line.appendChild(left);
+      line.appendChild(right);
       list.appendChild(line);
     });
     detail.appendChild(list);

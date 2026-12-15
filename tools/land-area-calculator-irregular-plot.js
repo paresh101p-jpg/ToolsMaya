@@ -10,11 +10,11 @@ const UNITS = [
   ['sq m', 'm²', 1.0],
   ['acres', 'ac', 4046.8564224],
   ['hectares', 'ha', 10000.0],
-  ['bigha', 'बीघा', 2529.285264],      // approx 1 bigha (varies by region, using common standard)
-  ['kanal', 'كنال', 505.857],          // 1 kanal = 505.857 m²
-  ['marla', 'مرلہ', 25.29285],         // 1 marla = 25.29285 m²
-  ['guntha', 'गुंथा', 101.171],        // 1 guntha = 101.171 m²
-  ['cents', '¢', 40.4686]              // 1 cent = 40.4686 m²
+  ['bigha', 'bigha', 2529.285264],      // approx 1 bigha (varies by region, using common standard)
+  ['kanal', 'kanal', 505.857],          // 1 kanal = 505.857 m²
+  ['marla', 'marla', 25.29285],         // 1 marla = 25.29285 m²
+  ['guntha', 'guntha', 101.171],        // 1 guntha = 101.171 m²
+  ['cents', 'cent', 40.4686]            // 1 cent = 40.4686 m²
 ];
 
 function toM2(value, unit) {
@@ -231,16 +231,17 @@ export function mount(container) {
     rem.type = 'button';
     rem.textContent = '✕';
     rem.style.cssText = btnOutline + 'flex:0 0 auto;';
+    const entry = {len: lenInp, ang: angInp, row};
     rem.addEventListener('click', () => {
       row.remove();
-      const idx = sideInputs.indexOf({len: lenInp, ang: angInp});
+      const idx = sideInputs.indexOf(entry);
       if (idx >= 0) sideInputs.splice(idx, 1);
     });
     row.appendChild(lenInp);
     row.appendChild(angInp);
     row.appendChild(rem);
     sidesGrid.appendChild(row);
-    sideInputs.push({len: lenInp, ang: angInp});
+    sideInputs.push(entry);
   }
 
   const addSideBtn = document.createElement('button');
@@ -295,16 +296,17 @@ export function mount(container) {
     rem.type = 'button';
     rem.textContent = '✕';
     rem.style.cssText = btnOutline + 'flex:0 0 auto;';
+    const entry = {x: xInp, y: yInp, row};
     rem.addEventListener('click', () => {
       row.remove();
-      const idx = coordInputs.indexOf({x: xInp, y: yInp});
+      const idx = coordInputs.indexOf(entry);
       if (idx >= 0) coordInputs.splice(idx, 1);
     });
     row.appendChild(xInp);
     row.appendChild(yInp);
     row.appendChild(rem);
     coordsGrid.appendChild(row);
-    coordInputs.push({x: xInp, y: yInp});
+    coordInputs.push(entry);
   }
 
   const addCoordBtn = document.createElement('button');
