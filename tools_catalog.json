@@ -6097,6 +6097,28 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 285,
+      "slug": "wedding-drink-alcohol-calculator",
+      "name": "Wedding Drink & Alcohol Calculator",
+      "category": "Weddings & Events",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 22h8M12 11v11M7 3h10l-2 8H9L7 3z\"/></svg>",
+      "description": "Estimate how much beer, wine, spirits, mixers and water you need for a wedding or event based on guests, hours and drink preferences. 100% client-side, no sign-up, no ads.",
+      "features": [
+        "Beer, wine, spirits and mixer estimates by guest count",
+        "Adjustable event hours and drink preference split",
+        "Includes buffer and water/non-alcoholic suggestions",
+        "Copy shareable result link, local storage, offline-friendly",
+        "No API, no signup, 100% client-side and private",
+        "Responsible-serving reminder included"
+      ],
+      "searchVolume": "~60K+/mo",
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }

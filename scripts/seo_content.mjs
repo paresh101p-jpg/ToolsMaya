@@ -7174,6 +7174,36 @@ export const TOOL_CONTENT = {
       ['Are sizes the same for every brand?', 'No. Brands and styles vary. Use this as a practical guide and check the seller’s size chart when available.'],
       ['Does it work on mobile?', 'Yes. It is mobile-friendly and works offline after the page loads.']
     ]
+  },
+  'wedding-drink-alcohol-calculator': {
+    tagline: 'Plan wedding drinks with confidence, not guesswork.',
+    intro: [
+      'Buying drinks for a wedding is stressful. Too little and guests notice. Too much and your budget takes the hit. This wedding drink calculator helps you estimate beer, wine, spirits, mixers, and water based on your guest count and event hours.',
+      'Enter your guest count, how many will drink alcohol, the event length, and your drink mix. You’ll get a clear estimate with a sensible buffer. Everything runs in your browser — no account, no uploads, and no tracking.'
+    ],
+    features: [
+      'Estimates beer, wine, spirits, mixers, and water',
+      'Adjustable guest count, drinking percentage, and event hours',
+      'Custom drink mix split (beer/wine/cocktails/non-alcoholic)',
+      'Includes buffer and responsible-serving reminder',
+      'Copy a shareable result link, saved locally, works offline',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Enter your guest count and the percent who will drink alcohol.',
+      'Set the event duration in hours.',
+      'Adjust the drink mix for beer, wine, cocktails, and non-alcoholic.',
+      'Tap Calculate drinks to see quantities and bottle estimates.',
+      'Use Copy result link to save or share with your planner.'
+    ],
+    faqs: [
+      ['How many drinks per person for a wedding?', 'A common rule is one drink per guest per hour. This calculator uses that rule and adds a buffer.'],
+      ['How many glasses of wine are in a bottle?', 'A standard 750 ml wine bottle gives about 5 glasses.'],
+      ['How many drinks from a 750 ml spirits bottle?', 'A standard 750 ml bottle gives about 16 standard mixed drinks.'],
+      ['Is this wedding alcohol calculator free?', 'Yes. It is free with no ads, no sign-up, and no paywall.'],
+      ['Is my event data private?', 'Yes. Your inputs stay in your browser. Nothing is uploaded to Tools Maya.'],
+      ['Should I include non-alcoholic drinks?', 'Yes. Always offer water and non-alcoholic options, and plan safe transportation for guests.']
+    ]
   }
 };
 

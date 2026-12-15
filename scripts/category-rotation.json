@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "lastIndex": 47,
-  "lastCategory": "Jewelry & Accessories",
-  "totalRuns": 54,
-  "nextIndex": 48,
-  "nextCategory": "Weddings & Events",
+  "lastIndex": 48,
+  "lastCategory": "Weddings & Events",
+  "totalRuns": 55,
+  "nextIndex": 49,
+  "nextCategory": "Photography & Video",
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
@@ -338,10 +338,10 @@
     },
     "Weddings & Events": {
       "index": 48,
-      "toolsAdded": 0,
-      "lastPicked": null,
+      "toolsAdded": 1,
+      "lastPicked": "2026-12-15",
       "lastResult": null,
-      "lastSlug": null
+      "lastSlug": "wedding-drink-alcohol-calculator"
     },
     "Photography & Video": {
       "index": 49,
