@@ -309,6 +309,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Percentage Calculator (Multi-Mode)](https://toolsmaya.com/?tool=percentage-calculator-multi): Work out percentages fast: X% of Y, X is what % of Y, percentage increase / decrease, and add / subtract a percent.
 - [Mean, Median, Mode & Standard Deviation Calculator](https://toolsmaya.com/?tool=mean-median-mode-std-calculator): Enter a list of numbers and get count, sum, mean, median, mode, min, max, range, variance and standard deviation (sample and population).
 - [Ohm's Law Calculator](https://toolsmaya.com/?tool=ohms-law-calculator): Solve V = I × R and power P = I² × R. Pick what you want to find, enter any two values, and get the third instantly.
+- [Electricity Bill & Energy Cost Calculator](https://toolsmaya.com/?tool=electricity-bill-calculator): Estimate your monthly electricity bill. Add appliances with wattage, daily usage hours and days per month, then set your electricity rate per kWh.
 
 ## Guides
 
@@ -323,6 +324,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Currency Converter & Exchange Fee Calculator Guide | Tools](https://toolsmaya.com/blog/currency-converter-exchange-fee-calculator): Guide: Convert between currencies using your own exchange rate, and see exactly how much you get after foreign transaction / card fees. Free, private and.
 - [Debt Payoff Strategy Calculator — Snowball vs Avalanche](https://toolsmaya.com/blog/debt-payoff-strategy-calculator): Guide: Compare debt payoff strategies — snowball (smallest balance first) vs avalanche (highest interest first). Enter multiple debts with balance, APR and.
 - [Dividend Yield & Reinvestment Calculator Guide | Tools Maya](https://toolsmaya.com/blog/dividend-yield-reinvestment-calculator): Guide: Calculate long-term dividend growth, compound returns, and portfolio value with DRIP enabled. Free, private and instant. No sign-up, no uploads.
+- [Electricity Bill & Energy Cost Calculator Guide | Tools Maya](https://toolsmaya.com/blog/electricity-bill-calculator): Guide: Estimate your monthly electricity bill. Add appliances with wattage, daily usage hours and days per month, then set your electricity rate per kWh.
 - [Freight Density & Class Calculator Guide | Tools Maya](https://toolsmaya.com/blog/freight-density-class-calculator): Guide: Calculate freight density from parcel/pallet dimensions and weight, and estimate the NMFC freight class for LTL shipping quotes. Supports.
 - [Life Insurance Coverage Calculator Guide | Tools Maya](https://toolsmaya.com/blog/life-insurance-coverage-calculator): Guide: Estimate recommended life insurance coverage using the Human Life Value approach. Enter annual income, working years left, debts, future expenses.
 - [Loan Affordability Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/loan-affordability-calculator): Guide: Calculate the maximum loan amount and EMI you can afford based on monthly income, existing EMIs, interest rate and loan term. Helps plan borrowing.

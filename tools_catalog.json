@@ -6582,6 +6582,32 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 304,
+      "slug": "electricity-bill-calculator",
+      "name": "Electricity Bill & Energy Cost Calculator",
+      "category": "Electrical & Electronics",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20 15V13a4 4 0 0 0-8 0v2h-2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2z\"></path><polyline points=\"7 13 12 18 15 13\"></polyline></svg>",
+      "description": "Estimate your monthly electricity bill. Add appliances with wattage, daily usage hours and days per month, then set your electricity rate per kWh.",
+      "features": [
+        "Add multiple appliances with name, wattage, hours/day and days/month",
+        "Set electricity rate per kWh and billing days",
+        "Daily kWh, monthly kWh and estimated bill",
+        "Per-appliance cost breakdown table",
+        "Add / remove appliances dynamically",
+        "Export full breakdown to CSV",
+        "Reset to defaults button",
+        "Live percentage progress indicator while calculating",
+        "Mobile-safe responsive layout",
+        "100% client-side, free, private — no signup, no server upload, no ads"
+      ],
+      "searchVolume": "~25K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }

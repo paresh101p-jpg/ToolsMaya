@@ -7866,6 +7866,44 @@ export const TOOL_CONTENT = {
       ['Does it work on mobile?', 'Yes — the layout and input fields are responsive, so you can calculate on any phone or tablet.'],
       ['Does it work offline?', 'Yes — once the page is loaded, everything runs in your browser with no internet needed.']
     ]
+  },
+
+  'electricity-bill-calculator': {
+    tagline: 'Estimate your monthly electricity bill. Add appliances with wattage, daily usage hours and days per month, then set your electricity rate per kWh.',
+    intro: [
+      'Wondering how much your appliances contribute to your monthly electricity bill? This free Electricity Bill & Energy Cost Calculator lets you add multiple appliances with their wattage, daily usage hours and days per month, then applies your electricity rate per kWh to work out daily kWh, monthly kWh and the estimated bill amount.',
+      'Enter your utility rate and billing days, add as many appliances as you need, and see a per-appliance cost breakdown. Everything runs locally in your browser — no data is uploaded, no account is needed, and there are no ads or paywalls. A live progress indicator runs while calculating, and you can download the full breakdown as a CSV file. It works on mobile and desktop, and it works offline once loaded.'
+    ],
+    features: [
+      'Add multiple appliances with name, wattage, hours/day and days/month',
+      'Set electricity rate per kWh and billing days',
+      'Daily kWh, monthly kWh and estimated bill',
+      'Per-appliance cost breakdown table',
+      'Add / remove appliances dynamically',
+      'Export full breakdown to CSV',
+      'Reset to defaults button',
+      'Live percentage progress indicator while calculating',
+      'Mobile-safe responsive layout',
+      '100% client-side, free and private — no signup, no server upload, no ads'
+    ],
+    steps: [
+      'Set your electricity rate per kWh and the number of billing days.',
+      'Add appliances with their name, wattage, daily usage hours and days per month.',
+      'Read the instant totals: daily kWh, monthly kWh and estimated bill.',
+      'Review the per-appliance cost breakdown table.',
+      'Add or remove appliances as needed to refine your estimate.',
+      'Download the full breakdown as a CSV file.',
+      'Click Reset to start over with a new estimate.'
+    ],
+    faqs: [
+      ['Is this electricity bill calculator free?', 'Yes. It is completely free with no ads, no sign-up and no paywall.'],
+      ['Is my data uploaded anywhere?', 'No. All calculations run locally in your web browser. Nothing is sent to or stored on any server.'],
+      ['How is the bill calculated?', 'Each appliance uses (wattage × hours/day × days/month) ÷ 1000 kWh per month, multiplied by your rate per kWh.'],
+      ['Can I add multiple appliances?', 'Yes — click Add appliance to add as many appliances as you need, each with its own wattage and usage.'],
+      ['Can I download my results?', 'Yes — click Export CSV to download the full appliance breakdown as a spreadsheet-compatible file.'],
+      ['Does it work on mobile?', 'Yes — the layout and input fields are responsive, so you can estimate your bill on any phone or tablet.'],
+      ['Does it work offline?', 'Yes — once the page is loaded, everything runs in your browser with no internet needed.']
+    ]
   }
 };
 
