@@ -387,3 +387,10 @@ DATE: 2026-12-15
 TOOL: Loan Affordability Calculator (https://toolsmaya.com/?tool=loan-affordability-calculator)
 TYPE: Instagram/Facebook 3:4
 PROMPT: A clean 3:4 modern office scene with a loan application document, calculator, house keys and coffee cup, soft professional lighting, subtle finance/growth motifs (upward chart, percentage), premium banking editorial style, no text, organized and trustworthy mood.
+
+2026-12-15 | debt-payoff-strategy-calculator | Instagram/Facebook 3:4 | Compare Debt Snowball vs Avalanche strategies with interactive balances, APRs, and minimum payments. Get out of debt faster, save interest, and view payoff dates. 100% private, free, client-side browser tool.
+
+DATE: 2026-12-15
+TOOL: Dividend Yield & Reinvestment (DRIP) Calculator (https://toolsmaya.com/?tool=dividend-yield-reinvestment-calculator)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A clean 3:4 modern home office scene with a laptop showing a rising dividend growth chart, a calculator, a small potted plant and a stack of coins, soft natural window light, subtle finance/compounding motifs (upward curve, percentage, dividend payout), premium editorial style, no text, organized and wealth-building mood.
