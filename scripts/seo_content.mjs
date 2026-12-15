@@ -8392,6 +8392,34 @@ export const TOOL_CONTENT = {
       { q: 'What is the countdown for?', a: 'The countdown (0, 3, 5, or 10 seconds) gives you a moment to look at the lens and settle before the script starts scrolling.' }
     ]
   },
+
+  'cricket-net-run-rate-calculator': {
+    tagline: 'Work out your cricket Net Run Rate and the exact margin you need to qualify — free, private, instant.',
+    intro: "Net Run Rate decides who goes through when points are level, and it has broken more hearts than a last-ball six. The maths is simple on paper but messy in the middle of a tournament: overs are written as 19.4 (not 19.4 overs), all-out innings use the full quota, and every run you concede earlier still counts.\n\nMaya built this NRR calculator so you can stop guessing. Enter your team's totals to see the current Net Run Rate, then switch to the scenario planner to answer the real question: \"How much do we need to win by?\" or \"How fast do we have to chase?\" It runs entirely in your browser, so your match numbers stay with you.",
+    features: [
+      'Instant Net Run Rate from total runs scored/conceded and overs faced/bowled',
+      'Scenario planner for batting first (defend a margin) and bowling first (chase in overs)',
+      'Target NRR solver that tells you the required win margin or maximum chase overs',
+      'Handles the all-out rule correctly (full quota overs when a team is bowled out)',
+      'Accepts cricket overs notation (e.g. 19.4 = 19 overs 4 balls) with clear validation',
+      'Live % progress, copyable scenario summary, and offline use — 100% client-side'
+    ],
+    steps: [
+      'Enter your total runs scored and overs faced, plus total runs conceded and overs bowled across the tournament.',
+      'Press “Calculate NRR” to see your current Net Run Rate and run rates for and against.',
+      'Open “Qualification Scenario”, choose batting first or chasing, and enter the next-match numbers.',
+      'Set a target NRR to see the exact margin (or chase pace) you need, then copy the summary.'
+    ],
+    faqs: [
+      { q: 'How is Net Run Rate (NRR) calculated in cricket?', a: 'NRR = (total runs scored ÷ total overs faced) − (total runs conceded ÷ total overs bowled) across the tournament. A positive number means you score faster than you concede.' },
+      { q: 'How do I enter overs like 19.4?', a: 'Type overs in cricket notation: 19.4 means 19 overs and 4 balls. The last digit must be 0–5 because an over has 6 balls. The calculator converts it correctly.' },
+      { q: 'What happens if a team is all out?', a: 'If a team is bowled out before using its full quota, the full quota overs count (for example 20.0 in a T20 or 50.0 in an ODI), not the overs actually bowled. The calculator follows this rule when you enter the full quota.' },
+      { q: 'Can this tell me how much I need to win by to qualify?', a: 'Yes. In the Qualification Scenario planner, enter your totals, the match scores, and a target NRR. It calculates the maximum runs you can concede (batting first) or the maximum overs to finish the chase (bowling first) to reach that NRR.' },
+      { q: 'Is this NRR calculator free and private?', a: 'Yes. It is free with no sign-up and no ads. All calculations run in your browser and your match numbers are never uploaded.' },
+      { q: 'Does it work for T20, ODI, and other formats?', a: 'Yes. It works for any format. Just enter the correct match overs quota (20 for T20, 50 for ODI, or your league’s format) and your totals.' },
+      { q: 'Why does my NRR go down even after a win?', a: 'A win can still lower NRR if you won slowly or conceded runs quickly. NRR measures scoring rate across all matches, not just the result, which is why a narrow or slow win can reduce it.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

@@ -6997,6 +6997,27 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 320,
+      "slug": "cricket-net-run-rate-calculator",
+      "name": "Cricket Net Run Rate (NRR) Calculator & Qualification Scenario Planner",
+      "category": "Sports & Cricket",
+      "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 8l8 8\"/><path d=\"M16 8l-8 8\"/></svg>",
+      "description": "Calculate cricket Net Run Rate (NRR) from your team's match totals and plan qualification scenarios. Find how much to win by or how fast to chase to reach a target NRR. Handles the all-out rule. 100% free, private, client-side.",
+      "features": [
+        "Instant NRR from total runs scored/conceded and overs faced/bowled",
+        "Qualification scenario planner: batting-first margin or chase-in-overs target",
+        "Target NRR solver — see the runs or overs you need to qualify",
+        "Correct all-out rule handling (use full quota overs when bowled out)",
+        "Live % progress, copyable summary, works offline — 100% client-side"
+      ],
+      "searchVolume": 90000,
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }
