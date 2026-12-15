@@ -6334,6 +6334,30 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 295,
+      "slug": "loan-affordability-calculator",
+      "name": "Loan Affordability Calculator",
+      "category": "Banking & Loans",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\" ry=\"2\"/><line x1=\"8\" y1=\"21\" x2=\"16\" y2=\"21\"/><line x1=\"12\" y1=\"17\" x2=\"12\" y2=\"21\"/><path d=\"M3 10h18\"/><path d=\"M3 14h18\"/></svg>",
+      "description": "Calculate the maximum loan amount and EMI you can afford based on monthly income, existing EMIs, interest rate and loan term. Helps plan borrowing within your budget. 100% client-side, no sign-up, no ads.",
+      "features": [
+        "Max affordable EMI = (monthly income \u00d7 affordability ratio) \u2212 existing EMIs",
+        "Maximum loan amount from present value of affordable EMI",
+        "Total interest and total amount payable over the term",
+        "Multiple currencies: USD, INR, EUR, GBP, CAD, AUD",
+        "Adjustable affordability ratio, interest rate and term",
+        "Copy shareable result link, works offline",
+        "Download summary as .txt",
+        "No API, no signup, 100% client-side and private"
+      ],
+      "searchVolume": "~6K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }

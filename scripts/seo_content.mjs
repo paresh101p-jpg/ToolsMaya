@@ -7500,6 +7500,39 @@ export const TOOL_CONTENT = {
       ['Can I download the summary?', 'Yes — download it as a plain-text .txt file, or copy the shareable link to your clipboard.'],
       ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.']
     ]
+  },
+
+  'loan-affordability-calculator': {
+    tagline: 'Find the maximum loan amount and EMI you can afford — free and private.',
+    intro: [
+      'Not sure how much you can safely borrow? This free calculator takes your monthly income, existing EMIs, interest rate and loan term to work out the maximum affordable EMI and the maximum loan amount you can take without overstretching your budget.',
+      'Everything runs in your browser — no financial details are uploaded, no account is needed, and there are no ads or paywalls. It works offline once loaded. A copyable link and .txt summary download make it easy to discuss with your lender or family.'
+    ],
+    features: [
+      'Max affordable EMI = (monthly income × affordability ratio) − existing EMIs',
+      'Maximum loan amount from present value of affordable EMI',
+      'Total interest and total amount payable over the term',
+      'Multiple currencies: USD, INR, EUR, GBP, CAD, AUD',
+      'Adjustable affordability ratio, interest rate and term',
+      'Copy a shareable result link, works offline',
+      'Download summary as .txt',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Enter your monthly income and choose a currency.',
+      'Enter any existing monthly EMIs or debt payments.',
+      'Set the affordability ratio (share of income for EMI), interest rate and loan term.',
+      'Read the max affordable EMI, maximum loan amount and total interest.',
+      'Copy the link or download the .txt summary.'
+    ],
+    faqs: [
+      ['Is this loan affordability calculator free?', 'Yes. It is free with no ads, no sign-up and no paywall.'],
+      ['Is the result a guaranteed loan amount?', 'No — this is an estimation tool only and does not constitute financial advice. Actual eligibility depends on lender policies, credit score and documentation.'],
+      ['Is my data uploaded anywhere?', 'No. Everything is processed locally in your browser. Nothing is sent to a server.'],
+      ['What is the affordability ratio?', 'It is the percentage of your monthly income you are willing to spend on EMIs (commonly 30-40%).'],
+      ['Can I download the summary?', 'Yes — download it as a plain-text .txt file, or copy the shareable link to your clipboard.'],
+      ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.']
+    ]
   }
 };
 
