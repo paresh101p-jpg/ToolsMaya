@@ -6608,6 +6608,32 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 305,
+      "slug": "torque-calculator",
+      "name": "Torque Calculator",
+      "category": "Mechanical & Manufacturing",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/><path d=\"M5 12h14\"/></svg>",
+      "description": "Calculate torque (τ = F × r × sin θ). Solve for torque, force, distance or angle with unit conversion (N·m, lb·ft, kgf·m).",
+      "features": [
+        "Four solve modes: Torque (τ), Force (F), Distance (r), Angle (θ)",
+        "Formula τ = F × r × sin(θ) with angle in degrees",
+        "Unit conversion: N·m, lb·ft, kgf·m",
+        "Step-by-step calculation breakdown table",
+        "Instant result display with unit",
+        "Export result to CSV",
+        "Reset to defaults button",
+        "Live percentage progress indicator while calculating",
+        "Mobile-safe responsive layout",
+        "100% client-side, free, private — no signup, no server upload, no ads"
+      ],
+      "searchVolume": "~18K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }

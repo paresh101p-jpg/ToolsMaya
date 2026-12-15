@@ -310,6 +310,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Mean, Median, Mode & Standard Deviation Calculator](https://toolsmaya.com/?tool=mean-median-mode-std-calculator): Enter a list of numbers and get count, sum, mean, median, mode, min, max, range, variance and standard deviation (sample and population).
 - [Ohm's Law Calculator](https://toolsmaya.com/?tool=ohms-law-calculator): Solve V = I × R and power P = I² × R. Pick what you want to find, enter any two values, and get the third instantly.
 - [Electricity Bill & Energy Cost Calculator](https://toolsmaya.com/?tool=electricity-bill-calculator): Estimate your monthly electricity bill. Add appliances with wattage, daily usage hours and days per month, then set your electricity rate per kWh.
+- [Torque Calculator](https://toolsmaya.com/?tool=torque-calculator): Calculate torque (τ = F × r × sin θ). Solve for torque, force, distance or angle with unit conversion (N·m, lb·ft, kgf·m).
 
 ## Guides
 
@@ -337,6 +338,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Shoe Size Converter: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/shoe-size-converter-us-uk-eu-cm): Guide: Convert shoe sizes between US, UK, EU and CM for women, men and kids. See the closest match and a full size chart. 100% client-side, no sign-up, no.
 - [Social Media Video Cropper & Resizer Guide | Tools Maya](https://toolsmaya.com/blog/social-media-video-cropper): Guide: Crop and resize any video for Instagram Reels, TikTok, Shorts and YouTube. Pick 9:16, 1:1, 4:5, 16:9 or 21:9, choose fit/fill/crop mode, preview and.
 - [Sunscreen Amount Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/sunscreen-amount-calculator): Guide: Calculate how much sunscreen to apply for face, neck, arms, legs or full body using the 2 mg/cm² guideline. See ml, teaspoons and applications per.
+- [Torque Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/torque-calculator): Guide: Calculate torque (τ = F × r × sin θ). Solve for torque, force, distance or angle with unit conversion (N·m, lb·ft, kgf·m). Free, private and instant.
 - [Wedding Drink & Alcohol Calculator Guide | Tools Maya](https://toolsmaya.com/blog/wedding-drink-alcohol-calculator): Guide: Estimate how much beer, wine, spirits, mixers and water you need for a wedding or event based on guests, hours and drink preferences. 100%.
 - [Baby Growth Percentile Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/baby-growth-percentile-calculator): Guide: Track a baby's growth against the WHO Child Growth Standards (0–24 months). Computes weight-for-age, length/height-for-age, weight-for-length.
 - [Baby Milestones & Growth Percentile Calculator Guide |](https://toolsmaya.com/blog/baby-milestones-growth-percentile-calculator): Guide: Track WHO child growth percentiles (weight, length, head circumference) and milestone checklist month-by-month. Free, private and instant.

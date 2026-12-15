@@ -7904,6 +7904,44 @@ export const TOOL_CONTENT = {
       ['Does it work on mobile?', 'Yes — the layout and input fields are responsive, so you can estimate your bill on any phone or tablet.'],
       ['Does it work offline?', 'Yes — once the page is loaded, everything runs in your browser with no internet needed.']
     ]
+  },
+
+  'torque-calculator': {
+    tagline: 'Calculate torque (τ = F × r × sin θ). Solve for torque, force, distance or angle with unit conversion (N·m, lb·ft, kgf·m).',
+    intro: [
+      'Working with rotating machinery, engines or fasteners? This free Torque Calculator solves the core relationship τ = F × r × sin(θ). Choose what you want to find — torque, force, distance or angle — enter the other values, and get the result instantly with unit conversion between N·m, lb·ft and kgf·m.',
+      'Everything runs locally in your browser — no values are uploaded, no account is needed, and there are no ads or paywalls. A live progress indicator runs while calculating, and you can download the result as a CSV file. It works on mobile and desktop, and it works offline once loaded.'
+    ],
+    features: [
+      'Four solve modes: Torque (τ), Force (F), Distance (r), Angle (θ)',
+      'Formula τ = F × r × sin(θ) with angle in degrees',
+      'Unit conversion: N·m, lb·ft, kgf·m',
+      'Step-by-step calculation breakdown table',
+      'Instant result display with unit',
+      'Export result to CSV',
+      'Reset to defaults button',
+      'Live percentage progress indicator while calculating',
+      'Mobile-safe responsive layout',
+      '100% client-side, free and private — no signup, no server upload, no ads'
+    ],
+    steps: [
+      'Pick a solve mode from the four buttons (Torque, Force, Distance, Angle).',
+      'Choose your torque unit (N·m, lb·ft or kgf·m).',
+      'Enter the known values in the input fields that appear for that mode.',
+      'Read the instant result shown in the result card with its unit.',
+      'Review the step-by-step breakdown table to see how the result was worked out.',
+      'Download the result as a CSV file.',
+      'Switch modes or click Reset to start over.'
+    ],
+    faqs: [
+      ['Is this torque calculator free?', 'Yes. It is completely free with no ads, no sign-up and no paywall.'],
+      ['Is my data uploaded anywhere?', 'No. All calculations run locally in your web browser. Nothing is sent to or stored on any server.'],
+      ['What formula does it use?', 'τ = F × r × sin(θ), where τ is torque, F is force, r is the lever-arm distance, and θ is the angle between the force and the lever arm.'],
+      ['What units does it support?', 'Torque units: N·m (newton-meters), lb·ft (pound-feet) and kgf·m (kilogram-force meters). Force in newtons, distance in meters, angle in degrees.'],
+      ['Can I download my result?', 'Yes — click Export CSV to download your result as a spreadsheet-compatible file.'],
+      ['Does it work on mobile?', 'Yes — the layout and input fields are responsive, so you can calculate torque on any phone or tablet.'],
+      ['Does it work offline?', 'Yes — once the page is loaded, everything runs in your browser with no internet needed.']
+    ]
   }
 };
 
