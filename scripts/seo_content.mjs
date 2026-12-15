@@ -7401,6 +7401,72 @@ export const TOOL_CONTENT = {
       ['Is the freight class guaranteed?', 'It is an estimate based on density only. Actual NMFC class also depends on stowability, handling and liability — confirm with your carrier.'],
       ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.'] 
     ]
+  },
+
+  'nda-generator': {
+    tagline: 'Generate a mutual or one-way Non-Disclosure Agreement (NDA) in plain text — free and private.',
+    intro: [
+      'Need an NDA quickly without hiring a lawyer or signing up for a legal service? This free NDA generator lets you create a mutual or one-way Non-Disclosure Agreement by entering the parties, effective date, governing state, term and confidentiality definition. Preview the document, then copy it or download it as a plain-text .txt file.',
+      'Everything runs in your browser — no agreement details are uploaded, no account is needed, and there are no ads or paywalls. It works offline once loaded. The generated document includes a disclaimer that it is not legal advice and you should consult an attorney before use.'
+    ],
+    features: [
+      'Generate mutual or one-way NDA',
+      'Custom parties, effective date, governing state and term',
+      'Custom confidential-information definition and exclusions',
+      'Optional return/destruction of materials clause',
+      'Live preview of the agreement',
+      'Copy NDA text to clipboard',
+      'Download as plain-text .txt file',
+      'Not-legal-advice disclaimer included; no API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Choose mutual or one-way agreement type.',
+      'Enter the disclosing and receiving party names.',
+      'Set the effective date, governing state and term in years.',
+      'Optionally define confidential information and exclusions.',
+      'Preview the NDA, then copy the text or download it as .txt.'
+    ],
+    faqs: [
+      ['Is this NDA generator free?', 'Yes. It is free with no ads, no sign-up and no paywall.'],
+      ['Is the generated NDA legally binding?', 'The tool creates a plain-text draft for informational purposes. Whether it is binding depends on your jurisdiction and how it is executed — consult an attorney.'],
+      ['Is my agreement data uploaded anywhere?', 'No. Everything is processed locally in your browser. Nothing is sent to a server.'],
+      ['What is the difference between mutual and one-way?', 'A mutual NDA protects both parties\' confidential information; a one-way NDA protects only the disclosing party\'s information.'],
+      ['Can I download the NDA?', 'Yes — download it as a plain-text .txt file, or copy the text to your clipboard.'],
+      ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.'] 
+    ]
+  },
+
+  'contract-payment-schedule-calculator': {
+    tagline: 'Calculate contract installment amounts and due-date schedule — free and private.',
+    intro: [
+      'Need to split a service contract into installments with due dates? This free calculator takes the total contract value, down payment, retainer, number of installments and payment frequency, then works out the total payable, per-installment amount and a full due-date schedule with running balance.',
+      'Everything runs in your browser — no contract details are uploaded, no account is needed, and there are no ads or paywalls. It works offline once loaded. A copyable link and .txt schedule download make it easy to share with clients or your finance team.'
+    ],
+    features: [
+      'Total payable = contract value − down payment + retainer',
+      'Per-installment amount and balance after each payment',
+      'Multiple currencies: USD, INR, EUR, GBP, CAD, AUD',
+      'Monthly, quarterly, yearly and one-time frequency',
+      'Due-date schedule generation',
+      'Copy a shareable schedule link, works offline',
+      'Download schedule as .txt',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Enter the total contract value and choose a currency.',
+      'Enter any down payment (advance) and retainer (upfront fee).',
+      'Set the number of installments and payment frequency.',
+      'Optionally set the start date for due dates.',
+      'Read the summary and payment schedule, then copy the link or download the .txt schedule.'
+    ],
+    faqs: [
+      ['Is this contract payment calculator free?', 'Yes. It is free with no ads, no sign-up and no paywall.'],
+      ['Is the schedule legally binding?', 'No — this is an estimation tool only and does not constitute legal or financial advice. Review actual contract terms with a qualified professional.'],
+      ['Is my contract data uploaded anywhere?', 'No. Everything is processed locally in your browser. Nothing is sent to a server.'],
+      ['What currencies are supported?', 'USD, INR, EUR, GBP, CAD and AUD.'],
+      ['Can I download the schedule?', 'Yes — download it as a plain-text .txt file, or copy the shareable link to your clipboard.'],
+      ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.']
+    ]
   }
 };
 

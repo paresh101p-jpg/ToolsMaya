@@ -6262,6 +6262,54 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 292,
+      "slug": "nda-generator",
+      "name": "NDA (Non-Disclosure Agreement) Generator",
+      "category": "Legal & Compliance",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 8h20\"/><path d=\"M2 12h20\"/><path d=\"M2 16h20\"/><rect x=\"2\" y=\"3\" width=\"7\" height=\"10\" rx=\"2\" ry=\"2\"/><path d=\"M12 3v18\"/></svg>",
+      "description": "Generate a plain-text mutual or one-way Non-Disclosure Agreement (NDA) from party names, dates, governing state and term. Copy or download as .txt. Not legal advice \u2014 consult an attorney. 100% client-side, no sign-up, no ads.",
+      "features": [
+        "Generate mutual or one-way NDA",
+        "Custom parties, effective date, governing state, term",
+        "Custom confidential-information definition and exclusions",
+        "Optional return/destruction clause",
+        "Copy NDA text to clipboard",
+        "Download as plain-text .txt file",
+        "Not legal advice disclaimer included",
+        "No API, no signup, 100% client-side and private"
+      ],
+      "searchVolume": "~9K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
+    },
+    {
+      "id": 293,
+      "slug": "contract-payment-schedule-calculator",
+      "name": "Contract Payment Schedule Calculator",
+      "category": "Contracts & Agreements",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\" ry=\"2\"/><line x1=\"8\" y1=\"21\" x2=\"16\" y2=\"21\"/><line x1=\"12\" y1=\"17\" x2=\"12\" y2=\"21\"/><line x1=\"5\" y1=\"11\" x2=\"19\" y2=\"11\"/></svg>",
+      "description": "Calculate contract total value, installment amounts, retainer and a milestone/due-date payment schedule for service contracts. Supports multiple currencies, installment counts and frequencies. 100% client-side, no sign-up, no ads.",
+      "features": [
+        "Total payable = contract value \u2212 down payment + retainer",
+        "Per-installment amount and balance after each payment",
+        "Multiple currencies: USD, INR, EUR, GBP, CAD, AUD",
+        "Monthly, quarterly, yearly and one-time frequency",
+        "Due-date schedule generation",
+        "Copy shareable schedule link, works offline",
+        "Download schedule as .txt",
+        "No API, no signup, 100% client-side and private"
+      ],
+      "searchVolume": "~8K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }
