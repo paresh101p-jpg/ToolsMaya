@@ -1,6 +1,20 @@
 {
-  "tools": [],
+  "tools": [
+    {
+      "slug": "personal-loan-calculator",
+      "name": "Personal Loan Calculator",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-05",
+      "missingFeatures": [
+        "Loan comparison tool: compare two different loan offers side by side with varying amounts and APRs.",
+        "Payoff date projection: display the exact calendar month and year the loan will be fully paid off.",
+        "Debt-to-Income (DTI) impact: show how the monthly loan payment affects the user's overall DTI ratio.",
+        "Total cost visualization: interactive charts breaking down total principal versus total interest paid over time."
+      ],
+      "discoveredAt": "2026-12-15T05:00:54.475Z"
+    }
+  ],
   "checkedToday": {
-    "personal-loan-calculator": "2026-12-14"
+    "personal-loan-calculator": "2026-12-15"
   }
 }
