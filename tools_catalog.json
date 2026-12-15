@@ -6404,6 +6404,31 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 297,
+      "slug": "crypto-dca-profit-calculator",
+      "name": "Crypto Dollar-Cost Averaging (DCA) & Profit Calculator",
+      "category": "Crypto & Web3",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"23\"></line><path d=\"M17.5 19.5L12 14l-5.5 5.5\"></path><circle cx=\"12\" cy=\"13\" r=\"2\"></circle></svg>",
+      "description": "Work out your average cost, total coins, current value and profit/loss across multiple crypto purchases. 100% client-side, free and private.",
+      "features": [
+        "Add multiple purchases with amount and price",
+        "Average cost per coin calculation",
+        "Total invested vs current value",
+        "Profit/loss and return percentage",
+        "Per-purchase breakdown table",
+        "Export results to CSV",
+        "Global currency support (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
+        "Live percentage progress indicator",
+        "100% client-side, no signup, no server upload, no ads"
+      ],
+      "searchVolume": "~18K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }

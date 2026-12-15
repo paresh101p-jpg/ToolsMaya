@@ -7604,6 +7604,44 @@ export const TOOL_CONTENT = {
       ['Which currencies does it support?', 'USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY and SAR are supported for display and cost formatting.'],
       ['Is this financial advice?', 'No — this is an estimation and planning tool only. Actual returns depend on market performance, dividend policy changes, and taxes. Consult a financial advisor before making investment decisions.']
     ]
+  },
+
+  'crypto-dca-profit-calculator': {
+    tagline: 'Work out your average cost, total coins, current value and profit/loss across multiple crypto purchases.',
+    intro: [
+      'Buying crypto at different prices over time makes it hard to know your true average cost and whether you are actually in profit. This free Crypto Dollar-Cost Averaging (DCA) & Profit Calculator lets you add multiple purchases — each with the amount invested and the price you paid — then works out your average cost per coin, total coins held, current value and profit or loss.',
+      'Enter every purchase you have made, set the current market price, and the tool builds a per-purchase breakdown table plus a summary of total invested, current value, profit/loss and return percentage. Everything runs locally in your browser — no wallet details, no exchange API keys, no account, no ads and nothing is uploaded to a server. A live progress indicator runs while the calculation happens, and you can download the full result as a CSV file.'
+    ],
+    features: [
+      'Add multiple purchases, each with amount invested and price per coin',
+      'Average cost per coin across all your purchases',
+      'Total coins held, total invested and current market value',
+      'Profit/loss and return percentage for the whole portfolio',
+      'Per-purchase breakdown table (coins bought, cost basis, current value, profit/loss)',
+      'Export the full calculation to CSV for your records or tax preparation',
+      'Global currency support: USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY and SAR',
+      'Live percentage progress indicator while calculating',
+      '100% client-side, free and private — no signup, no server upload, no ads'
+    ],
+    steps: [
+      'Choose your display currency from the dropdown (USD, EUR, GBP, INR and more).',
+      'Click Add Purchase for each crypto buy you have made.',
+      'Enter the amount invested and the price per coin at the time of purchase.',
+      'Repeat for all your purchases, then enter the current market price.',
+      'Click Calculate DCA & Profit and watch the live progress reach 100%.',
+      'Review your average cost, total coins, current value and profit/loss summary.',
+      'Scroll through the per-purchase breakdown table to see each position.',
+      'Download the result as a CSV file.'
+    ],
+    faqs: [
+      ['Is this crypto DCA calculator free?', 'Yes. It is completely free with no ads, no sign-up and no paywall.'],
+      ['Is my crypto data uploaded anywhere?', 'No. All calculations run locally in your web browser. Nothing is sent to or stored on any server, and no exchange API keys are required.'],
+      ['What is DCA?', 'Dollar-cost averaging means buying a fixed amount of an asset at regular intervals regardless of price. This calculator shows your blended average cost across all those buys.'],
+      ['Can I download my results?', 'Yes — click Export CSV to download your full portfolio calculation as a spreadsheet-compatible file.'],
+      ['Which currencies does it support?', 'USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY and SAR are supported for display.'],
+      ['Does it work on mobile?', 'Yes. The layout and breakdown table are responsive, so you can track your crypto positions on any phone or tablet.'],
+      ['Is this financial or tax advice?', 'No — this is an estimation and planning tool only. Crypto prices are volatile and tax rules vary by country. Consult a qualified professional before making investment or tax decisions.']
+    ]
   }
 };
 
