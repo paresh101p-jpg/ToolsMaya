@@ -8420,6 +8420,34 @@ export const TOOL_CONTENT = {
       { q: 'Why does my NRR go down even after a win?', a: 'A win can still lower NRR if you won slowly or conceded runs quickly. NRR measures scoring rate across all matches, not just the result, which is why a narrow or slow win can reduce it.' }
     ]
   },
+
+  'football-formation-lineup-builder': {
+    tagline: 'Build a football lineup on a real pitch, name your players, and export a clean image — free and private.',
+    intro: "Picking a formation is the easy part. Making it look clear enough to share with your team, your group chat, or your followers is where most tools get annoying — watermarks, sign-ups, tiny exports, or a pitch that looks like a spreadsheet.\n\nMaya made this football formation builder for coaches, Sunday-league captains, and fans who just want a clean lineup without handing over an email address. Choose a formation like 4-3-3 or 3-5-2, type in player names and numbers, set your shirt colors, and download a sharp PNG. Everything happens in your browser, so your squad stays on your device.",
+    features: [
+      'Ready-made formations: 4-3-3, 4-4-2, 4-2-3-1, 3-5-2, 5-3-2, 3-4-3, 4-1-4-1, 4-2-2-2',
+      'Edit every player name, number, and role with a live pitch preview',
+      'Team name, coach name, shirt/number colors, and classic or striped pitch styles',
+      'Bench/substitutes list with add/remove support',
+      'Download a high-quality PNG lineup image for sharing or printing',
+      'Copy a shareable link that restores your lineup — 100% client-side, no sign-up'
+    ],
+    steps: [
+      'Choose a formation and set your team name, coach, and shirt colors.',
+      'Type player names and numbers for the starting 11 (roles update with the formation).',
+      'Add substitutes on the bench if you want to show your full squad.',
+      'Download the PNG or copy a shareable link to send the lineup to your team.'
+    ],
+    faqs: [
+      { q: 'Is this football lineup builder free?', a: 'Yes. It is free to use with no sign-up, no watermark, and no ads. You can download the lineup image and copy a share link without creating an account.' },
+      { q: 'Can I download the lineup as an image?', a: 'Yes. Click “Download PNG” to export a sharp pitch image with your formation, names, numbers, and team details. You can share it on WhatsApp, Instagram, X, or with your team.' },
+      { q: 'Which formations are supported?', a: 'The builder includes popular formations like 4-3-3, 4-4-2, 4-2-3-1, 3-5-2, 5-3-2, 3-4-3, 4-1-4-1, and 4-2-2-2. You can rename players and roles to match your tactic.' },
+      { q: 'Is my team data private?', a: 'Yes. The lineup is built in your browser. Player names and settings are not uploaded to a server. If you use “Save locally” behavior in your browser storage or share a link, that data stays under your control.' },
+      { q: 'Can I use it for soccer and futsal?', a: 'Yes. The pitch works for football/soccer lineups, and you can adapt names and roles for futsal, 7-a-side, or youth coaching by using the closest formation and editing labels.' },
+      { q: 'Does the share link store my lineup on your servers?', a: 'No. The share link stores the lineup data in the link itself (after the #). Anyone with the link can open it, but Tools Maya does not store it on a server.' },
+      { q: 'Can I make a lineup on my phone?', a: 'Yes. The editor and pitch preview work on mobile. For the easiest editing, type names in the form and then download the PNG when it looks right.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

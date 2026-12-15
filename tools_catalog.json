@@ -7018,6 +7018,27 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 321,
+      "slug": "football-formation-lineup-builder",
+      "name": "Football Formation Builder & Lineup Maker",
+      "category": "Football & Soccer",
+      "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 12h18\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 3v3\"/><path d=\"M12 18v3\"/></svg>",
+      "description": "Build football and soccer lineups with a visual pitch, player names, numbers, custom colors, and popular formations like 4-3-3 or 4-4-2. Export a clean PNG or copy a shareable link. 100% free and private in your browser.",
+      "features": [
+        "Popular formations: 4-3-3, 4-4-2, 4-2-3-1, 3-5-2, 5-3-2, 3-4-3, 4-1-4-1, 4-2-2-2",
+        "Edit player names, numbers, roles, team name, coach, and shirt colors",
+        "Live pitch preview with classic/striped styles and bench/substitutes",
+        "Download high-quality PNG lineup image with no watermark",
+        "Copy shareable lineup link — 100% client-side, no sign-up"
+      ],
+      "searchVolume": 120000,
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }
