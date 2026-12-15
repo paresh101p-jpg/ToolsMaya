@@ -1,5 +1,18 @@
 {
-  "generatedAt": "2026-12-15T10:45:39.417Z",
-  "count": 0,
-  "tools": {}
+  "generatedAt": "2026-12-15T12:49:58.279Z",
+  "count": 1,
+  "tools": {
+    "debt-payoff-strategy-calculator": {
+      "name": "Debt Payoff Strategy Calculator — Snowball vs Avalanche",
+      "category": "Credit & Debt",
+      "status": "live",
+      "beta": true,
+      "reason": "6 open issue(s)",
+      "issues": [
+        "HIGH: Interaction error: Debt Payoff Strategy Calculator — Snowball vs Avalanche",
+        "HIGH: Interaction error: Debt Payoff Strategy Calculator — Snowball vs Avalanche",
+        "HIGH: Interaction error: Debt Payoff Strategy Calculator — Snowball vs Avalanche"
+      ]
+    }
+  }
 }
