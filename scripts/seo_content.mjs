@@ -7084,6 +7084,36 @@ export const TOOL_CONTENT = {
       ['How can I make a bottle last longer?', 'Use fewer sprays, apply to pulse points, and avoid overspraying clothes. The calculator helps you see how small changes affect longevity and cost.'],
       ['Does it work on mobile?', 'Yes. It is mobile-friendly and works offline after the page loads.']
     ]
+  },
+  'shoe-size-converter-us-uk-eu-cm': {
+    tagline: 'Find your shoe size across US, UK, EU and CM without guessing.',
+    intro: [
+      'Buying shoes online gets tricky when one site lists US sizes, another uses EU, and the brand chart mentions centimeters. One wrong pick and you’re stuck with returns. This shoe size converter helps you find the closest match in seconds.',
+      'Choose women’s, men’s, or kids’ sizing, enter the size you know, and see the matching US, UK, EU, and CM values. You also get a full size chart for quick comparison. Everything runs in your browser — no account, no uploads, and no tracking.'
+    ],
+    features: [
+      'Converts between US, UK, EU, and CM (foot length)',
+      'Women’s, men’s, and kids/youth size categories',
+      'Closest-match result plus a full reference size chart',
+      'Copy a shareable result link, saved locally, works offline',
+      'No API, no signup, 100% client-side and private',
+      'Clear note that brand sizing can vary'
+    ],
+    steps: [
+      'Select Women’s, Men’s, or Kids/Youth.',
+      'Choose the size system you know (US, UK, EU, or CM).',
+      'Enter your size value.',
+      'Tap Convert size to see the closest US, UK, EU, and CM match.',
+      'Use Copy result link to save or share the conversion.'
+    ],
+    faqs: [
+      ['How do I convert US shoe size to EU?', 'Select your category, choose US as the system you know, enter your US size, and the tool shows the closest EU match along with UK and CM.'],
+      ['Is this shoe size converter free?', 'Yes. It is free with no ads, no sign-up, and no paywall.'],
+      ['Does it include kids shoe sizes?', 'Yes. You can switch between women’s, men’s, and kids/youth categories.'],
+      ['Are shoe size conversions exact?', 'They are close general conversions. Brands, widths, and styles can vary, so check the brand’s chart when available.'],
+      ['Is my data private?', 'Yes. Your inputs stay in your browser. Nothing is uploaded to Tools Maya.'],
+      ['What does CM mean in shoe sizing?', 'CM usually refers to foot length in centimeters. Measuring your foot length can be the most reliable way to compare sizes across regions.']
+    ]
   }
 };
 

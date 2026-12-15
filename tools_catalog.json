@@ -6031,6 +6031,28 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 282,
+      "slug": "shoe-size-converter-us-uk-eu-cm",
+      "name": "Shoe Size Converter (US, UK, EU, CM)",
+      "category": "Fashion & Clothing",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 14s1-3 4-3 4 2 7 2 5-2 7-2v5H3z\"/><path d=\"M7 11V9M10 12v-2M13 13v-2M16 12v-2\"/></svg>",
+      "description": "Convert shoe sizes between US, UK, EU and CM for women, men and kids. See the closest match and a full size chart. 100% client-side, no sign-up, no ads.",
+      "features": [
+        "Convert US, UK, EU and CM shoe sizes",
+        "Women's, men's and kids/youth categories",
+        "Closest-match conversion with full size chart",
+        "Copy shareable result link, local storage, offline-friendly",
+        "No API, no signup, 100% client-side and private",
+        "Helpful note: sizes vary by brand"
+      ],
+      "searchVolume": "~200K+/mo",
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }
