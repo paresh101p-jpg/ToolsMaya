@@ -7269,6 +7269,39 @@ export const TOOL_CONTENT = {
       ['Can I reorder the tracks?', 'Yes. Use the move up and move down buttons next to each file.'],
       ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.'] 
     ]
+  },
+
+  'audio-speed-pitch-changer': {
+    tagline: 'Change audio playback speed (0.25x to 3x) and shift pitch by semitones — free and private.',
+    intro: [
+      'Need to slow down a podcast episode, speed up a voice memo, or shift the pitch of a music track? This free audio speed and pitch changer lets you adjust playback speed from 0.25x to 3x and transpose pitch by up to 12 semitones, all inside your browser.',
+      'Upload an audio file, set the speed and pitch, preview the first ten seconds, and download the result as WAV. Everything is processed locally with the Web Audio API — no file is ever uploaded, no account is needed, and there are no ads or paywalls.'
+    ],
+    features: [
+      'Adjust playback speed from 0.25x to 3x',
+      'Shift pitch up or down by semitones (-12 to +12)',
+      'Optional reverse playback',
+      'Preview the first 10 seconds before processing',
+      'Live progress while decoding and encoding',
+      'Download processed audio as WAV',
+      'Copy a shareable result link, works offline',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Choose an audio file (MP3, WAV, OGG or AAC).',
+      'Set the playback speed with the slider or input (0.25x to 3x).',
+      'Optionally shift the pitch by semitones and enable reverse playback.',
+      'Tap Process audio and watch the live progress bar.',
+      'Download the processed WAV file or copy a shareable result link.'
+    ],
+    faqs: [
+      ['Is this audio speed changer free?', 'Yes. It is free with no ads, no sign-up and no paywall.'],
+      ['Which audio formats are supported?', 'MP3, WAV, OGG and AAC, plus most formats your browser can decode.'],
+      ['Is my audio uploaded anywhere?', 'No. Everything is processed locally in your browser. Nothing is sent to a server.'],
+      ['What format is the download?', 'The processed audio downloads as a WAV file.'],
+      ['Does changing speed also change pitch?', 'Yes — the Speed control changes both speed and pitch. Use the Pitch control to transpose semitones independently.'],
+      ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.'] 
+    ]
   }
 };
 
