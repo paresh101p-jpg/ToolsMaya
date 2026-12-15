@@ -367,3 +367,8 @@ DATE: 2026-12-15
 TOOL: Package Dimensional Weight Calculator (https://toolsmaya.com/?tool=package-dimensional-weight-calculator)
 TYPE: Instagram/Facebook 3:4
 PROMPT: A clean 3:4 flat-lay of a cardboard shipping box with measuring tape, label and shipping documents on a desk, cool warehouse lighting, subtle dimension and weight motifs (L×W×H, kg/lb), premium logistics editorial style, no text, organized and professional mood.
+
+DATE: 2026-12-15
+TOOL: Freight Density & Class Calculator (https://toolsmaya.com/?tool=freight-density-class-calculator)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A clean 3:4 warehouse scene with a pallet wrapped in stretch film, forklift in background, measuring tape and clipboard, industrial blue and amber lighting, subtle density/class motifs (lbs/ft³, NMFC class), premium logistics editorial style, no text, organized and professional mood.
