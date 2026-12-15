@@ -342,3 +342,8 @@ DATE: 2026-12-15
 TOOL: Wedding Drink & Alcohol Calculator (https://toolsmaya.com/?tool=wedding-drink-alcohol-calculator)
 TYPE: Instagram/Facebook 3:4
 PROMPT: A festive 3:4 flat-lay of champagne glasses, a small floral arrangement and elegant place cards on a warm ivory background, soft celebratory studio light, subtle drink-planning motifs, premium wedding editorial style, no text, joyful and organized mood.
+
+DATE: 2026-12-15
+TOOL: Social Media Video Cropper & Resizer (https://toolsmaya.com/?tool=social-media-video-cropper)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A vibrant 3:4 flat-lay of a smartphone playing a vertical video, surrounded by social media icons, film reels and a clapperboard on a gradient purple-blue background, bold creative studio light, subtle video-aspect-ratio motifs (9:16, 1:1, 16:9), premium creator-economy editorial style, no text, dynamic and energetic mood.
