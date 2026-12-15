@@ -1343,23 +1343,37 @@ export const TOOL_CONTENT = {
     ]
   },
   'personal-loan-calculator': {
-    tagline: "Personal Loan Calculator — free, private, and instant browser tool by Tools Maya.",
+    tagline: "Personal Loan Calculator — compare offers, see payoff date, check DTI, all free and private.",
     intro: [
       "Personal Loan Calculator helps you make smarter money decisions without handing your numbers to a third party. Enter your own figures and get instant totals, schedules, and trade-offs — all calculated locally in your browser.",
-      "No sign-up, no quote forms, and no data uploaded. Whether you are comparing loan offers, planning tax, or estimating monthly payments, everything stays on your device and nothing is stored on a server."
+      "Compare two loan offers side by side, see your exact debt-free date, check your debt-to-income ratio, and view a principal-vs-interest cost chart. No sign-up, no quote forms, and no data uploaded — everything stays on your device."
     ],
     features: [
-
+      'Monthly payment, total interest, and total cost based on loan amount, APR, and term',
+      'Credit score factor that adjusts the APR tier and effective rate',
+      'Optional extra monthly payment to see interest saved and earlier payoff',
+      'Side-by-side loan offer comparison with true APR (including origination fee)',
+      'Payoff date projection — exact calendar month and year you will be debt-free',
+      'Debt-to-Income (DTI) ratio check with healthy/borderline/high bands',
+      'Interactive canvas chart visualizing principal vs interest over the loan term',
+      '100% client-side, no sign-up, no ads, no server upload, works offline'
     ],
     steps: [
-      "Open Personal Loan Calculator and start from the default values.",
-      "Enter your own amounts, rates, or dates from your statement or bill.",
-      "Change one variable at a time to see how the result moves.",
-      "Read the breakdown, not just the headline figure.",
-      "Copy or print the result for your records."
+      'Enter the loan amount, APR, term in months, origination fee, and optional extra monthly payment.',
+      'Add your gross monthly income and other monthly debts to see your DTI ratio.',
+      'Optionally enter a second loan offer to compare side by side.',
+      'Review the results: monthly payment, total interest, true APR, payoff date, and DTI band.',
+      'Look at the principal vs interest cost chart to see how your payments are split over time.',
+      'Adjust any variable and watch the results update live.'
     ],
     faqs: [
-
+      ['Is this Personal Loan Calculator really free?', 'Yes. It is completely free with no sign-up, no ads, no paywall, and no usage limits.'],
+      ['Is my loan information private?', 'Yes. Everything runs 100% locally in your browser. No loan data is uploaded, stored, or sent to any server.'],
+      ['Can I compare two loan offers?', 'Yes. Enter details for Offer A (main) and Offer B (optional) to see a side-by-side comparison of monthly payment, true APR, total cost, and payoff date.'],
+      ['What is true APR and why does it matter?', 'True APR includes the origination fee, so it shows the real cost of the loan — not just the advertised interest rate.'],
+      ['Does the extra payment field help?', 'Yes. Even an extra $50–$100 per month can shave months off your payoff date and save hundreds or thousands in interest.'],
+      ['What is DTI and why is it shown?', 'Debt-to-Income ratio compares your monthly debt payments (including the new loan) to your gross monthly income. Many lenders prefer DTI under 36%.'],
+      ['Does it work offline?', 'Yes. Once the page loads, the calculator works entirely offline in your browser.']
     ]
   },
   'debt-consolidation-calculator': {

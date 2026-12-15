@@ -170,6 +170,10 @@ export function mount(container) {
   results.style.cssText = cardStyle;
   root.appendChild(results);
 
+  const chartWrap = document.createElement('div');
+  chartWrap.style.cssText = cardStyle + 'margin-top:0;';
+  root.appendChild(chartWrap);
+
   const compare = document.createElement('div');
   compare.style.cssText = cardStyle;
   root.appendChild(compare);
@@ -243,6 +247,75 @@ export function mount(container) {
       extraBox.textContent = 'Tip: Add an extra monthly payment to see interest saved and an earlier payoff date.';
     }
     results.appendChild(extraBox);
+
+    // Cost breakdown chart (principal vs interest over time)
+    chartWrap.textContent = '';
+    const chLabel = document.createElement('div');
+    chLabel.style.cssText = 'font-size:1rem;font-weight:700;color:var(--text);margin-bottom:8px;';
+    chLabel.textContent = 'Cost breakdown — principal vs interest';
+    chartWrap.appendChild(chLabel);
+    const canvas = document.createElement('canvas');
+    canvas.width = 520;
+    canvas.height = 260;
+    canvas.style.cssText = 'width:100%;max-width:520px;height:auto;display:block;margin:0 auto;background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;';
+    chartWrap.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    const pad = 40;
+    const plotW = W - pad * 2;
+    const plotH = H - pad * 2 - 24;
+    const totalInterest = noExtra.totalInterest;
+    const totalPrincipal = P;
+    const maxVal = Math.max(totalPrincipal + totalInterest, 1);
+    const months = withExtra.monthsActual;
+    const years = Math.ceil(months / 12);
+    const barW = Math.max(2, Math.floor(plotW / Math.max(years, 1)) - 6);
+    ctx.clearRect(0, 0, W, H);
+    // Axis labels
+    ctx.fillStyle = 'var(--muted)';
+    ctx.font = '11px system-ui, -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Year', W / 2, H - 8);
+    ctx.textAlign = 'right';
+    ctx.fillText('₹/ $', pad - 8, pad + 10);
+    // Draw stacked bars by year
+    for (let y = 0; y < years; y++) {
+      let yrPrin = 0, yrInt = 0;
+      const startM = y * 12 + 1;
+      const endM = Math.min((y + 1) * 12, months);
+      for (let m = startM; m <= endM; m++) {
+        const row = withExtra.rows.find(r => r.m === m);
+        if (row) {
+          yrPrin += row.principalPaid;
+          yrInt += row.interest;
+        }
+      }
+      const x = pad + y * (barW + 6) + barW / 2;
+      const prinH = (yrPrin / maxVal) * plotH;
+      const intH = (yrInt / maxVal) * plotH;
+      const baseY = H - pad - 12;
+      // Principal portion (green)
+      ctx.fillStyle = '#10b981';
+      ctx.fillRect(x - barW / 2, baseY - prinH, barW, prinH);
+      // Interest portion (red/orange) stacked on top
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(x - barW / 2, baseY - prinH - intH, barW, intH);
+      // Year label
+      ctx.fillStyle = 'var(--muted)';
+      ctx.textAlign = 'center';
+      ctx.fillText('Y' + (y + 1), x, baseY + 16);
+    }
+    // Legend
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#10b981';
+    ctx.fillRect(pad + 10, pad, 14, 14);
+    ctx.fillStyle = 'var(--muted)';
+    ctx.font = '12px system-ui, -apple-system, sans-serif';
+    ctx.fillText('Principal', pad + 28, pad + 12);
+    ctx.fillStyle = '#ef4444';
+    ctx.fillRect(pad + 140, pad, 14, 14);
+    ctx.fillStyle = 'var(--muted)';
+    ctx.fillText('Interest', pad + 158, pad + 12);
 
     // Comparison
     compare.textContent = '';

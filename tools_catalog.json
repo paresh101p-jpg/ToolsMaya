@@ -466,12 +466,16 @@
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><polyline points='9 22 9 12 15 12 15 22'/></svg>",
       "description": "Calculate personal loan monthly payment, total interest, and payoff schedule with loan amount, APR, term, credit score and optional extra payment. 100% local.",
       "status": "live",
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-15",
       "features": [
         "Monthly payment: calculate based on loan amount, APR and term.",
         "Credit score factor: score affects APR tier and adjusted rate.",
         "Extra payment: optional extra payment reduces term and interest.",
         "Amortization schedule: month-by-month breakdown.",
+        "Loan comparison: compare two offers side by side with true APR, total cost and payoff date.",
+        "Payoff date projection: exact calendar month and year the loan will be fully paid off.",
+        "Debt-to-Income (DTI) impact: see how the loan payment affects your DTI ratio.",
+        "Total cost visualization: interactive canvas chart breaking down principal vs interest over the loan term.",
         "100% local: no data leaves your browser."
       ]
     },
