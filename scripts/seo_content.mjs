@@ -8027,6 +8027,41 @@ export const TOOL_CONTENT = {
       ['What is PPM?', 'PPM (parts per million) measures very dilute concentrations — 1 ppm = 1 mg of solute per kg of solution.'],
       ['Does it work offline?', 'Yes. Once the page loads, the calculator works offline in your browser.']
     ]
+  },
+
+  'secret-santa-gift-exchange-generator': {
+    tagline: 'Run a Secret Santa or Christmas gift exchange with exclusion pairs — free, private, client-side.',
+    intro: [
+      'Organizing a Secret Santa or Christmas gift exchange? This generator helps you draw names randomly with guaranteed no self-matching and optional exclusion pairs (so couples, boss-employee, or siblings never draw each other).',
+      'Everything runs locally in your browser — no names are uploaded, no account is needed, and there are no ads. Copy results to clipboard or download a .txt summary. Works on mobile and desktop, and offline once loaded.'
+    ],
+    features: [
+      'Enter participant names (one per line or comma-separated)',
+      'Exclusion pairs: prevent specific people from drawing each other',
+      'Random assignment with guaranteed no self-matching',
+      'Auto re-draw if constraints cannot be satisfied',
+      'Shareable result link and clipboard copy',
+      'Downloadable .txt summary of all assignments',
+      'Email-ready output format',
+      'Mobile-safe responsive layout',
+      'No signup, no server, 100% client-side and private',
+      'Works offline once loaded'
+    ],
+    steps: [
+      'Enter participant names (one per line or comma-separated).',
+      'Optionally add exclusion pairs (e.g. "Alice & Bob") so certain people never draw each other.',
+      'Click Generate Assignments to run the random draw.',
+      'Review the assignments — everyone gets a different person, no self-matches.',
+      'Copy results to clipboard or download as a .txt file to share with your group.'
+    ],
+    faqs: [
+      ['Is this Secret Santa generator free?', 'Yes. It is completely free with no ads, no sign-up, and no usage limits.'],
+      ['Is my data private?', 'Yes. All names and assignments stay in your browser. Nothing is uploaded or stored on any server.'],
+      ['Can I exclude certain pairs?', 'Yes. Enter exclusion pairs (one per line) so specific people — like couples or siblings — never draw each other.'],
+      ['What if no valid assignment exists?', 'The generator tries up to 1000 random draws. If constraints are too strict, remove some exclusion pairs or add more participants.'],
+      ['Can I share the results?', 'Yes. Copy the assignments to your clipboard or download them as a .txt file to share with your group.'],
+      ['Does it work offline?', 'Yes. Once the page loads, the generator works offline in your browser.']
+    ]
   }
 
 };
