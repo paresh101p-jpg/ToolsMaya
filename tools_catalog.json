@@ -7060,6 +7060,27 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 323,
+      "slug": "texas-holdem-poker-odds-calculator",
+      "name": "Texas Hold'em Poker Odds Calculator",
+      "category": "Board & Card Games",
+      "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2 2 7l10 5 10-5-10-5Z\"/><path d=\"m2 17 10 5 10-5\"/><path d=\"m2 12 10 5 10-5\"/></svg>",
+      "description": "Calculate Texas Hold'em poker odds in real time. Enter your hole cards, board cards, and number of opponents to see win, tie, lose, and equity percentages with a Monte Carlo simulation. Free, private, 100% client-side.",
+      "features": [
+        "Win/tie/lose and equity percentages vs 1–9 opponents",
+        "Monte Carlo simulation with fast/balanced/high accuracy modes",
+        "Hand strength breakdown (pair to straight flush) with live % progress",
+        "Supports preflop, flop, turn, and river board states",
+        "Copy summary for sharing — 100% client-side, no sign-up"
+      ],
+      "searchVolume": 110000,
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }

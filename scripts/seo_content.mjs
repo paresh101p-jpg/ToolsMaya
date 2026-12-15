@@ -8476,6 +8476,34 @@ export const TOOL_CONTENT = {
       { q: 'What keyframe interval should I use?', a: 'Most platforms recommend a 2-second keyframe interval for live streaming. This tool shows that recommendation in the OBS settings summary.' }
     ]
   },
+
+  'texas-holdem-poker-odds-calculator': {
+    tagline: 'Know your Texas Hold\'em win, tie, and equity odds before you commit the chips — free and private.',
+    intro: "Poker decisions get a lot easier when you know the numbers. Is your ace-king actually ahead on that flop, or does it just feel good? A quick odds check turns a guess into a decision you can defend.\n\nMaya built this Texas Hold'em poker odds calculator for real hands, not textbook examples. Pick your two hole cards, add the board as it comes (flop, turn, river), set how many opponents you are up against, and run a fast Monte Carlo simulation. You get win, tie, lose, and equity percentages plus a hand-strength breakdown. Everything runs in your browser — no account, no ads, no hand history uploaded anywhere.",
+    features: [
+      'Win, tie, lose, and equity percentages against 1–9 opponents',
+      'Monte Carlo simulation with Fast (5k), Balanced (20k), and High (50k) runs',
+      'Works at every stage: preflop, flop, turn, and river',
+      'Hand-strength breakdown showing how often you make each hand type',
+      'Live % progress while simulations run, with a copyable summary',
+      '100% client-side and private — your cards never leave your device'
+    ],
+    steps: [
+      'Select your two hole cards.',
+      'Add board cards if the flop, turn, or river is already dealt (leave unknown cards empty).',
+      'Choose the number of opponents and simulation accuracy, then press “Calculate odds”.',
+      'Read your win/tie/lose/equity and the hand-strength breakdown, then copy the summary if you want to save it.'
+    ],
+    faqs: [
+      { q: 'How accurate is this poker odds calculator?', a: 'It uses Monte Carlo simulation (randomly dealing the remaining cards thousands of times). The Balanced (20,000) and High (50,000) modes give very stable results for practical decisions. Small differences (a fraction of a percent) can vary slightly between runs.' },
+      { q: 'What is equity in Texas Hold\'em?', a: 'Equity is your share of the pot on average. It is calculated as win% + (tie% ÷ 2). For example, 40% win and 10% tie gives 45% equity.' },
+      { q: 'Can I calculate odds preflop with no board cards?', a: 'Yes. Leave the board empty, select your two hole cards, choose opponents, and calculate. The simulator will deal random boards to estimate your preflop odds.' },
+      { q: 'Does it support multiple opponents?', a: 'Yes. You can calculate odds against 1 to 9 opponents. Your win percentage usually drops as more opponents enter the hand, which is useful for deciding when to play tight.' },
+      { q: 'Is this poker odds calculator free and private?', a: 'Yes. It is free with no sign-up and no ads. All simulations run in your browser, and your cards are never sent to a server.' },
+      { q: 'What does the hand-strength breakdown show?', a: 'It shows how often your final hand ends up as each type (High Card up to Straight Flush) across the simulated deals. This helps you see not just whether you win, but what you are making.' },
+      { q: 'Why do my odds change when I add more opponents?', a: 'More opponents means more hands that can beat you. A hand like top pair may be strong heads-up but much weaker against five players, and the calculator reflects that.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
