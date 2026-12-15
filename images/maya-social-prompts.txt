@@ -414,3 +414,8 @@ DATE: 2026-12-15
 TOOL: Currency Converter & Exchange Fee Calculator (https://toolsmaya.com/?tool=currency-converter-exchange-fee-calculator)
 TYPE: Instagram/Facebook 3:4
 PROMPT: A clean 3:4 modern desk scene with a laptop showing currency symbols ($ € £ ₹ ¥) and arrows, calculator, notebook and stacked coins, soft professional lighting, subtle finance/forex motifs (currency symbols, percentage, coin stack), premium editorial style, no text, organized and wealth-building mood.
+
+DATE: 2026-12-15
+TOOL: Percentage Calculator (Multi-Mode) (https://toolsmaya.com/?tool=percentage-calculator-multi)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A clean 3:4 modern desk scene with a laptop showing a big percentage sign and progress rings, calculator, notebook and coins, soft professional lighting, subtle math motifs (percentage sign, pie chart, numbers), premium editorial style, no text, organized and wealth-building mood.
