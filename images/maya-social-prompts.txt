@@ -399,3 +399,8 @@ DATE: 2026-12-15
 TOOL: Crypto Dollar-Cost Averaging (DCA) & Profit Calculator (https://toolsmaya.com/?tool=crypto-dca-profit-calculator)
 TYPE: Instagram/Facebook 3:4
 PROMPT: A clean 3:4 modern desk scene with a laptop showing crypto charts and a rising DCA curve, calculator, notebook and stacked coins, soft professional lighting, subtle finance/compounding motifs (upward curve, percentage, coin stack), premium editorial style, no text, organized and wealth-building mood.
+
+DATE: 2026-12-15
+TOOL: 50/30/20 Budget Rule Calculator (https://toolsmaya.com/?tool=50-30-20-budget-rule-calculator)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A clean 3:4 modern desk scene with a laptop showing a donut chart split 50/30/20, calculator, notebook and stacked coins, soft professional lighting, subtle finance/budgeting motifs (donut chart, percentage rings, coin stack), premium editorial style, no text, organized and wealth-building mood.
