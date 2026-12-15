@@ -308,6 +308,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Currency Converter & Exchange Fee Calculator](https://toolsmaya.com/?tool=currency-converter-exchange-fee-calculator): Convert between currencies using your own exchange rate, and see exactly how much you get after foreign transaction / card fees.
 - [Percentage Calculator (Multi-Mode)](https://toolsmaya.com/?tool=percentage-calculator-multi): Work out percentages fast: X% of Y, X is what % of Y, percentage increase / decrease, and add / subtract a percent.
 - [Mean, Median, Mode & Standard Deviation Calculator](https://toolsmaya.com/?tool=mean-median-mode-std-calculator): Enter a list of numbers and get count, sum, mean, median, mode, min, max, range, variance and standard deviation (sample and population).
+- [Ohm's Law Calculator](https://toolsmaya.com/?tool=ohms-law-calculator): Solve V = I × R and power P = I² × R. Pick what you want to find, enter any two values, and get the third instantly.
 
 ## Guides
 
@@ -327,6 +328,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Loan Affordability Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/loan-affordability-calculator): Guide: Calculate the maximum loan amount and EMI you can afford based on monthly income, existing EMIs, interest rate and loan term. Helps plan borrowing.
 - [Mean, Median, Mode & Standard Deviation Calculator Guide |](https://toolsmaya.com/blog/mean-median-mode-std-calculator): Guide: Enter a list of numbers and get count, sum, mean, median, mode, min, max, range, variance and standard deviation (sample and population).
 - [NDA Generator Guide: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/nda-generator): Guide: Generate a plain-text mutual or one-way Non-Disclosure Agreement (NDA) from party names, dates, governing state and term. Copy or download as .txt..
+- [Ohm's Law Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/ohms-law-calculator): Guide: Solve V = I × R and power P = I² × R. Pick what you want to find, enter any two values, and get the third instantly. Free, private and instant.
 - [Package Dimensional Weight Calculator Guide | Tools Maya](https://toolsmaya.com/blog/package-dimensional-weight-calculator): Guide: Calculate dimensional (volumetric) weight for shipping parcels from L × W × H, compare with actual weight, and find the chargeable weight. Supports.
 - [Percentage Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/percentage-calculator-multi): Guide: Work out percentages fast: X% of Y, X is what % of Y, percentage increase / decrease, and add / subtract a percent. Free, private and instant.
 - [Print Bleed & Safe Area Calculator Guide | Tools Maya](https://toolsmaya.com/blog/print-bleed-safe-area-calculator): Guide: Calculate print bleed, trim size and safe area for print designs. Supports inches, millimetres and pixels at any DPI, with a visual canvas diagram.

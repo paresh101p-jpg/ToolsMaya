@@ -7830,6 +7830,42 @@ export const TOOL_CONTENT = {
       ['Does it work on mobile?', 'Yes — the layout and text area are responsive, so you can analyze data on any phone or tablet.'],
       ['Does it work offline?', 'Yes — once the page is loaded, everything runs in your browser with no internet needed.']
     ]
+  },
+
+  'ohms-law-calculator': {
+    tagline: "Solve V = I × R and power P = I² × R. Pick what you want to find, enter any two values, and get the third instantly.",
+    intro: [
+      "Working with electrical circuits? This free Ohm's Law Calculator solves the four core relationships: Voltage (V = I × R), Current (I = V / R), Resistance (R = V / I), and Power (P = I² × R). Choose what you want to find, enter any two values, and get the third instantly with units (V, A, Ω, W).",
+      'Everything runs locally in your browser — no values are uploaded, no account is needed, and there are no ads or paywalls. A live progress indicator runs while calculating, and you can download the result as a CSV file. It works on mobile and desktop, and it works offline once loaded.'
+    ],
+    features: [
+      "Four solve modes: Voltage (V), Current (I), Resistance (R), Power (P)",
+      'Dynamic input fields per mode with units (V, A, Ω, W)',
+      'Step-by-step calculation breakdown table',
+      'Instant result display with unit',
+      'Export result to CSV',
+      'Reset to defaults button',
+      'Live percentage progress indicator while calculating',
+      'Mobile-safe responsive layout',
+      '100% client-side, free and private — no signup, no server upload, no ads'
+    ],
+    steps: [
+      "Pick a solve mode from the four buttons (Voltage, Current, Resistance, Power).",
+      'Enter any two known values in the input fields that appear for that mode.',
+      'Read the instant result shown in the result card with its unit.',
+      'Review the step-by-step breakdown table to see how the result was worked out.',
+      'Download the result as a CSV file.',
+      'Switch modes or click Reset to start over.'
+    ],
+    faqs: [
+      ["Is this Ohm's Law calculator free?", 'Yes. It is completely free with no ads, no sign-up and no paywall.'],
+      ['Is my data uploaded anywhere?', 'No. All calculations run locally in your web browser. Nothing is sent to or stored on any server.'],
+      ['What formulas does it use?', "V = I × R (voltage), I = V / R (current), R = V / I (resistance), P = I² × R (power)."],
+      ['Can I download my result?', 'Yes — click Export CSV to download your result as a spreadsheet-compatible file.'],
+      ['What units does it support?', 'Volts (V), Amperes (A), Ohms (Ω), and Watts (W).'],
+      ['Does it work on mobile?', 'Yes — the layout and input fields are responsive, so you can calculate on any phone or tablet.'],
+      ['Does it work offline?', 'Yes — once the page is loaded, everything runs in your browser with no internet needed.']
+    ]
   }
 };
 

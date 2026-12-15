@@ -6557,6 +6557,31 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 303,
+      "slug": "ohms-law-calculator",
+      "name": "Ohm's Law Calculator",
+      "category": "Science & Engineering",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/><path d=\"M5 12h14\"/></svg>",
+      "description": "Solve V = I × R and power P = I² × R. Pick what you want to find, enter any two values, and get the third instantly.",
+      "features": [
+        "Four solve modes: Voltage (V), Current (I), Resistance (R), Power (P)",
+        "Dynamic input fields per mode with units (V, A, Ω, W)",
+        "Step-by-step calculation breakdown table",
+        "Instant result display with unit",
+        "Export result to CSV",
+        "Reset to defaults button",
+        "Live percentage progress indicator while calculating",
+        "Mobile-safe responsive layout",
+        "100% client-side, free, private — no signup, no server upload, no ads"
+      ],
+      "searchVolume": "~20K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }
