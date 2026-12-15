@@ -478,3 +478,8 @@ DATE: 2026-12-15
 TOOL: Football Formation Builder & Lineup Maker
 TYPE: 3:4 Instagram/Facebook feed post
 PROMPT: Create a clean 3:4 vertical social promo for a browser tool called "Football Formation Builder & Lineup Maker" by Tools Maya. Show a smart, warm South Asian woman (Maya vibe) in a casual football jersey holding a phone/tablet displaying a green pitch lineup (4-3-3) with player dots, names, and numbers; a laptop beside her shows the same lineup editor with color pickers and "Download PNG" button. Background: modern living room with subtle football scarf, no real club logos. Style: sporty, premium, clear, friendly. Text overlay: "Build your lineup. Share it in seconds." Subtext: "Free Formation Builder • PNG Export • 100% private" and "toolsmaya.com". No fake brand logos, no clutter.
+
+DATE: 2026-12-15
+TOOL: Streaming Bitrate Calculator for OBS (Twitch, YouTube, Kick)
+TYPE: 3:4 Instagram/Facebook feed post
+PROMPT: Create a clean 3:4 vertical social promo for a browser tool called "OBS Streaming Bitrate Calculator" by Tools Maya. Show a smart, warm South Asian woman streamer (Maya vibe) at a desk with a mic and ring light, looking confident; her monitor shows a clean dashboard with "Recommended Bitrate: 6000 kbps", "BPP: 0.095 Good", "Upload Headroom: OK", and platform toggles for Twitch/YouTube/Kick. Subtle OBS-style UI cues, no real logos. Style: modern gamer/creator, neon-accent but readable, premium. Text overlay: "Stop guessing your stream bitrate." Subtext: "Free OBS Bitrate Calculator • 100% private" and "toolsmaya.com". No clutter.
