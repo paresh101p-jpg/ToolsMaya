@@ -7956,6 +7956,42 @@ export const TOOL_CONTENT = {
       ['Does it work on mobile?', 'Yes — the layout and input fields are responsive, so you can calculate torque on any phone or tablet.'],
       ['Does it work offline?', 'Yes — once the page is loaded, everything runs in your browser with no internet needed.']
     ]
+  },
+  'land-area-calculator-irregular-plot': {
+    tagline: 'Calculate irregular land plot area from sides + angles or coordinate pairs — free, private, multi-unit.',
+    intro: [
+      'Need to measure an irregularly shaped plot of land? This Land Area Calculator lets you enter side lengths with angles, or survey coordinate pairs (X, Y), to get the exact area in sq ft, sq m, acres, hectares, bigha, kanal, marla, guntha, or cents. It also shows perimeter, closure error, and optional coordinate adjustment using the compass (Bowditch) or transit rule.',
+      'Nothing leaves your browser. No sign-up, no ads, no paywall, no server upload. A live progress bar runs while calculating, and you can copy a shareable link or download a .txt summary of your survey results. Works offline once loaded, on mobile and desktop.'
+    ],
+    features: [
+      'Multiple input methods: side lengths + angles, coordinate pairs (X,Y), or manual vertex entry',
+      'Area calculation using shoelace formula and traverse closure method',
+      'Perimeter and total boundary length',
+      'Closure error and precision check for survey coordinates',
+      'Area units: sq ft, sq m, acres, hectares, bigha, kanal, marla, guntha, cents',
+      'Coordinate adjustment (compass rule / transit rule) for survey traverses',
+      'Live percentage progress indicator during calculation',
+      'Shareable result link and downloadable .txt summary',
+      'Mobile-safe responsive layout with overflow-x: auto tables',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Pick an input method: Sides + Angles or Coordinates (X, Y).',
+      'Enter at least 3 sides (length + angle) or 3 coordinate points around the plot boundary.',
+      'Choose your area unit from the dropdown (sq m, acres, hectares, bigha, kanal, marla, etc.).',
+      'Select a coordinate adjustment method if your survey traverse has closure error.',
+      'Click Calculate Area to see area, perimeter, closure error, and vertex count.',
+      'Copy the shareable link or download the .txt summary for your records.'
+    ],
+    faqs: [
+      ['Is this land area calculator free?', 'Yes. It is completely free with no ads, no sign-up, and no usage limits.'],
+      ['Is my survey data private?', 'Yes. All calculations run 100% locally in your browser. No coordinates or measurements are uploaded or stored anywhere.'],
+      ['What input methods does it support?', 'You can enter side lengths with interior angles, or X,Y coordinate pairs for survey points. Both methods use the shoelace formula for area.'],
+      ['What is closure error?', 'Closure error is the distance between the last survey point and the starting point. A large error means the traverse does not perfectly close — use Compass rule or Transit rule adjustment to correct it.'],
+      ['What area units are supported?', 'sq ft, sq m, acres, hectares, bigha, kanal, marla, guntha, and cents — covering South Asian, Western, and metric land measurement systems.'],
+      ['Can I download or share results?', 'Yes — copy a shareable link to your clipboard or download the full summary as a plain-text .txt file.'],
+      ['Does it work offline?', 'Yes. Once the page loads, the calculator works offline in your browser.']
+    ]
   }
 };
 
