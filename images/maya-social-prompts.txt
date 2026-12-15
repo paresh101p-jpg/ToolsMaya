@@ -377,3 +377,8 @@ DATE: 2026-12-15
 TOOL: Contract Payment Schedule Calculator (https://toolsmaya.com/?tool=contract-payment-schedule-calculator)
 TYPE: Instagram/Facebook 3:4
 PROMPT: A clean 3:4 office desk scene with a printed service contract, calculator, pen and calendar, professional business lighting, subtle payment schedule motifs (installments, due dates, balance), premium corporate editorial style, no text, organized and professional mood.
+
+DATE: 2026-12-15
+TOOL: Life Insurance Coverage Calculator (https://toolsmaya.com/?tool=life-insurance-coverage-calculator)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A clean 3:4 modern living room scene with a family photo frame, piggy bank, documents and calculator on a coffee table, soft warm lighting, subtle protection/family security motifs, premium financial editorial style, no text, organized and caring mood.
