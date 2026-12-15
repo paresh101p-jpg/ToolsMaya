@@ -6214,6 +6214,30 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 290,
+      "slug": "package-dimensional-weight-calculator",
+      "name": "Package Dimensional Weight Calculator",
+      "category": "Packaging & Shipping",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\" ry=\"2\"/><line x1=\"16\" y1=\"3\" x2=\"16\" y2=\"7\"/><line x1=\"8\" y1=\"3\" x2=\"8\" y2=\"7\"/><line x1=\"16\" y1=\"17\" x2=\"16\" y2=\"21\"/><line x1=\"8\" y1=\"17\" x2=\"8\" y2=\"21\"/></svg>",
+      "description": "Calculate dimensional (volumetric) weight for shipping parcels from L \u00d7 W \u00d7 H, compare with actual weight, and find the chargeable weight. Supports DHL, FedEx, UPS, USPS and custom divisors, in inches or centimetres. 100% client-side, no sign-up, no ads.",
+      "features": [
+        "Dimensional weight = (L \u00d7 W \u00d7 H) \u00f7 carrier divisor",
+        "Compare dimensional vs actual weight",
+        "Chargeable weight = the higher of the two",
+        "Preset divisors: DHL, FedEx, UPS, USPS, or custom",
+        "Inches or centimetres; kg or lb output",
+        "Visual result cards and copyable link",
+        "Download result label as PNG, works offline",
+        "No API, no signup, 100% client-side and private"
+      ],
+      "searchVolume": "~11K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }

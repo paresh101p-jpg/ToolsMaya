@@ -7335,6 +7335,39 @@ export const TOOL_CONTENT = {
       ['What is the safe area?', 'The safe area sits inside the trim edge and keeps important content away from the trim line so nothing gets cut off.'],
       ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.'] 
     ]
+  },
+
+  'package-dimensional-weight-calculator': {
+    tagline: 'Calculate dimensional (volumetric) shipping weight from parcel dimensions — free and private.',
+    intro: [
+      'Shipping carriers bill on whichever is higher: the actual weight or the dimensional (volumetric) weight. This free calculator lets you enter parcel length, width and height, pick a carrier divisor (DHL, FedEx, UPS, USPS or custom), and instantly get the dimensional weight, chargeable weight and package volume.',
+      'Everything runs in your browser — no shipment data is sent anywhere, no account is needed, and there are no ads or paywalls. It works offline once loaded. A copyable link and PNG label download make it easy to share quote details.'
+    ],
+    features: [
+      'Dimensional weight = (L × W × H) ÷ carrier divisor',
+      'Compare dimensional vs actual weight',
+      'Chargeable weight = the higher of the two (what carriers bill)',
+      'Preset divisors: DHL, FedEx, UPS, USPS, or a custom divisor',
+      'Inches or centimetres; kilograms or pounds output',
+      'Visual result cards and copyable shareable link',
+      'Download result label as PNG, works offline',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Choose your unit (centimetres or inches).',
+      'Enter the parcel length, width and height.',
+      'Enter the actual weight and choose kg or lb.',
+      'Select the courier (or enter a custom divisor).',
+      'Read the dimensional and chargeable weight, then copy the link or download the label.'
+    ],
+    faqs: [
+      ['Is this dimensional weight calculator free?', 'Yes. It is free with no ads, no sign-up and no paywall.'],
+      ['Which carriers are supported?', 'DHL, FedEx, UPS, USPS (cubic) and a custom divisor option.'],
+      ['Is my shipment data uploaded anywhere?', 'No. Everything is processed locally in your browser. Nothing is sent to a server.'],
+      ['What is chargeable weight?', 'The higher of dimensional weight and actual weight — this is what carriers use for billing.'],
+      ['What is the DHL/FedEx/UPS divisor?', 'Commonly 139 in³/lb or 5000 cm³/kg; USPS uses 1728 in³/lb for cubic pricing. Always confirm your carrier’s current divisor.'],
+      ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.'] 
+    ]
   }
 };
 

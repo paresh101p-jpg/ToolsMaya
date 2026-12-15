@@ -87,6 +87,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/package-dimensional-weight-calculator",
+      "url": "https://toolsmaya.com/blog/package-dimensional-weight-calculator",
+      "title": "Package Dimensional Weight Calculator Guide | Tools Maya",
+      "summary": "Guide: Calculate dimensional (volumetric) weight for shipping parcels from L × W × H, compare with actual weight, and find the chargeable weight. Supports.",
+      "image": "https://toolsmaya.com/assets/og/tool-package-dimensional-weight-calculator.png",
+      "date_published": "2026-12-15T09:00:00Z",
+      "date_modified": "2026-12-15T09:00:00Z",
+      "tags": [
+        "Packaging & Shipping"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/print-bleed-safe-area-calculator",
       "url": "https://toolsmaya.com/blog/print-bleed-safe-area-calculator",
       "title": "Print Bleed & Safe Area Calculator Guide | Tools Maya",
