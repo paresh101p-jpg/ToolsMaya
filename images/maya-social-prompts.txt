@@ -473,3 +473,8 @@ DATE: 2026-12-15
 TOOL: Cricket Net Run Rate (NRR) Calculator & Qualification Scenario Planner
 TYPE: 3:4 Instagram/Facebook feed post
 PROMPT: Create a clean 3:4 vertical social promo for a browser tool called "Cricket Net Run Rate (NRR) Calculator" by Tools Maya. Show a smart, warm South Asian woman (Maya vibe) in a casual jersey watching a tense cricket match on TV, holding a phone/laptop that displays a simple NRR calculator UI with green +0.245 NRR result and a "Qualification Scenario" card showing "Win by 24 runs" / "Chase in 16.2 overs". Background: living room cricket-watch vibe with subtle stadium lights bokeh, no real team logos. Style: energetic but clean, premium, readable. Text overlay: "Know the exact margin you need to qualify." Subtext: "Free NRR Calculator + Scenario Planner • 100% private" and "toolsmaya.com". No clutter, no fake brand logos.
+
+DATE: 2026-12-15
+TOOL: Football Formation Builder & Lineup Maker
+TYPE: 3:4 Instagram/Facebook feed post
+PROMPT: Create a clean 3:4 vertical social promo for a browser tool called "Football Formation Builder & Lineup Maker" by Tools Maya. Show a smart, warm South Asian woman (Maya vibe) in a casual football jersey holding a phone/tablet displaying a green pitch lineup (4-3-3) with player dots, names, and numbers; a laptop beside her shows the same lineup editor with color pickers and "Download PNG" button. Background: modern living room with subtle football scarf, no real club logos. Style: sporty, premium, clear, friendly. Text overlay: "Build your lineup. Share it in seconds." Subtext: "Free Formation Builder • PNG Export • 100% private" and "toolsmaya.com". No fake brand logos, no clutter.
