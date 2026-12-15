@@ -357,3 +357,8 @@ DATE: 2026-12-15
 TOOL: Audio Speed & Pitch Changer (https://toolsmaya.com/?tool=audio-speed-pitch-changer)
 TYPE: Instagram/Facebook 3:4
 PROMPT: A clean 3:4 desk setup with a microphone, audio waveform display on a screen, and a vinyl record, cool teal and slate lighting, subtle speed/pitch control motifs (0.25x-3x, semitones), premium audio-producer editorial style, no text, focused and professional mood.
+
+DATE: 2026-12-15
+TOOL: Print Bleed & Safe Area Calculator (https://toolsmaya.com/?tool=print-bleed-safe-area-calculator)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A clean 3:4 flat-lay of a print design mockup on a desk with ruler, crop marks and color swatches, soft neutral studio light, subtle bleed/trim/safe-area motifs with corner crop lines, premium print-designer editorial style, no text, organized and precise mood.
