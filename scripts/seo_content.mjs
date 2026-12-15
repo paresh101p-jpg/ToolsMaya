@@ -7204,6 +7204,38 @@ export const TOOL_CONTENT = {
       ['Is my event data private?', 'Yes. Your inputs stay in your browser. Nothing is uploaded to Tools Maya.'],
       ['Should I include non-alcoholic drinks?', 'Yes. Always offer water and non-alcoholic options, and plan safe transportation for guests.']
     ]
+  },
+
+  'social-media-video-cropper': {
+    tagline: 'Resize and crop any video for Instagram Reels, TikTok, Shorts and YouTube in seconds.',
+    intro: [
+      'Posting the same video to Instagram Reels, TikTok, YouTube Shorts and a desktop feed means cropping it to four different shapes. Doing that in a paid editor often adds a watermark or asks for a subscription. This free video cropper lets you pick an aspect ratio, choose a crop mode, preview the result, and download — all inside your browser.',
+      'Upload a video, select 9:16 for Reels/TikTok/Shorts, 1:1 for square posts, 4:5 for portrait, 16:9 for YouTube, or 21:9 for cinema. Choose Fit to keep the whole frame, Fill to blur the background, or Crop for a center cut. No file is ever uploaded, no account is needed, and there are no ads.'
+    ],
+    features: [
+      'Aspect ratios: 9:16, 1:1, 4:5, 16:9 and 21:9',
+      'Crop modes: Fit (letterbox), Fill (blur background), Crop (center)',
+      'Custom output width and height in pixels',
+      'Low, medium and high encoding quality',
+      'Live preview before processing',
+      'Download as WebM and copy a shareable result link',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Tap Choose video file and select a video from your device.',
+      'Pick the aspect ratio for your target platform (for example, 9:16 for Reels).',
+      'Choose a crop mode and set the output width and height.',
+      'Watch the live preview and adjust until the framing looks right.',
+      'Tap Process video, wait for the progress bar, then download the result.'
+    ],
+    faqs: [
+      ['Is this video cropper free?', 'Yes. It is free with no ads, no sign-up and no paywall.'],
+      ['Which aspect ratio should I use?', 'Use 9:16 for Instagram Reels, TikTok and YouTube Shorts; 1:1 for square posts; 16:9 for YouTube and desktop; 4:5 for portrait feeds.'],
+      ['Does Fill mode blur the background?', 'Yes. Fill stretches the video to fill the frame and adds a blurred copy behind it, so nothing gets cut off.'],
+      ['Is my video uploaded anywhere?', 'No. Everything is processed locally in your browser. Nothing is sent to a server.'],
+      ['Can I use it offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.'],
+      ['What format is the download?', 'The processed video downloads as a WebM file.'] 
+    ]
   }
 };
 
