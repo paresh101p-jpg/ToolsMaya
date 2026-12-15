@@ -3805,8 +3805,41 @@ export const TOOL_CONTENT = {
       ['Which is better: Debt Snowball or Debt Avalanche?', 'Debt Avalanche saves the most money on interest, while Debt Snowball gives faster early wins by eliminating small balances first.'],
       ['Is my debt information private?', 'Yes. Everything runs 100% locally in your browser.']
     ]
-  }
-,
+  },
+  'debt-payoff-strategy-calculator': {
+    tagline: 'Compare snowball vs avalanche to pay off debt faster — free and private.',
+    intro: [
+      'You have a few debts — a credit card here, a personal loan there — and every month you wonder which one to attack first. Pay the smallest balance for a quick win, or go after the highest interest rate to save the most money? This calculator lets you enter all your debts with their balances, APRs and minimum payments, then shows exactly how snowball and avalanche strategies play out: months to debt-free, total interest paid, and your debt-free date.',
+      'Nothing leaves your browser. No sign-up, no ads, no paywall, and no server uploads. It works offline once loaded, and you can copy a shareable link or download a .txt summary to talk through the plan with your partner or a financial counselor.'
+    ],
+    features: [
+      'Add multiple debts: credit cards, personal loans, medical bills, buy-now-pay-later and more',
+      'Snowball method: pay off the smallest balance first for fast early wins',
+      'Avalanche method: pay off the highest APR first to save the most interest',
+      'Optional extra monthly payment to see how even $50–$200 accelerates your debt-free date',
+      'Payoff date projection and debt-free date for each strategy',
+      'Total interest paid and interest-saved comparison between the two methods',
+      'Multiple currencies: USD, INR, EUR, GBP, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR',
+      'Copy shareable result link, works offline, download .txt summary',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Pick your currency and, if you can, an extra monthly payment toward debt.',
+      'Enter each debt: name, current balance, APR percentage and minimum monthly payment.',
+      'Review the side-by-side snowball vs avalanche comparison — months, interest and payoff date.',
+      'See which strategy saves more interest and which gets you debt-free sooner.',
+      'Copy the link or download the .txt summary to keep a record of your plan.'
+    ],
+    faqs: [
+      ['Is this debt payoff calculator really free?', 'Yes. It is free with no ads, no sign-up, no paywall and no usage limits.'],
+      ['Which is better — snowball or avalanche?', 'Avalanche usually saves the most money on interest because it targets the highest APR first. Snowball often feels more motivating because you knock out small balances quickly. The calculator shows both so you can pick what fits your personality.'],
+      ['Is my debt information private?', 'Yes. Everything runs 100% locally in your browser. No debt data is uploaded, stored or sent to any server.'],
+      ['Can I add more than three debts?', 'Yes. Add as many debts as you need — credit cards, personal loans, medical bills, BNPL and more — and remove or reorder them anytime.'],
+      ['Does the extra payment field matter?', 'Yes. Even an extra $50–$100 a month can shave months off your debt-free date and save hundreds or thousands in interest. Try it and see.'],
+      ['Can I download or share the results?', 'Yes — copy a shareable link to your clipboard or download the full summary as a plain-text .txt file.'],
+      ['Does it work offline?', 'Yes. Once the page loads, the tool works offline in your browser.']
+    ]
+  },
   'favicon-generator': {
     tagline: 'Create favicon.ico, Apple Touch Icons, Android Chrome PNGs, and site.webmanifest 100% locally in your browser.',
     intro: [
@@ -7532,6 +7565,44 @@ export const TOOL_CONTENT = {
       ['What is the affordability ratio?', 'It is the percentage of your monthly income you are willing to spend on EMIs (commonly 30-40%).'],
       ['Can I download the summary?', 'Yes — download it as a plain-text .txt file, or copy the shareable link to your clipboard.'],
       ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.']
+    ]
+  },
+
+  'dividend-yield-reinvestment-calculator': {
+    tagline: 'Project long-term dividend income, compound returns, and final portfolio value with DRIP reinvestment.',
+    intro: [
+      'Not sure how much dividend income your stock portfolio could generate over time? This free Dividend Yield & Reinvestment (DRIP) Calculator projects your portfolio growth year by year, showing how reinvested dividends buy more shares and compound your returns over decades.',
+      'Enter your initial investment, stock price, annual dividend per share, monthly contribution, and your expected stock and dividend growth rates. The tool then builds a detailed yearly breakdown table with share price, shares held, portfolio value, annual dividends, and monthly dividend income. Everything runs locally in your browser — no financial data is uploaded, no account is needed, and there are no ads or paywalls. A live progress indicator runs while the simulation calculates, and you can download the results as a CSV file.'
+    ],
+    features: [
+      'Year-by-year dividend and portfolio value projection',
+      'DRIP reinvestment toggle — see compounding with or without reinvestment',
+      'Monthly contribution plan to grow share count faster',
+      'Adjustable annual stock growth and dividend growth rates',
+      'Live percentage progress indicator during simulation',
+      'Detailed yearly breakdown table (price, shares, value, dividends, monthly income)',
+      'Export full projection to CSV for records or financial planning',
+      'Global currency support (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)',
+      '100% client-side, free, private — no signup, no server upload, no ads'
+    ],
+    steps: [
+      'Enter your initial investment amount and current stock price.',
+      'Enter the annual dividend per share you expect from the stock.',
+      'Add your monthly contribution, expected annual stock growth rate, and dividend growth rate.',
+      'Set your investment horizon in years and toggle Dividend Reinvestment (DRIP) on or off.',
+      'Click Calculate DRIP Growth and watch the live progress reach 100%.',
+      'Review your final portfolio value, total dividends earned, and ending annual income.',
+      'Scroll through the year-by-year breakdown table to see how compounding builds wealth over time.',
+      'Download the full projection as a CSV file.'
+    ],
+    faqs: [
+      ['Is this dividend DRIP calculator free?', 'Yes. It is completely free with no ads, no sign-up, and no paywall.'],
+      ['Is my investment data uploaded anywhere?', 'No. All calculations run locally in your web browser. Nothing is sent to or stored on any server.'],
+      ['What does DRIP mean?', 'DRIP stands for Dividend Reinvestment Plan. When enabled, dividends earned are used to buy additional shares, which then earn their own dividends — creating compound growth over time.'],
+      ['Can I download my results?', 'Yes — click Export CSV to download your full year-by-year projection as a spreadsheet-compatible file.'],
+      ['Does it work on mobile?', 'Yes. The layout and breakdown table are responsive, so you can plan your dividend portfolio on any phone or tablet.'],
+      ['Which currencies does it support?', 'USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY and SAR are supported for display and cost formatting.'],
+      ['Is this financial advice?', 'No — this is an estimation and planning tool only. Actual returns depend on market performance, dividend policy changes, and taxes. Consult a financial advisor before making investment decisions.']
     ]
   }
 };
