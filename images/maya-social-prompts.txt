@@ -337,3 +337,8 @@ DATE: 2026-12-15
 TOOL: Bracelet & Bangle Size Calculator (https://toolsmaya.com/?tool=bracelet-bangle-size-calculator)
 TYPE: Instagram/Facebook 3:4
 PROMPT: An elegant 3:4 flat-lay of gold bangles, a soft measuring tape and a velvet jewelry box on a warm cream background, gentle luxe studio light, subtle size-guide motifs, premium jewelry editorial style, no text, refined and gift-ready mood.
+
+DATE: 2026-12-15
+TOOL: Wedding Drink & Alcohol Calculator (https://toolsmaya.com/?tool=wedding-drink-alcohol-calculator)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A festive 3:4 flat-lay of champagne glasses, a small floral arrangement and elegant place cards on a warm ivory background, soft celebratory studio light, subtle drink-planning motifs, premium wedding editorial style, no text, joyful and organized mood.
