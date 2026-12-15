@@ -306,6 +306,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [50/30/20 Budget Rule Calculator](https://toolsmaya.com/?tool=50-30-20-budget-rule-calculator): Split your monthly after-tax income into needs (50%), wants (30%) and savings/debt (20%) with adjustable percentages.
 - [401(k) Contribution & Employer Match Calculator](https://toolsmaya.com/?tool=401k-contribution-match-calculator): Calculate your 401(k) contribution, employer match and total annual savings based on salary and match rules.
 - [Currency Converter & Exchange Fee Calculator](https://toolsmaya.com/?tool=currency-converter-exchange-fee-calculator): Convert between currencies using your own exchange rate, and see exactly how much you get after foreign transaction / card fees.
+- [Percentage Calculator (Multi-Mode)](https://toolsmaya.com/?tool=percentage-calculator-multi): Work out percentages fast: X% of Y, X is what % of Y, percentage increase / decrease, and add / subtract a percent.
 
 ## Guides
 
@@ -325,6 +326,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Loan Affordability Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/loan-affordability-calculator): Guide: Calculate the maximum loan amount and EMI you can afford based on monthly income, existing EMIs, interest rate and loan term. Helps plan borrowing.
 - [NDA Generator Guide: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/nda-generator): Guide: Generate a plain-text mutual or one-way Non-Disclosure Agreement (NDA) from party names, dates, governing state and term. Copy or download as .txt..
 - [Package Dimensional Weight Calculator Guide | Tools Maya](https://toolsmaya.com/blog/package-dimensional-weight-calculator): Guide: Calculate dimensional (volumetric) weight for shipping parcels from L × W × H, compare with actual weight, and find the chargeable weight. Supports.
+- [Percentage Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/percentage-calculator-multi): Guide: Work out percentages fast: X% of Y, X is what % of Y, percentage increase / decrease, and add / subtract a percent. Free, private and instant.
 - [Print Bleed & Safe Area Calculator Guide | Tools Maya](https://toolsmaya.com/blog/print-bleed-safe-area-calculator): Guide: Calculate print bleed, trim size and safe area for print designs. Supports inches, millimetres and pixels at any DPI, with a visual canvas diagram.
 - [Shoe Size Converter: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/shoe-size-converter-us-uk-eu-cm): Guide: Convert shoe sizes between US, UK, EU and CM for women, men and kids. See the closest match and a full size chart. 100% client-side, no sign-up, no.
 - [Social Media Video Cropper & Resizer Guide | Tools Maya](https://toolsmaya.com/blog/social-media-video-cropper): Guide: Crop and resize any video for Instagram Reels, TikTok, Shorts and YouTube. Pick 9:16, 1:1, 4:5, 16:9 or 21:9, choose fit/fill/crop mode, preview and.

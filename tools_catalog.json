@@ -6506,6 +6506,31 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 301,
+      "slug": "percentage-calculator-multi",
+      "name": "Percentage Calculator (Multi-Mode)",
+      "category": "Math & Numbers",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/><path d=\"M5 12h14\"/></svg>",
+      "description": "Work out percentages fast: X% of Y, X is what % of Y, percentage increase / decrease, and add / subtract a percent.",
+      "features": [
+        "Six percentage modes: X% of Y, X is what % of Y, % increase, % decrease, add P%, subtract P%",
+        "Dynamic input fields per mode with clear labels",
+        "Step-by-step calculation breakdown table",
+        "Instant result display",
+        "Export result to CSV",
+        "Reset to defaults button",
+        "Live percentage progress indicator while calculating",
+        "Mobile-safe responsive layout",
+        "100% client-side, free, private — no signup, no server upload, no ads"
+      ],
+      "searchVolume": "~30K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }

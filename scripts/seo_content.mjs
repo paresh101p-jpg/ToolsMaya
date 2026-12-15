@@ -7756,6 +7756,42 @@ export const TOOL_CONTENT = {
       ['Which currencies does it support?', 'USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY and SAR are supported for display.'],
       ['Is this financial advice?', 'No — this is an estimation and planning tool only. Actual rates and fees depend on your provider. Check with your bank or card issuer before making foreign transactions.']
     ]
+  },
+
+  'percentage-calculator-multi': {
+    tagline: 'Work out percentages fast: X% of Y, X is what % of Y, percentage increase / decrease, and add / subtract a percent.',
+    intro: [
+      'Need to figure out percentages without the fuss? This free Percentage Calculator (Multi-Mode) handles six common calculations in one place: X% of Y, X is what % of Y, percentage increase, percentage decrease, add a percent, and subtract a percent. Pick a mode, enter your numbers, and get the answer instantly with a step-by-step breakdown.',
+      'Everything runs locally in your browser — no numbers are uploaded, no account is needed, and there are no ads or paywalls. A live progress indicator runs while calculating, and you can download the result as a CSV file. It works on mobile and desktop, and it works offline once loaded.'
+    ],
+    features: [
+      'Six percentage modes: X% of Y, X is what % of Y, % increase, % decrease, add P%, subtract P%',
+      'Dynamic input fields per mode with clear labels',
+      'Step-by-step calculation breakdown table',
+      'Instant result display',
+      'Export result to CSV',
+      'Reset to defaults button',
+      'Live percentage progress indicator while calculating',
+      'Mobile-safe responsive layout',
+      '100% client-side, free and private — no signup, no server upload, no ads'
+    ],
+    steps: [
+      'Pick a calculation mode from the six buttons (X% of Y, X is what % of Y, % increase, % decrease, Add P%, Subtract P%).',
+      'Enter your numbers in the input fields that appear for that mode.',
+      'Read the instant result shown in the result card.',
+      'Review the step-by-step breakdown table to see how the result was worked out.',
+      'Download the result as a CSV file.',
+      'Switch modes or click Reset to start over.'
+    ],
+    faqs: [
+      ['Is this percentage calculator free?', 'Yes. It is completely free with no ads, no sign-up and no paywall.'],
+      ['Is my data uploaded anywhere?', 'No. All calculations run locally in your web browser. Nothing is sent to or stored on any server.'],
+      ['What modes does it support?', 'X% of Y, X is what % of Y, percentage increase, percentage decrease, add a percent, and subtract a percent.'],
+      ['Can I download my result?', 'Yes — click Export CSV to download your result as a spreadsheet-compatible file.'],
+      ['Does it work on mobile?', 'Yes — the layout and input fields are responsive, so you can calculate percentages on any phone or tablet.'],
+      ['Does it work offline?', 'Yes — once the page is loaded, everything runs in your browser with no internet needed.'],
+      ['Is this financial advice?', 'No — this is an estimation and planning tool only. For tax, payroll or financial decisions, consult a qualified professional.']
+    ]
   }
 };
 
