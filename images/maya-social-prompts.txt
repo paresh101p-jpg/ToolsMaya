@@ -327,3 +327,8 @@ DATE: 2026-12-15
 TOOL: Shoe Size Converter (US, UK, EU, CM) (https://toolsmaya.com/?tool=shoe-size-converter-us-uk-eu-cm)
 TYPE: Instagram/Facebook 3:4
 PROMPT: A clean 3:4 flat-lay of stylish sneakers, a measuring tape and a small size tag on a soft teal background, bright studio light, subtle US-UK-EU size chart motifs, premium modern fashion editorial style, no text, fresh and practical mood.
+
+DATE: 2026-12-15
+TOOL: Sunscreen Amount Calculator (Face & Body) (https://toolsmaya.com/?tool=sunscreen-amount-calculator)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A bright 3:4 summer flat-lay of a sunscreen tube, sunglasses and a straw hat on a warm peach background, clean sunny studio light, subtle SPF and two-finger-rule motifs, premium fresh beauty editorial style, no text, protective and carefree mood.
