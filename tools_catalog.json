@@ -6480,6 +6480,32 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 300,
+      "slug": "currency-converter-exchange-fee-calculator",
+      "name": "Currency Converter & Exchange Fee Calculator",
+      "category": "Currency & Forex",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"23\"></line><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"></path></svg>",
+      "description": "Convert between currencies using your own exchange rate, and see exactly how much you get after foreign transaction / card fees.",
+      "features": [
+        "Convert between any two supported currencies using a manual exchange rate",
+        "Exchange rate input (1 From = ? To)",
+        "Exchange / foreign transaction fee percentage",
+        "Gross converted amount, fee amount and net amount received",
+        "Per-item breakdown table with currencies",
+        "Export full conversion to CSV",
+        "Global currency support: USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR",
+        "Live percentage progress indicator while calculating",
+        "Reset to defaults button",
+        "100% client-side, free, private — no signup, no server upload, no ads"
+      ],
+      "searchVolume": "~25K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }

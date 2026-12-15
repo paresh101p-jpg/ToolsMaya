@@ -305,6 +305,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Crypto Dollar-Cost Averaging (DCA) & Profit Calculator](https://toolsmaya.com/?tool=crypto-dca-profit-calculator): Work out your average cost, total coins, current value and profit/loss across multiple crypto purchases. 100% client-side, free and private.
 - [50/30/20 Budget Rule Calculator](https://toolsmaya.com/?tool=50-30-20-budget-rule-calculator): Split your monthly after-tax income into needs (50%), wants (30%) and savings/debt (20%) with adjustable percentages.
 - [401(k) Contribution & Employer Match Calculator](https://toolsmaya.com/?tool=401k-contribution-match-calculator): Calculate your 401(k) contribution, employer match and total annual savings based on salary and match rules.
+- [Currency Converter & Exchange Fee Calculator](https://toolsmaya.com/?tool=currency-converter-exchange-fee-calculator): Convert between currencies using your own exchange rate, and see exactly how much you get after foreign transaction / card fees.
 
 ## Guides
 
@@ -316,6 +317,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Cologne Cost Per Spray & Bottle Longevity Calculator Guide](https://toolsmaya.com/blog/cologne-cost-per-spray-calculator): Guide: Calculate cologne cost per spray, cost per day/month/year, and how long a bottle will last based on size, price, and your spray routine. Supports top.
 - [Contract Payment Schedule Calculator Guide | Tools Maya](https://toolsmaya.com/blog/contract-payment-schedule-calculator): Guide: Calculate contract total value, installment amounts, retainer and a milestone/due-date payment schedule for service contracts. Supports multiple.
 - [Crypto Dollar-Cost Averaging (DCA) & Profit Calculator](https://toolsmaya.com/blog/crypto-dca-profit-calculator): Guide: Work out your average cost, total coins, current value and profit/loss across multiple crypto purchases. 100% client-side, free and private.
+- [Currency Converter & Exchange Fee Calculator Guide | Tools](https://toolsmaya.com/blog/currency-converter-exchange-fee-calculator): Guide: Convert between currencies using your own exchange rate, and see exactly how much you get after foreign transaction / card fees. Free, private and.
 - [Debt Payoff Strategy Calculator — Snowball vs Avalanche](https://toolsmaya.com/blog/debt-payoff-strategy-calculator): Guide: Compare debt payoff strategies — snowball (smallest balance first) vs avalanche (highest interest first). Enter multiple debts with balance, APR and.
 - [Dividend Yield & Reinvestment Calculator Guide | Tools Maya](https://toolsmaya.com/blog/dividend-yield-reinvestment-calculator): Guide: Calculate long-term dividend growth, compound returns, and portfolio value with DRIP enabled. Free, private and instant. No sign-up, no uploads.
 - [Freight Density & Class Calculator Guide | Tools Maya](https://toolsmaya.com/blog/freight-density-class-calculator): Guide: Calculate freight density from parcel/pallet dimensions and weight, and estimate the NMFC freight class for LTL shipping quotes. Supports.

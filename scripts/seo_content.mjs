@@ -7718,6 +7718,44 @@ export const TOOL_CONTENT = {
       ['Which currencies does it support?', 'USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY and SAR are supported for display.'],
       ['Is this financial or tax advice?', 'No — this is an estimation and planning tool only. 401(k) rules, contribution limits and tax treatment vary by country and employer plan. Consult a qualified financial or tax professional before making retirement decisions.']
     ]
+  },
+
+  'currency-converter-exchange-fee-calculator': {
+    tagline: 'Convert between currencies using your own exchange rate, and see exactly how much you get after foreign transaction / card fees.',
+    intro: [
+      'Need to convert money between currencies and understand the true cost after fees? This free Currency Converter & Exchange Fee Calculator lets you enter any amount, your own exchange rate (1 From-currency = ? To-currency), and the foreign transaction / card fee percentage. It works out the gross converted amount, the fee, and the net amount you actually receive — all in your chosen display currency.',
+      'Pick your from and to currencies, enter the amount and rate, set the fee %, and the tool builds a per-item breakdown table (source amount, converted gross, fee, net amount). Everything runs locally in your browser — no amounts are uploaded, no account is needed, and there are no ads or paywalls. A live progress indicator runs while calculating, and you can download the full result as a CSV file.'
+    ],
+    features: [
+      'Convert between any two supported currencies using a manual exchange rate',
+      'Exchange rate input (1 From-currency = ? To-currency)',
+      'Exchange / foreign transaction fee percentage',
+      'Gross converted amount, fee amount and net amount received',
+      'Per-item breakdown table with currencies',
+      'Export the full conversion to CSV for your records',
+      'Global currency support: USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY and SAR',
+      'Live percentage progress indicator while calculating',
+      'Reset to defaults with one click',
+      '100% client-side, free and private — no signup, no server upload, no ads'
+    ],
+    steps: [
+      'Choose your From currency and To currency from the dropdowns.',
+      'Enter the amount you want to convert.',
+      'Enter the exchange rate (how many To-currency units equal 1 From-currency unit).',
+      'Set the exchange fee / foreign transaction fee percentage.',
+      'Review the converted gross amount, the fee and the net amount you receive.',
+      'Check the per-item breakdown table.',
+      'Download the result as a CSV file.'
+    ],
+    faqs: [
+      ['Is this currency converter free?', 'Yes. It is completely free with no ads, no sign-up and no paywall.'],
+      ['Is my conversion data uploaded anywhere?', 'No. All calculations run locally in your web browser. Nothing is sent to or stored on any server.'],
+      ['Does it use live exchange rates?', 'No — you enter your own exchange rate manually, so you can use the rate your bank or card actually gives you.'],
+      ['Can I change the fee percentage?', 'Yes — set the foreign transaction / card fee % to see exactly how much it cuts from your converted amount.'],
+      ['Can I download my conversion?', 'Yes — click Export CSV to download your full conversion as a spreadsheet-compatible file.'],
+      ['Which currencies does it support?', 'USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY and SAR are supported for display.'],
+      ['Is this financial advice?', 'No — this is an estimation and planning tool only. Actual rates and fees depend on your provider. Check with your bank or card issuer before making foreign transactions.']
+    ]
   }
 };
 
