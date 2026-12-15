@@ -8062,31 +8062,310 @@ export const TOOL_CONTENT = {
       ['Can I share the results?', 'Yes. Copy the assignments to your clipboard or download them as a .txt file to share with your group.'],
       ['Does it work offline?', 'Yes. Once the page loads, the generator works offline in your browser.']
     ]
-  }
+  },
+  'christmas-gift-budget-calculator': {
+    tagline: 'Plan your Christmas gift budget with per-person allocation, over-budget warnings, and a gift item tracker — free, private, client-side.',
+    intro: [
+      'Planning Christmas gifts? This budget calculator helps you split your total gift budget across family, friends, and colleagues with per-person averages and over-budget warnings.',
+      'Everything runs locally in your browser — no data is uploaded, no account is needed, and there are no ads. Track individual gift costs as you shop, copy the summary to clipboard, or download a .txt file. Works on mobile and desktop, and offline once loaded.'
+    ],
+    features: [
+      'Enter total Christmas gift budget',
+      'Add number of recipients (family, friends, colleagues)',
+      'Set per-person spending limits',
+      'Auto-calculates remaining balance and per-person average',
+      'Over-budget warning with color indicator',
+      'Item-wise gift cost tracker with running total',
+      'Downloadable .txt gift shopping list',
+      'Clipboard copy of budget summary',
+      'Mobile-safe responsive layout',
+      'No signup, no server, 100% client-side and private'
+    ],
+    steps: [
+      'Enter your total Christmas gift budget in rupees.',
+      'Enter the number of recipients you plan to gift.',
+      'Optionally set a maximum spend per person.',
+      'Click Calculate Budget to see per-person allocation and remaining balance.',
+      'Add individual gifts to the tracker to monitor running spend.',
+      'Copy the summary to clipboard or download as a .txt file to share.'
+    ],
+    faqs: [
+      ['Is this Christmas gift budget calculator free?', 'Yes. It is completely free with no ads, no sign-up, and no usage limits.'],
+      ['Is my data private?', 'Yes. All budget numbers stay in your browser. Nothing is uploaded or stored on any server.'],
+      ['Can I set a per-person spending limit?', 'Yes. Enter an optional max spend per person and the calculator will warn if your average exceeds it.'],
+      ['Can I track individual gifts?', 'Yes. Use the gift item tracker to add each gift and its cost — the running total updates automatically.'],
+      ['Can I share my budget plan?', 'Yes. Copy the summary to your clipboard or download it as a .txt file.'],
+      ['Does it work offline?', 'Yes. Once the page loads, the calculator works offline in your browser.']
+    ]
+  },
+  'christmas-decoration-cost-estimator': {
+    tagline: 'Estimate Christmas decoration costs for your tree, lights, ornaments and more with a per-item budget breakdown.',
+    intro: 'Decorating for Christmas can quickly become expensive if you do not plan ahead. The Christmas Decoration Cost Estimator helps you work out the total cost of your tree, lights, baubles, ribbons, stockings and other decor before you buy anything. Enter your tree size and the items you plan to purchase, and the calculator scales costs accordingly and shows a per-item breakdown.\n\nIt also compares DIY versus store-bought options, flags reusable versus one-time items, and warns if your estimate goes above a sensible budget. Everything runs in your browser — nothing is uploaded, no sign-up is needed, and there are no ads.',
+    features: [
+      'Choose Christmas tree size: small, medium, large or extra large',
+      'Add lights, ornaments, ribbons, tree skirt, wreath, stockings and candles',
+      'Auto-calculates total decoration cost with per-item breakdown',
+      'Budget vs actual spending tracker with over-budget warning',
+      'DIY versus store-bought cost comparison',
+      'Reusable versus one-time item tags',
+      'Downloadable .txt decoration budget and clipboard copy',
+      'Mobile-safe responsive layout, 100% client-side and private'
+    ],
+    steps: [
+      'Select your Christmas tree size from the dropdown.',
+      'Tick the decoration items you plan to buy and adjust each cost.',
+      'Click Estimate Cost to see the total and per-item breakdown.',
+      'Review the money-saving tips and budget recommendation.',
+      'Copy the summary to clipboard or download it as a .txt file.'
+    ],
+    faqs: [
+      { q: 'Is the Christmas decoration cost estimator free?', a: 'Yes. It is completely free with no ads, no sign-up, and no usage limits.' },
+      { q: 'Is my data private?', a: 'Yes. All cost figures stay in your browser. Nothing is uploaded or stored on any server.' },
+      { q: 'Can I compare DIY versus store-bought decor?', a: 'Yes. The tool includes money-saving tips that highlight DIY and reuse opportunities.' },
+      { q: 'Can I download my decoration budget?', a: 'Yes. Copy the summary to your clipboard or download it as a .txt file.' },
+      { q: 'Does it work offline?', a: 'Yes. Once the page loads, the estimator works offline in your browser.' }
+    ]
+  },
 
+  'christmas-dinner-party-planner': {
+    tagline: 'Plan your Christmas dinner party with guest count, dishes, budget and a shopping checklist — all in one place.',
+    intro: 'Hosting Christmas dinner means juggling guests, dishes, portions and costs. The Christmas Dinner Party Planner helps you work out how much food you need, what it will cost, and what to buy. Enter your guest count, add dishes with estimated costs, and get a total budget plus per-guest cost.\n\nIt also suggests food quantities per person, includes a prep and cook-time scheduler, and gives you a printable shopping checklist. Everything runs in your browser — nothing is uploaded, no sign-up is needed, and there are no ads.',
+    features: [
+      'Enter number of dinner guests',
+      'Add dishes with per-person portion sizes and estimated cost',
+      'Auto-calculates total food quantity needed and running cost',
+      'Set total dinner budget with over-budget warning',
+      'Shopping checklist with checkboxes',
+      'Prep time and cook time scheduler',
+      'Downloadable .txt dinner plan and clipboard copy',
+      'Mobile-safe responsive layout, 100% client-side and private'
+    ],
+    steps: [
+      'Enter the number of guests you expect at your Christmas dinner.',
+      'Optionally set a total dinner budget.',
+      'Add dishes with names and estimated costs using the dish planner.',
+      'Review the suggested food quantities and shopping checklist.',
+      'Copy the plan summary or download it as a .txt file.'
+    ],
+    faqs: [
+      { q: 'Is the Christmas dinner party planner free?', a: 'Yes. It is completely free with no ads, no sign-up, and no usage limits.' },
+      { q: 'Is my data private?', a: 'Yes. All guest counts, dish costs and budgets stay in your browser. Nothing is uploaded.' },
+      { q: 'Can I set a total dinner budget?', a: 'Yes. Enter an optional total budget and the planner warns you if your dish costs go over it.' },
+      { q: 'Can I track individual dishes?', a: 'Yes. Use the dish planner to add each dish and its cost — the running total updates automatically.' },
+      { q: 'Can I download my dinner plan?', a: 'Yes. Copy the summary to your clipboard or download it as a .txt file.' }
+    ]
+  },
+
+  'christmas-wish-message-generator': {
+    tagline: 'Generate heartfelt Christmas wishes and messages for family, friends, colleagues and clients in any tone.',
+    intro: 'Finding the right words for Christmas can be harder than it looks. The Christmas Wish and Message Generator helps you write warm, personal wishes for everyone on your list — family, friends, colleagues, clients, partners and more. Pick a tone, add a name, and get a ready-to-send message in seconds.\n\nChoose from formal, funny, religious, casual or poetic tones, adjust the message length, and copy or download your wish. Everything runs in your browser — nothing is uploaded, no sign-up is needed, and there are no ads.',
+    features: [
+      'Generate Christmas wishes for different relationships',
+      'Tone options: formal, funny, religious, casual and poetic',
+      'Personalize with recipient name and relationship',
+      'Add your own custom message or use a preset',
+      'Short, medium or long message length options',
+      'One-click clipboard copy and downloadable .txt file',
+      'Holiday emoji support throughout',
+      'Mobile-safe responsive layout, 100% client-side and private'
+    ],
+    steps: [
+      'Enter the recipient name (optional) and choose their relationship.',
+      'Select a tone: formal, funny, religious, casual or poetic.',
+      'Choose a message length: short, medium or long.',
+      'Click Generate Wish to create your Christmas message.',
+      'Copy the message to clipboard or download it as a .txt file.'
+    ],
+    faqs: [
+      { q: 'Is the Christmas wish message generator free?', a: 'Yes. It is completely free with no ads, no sign-up, and no usage limits.' },
+      { q: 'Is my data private?', a: 'Yes. All names and messages stay in your browser. Nothing is uploaded or stored on any server.' },
+      { q: 'What tones are available?', a: 'You can choose formal, funny, religious, casual or poetic tones for your Christmas wish.' },
+      { q: 'Can I personalize messages with a name?', a: 'Yes. Enter a recipient name and relationship to make the wish more personal.' },
+      { q: 'Can I download my generated wish?', a: 'Yes. Copy the message to your clipboard or download it as a .txt file.' }
+    ]
+  },
+
+  'holiday-countdown-timer': {
+    tagline: 'Count down to Christmas or any holiday with days, hours, minutes and seconds remaining.',
+    intro: 'Whether you are counting down to Christmas Day or any other holiday, the Holiday Countdown Timer shows you exactly how much time is left. Set a custom target date and time, pick your timezone, and watch the seconds tick away.\n\nThe timer auto-adjusts for past target dates, gives you a shareable link, and lets you copy the countdown to your clipboard. Everything runs in your browser — nothing is uploaded, no sign-up is needed, and there are no ads.',
+    features: [
+      'Count down to Christmas 2026 by default',
+      'Set any custom target date and time',
+      'Days, hours, minutes and seconds display',
+      'Timezone selection for an accurate countdown',
+      'Auto-adjusts for past target dates',
+      'Shareable countdown link',
+      'Copy countdown text to clipboard',
+      'Mobile-safe responsive layout',
+      'No signup, no server, 100% client-side and private',
+      'Works offline once loaded'
+    ],
+    steps: [
+      'Pick your target date and time using the datetime picker.',
+      'Confirm or change the timezone for your countdown.',
+      'Click Start Countdown to begin the live timer.',
+      'Watch the days, hours, minutes and seconds tick down.',
+      'Copy the countdown to clipboard or share the link.'
+    ],
+    faqs: [
+      { q: 'Is the holiday countdown timer free?', a: 'Yes. It is completely free with no ads, no sign-up, and no usage limits.' },
+      { q: 'Is my data private?', a: 'Yes. Your target date and timezone stay in your browser. Nothing is uploaded.' },
+      { q: 'Can I set a custom holiday date?', a: 'Yes. Choose any date and time — not just Christmas.' },
+      { q: 'Can I share my countdown?', a: 'Yes. Copy the countdown text or share the tool link with others.' },
+      { q: 'Does it work offline?', a: 'Yes. Once the page loads, the countdown runs offline in your browser.' }
+    ]
+  },
+
+  'new-year-countdown-timer': {
+    tagline: 'Count down to New Year 2027 with days, hours, minutes and seconds until midnight.',
+    intro: 'The New Year Countdown Timer helps you count down to midnight on New Year\'s Eve 2027. See the days, hours, minutes and seconds ticking away, set a custom target date, choose your timezone, and switch on celebration mode for a festive visual effect.\n\nIt also gives you a shareable link, clipboard copy, and a dark theme for night viewing. Everything runs in your browser — nothing is uploaded, no sign-up is needed, and there are no ads.',
+    features: [
+      'Count down to New Year 2027 by default',
+      'Days, hours, minutes and seconds until midnight',
+      'Set custom New Year date and time',
+      'Multiple timezone support',
+      'Celebration mode with visual effects',
+      'Shareable countdown link',
+      'Copy countdown to clipboard',
+      'Dark theme for night viewing',
+      'Mobile-safe responsive layout',
+      'No signup, no server, 100% client-side and private'
+    ],
+    steps: [
+      'Set your target New Year date and time (default is midnight, 1 January 2027).',
+      'Choose your timezone for an accurate countdown.',
+      'Click Start Countdown to begin the live timer.',
+      'Watch the days, hours, minutes and seconds tick down to midnight.',
+      'Copy the countdown or share the link with friends.'
+    ],
+    faqs: [
+      { q: 'Is the New Year countdown timer free?', a: 'Yes. It is completely free with no ads, no sign-up, and no usage limits.' },
+      { q: 'Is my data private?', a: 'Yes. Your target date and timezone stay in your browser. Nothing is uploaded.' },
+      { q: 'Can I set a custom New Year date?', a: 'Yes. Choose any date and time for your countdown target.' },
+      { q: 'Can I share my countdown?', a: 'Yes. Copy the countdown text or share the tool link with others.' },
+      { q: 'Does it work offline?', a: 'Yes. Once the page loads, the countdown runs offline in your browser.' }
+    ]
+  },
+
+  'new-year-party-budget-planner': {
+    tagline: 'Plan your New Year party budget with guest count, venue, food, drinks and entertainment costs.',
+    intro: 'Throwing a New Year party means balancing a guest list, venue, catering, drinks and entertainment against your budget. The New Year Party Budget Planner helps you work out the total cost, per-guest cost, and where you can save. Enter your guest count, add cost items, and see the running total update live.\n\nIt also suggests cost-saving tips, flags when you are over budget, and lets you download or copy your plan. Everything runs in your browser — nothing is uploaded, no sign-up is needed, and there are no ads.',
+    features: [
+      'Enter number of party guests',
+      'Add venue, food, drinks, entertainment and miscellaneous costs',
+      'Auto-calculates total party budget and per-guest cost',
+      'Budget versus actual spending tracker',
+      'Cost-saving suggestions and tips',
+      'Item-wise cost editor with running total',
+      'Downloadable .txt party budget and clipboard copy',
+      'Mobile-safe responsive layout, 100% client-side and private'
+    ],
+    steps: [
+      'Enter the number of guests you expect at your New Year party.',
+      'Optionally set a total party budget.',
+      'Add or adjust cost items: venue, food, drinks, entertainment and more.',
+      'Review the per-guest cost and budget status.',
+      'Copy the summary or download it as a .txt file.'
+    ],
+    faqs: [
+      { q: 'Is the New Year party budget planner free?', a: 'Yes. It is completely free with no ads, no sign-up, and no usage limits.' },
+      { q: 'Is my data private?', a: 'Yes. All guest counts and cost figures stay in your browser. Nothing is uploaded.' },
+      { q: 'Can I set a total party budget?', a: 'Yes. Enter an optional total budget and the planner warns you if you go over it.' },
+      { q: 'Can I track individual cost items?', a: 'Yes. Use the item-wise cost editor to add venue, food, drinks and more.' },
+      { q: 'Can I download my party budget?', a: 'Yes. Copy the summary to your clipboard or download it as a .txt file.' }
+    ]
+  },
+
+  'new-year-resolution-tracker': {
+    tagline: 'Set, track and manage New Year resolutions with progress bars, categories and completion tracking.',
+    intro: 'Making New Year resolutions is easy — sticking to them is harder. The New Year Resolution Tracker helps you set goals, assign categories and target dates, and watch your progress with visual bars. Mark resolutions complete as you achieve them and see your success rate and streaks.\n\nYou can add, edit or delete resolutions at any time, copy your list to clipboard, or download it as a .txt file. Everything runs in your browser — nothing is uploaded, no sign-up is needed, and there are no ads.',
+    features: [
+      'Add multiple New Year resolutions',
+      'Categories: health, career, finance, relationships, personal growth, travel, learning',
+      'Target date and priority for each goal',
+      'Progress bar with percentage completion',
+      'Mark resolutions as complete or incomplete',
+      'Success rate and streak calculator',
+      'Edit or delete resolutions anytime',
+      'Downloadable .txt resolution list and clipboard copy',
+      'No signup, no server, 100% client-side and private'
+    ],
+    steps: [
+      'Enter your resolution text and pick a category.',
+      'Optionally set a target date for completion.',
+      'Click Add Resolution to add it to your list.',
+      'Check off resolutions as you complete them.',
+      'Review your success rate and copy or download your list.'
+    ],
+    faqs: [
+      { q: 'Is the New Year resolution tracker free?', a: 'Yes. It is completely free with no ads, no sign-up, and no usage limits.' },
+      { q: 'Is my data private?', a: 'Yes. All your resolutions stay in your browser. Nothing is uploaded or stored on any server.' },
+      { q: 'Can I categorize my resolutions?', a: 'Yes. Choose from health, career, finance, relationships, personal growth, travel and learning.' },
+      { q: 'Can I track completion?', a: 'Yes. Mark resolutions as complete or incomplete and view your success rate.' },
+      { q: 'Can I download my resolution list?', a: 'Yes. Copy the list to your clipboard or download it as a .txt file.' }
+    ]
+  },
+
+  'new-year-savings-goal-calculator': {
+    tagline: 'Calculate how much to save each month for your New Year goals with target amount, timeline and current savings.',
+    intro: 'Whether you are saving for a holiday, a new gadget or a fresh start in the New Year, the New Year Savings Goal Calculator shows you exactly how much to put aside each month. Enter your target amount, timeline in months, and current savings, and get a monthly savings requirement plus weekly and daily breakdowns.\n\nIt also tells you whether your goal is easy, moderate or ambitious, shares savings tips, and lets you download or copy your plan. Everything runs in your browser — nothing is uploaded, no sign-up is needed, and there are no ads.',
+    features: [
+      'Enter target savings amount in rupees',
+      'Set timeline in months or years',
+      'Add current savings balance',
+      'Monthly savings requirement calculator',
+      'Projected total with per-week and per-day breakdown',
+      'Time-to-goal estimator',
+      'Adjustable monthly contribution',
+      'Downloadable .txt savings plan and clipboard copy',
+      'Mobile-safe responsive layout, 100% client-side and private'
+    ],
+    steps: [
+      'Enter your target savings amount.',
+      'Set your timeline in months.',
+      'Optionally enter your current savings balance.',
+      'Click Calculate Savings Plan to see your monthly requirement.',
+      'Review the feasibility rating and copy or download your plan.'
+    ],
+    faqs: [
+      { q: 'Is the New Year savings goal calculator free?', a: 'Yes. It is completely free with no ads, no sign-up, and no usage limits.' },
+      { q: 'Is my data private?', a: 'Yes. All savings figures stay in your browser. Nothing is uploaded or stored on any server.' },
+      { q: 'Can I include my current savings?', a: 'Yes. Enter your current balance and the calculator subtracts it from your target.' },
+      { q: 'Does it show weekly and daily breakdowns?', a: 'Yes. You get monthly, weekly and daily savings targets.' },
+      { q: 'Can I download my savings plan?', a: 'Yes. Copy the summary to your clipboard or download it as a .txt file.' }
+    ]
+  },
+
+  'new-year-time-zone-converter': {
+    tagline: 'Convert New Year midnight across 20+ timezones and see when the New Year starts in cities worldwide.',
+    intro: 'New Year\'s Eve happens at different times around the world. The New Year\'s Eve Time Zone Converter shows you when midnight strikes in New York, London, Dubai, Mumbai, Tokyo, Sydney and more than 20 other cities. Set your local New Year time and see the time difference for every city.\n\nIt auto-detects your local timezone, lets you copy times to clipboard, and download a schedule. Everything runs in your browser — nothing is uploaded, no sign-up is needed, and there are no ads.',
+    features: [
+      'See New Year midnight in 20+ cities worldwide',
+      'Convert your local time to any timezone',
+      'Time difference from your location for each city',
+      'City list: New York, London, Dubai, Mumbai, Tokyo, Sydney and more',
+      'Auto-detects your local timezone',
+      'Copy timezone times to clipboard',
+      'Downloadable .txt timezone schedule',
+      'Mobile-safe responsive layout',
+      'No signup, no server, 100% client-side and private',
+      'Works offline once loaded'
+    ],
+    steps: [
+      'Set your local New Year date and time (default is midnight, 1 January 2027).',
+      'Click Convert Time Zones to see midnight in every city.',
+      'Review the time difference for each city from your local time.',
+      'Copy the schedule to clipboard or download it as a .txt file.'
+    ],
+    faqs: [
+      { q: 'Is the New Year time zone converter free?', a: 'Yes. It is completely free with no ads, no sign-up, and no usage limits.' },
+      { q: 'Is my data private?', a: 'Yes. Your local time and timezone stay in your browser. Nothing is uploaded.' },
+      { q: 'How many cities are supported?', a: 'More than 20 cities including New York, London, Dubai, Mumbai, Tokyo, Sydney, Singapore and more.' },
+      { q: 'Can I copy timezone times?', a: 'Yes. Copy the full schedule to your clipboard or download it as a .txt file.' },
+      { q: 'Does it work offline?', a: 'Yes. Once the page loads, the converter works offline in your browser.' }
+    ]
+  },
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
   { file: 'index.html', url: 'https://toolsmaya.com/', image: 'home.png', title: 'Free PDF, Image & Finance Tools — No Uploads | Tools Maya', desc: 'Convert PDFs and images, calculate US taxes and loans, format code and more — free browser tools that never upload your files. No sign-up, no limits.' },

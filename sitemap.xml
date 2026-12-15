@@ -2220,6 +2220,76 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/christmas-gift-budget-calculator</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/christmas-dinner-party-planner</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-dinner-party-planner.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/holiday-countdown-timer</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-holiday-countdown-timer.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/christmas-wish-message-generator</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-wish-message-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/christmas-decoration-cost-estimator</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-decoration-cost-estimator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/new-year-countdown-timer</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-new-year-countdown-timer.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/new-year-resolution-tracker</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-new-year-resolution-tracker.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/new-year-party-budget-planner</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-new-year-party-budget-planner.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/new-year-savings-goal-calculator</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-new-year-savings-goal-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/new-year-time-zone-converter</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-new-year-time-zone-converter.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/401k-contribution-match-calculator</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -2253,6 +2323,34 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bracelet-bangle-size-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/christmas-decoration-cost-estimator</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-decoration-cost-estimator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/christmas-dinner-party-planner</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-dinner-party-planner.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/christmas-gift-budget-calculator</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/christmas-wish-message-generator</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-wish-message-generator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/cologne-cost-per-spray-calculator</loc>
@@ -2311,6 +2409,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freight-density-class-calculator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/holiday-countdown-timer</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-holiday-countdown-timer.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/land-area-calculator-irregular-plot</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -2351,6 +2456,41 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-nda-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/new-year-countdown-timer</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-new-year-countdown-timer.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/new-year-party-budget-planner</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-new-year-party-budget-planner.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/new-year-resolution-tracker</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-new-year-resolution-tracker.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/new-year-savings-goal-calculator</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-new-year-savings-goal-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/new-year-time-zone-converter</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-new-year-time-zone-converter.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/ohms-law-calculator</loc>
@@ -5925,6 +6065,56 @@
   <url>
     <loc>https://toolsmaya.com/es/tools/secret-santa-gift-exchange-generator.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/new-year-time-zone-converter.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
@@ -7499,6 +7689,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/secret-santa-gift-exchange-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/new-year-time-zone-converter.html</loc>
     <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
@@ -9075,6 +9315,56 @@
   <url>
     <loc>https://toolsmaya.com/hi/tools/secret-santa-gift-exchange-generator.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/new-year-time-zone-converter.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
@@ -10649,6 +10939,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/secret-santa-gift-exchange-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/new-year-time-zone-converter.html</loc>
     <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
@@ -12225,6 +12565,56 @@
   <url>
     <loc>https://toolsmaya.com/de/tools/secret-santa-gift-exchange-generator.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/new-year-time-zone-converter.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
@@ -13799,6 +14189,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/secret-santa-gift-exchange-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/new-year-time-zone-converter.html</loc>
     <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
@@ -15375,6 +15815,56 @@
   <url>
     <loc>https://toolsmaya.com/ja/tools/secret-santa-gift-exchange-generator.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/new-year-time-zone-converter.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
@@ -16949,6 +17439,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/secret-santa-gift-exchange-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/new-year-time-zone-converter.html</loc>
     <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
@@ -18525,6 +19065,56 @@
   <url>
     <loc>https://toolsmaya.com/id/tools/secret-santa-gift-exchange-generator.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/new-year-time-zone-converter.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
@@ -20099,6 +20689,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/secret-santa-gift-exchange-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/new-year-time-zone-converter.html</loc>
     <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
@@ -21675,6 +22315,56 @@
   <url>
     <loc>https://toolsmaya.com/ru/tools/secret-santa-gift-exchange-generator.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/new-year-time-zone-converter.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
@@ -23249,6 +23939,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/secret-santa-gift-exchange-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/new-year-time-zone-converter.html</loc>
     <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
@@ -24825,6 +25565,56 @@
   <url>
     <loc>https://toolsmaya.com/vi/tools/secret-santa-gift-exchange-generator.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/new-year-time-zone-converter.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
@@ -26399,6 +27189,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/secret-santa-gift-exchange-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/new-year-time-zone-converter.html</loc>
     <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
@@ -27975,6 +28815,56 @@
   <url>
     <loc>https://toolsmaya.com/pl/tools/secret-santa-gift-exchange-generator.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/new-year-time-zone-converter.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
@@ -29549,6 +30439,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/secret-santa-gift-exchange-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/new-year-time-zone-converter.html</loc>
     <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
@@ -31125,6 +32065,56 @@
   <url>
     <loc>https://toolsmaya.com/sv/tools/secret-santa-gift-exchange-generator.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/new-year-time-zone-converter.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
@@ -32699,6 +33689,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/secret-santa-gift-exchange-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/new-year-time-zone-converter.html</loc>
     <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
@@ -34275,6 +35315,56 @@
   <url>
     <loc>https://toolsmaya.com/no/tools/secret-santa-gift-exchange-generator.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/new-year-time-zone-converter.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
@@ -35849,6 +36939,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/secret-santa-gift-exchange-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/new-year-time-zone-converter.html</loc>
     <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
@@ -37425,6 +38565,56 @@
   <url>
     <loc>https://toolsmaya.com/he/tools/secret-santa-gift-exchange-generator.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/new-year-time-zone-converter.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
@@ -38999,6 +40189,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/secret-santa-gift-exchange-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/new-year-time-zone-converter.html</loc>
     <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
@@ -40575,6 +41815,56 @@
   <url>
     <loc>https://toolsmaya.com/el/tools/secret-santa-gift-exchange-generator.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/new-year-time-zone-converter.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
   <url>
@@ -42149,6 +43439,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/secret-santa-gift-exchange-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-secret-santa-gift-exchange-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/christmas-gift-budget-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/christmas-dinner-party-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/holiday-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/christmas-wish-message-generator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/christmas-decoration-cost-estimator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/new-year-countdown-timer.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/new-year-resolution-tracker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/new-year-party-budget-planner.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/new-year-savings-goal-calculator.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/new-year-time-zone-converter.html</loc>
     <lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.png</image:loc></image:image>
   </url>
