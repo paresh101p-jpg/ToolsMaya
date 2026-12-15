@@ -7792,6 +7792,44 @@ export const TOOL_CONTENT = {
       ['Does it work offline?', 'Yes — once the page is loaded, everything runs in your browser with no internet needed.'],
       ['Is this financial advice?', 'No — this is an estimation and planning tool only. For tax, payroll or financial decisions, consult a qualified professional.']
     ]
+  },
+
+  'mean-median-mode-std-calculator': {
+    tagline: 'Enter a list of numbers and get count, sum, mean, median, mode, min, max, range, variance and standard deviation (sample and population).',
+    intro: [
+      'Got a list of numbers and need to understand its central tendency and spread? This free Mean, Median, Mode & Standard Deviation Calculator takes your data set — entered as comma-, space- or newline-separated values — and works out count, sum, mean, median, mode, min, max, range, plus variance and standard deviation for both sample and population.',
+      'Paste your numbers, import them from a CSV or TXT file, or type them in. The tool shows a step-by-step breakdown table with formulas, a sorted data preview, and lets you export the full statistics to a CSV file. Everything runs locally in your browser — no data is uploaded, no account is needed, and there are no ads or paywalls. A live progress indicator runs while calculating, and it works offline once loaded.'
+    ],
+    features: [
+      'Enter numbers separated by commas, spaces or new lines',
+      'Count, sum, mean, median, mode, min, max, range',
+      'Variance and standard deviation (sample and population)',
+      'Step-by-step breakdown table with formulas',
+      'Sorted data preview (first 50 values)',
+      'Import numbers from CSV / TXT file',
+      'Export full statistics to CSV',
+      'Live percentage progress indicator while calculating',
+      'Clear all button',
+      '100% client-side, free and private — no signup, no server upload, no ads'
+    ],
+    steps: [
+      'Enter your numbers in the text area, separated by commas, spaces or new lines (or import from a CSV / TXT file).',
+      'Read the instant results: count, sum, mean, median, mode, min, max and range.',
+      'Check variance and standard deviation for both sample and population.',
+      'Review the step-by-step breakdown table with formulas.',
+      'View the sorted data preview (first 50 values).',
+      'Download the full statistics as a CSV file.',
+      'Click Clear to start over with a new data set.'
+    ],
+    faqs: [
+      ['Is this statistics calculator free?', 'Yes. It is completely free with no ads, no sign-up and no paywall.'],
+      ['Is my data uploaded anywhere?', 'No. All calculations run locally in your web browser. Nothing is sent to or stored on any server.'],
+      ['What formats can I import?', 'CSV or TXT files — the tool reads all numeric values from the file.'],
+      ['Can I download my results?', 'Yes — click Export CSV to download the full statistics as a spreadsheet-compatible file.'],
+      ['What is the difference between sample and population std dev?', 'Sample standard deviation divides by (N − 1); population standard deviation divides by N. Use sample when your data is a subset of a larger group.'],
+      ['Does it work on mobile?', 'Yes — the layout and text area are responsive, so you can analyze data on any phone or tablet.'],
+      ['Does it work offline?', 'Yes — once the page is loaded, everything runs in your browser with no internet needed.']
+    ]
   }
 };
 

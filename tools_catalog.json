@@ -6531,6 +6531,32 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 302,
+      "slug": "mean-median-mode-std-calculator",
+      "name": "Mean, Median, Mode & Standard Deviation Calculator",
+      "category": "Statistics & Data",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"23\"></line><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"></path></svg>",
+      "description": "Enter a list of numbers and get count, sum, mean, median, mode, min, max, range, variance and standard deviation (sample and population).",
+      "features": [
+        "Enter numbers separated by commas, spaces or new lines",
+        "Count, sum, mean, median, mode, min, max, range",
+        "Variance and standard deviation (sample and population)",
+        "Step-by-step breakdown table with formulas",
+        "Sorted data preview (first 50 values)",
+        "Import numbers from CSV / TXT file",
+        "Export full statistics to CSV",
+        "Live percentage progress indicator while calculating",
+        "Clear all button",
+        "100% client-side, free, private — no signup, no server upload, no ads"
+      ],
+      "searchVolume": "~25K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-15",
+      "createdAt": "2026-12-15",
+      "rankDate": "2026-12-15",
+      "needsFix": false
     }
   ]
 }
