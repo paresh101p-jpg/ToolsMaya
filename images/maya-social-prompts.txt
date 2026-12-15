@@ -382,3 +382,8 @@ DATE: 2026-12-15
 TOOL: Life Insurance Coverage Calculator (https://toolsmaya.com/?tool=life-insurance-coverage-calculator)
 TYPE: Instagram/Facebook 3:4
 PROMPT: A clean 3:4 modern living room scene with a family photo frame, piggy bank, documents and calculator on a coffee table, soft warm lighting, subtle protection/family security motifs, premium financial editorial style, no text, organized and caring mood.
+
+DATE: 2026-12-15
+TOOL: Loan Affordability Calculator (https://toolsmaya.com/?tool=loan-affordability-calculator)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A clean 3:4 modern office scene with a loan application document, calculator, house keys and coffee cup, soft professional lighting, subtle finance/growth motifs (upward chart, percentage), premium banking editorial style, no text, organized and trustworthy mood.
