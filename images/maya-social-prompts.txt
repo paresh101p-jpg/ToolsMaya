@@ -352,3 +352,8 @@ DATE: 2026-12-15
 TOOL: Audio Joiner & Merger (https://toolsmaya.com/?tool=audio-joiner-merger)
 TYPE: Instagram/Facebook 3:4
 PROMPT: A warm 3:4 lifestyle shot of headphones, a vinyl record and a vintage cassette recorder on a wooden table, soft golden hour light, subtle sound-wave and audio-editing motifs, premium music-producer editorial style, no text, calm and creative mood.
+
+DATE: 2026-12-15
+TOOL: Audio Speed & Pitch Changer (https://toolsmaya.com/?tool=audio-speed-pitch-changer)
+TYPE: Instagram/Facebook 3:4
+PROMPT: A clean 3:4 desk setup with a microphone, audio waveform display on a screen, and a vinyl record, cool teal and slate lighting, subtle speed/pitch control motifs (0.25x-3x, semitones), premium audio-producer editorial style, no text, focused and professional mood.
