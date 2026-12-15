@@ -7114,6 +7114,36 @@ export const TOOL_CONTENT = {
       ['Is my data private?', 'Yes. Your inputs stay in your browser. Nothing is uploaded to Tools Maya.'],
       ['What does CM mean in shoe sizing?', 'CM usually refers to foot length in centimeters. Measuring your foot length can be the most reliable way to compare sizes across regions.']
     ]
+  },
+  'sunscreen-amount-calculator': {
+    tagline: 'Use enough sunscreen to actually get the protection on the label.',
+    intro: [
+      'Most people apply far less sunscreen than they think. That means the SPF on the bottle is not doing the full job. This sunscreen amount calculator helps you figure out how much to use for your face, neck, arms, legs, or full body.',
+      'Pick the areas you want to cover and enter your bottle size. You’ll see the recommended amount in milliliters and teaspoons, plus how many applications you’ll get per bottle. Everything runs in your browser — no account, no uploads, and no tracking.'
+    ],
+    features: [
+      'Sunscreen amount estimate based on the 2 mg/cm² guideline',
+      'Select areas like face, neck, arms, legs, torso, or full body',
+      'Results in ml, teaspoons, and face finger-length guidance',
+      'Shows how many applications you get per bottle',
+      'Copy a shareable result link, saved locally, works offline',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Select the body areas you plan to protect.',
+      'Enter your sunscreen bottle size in ml.',
+      'Tap Calculate amount to see the recommended quantity.',
+      'Check ml, teaspoons, and applications per bottle.',
+      'Use Copy result link to save or share your routine.'
+    ],
+    faqs: [
+      ['How much sunscreen should I use on my face?', 'A common guide is about two finger lengths for face and neck (roughly 1.25 ml). The exact amount depends on face size.'],
+      ['How much sunscreen for full body?', 'A common guideline is about 30 ml (a shot glass) for an average adult body, based on 2 mg/cm².'],
+      ['Is this sunscreen calculator free?', 'Yes. It is free with no ads, no sign-up, and no paywall.'],
+      ['Is my data private?', 'Yes. Your selections stay in your browser. Nothing is uploaded to Tools Maya.'],
+      ['How often should I reapply sunscreen?', 'General guidance is every 2 hours, and after swimming, sweating, or towel drying. Follow your product label and dermatologist advice.'],
+      ['Does this replace medical advice?', 'No. It is general guidance only. For skin conditions or personalized advice, consult a dermatologist or healthcare professional.']
+    ]
   }
 };
 
