@@ -483,3 +483,8 @@ DATE: 2026-12-15
 TOOL: Streaming Bitrate Calculator for OBS (Twitch, YouTube, Kick)
 TYPE: 3:4 Instagram/Facebook feed post
 PROMPT: Create a clean 3:4 vertical social promo for a browser tool called "OBS Streaming Bitrate Calculator" by Tools Maya. Show a smart, warm South Asian woman streamer (Maya vibe) at a desk with a mic and ring light, looking confident; her monitor shows a clean dashboard with "Recommended Bitrate: 6000 kbps", "BPP: 0.095 Good", "Upload Headroom: OK", and platform toggles for Twitch/YouTube/Kick. Subtle OBS-style UI cues, no real logos. Style: modern gamer/creator, neon-accent but readable, premium. Text overlay: "Stop guessing your stream bitrate." Subtext: "Free OBS Bitrate Calculator • 100% private" and "toolsmaya.com". No clutter.
+
+DATE: 2026-12-15
+TOOL: Texas Hold'em Poker Odds Calculator
+TYPE: 3:4 Instagram/Facebook feed post
+PROMPT: Create a clean 3:4 vertical social promo for a browser tool called "Texas Hold'em Poker Odds Calculator" by Tools Maya. Show a smart, warm South Asian woman (Maya vibe) at a stylish table with playing cards (Ace-King suited visible) and a laptop showing a clean odds dashboard: Win 62.4%, Tie 1.2%, Lose 36.4%, Equity 63.0% with a small hand-strength bar chart. Mood: confident, thoughtful, modern (not casino-sleazy). Text overlay: "Know your odds before you commit." Subtext: "Free Poker Odds Calculator • 100% private" and "toolsmaya.com". No gambling logos, no clutter.
