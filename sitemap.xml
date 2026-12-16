@@ -2339,6 +2339,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tax-saver-calculator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/subscription-expense-tracker</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-subscription-expense-tracker.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/auto-loan-calculator</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -2358,6 +2365,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-spin-the-wheel-random-picker.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/subscription-expense-tracker</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-subscription-expense-tracker.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/tax-saver-calculator</loc>

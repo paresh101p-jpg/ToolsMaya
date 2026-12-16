@@ -7124,6 +7124,26 @@
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
       "needsFix": false
+    },
+    {
+      "id": 326,
+      "slug": "subscription-expense-tracker",
+      "name": "Subscription & Recurring Expense Tracker",
+      "category": "US Finance & Tax",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='5' width='20' height='14' rx='2'/><path d='M2 10h20'/></svg>",
+      "description": "Track monthly, quarterly, and yearly subscriptions in 10+ currencies. Simulate cancellations to see annual savings, organize by category, and export CSV — 100% private, no bank login.",
+      "features": [
+        "Track Monthly, Quarterly, Yearly, and Weekly subscriptions in 10+ currencies (USD, INR, EUR, GBP, CAD, AUD, JPY, AED, SGD, CHF)",
+        "One-click Keep/Cancel simulator to preview instant annual savings",
+        "Auto-saved locally in your browser (LocalStorage) with zero bank linking or server uploads",
+        "Copy summary or export your full subscription list as CSV"
+      ],
+      "searchVolume": 34000,
+      "status": "live",
+      "updatedAt": "2026-12-16",
+      "createdAt": "2026-12-16",
+      "rankDate": "2026-12-16",
+      "needsFix": false
     }
   ]
 }
