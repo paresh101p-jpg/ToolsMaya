@@ -1400,3 +1400,30 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
   scan();
 })();
 
+
+(async function checkSuggestionNotifications() {
+  try {
+    const list = JSON.parse(localStorage.getItem('tm_my_suggestions') || '[]');
+    if (!list.length) return;
+    const seen = new Set(JSON.parse(localStorage.getItem('tm_seen_suggestions') || '[]'));
+    for (const item of list) {
+      if (seen.has(item.id)) continue;
+      const r = await fetch(FS_BASE + '/suggestions/' + encodeURIComponent(item.id) + '?key=' + encodeURIComponent(FS_KEY));
+      if (!r.ok) continue;
+      const d = await r.json();
+      const st = d.fields && d.fields.status && d.fields.status.stringValue;
+      if (st === 'live') {
+        const b = document.createElement('div');
+        b.style.cssText = 'position:fixed;bottom:18px;right:18px;z-index:99999;max-width:340px;background:linear-gradient(135deg,#6366f1,#7c3aed);color:#fff;padding:14px 16px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,0.28);font-size:0.88rem;line-height:1.5;display:flex;gap:10px;align-items:flex-start;';
+        b.innerHTML = '<div><strong>🎉 Good News!</strong><br>Your suggested tool/fix <b>' + item.name + '</b> is now Live on Tools Maya!</div><button style="background:transparent;border:none;color:#fff;font-size:1.1rem;cursor:pointer;padding:0;line-height:1;">✕</button>';
+        b.querySelector('button').onclick = () => {
+          b.remove();
+          seen.add(item.id);
+          localStorage.setItem('tm_seen_suggestions', JSON.stringify([...seen]));
+        };
+        document.body.appendChild(b);
+        break;
+      }
+    }
+  } catch (e) {}
+})();
