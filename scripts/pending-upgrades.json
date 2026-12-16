@@ -1,6 +1,22 @@
 {
-  "tools": [],
+  "tools": [
+    {
+      "slug": "auto-loan-calculator",
+      "name": "Auto Loan Calculator",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-05",
+      "missingFeatures": [
+        "Loan comparison side-by-side: compare up to three different loan terms or APRs simultaneously",
+        "Cash-back vs low APR: calculate whether a manufacturer cash-back incentive beats a promotional low interest rate",
+        "Affordability reverse calculator: determine the maximum vehicle purchase price based on a target monthly budget",
+        "Gas savings estimator: factor in fuel efficiency and commute distance to see true cost of ownership for EVs vs gas cars",
+        "Sales tax by state: automatic pre-filled or selectable state tax rates and DMV fee estimates"
+      ],
+      "discoveredAt": "2026-12-16T12:20:50.174Z"
+    }
+  ],
   "checkedToday": {
-    "debt-consolidation-calculator": "2026-12-16"
+    "debt-consolidation-calculator": "2026-12-16",
+    "auto-loan-calculator": "2026-12-16"
   }
 }
