@@ -131,7 +131,13 @@ const EXTENSIONS = [
     status: "Published",
     live: true,
     images: [
-      "/Logo/logo.png"
+      "/extensions/assets/full-page-screenshot/shot_01_final_1797338250995.jpg",
+      "/extensions/assets/full-page-screenshot/shot_02_1797338159226.jpg",
+      "/extensions/assets/full-page-screenshot/shot_03_1797338173452.jpg",
+      "/extensions/assets/full-page-screenshot/shot_04_1797338150547.jpg",
+      "/extensions/assets/full-page-screenshot/shot_05_1797338149834.jpg",
+      "/extensions/assets/full-page-screenshot/tools_maya_shot_promo_16x9_1797338907895.jpg",
+      "/extensions/assets/full-page-screenshot/tools_maya_marquee_banner_1797338918792.jpg"
     ],
     shortDesc: "Capture entire scrolling webpages as crisp PNG/JPG images or multi-page PDFs in one click.",
     seoDesc: "Full Page Screenshot & PDF — Tools Maya captures complete scrolling websites from top to bottom without missing sticky headers, and lets you download as high-resolution PNG, JPG, or PDF.",
@@ -150,7 +156,9 @@ const EXTENSIONS = [
     status: "Published",
     live: true,
     images: [
-      "/Logo/logo.png"
+      "/extensions/assets/status-downloader/icon128.png",
+      "/extensions/assets/status-downloader/whatsapp.png",
+      "/extensions/assets/status-downloader/amazon.png"
     ],
     shortDesc: "Download WhatsApp Web status images and videos in one click.",
     seoDesc: "Status Downloader And Story Saver makes it effortless to save WhatsApp Web status photos and videos directly to your computer with a single click.",
