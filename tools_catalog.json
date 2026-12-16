@@ -7101,6 +7101,27 @@
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
       "needsFix": false
+    },
+    {
+      "id": 325,
+      "slug": "tax-saver-calculator",
+      "name": "Tax Saver Calculator — Income Tax Deductions & Savings Planner",
+      "category": "US Finance & Tax",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'/></svg>",
+      "description": "Calculate income tax deductions, compare Old vs New tax regimes (India 80C/80D/NPS) or US IRS Standard vs Itemized deductions, find unused tax-saving gaps, and export CSV — 100% private.",
+      "features": [
+        "Supports 10+ countries & currencies (India INR, US USD, UK GBP, Canada CAD, Australia AUD, EU EUR, UAE AED, Singapore SGD, Japan JPY, Switzerland CHF)",
+        "India Old vs New Regime comparison with Section 80C, 80CCD(1B) NPS, 80D, 24(b), and HRA",
+        "US IRS Standard vs Itemized Deduction comparison with 401(k), HSA, SALT (0k cap), Mortgage & Charity",
+        "Unused deduction gap finder with per-section utilization % and extra savings potential",
+        "One-click Max Out Deductions simulator, Copy Summary, and CSV export — 100% client-side"
+      ],
+      "searchVolume": 22000,
+      "status": "live",
+      "updatedAt": "2026-12-16",
+      "createdAt": "2026-12-16",
+      "rankDate": "2026-12-16",
+      "needsFix": false
     }
   ]
 }

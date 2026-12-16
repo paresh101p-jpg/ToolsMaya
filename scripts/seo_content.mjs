@@ -8546,6 +8546,32 @@ export const TOOL_CONTENT = {
       { q: 'Why do my odds change when I add more opponents?', a: 'More opponents means more hands that can beat you. A hand like top pair may be strong heads-up but much weaker against five players, and the calculator reflects that.' }
     ]
   },
+  'tax-saver-calculator': {
+    tagline: 'Compare tax regimes, track deduction caps, and spot unused tax savings in seconds.',
+    intro: 'Most people overpay on income tax simply because they leave eligible deductions on the table or pick the wrong filing regime. Whether you are weighing India\'s Old vs New Tax Regime (80C, 80D, NPS, 24b) or deciding between the US Standard Deduction and Itemized Deductions, doing the math by hand is tedious. This Tax Saver Calculator runs the numbers side by side so you can see your exact tax saved, your effective tax rate, and how much deduction room you still have left.\n\nEverything runs locally in your browser with zero sign-up and zero server uploads. Enter your gross income, adjust your retirement, health insurance, or home loan deductions, and click "Max Out All Deductions" to preview your best-case tax bill across 10+ countries and currencies.',
+    features: [
+      'Supports 10+ countries & currencies (India INR, US USD, UK GBP, Canada CAD, Australia AUD, EU EUR, UAE AED, Singapore SGD, Japan JPY, Switzerland CHF)',
+      'India Old vs New Regime comparison with Section 80C (₹1.5L), 80CCD(1B) NPS (₹50k), 80D, 24(b), and HRA',
+      'US IRS Standard vs Itemized Deduction comparison with 401(k), HSA, SALT ($10k cap), Mortgage & Charity',
+      'Unused deduction gap finder with per-section utilization % and extra savings potential',
+      'One-click Max Out Deductions simulator, Copy Summary, and CSV export — 100% client-side'
+    ],
+    steps: [
+      'Select your Country & Currency (e.g., India INR or United States USD) and your filing status or age group.',
+      'Enter your Annual Gross Income.',
+      'Fill in your current or planned deductions (such as Section 80C/80D/NPS in India or 401(k)/HSA/SALT in the US).',
+      'Click "Calculate Tax Savings" to see your Total Tax Saved, Optimized Tax Payable, and Unused Deduction Gap.',
+      'Use "Max Out All Deductions" to test your maximum possible savings, or export your breakdown as CSV.'
+    ],
+    faqs: [
+      { q: 'Is this Tax Saver Calculator free and private?', a: 'Yes. It is 100% free with no sign-up and no ads. All calculations run inside your browser, and your income or deduction numbers are never uploaded to any server.' },
+      { q: 'How does it compare Old vs New Tax Regime in India?', a: 'It calculates your tax under the Old Regime (with 80C, 80CCD(1B) NPS, 80D, 24(b), and HRA deductions plus ₹50,000 standard deduction) and compares it against the New Regime (with ₹75,000 standard deduction and revised slabs), including 4% Health & Education Cess.' },
+      { q: 'Does it compare Standard vs Itemized Deductions for US taxes?', a: 'Yes. For US filers (Single, Married Filing Jointly, Head of Household), it automatically compares your itemized total (SALT capped at $10,000, mortgage interest, and charity) against the IRS Standard Deduction and applies pre-tax 401(k) and HSA contributions.' },
+      { q: 'What is the "Extra Savings Potential" metric?', a: 'It shows how much additional tax you could save if you maxed out all remaining unused deduction limits for your selected country.' },
+      { q: 'Can I export my tax-saving breakdown?', a: 'Yes. Click "Copy Summary" to copy your key numbers to the clipboard, or click "Export CSV" to download a full section-by-section table.' },
+      { q: 'Should I rely on this instead of a CPA or Chartered Accountant?', a: 'Use this tool for fast, private tax planning and scenario testing. For complex filings involving capital gains, business income, or multi-state returns, always confirm with a qualified tax professional.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
