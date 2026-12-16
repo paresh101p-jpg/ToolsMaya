@@ -8623,6 +8623,31 @@ export const TOOL_CONTENT = {
       { q: 'Is my workout data uploaded anywhere?', a: 'No. Every calculation and CSV export runs 100% locally in your browser.' }
     ]
   },
+  'cycling-ftp-power-zones-calculator': {
+    tagline: 'Find your true Cycling FTP, Coggan 7-zone watt targets, W/kg rider rank, and climb times — free and private.',
+    intro: 'If you ride with a power meter or smart trainer, you have probably noticed that most training apps lock your Functional Threshold Power (FTP) zones and climb pacing behind a monthly subscription. That is frustrating when all you want is a clean, honest set of numbers before your next ride.\n\nThis calculator takes your 20-minute test, 8-minute test, ramp test, or direct FTP and turns it into the full Coggan 7-Zone power table in seconds. You also get your power-to-weight ratio (W/kg), rider category benchmark, and a realistic climb time estimate — all calculated right inside your browser with zero sign-up.',
+    features: [
+      'Supports Direct FTP, 20-Min Test (×0.95), 8-Min Test (×0.90), and Ramp Test (×0.75)',
+      'Full Coggan 7-Zone breakdown from Zone 1 Active Recovery to Zone 7 Neuromuscular Power',
+      'Instant W/kg calculation with Male and Female rider category benchmarks',
+      'Climb time estimator based on distance, average gradient, and target % of FTP',
+      'One-click summary copy and CSV download for your bike computer or training log'
+    ],
+    steps: [
+      'Pick your FTP test method (Direct, 20-Min, 8-Min, or Ramp Test).',
+      'Enter your average test watts and your body weight in kg or lbs.',
+      'Select your category (Male or Female) for accurate W/kg benchmarks.',
+      'Optionally enter a climb distance, gradient %, and target % FTP effort.',
+      'Review your 7 power zones, copy the summary, or download the CSV.'
+    ],
+    faqs: [
+      { q: 'Which FTP test method should I use?', a: 'A 20-minute all-out effort (multiplied by 0.95) is the classic field standard. If you prefer shorter efforts, use the 8-minute test (×0.90) or indoor Ramp Test (×0.75).' },
+      { q: 'What is a good W/kg for cycling?', a: 'For recreational riders, 2.5–3.2 W/kg is solid. Club racers often sit around 3.6–4.3 W/kg, while domestic elites and pros push 5.0+ W/kg.' },
+      { q: 'How accurate is the climb time estimator?', a: 'It uses physics-based gravity and rolling resistance math (assuming ~8.5 kg bike/gear). Strong headwinds or drafting will shift real-world times slightly.' },
+      { q: 'Can I export my power zones?', a: 'Yes. Click Download CSV to save your 7 zones, watt ranges, and W/kg targets for spreadsheets or head-unit setup.' },
+      { q: 'Is my weight or power data sent to any server?', a: 'Never. Everything runs 100% locally in your browser with no account, no tracking, and no uploads.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
