@@ -1418,7 +1418,13 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
       if (st === 'live') {
         const b = document.createElement('div');
         b.style.cssText = 'position:fixed;bottom:18px;right:18px;z-index:99999;max-width:340px;background:linear-gradient(135deg,#6366f1,#7c3aed);color:#fff;padding:14px 16px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,0.28);font-size:0.88rem;line-height:1.5;display:flex;gap:10px;align-items:flex-start;';
-        const linkHtml = tUrl ? `<br><a href="${tUrl}" style="display:inline-block;margin-top:8px;padding:5px 10px;background:#fff;color:#6366f1;border-radius:8px;font-weight:700;text-decoration:none;font-size:0.8rem;">Open Tool &rarr;</a>` : '';
+        let finalUrl = tUrl;
+        if (!finalUrl && typeof catalog !== 'undefined' && Array.isArray(catalog.tools)) {
+          const q = (item.name || '').toLowerCase();
+          const match = catalog.tools.find(t => (t.name || '').toLowerCase().includes(q) || q.includes((t.name || '').toLowerCase()));
+          if (match) finalUrl = `/?tool=${encodeURIComponent(match.slug)}`;
+        }
+        const linkHtml = `<br><a href="${finalUrl || '/tools/'}" style="display:inline-block;margin-top:8px;padding:5px 10px;background:#fff;color:#6366f1;border-radius:8px;font-weight:700;text-decoration:none;font-size:0.8rem;">Open Tool &rarr;</a>`;
         b.innerHTML = '<div><strong>🎉 Good News!</strong><br>Your suggested tool/fix <b>' + item.name + '</b> is now Live on Tools Maya!' + linkHtml + '</div><button style="background:transparent;border:none;color:#fff;font-size:1.1rem;cursor:pointer;padding:0;line-height:1;">✕</button>';
         b.querySelector('button').onclick = () => {
           b.remove();
@@ -1437,17 +1443,10 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
     const p = new URLSearchParams(location.search);
     const id = p.get('approve_sug');
     if (!id) return;
-    const tUrl = prompt('Optional: Paste the live tool URL (or leave blank):', 'https://toolsmaya.com/') || '';
-    const fields = { status: { stringValue: 'live' } };
-    const mask = ['status'];
-    if (tUrl.trim()) {
-      fields.toolUrl = { stringValue: tUrl.trim() };
-      mask.push('toolUrl');
-    }
-    const r = await fetch(`${FS_BASE}/suggestions/${encodeURIComponent(id)}?updateMask.fieldPaths=${mask.join('&updateMask.fieldPaths=')}&key=${encodeURIComponent(FS_KEY)}`, {
+    const r = await fetch(`${FS_BASE}/suggestions/${encodeURIComponent(id)}?updateMask.fieldPaths=status&key=${encodeURIComponent(FS_KEY)}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ fields })
+      body: JSON.stringify({ fields: { status: { stringValue: 'live' } } })
     });
     alert(r.ok ? '✅ Suggestion marked as LIVE! User will see the notification.' : '❌ Failed: HTTP ' + r.status);
   } catch (e) {}
