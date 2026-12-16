@@ -1016,12 +1016,10 @@ function attachShareAndEmbed(tool, workspace) {
     if (bookmarkBtn.textContent.includes('☆')) bookmarkBtn.textContent = '⭐ Bookmark';
   }
   if (reportBtn) {
-    reportBtn.style.cssText = uniformBtnStyle('rgba(225,29,72,0.14)', '#9f1239', '#e11d48');
-    reportBtn.textContent = '🐞 Report Bug';
-    reportBtn.onclick = () => openReportModal(tool);
+    reportBtn.style.display = 'none';
   }
 
-  [guideLink, shareBtn, bookmarkBtn, shareToolBtn, reportBtn, suggestBtn, reportStatus].forEach((el) => {
+  [guideLink, shareBtn, bookmarkBtn, shareToolBtn, suggestBtn, reportStatus].forEach((el) => {
     if (el) bar.appendChild(el);
   });
   workspace.appendChild(bar);
@@ -1051,13 +1049,16 @@ function openSuggestModal(tool) {
   header.append(title, closeBtn);
 
   const tabs = document.createElement('div');
-  tabs.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;';
-  const tabThis = document.createElement('button');
-  tabThis.type = 'button';
-  tabThis.textContent = 'Suggest This Tool';
+  tabs.style.cssText = 'display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px;';
   const tabNew = document.createElement('button');
   tabNew.type = 'button';
-  tabNew.textContent = 'Suggest New Tool';
+  tabNew.textContent = 'New Tool';
+  const tabThis = document.createElement('button');
+  tabThis.type = 'button';
+  tabThis.textContent = 'Update Tool';
+  const tabBug = document.createElement('button');
+  tabBug.type = 'button';
+  tabBug.textContent = 'Bug Tool';
 
   let mode = 'this';
   const nameInput = document.createElement('input');
@@ -1077,15 +1078,18 @@ function openSuggestModal(tool) {
   statusMsg.style.cssText = 'font-size:0.88rem;margin-bottom:10px;min-height:20px;font-weight:600;';
 
   const syncTabs = () => {
-    const activeStyle = 'padding:9px 10px;border-radius:10px;font-size:0.85rem;font-weight:700;cursor:pointer;background:#7c3aed;color:#fff;border:1.5px solid #8b5cf6;';
-    const idleStyle = 'padding:9px 10px;border-radius:10px;font-size:0.85rem;font-weight:600;cursor:pointer;background:transparent;color:var(--text,#f9fafb);border:1.5px solid var(--border,rgba(128,128,128,0.3));';
-    tabThis.style.cssText = mode === 'this' ? activeStyle : idleStyle;
+    const activeStyle = 'padding:9px 8px;border-radius:10px;font-size:0.83rem;font-weight:700;cursor:pointer;background:#7c3aed;color:#fff;border:1.5px solid #8b5cf6;';
+    const idleStyle = 'padding:9px 8px;border-radius:10px;font-size:0.83rem;font-weight:600;cursor:pointer;background:transparent;color:var(--text,#f9fafb);border:1.5px solid var(--border,rgba(128,128,128,0.3));';
     tabNew.style.cssText = mode === 'new' ? activeStyle : idleStyle;
-    if (mode === 'this') {
+    tabThis.style.cssText = mode === 'this' ? activeStyle : idleStyle;
+    tabBug.style.cssText = mode === 'bug' ? activeStyle : idleStyle;
+    if (mode === 'this' || mode === 'bug') {
       nameInput.value = tool.name || '';
       nameInput.readOnly = true;
       nameInput.style.opacity = '0.8';
-      descInput.placeholder = 'What should be fixed or added to this tool?';
+      descInput.placeholder = mode === 'bug'
+        ? 'Describe the bug or issue you found in this tool...'
+        : 'What should be fixed or added to this tool?';
     } else {
       nameInput.value = '';
       nameInput.readOnly = false;
@@ -1095,9 +1099,10 @@ function openSuggestModal(tool) {
     }
   };
 
-  tabThis.onclick = () => { mode = 'this'; syncTabs(); };
   tabNew.onclick = () => { mode = 'new'; syncTabs(); };
-  tabs.append(tabThis, tabNew);
+  tabThis.onclick = () => { mode = 'this'; syncTabs(); };
+  tabBug.onclick = () => { mode = 'bug'; syncTabs(); };
+  tabs.append(tabNew, tabThis, tabBug);
   syncTabs();
 
   const submitBtn = document.createElement('button');
@@ -1118,8 +1123,8 @@ function openSuggestModal(tool) {
     submitBtn.textContent = 'Submitting...';
     statusMsg.textContent = '';
 
-    const typeLabel = mode === 'new' ? 'NEW TOOL SUGGESTION' : 'EXISTING TOOL UPDATE / FIX';
-    const subject = `[Tools Maya] ${mode === 'new' ? 'New Tool' : 'Update Tool'}: ${tName}`;
+    const typeLabel = mode === 'new' ? 'NEW TOOL SUGGESTION' : mode === 'bug' ? 'BUG REPORT' : 'EXISTING TOOL UPDATE / FIX';
+    const subject = `[Tools Maya] ${mode === 'new' ? 'New Tool' : mode === 'bug' ? 'Bug Report' : 'Update Tool'}: ${tName}`;
 
     try {
       const sugId = 'sug_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
