@@ -1062,16 +1062,16 @@ function openSuggestModal(tool) {
   let mode = 'this';
   const nameInput = document.createElement('input');
   nameInput.type = 'text';
-  nameInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(128,128,128,0.3));background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:12px;';
+  nameInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:2px solid #475569;font-weight:600;background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:12px;';
 
   const descInput = document.createElement('textarea');
   descInput.rows = 4;
-  descInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(128,128,128,0.3));background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:12px;resize:vertical;';
+  descInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:2px solid #475569;font-weight:600;background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:12px;resize:vertical;';
 
   const emailInput = document.createElement('input');
   emailInput.type = 'email';
   emailInput.placeholder = 'Your email (optional, for reply)';
-  emailInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(128,128,128,0.3));background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:14px;';
+  emailInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:2px solid #475569;font-weight:600;background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:14px;';
 
   const statusMsg = document.createElement('div');
   statusMsg.style.cssText = 'font-size:0.88rem;margin-bottom:10px;min-height:20px;font-weight:600;';
@@ -1190,17 +1190,17 @@ function openReportModal(tool) {
   nameInput.type = 'text';
   nameInput.value = tool.name || '';
   nameInput.readOnly = true;
-  nameInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(128,128,128,0.3));background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:12px;opacity:0.8;';
+  nameInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:2px solid #475569;font-weight:600;background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:12px;opacity:0.8;';
 
   const descInput = document.createElement('textarea');
   descInput.rows = 4;
   descInput.placeholder = 'Describe the bug or layout issue in this tool...';
-  descInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(128,128,128,0.3));background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:12px;resize:vertical;';
+  descInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:2px solid #475569;font-weight:600;background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:12px;resize:vertical;';
 
   const emailInput = document.createElement('input');
   emailInput.type = 'email';
   emailInput.placeholder = 'Your email (optional, for reply)';
-  emailInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(128,128,128,0.3));background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:14px;';
+  emailInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:2px solid #475569;font-weight:600;background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:14px;';
 
   const statusMsg = document.createElement('div');
   statusMsg.style.cssText = 'font-size:0.88rem;margin-bottom:10px;min-height:20px;font-weight:600;';
