@@ -15,6 +15,24 @@
   ],
   "items": [
     {
+      "id": "https://toolsmaya.com/blog/debt-consolidation-calculator",
+      "url": "https://toolsmaya.com/blog/debt-consolidation-calculator",
+      "title": "Debt Consolidation Calculator: Free Tool, Examples & FAQ",
+      "summary": "Guide: Consolidate multiple debts into one loan. Compare minimums, avalanche, and snowball vs a consolidation loan with fees, payoff timeline, interest.",
+      "image": "https://toolsmaya.com/assets/og/tool-debt-consolidation-calculator.png",
+      "date_published": "2026-12-16T09:00:00Z",
+      "date_modified": "2026-12-16T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/50-30-20-budget-rule-calculator",
       "url": "https://toolsmaya.com/blog/50-30-20-budget-rule-calculator",
       "title": "",
@@ -5640,24 +5658,6 @@
       "date_modified": "2026-12-05T09:00:00Z",
       "tags": [
         "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/debt-consolidation-calculator",
-      "url": "https://toolsmaya.com/blog/debt-consolidation-calculator",
-      "title": "Debt Consolidation Calculator: Free Tool, Examples & FAQ",
-      "summary": "Guide: Consolidate multiple debts into one payment — total debt, weighted APR, monthly payment, interest savings and payoff comparison. 100% local.",
-      "image": "https://toolsmaya.com/assets/og/tool-debt-consolidation-calculator.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
       ],
       "authors": [
         {

@@ -1377,23 +1377,34 @@ export const TOOL_CONTENT = {
     ]
   },
   'debt-consolidation-calculator': {
-    tagline: "Debt Consolidation Calculator — free, private, and instant browser tool by Tools Maya.",
+    tagline: "Compare debt consolidation vs avalanche vs snowball and see your real payoff date — free and private.",
     intro: [
-      "Debt Consolidation Calculator helps you make smarter money decisions without handing your numbers to a third party. Enter your own figures and get instant totals, schedules, and trade-offs — all calculated locally in your browser.",
-      "No sign-up, no quote forms, and no data uploaded. Whether you are comparing loan offers, planning tax, or estimating monthly payments, everything stays on your device and nothing is stored on a server."
+      "Rolling several debts into one loan can feel like relief, but the real question is whether it actually saves you money. Fees, a longer term, or a rate that is not much lower can quietly erase the benefit.",
+      "Maya built this debt consolidation calculator to show the full picture. Add your current debts, then compare minimums-only, avalanche, snowball, and a consolidation loan side by side. You can include origination/closing fees, roll them into the loan, test extra monthly payments, and view the amortization schedule. Everything runs in your browser — no sign-up, no data uploaded."
     ],
     features: [
-
+      "Add up to 20 debts with balance, APR, and minimum monthly payment",
+      "Side-by-side payoff timeline: minimums only vs avalanche vs snowball vs consolidation loan",
+      "Weighted APR and total debt summary across all current debts",
+      "Origination/transfer/closing fees with option to roll fees into the loan or pay upfront",
+      "Extra monthly payment simulator showing interest and time saved",
+      "Full amortization schedule plus copyable summary — 100% client-side and private"
     ],
     steps: [
-      "Open Debt Consolidation Calculator and start from the default values.",
-      "Enter your own amounts, rates, or dates from your statement or bill.",
-      "Change one variable at a time to see how the result moves.",
-      "Read the breakdown, not just the headline figure.",
-      "Copy or print the result for your records."
+      "Add each current debt with its balance, APR, and minimum monthly payment.",
+      "Enter the consolidation loan APR, term, and any fees (roll fees in or pay upfront).",
+      "Optionally add an extra monthly payment to see how faster payoff changes the numbers.",
+      "Click “Calculate comparison” to see payoff time, interest/fees, and monthly payment for every strategy.",
+      "Review the amortization schedule and copy the summary for your records."
     ],
     faqs: [
-
+      { q: 'Is this debt consolidation calculator free?', a: 'Yes. It is completely free with no sign-up, no ads, and no usage limits. All calculations run in your browser.' },
+      { q: 'What is the difference between avalanche and snowball?', a: 'Avalanche pays extra toward the highest APR debt first (usually saves the most interest). Snowball pays extra toward the smallest balance first (often gives quicker wins). This tool compares both using the same total monthly budget.' },
+      { q: 'Can I include origination or balance transfer fees?', a: 'Yes. Enter a percentage fee and/or a fixed fee. You can choose to roll fees into the new loan amount or pay them upfront, and the calculator shows the impact on total cost.' },
+      { q: 'Does consolidating always save money?', a: 'No. A lower rate can save money, but fees or a longer term can increase total interest. The side-by-side comparison shows payoff time and total interest/fees so you can see the real trade-off.' },
+      { q: 'How does the extra monthly payment simulator work?', a: 'Enter an extra amount you could pay each month on the consolidation loan. The calculator recalculates payoff time and total interest so you can see how much faster you become debt-free.' },
+      { q: 'Is my financial data private?', a: 'Yes. Your debt numbers stay in your browser. Nothing is uploaded, stored on a server, or shared.' },
+      { q: 'What if my minimum payment is too low to cover interest?', a: 'The calculator warns you about negative amortization. In that case, increase the payment or adjust the terms, because the balance would not go down under that payment.' }
     ]
   },
   'emi-calculator': {

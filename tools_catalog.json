@@ -485,16 +485,15 @@
       "name": "Debt Consolidation Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 2L2 7l10 5 10-5-10-5z'/><path d='M2 17l10 5 10-5M2 12l10 5 10-5'/></svg>",
-      "description": "Consolidate multiple debts into one payment — total debt, weighted APR, monthly payment, interest savings and payoff comparison. 100% local.",
+      "description": "Consolidate multiple debts into one loan. Compare minimums, avalanche, and snowball vs a consolidation loan with fees, payoff timeline, interest savings, extra-payment simulator, and amortization schedule. 100% client-side.",
       "status": "live",
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-16",
       "features": [
-        "Multiple debt entry: add up to 20 debts with rate, amount and minimum payment.",
-        "Weighted APR: calculate the combined interest rate across all debts.",
-        "Consolidation loan: compare with new rate and term for refinancing.",
-        "Monthly savings: see payment difference between old and new payments.",
-        "Interest saved: lifetime interest reduction after consolidation fees.",
-        "100% local: no data leaves your browser."
+        "Add up to 20 debts with balance, APR, and minimum payment",
+        "Side-by-side payoff timeline: minimums vs avalanche vs snowball vs consolidation loan",
+        "Origination/closing/transfer fees — roll into loan or pay upfront",
+        "Extra monthly payment simulator with interest/time saved",
+        "Amortization schedule and copyable summary — 100% client-side"
       ]
     },
     {

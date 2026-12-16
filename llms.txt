@@ -22,7 +22,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Car Insurance Calculator](https://toolsmaya.com/?tool=car-insurance-calculator): Calculate car insurance annual premium with driver age, vehicle year, violations, mileage, coverage level and discounts. 100% local.
 - [Refinance Calculator](https://toolsmaya.com/?tool=refinance-calculator): Compare current mortgage with refinance — new rate, term, closing costs, monthly payment change, break-even point and total interest savings. 100% local.
 - [Personal Loan Calculator](https://toolsmaya.com/?tool=personal-loan-calculator): Calculate personal loan monthly payment, total interest, and payoff schedule with loan amount, APR, term, credit score and optional extra payment. 100% local.
-- [Debt Consolidation Calculator](https://toolsmaya.com/?tool=debt-consolidation-calculator): Consolidate multiple debts into one payment — total debt, weighted APR, monthly payment, interest savings and payoff comparison. 100% local.
+- [Debt Consolidation Calculator](https://toolsmaya.com/?tool=debt-consolidation-calculator): Consolidate multiple debts into one loan. Compare minimums, avalanche, and snowball vs a consolidation loan with fees, payoff timeline, interest savings, extra-payment simulator, and amortization schedule. 100% client-side.
 - [US Credit Card Payoff Calculator](https://toolsmaya.com/?tool=credit-card-payoff-calculator): Multi-card credit card payoff planner with avalanche vs snowball strategy comparison — months to pay off, total interest, payoff date per strategy, enter balances/APRs/min payments. 100% local, no uploads.
 - [Age Calculator & Date Difference](https://toolsmaya.com/?tool=age-calculator): Calculate age from birthdate in years, months, days — or find the difference between any two dates. Total days, weeks, months, years. 100% local, no uploads.
 - [US Tip Calculator & Bill Splitter](https://toolsmaya.com/?tool=tip-calculator): Calculate tip amount, total bill, and per-person split — enter bill amount, tip percentage, and number of people. 100% local, no uploads.
@@ -332,6 +332,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 
 ## Guides
 
+- [Debt Consolidation Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/debt-consolidation-calculator): Guide: Consolidate multiple debts into one loan. Compare minimums, avalanche, and snowball vs a consolidation loan with fees, payoff timeline, interest.
 - [](https://toolsmaya.com/blog/50-30-20-budget-rule-calculator): 
 - [](https://toolsmaya.com/blog/audio-speed-pitch-changer): 
 - [](https://toolsmaya.com/blog/christmas-gift-budget-calculator): 
@@ -645,7 +646,6 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [](https://toolsmaya.com/blog/color-picker): 
 - [Auto Loan Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/auto-loan-calculator): Guide: Monthly car payment with down payment, trade-in, sales tax, fees, APR and term — plus extra-payment savings and a full amortization schedule. 100%.
 - [Concrete Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/concrete-calculator): Guide: Estimate concrete volume, bags, rebar, weight and cost for slabs, footings, columns and stairs in feet or metres. Free and 100% in your browser.
-- [Debt Consolidation Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/debt-consolidation-calculator): Guide: Consolidate multiple debts into one payment — total debt, weighted APR, monthly payment, interest savings and payoff comparison. 100% local.
 - [Discount Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/discount-calculator): Guide: Calculate sale price and savings from original price, discount percent or flat amount — for single or multiple items — 100% client-side, no ads, no.
 - [GPA & Final Grade Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/gpa-grade-calculator): Guide: Calculate weighted GPA on the US 4.0, 10-point or percentage scale, find the final-exam score you need, and plan the GPA required to reach a.
 - [Image Compressor Guide: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/image-compressor): Guide: Compress images locally on canvas — adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no.
