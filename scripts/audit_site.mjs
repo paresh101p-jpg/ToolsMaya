@@ -193,13 +193,21 @@ const secretPatterns = [
   ['openai-key', /\bsk-[A-Za-z0-9]{20,}\b/],
   ['hardcoded-secret', /(?:api[_-]?key|secret|password|passwd)\s*[:=]\s*["'][^"'\s]{8,}["']/i]
 ];
+// Firebase web API keys (AIza…) are public project identifiers, not secrets.
+// They are required in client code by design; data access is enforced by
+// Firestore security rules, not by hiding this key.
+const knownPublicGoogleApiKeys = new Set([
+  'AIzaSyCMdrcC0VJlAt4TRbcyoHZzpE2uVlmKEDQ' // app.js FS_KEY: Firestore client reads/writes
+]);
 const textFiles = walk(root, ['.js', '.mjs', '.html', '.json', '.yml', '.yaml', '.md', '.txt'])
   .filter((f) => !rel(f).startsWith('tools/vendor/'));
 for (const file of textFiles) {
   const body = fs.readFileSync(file, 'utf8');
   for (const [rule, pattern] of secretPatterns) {
     const match = body.match(pattern);
-    if (match) add('security', 'critical', rule, `Possible ${rule.replace(/-/g, ' ')} in ${rel(file)}`, rel(file), match[0].slice(0, 8) + '…', 'Remove the secret from source and rotate it.');
+    if (!match) continue;
+    if (rule === 'google-api-key' && knownPublicGoogleApiKeys.has(match[0])) continue;
+    add('security', 'critical', rule, `Possible ${rule.replace(/-/g, ' ')} in ${rel(file)}`, rel(file), match[0].slice(0, 8) + '…', 'Remove the secret from source and rotate it.');
   }
 }
 

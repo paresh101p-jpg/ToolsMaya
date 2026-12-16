@@ -775,6 +775,8 @@ function renderPagination(totalPages) {
 }
 
 const FS_PROJECT = 'toolsmaya-web-46cb8';
+// Public Firebase web API key (not a secret). Firebase web keys are shipped in
+// client code by design; access is controlled by Firestore security rules.
 const FS_KEY = 'AIzaSyCMdrcC0VJlAt4TRbcyoHZzpE2uVlmKEDQ';
 const FS_BASE = `https://firestore.googleapis.com/v1/projects/${FS_PROJECT}/databases/(default)/documents`;
 let sharedToolViews = {};
