@@ -15,6 +15,24 @@
   ],
   "items": [
     {
+      "id": "https://toolsmaya.com/blog/auto-loan-calculator",
+      "url": "https://toolsmaya.com/blog/auto-loan-calculator",
+      "title": "Auto Loan Calculator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Monthly car payment with down payment, trade-in, sales tax, fees, APR and term — plus extra-payment savings and a full amortization schedule. 100%.",
+      "image": "https://toolsmaya.com/assets/og/tool-auto-loan-calculator.png",
+      "date_published": "2026-12-16T09:00:00Z",
+      "date_modified": "2026-12-16T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/debt-consolidation-calculator",
       "url": "https://toolsmaya.com/blog/debt-consolidation-calculator",
       "title": "Debt Consolidation Calculator: Free Tool, Examples & FAQ",
@@ -5676,24 +5694,6 @@
       "date_modified": "2026-12-05T09:00:00Z",
       "tags": [
         "Tools Maya"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/auto-loan-calculator",
-      "url": "https://toolsmaya.com/blog/auto-loan-calculator",
-      "title": "Auto Loan Calculator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Monthly car payment with down payment, trade-in, sales tax, fees, APR and term — plus extra-payment savings and a full amortization schedule. 100%.",
-      "image": "https://toolsmaya.com/assets/og/tool-auto-loan-calculator.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
       ],
       "authors": [
         {

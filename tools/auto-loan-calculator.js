@@ -360,4 +360,212 @@ export function mount(container) {
   });
 
   runAll();
+
+  // --- Pro Auto Loan Planner Suite (5-in-1) ---
+  const proSec = document.createElement('section');
+  proSec.style.cssText = 'background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;display:grid;gap:14px;';
+  const proTitle = document.createElement('h3');
+  proTitle.style.cssText = 'margin:0;font-size:1.05rem;';
+  proTitle.textContent = 'Pro Auto Loan Planner (Compare, Cash-Back vs APR, Affordability, EV Savings & State Tax)';
+
+  const tabBar = document.createElement('div');
+  tabBar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;';
+  const proBody = document.createElement('div');
+  proBody.style.cssText = 'display:grid;gap:12px;';
+
+  const pmtCalc = (principal, apr, months) => {
+    const r = (apr / 100) / 12;
+    if (r === 0) return principal / months;
+    return (principal * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+  };
+
+  const tabs = [
+    { id: 'cmp', label: '3-Loan Comparison' },
+    { id: 'cash', label: 'Cash-Back vs Low APR' },
+    { id: 'aff', label: 'Affordability Calculator' },
+    { id: 'ev', label: 'EV vs Gas Savings' },
+    { id: 'tax', label: 'State Sales Tax' },
+  ];
+
+  const tabBtns = {};
+  const renderTab = (id) => {
+    Object.keys(tabBtns).forEach((k) => {
+      tabBtns[k].style.background = k === id ? 'var(--accent, #2563eb)' : 'var(--bg)';
+      tabBtns[k].style.color = k === id ? '#fff' : 'var(--text)';
+    });
+    proBody.textContent = '';
+
+    const baseLoan = Math.max(1000, (Number(q('#alt-price').value) || 30000) - (Number(q('#alt-down').value) || 0) - (Number(q('#alt-trade').value) || 0));
+
+    if (id === 'cmp') {
+      const tblWrap = document.createElement('div');
+      tblWrap.style.overflowX = 'auto';
+      const tbl = document.createElement('table');
+      tbl.style.cssText = 'width:100%;border-collapse:collapse;font-size:0.86rem;';
+      const scenarios = [
+        { name: 'Option A (48 mo @ 5.5%)', term: 48, apr: 5.5 },
+        { name: 'Option B (60 mo @ 6.5%)', term: 60, apr: 6.5 },
+        { name: 'Option C (72 mo @ 7.5%)', term: 72, apr: 7.5 },
+      ];
+      const hr = document.createElement('tr');
+      ['Scenario', 'Loan Amount', 'Monthly Payment', 'Total Interest', 'Total Cost'].forEach((h) => {
+        const th = document.createElement('th');
+        th.style.cssText = 'text-align:left;padding:8px;border-bottom:1px solid var(--border-outer);';
+        th.textContent = h;
+        hr.appendChild(th);
+      });
+      tbl.appendChild(hr);
+      scenarios.forEach((s) => {
+        const pmt = pmtCalc(baseLoan, s.apr, s.term);
+        const tot = pmt * s.term;
+        const tr = document.createElement('tr');
+        [s.name, money(baseLoan), money(pmt), money(tot - baseLoan), money(tot)].forEach((v) => {
+          const td = document.createElement('td');
+          td.style.cssText = 'padding:8px;border-bottom:1px solid var(--border-outer);';
+          td.textContent = v;
+          tr.appendChild(td);
+        });
+        tbl.appendChild(tr);
+      });
+      tblWrap.appendChild(tbl);
+      proBody.appendChild(tblWrap);
+    } else if (id === 'cash') {
+      const grid = document.createElement('div');
+      grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;';
+      const mkIn = (lbl, val) => {
+        const d = document.createElement('div');
+        const l = document.createElement('label');
+        l.style.cssText = 'font-size:0.8rem;color:var(--muted);display:block;';
+        l.textContent = lbl;
+        const i = document.createElement('input');
+        i.type = 'number';
+        i.value = String(val);
+        i.style.cssText = inputStyle;
+        d.append(l, i);
+        grid.appendChild(d);
+        return i;
+      };
+      const cbInp = mkIn('Cash-Back Rebate ($)', 2500);
+      const hiApr = mkIn('Standard APR (%)', 6.9);
+      const loApr = mkIn('Promo Low APR (%)', 1.9);
+      const termInp = mkIn('Term (months)', 60);
+      const out = document.createElement('div');
+      out.style.cssText = 'padding:12px;border-radius:8px;background:var(--bg);border:1px solid var(--border-outer);font-size:0.88rem;';
+      const calcCash = () => {
+        const cb = Number(cbInp.value) || 0;
+        const t = Math.max(12, Number(termInp.value) || 60);
+        const p1 = pmtCalc(Math.max(0, baseLoan - cb), Number(hiApr.value) || 0, t) * t;
+        const p2 = pmtCalc(baseLoan, Number(loApr.value) || 0, t) * t;
+        const winner = p1 < p2 ? 'Cash-Back Rebate' : 'Promo Low APR';
+        out.textContent = `Cash-Back Total: ${money(p1)} vs Low APR Total: ${money(p2)} — Winner: ${winner} (saves ${money(Math.abs(p1 - p2))}).`;
+      };
+      [cbInp, hiApr, loApr, termInp].forEach((el) => el.addEventListener('input', calcCash));
+      calcCash();
+      proBody.append(grid, out);
+    } else if (id === 'aff') {
+      const grid = document.createElement('div');
+      grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;';
+      const mkIn = (lbl, val) => {
+        const d = document.createElement('div');
+        const l = document.createElement('label');
+        l.style.cssText = 'font-size:0.8rem;color:var(--muted);display:block;';
+        l.textContent = lbl;
+        const i = document.createElement('input');
+        i.type = 'number';
+        i.value = String(val);
+        i.style.cssText = inputStyle;
+        d.append(l, i);
+        grid.appendChild(d);
+        return i;
+      };
+      const budgetInp = mkIn('Target Monthly Payment ($)', 500);
+      const aprInp = mkIn('APR (%)', 6.5);
+      const termInp = mkIn('Term (months)', 60);
+      const downInp = mkIn('Down + Trade-In ($)', 8000);
+      const out = document.createElement('div');
+      out.style.cssText = 'padding:12px;border-radius:8px;background:var(--bg);border:1px solid var(--border-outer);font-size:0.88rem;';
+      const calcAff = () => {
+        const pmt = Number(budgetInp.value) || 0;
+        const r = (Number(aprInp.value) || 0) / 100 / 12;
+        const n = Math.max(12, Number(termInp.value) || 60);
+        const maxLoan = r === 0 ? pmt * n : pmt * ((Math.pow(1 + r, n) - 1) / (r * Math.pow(1 + r, n)));
+        const maxPrice = maxLoan + (Number(downInp.value) || 0);
+        out.textContent = `Max Loan: ${money(maxLoan)} | Max Vehicle Price (with down/trade-in): ${money(maxPrice)}.`;
+      };
+      [budgetInp, aprInp, termInp, downInp].forEach((el) => el.addEventListener('input', calcAff));
+      calcAff();
+      proBody.append(grid, out);
+    } else if (id === 'ev') {
+      const grid = document.createElement('div');
+      grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;';
+      const mkIn = (lbl, val) => {
+        const d = document.createElement('div');
+        const l = document.createElement('label');
+        l.style.cssText = 'font-size:0.8rem;color:var(--muted);display:block;';
+        l.textContent = lbl;
+        const i = document.createElement('input');
+        i.type = 'number';
+        i.value = String(val);
+        i.style.cssText = inputStyle;
+        d.append(l, i);
+        grid.appendChild(d);
+        return i;
+      };
+      const milesInp = mkIn('Annual Miles', 12000);
+      const mpgInp = mkIn('Gas Car MPG', 28);
+      const gasInp = mkIn('Gas Price ($/gal)', 3.5);
+      const kwhInp = mkIn('Electricity ($/kWh)', 0.16);
+      const out = document.createElement('div');
+      out.style.cssText = 'padding:12px;border-radius:8px;background:var(--bg);border:1px solid var(--border-outer);font-size:0.88rem;';
+      const calcEv = () => {
+        const m = Number(milesInp.value) || 0;
+        const gasCost = (m / Math.max(1, Number(mpgInp.value) || 28)) * (Number(gasInp.value) || 0);
+        const evCost = (m / 3.5) * (Number(kwhInp.value) || 0);
+        out.textContent = `Annual Gas Cost: ${money(gasCost)} vs EV Charging Cost: ${money(evCost)} — Estimated Annual Fuel Savings: ${money(Math.max(0, gasCost - evCost))}/yr.`;
+      };
+      [milesInp, mpgInp, gasInp, kwhInp].forEach((el) => el.addEventListener('input', calcEv));
+      calcEv();
+      proBody.append(grid, out);
+    } else if (id === 'tax') {
+      const sel = document.createElement('select');
+      sel.style.cssText = selectStyle;
+      const states = [
+        ['Select US State Sales Tax...', ''],
+        ['California (7.25%)', '7.25'],
+        ['Texas (6.25%)', '6.25'],
+        ['Florida (6.0%)', '6.0'],
+        ['New York (4.0%)', '4.0'],
+        ['Illinois (6.25%)', '6.25'],
+        ['Washington (6.5%)', '6.5'],
+        ['Oregon / Montana / Delaware (0%)', '0'],
+      ];
+      states.forEach(([lbl, v]) => {
+        const o = document.createElement('option');
+        o.value = v;
+        o.textContent = lbl;
+        sel.appendChild(o);
+      });
+      sel.addEventListener('change', () => {
+        if (sel.value !== '') {
+          q('#alt-tax').value = sel.value;
+          runAll();
+        }
+      });
+      proBody.appendChild(sel);
+    }
+  };
+
+  tabs.forEach((t) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = t.label;
+    b.style.cssText = 'padding:7px 12px;border-radius:8px;border:1px solid var(--border-outer);font-size:0.82rem;font-weight:600;cursor:pointer;';
+    b.addEventListener('click', () => renderTab(t.id));
+    tabBtns[t.id] = b;
+    tabBar.appendChild(b);
+  });
+
+  proSec.append(proTitle, tabBar, proBody);
+  container.firstElementChild.appendChild(proSec);
+  renderTab('cmp');
 }
