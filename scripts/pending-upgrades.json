@@ -1,8 +1,21 @@
 {
-  "tools": [],
+  "tools": [
+    {
+      "slug": "debt-consolidation-calculator",
+      "name": "Debt Consolidation Calculator",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-05",
+      "missingFeatures": [
+        "Payoff Timeline Comparison: side-by-side comparison of the exact months/years needed to be debt-free under current minimums vs. the new consolidation loan.",
+        "Consolidation Fee Inclusion: option to factor in origination fees, balance transfer fees, or closing costs and roll them into the new loan amount.",
+        "Debt Avalanche vs. Snowball Comparison: show how strategic manual repayments stack up against consolidating into a single loan.",
+        "Extra Monthly Payment Simulator: ability to test the impact of adding extra cash each month to the new consolidation loan to accelerate payoff.",
+        "Amortization Schedule: a detailed month-by-month breakdown table showing principal and interest paid over the life of the new loan."
+      ],
+      "discoveredAt": "2026-12-16T01:07:08.375Z"
+    }
+  ],
   "checkedToday": {
-    "personal-loan-calculator": "2026-12-15",
-    "land-area-calculator-irregular-plot": "2026-12-15",
-    "debt-payoff-strategy-calculator": "2026-12-15"
+    "debt-consolidation-calculator": "2026-12-16"
   }
 }
