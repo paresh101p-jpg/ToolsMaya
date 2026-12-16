@@ -1422,15 +1422,16 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
       const tUrl = d.fields && d.fields.toolUrl && d.fields.toolUrl.stringValue;
       if (st === 'live') {
         const b = document.createElement('div');
-        b.style.cssText = 'position:fixed;bottom:18px;right:18px;z-index:99999;max-width:340px;background:linear-gradient(135deg,#6366f1,#7c3aed);color:#fff;padding:14px 16px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,0.28);font-size:0.88rem;line-height:1.5;display:flex;gap:10px;align-items:flex-start;';
+        b.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:99999;max-width:360px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:16px 18px;border-radius:18px;box-shadow:0 16px 40px rgba(79,70,229,0.38);border:1px solid rgba(255,255,255,0.22);font-size:0.88rem;line-height:1.5;display:flex;gap:12px;align-items:flex-start;';
         let finalUrl = tUrl;
         if (!finalUrl && typeof catalog !== 'undefined' && Array.isArray(catalog.tools)) {
           const q = (item.name || '').toLowerCase();
           const match = catalog.tools.find(t => (t.name || '').toLowerCase().includes(q) || q.includes((t.name || '').toLowerCase()));
           if (match) finalUrl = `/?tool=${encodeURIComponent(match.slug)}`;
         }
-        const linkHtml = `<br><a href="${finalUrl || '/tools/'}" style="display:inline-block;margin-top:8px;padding:5px 10px;background:#fff;color:#6366f1;border-radius:8px;font-weight:700;text-decoration:none;font-size:0.8rem;">Open Tool &rarr;</a>`;
-        b.innerHTML = '<div><strong>🎉 Good News!</strong><br>Your suggested tool/fix <b>' + item.name + '</b> is now Live on Tools Maya!' + linkHtml + '</div><button style="background:transparent;border:none;color:#fff;font-size:1.1rem;cursor:pointer;padding:0;line-height:1;">✕</button>';
+        const safeName = (item.name || 'Your Tool').replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+        const linkHtml = `<div style="margin-top:10px;"><a href="${finalUrl || '/tools/'}" style="display:inline-block;padding:6px 14px;background:#fff;color:#4f46e5;border-radius:10px;font-weight:700;text-decoration:none;font-size:0.82rem;box-shadow:0 4px 12px rgba(0,0,0,0.12);">Open Tool &rarr;</a></div>`;
+        b.innerHTML = `<div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0;">✨</div><div style="flex:1;"><div style="font-weight:700;font-size:0.9rem;margin-bottom:2px;">Maya from Tools Maya <span style="font-weight:500;opacity:0.85;font-size:0.78rem;">• just now</span></div><div>Hey! Good news 🎉 I've just made <b>${safeName}</b> live for you, just like you asked!</div>${linkHtml}</div><button style="background:transparent;border:none;color:rgba(255,255,255,0.8);font-size:1.1rem;cursor:pointer;padding:0;line-height:1;">✕</button>`;
         b.querySelector('button').onclick = () => {
           b.remove();
           seen.add(item.id);
@@ -1453,6 +1454,14 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ fields: { status: { stringValue: 'live' } } })
     });
-    alert(r.ok ? '✅ Suggestion marked as LIVE! User will see the notification.' : '❌ Failed: HTTP ' + r.status);
+    if (r.ok) {
+      const d = await r.json();
+      const tName = d.fields && d.fields.toolName && d.fields.toolName.stringValue;
+      const tType = d.fields && d.fields.type && d.fields.type.stringValue;
+      const label = tType === 'new' ? 'New Tool' : tType === 'bug' ? 'Bug Fix' : 'Tool Update';
+      alert(`✅ ${label}${tName ? ` "${tName}"` : ''} is now LIVE! User will see Maya's notification.`);
+    } else {
+      alert('❌ Failed: HTTP ' + r.status);
+    }
   } catch (e) {}
 })();
