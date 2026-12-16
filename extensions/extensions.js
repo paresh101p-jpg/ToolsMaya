@@ -197,7 +197,16 @@ if (activeSlug) {
         <a class="ext-cta" href="${ext.url}" target="_blank" rel="noopener noreferrer">${ext.live ? 'Add to Chrome — Free →' : 'View on Chrome Web Store (Pending Review) →'}</a>
       </div>
       <div style="font-size:1rem;line-height:1.75;display:flex;flex-direction:column;gap:12px;">${ext.seoDesc.split("\n\n").map(p => `<p style="margin:0;">${p}</p>`).join("")}</div>
+      <h2 style="font-size:1.15rem;margin:22px 0 8px;">Key Features</h2>
       <ul class="ext-features">${ext.features.map(f => `<li>${f}</li>`).join('')}</ul>
+      <h2 style="font-size:1.15rem;margin:22px 0 8px;">Why Use ${ext.name}?</h2>
+      <p style="font-size:0.96rem;line-height:1.7;margin:0 0 12px;">Most browser extensions track your browsing history, inject ads, or upload your files to remote servers. Every extension I build at Tools Maya is designed around three simple rules: <strong>100% local privacy</strong>, <strong>zero bloat</strong>, and <strong>instant speed</strong>. Whether you are working on a tight deadline, studying for exams, designing a website, or managing daily office tasks, this extension stays out of your way until you need it.</p>
+      <h2 style="font-size:1.15rem;margin:22px 0 8px;">How to Get Started in 3 Steps</h2>
+      <ol class="ext-features">
+        <li>Click the <strong>Add to Chrome — Free</strong> button above to open the official Chrome Web Store listing.</li>
+        <li>Click <strong>Add to Chrome</strong> and pin the extension icon to your browser toolbar for 1-click access.</li>
+        <li>Open any webpage and start using it immediately — no account, no subscription, and no setup required.</li>
+      </ol>
       <h2 style="font-size:1.2rem;margin:24px 0 12px;">Screenshots &amp; Preview (${ext.images.length})</h2>
       <div class="ext-gallery">
         ${ext.images.map((src, idx) => `<img src="${src}" alt="${ext.name} screenshot ${idx + 1}" loading="lazy" />`).join('')}
