@@ -15,6 +15,24 @@
   ],
   "items": [
     {
+      "id": "https://toolsmaya.com/blog/one-rm-rpe-overload-planner",
+      "url": "https://toolsmaya.com/blog/one-rm-rpe-overload-planner",
+      "title": "1RM, RPE & Progressive Overload Planner Guide | Tools Maya",
+      "summary": "Guide: Calculate your 1-Rep Max (Epley, Brzycki, RPE-adjusted), barbell plate loading, and 6-week progressive overload schedule in kg or lbs.",
+      "image": "https://toolsmaya.com/assets/og/tool-one-rm-rpe-overload-planner.png",
+      "date_published": "2026-12-16T09:00:00Z",
+      "date_modified": "2026-12-16T09:00:00Z",
+      "tags": [
+        "Sports & Fitness"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/auto-loan-calculator",
       "url": "https://toolsmaya.com/blog/auto-loan-calculator",
       "title": "Auto Loan Calculator: Free Tool, Examples, Tips & FAQ",

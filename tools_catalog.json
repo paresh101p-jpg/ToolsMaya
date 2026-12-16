@@ -7144,6 +7144,27 @@
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
       "needsFix": false
+    },
+    {
+      "id": 327,
+      "slug": "one-rm-rpe-overload-planner",
+      "name": "1RM, RPE & Progressive Overload Planner",
+      "category": "Sports & Fitness",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 7v10M18 7v10M2 10v4M22 10v4M6 12h12\"/></svg>",
+      "description": "Calculate your 1-Rep Max (Epley, Brzycki, RPE-adjusted), barbell plate loading, and 6-week progressive overload schedule in kg or lbs.",
+      "features": [
+        "RPE-adjusted 1RM",
+        "6-Week Overload Plan",
+        "Barbell Plate Loader",
+        "kg & lbs Support",
+        "CSV Export"
+      ],
+      "searchVolume": "24000",
+      "status": "live",
+      "updatedAt": "2026-12-16",
+      "createdAt": "2026-12-16",
+      "rankDate": "2026-12-16",
+      "needsFix": false
     }
   ]
 }

@@ -8597,6 +8597,32 @@ export const TOOL_CONTENT = {
       { q: 'Can I export the conversion table?', a: 'Yes. Click "Export All (CSV)" to download a spreadsheet of your input converted into every unit in the active category.' }
     ]
   },
+  'one-rm-rpe-overload-planner': {
+    tagline: 'Estimate your true 1-Rep Max, load the barbell, and map a 6-week progressive overload plan.',
+    intro: 'Guessing your next gym weight wastes weeks of training. If you lift too light, you stall; if you jump too heavy, your form breaks down. This planner takes your actual working set—weight, reps, and RPE (Rate of Perceived Exertion)—and calculates your estimated 1-Rep Max across Epley, Brzycki, and RPE-adjusted formulas.\n\nInstead of paying for a monthly strength app just to see your next progression, you get a complete 6-week progressive overload schedule, a per-side barbell plate breakdown in kg or lbs, and a ready-to-use RPE training matrix. Everything runs locally in your browser with zero sign-up.',
+    features: [
+      'Calculates RPE-adjusted 1RM alongside Epley and Brzycki formulas',
+      'Generates a 6-week progressive overload schedule with custom weekly % jumps',
+      'Instant barbell plate loader breakdown per side for 20kg and 45lb bars',
+      'Full RPE & Rep Max training matrix (RPE 7 to RPE 10)',
+      'Supports both Kilograms (kg) and Pounds (lbs) with gym-friendly rounding',
+      'One-click copy and CSV export for your training log'
+    ],
+    steps: [
+      'Select your exercise (Bench Press, Back Squat, Deadlift, Overhead Press, or Custom) and choose kg or lbs.',
+      'Enter the weight you lifted, the number of reps completed (1–20), and your set RPE (effort level).',
+      'Set your target weekly progressive overload percentage (for example, 2.5% per week).',
+      'Review your estimated 1RM, exact barbell plate loading per side, and your 6-week schedule.',
+      'Copy the plan to your notes or export it as a CSV file for your gym sessions.'
+    ],
+    faqs: [
+      { q: 'What is RPE in strength training?', a: 'RPE stands for Rate of Perceived Exertion on a 1–10 scale. An RPE 8 set means you could have done about 2 more reps with good form (2 Reps in Reserve).' },
+      { q: 'Which 1RM formula is most accurate?', a: 'Epley and Brzycki work well for 2–10 reps, while RPE-adjusted 1RM accounts for how hard the set actually felt. This tool averages all three for a balanced estimate.' },
+      { q: 'Does this work for both kg and lbs?', a: 'Yes. Switch between Kilograms (20kg bar, 1.25kg steps) and Pounds (45lb bar, 2.5lb steps) anytime.' },
+      { q: 'How much weekly progressive overload should I pick?', a: 'Beginners often progress 2.5%–5% per week on compound lifts, while intermediate lifters usually aim for 1%–2.5% per week.' },
+      { q: 'Is my workout data uploaded anywhere?', a: 'No. Every calculation and CSV export runs 100% locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
