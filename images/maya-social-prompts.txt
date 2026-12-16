@@ -488,3 +488,9 @@ DATE: 2026-12-15
 TOOL: Texas Hold'em Poker Odds Calculator
 TYPE: 3:4 Instagram/Facebook feed post
 PROMPT: Create a clean 3:4 vertical social promo for a browser tool called "Texas Hold'em Poker Odds Calculator" by Tools Maya. Show a smart, warm South Asian woman (Maya vibe) at a stylish table with playing cards (Ace-King suited visible) and a laptop showing a clean odds dashboard: Win 62.4%, Tie 1.2%, Lose 36.4%, Equity 63.0% with a small hand-strength bar chart. Mood: confident, thoughtful, modern (not casino-sleazy). Text overlay: "Know your odds before you commit." Subtext: "Free Poker Odds Calculator • 100% private" and "toolsmaya.com". No gambling logos, no clutter.
+
+---
+DATE: 2026-12-16
+TOOL: 1RM, RPE & Progressive Overload Planner (https://toolsmaya.com/?tool=one-rm-rpe-overload-planner)
+TYPE: 3:4 Instagram / Facebook Post
+PROMPT: A warm, confident 3:4 editorial portrait of Maya in a modern sunlit gym studio, holding a sleek tablet showing a clean 1RM & 6-week progressive overload chart, barbell with plates softly blurred in the background, natural lighting, crisp typography space at top, photorealistic, high detail.
