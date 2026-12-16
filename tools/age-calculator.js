@@ -110,7 +110,7 @@ export function mount(container) {
         </div>
         <div style="background:var(--surface-variant,var(--bg));border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
           <div style="font-size:0.8rem;color:var(--muted);">Total Seconds</div>
-          <div style="font-size:1.5rem;font-weight:700;" id="res-seconds">0</div>
+          <div style="font-size:clamp(0.95rem,1.6vw,1.35rem);font-weight:700;word-break:break-word;" id="res-seconds">0</div>
         </div>
       </div>
 

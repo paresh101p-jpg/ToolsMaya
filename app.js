@@ -1248,3 +1248,59 @@ if (typeof window !== 'undefined' && window.MayaShare && !window.KiloShare) {
 // Load shared Free AI Key Bar across all pages
 if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"]')) { const s = document.createElement('script'); s.src = '/ai-provider.js'; s.defer = true; document.head.appendChild(s); }
 
+// Global fast date-input enhancer across all tools: type DD-MM-YYYY or pick Today/Calendar
+(function initGlobalDateEnhancer() {
+  function enhanceDateInput(inp) {
+    if (!inp || inp.dataset.tmDateEnhanced) return;
+    inp.dataset.tmDateEnhanced = '1';
+    const bar = document.createElement('div');
+    bar.style.cssText = 'display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap;';
+    const txt = document.createElement('input');
+    txt.type = 'text';
+    txt.placeholder = 'DD-MM-YYYY';
+    txt.style.cssText = 'width:120px;padding:4px 8px;border:1px solid var(--border-outer);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.78rem;';
+    const syncTextFromDate = () => {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(inp.value)) {
+        const [y, m, d] = inp.value.split('-');
+        txt.value = `${d}-${m}-${y}`;
+      } else {
+        txt.value = '';
+      }
+    };
+    syncTextFromDate();
+    inp.addEventListener('change', syncTextFromDate);
+    txt.addEventListener('input', () => {
+      const m = txt.value.trim().match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+      if (m) {
+        const iso = `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+        if (inp.value !== iso) {
+          inp.value = iso;
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+          inp.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+    });
+    const todayBtn = document.createElement('button');
+    todayBtn.type = 'button';
+    todayBtn.textContent = 'Today';
+    todayBtn.style.cssText = 'padding:4px 8px;border:1px solid var(--border-outer);border-radius:6px;background:var(--surface);color:var(--text);font-size:0.74rem;cursor:pointer;';
+    todayBtn.addEventListener('click', () => {
+      const now = new Date();
+      const iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      inp.value = iso;
+      syncTextFromDate();
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+      inp.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    bar.appendChild(txt);
+    bar.appendChild(todayBtn);
+    inp.insertAdjacentElement('afterend', bar);
+  }
+  const scan = () => document.querySelectorAll('#tool-workspace input[type="date"]').forEach(enhanceDateInput);
+  const ws = document.getElementById('tool-workspace');
+  if (ws && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(scan).observe(ws, { childList: true, subtree: true });
+  }
+  scan();
+})();
+
