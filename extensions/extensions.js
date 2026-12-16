@@ -15,7 +15,7 @@ const EXTENSIONS = [
       "/extensions/assets/tools-maya/Tools%20Maya%20-%20All%20In%20One%20Super%20Quick%20Tools1400x560.png"
     ],
     shortDesc: "Access 325+ free local PDF, image, tax, finance, and developer tools directly inside your Chrome sidebar.",
-    seoDesc: "Tools Maya - All In One Super Quick Tools brings 325+ privacy-first browser utilities into a fast Chrome Side Panel. Convert images, edit PDFs, calculate taxes, format JSON, and sync your favorite tools without leaving your tab.",
+    seoDesc: "Hi, I am Maya — and I built Tools Maya because I was tired of opening 15 different spammy websites just to merge a PDF, convert an image, or format a JSON file.\n\nTools Maya - All In One Super Quick Tools puts 325+ fast, 100% local browser utilities right inside your Chrome Side Panel. Whether you are a student, developer, designer, or small business owner, your files never leave your computer — everything runs privately in your browser with zero uploads and zero sign-ups.\n\nFrom US tax and loan calculators to image resizers, QR generators, and developer formatters, every tool opens instantly beside your active tab so you never lose your workflow.",
     features: [
       "325+ tools in a lightweight Chrome Side Panel",
       "100% local processing — files never leave your device",
@@ -40,7 +40,7 @@ const EXTENSIONS = [
       "/extensions/assets/smart-clipboard/Woman_wearing_pink_crop_top_db570828.png"
     ],
     shortDesc: "Automatic clipboard history manager with optional PIN lock, auto-lock timer, saved snippets, and bulk image download.",
-    seoDesc: "Never lose copied text, links, or images again. Smart Clipboard History by Maya saves your copy history locally with an optional PIN Lock, customizable auto-lock timer, quick snippets, and 1-click bulk image download.",
+    seoDesc: "We have all been there — you copy an important link, a paragraph, or a client image, copy something else two seconds later, and the first one is gone forever.\n\nI designed Smart Clipboard History, PIN Lock & Snippets — Maya to be your quiet, reliable memory inside Chrome. It automatically saves your copied text, links, and images locally on your device, and lets you protect your history with an optional PIN Lock and a custom auto-lock timer.\n\nNeed to grab multiple images or reuse your favorite email replies? Save them as 1-click Snippets or download copied images in bulk — all with a clean Light & Dark theme and zero cloud tracking.",
     features: [
       "Automatic local clipboard history for text, links & images",
       "Optional PIN Lock with customizable auto-lock timer",
@@ -65,7 +65,7 @@ const EXTENSIONS = [
       "/extensions/assets/video-frame-screenshot/Woman_winking_with_glowing_popup_bc5d2397.png"
     ],
     shortDesc: "Capture clean HD video frame screenshots from any player and take clickable timestamp notes with Markdown/PDF export.",
-    seoDesc: "Video Frame Screenshot & Timestamp Notes — Maya lets students, creators, and researchers capture crisp HD frames from YouTube or any HTML5 video player, attach clickable timestamp notes, and export to Markdown or PDF.",
+    seoDesc: "If you learn from YouTube lectures, tutorials, or webinars, pausing a video and taking a messy full-screen screenshot with the play bar in the way is frustrating.\n\nVideo Frame Screenshot & Timestamp Notes — Maya solves that in one click. Capture crystal-clear HD frames directly from any HTML5 video player without controls or watermarks, and write clickable timestamp notes that jump right back to that exact second whenever you review.\n\nWhen you are done studying, export your entire session — notes and screenshots together — as a clean Markdown or PDF document.",
     features: [
       "1-click clean HD frame capture without player controls",
       "Clickable timestamp notes that jump back to the exact second",
@@ -90,7 +90,7 @@ const EXTENSIONS = [
       "/extensions/assets/clean-reader-mode/Woman_winking_with_Reader_logo_436ac70d.png"
     ],
     shortDesc: "Distraction-free article reader with custom fonts, dark mode, text-to-speech Listen mode, and clean PDF export.",
-    seoDesc: "Turn cluttered web pages into a calm, book-like reading experience. Clean Reader Mode & Ad-Free PDF Saver removes sidebars and popups, adds built-in voice narration, and saves clean ad-free PDFs.",
+    seoDesc: "Modern articles are packed with popups, auto-playing videos, and distracting sidebars that make reading exhausting.\n\nClean Reader Mode & Ad-Free PDF Saver — Maya strips away the clutter in one click and turns any webpage into a calm, book-like reading space. You can customize the font, spacing, and dark/light theme, or tap Listen to have the article read aloud with natural text-to-speech.\n\nWant to save an article for offline study or printing? Export a clean, ad-free PDF in seconds.",
     features: [
       "1-click distraction-free Clean Reader view",
       "Built-in Listen (Text-to-Speech) audio narration",
@@ -115,7 +115,7 @@ const EXTENSIONS = [
       "/extensions/assets/color-css-inspector/Woman_winking_at_dark_mode_ef684791.png"
     ],
     shortDesc: "Inspect any webpage's live colors, fonts, spacing, and CSS properties with 1-click HEX/RGB/Tailwind copy.",
-    seoDesc: "Built for web designers and frontend developers: hover over any element to inspect exact font families, sizes, colors, margins, and CSS rules, and copy values in HEX, RGB, HSL, or CSS.",
+    seoDesc: "Whenever I saw a great button, gradient, or typography pairing on a website, opening DevTools just to check one hex code or font size felt way too slow.\n\nColor Picker, Font & CSS Inspector — Maya gives designers and frontend developers an instant floating inspector. Hover over any element on any webpage to see its exact font family, size, weight, spacing, and live CSS properties, or pick any pixel color and copy it in HEX, RGB, or HSL in one click.",
     features: [
       "Live element hover inspector for CSS, fonts & spacing",
       "Eyedropper color picker with HEX, RGB & HSL copy",
@@ -140,7 +140,7 @@ const EXTENSIONS = [
       "/extensions/assets/full-page-screenshot/tools_maya_marquee_banner_1797338918792.jpg"
     ],
     shortDesc: "Capture entire scrolling webpages as crisp PNG/JPG images or multi-page PDFs in one click.",
-    seoDesc: "Full Page Screenshot & PDF — Tools Maya captures complete scrolling websites from top to bottom without missing sticky headers, and lets you download as high-resolution PNG, JPG, or PDF.",
+    seoDesc: "Taking a screenshot of a long webpage usually means stitching multiple images together or dealing with broken sticky headers.\n\nFull Page Screenshot & PDF — Tools Maya captures the entire scrolling webpage from top to bottom in one click and lets you save it as a crisp PNG, JPG, or multi-page PDF. Everything processes locally on your machine with zero watermarks.",
     features: [
       "1-click full scrolling page capture",
       "Export as crisp PNG, JPG, or PDF",
@@ -161,7 +161,7 @@ const EXTENSIONS = [
       "/extensions/assets/status-downloader/amazon.png"
     ],
     shortDesc: "Download WhatsApp Web status images and videos in one click.",
-    seoDesc: "Status Downloader And Story Saver makes it effortless to save WhatsApp Web status photos and videos directly to your computer with a single click.",
+    seoDesc: "Status Downloader And Story Saver was built for one simple job: letting you save WhatsApp Web status photos and videos to your computer in a single click without any complicated steps.\n\nTrusted by 470+ active users with a 4.29-star rating, it stays lightweight, fast, and focused on doing one thing really well.",
     features: [
       "1-click download for WhatsApp Web status images & videos",
       "Fast, lightweight, and easy to use",
@@ -196,7 +196,7 @@ if (activeSlug) {
         </div>
         <a class="ext-cta" href="${ext.url}" target="_blank" rel="noopener noreferrer">${ext.live ? 'Add to Chrome — Free →' : 'View on Chrome Web Store (Pending Review) →'}</a>
       </div>
-      <p style="font-size:1rem;line-height:1.7;">${ext.seoDesc}</p>
+      <div style="font-size:1rem;line-height:1.75;display:flex;flex-direction:column;gap:12px;">${ext.seoDesc.split("\n\n").map(p => `<p style="margin:0;">${p}</p>`).join("")}</div>
       <ul class="ext-features">${ext.features.map(f => `<li>${f}</li>`).join('')}</ul>
       <h2 style="font-size:1.2rem;margin:24px 0 12px;">Screenshots &amp; Preview (${ext.images.length})</h2>
       <div class="ext-gallery">
