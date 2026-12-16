@@ -1103,7 +1103,7 @@ function openSuggestModal(tool) {
   const submitBtn = document.createElement('button');
   submitBtn.type = 'button';
   submitBtn.textContent = 'Submit Suggestion';
-  submitBtn.style.cssText = 'width:100%;padding:11px;border-radius:10px;border:none;background:#7c3aed;color:#fff;font-size:0.95rem;font-weight:700;cursor:pointer;';
+  submitBtn.style.cssText = 'width:100%;padding:12px;border-radius:10px;border:none;background:linear-gradient(135deg,#6366f1,#7c3aed);color:#fff;font-size:0.95rem;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(124,58,237,0.28);';
 
   submitBtn.onclick = async () => {
     const tName = nameInput.value.trim();
@@ -1153,7 +1153,11 @@ function openSuggestModal(tool) {
     }
   };
 
-  card.append(header, tabs, nameInput, descInput, emailInput, statusMsg, submitBtn);
+  const etaNote = document.createElement('div');
+  etaNote.style.cssText = 'margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);font-size:0.8rem;line-height:1.5;color:var(--text-muted,#475569);text-align:center;';
+  etaNote.innerHTML = '⏱️ <strong>Fast Turnaround:</strong> Any new tool or improvement you suggest will be reviewed and added within <strong>24–48 hours</strong>. Please check back soon to try it out!';
+
+  card.append(header, tabs, nameInput, descInput, emailInput, statusMsg, submitBtn, etaNote);
   overlay.appendChild(card);
   overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
   document.body.appendChild(overlay);
