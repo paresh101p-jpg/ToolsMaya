@@ -156,9 +156,13 @@ const EXTENSIONS = [
     status: "Published",
     live: true,
     images: [
-      "/extensions/assets/status-downloader/icon128.png",
-      "/extensions/assets/status-downloader/whatsapp.png",
-      "/extensions/assets/status-downloader/amazon.png"
+      "https://files.catbox.moe/ueehr7.png",
+      "https://files.catbox.moe/srlscv.png",
+      "https://files.catbox.moe/jqprpb.png",
+      "https://files.catbox.moe/5oqng0.png",
+      "https://files.catbox.moe/cj9mcn.png",
+      "https://files.catbox.moe/oya487.png",
+      "https://files.catbox.moe/d52i21.png"
     ],
     shortDesc: "Download WhatsApp Web status images and videos in one click.",
     seoDesc: "Status Downloader And Story Saver was built for one simple job: letting you save WhatsApp Web status photos and videos to your computer in a single click without any complicated steps.\n\nTrusted by 470+ active users with a 4.29-star rating, it stays lightweight, fast, and focused on doing one thing really well.",
