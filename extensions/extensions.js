@@ -186,30 +186,59 @@ if (activeSlug) {
     detail.style.display = 'block';
     detail.innerHTML = `
       <a href="/extensions/" class="ext-back">&larr; All Extensions</a>
-      <div class="ext-detail-head">
-        <div class="ext-card-top">
-          <div class="ext-ico" style="width:54px;height:54px;font-size:1.8rem;">${ext.icon}</div>
-          <div>
-            <h1 style="margin:0;font-size:clamp(1.3rem,2.8vw,1.9rem);">${ext.name}</h1>
-            <span class="ext-status ${ext.live ? 'live' : 'soon'}" style="display:inline-block;margin-top:6px;">${ext.status}</span>
+      <div class="ext-detail-card">
+        <div class="ext-detail-head">
+          <div class="ext-card-top">
+            <div class="ext-ico" style="width:58px;height:58px;font-size:1.9rem;">${ext.icon}</div>
+            <div>
+              <h1 style="margin:0;font-size:clamp(1.3rem,2.8vw,1.95rem);">${ext.name}</h1>
+              <span class="ext-status ${ext.live ? 'live' : 'soon'}" style="display:inline-block;margin-top:6px;">${ext.status}</span>
+            </div>
+          </div>
+          <a class="ext-cta" href="${ext.url}" target="_blank" rel="noopener noreferrer">${ext.live ? 'Add to Chrome — Free →' : 'View on Chrome Web Store (Pending Review) →'}</a>
+        </div>
+        <div style="font-size:1.02rem;line-height:1.8;display:flex;flex-direction:column;gap:14px;">${ext.seoDesc.split("\n\n").map(p => `<p style="margin:0;">${p}</p>`).join("")}</div>
+      </div>
+
+      <div class="ext-info-grid">
+        <div class="ext-box">
+          <h2>✨ Key Features</h2>
+          <ul class="ext-features">${ext.features.map(f => `<li>${f}</li>`).join('')}</ul>
+        </div>
+        <div class="ext-box">
+          <h2>🚀 How to Get Started in 3 Steps</h2>
+          <ol class="ext-features">
+            <li>Click <strong>Add to Chrome — Free</strong> above to open the official Chrome Web Store page.</li>
+            <li>Click <strong>Add to Chrome</strong> and pin the icon to your toolbar for instant 1-click access.</li>
+            <li>Use it on any tab right away — zero sign-up, zero subscriptions, and 100% local privacy.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="ext-info-grid">
+        <div class="ext-box">
+          <h2>🔒 100% Local Privacy &amp; Zero Tracking</h2>
+          <p style="font-size:0.94rem;line-height:1.7;margin:0;color:var(--text-muted,#475569);">Unlike bloated extensions that track your browsing history, inject ads, or upload your files to remote servers, every Tools Maya extension runs <strong>100% locally inside your browser</strong>. Your data stays on your device, keeping your workflow fast, private, and secure.</p>
+        </div>
+        <div class="ext-box">
+          <h2>❓ Frequently Asked Questions</h2>
+          <div class="ext-faq-item">
+            <strong>Is ${ext.name} completely free?</strong>
+            <p style="margin:4px 0 0;font-size:0.88rem;color:var(--text-muted,#475569);">Yes! It is 100% free with no hidden paywalls or account requirements.</p>
+          </div>
+          <div class="ext-faq-item">
+            <strong>Does it work offline or on local files?</strong>
+            <p style="margin:4px 0 0;font-size:0.88rem;color:var(--text-muted,#475569);">Yes, all core processing happens directly in Chrome on your computer.</p>
           </div>
         </div>
-        <a class="ext-cta" href="${ext.url}" target="_blank" rel="noopener noreferrer">${ext.live ? 'Add to Chrome — Free →' : 'View on Chrome Web Store (Pending Review) →'}</a>
       </div>
-      <div style="font-size:1rem;line-height:1.75;display:flex;flex-direction:column;gap:12px;">${ext.seoDesc.split("\n\n").map(p => `<p style="margin:0;">${p}</p>`).join("")}</div>
-      <h2 style="font-size:1.15rem;margin:22px 0 8px;">Key Features</h2>
-      <ul class="ext-features">${ext.features.map(f => `<li>${f}</li>`).join('')}</ul>
-      <h2 style="font-size:1.15rem;margin:22px 0 8px;">Why Use ${ext.name}?</h2>
-      <p style="font-size:0.96rem;line-height:1.7;margin:0 0 12px;">Most browser extensions track your browsing history, inject ads, or upload your files to remote servers. Every extension I build at Tools Maya is designed around three simple rules: <strong>100% local privacy</strong>, <strong>zero bloat</strong>, and <strong>instant speed</strong>. Whether you are working on a tight deadline, studying for exams, designing a website, or managing daily office tasks, this extension stays out of your way until you need it.</p>
-      <h2 style="font-size:1.15rem;margin:22px 0 8px;">How to Get Started in 3 Steps</h2>
-      <ol class="ext-features">
-        <li>Click the <strong>Add to Chrome — Free</strong> button above to open the official Chrome Web Store listing.</li>
-        <li>Click <strong>Add to Chrome</strong> and pin the extension icon to your browser toolbar for 1-click access.</li>
-        <li>Open any webpage and start using it immediately — no account, no subscription, and no setup required.</li>
-      </ol>
-      <h2 style="font-size:1.2rem;margin:24px 0 12px;">Screenshots &amp; Preview (${ext.images.length})</h2>
-      <div class="ext-gallery">
-        ${ext.images.map((src, idx) => `<img src="${src}" alt="${ext.name} screenshot ${idx + 1}" loading="lazy" />`).join('')}
+
+      <div class="ext-detail-card">
+        <h2 style="font-size:1.25rem;margin:0 0 6px;">📸 Screenshots &amp; Preview (${ext.images.length})</h2>
+        <p style="margin:0 0 14px;font-size:0.9rem;color:var(--text-muted,#64748b);">Explore the interface and features of ${ext.name} below.</p>
+        <div class="ext-gallery">
+          ${ext.images.map((src, idx) => `<img src="${src}" alt="${ext.name} screenshot ${idx + 1}" loading="lazy" />`).join('')}
+        </div>
       </div>
     `;
   }
