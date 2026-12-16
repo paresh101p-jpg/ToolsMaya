@@ -1122,6 +1122,8 @@ function openSuggestModal(tool) {
     const subject = `[Tools Maya] ${mode === 'new' ? 'New Tool' : 'Update Tool'}: ${tName}`;
 
     try {
+      const sugId = 'sug_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      const approveUrl = `${location.origin}/?approve_sug=${encodeURIComponent(sugId)}`;
       const payload = {
         _subject: subject,
         _template: 'table',
@@ -1129,7 +1131,8 @@ function openSuggestModal(tool) {
         tool_name: tName,
         page_url: location.href,
         email: userEmail || 'Not provided',
-        message: details
+        message: details,
+        mark_live_1click: approveUrl
       };
 
       const res = await fetch('https://formsubmit.co/ajax/Paresh101p@gmail.com', {
@@ -1142,7 +1145,6 @@ function openSuggestModal(tool) {
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       try {
-        const sugId = 'sug_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
         await fetch(`${FS_BASE}/suggestions?documentId=${sugId}&key=${encodeURIComponent(FS_KEY)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1427,5 +1429,26 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
         break;
       }
     }
+  } catch (e) {}
+})();
+
+(async function handleQuickApprove() {
+  try {
+    const p = new URLSearchParams(location.search);
+    const id = p.get('approve_sug');
+    if (!id) return;
+    const tUrl = prompt('Optional: Paste the live tool URL (or leave blank):', 'https://toolsmaya.com/') || '';
+    const fields = { status: { stringValue: 'live' } };
+    const mask = ['status'];
+    if (tUrl.trim()) {
+      fields.toolUrl = { stringValue: tUrl.trim() };
+      mask.push('toolUrl');
+    }
+    const r = await fetch(`${FS_BASE}/suggestions/${encodeURIComponent(id)}?updateMask.fieldPaths=${mask.join('&updateMask.fieldPaths=')}&key=${encodeURIComponent(FS_KEY)}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields })
+    });
+    alert(r.ok ? '✅ Suggestion marked as LIVE! User will see the notification.' : '❌ Failed: HTTP ' + r.status);
   } catch (e) {}
 })();
