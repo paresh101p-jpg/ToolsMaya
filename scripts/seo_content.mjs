@@ -8672,6 +8672,34 @@ export const TOOL_CONTENT = {
       { q: 'Which size is best for WhatsApp and Instagram?', a: 'Portrait (4:5) looks great on Instagram feeds and WhatsApp, while Square (1:1) works everywhere.' }
     ]
   },
+  'pdf-metadata-remover-privacy-sanitizer': {
+    tagline: 'Strip author names, XMP data, hidden scripts, links and device IDs from any PDF — fully local, no upload.',
+    intro: 'Ever sent a PDF and only later realised it still carried your name, your editing software, and the exact minute you created it? A job application, a scanned bank statement, a contract draft — the pages look clean, but the file underneath can quietly reveal who wrote it, which program produced it, and which links it can open when someone clicks. Most free online removers ask you to upload that very document to their servers first, which is exactly the part that should make you pause.\n\nThis tool works the other way around. Your PDF is read, inspected and rewritten inside your own browser. You get a plain-language list of what was hiding in the file, choose what to strip, and download a clean copy. No account, no queue, no watermark, and nothing ever leaves your device — even if you sanitize ten files in one go.',
+    features: [
+      'Finds document info fields such as Author, Creator, Producer and CreationDate',
+      'Detects XMP metadata blocks, embedded JavaScript, launch actions and external URI links',
+      'Strips comments, highlights, link annotations and AcroForm fields that can hold personal data',
+      'Replaces the original document ID with a fresh random identifier on export',
+      'Before-and-after marker counts plus a downloadable .txt privacy report',
+      'Batch mode for up to 10 PDFs with a live 0–100% progress indicator'
+    ],
+    steps: [
+      'Click Choose PDF File(s) and select one to ten documents from your device.',
+      'Read the marker count shown under each file — that is what the raw scan found.',
+      'Untick any category you want to keep, such as external links in a brochure.',
+      'Click Sanitize PDF(s) and watch the live progress bar finish.',
+      'Download each clean PDF, or grab the .txt report for your records.'
+    ],
+    faqs: [
+      { q: 'Is my PDF uploaded to a server?', a: 'No. The file is read with the browser File API, rewritten with a locally loaded PDF library, and downloaded straight back to you. Nothing is transmitted.' },
+      { q: 'What is XMP metadata and why does it matter?', a: 'XMP is a hidden XML block inside the PDF that can store the original author, editing history, software version and timestamps even after you clear the basic document info fields.' },
+      { q: 'Will this delete the text or images on my pages?', a: 'No. Visible page content stays exactly as it is. This tool only removes metadata and hidden objects. For actual black-bar redaction of visible text, use our Local PDF Redactor.' },
+      { q: 'Can I keep clickable links but still remove the author?', a: 'Yes. Untick Comments, highlights & links before sanitizing, and leave Author, title, creator & dates checked.' },
+      { q: 'Does it work on scanned documents and photos inside PDFs?', a: 'Yes for their metadata and hidden objects. A scan cannot reveal text baked into the image pixels — this tool does not run OCR or rewrite image content.' },
+      { q: 'Is this enough for legal discovery or FOIA redaction?', a: 'Not on its own. Metadata removal is one step, but you should inspect the exported file with a PDF inspector and use a flattening redaction tool for anything sensitive.' },
+      { q: 'Does it work offline and on a phone?', a: 'Yes. The layout is mobile-friendly and the PDF library is bundled with the site, so after the page loads the tool keeps working without a network connection.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

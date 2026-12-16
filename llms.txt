@@ -346,6 +346,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Happy New Year Card & Wishes Image Maker](https://toolsmaya.com/?tool=happy-new-year-card-wishes-maker): Design custom Happy New Year greeting cards with editable year, personal wishes, and festive themes in HD PNG — zero watermark.
 - [Life Wheel & Annual Habit Audit](https://toolsmaya.com/?tool=life-wheel-annual-habit-audit): Rate 8 core life areas from 1 to 10 on an interactive Life Wheel radar chart to audit your year and plan balanced habits.
 - [1099 Self-Employment & Quarterly Estimated Tax Calculator](https://toolsmaya.com/?tool=1099-self-employment-quarterly-tax-calculator): Calculate US 1099-NEC self-employment tax (15.3%), federal income tax, and Q1-Q4 IRS quarterly estimated payments 100% locally.
+- [PDF Metadata Remover & Privacy Sanitizer](https://toolsmaya.com/?tool=pdf-metadata-remover-privacy-sanitizer): Strip PDF author names, XMP metadata, hidden scripts, links, comments and document IDs locally — zero upload, no signup.
 
 ## Guides
 
@@ -362,6 +363,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Happy New Year Card & Wishes Image Maker Guide | Tools Maya](https://toolsmaya.com/blog/happy-new-year-card-wishes-maker): Guide: Design custom Happy New Year greeting cards with editable year, personal wishes, and festive themes in HD PNG — zero watermark. Free, private and.
 - [Life Wheel & Annual Habit Audit: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/life-wheel-annual-habit-audit): Guide: Rate 8 core life areas from 1 to 10 on an interactive Life Wheel radar chart to audit your year and plan balanced habits. Free, private and instant.
 - [New Year's Eve Drink & Ice Party Calculator Guide | Tools](https://toolsmaya.com/blog/new-years-eve-drink-party-calculator): Guide: Calculate exact drinks, sparkling toast bottles, mixers, and ice needed for your New Year's Eve party by guest count and duration. Free, private and.
+- [PDF Metadata Remover & Privacy Sanitizer Guide | Tools Maya](https://toolsmaya.com/blog/pdf-metadata-remover-privacy-sanitizer): Guide: Strip PDF author names, XMP metadata, hidden scripts, links, comments and document IDs locally — zero upload, no signup. Free, private and instant.
 - [Santa Letter & Official Nice-List Certificate Generator](https://toolsmaya.com/blog/santa-letter-nice-list-certificate-generator): Guide: Create printable Official Nice-List Certificates and personalized letters from Santa Claus with gold seal — 100% free and private. Free, private and.
 - [Spin the Wheel — Random Name Picker & Decision Wheel Guide](https://toolsmaya.com/blog/spin-the-wheel-random-picker): Guide: Spin a customizable random wheel to pick names, winners, or decisions. Add entries with weights, shuffle, remove winners, export CSV, and copy.
 - [Subscription & Recurring Expense Tracker Guide | Tools Maya](https://toolsmaya.com/blog/subscription-expense-tracker): Guide: Track monthly, quarterly, and yearly subscriptions in 10+ currencies. Simulate cancellations to see annual savings, organize by category, and export.
