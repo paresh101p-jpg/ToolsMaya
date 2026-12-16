@@ -506,3 +506,9 @@ DATE: 2026-12-16
 TOOL: Christmas Card & Photo Frame Maker (https://toolsmaya.com/?tool=christmas-card-photo-maker)
 TYPE: 3:4 Instagram / Facebook Editorial Post
 PROMPT: A warm, cozy 3:4 vertical editorial photograph of a smiling South Asian woman sitting by a softly glowing Christmas tree with fairy lights, holding a smartphone displaying a festive red-and-gold digital Christmas card with a family photo frame, warm bokeh, natural filmic lighting, subtle minimal text space at top for "Free Christmas Card Maker — Tools Maya".
+
+---
+DATE: 2026-12-16
+TOOL: PDF Metadata Remover & Privacy Sanitizer (https://toolsmaya.com/?tool=pdf-metadata-remover-privacy-sanitizer)
+TYPE: 3:4 Instagram / Facebook Editorial Post
+PROMPT: A clean, premium 3:4 vertical editorial photograph of a confident South Asian woman privacy-conscious professional at a minimal modern desk, holding a sleek tablet showing a PDF document with hidden metadata markers being stripped away and a crisp "Zero Upload — Sanitized PDF" badge, soft emerald and teal accent lighting, a few blurred paperwork sheets in the background, natural shallow depth of field, calm trustworthy mood, subtle minimal text space at top for "Strip PDF Metadata — Free & Private | Tools Maya", photorealistic, high detail.
