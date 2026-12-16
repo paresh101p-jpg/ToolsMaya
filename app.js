@@ -811,6 +811,10 @@ function loadToolViews(slug, el) {
 
 function incrementSharedWebView(slug) {
   if (!slug || slug.length < 2) return;
+  const now = Date.now();
+  const lastAt = Number(localStorage.getItem('tm_view_ts_' + slug) || 0);
+  if (lastAt > 0 && (now - lastAt) < 24 * 60 * 60 * 1000) return;
+  localStorage.setItem('tm_view_ts_' + slug, String(now));
   const docName = `projects/${FS_PROJECT}/databases/(default)/documents/tool_stats/${slug}`;
   fetch(`${FS_BASE}:commit?key=${encodeURIComponent(FS_KEY)}`, {
     method: 'POST',
