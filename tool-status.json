@@ -1,29 +1,5 @@
 {
-  "generatedAt": "2026-12-15T13:19:59.407Z",
-  "count": 2,
-  "tools": {
-    "debt-payoff-strategy-calculator": {
-      "name": "Debt Payoff Strategy Calculator — Snowball vs Avalanche",
-      "category": "Credit & Debt",
-      "status": "live",
-      "beta": true,
-      "reason": "6 open issue(s)",
-      "issues": [
-        "HIGH: Interaction error: Debt Payoff Strategy Calculator — Snowball vs Avalanche",
-        "HIGH: Interaction error: Debt Payoff Strategy Calculator — Snowball vs Avalanche",
-        "HIGH: Interaction error: Debt Payoff Strategy Calculator — Snowball vs Avalanche"
-      ]
-    },
-    "land-area-calculator-irregular-plot": {
-      "name": "Land Area Calculator — Irregular Plot & Coordinate Survey",
-      "category": "Civil & Surveying",
-      "status": "live",
-      "beta": true,
-      "reason": "2 open issue(s)",
-      "issues": [
-        "HIGH: Interaction error: Land Area Calculator — Irregular Plot & Coordinate Survey",
-        "MEDIUM: Devanagari text in tools/land-area-calculator-irregular-plot.js"
-      ]
-    }
-  }
+  "generatedAt": "2026-12-16T17:28:41.404Z",
+  "count": 0,
+  "tools": {}
 }

@@ -2416,34 +2416,6 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-unit-converter.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://toolsmaya.com/blog/50-30-20-budget-rule-calculator</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-50-30-20-budget-rule-calculator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/audio-speed-pitch-changer</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-audio-speed-pitch-changer.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/christmas-gift-budget-calculator</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/life-insurance-coverage-calculator</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-life-insurance-coverage-calculator.png</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://toolsmaya.com/blog/401k-contribution-match-calculator</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -2451,11 +2423,25 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-401k-contribution-match-calculator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/50-30-20-budget-rule-calculator</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-50-30-20-budget-rule-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/audio-joiner-merger</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-audio-joiner-merger.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/audio-speed-pitch-changer</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-audio-speed-pitch-changer.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/bracelet-bangle-size-calculator</loc>
@@ -2477,6 +2463,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-dinner-party-planner.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/christmas-gift-budget-calculator</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-christmas-gift-budget-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/christmas-wish-message-generator</loc>
@@ -2575,6 +2568,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-land-area-calculator-irregular-plot.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/life-insurance-coverage-calculator</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-life-insurance-coverage-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/loan-affordability-calculator</loc>
@@ -2731,46 +2731,18 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-wedding-drink-alcohol-calculator.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://toolsmaya.com/blog/baby-milestones-growth-percentile-calculator</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-baby-milestones-growth-percentile-calculator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/jet-lag-recovery-planner</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-jet-lag-recovery-planner.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/race-pace-finish-time-predictor</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-race-pace-finish-time-predictor.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/skincare-routine-expiry-tracker</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-skincare-routine-expiry-tracker.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/vacation-rental-host-earnings-calculator</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.png</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://toolsmaya.com/blog/baby-growth-percentile-calculator</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-baby-growth-percentile-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/baby-milestones-growth-percentile-calculator</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-baby-milestones-growth-percentile-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/baby-sleep-schedule-wake-window-calculator</loc>
@@ -2829,6 +2801,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-international-clothing-size-converter.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/jet-lag-recovery-planner</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-jet-lag-recovery-planner.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/ovulation-calculator-fertile-window</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -2864,6 +2843,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pregnancy-weight-gain-tracker.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/race-pace-finish-time-predictor</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-race-pace-finish-time-predictor.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/recipe-cost-profit-margin-calculator</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -2876,6 +2862,20 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ring-size-converter-measurement-guide.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/skincare-routine-expiry-tracker</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-skincare-routine-expiry-tracker.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/vacation-rental-host-earnings-calculator</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/waist-to-height-ratio-calculator</loc>
@@ -3186,34 +3186,6 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-wedding-budget-calculator.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://toolsmaya.com/blog/minecraft-breeding-calculator</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-breeding-calculator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/minecraft-coordinate-distance</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-coordinate-distance.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/minecraft-sensitivity-converter</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-sensitivity-converter.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/roblox-robux-calculator</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roblox-robux-calculator.png</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://toolsmaya.com/blog/ab-test-significance-calculator-with-revenue-impact</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -3333,11 +3305,25 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-job-offer-comparison-calculator-total-compensation.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/minecraft-breeding-calculator</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-breeding-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/minecraft-circle-generator</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-circle-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/minecraft-coordinate-distance</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-coordinate-distance.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/minecraft-enchantment-calculator</loc>
@@ -3359,6 +3345,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-seed-analyzer.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/minecraft-sensitivity-converter</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-minecraft-sensitivity-converter.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/minecraft-server-status</loc>
@@ -3445,6 +3438,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roblox-ping-estimator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/roblox-robux-calculator</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roblox-robux-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/roblox-trade-calculator</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -3492,13 +3492,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-weekly-study-timetable-generator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/valorant-edpi-calculator</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-valorant-edpi-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/among-us-kill-cooldown-calculator</loc>
@@ -3564,18 +3557,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pokemon-go-cp-calculator.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://toolsmaya.com/blog/ai-text-cleaner</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://toolsmaya.com/blog/valorant-edpi-calculator</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-text-cleaner.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/css-minifier</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-css-minifier.png</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-valorant-edpi-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/ai-image-prompt-generator</loc>
@@ -3590,6 +3576,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-math-solver-step-by-step-equation-explainer.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/ai-text-cleaner</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-text-cleaner.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/ai-text-summarizer</loc>
@@ -3618,6 +3611,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cron-expression-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/css-minifier</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-css-minifier.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/free-image-cropper-resizer-rotate-aspect-ratio-tool</loc>
@@ -3767,34 +3767,6 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-youtube-thumbnail-downloader.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://toolsmaya.com/blog/compound-interest-calculator</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-compound-interest-calculator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/dti-ratio-calculator</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-dti-ratio-calculator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/inflation-calculator</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-inflation-calculator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/qr-code-scanner</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-qr-code-scanner.png</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://toolsmaya.com/blog/budget-calculator</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -3879,6 +3851,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cd-calculator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/compound-interest-calculator</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-compound-interest-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/css-gradient-generator</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -3891,6 +3870,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-debt-snowball-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/dti-ratio-calculator</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-dti-ratio-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/dividend-calculator</loc>
@@ -3942,6 +3928,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-income-tax-calculator-india.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/inflation-calculator</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-inflation-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/keyword-density-checker</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -3982,6 +3975,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-profit-margin-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/qr-code-scanner</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-qr-code-scanner.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/roi-calculator</loc>
@@ -4075,34 +4075,6 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-youtube-seo-generator.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://toolsmaya.com/blog/color-palette-generator</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-color-palette-generator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/credit-card-utilization-calculator</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-credit-card-utilization-calculator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/emergency-fund-calculator</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-emergency-fund-calculator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/json-formatter</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-json-formatter.png</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://toolsmaya.com/blog/base64</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -4124,11 +4096,39 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-color-contrast.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/color-palette-generator</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-color-palette-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/credit-card-utilization-calculator</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-credit-card-utilization-calculator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/css-box-shadow-generator</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-css-box-shadow-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/emergency-fund-calculator</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-emergency-fund-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/json-formatter</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-json-formatter.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/meta-tags</loc>
@@ -4185,41 +4185,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-uuid.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/emi-calculator</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-emi-calculator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/gta-6-fps-performance-estimator</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gta-6-fps-performance-estimator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/gta-6-pc-requirements-checker</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gta-6-pc-requirements-checker.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/gta-6-weapon-dps-vs-armor</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gta-6-weapon-dps-vs-armor.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/hourly-to-salary-overtime</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hourly-to-salary-overtime.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/roth-ira-401k-visualizer</loc>
@@ -4313,6 +4278,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gta-6-drug-deal-tracker.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/gta-6-fps-performance-estimator</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gta-6-fps-performance-estimator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/gta-6-fuel-range-planner</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
@@ -4395,6 +4367,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gta-6-nightclub-tracker.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/gta-6-pc-requirements-checker</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gta-6-pc-requirements-checker.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/gta-6-police-evade-planner</loc>
@@ -4516,6 +4495,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gta-6-wanted-level-calculator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/gta-6-weapon-dps-vs-armor</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gta-6-weapon-dps-vs-armor.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/gta-6-weapon-loadout-builder</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
@@ -4535,6 +4521,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-jwt-decoder.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/emi-calculator</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-emi-calculator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/mortgage-hoa-simulator</loc>
@@ -4563,6 +4556,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-us-federal-income-tax-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/hourly-to-salary-overtime</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hourly-to-salary-overtime.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/us-sales-tax-calculator</loc>
