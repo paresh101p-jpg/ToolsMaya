@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "lastIndex": 121,
-  "lastCategory": "Sports & Fitness",
-  "totalRuns": 84,
-  "nextIndex": 1,
-  "nextCategory": "US Finance & Tax",
+  "lastIndex": 1,
+  "lastCategory": "US Finance & Tax",
+  "totalRuns": 85,
+  "nextIndex": 2,
+  "nextCategory": "Privacy & PDF",
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {

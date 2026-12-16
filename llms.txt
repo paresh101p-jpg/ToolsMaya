@@ -345,9 +345,11 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [New Year's Eve Drink & Ice Party Calculator](https://toolsmaya.com/?tool=new-years-eve-drink-party-calculator): Calculate exact drinks, sparkling toast bottles, mixers, and ice needed for your New Year's Eve party by guest count and duration.
 - [Happy New Year Card & Wishes Image Maker](https://toolsmaya.com/?tool=happy-new-year-card-wishes-maker): Design custom Happy New Year greeting cards with editable year, personal wishes, and festive themes in HD PNG — zero watermark.
 - [Life Wheel & Annual Habit Audit](https://toolsmaya.com/?tool=life-wheel-annual-habit-audit): Rate 8 core life areas from 1 to 10 on an interactive Life Wheel radar chart to audit your year and plan balanced habits.
+- [1099 Self-Employment & Quarterly Estimated Tax Calculator](https://toolsmaya.com/?tool=1099-self-employment-quarterly-tax-calculator): Calculate US 1099-NEC self-employment tax (15.3%), federal income tax, and Q1-Q4 IRS quarterly estimated payments 100% locally.
 
 ## Guides
 
+- [1099 Self-Employment & Quarterly Estimated Tax Calculator](https://toolsmaya.com/blog/1099-self-employment-quarterly-tax-calculator): Guide: Calculate US 1099-NEC self-employment tax (15.3%), federal income tax, and Q1-Q4 IRS quarterly estimated payments 100% locally. Free, private and.
 - [1RM, RPE & Progressive Overload Planner Guide | Tools Maya](https://toolsmaya.com/blog/one-rm-rpe-overload-planner): Guide: Calculate your 1-Rep Max (Epley, Brzycki, RPE-adjusted), barbell plate loading, and 6-week progressive overload schedule in kg or lbs.
 - [52-Week Money Saving Challenge Planner Guide | Tools Maya](https://toolsmaya.com/blog/52-week-money-saving-challenge-planner): Guide: Plan your 52-week money saving challenge with custom weekly deposits, 9+ global currencies, cumulative totals, and CSV export. Free, private and.
 - [Auto Loan Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/auto-loan-calculator): Guide: Monthly car payment with down payment, trade-in, sales tax, fees, APR and term — plus extra-payment savings and a full amortization schedule. 100%.

@@ -7407,6 +7407,26 @@
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
       "needsFix": false
+    },
+    {
+      "id": 340,
+      "slug": "1099-self-employment-quarterly-tax-calculator",
+      "name": "1099 Self-Employment & Quarterly Estimated Tax Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>",
+      "description": "Calculate US 1099-NEC self-employment tax (15.3%), federal income tax, and Q1-Q4 IRS quarterly estimated payments 100% locally.",
+      "features": [
+        "15.3% SE tax & 50% SE deduction",
+        "Single, Married Filing Jointly & Head of Household",
+        "Q1-Q4 IRS due dates & CSV export",
+        "100% client-side privacy"
+      ],
+      "searchVolume": "75K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-16",
+      "createdAt": "2026-12-16",
+      "rankDate": "2026-12-16",
+      "needsFix": false
     }
   ]
 }
