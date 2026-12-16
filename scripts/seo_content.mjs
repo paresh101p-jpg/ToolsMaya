@@ -8648,6 +8648,30 @@ export const TOOL_CONTENT = {
       { q: 'Is my weight or power data sent to any server?', a: 'Never. Everything runs 100% locally in your browser with no account, no tracking, and no uploads.' }
     ]
   },
+  'christmas-card-photo-maker': {
+    tagline: 'Create custom Christmas greeting cards and photo frames in HD PNG with zero watermarks and zero sign-up.',
+    intro: 'Every December, you just want to send a warm, personal Christmas card to family and friends — without hitting a paywall or seeing a giant watermark on your own photo. Most online card makers ask you to create an account first, then lock the best frames behind a Pro subscription.\n\nThis studio runs right inside your browser using HTML5 Canvas. Pick a festive theme, upload a family photo if you like, write your own message, and download a crisp, print-ready PNG in seconds. Your photos never leave your phone or laptop.',
+    features: [
+      'Four handcrafted festive themes: Classic Red & Gold, Snowy Pine, Midnight Starlight, and Warm Cream',
+      'Three ready-to-share sizes: Portrait (1200×1500), Square (1200×1200), and Landscape (1600×900)',
+      'Optional family photo upload with clean white-border framing',
+      'Live preview for custom headline, holiday wish, signature, and falling snowflakes',
+      'Instant HD PNG download with zero watermarks and 100% local privacy'
+    ],
+    steps: [
+      'Choose a festive theme and card size (Portrait, Square, or Landscape).',
+      'Optionally upload a family or holiday photo from your device.',
+      'Type your custom headline, holiday message, and signature.',
+      'Toggle the falling snowflakes overlay if you want extra winter sparkle.',
+      'Click Download HD PNG to save your card and share it on WhatsApp, Instagram, or print.'
+    ],
+    faqs: [
+      { q: 'Are my family photos uploaded to a server?', a: 'No. Your photo is read locally in your browser via FileReader and drawn onto an HTML5 Canvas. Nothing is ever uploaded.' },
+      { q: 'Is there any watermark on the downloaded card?', a: 'None at all. You get a clean, high-resolution PNG file ready for printing or social media.' },
+      { q: 'Can I make a Christmas card without uploading a photo?', a: 'Yes! If you skip the photo upload, the card automatically centers your headline and message in a classic typographic layout.' },
+      { q: 'Which size is best for WhatsApp and Instagram?', a: 'Portrait (4:5) looks great on Instagram feeds and WhatsApp, while Square (1:1) works everywhere.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

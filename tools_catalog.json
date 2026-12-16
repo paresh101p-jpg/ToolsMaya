@@ -7186,6 +7186,27 @@
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
       "needsFix": false
+    },
+    {
+      "id": 329,
+      "slug": "christmas-card-photo-maker",
+      "name": "Christmas Card & Photo Frame Maker",
+      "category": "Image & Media",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"8.5\" cy=\"9.5\" r=\"1.5\"/><path d=\"M21 15l-5-5L5 20\"/></svg>",
+      "description": "Design custom Christmas greeting cards and photo frames with festive themes, snowflakes, and HD PNG download — 100% private in your browser.",
+      "features": [
+        "4 festive themes: Classic Red & Gold, Snowy Pine, Midnight Starlight, Warm Cream",
+        "Portrait (4:5), Square (1:1), and Landscape (16:9) HD canvas sizes",
+        "Optional family photo upload with automatic framing — never leaves your device",
+        "Custom headline, holiday message, signature, and snowflake overlay",
+        "Zero watermark HD PNG download with live progress"
+      ],
+      "searchVolume": "45K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-16",
+      "createdAt": "2026-12-16",
+      "rankDate": "2026-12-16",
+      "needsFix": false
     }
   ]
 }
