@@ -625,7 +625,10 @@ function createToolCard(tool, issueSlugs) {
       </div>
       <h3>${tool.name}</h3>
       <p>${tool.description}</p>
+      <div class="tc-views" data-slug="${tool.slug}" style="margin-top:auto;padding-top:8px;font-size:0.75rem;color:var(--text-muted,#94a3b8);font-weight:500;"></div>
     `;
+  const viewsEl = card.querySelector('.tc-views');
+  if (viewsEl && typeof loadToolViews === 'function') loadToolViews(tool.slug, viewsEl);
   if (isToolVisible(tool)) {
     card.onclick = () => openTool(tool);
   }
