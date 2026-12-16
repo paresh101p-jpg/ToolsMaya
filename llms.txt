@@ -329,10 +329,12 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Football Formation Builder & Lineup Maker](https://toolsmaya.com/?tool=football-formation-lineup-builder): Build football and soccer lineups with a visual pitch, player names, numbers, custom colors, and popular formations like 4-3-3 or 4-4-2. Export a clean PNG or copy a shareable link. 100% free and private in your browser.
 - [Streaming Bitrate Calculator for OBS (Twitch, YouTube, Kick)](https://toolsmaya.com/?tool=obs-streaming-bitrate-calculator): Find the best OBS streaming bitrate for Twitch, YouTube, Kick, or Facebook. Get recommended video/audio bitrate, BPP quality score, upload headroom check, and recording size estimate. Free, private, 100% client-side.
 - [Texas Hold'em Poker Odds Calculator](https://toolsmaya.com/?tool=texas-holdem-poker-odds-calculator): Calculate Texas Hold'em poker odds in real time. Enter your hole cards, board cards, and number of opponents to see win, tie, lose, and equity percentages with a Monte Carlo simulation. Free, private, 100% client-side.
+- [Spin the Wheel — Random Name Picker & Decision Wheel](https://toolsmaya.com/?tool=spin-the-wheel-random-picker): Spin a customizable random wheel to pick names, winners, or decisions. Add entries with weights, shuffle, remove winners, export CSV, and copy results — 100% private, no signup.
 
 ## Guides
 
 - [Debt Consolidation Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/debt-consolidation-calculator): Guide: Consolidate multiple debts into one loan. Compare minimums, avalanche, and snowball vs a consolidation loan with fees, payoff timeline, interest.
+- [Spin the Wheel — Random Name Picker & Decision Wheel Guide](https://toolsmaya.com/blog/spin-the-wheel-random-picker): Guide: Spin a customizable random wheel to pick names, winners, or decisions. Add entries with weights, shuffle, remove winners, export CSV, and copy.
 - [](https://toolsmaya.com/blog/50-30-20-budget-rule-calculator): 
 - [](https://toolsmaya.com/blog/audio-speed-pitch-changer): 
 - [](https://toolsmaya.com/blog/christmas-gift-budget-calculator): 

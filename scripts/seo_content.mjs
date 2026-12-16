@@ -2139,6 +2139,37 @@ export const TOOL_CONTENT = {
 
     ]
   },
+  'spin-the-wheel-random-picker': {
+    tagline: 'A fair random wheel for names, prizes, and quick decisions - with weights, confetti, and CSV export.',
+    intro: [
+      "Picking a winner or settling a small group decision should not take a group chat, a spreadsheet, and three ads. This wheel lets you type names or choices, give any option extra weight when the odds should not be equal, and spin. The result lands with a clear winner, a short history, and a confetti pop so everyone can see the call was made.",
+      "It runs entirely in your browser. Your list stays on your device, which matters when you are spinning student names, giveaway entries, or family choices. You can shuffle, sort, paste a whole list at once, remove a winner after each spin, and export the entries as a CSV when you need a record."
+    ],
+    features: [
+      ['Fair random spin', 'Each spin uses the browser cryptographic random source to pick a slice, then animates the wheel to that exact result.'],
+      ['Weights for uneven odds', 'Give any entry a weight from 1 to 99. A weight of 3 acts like three tickets, handy for raffle entries or priority picks.'],
+      ['Quick presets and bulk paste', 'Load ready-made sets like Yes/No, lunch, or classroom names, or paste a whole list in one go.'],
+      ['Remove winner and history', 'Drop the winning name after a spin for no-repeat draws, and keep a local list of recent winners.'],
+      ['Export and copy', 'Copy the winner to your clipboard or download all entries as a CSV file for your records.'],
+      ['Private by default', 'No account, no upload, no tracking of your list. Everything stays on this device.']
+    ],
+    steps: [
+      'Open the tool and type a name or option, then press Add (or press Enter).',
+      'Use weight to give an option more chances, or load a preset to start fast.',
+      'Press SPIN and watch the wheel pick a winner.',
+      'Copy the result, or turn on "Remove winner after each spin" for no-repeat draws.',
+      'Export your entries as CSV if you want to save the list.'
+    ],
+    faqs: [
+      ['Is the spin actually random?', 'Yes. The winner is picked with the browser\'s cryptographic random generator, not a predictable pattern. The animation simply lands on that picked slice.'],
+      ['Can I give one name a better chance?', 'Yes. Set its weight higher than 1. For example, weight 3 gives that entry three times the chance of a weight 1 entry.'],
+      ['Does my list get uploaded anywhere?', 'No. Entries, weights, and winner history stay in your browser on your device. Nothing is sent to a server.'],
+      ['Can I use it for a giveaway or classroom?', 'That is a good fit. Paste the full list, spin, and turn on "Remove winner after each spin" so the same person cannot win twice.'],
+      ['What happens after I spin a winner?', 'The winner is shown clearly and saved in the recent winners list. You can copy it, keep spinning, or remove it from the wheel.'],
+      ['Does it work on my phone?', 'Yes. The wheel, buttons, and list are sized for small screens, and it works offline after the page loads.'],
+      ['Can I save my entries?', 'Yes. Use Export CSV to download the list. Your entries also stay saved in this browser until you clear them.']
+    ]
+  },
   'random-wheel-spinner': {
     tagline: 'Random wheel spinner with presets, custom colours, shareable links and a winner history export.',
     intro: [

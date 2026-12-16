@@ -38,7 +38,8 @@ function monthName(d) {
 // Returns { months, totalInterest, totalPaid, payoffDate, perDebt: [{name, payoffMonth, interest}] }
 function simulate(debts, strategy, extraMonthly) {
   const extra = Math.max(0, Number(extraMonthly) || 0);
-  const state = debts.map((d, i) => ({
+  const safeDebts = (Array.isArray(debts) ? debts : []).filter(d => d && typeof d === 'object');
+  const state = safeDebts.map((d, i) => ({
     index: i,
     name: d.name || 'Debt #' + (i + 1),
     balance: Math.max(0, Number(d.balance) || 0),
@@ -114,10 +115,10 @@ function simulate(debts, strategy, extraMonthly) {
     });
   }
 
-  const perDebt = debts.map((d, i) => {
+  const perDebt = safeDebts.map((d, i) => {
     const s = state.find(x => x.index === i);
     return {
-      name: d.name || 'Debt #' + (i + 1),
+      name: (d && d.name) || 'Debt #' + (i + 1),
       balance: Math.max(0, Number(d.balance) || 0),
       apr: Math.max(0, Number(d.apr) || 0),
       minPayment: Math.max(0, Number(d.minPayment) || 0),
@@ -362,6 +363,7 @@ export function mount(container) {
 
         [inName, inBal, inApr, inMin].forEach(inp => {
           inp.addEventListener('input', () => {
+            if (!debts[i]) return;
             d.name = inName.value.trim() || 'Debt #' + (i + 1);
             d.balance = parseFloat(inBal.value) || 0;
             d.apr = parseFloat(inApr.value) || 0;
@@ -369,9 +371,9 @@ export function mount(container) {
             scheduleUpdate();
           });
         });
-        btnUp.addEventListener('click', () => { if (i > 0) { [debts[i - 1], debts[i]] = [debts[i], debts[i - 1]]; renderTable(); scheduleUpdate(); } });
-        btnDown.addEventListener('click', () => { if (i < debts.length - 1) { [debts[i], debts[i + 1]] = [debts[i + 1], debts[i]]; renderTable(); scheduleUpdate(); } });
-        btnDel.addEventListener('click', () => { debts.splice(i, 1); renderTable(); scheduleUpdate(); });
+        btnUp.addEventListener('click', () => { if (i > 0 && i < debts.length && debts[i] && debts[i - 1]) { [debts[i - 1], debts[i]] = [debts[i], debts[i - 1]]; renderTable(); scheduleUpdate(); } });
+        btnDown.addEventListener('click', () => { if (i >= 0 && i < debts.length - 1 && debts[i] && debts[i + 1]) { [debts[i], debts[i + 1]] = [debts[i + 1], debts[i]]; renderTable(); scheduleUpdate(); } });
+        btnDel.addEventListener('click', () => { if (i >= 0 && i < debts.length) { debts.splice(i, 1); debts = debts.filter(Boolean); renderTable(); scheduleUpdate(); } });
       });
     }
   }
@@ -390,11 +392,17 @@ export function mount(container) {
     updateTimer = setTimeout(doUpdate, 150);
   }
 
+  function cleanDebts() {
+    debts = (Array.isArray(debts) ? debts : []).filter(d => d && typeof d === 'object');
+    return debts;
+  }
+
   function doUpdate() {
+    cleanDebts();
     const g = readGlobal();
     prefs.currency = g.currency;
     prefs.extraPayment = g.extraPayment;
-    prefs.debts = debts.map(d => ({ name: d.name, balance: d.balance, apr: d.apr, minPayment: d.minPayment }));
+    prefs.debts = debts.map(d => ({ name: d.name || '', balance: Number(d.balance) || 0, apr: Number(d.apr) || 0, minPayment: Number(d.minPayment) || 0 }));
     savePrefs(prefs);
 
     // Show progress during simulation
@@ -510,15 +518,18 @@ export function mount(container) {
   extraInp.addEventListener('input', scheduleUpdate);
 
   copyBtn.addEventListener('click', () => {
+    cleanDebts();
     const g = readGlobal();
-    const url = new URL(location.origin + '/?tool=debt-payoff-strategy-calculator');
+    const base = (typeof location !== 'undefined' && location.origin) ? location.origin : 'https://toolsmaya.com';
+    const url = new URL(base + '/?tool=debt-payoff-strategy-calculator');
     url.searchParams.set('currency', g.currency);
     url.searchParams.set('extra', String(g.extraPayment));
     debts.forEach((d, i) => {
-      url.searchParams.set('d' + i + 'n', d.name || '');
-      url.searchParams.set('d' + i + 'b', String(d.balance));
-      url.searchParams.set('d' + i + 'a', String(d.apr));
-      url.searchParams.set('d' + i + 'm', String(d.minPayment));
+      if (!d) return;
+      url.searchParams.set('d' + i + 'n', (d.name || ''));
+      url.searchParams.set('d' + i + 'b', String(Number(d.balance) || 0));
+      url.searchParams.set('d' + i + 'a', String(Number(d.apr) || 0));
+      url.searchParams.set('d' + i + 'm', String(Number(d.minPayment) || 0));
     });
     const text = url.toString();
     const done = () => { copyBtn.textContent = 'Copied!'; setTimeout(() => { copyBtn.textContent = 'Copy shareable link'; }, 1500); };
@@ -534,11 +545,12 @@ export function mount(container) {
   });
 
   dlBtn.addEventListener('click', () => {
+    cleanDebts();
     const g = readGlobal();
     const snowball = simulate(debts, 'snowball', g.extraPayment);
     const avalanche = simulate(debts, 'avalanche', g.extraPayment);
     const lines = [];
-    lines.push('Debt Payoff Strategy Summary — Tools Maya');
+    lines.push('Debt Payoff Strategy Summary - Tools Maya');
     lines.push('==========================================');
     lines.push('Currency: ' + g.currency);
     lines.push('Extra monthly payment: ' + fmtMoney(g.extraPayment, g.currency));
@@ -546,7 +558,8 @@ export function mount(container) {
     lines.push('');
     lines.push('Debts entered:');
     debts.forEach((d, i) => {
-      lines.push('  ' + (i + 1) + '. ' + (d.name || 'Debt') + ' — Balance: ' + fmtMoney(d.balance, g.currency) + ' | APR: ' + d.apr.toFixed(2) + '% | Min payment: ' + fmtMoney(d.minPayment, g.currency));
+      if (!d) return;
+      lines.push('  ' + (i + 1) + '. ' + (d.name || 'Debt') + ' - Balance: ' + fmtMoney(d.balance, g.currency) + ' | APR: ' + (Number(d.apr)||0).toFixed(2) + '% | Min payment: ' + fmtMoney(d.minPayment, g.currency));
     });
     lines.push('');
     lines.push('Snowball strategy (smallest balance first):');

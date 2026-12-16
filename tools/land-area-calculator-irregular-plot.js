@@ -1,4 +1,4 @@
-// Tools Maya — Land Area Calculator (Irregular Plot & Coordinate Survey)
+// Tools Maya - Land Area Calculator (Irregular Plot & Coordinate Survey)
 // 100% client-side, no API, no signup, no ads, no eval, no innerHTML with untrusted input.
 // Calculates area of irregular plots from side lengths + angles or coordinate pairs (X,Y).
 // Supports shoelace formula, traverse closure error, compass/transit rule adjustment, multi-unit output.
@@ -6,15 +6,15 @@
 const STORAGE_KEY = 'toolsmaya-land-area-calculator';
 
 const UNITS = [
-  ['sq ft', 'ft²', 0.092903],
-  ['sq m', 'm²', 1.0],
+  ['sq ft', 'ft2', 0.092903],
+  ['sq m', 'm2', 1.0],
   ['acres', 'ac', 4046.8564224],
   ['hectares', 'ha', 10000.0],
   ['bigha', 'bigha', 2529.285264],      // approx 1 bigha (varies by region, using common standard)
-  ['kanal', 'kanal', 505.857],          // 1 kanal = 505.857 m²
-  ['marla', 'marla', 25.29285],         // 1 marla = 25.29285 m²
-  ['guntha', 'guntha', 101.171],        // 1 guntha = 101.171 m²
-  ['cents', 'cent', 40.4686]            // 1 cent = 40.4686 m²
+  ['kanal', 'kanal', 505.857],          // 1 kanal = 505.857 m2
+  ['marla', 'marla', 25.29285],         // 1 marla = 25.29285 m2
+  ['guntha', 'guntha', 101.171],        // 1 guntha = 101.171 m2
+  ['cents', 'cent', 40.4686]            // 1 cent = 40.4686 m2
 ];
 
 function toM2(value, unit) {
@@ -152,9 +152,14 @@ export function mount(container) {
   // Intro
   const intro = document.createElement('div');
   intro.style.cssText = cardStyle;
-  intro.innerHTML =
-    '<div style="font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:6px;">Land Area Calculator — Irregular Plot & Coordinate Survey</div>' +
-    '<div style="font-size:0.85rem;color:var(--muted);line-height:1.6;">Calculate area of irregular plots from side lengths + angles, or coordinate pairs (X, Y). Get area in sq ft, sq m, acres, hectares, bigha, kanal, marla and more. Includes perimeter, closure error, and coordinate adjustment. 100% client-side — no sign-up, no upload.</div>';
+  const introTitle = document.createElement('div');
+  introTitle.style.cssText = 'font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:6px;';
+  introTitle.textContent = 'Land Area Calculator - Irregular Plot & Coordinate Survey';
+  intro.appendChild(introTitle);
+  const introBody = document.createElement('div');
+  introBody.style.cssText = 'font-size:0.85rem;color:var(--muted);line-height:1.6;';
+  introBody.textContent = 'Calculate area of irregular plots from side lengths + angles, or coordinate pairs (X, Y). Get area in sq ft, sq m, acres, hectares, bigha, kanal, marla and more. Includes perimeter, closure error, and coordinate adjustment. 100% client-side - no sign-up, no upload.';
+  intro.appendChild(introBody);
   root.appendChild(intro);
 
   // Method selector
@@ -223,13 +228,13 @@ export function mount(container) {
     const angInp = document.createElement('input');
     angInp.type = 'number';
     angInp.value = ang;
-    angInp.placeholder = 'Angle (°)';
+    angInp.placeholder = 'Angle (deg)';
     angInp.step = '0.1';
     angInp.min = '0';
     angInp.style.cssText = inputStyle + 'flex:1;';
     const rem = document.createElement('button');
     rem.type = 'button';
-    rem.textContent = '✕';
+    rem.textContent = 'x';
     rem.style.cssText = btnOutline + 'flex:0 0 auto;';
     const entry = {len: lenInp, ang: angInp, row};
     rem.addEventListener('click', () => {
@@ -294,7 +299,7 @@ export function mount(container) {
     yInp.style.cssText = inputStyle + 'flex:1;';
     const rem = document.createElement('button');
     rem.type = 'button';
-    rem.textContent = '✕';
+    rem.textContent = 'x';
     rem.style.cssText = btnOutline + 'flex:0 0 auto;';
     const entry = {x: xInp, y: yInp, row};
     rem.addEventListener('click', () => {
@@ -488,7 +493,7 @@ export function mount(container) {
     if (closureErr > 0.01) {
       const warn = document.createElement('div');
       warn.style.cssText = 'margin-top:10px;padding:10px;border-radius:8px;background:#fef3c7;border:1px solid #f59e0b;color:#92400e;font-size:0.85rem;line-height:1.5;';
-      warn.textContent = '⚠ Closure error: ' + fmtLen(closureErr, unit) + '. The polygon does not perfectly close. Apply coordinate adjustment (Compass or Transit rule) to correct.';
+      warn.textContent = '! Closure error: ' + fmtLen(closureErr, unit) + '. The polygon does not perfectly close. Apply coordinate adjustment (Compass or Transit rule) to correct.';
       results.appendChild(warn);
     }
 

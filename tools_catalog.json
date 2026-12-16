@@ -7080,6 +7080,27 @@
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
       "needsFix": false
+    },
+    {
+      "id": 324,
+      "slug": "spin-the-wheel-random-picker",
+      "name": "Spin the Wheel — Random Name Picker & Decision Wheel",
+      "category": "Gaming & Fun",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 3v9l6.3 6.3'/><circle cx='12' cy='12' r='2'/><path d='M12 2v2M22 12h-2M12 22v-2M2 12h2'/></svg>",
+      "description": "Spin a customizable random wheel to pick names, winners, or decisions. Add entries with weights, shuffle, remove winners, export CSV, and copy results — 100% private, no signup.",
+      "features": [
+        "Custom wheel entries with per-item weight (1-99) for fair or boosted odds",
+        "Smooth animated spin with live 0-100% progress and winner confetti",
+        "Presets for yes/no, lunch, classroom, and giveaways plus bulk paste",
+        "Remove winner after spin, shuffle, sort A-Z, and recent winner history",
+        "Copy winner and export entries as CSV — runs fully in your browser"
+      ],
+      "searchVolume": 450000,
+      "status": "live",
+      "updatedAt": "2026-12-16",
+      "createdAt": "2026-12-16",
+      "rankDate": "2026-12-16",
+      "needsFix": false
     }
   ]
 }
