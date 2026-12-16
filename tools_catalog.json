@@ -7307,6 +7307,106 @@
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
       "needsFix": false
+    },
+    {
+      "id": 335,
+      "slug": "vision-board-goal-collage-maker",
+      "name": "Vision Board & Goal Collage Maker",
+      "category": "Image & Media",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>",
+      "description": "Create a custom 6-tile Vision Board and Goal Collage in HD PNG with pastel, midnight gold, or ocean themes — 100% free and private.",
+      "features": [
+        "6 customizable goal tiles",
+        "3 aesthetic board themes",
+        "Instant HD PNG download",
+        "100% client-side with zero sign-up"
+      ],
+      "searchVolume": "55K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-16",
+      "createdAt": "2026-12-16",
+      "rankDate": "2026-12-16",
+      "needsFix": false
+    },
+    {
+      "id": 336,
+      "slug": "52-week-money-saving-challenge-planner",
+      "name": "52-Week Money Saving Challenge Planner",
+      "category": "Personal Finance",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>",
+      "description": "Plan your 52-week money saving challenge with custom weekly deposits, 9+ global currencies, cumulative totals, and CSV export.",
+      "features": [
+        "Custom Week 1 deposit and weekly step",
+        "9+ global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD)",
+        "Full 52-week schedule & CSV download",
+        "100% private in your browser"
+      ],
+      "searchVolume": "45K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-16",
+      "createdAt": "2026-12-16",
+      "rankDate": "2026-12-16",
+      "needsFix": false
+    },
+    {
+      "id": 337,
+      "slug": "new-years-eve-drink-party-calculator",
+      "name": "New Year's Eve Drink & Ice Party Calculator",
+      "category": "General Utilities",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>",
+      "description": "Calculate exact drinks, sparkling toast bottles, mixers, and ice needed for your New Year's Eve party by guest count and duration.",
+      "features": [
+        "Estimates total drinks, toast bottles, mixers, and ice",
+        "Supports custom party duration and drink rate",
+        "Shows ice in both kg and lbs",
+        "Instant client-side calculation"
+      ],
+      "searchVolume": "28K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-16",
+      "createdAt": "2026-12-16",
+      "rankDate": "2026-12-16",
+      "needsFix": false
+    },
+    {
+      "id": 338,
+      "slug": "happy-new-year-card-wishes-maker",
+      "name": "Happy New Year Card & Wishes Image Maker",
+      "category": "Image & Media",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>",
+      "description": "Design custom Happy New Year greeting cards with editable year, personal wishes, and festive themes in HD PNG — zero watermark.",
+      "features": [
+        "Editable year for lifetime evergreen use",
+        "3 festive themes: Midnight Gold, Emerald, Ivory Rose Gold",
+        "Zero watermark HD PNG download",
+        "100% client-side"
+      ],
+      "searchVolume": "40K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-16",
+      "createdAt": "2026-12-16",
+      "rankDate": "2026-12-16",
+      "needsFix": false
+    },
+    {
+      "id": 339,
+      "slug": "life-wheel-annual-habit-audit",
+      "name": "Life Wheel & Annual Habit Audit",
+      "category": "General Utilities",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>",
+      "description": "Rate 8 core life areas from 1 to 10 on an interactive Life Wheel radar chart to audit your year and plan balanced habits.",
+      "features": [
+        "Interactive 8-area Life Wheel radar chart",
+        "Real-time overall balance score",
+        "100% private local self-reflection",
+        "Zero sign-up or ads"
+      ],
+      "searchVolume": "32K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-16",
+      "createdAt": "2026-12-16",
+      "rankDate": "2026-12-16",
+      "needsFix": false
     }
   ]
 }
