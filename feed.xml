@@ -48,6 +48,17 @@
     <media:thumbnail url="https://toolsmaya.com/assets/og/tool-tax-saver-calculator.png" width="1200" height="630" />
   </item>
   <item>
+    <title>Unit Converter — 70+ Length, Weight, Temp &amp; Engineering</title>
+    <link>https://toolsmaya.com/blog/unit-converter</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/unit-converter</guid>
+    <pubDate>Wed, 16 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>US Converters</category>
+    <description>Guide: Convert 70+ units across 12 categories: length, weight, temperature, volume, area, speed, data storage, time, pressure, energy, power, and angle..</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-unit-converter.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-unit-converter.png" width="1200" height="630" />
+  </item>
+  <item>
     <title></title>
     <link>https://toolsmaya.com/blog/50-30-20-budget-rule-calculator</link>
     <guid isPermaLink="true">https://toolsmaya.com/blog/50-30-20-budget-rule-calculator</guid>
@@ -3588,17 +3599,6 @@
     <description>Guide: Type text and listen in the browser's built-in voice — voice select, rate, pitch and volume with play / pause / stop — 100% client-side, no server.</description>
     <media:content url="https://toolsmaya.com/assets/og/tool-text-to-speech.png" medium="image" type="image/png" width="1200" height="630" />
     <media:thumbnail url="https://toolsmaya.com/assets/og/tool-text-to-speech.png" width="1200" height="630" />
-  </item>
-  <item>
-    <title>Unit Converter Guide: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://toolsmaya.com/blog/unit-converter</link>
-    <guid isPermaLink="true">https://toolsmaya.com/blog/unit-converter</guid>
-    <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
-    <dc:creator>Tools Maya</dc:creator>
-    <category>General Utilities</category>
-    <description>Guide: Instant categorized unit conversion — length, weight, temperature, speed, area, volume, data, energy, fuel economy and pressure — 100% client-side.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-unit-converter.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-unit-converter.png" width="1200" height="630" />
   </item>
 </channel>
 </rss>

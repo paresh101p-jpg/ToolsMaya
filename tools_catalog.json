@@ -1126,18 +1126,20 @@
     {
       "id": "unit-converter",
       "slug": "unit-converter",
-      "name": "Unit Converter",
+      "name": "Unit Converter — 70+ Length, Weight, Temp & Engineering Units",
       "category": "General Utilities",
-      "description": "Instant categorized unit conversion — length, weight, temperature, speed, area, volume, data, energy, fuel economy and pressure — 100% client-side, no sign-up, no ads.",
+      "description": "Convert 70+ units across 12 categories: length, weight, temperature, volume, area, speed, data storage, time, pressure, energy, power, and angle. Instant swap, all-units table & CSV export — 100% offline.",
       "status": "live",
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-16",
       "features": [
-        "11 categories: Length, Weight, Temperature, Speed, Area, Volume, Data, Energy, Fuel Economy, Pressure.",
-        "Live bidirectional conversion as you type; swap input/output with one tap.",
-        "Metric, imperial and scientific units with clean, rounded results.",
-        "Mobile-first UI, zero ads, zero sign-up, everything runs locally."
+        "70+ units across 12 categories: Length, Weight, Temperature, Volume, Area, Speed, Data, Time, Pressure, Energy, Power & Angle",
+        "Instant bidirectional conversion with one-click Swap and custom decimal precision (Auto, 2, 4, 6, 8)",
+        "All-Units-at-a-Glance comparison table showing every unit in the category simultaneously",
+        "Copy formatted result or export the full conversion table as CSV",
+        "100% client-side and offline-ready with zero ads or sign-up"
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' y1='2' x2='12' y2='22'/><line x1='2' y1='12' x2='22' y2='12'/><path d='M17 21h-2.43a.18.18 0 0 1-.165-.108l-1.6-4.7a.18.18 0 0 1 .03-.22l2.23-1.12a.18.18 0 0 1 .225.03l.84 2.53a.18.18 0 0 0 .165.108H17a.18.18 0 0 1 0 .36M6 9l1.88 5.63a.18.18 0 0 0 .165.108h4.91a.18.18 0 0 0 .165-.108l1.88-5.63a.18.18 0 0 1 .225-.03h1.82a.18.18 0 0 1 .165.108l-1.6 4.7a.18.18 0 0 0 .03.22l2.23 1.12a.18.18 0 0 1 .225-.03z'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' y1='2' x2='12' y2='22'/><line x1='2' y1='12' x2='22' y2='12'/><path d='M17 21h-2.43a.18.18 0 0 1-.165-.108l-1.6-4.7a.18.18 0 0 1 .03-.22l2.23-1.12a.18.18 0 0 1 .225.03l.84 2.53a.18.18 0 0 0 .165.108H17a.18.18 0 0 1 0 .36M6 9l1.88 5.63a.18.18 0 0 0 .165.108h4.91a.18.18 0 0 0 .165-.108l1.88-5.63a.18.18 0 0 1 .225-.03h1.82a.18.18 0 0 1 .165.108l-1.6 4.7a.18.18 0 0 0 .03.22l2.23 1.12a.18.18 0 0 1 .225-.03z'/></svg>",
+      "searchVolume": 165000
     },
     {
       "id": "random-number-generator",

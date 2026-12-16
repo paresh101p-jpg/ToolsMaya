@@ -331,12 +331,14 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Texas Hold'em Poker Odds Calculator](https://toolsmaya.com/?tool=texas-holdem-poker-odds-calculator): Calculate Texas Hold'em poker odds in real time. Enter your hole cards, board cards, and number of opponents to see win, tie, lose, and equity percentages with a Monte Carlo simulation. Free, private, 100% client-side.
 - [Spin the Wheel — Random Name Picker & Decision Wheel](https://toolsmaya.com/?tool=spin-the-wheel-random-picker): Spin a customizable random wheel to pick names, winners, or decisions. Add entries with weights, shuffle, remove winners, export CSV, and copy results — 100% private, no signup.
 - [Tax Saver Calculator — Income Tax Deductions & Savings Planner](https://toolsmaya.com/?tool=tax-saver-calculator): Calculate income tax deductions, compare Old vs New tax regimes (India 80C/80D/NPS) or US IRS Standard vs Itemized deductions, find unused tax-saving gaps, and export CSV — 100% private.
+- [Unit Converter — 70+ Length, Weight, Temp & Engineering Units](https://toolsmaya.com/?tool=unit-converter): Convert 70+ units across 12 categories: length, weight, temperature, volume, area, speed, data storage, time, pressure, energy, power, and angle. Instant swap, all-units table & CSV export — 100% offline.
 
 ## Guides
 
 - [Debt Consolidation Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/debt-consolidation-calculator): Guide: Consolidate multiple debts into one loan. Compare minimums, avalanche, and snowball vs a consolidation loan with fees, payoff timeline, interest.
 - [Spin the Wheel — Random Name Picker & Decision Wheel Guide](https://toolsmaya.com/blog/spin-the-wheel-random-picker): Guide: Spin a customizable random wheel to pick names, winners, or decisions. Add entries with weights, shuffle, remove winners, export CSV, and copy.
 - [Tax Saver Calculator — Income Tax Deductions & Savings](https://toolsmaya.com/blog/tax-saver-calculator): Guide: Calculate income tax deductions, compare Old vs New tax regimes (India 80C/80D/NPS) or US IRS Standard vs Itemized deductions, find unused tax-saving.
+- [Unit Converter — 70+ Length, Weight, Temp & Engineering](https://toolsmaya.com/blog/unit-converter): Guide: Convert 70+ units across 12 categories: length, weight, temperature, volume, area, speed, data storage, time, pressure, energy, power, and angle..
 - [](https://toolsmaya.com/blog/50-30-20-budget-rule-calculator): 
 - [](https://toolsmaya.com/blog/audio-speed-pitch-changer): 
 - [](https://toolsmaya.com/blog/christmas-gift-budget-calculator): 
@@ -659,7 +661,6 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Paycheck & Take-Home Pay Calculator Guide | Tools Maya](https://toolsmaya.com/blog/paycheck-calculator): Guide: Estimate take-home pay in the US, UK, Australia and India. See federal, state and payroll taxes, 401(k), FICA and net pay per paycheck — free.
 - [Random Number Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/random-number-generator): Guide: Generate random numbers with custom range, step, count, unique-only mode and optional seed — 100% client-side, no sign-up, no ads. Free, private and.
 - [Text to Speech Guide: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/text-to-speech): Guide: Type text and listen in the browser's built-in voice — voice select, rate, pitch and volume with play / pause / stop — 100% client-side, no server.
-- [Unit Converter Guide: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/unit-converter): Guide: Instant categorized unit conversion — length, weight, temperature, speed, area, volume, data, energy, fuel economy and pressure — 100% client-side.
 
 ## Site
 

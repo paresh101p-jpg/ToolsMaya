@@ -1,320 +1,451 @@
 /*
- * Unit Converter — 100% client-side.
- * Instant, categorized unit conversion (length, weight, temperature, speed,
- * area, volume, data, energy, fuel economy, pressure). No uploads, no sign-up,
- * everything runs locally on the device.
+ * Unit Converter — 70+ Units across 12 Categories
+ * 100% client-side, offline-ready, no ads, no sign-up.
  */
 
-const inputStyle = 'width:100%;padding:12px;margin-top:8px;border:1px solid var(--border-outer);border-radius:10px;background:var(--bg);color:var(--text);font-size:1rem;box-sizing:border-box;font-family:inherit;';
-const selectStyle = 'width:100%;padding:10px;margin-top:8px;border:1px solid var(--border-outer);border-radius:10px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;font-family:inherit;';
-const smallBtn = 'padding:9px 16px;border-radius:10px;border:1px solid var(--border-outer);background:var(--bg);color:var(--text);font-size:0.85rem;font-weight:700;cursor:pointer;';
-const swapBtn = 'width:44px;height:44px;border-radius:12px;border:1px solid var(--border-outer);background:var(--bg);color:var(--text);font-size:1.1rem;cursor:pointer;display:grid;place-items:center;';
+const CATEGORIES = {
+  length: {
+    label: 'Length & Distance',
+    base: 'm',
+    units: {
+      m: { name: 'Meter (m)', f: 1 },
+      km: { name: 'Kilometer (km)', f: 1000 },
+      cm: { name: 'Centimeter (cm)', f: 0.01 },
+      mm: { name: 'Millimeter (mm)', f: 0.001 },
+      um: { name: 'Micrometer (µm)', f: 1e-6 },
+      nm: { name: 'Nanometer (nm)', f: 1e-9 },
+      mi: { name: 'Mile (mi)', f: 1609.344 },
+      yd: { name: 'Yard (yd)', f: 0.9144 },
+      ft: { name: 'Foot (ft)', f: 0.3048 },
+      in: { name: 'Inch (in)', f: 0.0254 },
+      nmi: { name: 'Nautical Mile (nmi)', f: 1852 },
+    },
+  },
+  weight: {
+    label: 'Weight & Mass',
+    base: 'kg',
+    units: {
+      kg: { name: 'Kilogram (kg)', f: 1 },
+      g: { name: 'Gram (g)', f: 0.001 },
+      mg: { name: 'Milligram (mg)', f: 1e-6 },
+      ug: { name: 'Microgram (µg)', f: 1e-9 },
+      t: { name: 'Metric Tonne (t)', f: 1000 },
+      lb: { name: 'Pound (lb)', f: 0.45359237 },
+      oz: { name: 'Ounce (oz)', f: 0.028349523125 },
+      st: { name: 'Stone (st)', f: 6.35029318 },
+    },
+  },
+  temperature: {
+    label: 'Temperature',
+    special: true,
+    units: {
+      c: { name: 'Celsius (°C)' },
+      f: { name: 'Fahrenheit (°F)' },
+      k: { name: 'Kelvin (K)' },
+      r: { name: 'Rankine (°R)' },
+    },
+  },
+  volume: {
+    label: 'Volume & Capacity',
+    base: 'l',
+    units: {
+      l: { name: 'Liter (L)', f: 1 },
+      ml: { name: 'Milliliter (mL)', f: 0.001 },
+      m3: { name: 'Cubic Meter (m³)', f: 1000 },
+      cm3: { name: 'Cubic Centimeter (cm³)', f: 0.001 },
+      gal: { name: 'US Gallon (gal)', f: 3.785411784 },
+      qt: { name: 'US Quart (qt)', f: 0.946352946 },
+      pt: { name: 'US Pint (pt)', f: 0.473176473 },
+      cup: { name: 'US Cup', f: 0.2365882365 },
+      floz: { name: 'US Fluid Ounce (fl oz)', f: 0.0295735295625 },
+      tbsp: { name: 'Tablespoon (tbsp)', f: 0.01478676478125 },
+      tsp: { name: 'Teaspoon (tsp)', f: 0.00492892159375 },
+    },
+  },
+  area: {
+    label: 'Area',
+    base: 'm2',
+    units: {
+      m2: { name: 'Square Meter (m²)', f: 1 },
+      km2: { name: 'Square Kilometer (km²)', f: 1e6 },
+      cm2: { name: 'Square Centimeter (cm²)', f: 1e-4 },
+      mm2: { name: 'Square Millimeter (mm²)', f: 1e-6 },
+      ha: { name: 'Hectare (ha)', f: 10000 },
+      acre: { name: 'Acre', f: 4046.8564224 },
+      ft2: { name: 'Square Foot (ft²)', f: 0.09290304 },
+      in2: { name: 'Square Inch (in²)', f: 0.00064516 },
+      yd2: { name: 'Square Yard (yd²)', f: 0.83612736 },
+      mi2: { name: 'Square Mile (mi²)', f: 2589988.110336 },
+    },
+  },
+  speed: {
+    label: 'Speed & Velocity',
+    base: 'ms',
+    units: {
+      ms: { name: 'Meter/sec (m/s)', f: 1 },
+      kmh: { name: 'Kilometer/hour (km/h)', f: 1 / 3.6 },
+      mph: { name: 'Mile/hour (mph)', f: 0.44704 },
+      knot: { name: 'Knot (kn)', f: 0.5144444444 },
+      fts: { name: 'Foot/sec (ft/s)', f: 0.3048 },
+      mach: { name: 'Mach (at sea level)', f: 340.29 },
+    },
+  },
+  data: {
+    label: 'Data & Digital Storage',
+    base: 'b',
+    units: {
+      bit: { name: 'Bit (b)', f: 0.125 },
+      b: { name: 'Byte (B)', f: 1 },
+      kb: { name: 'Kilobyte (KB, 1000)', f: 1e3 },
+      mb: { name: 'Megabyte (MB, 1000²)', f: 1e6 },
+      gb: { name: 'Gigabyte (GB, 1000³)', f: 1e9 },
+      tb: { name: 'Terabyte (TB, 1000⁴)', f: 1e12 },
+      pb: { name: 'Petabyte (PB, 1000⁵)', f: 1e15 },
+      kib: { name: 'Kibibyte (KiB, 1024)', f: 1024 },
+      mib: { name: 'Mebibyte (MiB, 1024²)', f: 1048576 },
+      gib: { name: 'Gibibyte (GiB, 1024³)', f: 1073741824 },
+    },
+  },
+  time: {
+    label: 'Time',
+    base: 's',
+    units: {
+      s: { name: 'Second (s)', f: 1 },
+      ms: { name: 'Millisecond (ms)', f: 0.001 },
+      us: { name: 'Microsecond (µs)', f: 1e-6 },
+      min: { name: 'Minute (min)', f: 60 },
+      h: { name: 'Hour (h)', f: 3600 },
+      d: { name: 'Day (d)', f: 86400 },
+      wk: { name: 'Week (wk)', f: 604800 },
+      mo: { name: 'Month (avg 30.44d)', f: 2629746 },
+      yr: { name: 'Year (365.25d)', f: 31557600 },
+    },
+  },
+  pressure: {
+    label: 'Pressure',
+    base: 'pa',
+    units: {
+      pa: { name: 'Pascal (Pa)', f: 1 },
+      kpa: { name: 'Kilopascal (kPa)', f: 1000 },
+      mpa: { name: 'Megapascal (MPa)', f: 1e6 },
+      bar: { name: 'Bar', f: 100000 },
+      mbar: { name: 'Millibar (mbar)', f: 100 },
+      psi: { name: 'PSI (lb/in²)', f: 6894.757293168 },
+      atm: { name: 'Atmosphere (atm)', f: 101325 },
+      torr: { name: 'Torr (mmHg)', f: 133.322368421 },
+    },
+  },
+  energy: {
+    label: 'Energy',
+    base: 'j',
+    units: {
+      j: { name: 'Joule (J)', f: 1 },
+      kj: { name: 'Kilojoule (kJ)', f: 1000 },
+      mj: { name: 'Megajoule (MJ)', f: 1e6 },
+      cal: { name: 'Calorie (cal)', f: 4.184 },
+      kcal: { name: 'Kilocalorie (kcal)', f: 4184 },
+      wh: { name: 'Watt-hour (Wh)', f: 3600 },
+      kwh: { name: 'Kilowatt-hour (kWh)', f: 3600000 },
+      btu: { name: 'BTU', f: 1055.05585262 },
+    },
+  },
+  power: {
+    label: 'Power',
+    base: 'w',
+    units: {
+      w: { name: 'Watt (W)', f: 1 },
+      kw: { name: 'Kilowatt (kW)', f: 1000 },
+      mw: { name: 'Megawatt (MW)', f: 1e6 },
+      hp: { name: 'Horsepower (hp)', f: 745.699871582 },
+      btuh: { name: 'BTU/hour', f: 0.29307107 },
+    },
+  },
+  angle: {
+    label: 'Angle',
+    base: 'deg',
+    units: {
+      deg: { name: 'Degree (°)', f: 1 },
+      rad: { name: 'Radian (rad)', f: 180 / Math.PI },
+      grad: { name: 'Gradian (grad)', f: 0.9 },
+      arcmin: { name: 'Arcminute (′)', f: 1 / 60 },
+      arcsec: { name: 'Arcsecond (″)', f: 1 / 3600 },
+      turn: { name: 'Turn / Revolution', f: 360 },
+    },
+  },
+};
 
-function factorUnit(f) {
-  return { toBase: (x) => x * f, fromBase: (x) => x / f };
+function convertTemp(val, from, to) {
+  let c;
+  if (from === 'c') c = val;
+  else if (from === 'f') c = (val - 32) * (5 / 9);
+  else if (from === 'k') c = val - 273.15;
+  else if (from === 'r') c = (val - 491.67) * (5 / 9);
+  else c = val;
+
+  if (to === 'c') return c;
+  if (to === 'f') return c * (9 / 5) + 32;
+  if (to === 'k') return c + 273.15;
+  if (to === 'r') return (c + 273.15) * (9 / 5);
+  return c;
 }
 
-const TEMP = {
-  toBase: { c: (x) => x, f: (x) => (x - 32) * 5 / 9, k: (x) => x - 273.15 },
-  fromBase: { c: (x) => x, f: (x) => x * 9 / 5 + 32, k: (x) => x + 273.15 }
-};
+function convertValue(catKey, val, from, to) {
+  const cat = CATEGORIES[catKey];
+  if (!cat || !Number.isFinite(val)) return 0;
+  if (cat.special) return convertTemp(val, from, to);
+  const fromF = cat.units[from]?.f ?? 1;
+  const toF = cat.units[to]?.f ?? 1;
+  return (val * fromF) / toF;
+}
 
-const FUEL = {
-  toBase: { 'km/l': (x) => x, 'l/100km': (x) => x === 0 ? 0 : 100 / x, 'mpg-us': (x) => x * 0.425144, 'mpg-uk': (x) => x * 0.354006 },
-  fromBase: { 'km/l': (x) => x, 'l/100km': (x) => x === 0 ? 0 : 100 / x, 'mpg-us': (x) => x / 0.425144, 'mpg-uk': (x) => x / 0.354006 }
-};
-
-const CATEGORIES = [
-  {
-    key: 'length',
-    label: 'Length',
-    base: 'Meter',
-    units: [
-      ['millimeter', 'millimeter', 'Millimeter', 'mm', factorUnit(0.001)],
-      ['centimeter', 'centimeter', 'Centimeter', 'cm', factorUnit(0.01)],
-      ['meter', 'meter', 'Meter', 'm', factorUnit(1)],
-      ['kilometer', 'kilometer', 'Kilometer', 'km', factorUnit(1000)],
-      ['inch', 'inch', 'Inch', 'in', factorUnit(0.0254)],
-      ['foot', 'foot', 'Foot', 'ft', factorUnit(0.3048)],
-      ['yard', 'yard', 'Yard', 'yd', factorUnit(0.9144)],
-      ['mile', 'mile', 'Mile', 'mi', factorUnit(1609.34)],
-      ['nauticalmile', 'nauticalmile', 'Nautical Mile', 'nmi', factorUnit(1852)]
-    ]
-  },
-  {
-    key: 'weight',
-    label: 'Weight',
-    base: 'Kilogram',
-    units: [
-      ['milligram', 'milligram', 'Milligram', 'mg', factorUnit(0.000001)],
-      ['gram', 'gram', 'Gram', 'g', factorUnit(0.001)],
-      ['kilogram', 'kilogram', 'Kilogram', 'kg', factorUnit(1)],
-      ['metricton', 'metricton', 'Metric Ton', 't', factorUnit(1000)],
-      ['ounce', 'ounce', 'Ounce', 'oz', factorUnit(0.0283495)],
-      ['pound', 'pound', 'Pound', 'lb', factorUnit(0.453592)],
-      ['stone', 'stone', 'Stone', 'st', factorUnit(6.35029)],
-      ['uston', 'uston', 'US Ton', 'ton', factorUnit(907.185)],
-      ['imperialton', 'imperialton', 'Imperial Ton', 'lton', factorUnit(1016.05)]
-    ]
-  },
-  {
-    key: 'temperature',
-    label: 'Temperature',
-    base: 'Celsius',
-    units: [
-      ['celsius', 'celsius', 'Celsius', '°C', TEMP],
-      ['fahrenheit', 'fahrenheit', 'Fahrenheit', '°F', TEMP],
-      ['kelvin', 'kelvin', 'Kelvin', 'K', TEMP]
-    ]
-  },
-  {
-    key: 'speed',
-    label: 'Speed',
-    base: 'm/s',
-    units: [
-      ['mps', 'mps', 'Meter/Second', 'm/s', factorUnit(1)],
-      ['kmph', 'kmph', 'Kilometer/Hour', 'km/h', factorUnit(1 / 3.6)],
-      ['mph', 'mph', 'Mile/Hour', 'mph', factorUnit(0.44704)],
-      ['knot', 'knot', 'Knot', 'kn', factorUnit(0.514444)],
-      ['fps', 'fps', 'Foot/Second', 'ft/s', factorUnit(0.3048)]
-    ]
-  },
-  {
-    key: 'area',
-    label: 'Area',
-    base: 'm²',
-    units: [
-      ['sqmm', 'sqmm', 'Square Millimeter', 'mm²', factorUnit(1e-6)],
-      ['sqcm', 'sqcm', 'Square Centimeter', 'cm²', factorUnit(1e-4)],
-      ['sqm', 'sqm', 'Square Meter', 'm²', factorUnit(1)],
-      ['sqkm', 'sqkm', 'Square Kilometer', 'km²', factorUnit(1e6)],
-      ['hectare', 'hectare', 'Hectare', 'ha', factorUnit(10000)],
-      ['acre', 'acre', 'Acre', 'acre', factorUnit(4046.86)],
-      ['sqin', 'sqin', 'Square Inch', 'in²', factorUnit(0.00064516)],
-      ['sqft', 'sqft', 'Square Foot', 'ft²', factorUnit(0.092903)],
-      ['sqyd', 'sqyd', 'Square Yard', 'yd²', factorUnit(0.836127)],
-      ['sqmi', 'sqmi', 'Square Mile', 'mi²', factorUnit(2.59e6)]
-    ]
-  },
-  {
-    key: 'volume',
-    label: 'Volume',
-    base: 'Liter',
-    units: [
-      ['milliliter', 'milliliter', 'Milliliter', 'ml', factorUnit(0.001)],
-      ['liter', 'liter', 'Liter', 'l', factorUnit(1)],
-      ['cubicmeter', 'cubicmeter', 'Cubic Meter', 'm³', factorUnit(1000)],
-      ['cubicinch', 'cubicinch', 'Cubic Inch', 'in³', factorUnit(0.0163871)],
-      ['cubicfoot', 'cubicfoot', 'Cubic Foot', 'ft³', factorUnit(28.3168)],
-      ['usgallon', 'usgallon', 'US Gallon', 'gal', factorUnit(3.78541)],
-      ['ukgallon', 'ukgallon', 'UK Gallon', 'gal', factorUnit(4.54609)],
-      ['uspint', 'uspint', 'US Pint', 'pt', factorUnit(0.473176)],
-      ['uscup', 'uscup', 'US Cup', 'cup', factorUnit(0.236588)],
-      ['usfloz', 'usfloz', 'US Fluid Ounce', 'fl oz', factorUnit(0.0295735)]
-    ]
-  },
-  {
-    key: 'data',
-    label: 'Data',
-    base: 'Byte',
-    units: [
-      ['bit', 'bit', 'Bit', 'bit', factorUnit(0.125)],
-      ['byte', 'byte', 'Byte', 'B', factorUnit(1)],
-      ['kilobyte', 'kilobyte', 'Kilobyte', 'kB', factorUnit(1000)],
-      ['megabyte', 'megabyte', 'Megabyte', 'MB', factorUnit(1e6)],
-      ['gigabyte', 'gigabyte', 'Gigabyte', 'GB', factorUnit(1e9)],
-      ['terabyte', 'terabyte', 'Terabyte', 'TB', factorUnit(1e12)],
-      ['kibibyte', 'kibibyte', 'Kibibyte', 'KiB', factorUnit(1024)],
-      ['mebibyte', 'mebibyte', 'Mebibyte', 'MiB', factorUnit(1024 ** 2)],
-      ['gibibyte', 'gibibyte', 'Gibibyte', 'GiB', factorUnit(1024 ** 3)],
-      ['tebibyte', 'tebibyte', 'Tebibyte', 'TiB', factorUnit(1024 ** 4)]
-    ]
-  },
-  {
-    key: 'energy',
-    label: 'Energy',
-    base: 'Joule',
-    units: [
-      ['joule', 'joule', 'Joule', 'J', factorUnit(1)],
-      ['kilojoule', 'kilojoule', 'Kilojoule', 'kJ', factorUnit(1000)],
-      ['calorie', 'calorie', 'Calorie', 'cal', factorUnit(4.184)],
-      ['kilocalorie', 'kilocalorie', 'Kilocalorie', 'kcal', factorUnit(4184)],
-      ['watthour', 'watthour', 'Watt Hour', 'Wh', factorUnit(3600)],
-      ['kilowatthour', 'kilowatthour', 'Kilowatt Hour', 'kWh', factorUnit(3.6e6)],
-      ['BTU', 'btu', 'BTU', 'BTU', factorUnit(1055.06)],
-      ['electronvolt', 'electronvolt', 'Electronvolt', 'eV', factorUnit(1.602e-19)]
-    ]
-  },
-  {
-    key: 'fuel',
-    label: 'Fuel Economy',
-    base: 'km/l',
-    units: [
-      ['kml', 'kml', 'Kilometer/Liter', 'km/l', FUEL],
-      ['l100km', 'l100km', 'Liter/100km', 'l/100km', FUEL],
-      ['mpgus', 'mpgus', 'MPG (US)', 'mpg', FUEL],
-      ['mpguk', 'mpguk', 'MPG (UK)', 'mpg', FUEL]
-    ]
-  },
-  {
-    key: 'pressure',
-    label: 'Pressure',
-    base: 'Pascal',
-    units: [
-      ['pascal', 'pascal', 'Pascal', 'Pa', factorUnit(1)],
-      ['kilopascal', 'kilopascal', 'Kilopascal', 'kPa', factorUnit(1000)],
-      ['bar', 'bar', 'Bar', 'bar', factorUnit(100000)],
-      ['psi', 'psi', 'PSI', 'psi', factorUnit(6894.76)],
-      ['atm', 'atm', 'Atmosphere', 'atm', factorUnit(101325)],
-      ['mmhg', 'mmhg', 'mmHg', 'mmHg', factorUnit(133.322)]
-    ]
+function formatNum(n, precision) {
+  if (!Number.isFinite(n)) return '0';
+  if (precision !== 'auto') {
+    const p = Number(precision);
+    return Number(n.toFixed(p)).toString();
   }
-];
-
-function formatNum(x) {
-  if (!isFinite(x)) return '∞';
-  if (x === 0) return '0';
-  const abs = Math.abs(x);
-  let s;
-  if (abs < 0.0001 || abs >= 1e9) s = x.toExponential(4);
-  else s = x.toFixed(6).replace(/\.?0+$/, '');
-  if (s === '' || s === '-0') s = '0';
-  return s;
+  if (Math.abs(n) !== 0 && (Math.abs(n) < 1e-5 || Math.abs(n) >= 1e9)) {
+    return n.toExponential(6);
+  }
+  return Number(n.toPrecision(8)).toString();
 }
 
 export function mount(container) {
-  container.innerHTML = `
-    <div style="display:grid;gap:14px;width:100%;min-width:0;">
-      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-          <strong style="font-size:0.9rem;">Converter category</strong>
-          <select id="uc-category" style="${selectStyle}max-width:220px;"></select>
-        </div>
-        <div style="display:flex;gap:12px;align-items:center;">
-          <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
-            <label style="font-size:0.8rem;opacity:0.8;">Value (from)</label>
-            <input type="number" id="uc-from" step="any" placeholder="0" style="${inputStyle}"/>
-            <select id="uc-from-unit" style="${selectStyle}"></select>
-          </div>
-          <button type="button" id="uc-swap" title="Swap" style="${swapBtn}">⇄</button>
-          <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
-            <label style="font-size:0.8rem;opacity:0.8;">Result (to)</label>
-            <input type="number" id="uc-to" step="any" placeholder="0" readonly style="${inputStyle}"/>
-            <select id="uc-to-unit" style="${selectStyle}"></select>
-          </div>
-        </div>
-        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-          <button type="button" id="uc-copy" style="${smallBtn}">Copy result</button>
-          <button type="button" id="uc-clear" style="${smallBtn}">Clear</button>
-        </div>
-        <div id="uc-base-note" style="margin-top:10px;font-size:0.78rem;color:var(--muted);"></div>
-      </section>
-    </div>
+  container.textContent = '';
+
+  const styleEl = document.createElement('style');
+  styleEl.textContent = `
+    .uc-wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .uc-card { background: var(--surface); border: 1px solid var(--border-outer); border-radius: 14px; padding: 18px; }
+    .uc-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .uc-tab { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border-outer); background: var(--bg); color: var(--text); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .uc-tab.active { background: var(--accent, #2563eb); color: #fff; border-color: transparent; }
+    .uc-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: end; }
+    @media (max-width: 680px) { .uc-row { grid-template-columns: 1fr; } }
+    .uc-label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    .uc-input, .uc-select { width: 100%; padding: 10px 12px; border: 1px solid var(--border-outer); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 0.95rem; box-sizing: border-box; }
+    .uc-btn { padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-outer); background: var(--surface); color: var(--text); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+    .uc-btn-primary { background: var(--accent, #2563eb); color: #fff; border-color: transparent; }
+    .uc-table-wrap { overflow-x: auto; }
+    .uc-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .uc-table th, .uc-table td { padding: 9px 8px; border-bottom: 1px solid var(--border-outer); text-align: left; }
   `;
+  container.appendChild(styleEl);
 
-  const $ = (id) => container.querySelector('#' + id);
-  let updating = false;
-  let current = null;
+  const wrap = document.createElement('div');
+  wrap.className = 'uc-wrap';
+  container.appendChild(wrap);
 
-  function unitOptions(units, selected) {
-    return units.map((u) => `<option value="${u[1]}">${u[2]} (${u[3]})</option>`).join('');
-  }
+  // Category Tabs Card
+  const tabCard = document.createElement('div');
+  tabCard.className = 'uc-card';
+  const tabsDiv = document.createElement('div');
+  tabsDiv.className = 'uc-tabs';
+  tabCard.appendChild(tabsDiv);
+  wrap.appendChild(tabCard);
 
-  function loadCategory(key) {
-    const cat = CATEGORIES.find((c) => c.key === key) || CATEGORIES[0];
-    current = cat;
-    $('uc-base-note').textContent = `Base unit: ${cat.base}`;
-    const fromOpts = unitOptions(cat.units, $('uc-from-unit').value);
-    const toOpts = unitOptions(cat.units, $('uc-to-unit').value);
-    $('uc-from-unit').innerHTML = fromOpts;
-    $('uc-to-unit').innerHTML = toOpts;
-    // preserve selection if still valid, else default
-    const fromValid = cat.units.some((u) => u[1] === $('uc-from-unit').value);
-    const toValid = cat.units.some((u) => u[1] === $('uc-to-unit').value);
-    if (!fromValid) $('uc-from-unit').value = cat.units[0][1];
-    if (!toValid) $('uc-to-unit').value = cat.units[cat.units.length - 1][1];
-    convert();
-  }
+  // Converter Card
+  const convCard = document.createElement('div');
+  convCard.className = 'uc-card';
+  wrap.appendChild(convCard);
 
-  function convert() {
-    if (updating || !current) return;
-    const raw = $('uc-from').value === '' ? '' : $('uc-from').value;
-    if (raw === '') { $('uc-to').value = ''; return; }
-    const v = parseFloat(raw);
-    if (!isFinite(v)) { $('uc-to').value = ''; return; }
+  const row = document.createElement('div');
+  row.className = 'uc-row';
+  convCard.appendChild(row);
 
-    const fromUnit = current.units.find((u) => u[1] === $('uc-from-unit').value);
-    const toUnit = current.units.find((u) => u[1] === $('uc-to-unit').value);
-    if (!fromUnit || !toUnit) return;
+  // From Box
+  const fromBox = document.createElement('div');
+  const fromLbl = document.createElement('label');
+  fromLbl.className = 'uc-label';
+  fromLbl.textContent = 'From';
+  const fromSel = document.createElement('select');
+  fromSel.className = 'uc-select';
+  fromSel.style.marginBottom = '8px';
+  const fromInp = document.createElement('input');
+  fromInp.type = 'number';
+  fromInp.step = 'any';
+  fromInp.value = '1';
+  fromInp.className = 'uc-input';
+  fromBox.append(fromLbl, fromSel, fromInp);
 
-    const fromOps = fromUnit[4];
-    const toOps = toUnit[4];
-    let base;
-    if (fromOps === TEMP) base = TEMP.toBase[fromUnit[1]](v);
-    else if (fromOps === FUEL) base = FUEL.toBase[fromUnit[1]](v);
-    else base = fromOps.toBase(v);
+  // Swap Button
+  const swapBtn = document.createElement('button');
+  swapBtn.className = 'uc-btn';
+  swapBtn.textContent = '⇄ Swap';
+  swapBtn.style.height = '42px';
 
-    let result;
-    if (toOps === TEMP) result = TEMP.fromBase[toUnit[1]](base);
-    else if (toOps === FUEL) result = FUEL.fromBase[toUnit[1]](base);
-    else result = toOps.fromBase(base);
+  // To Box
+  const toBox = document.createElement('div');
+  const toLbl = document.createElement('label');
+  toLbl.className = 'uc-label';
+  toLbl.textContent = 'To';
+  const toSel = document.createElement('select');
+  toSel.className = 'uc-select';
+  toSel.style.marginBottom = '8px';
+  const toInp = document.createElement('input');
+  toInp.type = 'text';
+  toInp.readOnly = true;
+  toInp.className = 'uc-input';
+  toInp.style.fontWeight = '700';
+  toBox.append(toLbl, toSel, toInp);
 
-    updating = true;
-    $('uc-to').value = formatNum(result);
-    updating = false;
-  }
+  row.append(fromBox, swapBtn, toBox);
 
-  // populate category select
-  $('uc-category').innerHTML = CATEGORIES.map((c) => `<option value="${c.key}">${c.label}</option>`).join('');
-  $('uc-category').value = CATEGORIES[0].key;
-
-  $('uc-category').addEventListener('change', (e) => loadCategory(e.target.value));
-  $('uc-from').addEventListener('input', convert);
-  $('uc-from-unit').addEventListener('change', convert);
-  $('uc-to-unit').addEventListener('change', convert);
-  $('uc-to').addEventListener('input', () => {
-    if (updating) return;
-    const raw = $('uc-to').value === '' ? '' : $('uc-to').value;
-    if (raw === '') { $('uc-from').value = ''; return; }
-    const v = parseFloat(raw);
-    if (!isFinite(v)) { $('uc-from').value = ''; return; }
-    const fromUnit = current.units.find((u) => u[1] === $('uc-from-unit').value);
-    const toUnit = current.units.find((u) => u[1] === $('uc-to-unit').value);
-    const toOps = toUnit[4];
-    let base;
-    if (toOps === TEMP) base = TEMP.toBase[toUnit[1]](v);
-    else if (toOps === FUEL) base = FUEL.toBase[toUnit[1]](v);
-    else base = toOps.toBase(v);
-    const fromOps = fromUnit[4];
-    let result;
-    if (fromOps === TEMP) result = TEMP.fromBase[fromUnit[1]](base);
-    else if (fromOps === FUEL) result = FUEL.fromBase[fromUnit[1]](base);
-    else result = fromOps.fromBase(base);
-    updating = true;
-    $('uc-from').value = formatNum(result);
-    updating = false;
+  // Controls Bar
+  const ctrlBar = document.createElement('div');
+  ctrlBar.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px;';
+  const leftCtrl = document.createElement('div');
+  leftCtrl.style.cssText = 'display:flex;align-items:center;gap:8px;';
+  const precLbl = document.createElement('span');
+  precLbl.style.fontSize = '0.84rem';
+  precLbl.textContent = 'Precision:';
+  const precSel = document.createElement('select');
+  precSel.className = 'uc-select';
+  precSel.style.width = 'auto';
+  ['auto', '2', '4', '6', '8'].forEach((p) => {
+    const opt = document.createElement('option');
+    opt.value = p;
+    opt.textContent = p === 'auto' ? 'Auto' : `${p} decimals`;
+    precSel.appendChild(opt);
   });
-  $('uc-swap').addEventListener('click', () => {
-    const fv = $('uc-from').value;
-    const tv = $('uc-to').value;
-    const fu = $('uc-from-unit').value;
-    const tu = $('uc-to-unit').value;
-    $('uc-from').value = tv;
-    $('uc-to').value = fv;
-    $('uc-from-unit').value = tu;
-    $('uc-to-unit').value = fu;
-    convert();
-  });
-  $('uc-copy').addEventListener('click', () => {
-    const val = $('uc-to').value;
-    if (val === '') return;
-    navigator.clipboard.writeText(val).then(() => {
-      const old = $('uc-copy').textContent;
-      $('uc-copy').textContent = 'Copied!';
-      setTimeout(() => { $('uc-copy').textContent = old; }, 1400);
+  leftCtrl.append(precLbl, precSel);
+
+  const rightCtrl = document.createElement('div');
+  rightCtrl.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';
+  const copyBtn = document.createElement('button');
+  copyBtn.className = 'uc-btn uc-btn-primary';
+  copyBtn.textContent = 'Copy Result';
+  const csvBtn = document.createElement('button');
+  csvBtn.className = 'uc-btn';
+  csvBtn.textContent = 'Export All (CSV)';
+  rightCtrl.append(copyBtn, csvBtn);
+
+  ctrlBar.append(leftCtrl, rightCtrl);
+  convCard.appendChild(ctrlBar);
+
+  // All Units Comparison Table Card
+  const allCard = document.createElement('div');
+  allCard.className = 'uc-card';
+  const allTitle = document.createElement('div');
+  allTitle.style.cssText = 'font-weight:700;font-size:0.98rem;margin-bottom:10px;';
+  allTitle.textContent = 'All Units at a Glance';
+  const tableWrap = document.createElement('div');
+  tableWrap.className = 'uc-table-wrap';
+  allCard.append(allTitle, tableWrap);
+  wrap.appendChild(allCard);
+
+  let activeCat = 'length';
+  const tabBtns = {};
+
+  function populateUnits(catKey) {
+    activeCat = catKey;
+    Object.keys(tabBtns).forEach((k) => {
+      tabBtns[k].classList.toggle('active', k === catKey);
     });
-  });
-  $('uc-clear').addEventListener('click', () => { $('uc-from').value = ''; $('uc-to').value = ''; });
+    const units = CATEGORIES[catKey].units;
+    const keys = Object.keys(units);
+    fromSel.textContent = '';
+    toSel.textContent = '';
+    keys.forEach((k) => {
+      const o1 = document.createElement('option');
+      o1.value = k;
+      o1.textContent = units[k].name;
+      fromSel.appendChild(o1);
 
-  loadCategory(CATEGORIES[0].key);
+      const o2 = document.createElement('option');
+      o2.value = k;
+      o2.textContent = units[k].name;
+      toSel.appendChild(o2);
+    });
+    fromSel.value = keys[0];
+    toSel.value = keys[1] || keys[0];
+    updateConversion();
+  }
+
+  function updateConversion() {
+    const val = Number(fromInp.value);
+    const prec = precSel.value;
+    const out = convertValue(activeCat, val, fromSel.value, toSel.value);
+    toInp.value = formatNum(out, prec);
+
+    // Update All Units Table
+    tableWrap.textContent = '';
+    const tbl = document.createElement('table');
+    tbl.className = 'uc-table';
+    const thead = document.createElement('thead');
+    const hr = document.createElement('tr');
+    ['Unit', 'Converted Value'].forEach((h) => {
+      const th = document.createElement('th');
+      th.textContent = h;
+      hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    tbl.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+    const units = CATEGORIES[activeCat].units;
+    Object.keys(units).forEach((k) => {
+      const tr = document.createElement('tr');
+      const td1 = document.createElement('td');
+      td1.textContent = units[k].name;
+      const td2 = document.createElement('td');
+      td2.style.fontWeight = k === toSel.value ? '700' : '400';
+      td2.textContent = formatNum(convertValue(activeCat, val, fromSel.value, k), prec);
+      tr.append(td1, td2);
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody);
+    tableWrap.appendChild(tbl);
+  }
+
+  Object.keys(CATEGORIES).forEach((k) => {
+    const btn = document.createElement('button');
+    btn.className = 'uc-tab';
+    btn.textContent = CATEGORIES[k].label;
+    btn.addEventListener('click', () => populateUnits(k));
+    tabBtns[k] = btn;
+    tabsDiv.appendChild(btn);
+  });
+
+  fromInp.addEventListener('input', updateConversion);
+  fromSel.addEventListener('change', updateConversion);
+  toSel.addEventListener('change', updateConversion);
+  precSel.addEventListener('change', updateConversion);
+
+  swapBtn.addEventListener('click', () => {
+    const tmp = fromSel.value;
+    fromSel.value = toSel.value;
+    toSel.value = tmp;
+    updateConversion();
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    const text = `${fromInp.value} ${CATEGORIES[activeCat].units[fromSel.value].name} = ${toInp.value} ${CATEGORIES[activeCat].units[toSel.value].name}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => { copyBtn.textContent = 'Copy Result'; }, 1500);
+    } catch {
+      copyBtn.textContent = 'Copy failed';
+    }
+  });
+
+  csvBtn.addEventListener('click', () => {
+    const val = Number(fromInp.value);
+    const prec = precSel.value;
+    const units = CATEGORIES[activeCat].units;
+    const rows = [['Unit', 'Value']];
+    Object.keys(units).forEach((k) => {
+      rows.push([`"${units[k].name}"`, formatNum(convertValue(activeCat, val, fromSel.value, k), prec)]);
+    });
+    const blob = new Blob([rows.map((r) => r.join(',')).join('\n')], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `unit-converter-${activeCat}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  populateUnits('length');
 }

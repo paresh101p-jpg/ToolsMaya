@@ -2339,6 +2339,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tax-saver-calculator.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/unit-converter</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-unit-converter.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/debt-consolidation-calculator</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -2358,6 +2365,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tax-saver-calculator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/unit-converter</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-unit-converter.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/50-30-20-budget-rule-calculator</loc>
@@ -4612,12 +4626,5 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-text-to-speech.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/unit-converter</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-unit-converter.png</image:loc></image:image>
   </url>
 </urlset>

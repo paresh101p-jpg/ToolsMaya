@@ -8572,6 +8572,31 @@ export const TOOL_CONTENT = {
       { q: 'Should I rely on this instead of a CPA or Chartered Accountant?', a: 'Use this tool for fast, private tax planning and scenario testing. For complex filings involving capital gains, business income, or multi-state returns, always confirm with a qualified tax professional.' }
     ]
   },
+  'unit-converter': {
+    tagline: 'Convert 70+ units across 12 categories instantly — length, weight, temperature, data, and more.',
+    intro: 'Whether you are converting kilometers to miles for a road trip, Celsius to Fahrenheit in the kitchen, or gigabytes to mebibytes for a server spec, switching between five different converter tabs wastes time. This all-in-one Unit Converter puts 70+ everyday and engineering units across 12 categories in one clean, ad-free workspace.\n\nType any number and see both the direct conversion and an "All Units at a Glance" table updating live. Everything runs 100% locally in your browser—even offline—with one-click unit swapping, adjustable decimal precision, clipboard copy, and CSV export.',
+    features: [
+      '70+ units across 12 categories: Length, Weight, Temperature, Volume, Area, Speed, Data, Time, Pressure, Energy, Power & Angle',
+      'Instant bidirectional conversion with one-click Swap and custom decimal precision (Auto, 2, 4, 6, 8)',
+      'All-Units-at-a-Glance comparison table showing every unit in the category simultaneously',
+      'Copy formatted result or export the full conversion table as CSV',
+      '100% client-side and offline-ready with zero ads or sign-up'
+    ],
+    steps: [
+      'Pick a category tab (e.g., Length & Distance, Weight & Mass, Temperature, or Data & Digital Storage).',
+      'Select your "From" unit and "To" unit, or click Swap to reverse them.',
+      'Enter your value—the converted result and the full "All Units at a Glance" table update immediately.',
+      'Adjust decimal precision (Auto or 2–8 decimals) if needed.',
+      'Click "Copy Result" or "Export All (CSV)" to save your conversions.'
+    ],
+    faqs: [
+      { q: 'How many units and categories does this Unit Converter support?', a: 'It supports 70+ units across 12 categories: Length, Weight/Mass, Temperature, Volume, Area, Speed, Data/Digital Storage, Time, Pressure, Energy, Power, and Angle.' },
+      { q: 'Does it work offline?', a: 'Yes. All conversion factors and formulas run locally in your browser with no server calls, so it works even without an internet connection.' },
+      { q: 'What is the difference between KB/MB/GB and KiB/MiB/GiB in Data Storage?', a: 'KB, MB, and GB use decimal powers of 1,000 (used by storage manufacturers), while KiB, MiB, and GiB use binary powers of 1,024 (used by operating systems). Both are included.' },
+      { q: 'How accurate are the temperature conversions?', a: 'Temperature conversions between Celsius (°C), Fahrenheit (°F), Kelvin (K), and Rankine (°R) use exact thermodynamic formulas rather than rounded approximations.' },
+      { q: 'Can I export the conversion table?', a: 'Yes. Click "Export All (CSV)" to download a spreadsheet of your input converted into every unit in the active category.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
