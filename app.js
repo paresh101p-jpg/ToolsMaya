@@ -1070,7 +1070,7 @@ function openSuggestModal(tool) {
 
   const emailInput = document.createElement('input');
   emailInput.type = 'email';
-  emailInput.placeholder = 'Your email (optional, for reply)';
+  emailInput.placeholder = "Your email (get notified when it's live!)";
   emailInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:2px solid #475569;font-weight:600;background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:14px;';
 
   const statusMsg = document.createElement('div');
@@ -1141,6 +1141,25 @@ function openSuggestModal(tool) {
         body: JSON.stringify(payload)
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      try {
+        const sugId = 'sug_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+        await fetch(`${FS_BASE}/suggestions?documentId=${sugId}&key=${encodeURIComponent(FS_KEY)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fields: {
+              toolName: { stringValue: tName },
+              type: { stringValue: mode },
+              status: { stringValue: 'pending' },
+              email: { stringValue: userEmail || '' },
+              message: { stringValue: details }
+            }
+          })
+        });
+        const saved = JSON.parse(localStorage.getItem('tm_my_suggestions') || '[]');
+        saved.push({ id: sugId, name: tName });
+        localStorage.setItem('tm_my_suggestions', JSON.stringify(saved.slice(-20)));
+      } catch (e) {}
       statusMsg.style.color = '#10b981';
       statusMsg.textContent = '✅ Submit ho gaya! Thank you for your suggestion.';
       submitBtn.textContent = 'Submitted ✓';
@@ -1199,7 +1218,7 @@ function openReportModal(tool) {
 
   const emailInput = document.createElement('input');
   emailInput.type = 'email';
-  emailInput.placeholder = 'Your email (optional, for reply)';
+  emailInput.placeholder = "Your email (get notified when it's live!)";
   emailInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:2px solid #475569;font-weight:600;background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:14px;';
 
   const statusMsg = document.createElement('div');
@@ -1240,6 +1259,25 @@ function openReportModal(tool) {
         })
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      try {
+        const sugId = 'sug_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+        await fetch(`${FS_BASE}/suggestions?documentId=${sugId}&key=${encodeURIComponent(FS_KEY)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fields: {
+              toolName: { stringValue: tName },
+              type: { stringValue: mode },
+              status: { stringValue: 'pending' },
+              email: { stringValue: userEmail || '' },
+              message: { stringValue: details }
+            }
+          })
+        });
+        const saved = JSON.parse(localStorage.getItem('tm_my_suggestions') || '[]');
+        saved.push({ id: sugId, name: tName });
+        localStorage.setItem('tm_my_suggestions', JSON.stringify(saved.slice(-20)));
+      } catch (e) {}
       statusMsg.style.color = '#10b981';
       statusMsg.textContent = '✅ Bug report submit ho gaya! Thank you.';
       submitBtn.textContent = 'Submitted ✓';
