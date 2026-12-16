@@ -500,3 +500,9 @@ DATE: 2026-12-16
 TOOL: Cycling FTP & Power-to-Weight Zones Calculator (https://toolsmaya.com/?tool=cycling-ftp-power-zones-calculator)
 TYPE: 3:4 Instagram / Facebook Editorial Post
 PROMPT: A clean, sun-lit 3:4 vertical editorial photograph of a smiling South Asian woman cyclist in modern athletic gear resting beside a sleek road bike on a scenic mountain overlook at golden hour, holding a smartphone showing a crisp power-zone chart, natural shallow depth of field, warm tones, subtle minimal text space at top for "Free Cycling FTP & W/kg Zones — Tools Maya".
+
+---
+DATE: 2026-12-16
+TOOL: Christmas Card & Photo Frame Maker (https://toolsmaya.com/?tool=christmas-card-photo-maker)
+TYPE: 3:4 Instagram / Facebook Editorial Post
+PROMPT: A warm, cozy 3:4 vertical editorial photograph of a smiling South Asian woman sitting by a softly glowing Christmas tree with fairy lights, holding a smartphone displaying a festive red-and-gold digital Christmas card with a family photo frame, warm bokeh, natural filmic lighting, subtle minimal text space at top for "Free Christmas Card Maker — Tools Maya".
