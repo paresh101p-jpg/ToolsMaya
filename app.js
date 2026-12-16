@@ -279,6 +279,7 @@ async function init() {
   const savedTheme = localStorage.getItem(THEME_KEY);
   if (savedTheme) applyTheme(savedTheme);
   bootComplete = true;
+  loadSharedToolStats();
 }
 
 function bindEvents() {
@@ -597,7 +598,11 @@ function getFilteredTools() {
       return (indexMap.get(b.slug) ?? 0) - (indexMap.get(a.slug) ?? 0);
     });
   } else {
-    filtered.sort((a, b) => (clicks[b.slug] || 0) - (clicks[a.slug] || 0));
+    filtered.sort((a, b) => {
+      const scoreB = (sharedToolViews[b.slug] || 0) + (clicks[b.slug] || 0);
+      const scoreA = (sharedToolViews[a.slug] || 0) + (clicks[a.slug] || 0);
+      return scoreB - scoreA;
+    });
   }
 
   return filtered;
@@ -766,35 +771,75 @@ function renderPagination(totalPages) {
   }
 }
 
+const FS_PROJECT = 'toolsmaya-web-46cb8';
+const FS_KEY = 'AIzaSyCMdrcC0VJlAt4TRbcyoHZzpE2uVlmKEDQ';
+const FS_BASE = `https://firestore.googleapis.com/v1/projects/${FS_PROJECT}/databases/(default)/documents`;
+let sharedToolViews = {};
+
+async function loadSharedToolStats() {
+  try {
+    const res = await fetch(`${FS_BASE}:runQuery?key=${encodeURIComponent(FS_KEY)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId: 'tool_stats' }],
+          orderBy: [{ field: { fieldPath: 'views' }, direction: 'DESCENDING' }],
+          limit: 200
+        }
+      })
+    });
+    if (!res.ok) return;
+    const rows = await res.json();
+    const map = {};
+    rows.forEach((row) => {
+      const f = row.document && row.document.fields;
+      if (!f) return;
+      const slug = (f.slug && f.slug.stringValue) || row.document.name.split('/').pop();
+      const views = Number((f.views && (f.views.integerValue || f.views.doubleValue)) || 0);
+      if (slug && views > 0) map[slug] = views;
+    });
+    sharedToolViews = map;
+    if (typeof renderGrid === 'function') renderGrid();
+  } catch {}
+}
+
 function loadToolViews(slug, el) {
-  const cached = sessionStorage.getItem('tm_views_' + slug);
-  if (cached !== null) {
-    el.textContent = `👁 ${Number(cached).toLocaleString()} views`;
-    return;
-  }
-  fetch(`https://api.counterapi.dev/v1/toolsmaya/${encodeURIComponent(slug)}`)
-    .then((r) => (r.ok ? r.json() : null))
-    .then((d) => {
-      if (d && typeof d.count === 'number') {
-        sessionStorage.setItem('tm_views_' + slug, String(d.count));
-        el.textContent = `👁 ${d.count.toLocaleString()} views`;
-      }
+  const count = sharedToolViews[slug] ?? Number(sessionStorage.getItem('tm_views_' + slug) || 0);
+  if (count > 0) el.textContent = `👁 ${count.toLocaleString()} views`;
+}
+
+function incrementSharedWebView(slug) {
+  if (!slug || slug.length < 2) return;
+  const docName = `projects/${FS_PROJECT}/databases/(default)/documents/tool_stats/${slug}`;
+  fetch(`${FS_BASE}:commit?key=${encodeURIComponent(FS_KEY)}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      writes: [{
+        update: { name: docName, fields: { slug: { stringValue: slug } } },
+        updateMask: { fieldPaths: ['slug'] },
+        updateTransforms: [
+          { fieldPath: 'views', increment: { integerValue: '1' } },
+          { fieldPath: 'webViews', increment: { integerValue: '1' } },
+          { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }
+        ]
+      }]
+    })
+  })
+    .then(() => {
+      const next = (sharedToolViews[slug] || 0) + 1;
+      sharedToolViews[slug] = next;
+      sessionStorage.setItem('tm_views_' + slug, String(next));
+      document.querySelectorAll(`.tc-views[data-slug="${slug}"]`).forEach((node) => {
+        node.textContent = `👁 ${next.toLocaleString()} views`;
+      });
     })
     .catch(() => {});
 }
 
 async function openTool(tool, push = true) {
-  fetch(`https://api.counterapi.dev/v1/toolsmaya/${encodeURIComponent(tool.slug)}/up`)
-    .then((r) => (r.ok ? r.json() : null))
-    .then((d) => {
-      if (d && typeof d.count === 'number') {
-        sessionStorage.setItem('tm_views_' + tool.slug, String(d.count));
-        document.querySelectorAll(`.tc-views[data-slug="${tool.slug}"]`).forEach((el) => {
-          el.textContent = `👁 ${d.count.toLocaleString()} views`;
-        });
-      }
-    })
-    .catch(() => {});
+  incrementSharedWebView(tool.slug);
   if (push) {
     toolHistoryDepth++;
     history.pushState({ slug: tool.slug, depth: toolHistoryDepth }, '', `?tool=${tool.slug}`);
@@ -1270,7 +1315,9 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
     syncTextFromDate();
     inp.addEventListener('change', syncTextFromDate);
     txt.addEventListener('input', () => {
-      const m = txt.value.trim().match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+      const raw = txt.value.trim();
+      const digits = raw.replace(/\D/g, '');
+      const m = raw.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/) || (digits.length === 8 ? [null, digits.slice(0, 2), digits.slice(2, 4), digits.slice(4, 8)] : null);
       if (m) {
         const iso = `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
         if (inp.value !== iso) {
