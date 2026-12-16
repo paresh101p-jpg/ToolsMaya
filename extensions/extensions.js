@@ -28,8 +28,8 @@ const EXTENSIONS = [
     slug: "smart-clipboard",
     name: "Smart Clipboard History, PIN Lock & Snippets — Maya",
     icon: "📋",
-    status: "Pending Review",
-    live: false,
+    status: "Published",
+    live: true,
     images: [
       "/extensions/assets/smart-clipboard/Woman_pointing_at_clipboard_popup_39328c3c.png",
       "/extensions/assets/smart-clipboard/Woman_laughing_with_PIN_lock_d42b1c05.png",
@@ -53,8 +53,8 @@ const EXTENSIONS = [
     slug: "video-frame-screenshot",
     name: "Video Frame Screenshot & Timestamp Notes — Maya",
     icon: "🎬",
-    status: "Pending Review",
-    live: false,
+    status: "Published",
+    live: true,
     images: [
       "/extensions/assets/video-frame-screenshot/Woman_smiling_with_video_frame_d4514b99.png",
       "/extensions/assets/video-frame-screenshot/Woman_presenting_timestamp_notes%E2%80%A6_b194aab1.png",
@@ -78,8 +78,8 @@ const EXTENSIONS = [
     slug: "clean-reader-mode",
     name: "Clean Reader Mode & Ad-Free PDF Saver — Maya",
     icon: "📖",
-    status: "Pending Review",
-    live: false,
+    status: "Published",
+    live: true,
     images: [
       "/extensions/assets/clean-reader-mode/Woman_pointing_at_Reader_button_96000f56.png",
       "/extensions/assets/clean-reader-mode/Woman_tapping_read_aloud_button_f65e4b07.png",
@@ -103,8 +103,8 @@ const EXTENSIONS = [
     slug: "color-css-inspector",
     name: "Color Picker, Font & CSS Inspector — Maya",
     icon: "🎨",
-    status: "Pending Review",
-    live: false,
+    status: "Published",
+    live: true,
     images: [
       "/extensions/assets/color-css-inspector/Woman_using_CSS_inspection_tool_c464e809.png",
       "/extensions/assets/color-css-inspector/Woman_displaying_color_palette_a%E2%80%A6_868a4429.png",
