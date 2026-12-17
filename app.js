@@ -1502,6 +1502,7 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
 
   let expanded = false;
   let cachedCats = null;
+  let cachedCounts = {};
 
   async function renderSidebar() {
     if (!cachedCats) {
@@ -1509,7 +1510,11 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
         const res = await fetch('tools_catalog.json');
         const data = await res.json();
         const list = Array.isArray(data) ? data : (data.tools || []);
-        cachedCats = [...new Set(list.map((t) => t.category).filter(Boolean))];
+        cachedCounts = {};
+        list.forEach((t) => {
+          if (t.category) cachedCounts[t.category] = (cachedCounts[t.category] || 0) + 1;
+        });
+        cachedCats = Object.keys(cachedCounts);
       } catch (e) {
         return;
       }
@@ -1519,7 +1524,8 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
 
     sidebar.innerHTML = visible.map((cat) => {
       const isActive = typeof activeCategory !== 'undefined' && activeCategory === cat;
-      return `<button type="button" class="cat-sidebar-item${isActive ? ' active' : ''}" data-cat="${cat}">${cat}</button>`;
+      const cnt = cachedCounts[cat] || 0;
+      return `<button type="button" class="cat-sidebar-item${isActive ? ' active' : ''}" data-cat="${cat}"><span>${cat}</span><span style="opacity:.7;font-size:.75rem;">${cnt}</span></button>`;
     }).join('') + (cats.length > 30
       ? `<button type="button" class="cat-sidebar-toggle" id="cat-sidebar-more">${expanded ? 'Show Less ▲' : `Show More (${cats.length - 30}) ▼`}</button>`
       : '');
