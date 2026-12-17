@@ -1,33 +1,5 @@
 {
-  "tools": [
-    {
-      "slug": "color-picker",
-      "name": "Color Picker",
-      "category": "Developer & Security",
-      "updatedAt": "2026-12-05",
-      "missingFeatures": [
-        "Color Harmony Generator: Generate complementary, analogous, triad, and tetradic color palettes instantly.",
-        "Contrast Checker: Check accessibility and WCAG contrast ratios between foreground and background colors.",
-        "Image Color Eyedropper: Upload an image or paste a screenshot to extract and pick colors directly from it.",
-        "Shades and Tints Generator: Generate lighter and darker variations of the selected color in a grid view.",
-        "CSS Gradient Generator: Create linear and radial gradients using the selected colors and export the CSS code."
-      ],
-      "discoveredAt": "2026-12-17T02:21:35.489Z"
-    },
-    {
-      "slug": "image-resizer",
-      "name": "Image Resizer",
-      "category": "Image & Media",
-      "updatedAt": "2026-12-05",
-      "missingFeatures": [
-        "Preset dimensions: Quick-select buttons for common social media sizes like Instagram square, Facebook cover, and YouTube banner",
-        "Bulk ZIP download: Compress and download all resized images at once as a single ZIP archive",
-        "Canvas background fill: Add padding with a solid color or blur effect to fit specific target aspect ratios without cropping",
-        "Image rotation and flipping: Basic editing tools to rotate 90 degrees or flip horizontally/vertically before resizing"
-      ],
-      "discoveredAt": "2026-12-17T09:42:51.724Z"
-    }
-  ],
+  "tools": [],
   "checkedToday": {
     "random-number-generator": "2026-12-17",
     "color-picker": "2026-12-17",

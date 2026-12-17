@@ -1188,7 +1188,7 @@
       "category": "Image & Media",
       "description": "Resize images locally on canvas — custom dimensions, percentage, quality and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.",
       "status": "live",
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-17",
       "features": [
         "Resize by exact width/height or by percentage.",
         "Aspect-ratio lock to keep proportions.",

@@ -2086,24 +2086,37 @@ export const TOOL_CONTENT = {
     ],
   },
   'image-resizer': {
-    tagline: "Image Resizer — free, private, and instant browser tool by Tools Maya.",
+    tagline: "Resize photos to exact pixels, social media sizes, or percentages — free, private, right in your browser.",
     intro: [
-      "Image Resizer works directly on your files in the browser using canvas and File APIs. Pick a file, see a live preview, adjust the settings, and download the result — with no upload bar and no account.",
-      "Your photos never leave the device. Everything is processed locally, so sensitive images stay private and you do not have to trust a stranger"
+      "Need a photo to fit an Instagram post, a YouTube thumbnail, or a form that insists on 1080×1080? Drop it here, pick a size, and download the result in seconds. The whole job runs on your device with the browser canvas — your images never leave your phone or laptop.",
+      "You can resize one picture or a whole batch, keep the aspect ratio, rotate or flip before export, and even add a clean color or blurred background when a preset needs padding. When you're done, grab one file or download everything as a ZIP."
     ],
     features: [
-
+      ['Social media presets', 'One-click sizes for Instagram Square/Portrait/Story, Facebook Cover/Post, YouTube Thumbnail/Banner, X post, LinkedIn banner, and WhatsApp DP.'],
+      ['Exact pixels or percentage', 'Type a custom width and height, or scale by percentage (like 50%) when you just need a smaller file.'],
+      ['Fit, fill, or stretch', 'Choose how the image sits inside a preset: fit with padding, fill and crop, or stretch to the exact size.'],
+      ['Background fill options', 'Pad with a solid color, a soft blurred image fill, or transparent background (PNG/WEBP) — handy for product photos and profile pictures.'],
+      ['Rotate and flip', 'Turn 90° left/right or flip horizontally/vertically before resizing, so you don’t need another editor.'],
+      ['Bulk resize + ZIP download', 'Load multiple images, resize them with the same settings, and download them all at once as a ZIP.'],
+      ['Live progress indicator', 'A clear 0% → 100% progress bar shows loading, resizing, and ZIP packing so you’re never guessing.'],
+      ['100% private', 'Processing happens locally in your browser. No uploads, no account, no watermark.'],
     ],
     steps: [
-      "Open Image Resizer and choose one image or a batch, depending on the tool.",
-      "Pick the output format and quality that match where the image will be published.",
-      "Check the preview at 100% to verify edges, text, and detail.",
-      "Download the result under a clear new name.",
-      "Repeat for the rest of your files with the same settings."
+      ['Add your images', 'Tap “Choose files” or drag and drop one or more PNG, JPG, or WEBP images.'],
+      ['Pick a size', 'Select a social preset or enter custom width/height. Use percentage if you only want to scale down.'],
+      ['Adjust the look', 'Choose fit mode, background fill, rotation/flip, output format (PNG/JPG/WEBP), and quality.'],
+      ['Resize', 'Hit “Resize Images” and watch the live progress bar move from 0% to 100%.'],
+      ['Download', 'Download the selected image, or save the whole batch as a ZIP in one tap.'],
     ],
     faqs: [
-
-    ]
+      ['Is this image resizer free?', 'Yes. It’s free to use with no sign-up, no watermark, and no daily limit.'],
+      ['Are my photos uploaded to a server?', 'No. Your images stay on your device. The resizing happens locally in your browser using canvas.'],
+      ['Which preset sizes are included?', 'You get popular sizes like Instagram Square (1080×1080), Story (1080×1920), Facebook Cover (820×312), YouTube Thumbnail (1280×720), YouTube Banner (2560×1440), LinkedIn banner, and more.'],
+      ['Can I resize many images at once?', 'Yes. Add multiple images, apply the same settings, and download them all as a single ZIP file.'],
+      ['How do I avoid stretching my photo?', 'Use “Fit inside (keep ratio, add padding)” or “Fill & crop”. You can also turn on “Keep aspect ratio” for custom sizes.'],
+      ['Can I add a background when the size doesn’t match?', 'Yes. Pick a solid color, a blurred image fill, or transparent padding (for PNG/WEBP).'],
+      ['Will this reduce image quality?', 'Resizing to a smaller size usually looks sharp. For JPG/WEBP you can control quality; for best detail, keep quality around 90% or export as PNG.'],
+    ],
   },
   'image-to-pdf': {
     tagline: "Image to PDF Converter (JPG & PNG) — free, private, and instant browser tool by Tools Maya.",
