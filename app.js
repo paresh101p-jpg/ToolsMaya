@@ -1467,3 +1467,46 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
     }
   } catch (e) {}
 })();
+
+
+// === Directory View Controls (Columns 4/6/8/10 + Grid/List) ===
+(function initViewControls() {
+  const grid = document.getElementById('tools-grid');
+  const controls = document.getElementById('view-controls');
+  if (!grid || !controls) return;
+
+  const savedCols = localStorage.getItem('tm_grid_cols') || '4';
+  const savedView = localStorage.getItem('tm_grid_view') || 'grid';
+
+  function applyCols(cols) {
+    grid.setAttribute('data-cols', cols);
+    controls.querySelectorAll('[data-cols]').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-cols') === cols);
+    });
+    localStorage.setItem('tm_grid_cols', cols);
+  }
+
+  function applyView(view) {
+    grid.classList.toggle('list-view', view === 'list');
+    controls.querySelectorAll('[data-view]').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-view') === view);
+    });
+    localStorage.setItem('tm_grid_view', view);
+  }
+
+  controls.addEventListener('click', (e) => {
+    const colBtn = e.target.closest('[data-cols]');
+    if (colBtn) {
+      applyView('grid');
+      applyCols(colBtn.getAttribute('data-cols'));
+      return;
+    }
+    const viewBtn = e.target.closest('[data-view]');
+    if (viewBtn) {
+      applyView(viewBtn.getAttribute('data-view'));
+    }
+  });
+
+  applyCols(savedCols);
+  applyView(savedView);
+})();

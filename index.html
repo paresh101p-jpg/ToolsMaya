@@ -78,23 +78,44 @@
 
 
 
-      <div id="category-tabs" class="category-tabs" role="tablist"></div>
-      <div id="category-cards" class="category-cards hidden" role="grid" aria-label="All categories"></div>
-      <div id="category-header" class="category-header hidden">
-        <button id="back-to-categories" class="btn-ghost btn-sm" type="button">&larr; All Categories</button>
-        <h2 id="category-header-title"></h2>
-        <p id="category-header-count"></p>
-      </div>
-      <div id="tools-grid" class="tools-grid"></div>
-      <div id="pagination" class="pagination"></div>
+      <div class="directory-shell">
+        <aside class="directory-sidebar" aria-label="Tool categories">
+          <div id="category-tabs" class="category-tabs" role="tablist"></div>
+        </aside>
+        <div class="directory-main">
+          <div id="category-cards" class="category-cards hidden" role="grid" aria-label="All categories"></div>
+          <div id="category-header" class="category-header hidden">
+            <button id="back-to-categories" class="btn-ghost btn-sm" type="button">&larr; All Categories</button>
+            <h2 id="category-header-title"></h2>
+            <p id="category-header-count"></p>
+          </div>
+          <div id="view-controls" class="view-controls">
+            <span class="view-controls-label">Layout</span>
+            <div class="view-controls-group">
+              <div class="cols-switcher" role="group" aria-label="Grid columns">
+                <button type="button" class="vc-btn" data-cols="4">4</button>
+                <button type="button" class="vc-btn" data-cols="6">6</button>
+                <button type="button" class="vc-btn" data-cols="8">8</button>
+                <button type="button" class="vc-btn" data-cols="10">10</button>
+              </div>
+              <div class="mode-switcher" role="group" aria-label="View mode">
+                <button type="button" class="vc-btn active" data-view="grid">Grid</button>
+                <button type="button" class="vc-btn" data-view="list">List</button>
+              </div>
+            </div>
+          </div>
+          <div id="tools-grid" class="tools-grid"></div>
+          <div id="pagination" class="pagination"></div>
 
-      <div id="latest-blogs-section" style="margin-top:32px;margin-bottom:24px;">
-        <div
-          style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
-          <h2 style="font-size:1.15rem;margin:0;">Latest Guides</h2>
-          <a href="blog/" class="btn-ghost btn-sm" style="text-decoration:none;">View All Blogs &rarr;</a>
+          <div id="latest-blogs-section" style="margin-top:32px;margin-bottom:24px;">
+            <div
+              style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+              <h2 style="font-size:1.15rem;margin:0;">Latest Guides</h2>
+              <a href="blog/" class="btn-ghost btn-sm" style="text-decoration:none;">View All Blogs &rarr;</a>
+            </div>
+            <div id="home-latest-blogs" class="tools-grid" style="margin-bottom:0;"></div>
+          </div>
         </div>
-        <div id="home-latest-blogs" class="tools-grid" style="margin-bottom:0;"></div>
       </div>
     </section>
 
