@@ -1467,3 +1467,33 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
     }
   } catch (e) {}
 })();
+
+
+// === Tool Grid & List View Controls (4/6/8 Grid + 1/2 List) ===
+(function initViewControls() {
+  const grid = document.getElementById('tools-grid');
+  const controls = document.getElementById('view-controls');
+  if (!grid || !controls) return;
+
+  const savedMode = localStorage.getItem('tm_grid_mode') || 'grid';
+  const savedCols = localStorage.getItem('tm_grid_cols') || '4';
+
+  function applyLayout(mode, cols) {
+    grid.setAttribute('data-mode', mode);
+    grid.setAttribute('data-cols', cols);
+    controls.querySelectorAll('.vc-btn').forEach((btn) => {
+      const match = btn.getAttribute('data-mode') === mode && btn.getAttribute('data-cols') === cols;
+      btn.classList.toggle('active', match);
+    });
+    localStorage.setItem('tm_grid_mode', mode);
+    localStorage.setItem('tm_grid_cols', cols);
+  }
+
+  controls.addEventListener('click', (e) => {
+    const btn = e.target.closest('.vc-btn');
+    if (!btn) return;
+    applyLayout(btn.getAttribute('data-mode'), btn.getAttribute('data-cols'));
+  });
+
+  applyLayout(savedMode, savedCols);
+})();

@@ -1242,3 +1242,90 @@ body {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
+
+
+/* === Tool Grid & List View Controls (4/6/8 Grid + 1/2 List) === */
+.view-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px 0 14px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-outer);
+  border-radius: 10px;
+}
+
+.view-controls-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted, #94a3b8);
+}
+
+.view-controls-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cols-switcher,
+.mode-switcher {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.vc-btn {
+  background: transparent;
+  border: 1px solid var(--border-outer);
+  color: var(--text);
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.vc-btn:hover {
+  border-color: var(--accent, #6366f1);
+}
+
+.vc-btn.active {
+  background: var(--accent, #6366f1);
+  border-color: var(--accent, #6366f1);
+  color: #fff;
+}
+
+@media (min-width: 900px) {
+  #tools-grid[data-mode="grid"][data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #tools-grid[data-mode="grid"][data-cols="6"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #tools-grid[data-mode="grid"][data-cols="8"] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+
+#tools-grid[data-mode="list"][data-cols="1"] {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+#tools-grid[data-mode="list"][data-cols="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  #tools-grid[data-mode="list"][data-cols="2"] {
+    grid-template-columns: 1fr;
+  }
+}
+
+#tools-grid[data-mode="list"] .tool-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+}
