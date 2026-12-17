@@ -1471,3 +1471,10 @@ body {
   padding: 0;
   flex: 1 1 auto;
 }
+
+/* Normal color for View All Categories button when not active */
+.cat-tab.view-all-btn:not(.active) {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border-outer);
+}
