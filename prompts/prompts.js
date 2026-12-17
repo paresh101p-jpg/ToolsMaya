@@ -102,27 +102,83 @@
   const catId = params.get('cat');
   const activeCat = CATEGORIES.find(c => c.id === catId);
 
-  if (!activeCat) {
-    CATEGORIES.forEach(c => {
-      const list = items.filter(c.filter);
-      if (!list.length) return;
-      const card = document.createElement('a');
-      card.className = 'pr-cat-card';
-      card.href = `/prompts/?cat=${encodeURIComponent(c.id)}`;
+  const globalSearchWrap = document.getElementById('pr-global-search-wrap');
+  const globalSearch = document.getElementById('pr-global-search');
+
+  function renderPromptCards(list) {
+    grid.innerHTML = '';
+    list.forEach(it => {
+      const card = document.createElement('article');
+      card.className = 'pr-card';
+      const longAlt = `${it.section} 9:16 AI Image Prompt for ${it.category} — ${it.prompt}`;
       card.innerHTML = `
-        <img src="${list[0].catboxUrl}" alt="${c.title} — ${c.desc} 9:16 AI Image Prompts for Men, Women and Couples by Tools Maya" loading="lazy" />
-        <div class="pr-cat-card-body">
-          <h2>${c.title}</h2>
-          <p>${c.desc}</p>
-          <div class="pr-cat-foot">
-            <span>${list.length} Prompts</span>
-            <span>Open Category &rarr;</span>
+        <div class="pr-img-wrap">
+          <img src="${it.catboxUrl}" alt="${longAlt.replace(/"/g, '&quot;')}" loading="lazy" />
+          <span class="pr-badge">${it.section}</span>
+        </div>
+        <div class="pr-body">
+          <h2 class="pr-cat">${it.category}</h2>
+          <p class="pr-snippet">${it.prompt}</p>
+          <div class="pr-actions">
+            <button type="button" class="pr-copy">📋 Copy Prompt</button>
+            <button type="button" class="pr-view">View</button>
           </div>
         </div>
       `;
-      catGrid.appendChild(card);
+      const openModal = () => {
+        pmImg.src = it.catboxUrl;
+        pmImg.alt = it.category;
+        pmSec.textContent = it.section + ' · 9:16 Reel Prompt';
+        pmCat.textContent = it.category;
+        pmPrompt.textContent = it.prompt;
+        pmCopy.onclick = () => copyText(it.prompt, pmCopy);
+        modalBg.classList.add('open');
+      };
+      card.querySelector('.pr-img-wrap').onclick = openModal;
+      card.querySelector('.pr-view').onclick = openModal;
+      const copyBtn = card.querySelector('.pr-copy');
+      copyBtn.onclick = () => copyText(it.prompt, copyBtn);
+      grid.appendChild(card);
     });
+  }
+
+  if (!activeCat) {
+    function renderHome(q) {
+      const term = (q || '').trim().toLowerCase();
+      if (!term) {
+        catGrid.style.display = 'grid';
+        grid.style.display = 'none';
+        catGrid.innerHTML = '';
+        CATEGORIES.forEach(c => {
+          const list = items.filter(c.filter);
+          if (!list.length) return;
+          const card = document.createElement('a');
+          card.className = 'pr-cat-card';
+          card.href = `/prompts/?cat=${encodeURIComponent(c.id)}`;
+          card.innerHTML = `
+            <img src="${list[0].catboxUrl}" alt="${c.title} — ${c.desc} 9:16 AI Image Prompts for Men, Women and Couples by Tools Maya" loading="lazy" />
+            <div class="pr-cat-card-body">
+              <h2>${c.title}</h2>
+              <p>${c.desc}</p>
+              <div class="pr-cat-foot">
+                <span>${list.length} Prompts</span>
+                <span>Open Category &rarr;</span>
+              </div>
+            </div>
+          `;
+          catGrid.appendChild(card);
+        });
+      } else {
+        catGrid.style.display = 'none';
+        grid.style.display = 'grid';
+        const matched = items.filter(it => (it.category + ' ' + it.prompt + ' ' + it.section).toLowerCase().includes(term));
+        renderPromptCards(matched);
+      }
+    }
+    if (globalSearch) globalSearch.addEventListener('input', () => renderHome(globalSearch.value));
+    renderHome('');
   } else {
+    if (globalSearchWrap) globalSearchWrap.style.display = 'none';
     catGrid.style.display = 'none';
     controls.style.display = 'flex';
     grid.style.display = 'grid';
