@@ -532,3 +532,8 @@ DATE: 2026-12-17
 TOOL: Meme Generator (meme-generator)
 TYPE: Instagram/Facebook 3:4
 PROMPT: Create a premium 3:4 vertical social media poster for "Tools Maya" featuring a new "Meme Generator" tool. Show a confident, warm Indian woman creator (Maya persona, playful smart smile, modern casual outfit) pointing at a phone/laptop screen where a funny meme is being edited with bold top/bottom text. Add colorful playful stickers like laugh emoji, sparkles, and image frame icons, but keep layout clean and premium. Bold headline: "Make Memes in Seconds". Subtext: "Free • No Watermark • No Upload". Bright fun palette (yellow, pink, indigo) with clean typography, Tools Maya branding and "toolsmaya.com" at bottom, 3:4 aspect ratio.
+
+DATE: 2026-12-17
+TOOL: Pomodoro Study Timer (pomodoro-study-timer)
+TYPE: Instagram/Facebook 3:4
+PROMPT: Create a premium 3:4 vertical social media poster for "Tools Maya" featuring a new "Pomodoro Study Timer" tool. Show a confident, warm Indian woman creator (Maya persona, calm focused smile, modern casual outfit) sitting at a tidy desk with a laptop/phone showing a clean Pomodoro timer UI (circular progress ring at 62%, 25:00 focus session, task list, small stats). Add soft motivational study vibe, notebook and tea cup, subtle sparkles. Bold headline: "Focus Better. Study Smarter." Subtext: "Free Pomodoro Timer • No Signup • 100% Private". Clean indigo/green/white palette, crisp typography, Tools Maya branding and "toolsmaya.com" at bottom, 3:4 aspect ratio, no clutter.
