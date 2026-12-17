@@ -1199,6 +1199,24 @@
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2' ry='2'/><path d='M3 9h18M9 21V3'/></svg>"
     },
     {
+      "id": "screenshot-beautifier",
+      "slug": "screenshot-beautifier",
+      "name": "Screenshot Beautifier & Mockup Generator",
+      "category": "Image & Media",
+      "description": "Turn plain screenshots into beautiful mockups with browser/phone frames, gradient or solid backgrounds, padding, shadow, rounded corners, and optional caption — 100% client-side, no uploads, no watermark.",
+      "status": "live",
+      "updatedAt": "2026-12-17",
+      "features": [
+        "Browser (dark/light), phone, card, or no-frame mockup styles.",
+        "Gradient, solid, or transparent backgrounds with presets and custom colors.",
+        "Adjust padding, corner radius, shadow, and image scale with live preview.",
+        "Optional caption text for social posts and product shots.",
+        "Export as PNG, JPG, or WEBP — or copy image to clipboard.",
+        "Live rendering with progress feedback; 100% local, no uploads."
+      ],
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2'/><line x1='8' y1='21' x2='16' y2='21'/><line x1='12' y1='17' x2='12' y2='21'/></svg>"
+    },
+    {
       "id": "image-compressor",
       "slug": "image-compressor",
       "name": "Image Compressor",

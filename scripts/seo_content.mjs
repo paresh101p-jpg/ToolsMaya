@@ -2118,6 +2118,36 @@ export const TOOL_CONTENT = {
       ['Will this reduce image quality?', 'Resizing to a smaller size usually looks sharp. For JPG/WEBP you can control quality; for best detail, keep quality around 90% or export as PNG.'],
     ],
   },
+  'screenshot-beautifier': {
+    tagline: "Turn plain screenshots into clean, share-ready mockups — free, private, in your browser.",
+    intro: [
+      "A raw screenshot works, but it rarely looks ready to share. Drop it into Screenshot Beautifier, pick a browser or phone frame, add a soft gradient background, and download a polished mockup in seconds. Everything runs on your device — your screenshot never gets uploaded anywhere.",
+      "It’s made for the moments when you need something that looks professional without opening a heavy design app: a product update for X, a landing page shot for LinkedIn, a portfolio image, or a quick tutorial slide. You control padding, corners, shadow, scale, and even a small caption."
+    ],
+    features: [
+      ['Browser, phone, and card frames', 'Choose a dark or light browser window, a phone frame, a plain card, or no frame at all.'],
+      ['Beautiful backgrounds', 'Use gradient presets (or your own colors), a solid color, or a transparent background for PNG/WEBP exports.'],
+      ['Full control', 'Adjust padding, corner radius, shadow strength, and image scale with a live preview.'],
+      ['Optional caption', 'Add a short line of text under the mockup — handy for social posts and feature announcements.'],
+      ['Export your way', 'Download as PNG, JPG, or WEBP, or copy the finished image to your clipboard.'],
+      ['100% private', 'The mockup is rendered locally on canvas. No account, no watermark, no server upload.'],
+    ],
+    steps: [
+      ['Upload a screenshot', 'Choose a PNG/JPG/WEBP screenshot or drag and drop it. You can also try the built-in sample.'],
+      ['Pick a frame and background', 'Select browser/phone/card style, then choose a gradient preset or your own colors.'],
+      ['Fine-tune the look', 'Set padding, corner radius, shadow, scale, and an optional caption while watching the live preview.'],
+      ['Export', 'Download the mockup as PNG, JPG, or WEBP — or copy it straight to your clipboard.'],
+    ],
+    faqs: [
+      ['Is the Screenshot Beautifier free?', 'Yes. It’s free with no sign-up, no watermark, and no limits.'],
+      ['Do my screenshots get uploaded?', 'No. Everything is drawn locally in your browser. Your images never leave your device.'],
+      ['What frames are available?', 'You can use a dark browser window, a light browser window, a phone frame, a plain card, or no frame.'],
+      ['Can I use a transparent background?', 'Yes. Choose “Transparent” and export as PNG or WEBP to keep the background transparent.'],
+      ['Can I add text to the mockup?', 'Yes. There’s an optional caption field that places a short line under your mockup.'],
+      ['What export formats are supported?', 'You can download as PNG (best quality), JPG (smaller file), or WEBP, and you can also copy the image to the clipboard.'],
+      ['Does it work on mobile?', 'Yes. The layout is mobile-friendly, so you can beautify screenshots right from your phone.'],
+    ],
+  },
   'image-to-pdf': {
     tagline: "Image to PDF Converter (JPG & PNG) — free, private, and instant browser tool by Tools Maya.",
     intro: [
