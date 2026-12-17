@@ -1300,9 +1300,9 @@ body {
 }
 
 @media (min-width: 900px) {
+  #tools-grid[data-mode="grid"][data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #tools-grid[data-mode="grid"][data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   #tools-grid[data-mode="grid"][data-cols="6"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  #tools-grid[data-mode="grid"][data-cols="8"] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
 
 #tools-grid[data-mode="list"][data-cols="1"] {
