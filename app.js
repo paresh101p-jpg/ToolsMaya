@@ -1533,8 +1533,18 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
       return;
     }
     const item = e.target.closest('.cat-sidebar-item');
-    if (item && typeof selectCategory === 'function') {
-      selectCategory(item.getAttribute('data-cat'));
+    if (item) {
+      const cat = item.getAttribute('data-cat');
+      const cards = Array.from(document.querySelectorAll('#category-cards .category-card'));
+      const match = cards.find((c) => {
+        const title = c.querySelector('h3, .cat-card-title');
+        return (c.getAttribute('data-category') === cat) || (title && title.textContent.trim().startsWith(cat));
+      });
+      if (match) {
+        match.click();
+      } else if (typeof selectCategory === 'function') {
+        selectCategory(cat);
+      }
       renderSidebar();
     }
   });
