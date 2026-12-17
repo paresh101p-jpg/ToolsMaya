@@ -46,7 +46,7 @@
   <meta name="theme-color" content="#0f172a" />
   <script
     type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tools Maya","url":"https://toolsmaya.com/","description":"Free, privacy-first browser tools for US finance, PDF redaction, image conversion and everyday converters. Everything runs 100% locally.","inLanguage":"en-US","publisher":{"@type":"Organization","name":"Tools Maya","url":"https://toolsmaya.com/","logo":{"@type":"ImageObject","url":"https://toolsmaya.com/assets/og/logo.png","width":600,"height":600}}}</script>
-  <link rel="stylesheet" href="styles.css?v=20261217a" />
+  <link rel="stylesheet" href="styles.css?v=20261208k" />
 
   <!-- seo:enhanced -->
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
@@ -105,44 +105,39 @@
 
 
 
-      <div class="directory-shell">
-        <aside class="directory-sidebar" aria-label="Tool categories">
-          <div id="category-tabs" class="category-tabs" role="tablist"></div>
-        </aside>
-        <div class="directory-main">
-          <div id="category-cards" class="category-cards hidden" role="grid" aria-label="All categories"></div>
-          <div id="category-header" class="category-header hidden">
-            <button id="back-to-categories" class="btn-ghost btn-sm" type="button">&larr; All Categories</button>
-            <h2 id="category-header-title"></h2>
-            <p id="category-header-count"></p>
-          </div>
-          <div id="view-controls" class="view-controls">
-            <span class="view-controls-label">Layout</span>
-            <div class="view-controls-group">
-              <div class="cols-switcher" role="group" aria-label="Grid columns">
-                <button type="button" class="vc-btn" data-cols="4">4</button>
-                <button type="button" class="vc-btn" data-cols="6">6</button>
-                <button type="button" class="vc-btn" data-cols="8">8</button>
-                <button type="button" class="vc-btn" data-cols="10">10</button>
-              </div>
-              <div class="mode-switcher" role="group" aria-label="View mode">
-                <button type="button" class="vc-btn active" data-view="grid">Grid</button>
-                <button type="button" class="vc-btn" data-view="list">List</button>
-              </div>
-            </div>
-          </div>
-          <div id="tools-grid" class="tools-grid"></div>
-          <div id="pagination" class="pagination"></div>
-
-          <div id="latest-blogs-section" style="margin-top:32px;margin-bottom:24px;">
-            <div
-              style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
-              <h2 style="font-size:1.15rem;margin:0;">Latest Guides</h2>
-              <a href="blog/" class="btn-ghost btn-sm" style="text-decoration:none;">View All Blogs &rarr;</a>
-            </div>
-            <div id="home-latest-blogs" class="tools-grid" style="margin-bottom:0;"></div>
+      <div id="view-controls" class="view-controls">
+        <div id="category-tabs" class="category-tabs" role="tablist"></div>
+        <div class="view-controls-group">
+          <div class="cols-switcher" role="group" aria-label="Layout columns">
+            <button type="button" class="vc-btn" data-mode="list" data-cols="1">1</button>
+            <button type="button" class="vc-btn" data-mode="list" data-cols="2">2</button>
+            <button type="button" class="vc-btn" data-mode="grid" data-cols="3">3</button>
+            <button type="button" class="vc-btn active" data-mode="grid" data-cols="4">4</button>
+            <button type="button" class="vc-btn" data-mode="grid" data-cols="6">6</button>
           </div>
         </div>
+      </div>
+      <div id="category-cards" class="category-cards hidden" role="grid" aria-label="All categories"></div>
+      <div id="category-header" class="category-header hidden">
+        <button id="back-to-categories" class="btn-ghost btn-sm" type="button">&larr; All Categories</button>
+        <h2 id="category-header-title"></h2>
+        <p id="category-header-count"></p>
+      </div>
+      <div class="cat-layout">
+        <aside id="cat-sidebar" class="cat-sidebar hidden" aria-label="Categories sidebar"></aside>
+        <div class="cat-layout-main">
+          <div id="tools-grid" class="tools-grid"></div>
+          <div id="pagination" class="pagination"></div>
+        </div>
+      </div>
+
+      <div id="latest-blogs-section" style="margin-top:32px;margin-bottom:24px;">
+        <div
+          style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+          <h2 style="font-size:1.15rem;margin:0;">Latest Guides</h2>
+          <a href="blog/" class="btn-ghost btn-sm" style="text-decoration:none;">View All Blogs &rarr;</a>
+        </div>
+        <div id="home-latest-blogs" class="tools-grid" style="margin-bottom:0;"></div>
       </div>
     </section>
 
@@ -530,6 +525,7 @@
           <li><a href="blog/code-screenshot-generator">Code Screenshot Generator: Complete Guide, Benefits &amp; Best Practices</a></li>
           <li><a href="blog/color-picker">Color Picker: Complete Guide, Benefits &amp; Best Practices</a></li>
           <li><a href="blog/screen-recorder">Free Online Screen Recorder: Complete Guide, Benefits &amp; Best Practices</a></li>
+          <li><a href="blog/image-compressor">Image Compressor: Complete Guide, Benefits &amp; Best Practices</a></li>
           <li><a href="blog/image-resizer">Image Resizer: Complete Guide, Benefits &amp; Best Practices</a></li>
           <li><a href="blog/meme-generator">Meme Generator (No Watermark): Complete Guide, Benefits &amp; Best Practices</a></li>
           <li><a href="blog/pomodoro-study-timer">Pomodoro Study Timer: Complete Guide, Benefits &amp; Best Practices</a></li>
@@ -869,7 +865,6 @@
           <li><a href="blog/concrete-calculator">Concrete Calculator: Complete Guide, Benefits &amp; Best Practices</a></li>
           <li><a href="blog/discount-calculator">Discount Calculator: Complete Guide, Benefits &amp; Best Practices</a></li>
           <li><a href="blog/gpa-grade-calculator">GPA &amp; Final Grade Calculator: Complete Guide, Benefits &amp; Best Practices</a></li>
-          <li><a href="blog/image-compressor">Image Compressor: Complete Guide, Benefits &amp; Best Practices</a></li>
           <li><a href="blog/image-to-pdf">Image to PDF Converter (JPG &amp; PNG): Complete Guide, Benefits &amp; Best Practices</a></li>
           <li><a href="blog/password-strength-checker">Password Strength Checker: Complete Guide, Benefits &amp; Best Practices</a></li>
           <li><a href="blog/paycheck-calculator">Paycheck &amp; Take-Home Pay Calculator: Complete Guide, Benefits &amp; Best Practices</a></li>
@@ -895,7 +890,8 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261216a" type="module"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="app.js?v=20261217b" type="module"></script>
   <script src="grammar-assistant.js?v=20261204g" defer></script>
   <script src="/ai-provider.js" defer></script>
 </body>

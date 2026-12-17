@@ -1223,7 +1223,7 @@
       "category": "Image & Media",
       "description": "Compress images locally on canvas — adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.",
       "status": "live",
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-17",
       "features": [
         "Reduce file size with a quality slider (JPG/WEBP) or dimension downscale (PNG).",
         "Optional max width/height to shrink large images before compression.",

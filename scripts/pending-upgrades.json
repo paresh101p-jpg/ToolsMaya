@@ -1,21 +1,5 @@
 {
-  "tools": [
-    {
-      "slug": "image-compressor",
-      "name": "Image Compressor",
-      "category": "Image & Media",
-      "updatedAt": "2026-12-05",
-      "missingFeatures": [
-        "Output format conversion: Convert images between formats like JPG, PNG, and WebP directly in the browser.",
-        "Advanced metadata stripping: Option to remove EXIF data (location, camera info, date) for privacy and further size reduction.",
-        "ZIP bulk download: Bundle all compressed images into a single ZIP archive for easy downloading.",
-        "Side-by-side visual preview: Interactive before/after slider or split-view to inspect image quality differences before downloading.",
-        "Background color padding: Add solid background color (e.g., white) when converting transparent PNGs to JPEGs.",
-        "Custom file naming rules: Add prefixes, suffixes, or custom naming patterns for bulk downloads."
-      ],
-      "discoveredAt": "2026-12-17T16:30:40.985Z"
-    }
-  ],
+  "tools": [],
   "checkedToday": {
     "random-number-generator": "2026-12-17",
     "color-picker": "2026-12-17",

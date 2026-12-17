@@ -1068,29 +1068,35 @@ export const TOOL_CONTENT = {
   },
 
   'image-compressor': {
-    tagline: 'Image compressor — reduce image file size with quality control, in your browser.',
+    tagline: 'Image compressor — shrink JPG, PNG and WebP images in your browser. Quality slider, live preview, ZIP bulk download.',
     intro: [
-      'Large images slow down websites and take forever to share. This compressor reduces image file size while you control the quality — all in your browser, so your photos never leave your device.',
-      'Select an image, adjust the quality slider, preview the result, and download the compressed file. No upload, no sign-up, and your images stay private.'
+      'Big images slow down websites, clog email attachments and fill up phone storage. This image compressor shrinks your photos while you keep full control over quality — everything runs inside your browser, so nothing is uploaded and your pictures stay on your device.',
+      'Pick one or more images, drag the quality slider, set an optional max width or height, and see the smaller result before you save. You can even switch the format (JPG, PNG or WebP) or bundle everything into one ZIP file. Great for website images, WhatsApp shares and email attachments without spending time on complicated software.',
     ],
     features: [
-      ['Quality control', 'Adjust compression quality with a slider.'],
-      ['Preview before download', 'See the compressed image and file size before saving.'],
-      ['Local processing', 'All compression happens in your browser — no uploads.'],
-      ['No sign-up', 'Open and use instantly. No account required.'],
-      ['Download compressed image', 'Save the result to your device.'],
+      ['Quality control', 'Slide the quality from low to high and watch the file size change in real time.'],
+      ['Before / after preview', 'Click any result card to see the original versus the compressed version side by side with a slider.'],
+      ['Change file format', 'Convert between JPEG, PNG and WebP directly in your browser.'],
+      ['Resize to fit', 'Set a max width or max height so large photos shrink to a usable size without cropping'],
+      ['Bulk ZIP download', 'Compress many images at once and download them all in a single ZIP archive.'],
+      ['Custom naming', 'Add a prefix, suffix or your own pattern to downloaded filenames so your downloads stay organised.'],
+      ['Local and private', 'Every image is processed on your device. No uploads, no sign-up, no watermark.'],
     ],
     steps: [
-      'Select an image file to compress.',
-      'Adjust the quality slider to your preference.',
-      'Preview the compressed image and file size.',
-      'Download the compressed image to your device.',
+      'Click “Choose files” and select one or more images (PNG, JPG or WebP).',
+      'Optionally set a max width, max height and output format, then adjust the quality slider.',
+      'Click “Compress.” The result cards show the new file size and how much space you saved.',
+      'Click a card to open the before/after slider and compare quality before saving.',
+      'Download a single image, download all as separate files, or bundle everything into one ZIP.',
     ],
     faqs: [
-      ['Is the image compressor free?', 'Yes. There is no account, no watermark and no daily limit.'],
-      ['Are my images uploaded?', 'No. Everything is processed in your browser — your images never leave your device.'],
-      ['Does it work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app.'],
-      ['What formats are supported?', 'Common image formats such as JPEG, PNG, and WebP.']
+      ['Is the image compressor free?', 'Yes. It is completely free — no account, no watermark, no daily limit and no sign-up.'],
+      ['Are my images uploaded to a server?', 'No. Everything is processed inside your browser on your device. Your images never leave your phone or computer.'],
+      ['Does it keep EXIF data like location or camera info?', 'No. Processing an image through canvas redraw strips EXIF/metadata, which helps privacy and reduces size further.'],
+      ['Which formats does it support?', 'JPEG (JPG), PNG and WebP — both for input and output.'],
+      ['Can I shrink images to a specific width or height?', 'Yes. Enter a max width or max height and the image scales down while keeping its aspect ratio.'],
+      ['What happens when I convert a transparent PNG to JPG?', 'JPG cannot store transparency, so any see-through areas are filled with a background colour (default white). You can pick a different colour if you want.'],
+      ['Does it work on a phone?', 'Yes. The layout is mobile-friendly and Tools Maya can be installed as a web app for offline use.']
     ]
   },
 

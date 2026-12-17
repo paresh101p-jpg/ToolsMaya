@@ -123,6 +123,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/image-compressor",
+      "url": "https://toolsmaya.com/blog/image-compressor",
+      "title": "Image Compressor Guide: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Compress images locally on canvas — adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no.",
+      "image": "https://toolsmaya.com/assets/og/tool-image-compressor.png",
+      "date_published": "2026-12-17T09:00:00Z",
+      "date_modified": "2026-12-17T09:00:00Z",
+      "tags": [
+        "Image & Media"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/image-resizer",
       "url": "https://toolsmaya.com/blog/image-resizer",
       "title": "Image Resizer Guide: Free Tool, Examples, Tips & FAQ",
@@ -6216,24 +6234,6 @@
       "date_modified": "2026-12-05T09:00:00Z",
       "tags": [
         "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/image-compressor",
-      "url": "https://toolsmaya.com/blog/image-compressor",
-      "title": "Image Compressor Guide: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Compress images locally on canvas — adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no.",
-      "image": "https://toolsmaya.com/assets/og/tool-image-compressor.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "Image & Media"
       ],
       "authors": [
         {
