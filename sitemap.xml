@@ -1163,6 +1163,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/code-screenshot-generator</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/tools/svg-to-png-converter</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -2470,6 +2477,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trending-ai-image-prompts-guide.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/code-screenshot-generator</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/color-picker</loc>
@@ -5670,6 +5684,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/es/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/es/tools/svg-to-png-converter.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-svg-to-png-converter.png</image:loc></image:image>
@@ -7418,6 +7437,11 @@
     <loc>https://toolsmaya.com/pt/tools/regex-tester.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/svg-to-png-converter.html</loc>
@@ -9170,6 +9194,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/hi/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/hi/tools/svg-to-png-converter.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-svg-to-png-converter.png</image:loc></image:image>
@@ -10918,6 +10947,11 @@
     <loc>https://toolsmaya.com/fr/tools/regex-tester.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/svg-to-png-converter.html</loc>
@@ -12670,6 +12704,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/de/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/de/tools/svg-to-png-converter.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-svg-to-png-converter.png</image:loc></image:image>
@@ -14418,6 +14457,11 @@
     <loc>https://toolsmaya.com/ar/tools/regex-tester.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/svg-to-png-converter.html</loc>
@@ -16170,6 +16214,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ja/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ja/tools/svg-to-png-converter.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-svg-to-png-converter.png</image:loc></image:image>
@@ -17918,6 +17967,11 @@
     <loc>https://toolsmaya.com/zh/tools/regex-tester.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/svg-to-png-converter.html</loc>
@@ -19670,6 +19724,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/id/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/id/tools/svg-to-png-converter.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-svg-to-png-converter.png</image:loc></image:image>
@@ -21418,6 +21477,11 @@
     <loc>https://toolsmaya.com/ko/tools/regex-tester.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/svg-to-png-converter.html</loc>
@@ -23170,6 +23234,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ru/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ru/tools/svg-to-png-converter.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-svg-to-png-converter.png</image:loc></image:image>
@@ -24918,6 +24987,11 @@
     <loc>https://toolsmaya.com/tr/tools/regex-tester.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/svg-to-png-converter.html</loc>
@@ -26670,6 +26744,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/vi/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/vi/tools/svg-to-png-converter.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-svg-to-png-converter.png</image:loc></image:image>
@@ -28418,6 +28497,11 @@
     <loc>https://toolsmaya.com/it/tools/regex-tester.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/svg-to-png-converter.html</loc>
@@ -30170,6 +30254,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/pl/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/pl/tools/svg-to-png-converter.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-svg-to-png-converter.png</image:loc></image:image>
@@ -31918,6 +32007,11 @@
     <loc>https://toolsmaya.com/nl/tools/regex-tester.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/svg-to-png-converter.html</loc>
@@ -33670,6 +33764,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/sv/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/sv/tools/svg-to-png-converter.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-svg-to-png-converter.png</image:loc></image:image>
@@ -35418,6 +35517,11 @@
     <loc>https://toolsmaya.com/da/tools/regex-tester.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/svg-to-png-converter.html</loc>
@@ -37170,6 +37274,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/no/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/no/tools/svg-to-png-converter.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-svg-to-png-converter.png</image:loc></image:image>
@@ -38918,6 +39027,11 @@
     <loc>https://toolsmaya.com/fi/tools/regex-tester.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/svg-to-png-converter.html</loc>
@@ -40670,6 +40784,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/he/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/he/tools/svg-to-png-converter.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-svg-to-png-converter.png</image:loc></image:image>
@@ -42418,6 +42537,11 @@
     <loc>https://toolsmaya.com/cs/tools/regex-tester.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/svg-to-png-converter.html</loc>
@@ -44170,6 +44294,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/el/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/el/tools/svg-to-png-converter.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-svg-to-png-converter.png</image:loc></image:image>
@@ -45918,6 +46047,11 @@
     <loc>https://toolsmaya.com/th/tools/regex-tester.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-regex-tester.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/code-screenshot-generator.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-code-screenshot-generator.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/svg-to-png-converter.html</loc>

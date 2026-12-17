@@ -3383,6 +3383,23 @@
       "needsFix": false
     },
     {
+      "id": "code-screenshot-generator",
+      "slug": "code-screenshot-generator",
+      "name": "Code Screenshot Generator",
+      "category": "Developer & Security",
+      "description": "Turn code snippets into beautiful shareable images with themes, window frames, gradient backgrounds, padding, shadow, and line numbers — 100% client-side, no upload, no watermark.",
+      "status": "live",
+      "updatedAt": "2026-12-17",
+      "features": [
+        "Paste code and export a clean PNG/JPG/WEBP image.",
+        "Multiple themes, window frames, and gradient/solid/transparent backgrounds.",
+        "Adjust padding, font size, corners, shadow, and line numbers.",
+        "Simple syntax coloring for common keywords, strings, numbers, comments.",
+        "Copy image or download — 100% local, no upload, no watermark."
+      ],
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='16 18 22 12 16 6'/><polyline points='8 6 2 12 8 18'/><line x1='13' y1='4' x2='11' y2='20'/></svg>"
+    },
+    {
       "id": 156,
       "slug": "svg-to-png-converter",
       "name": "SVG to PNG, WebP & JPG Converter",

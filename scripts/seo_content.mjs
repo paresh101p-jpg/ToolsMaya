@@ -4259,6 +4259,35 @@ export const TOOL_CONTENT = {
       ['Is this tool free?', 'Yes, 100% free with no sign-up, no watermarks, and no ads.']
     ]
   },
+  'code-screenshot-generator': {
+    tagline: "Turn code snippets into beautiful shareable images — free, private, in your browser.",
+    intro: [
+      "Plain code screenshots can look messy in docs, tweets, or tutorials. Paste your snippet here, pick a theme and background, and export a clean image that’s ready to share. No design app, no account, no watermark.",
+      "Everything renders locally on your device using canvas. Your code never leaves your browser, which makes it safe for quick snippets, examples, and teaching material."
+    ],
+    features: [
+      ['Themes and window frames', 'Choose from dark/light themes and macOS-style, minimal, or no frame.'],
+      ['Custom backgrounds', 'Use gradient presets, your own colors, a solid background, or transparent PNG.'],
+      ['Readable code styling', 'Control font size, padding, corners, shadow, and optional line numbers.'],
+      ['Simple syntax colors', 'Lightweight highlighting for common keywords, strings, numbers, and comments.'],
+      ['Export or copy', 'Download as PNG, JPG, or WEBP, or copy the image to your clipboard.'],
+      ['100% private', 'Runs fully in your browser. No uploads, no watermark, no sign-up.'],
+    ],
+    steps: [
+      ['Paste your code', 'Drop your snippet into the editor or load the sample.'],
+      ['Style the image', 'Pick a theme, frame, background, font size, padding, and line numbers.'],
+      ['Preview', 'Check the live preview and adjust until it looks right.'],
+      ['Export', 'Download the image or copy it to your clipboard.'],
+    ],
+    faqs: [
+      ['Is the Code Screenshot Generator free?', 'Yes. It’s free with no sign-up and no watermark.'],
+      ['Is my code uploaded anywhere?', 'No. The image is rendered locally in your browser. Your code stays on your device.'],
+      ['Can I use a transparent background?', 'Yes. Choose Transparent and export as PNG or WEBP.'],
+      ['Does it support syntax highlighting?', 'It includes simple highlighting for common keywords, strings, numbers, and comments. It’s designed to stay fast and private in the browser.'],
+      ['What formats can I export?', 'You can download PNG, JPG, or WEBP, and you can also copy the image to the clipboard.'],
+      ['Can I hide line numbers or the window frame?', 'Yes. You can toggle line numbers and choose macOS, minimal, or no frame.'],
+    ],
+  },
   'regex-tester': {
     tagline: 'Test JavaScript regular expressions with live match highlighting, capture groups, and replace mode.',
     intro: [
