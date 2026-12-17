@@ -7162,6 +7162,23 @@
       "needsFix": false
     },
     {
+      "id": "meme-generator",
+      "slug": "meme-generator",
+      "name": "Meme Generator (No Watermark)",
+      "category": "Gaming & Fun",
+      "description": "Create memes from your own image or built-in templates. Add top/bottom text, adjust font, color, outline, position, and export as PNG/JPG/WEBP — 100% client-side, no watermark, no sign-up.",
+      "status": "live",
+      "updatedAt": "2026-12-17",
+      "features": [
+        "Upload your own image or use quick built-in templates.",
+        "Top/bottom text with font, size, color, outline, shadow, and position controls.",
+        "Drag-free quick layout with uppercase toggle and text swap.",
+        "Export as PNG/JPG/WEBP or copy image to clipboard.",
+        "100% local, no watermark, no sign-up, no uploads."
+      ],
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='8.5' cy='8.5' r='1.5'/><path d='M21 15l-5-5L5 21'/></svg>"
+    },
+    {
       "id": 325,
       "slug": "tax-saver-calculator",
       "name": "Tax Saver Calculator — Income Tax Deductions & Savings Planner",

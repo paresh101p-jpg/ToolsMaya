@@ -2208,6 +2208,34 @@ export const TOOL_CONTENT = {
 
     ]
   },
+  'meme-generator': {
+    tagline: "Make memes in seconds — free, no watermark, no upload.",
+    intro: [
+      "Got a funny idea? Drop in an image, type your top and bottom text, and download a meme that’s ready to share. No account, no watermark, and no annoying export limits.",
+      "Everything runs in your browser. Your image stays on your device, so you can make quick memes for friends, group chats, or social posts without handing your photos to a server."
+    ],
+    features: [
+      ['Your image or a template', 'Upload your own photo or start with a quick built-in template.'],
+      ['Classic meme text controls', 'Add top and bottom text, switch fonts, change size, color, outline, and position.'],
+      ['Fast edits', 'Use uppercase mode, swap top/bottom text, and tweak the look with a live preview.'],
+      ['Export anywhere', 'Download as PNG, JPG, or WEBP, or copy the meme to your clipboard.'],
+      ['Private and watermark-free', 'Made locally in your browser — no upload, no watermark, no sign-up.'],
+    ],
+    steps: [
+      ['Pick an image', 'Upload your own image or choose a quick template.'],
+      ['Add your text', 'Write top and bottom text, then adjust font, size, color, and outline.'],
+      ['Position it', 'Move the text up or down until it looks right in the live preview.'],
+      ['Download', 'Save your meme as PNG/JPG/WEBP or copy it to the clipboard.'],
+    ],
+    faqs: [
+      ['Is this meme generator free?', 'Yes. It’s free to use with no sign-up and no watermark.'],
+      ['Do you upload my images?', 'No. Your image stays on your device. The meme is created locally in your browser.'],
+      ['Can I use my own photo?', 'Yes. Upload any PNG, JPG, or WEBP image from your device.'],
+      ['Can I change the font and text style?', 'Yes. You can change font, size, color, outline, alignment, and text position.'],
+      ['What formats can I download?', 'You can export as PNG, JPG, or WEBP, and you can also copy the meme image.'],
+      ['Does it work on mobile?', 'Yes. The meme maker works on phones and desktops in a modern browser.'],
+    ],
+  },
   'spin-the-wheel-random-picker': {
     tagline: 'A fair random wheel for names, prizes, and quick decisions - with weights, confetti, and CSV export.',
     intro: [
