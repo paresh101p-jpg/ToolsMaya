@@ -6,3 +6,4 @@
 4. **Reference Image Fidelity**: Always preserve 100% of the subject's real facial features, hair, exact body proportions, figure, and likeness from the attached reference photo(s).
 5. **Exclude Reference Photos**: Never upload raw `Reference/` photos to Catbox or the website — only upload generated prompt images.
 6. **Catbox Hosting**: Upload all generated prompt images to Catbox (`files.catbox.moe`) and store them in `/prompts/prompts_data.json` so Firebase Hosting stays lightweight.
+7. **Auto-Cleanup After Deploy**: Once a prompt/image batch is uploaded to Catbox and deployed live, always delete the temporary local `.txt` prompt files, zip archives, and extracted/sorted generated images from Desktop and `Image Promt\Images\` (keep `Referent image\` intact).

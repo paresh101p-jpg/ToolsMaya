@@ -20,9 +20,6 @@
   } catch (e) {}
 
   const CATEGORIES = [
-    { id: 'men', title: '👔 Men — Trending 9:16 Prompts', desc: 'Old Money, CEO Studio, Cyberpunk, Royal Sherwani, Gym, Supercars & Travel looks for Men.', filter: i => i.section === 'Men' },
-    { id: 'women', title: '👗 Women — Trending 9:16 Prompts', desc: 'Bridal Lehenga, Diwali Saree, Parisian Chic, Bali Pool, Editorial & Anime looks for Women.', filter: i => i.section === 'Women' },
-    { id: 'couple', title: '💑 Couple — Trending 9:16 Prompts', desc: 'Palace Wedding, Eiffel Tower, Santorini, Diwali Balcony, Rain Umbrella & Cozy Couple shots.', filter: i => i.section === 'Couple' },
     { id: 'festivals', title: '🎉 Festivals & Royal Weddings', desc: 'Diwali, Holi, Navratri Garba, Eid, Christmas, New Year & Royal Palace Wedding prompts.', filter: i => ['diwali','holi','navratri','wedding','bridal','eid','christmas','new year','poshak','sharara','lehenga','temple'].some(k => (i.category + ' ' + i.prompt).toLowerCase().includes(k)) },
     { id: 'travel', title: '✈️ Luxury & World Travel', desc: 'Paris, Santorini, Dubai, Bali, London, New York, Tokyo, Swiss Alps, Kashmir & Yacht scenes.', filter: i => ['old money','yacht','jet','paris','santorini','dubai','bali','london','new york','tokyo','cherry','swiss','kashmir','goa','milan','moroccan'].some(k => (i.category + ' ' + i.prompt).toLowerCase().includes(k)) },
     { id: 'cyber', title: '⚡ Cyberpunk, Anime & 3D Pixar', desc: 'Futuristic Tokyo neon streets, 3D Pixar characters, modern anime & RGB studio styles.', filter: i => ['cyberpunk','neon','studio','hologram','anime','pixar','3d'].some(k => (i.category + ' ' + i.prompt).toLowerCase().includes(k)) },
