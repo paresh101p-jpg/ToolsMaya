@@ -1,9 +1,25 @@
 {
-  "tools": [],
+  "tools": [
+    {
+      "slug": "image-to-pdf",
+      "name": "Image to PDF Converter (JPG & PNG)",
+      "category": "Image & Media",
+      "updatedAt": "2026-12-05",
+      "missingFeatures": [
+        "Page reordering via drag-and-drop: visual grid or list interface to easily drag and drop pages into a new sequence.",
+        "Built-in image editor: basic crop, flip, and filter tools before converting to PDF.",
+        "Password protection: encrypt and set open-passwords for generated PDFs directly in the browser.",
+        "Page number insertion: option to automatically stamp page numbers in the header or footer of the PDF.",
+        "Compression target size: specify a target maximum file size (e.g., under 1MB) for the output PDF."
+      ],
+      "discoveredAt": "2026-12-17T21:11:36.670Z"
+    }
+  ],
   "checkedToday": {
     "random-number-generator": "2026-12-17",
     "color-picker": "2026-12-17",
     "image-resizer": "2026-12-17",
-    "image-compressor": "2026-12-17"
+    "image-compressor": "2026-12-17",
+    "image-to-pdf": "2026-12-17"
   }
 }
