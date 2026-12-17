@@ -1329,3 +1329,41 @@ body {
   gap: 12px;
   padding: 10px 14px;
 }
+
+/* Fix text overflow in 6 and 8 column grid modes */
+#tools-grid .tool-card {
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#tools-grid[data-cols="6"] .tool-card,
+#tools-grid[data-cols="8"] .tool-card {
+  padding: 10px;
+}
+
+#tools-grid[data-cols="6"] .tool-card h3,
+#tools-grid[data-cols="8"] .tool-card h3 {
+  font-size: 0.84rem;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#tools-grid[data-cols="6"] .tool-card p,
+#tools-grid[data-cols="8"] .tool-card p {
+  font-size: 0.75rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#tools-grid[data-cols="8"] .tool-card-meta,
+#tools-grid[data-cols="8"] .tool-card-arrow {
+  display: none;
+}
