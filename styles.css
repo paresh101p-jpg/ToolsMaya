@@ -1596,3 +1596,14 @@ body {
 #tools-grid .tool-card:nth-child(6) { animation-delay: 0.20s; }
 #tools-grid .tool-card:nth-child(n+7) { animation-delay: 0.22s; }
 #latest-blogs-section { animation: tmFadeUp 0.35s ease 0.24s backwards; }
+
+/* Center hero heading and subtitle */
+.hero {
+  text-align: center;
+}
+
+.hero h1,
+.hero p {
+  margin-left: auto;
+  margin-right: auto;
+}
