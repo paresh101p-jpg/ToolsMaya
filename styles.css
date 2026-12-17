@@ -1504,3 +1504,69 @@ body {
     justify-content: center;
   }
 }
+
+/* Category Sidebar (Top 30 + Show More/Less) */
+.cat-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.cat-layout-main {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .cat-layout.has-sidebar {
+    grid-template-columns: 240px 1fr;
+    gap: 20px;
+  }
+}
+
+.cat-sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border-outer);
+  border-radius: 12px;
+  padding: 10px;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.cat-sidebar-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cat-sidebar-item:hover {
+  background: rgba(99, 102, 241, 0.12);
+}
+
+.cat-sidebar-item.active {
+  background: var(--accent, #6366f1);
+  color: #fff;
+  font-weight: 600;
+}
+
+.cat-sidebar-toggle {
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-outer);
+  background: transparent;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}

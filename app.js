@@ -1493,3 +1493,54 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
 
   applyLayout(savedMode, savedCols);
 })();
+
+// === Category Sidebar (Top 30 + Show More/Less) ===
+(function initCategorySidebar() {
+  const sidebar = document.getElementById('cat-sidebar');
+  const layout = sidebar && sidebar.closest('.cat-layout');
+  if (!sidebar || !layout) return;
+
+  let expanded = false;
+
+  function renderSidebar() {
+    if (typeof allTools === 'undefined' || !Array.isArray(allTools) || allTools.length === 0) return;
+    const cats = [...new Set(allTools.map((t) => t.category).filter(Boolean))];
+    const visible = expanded ? cats : cats.slice(0, 30);
+
+    sidebar.innerHTML = visible.map((cat) => {
+      const isActive = typeof activeCategory !== 'undefined' && activeCategory === cat;
+      return `<button type="button" class="cat-sidebar-item${isActive ? ' active' : ''}" data-cat="${cat}">${cat}</button>`;
+    }).join('') + (cats.length > 30
+      ? `<button type="button" class="cat-sidebar-toggle" id="cat-sidebar-more">${expanded ? 'Show Less ▲' : `Show More (${cats.length - 30}) ▼`}</button>`
+      : '');
+  }
+
+  sidebar.addEventListener('click', (e) => {
+    const moreBtn = e.target.closest('#cat-sidebar-more');
+    if (moreBtn) {
+      expanded = !expanded;
+      renderSidebar();
+      return;
+    }
+    const item = e.target.closest('.cat-sidebar-item');
+    if (item && typeof selectCategory === 'function') {
+      selectCategory(item.getAttribute('data-cat'));
+      renderSidebar();
+    }
+  });
+
+  // Show sidebar when View All Categories or a specific category is active
+  const observer = new MutationObserver(() => {
+    const cardsEl = document.getElementById('category-cards');
+    const hdrEl = document.getElementById('category-header');
+    const show = (cardsEl && !cardsEl.classList.contains('hidden')) || (hdrEl && !hdrEl.classList.contains('hidden'));
+    sidebar.classList.toggle('hidden', !show);
+    layout.classList.toggle('has-sidebar', show);
+    if (show) renderSidebar();
+  });
+
+  ['category-cards', 'category-header'].forEach((id) => {
+    const target = document.getElementById(id);
+    if (target) observer.observe(target, { attributes: true, attributeFilter: ['class'] });
+  });
+})();
