@@ -5863,6 +5863,35 @@ export const TOOL_CONTENT = {
       ['Does it work on a phone?', 'Yes. The layout stacks categories vertically on small screens and every input is touch-friendly.']
     ]
   },
+  'pomodoro-study-timer': {
+    tagline: "A calm Pomodoro study timer with tasks and stats — free, private, in your browser.",
+    intro: [
+      "When studying feels messy, a simple timer can make it lighter. Set a 25-minute focus session, take a short break, and repeat. This Pomodoro Study Timer keeps the whole rhythm in one clean screen so you can start without overthinking.",
+      "You can customize focus and break lengths, add the task you’re working on, and see your daily progress. Everything runs locally in your browser and saves on your device — no account, no noise."
+    ],
+    features: [
+      ['Focus, short break, long break', 'Switch modes instantly and set custom minutes that match your energy.'],
+      ['Live progress you can feel', 'A countdown, progress ring, and 0–100% progress bar show exactly where you are in the session.'],
+      ['Tasks with pomodoro counts', 'Add tasks, pick what you’re focusing on, and track completed pomodoros.'],
+      ['Daily stats', 'See today’s pomodoros, focus minutes, and finished tasks — saved locally on your device.'],
+      ['Gentle alerts', 'Optional sound and browser notifications tell you when it’s time to focus or rest.'],
+      ['Private by default', 'No sign-up, no uploads. Your timer and tasks stay in your browser.'],
+    ],
+    steps: [
+      ['Add a task', 'Type what you want to study or work on and add it to the list.'],
+      ['Choose your timing', 'Use the default 25/5/15 minutes or set your own focus and break lengths.'],
+      ['Press Start', 'Focus until the timer ends. The progress ring and percentage keep you on track.'],
+      ['Take breaks and repeat', 'When the session ends, take a short or long break, then start the next focus round.'],
+    ],
+    faqs: [
+      ['Is this Pomodoro timer free?', 'Yes. It’s free to use with no sign-up and no limits.'],
+      ['Does it save my tasks and stats?', 'Yes. Your settings, tasks, and today’s stats are saved locally in your browser on this device.'],
+      ['Can I change the Pomodoro length?', 'Yes. You can customize focus, short break, long break, and how often a long break happens.'],
+      ['Will it make a sound when the timer ends?', 'Yes, if sound alerts are on. You can also enable browser notifications.'],
+      ['Does it work offline?', 'After the page loads, the timer works locally in your browser.'],
+      ['Can I use it on my phone?', 'Yes. The layout is mobile-friendly and works in modern mobile browsers.'],
+    ],
+  },
   'weekly-study-timetable-generator': {
     tagline: 'Build a weekly study timetable that fits your real available hours.',
     intro: [

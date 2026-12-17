@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "lastIndex": 7,
-  "lastCategory": "Gaming & Fun",
-  "totalRuns": 91,
-  "nextIndex": 8,
-  "nextCategory": "Students & Education",
+  "lastIndex": 8,
+  "lastCategory": "Students & Education",
+  "totalRuns": 92,
+  "nextIndex": 9,
+  "nextCategory": "Academic Writing & Citation",
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
@@ -58,10 +58,10 @@
     },
     "Students & Education": {
       "index": 8,
-      "toolsAdded": 2,
-      "lastPicked": "2026-12-11",
+      "toolsAdded": 3,
+      "lastPicked": "2026-12-17",
       "lastResult": "built",
-      "lastSlug": "weekly-study-timetable-generator"
+      "lastSlug": "pomodoro-study-timer"
     },
     "Study & Exam Prep": {
       "index": 9,
