@@ -512,3 +512,8 @@ DATE: 2026-12-16
 TOOL: PDF Metadata Remover & Privacy Sanitizer (https://toolsmaya.com/?tool=pdf-metadata-remover-privacy-sanitizer)
 TYPE: 3:4 Instagram / Facebook Editorial Post
 PROMPT: A clean, premium 3:4 vertical editorial photograph of a confident South Asian woman privacy-conscious professional at a minimal modern desk, holding a sleek tablet showing a PDF document with hidden metadata markers being stripped away and a crisp "Zero Upload — Sanitized PDF" badge, soft emerald and teal accent lighting, a few blurred paperwork sheets in the background, natural shallow depth of field, calm trustworthy mood, subtle minimal text space at top for "Strip PDF Metadata — Free & Private | Tools Maya", photorealistic, high detail.
+
+DATE: 2026-12-17
+TOOL: Screenshot Beautifier & Mockup Generator (screenshot-beautifier)
+TYPE: Instagram/Facebook 3:4
+PROMPT: Create a premium 3:4 vertical social media poster for "Tools Maya" featuring the new "Screenshot Beautifier & Mockup Generator" tool. Show a confident, warm Indian woman creator (Maya persona, smart friendly smile, modern casual outfit) holding a laptop/tablet while a glowing before/after floating mockup pops out: left side a plain dull screenshot, right side the same screenshot transformed into a beautiful browser-frame mockup with soft purple-pink gradient background, rounded corners, and subtle shadow. Clean modern UI aesthetic, bright but premium colors (indigo, pink, white), big bold readable headline text: "Make Screenshots Look Pro". Subtext: "Free • No Upload • 100% Private". Small Tools Maya logo/wordmark area, website URL "toolsmaya.com" at bottom. High-detail, crisp typography, social-media-ready, no clutter, no watermark, 3:4 aspect ratio.
