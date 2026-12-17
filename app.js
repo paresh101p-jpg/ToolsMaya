@@ -14,7 +14,7 @@ document.querySelectorAll('img[data-hide-on-error]').forEach((img) => {
 });
 let catalog = { categories: [], tools: [] };
 let activeCategory = 'All';
-let activeSort = 'latest';
+let activeSort = 'popular';
 let searchQuery = '';
 let currentPage = 1;
 let activeToolSlug = null;
