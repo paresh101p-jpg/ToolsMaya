@@ -1,19 +1,19 @@
 {
   "strong-password-generator": {
-    "lastCheckedCommit": "3c414725ee4f6ff21fcedf7fcc2955d9a50e311f",
+    "lastCheckedCommit": "8aa037e8244516d63f7235457bb9d26c0fb83777",
     "knownFeatures": [
       "Upgrade all 4 live tools",
       "feat(tool): add Print + Web"
     ]
   },
   "fraction-to-decimal": {
-    "lastCheckedCommit": "3c414725ee4f6ff21fcedf7fcc2955d9a50e311f",
+    "lastCheckedCommit": "8aa037e8244516d63f7235457bb9d26c0fb83777",
     "knownFeatures": [
       "Upgrade all 4 live tools"
     ]
   },
   "us-passport-photo-maker": {
-    "lastCheckedCommit": "3c414725ee4f6ff21fcedf7fcc2955d9a50e311f",
+    "lastCheckedCommit": "8aa037e8244516d63f7235457bb9d26c0fb83777",
     "knownFeatures": [
       "Fix passport photo tool: keep",
       "Upgrade all 4 live tools",
@@ -21,7 +21,7 @@
     ]
   },
   "local-pdf-redactor": {
-    "lastCheckedCommit": "3c414725ee4f6ff21fcedf7fcc2955d9a50e311f",
+    "lastCheckedCommit": "8aa037e8244516d63f7235457bb9d26c0fb83777",
     "knownFeatures": [
       "Fix PDF Redactor: real PDF",
       "Upgrade all 4 live tools",
@@ -29,20 +29,20 @@
     ]
   },
   "exif-metadata-remover": {
-    "lastCheckedCommit": "3c414725ee4f6ff21fcedf7fcc2955d9a50e311f",
+    "lastCheckedCommit": "8aa037e8244516d63f7235457bb9d26c0fb83777",
     "knownFeatures": [
       "Add Image EXIF & GPS"
     ]
   },
   "us-freelance-invoice-generator": {
-    "lastCheckedCommit": "3c414725ee4f6ff21fcedf7fcc2955d9a50e311f",
+    "lastCheckedCommit": "8aa037e8244516d63f7235457bb9d26c0fb83777",
     "knownFeatures": [
       "P4: Add state tax estimation",
       "feat(new tool): us-freelance-invoice-generator — live"
     ]
   },
   "mortgage-hoa-simulator": {
-    "lastCheckedCommit": "3c414725ee4f6ff21fcedf7fcc2955d9a50e311f",
+    "lastCheckedCommit": "8aa037e8244516d63f7235457bb9d26c0fb83777",
     "knownFeatures": [
       "Add US Mortgage + Property",
       "feat: add Savings Goal Calculator",
@@ -50,13 +50,13 @@
     ]
   },
   "roth-ira-401k-visualizer": {
-    "lastCheckedCommit": "3c414725ee4f6ff21fcedf7fcc2955d9a50e311f",
+    "lastCheckedCommit": "8aa037e8244516d63f7235457bb9d26c0fb83777",
     "knownFeatures": [
       "feat(new tool): roth-ira-401k-visualizer — retirement"
     ]
   },
   "hourly-to-salary-overtime": {
-    "lastCheckedCommit": "3c414725ee4f6ff21fcedf7fcc2955d9a50e311f",
+    "lastCheckedCommit": "8aa037e8244516d63f7235457bb9d26c0fb83777",
     "knownFeatures": [
       "feat(new tool): hourly-to-salary-overtime — salary"
     ]
@@ -92,7 +92,7 @@
     "knownFeatures": []
   },
   "baby-milestones-growth-percentile-calculator": {
-    "lastCheckedCommit": "3c414725ee4f6ff21fcedf7fcc2955d9a50e311f",
+    "lastCheckedCommit": "8aa037e8244516d63f7235457bb9d26c0fb83777",
     "knownFeatures": []
   }
 }

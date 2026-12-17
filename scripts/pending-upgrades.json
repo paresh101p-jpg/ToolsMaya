@@ -13,12 +13,24 @@
         "CSS Gradient Generator: Create linear and radial gradients using the selected colors and export the CSS code."
       ],
       "discoveredAt": "2026-12-17T02:21:35.489Z"
+    },
+    {
+      "slug": "image-resizer",
+      "name": "Image Resizer",
+      "category": "Image & Media",
+      "updatedAt": "2026-12-05",
+      "missingFeatures": [
+        "Preset dimensions: Quick-select buttons for common social media sizes like Instagram square, Facebook cover, and YouTube banner",
+        "Bulk ZIP download: Compress and download all resized images at once as a single ZIP archive",
+        "Canvas background fill: Add padding with a solid color or blur effect to fit specific target aspect ratios without cropping",
+        "Image rotation and flipping: Basic editing tools to rotate 90 degrees or flip horizontally/vertically before resizing"
+      ],
+      "discoveredAt": "2026-12-17T09:42:51.724Z"
     }
   ],
   "checkedToday": {
-    "debt-consolidation-calculator": "2026-12-16",
-    "auto-loan-calculator": "2026-12-16",
     "random-number-generator": "2026-12-17",
-    "color-picker": "2026-12-17"
+    "color-picker": "2026-12-17",
+    "image-resizer": "2026-12-17"
   }
 }
