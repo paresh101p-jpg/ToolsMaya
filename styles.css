@@ -1428,3 +1428,10 @@ body {
   height: auto;
   padding: 10px;
 }
+
+/* Hide 3-column button on mobile */
+@media (max-width: 899px) {
+  .vc-btn[data-cols="3"] {
+    display: none;
+  }
+}
