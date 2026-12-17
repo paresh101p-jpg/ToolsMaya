@@ -1544,3 +1544,47 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
     if (target) observer.observe(target, { attributes: true, attributeFilter: ['class'] });
   });
 })();
+
+// === Persist Category Page in URL (?cat=...) across Refresh ===
+(function initCategoryUrlSync() {
+  const params = new URLSearchParams(window.location.search);
+  const initialCat = params.get('cat');
+
+  document.addEventListener('click', (e) => {
+    const sideItem = e.target.closest('.cat-sidebar-item');
+    if (sideItem) {
+      const cat = sideItem.getAttribute('data-cat');
+      if (cat) history.replaceState(null, '', '?cat=' + encodeURIComponent(cat));
+      return;
+    }
+    const viewAll = e.target.closest('.view-all-btn');
+    if (viewAll) {
+      history.replaceState(null, '', '?cat=all-categories');
+      return;
+    }
+    const backBtn = e.target.closest('#back-to-categories');
+    if (backBtn) {
+      history.replaceState(null, '', '?cat=all-categories');
+      return;
+    }
+    const tab = e.target.closest('#category-tabs .cat-tab:not(.view-all-btn)');
+    if (tab && window.location.search.includes('cat=')) {
+      history.replaceState(null, '', window.location.pathname);
+    }
+  });
+
+  if (initialCat) {
+    const timer = setInterval(() => {
+      if (typeof allTools !== 'undefined' && Array.isArray(allTools) && allTools.length > 0) {
+        clearInterval(timer);
+        if (initialCat === 'all-categories') {
+          const viewAllBtn = document.querySelector('.view-all-btn');
+          if (viewAllBtn) viewAllBtn.click();
+        } else if (typeof selectCategory === 'function') {
+          selectCategory(initialCat);
+        }
+      }
+    }, 80);
+    setTimeout(() => clearInterval(timer), 5000);
+  }
+})();
