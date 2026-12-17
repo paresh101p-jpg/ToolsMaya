@@ -522,3 +522,8 @@ DATE: 2026-12-17
 TOOL: Free Online Screen Recorder (screen-recorder)
 TYPE: Instagram/Facebook 3:4
 PROMPT: Create a premium 3:4 vertical social media poster for "Tools Maya" featuring a new "Free Online Screen Recorder" tool. Show a confident, warm Indian woman creator (Maya persona, friendly smart smile, modern casual-professional outfit) at a desk with a laptop showing a clean screen-recording interface (big red record button, timer, mic/camera icons, screen preview). Add subtle floating icons for screen, mic, camera, and download. Bold readable headline: "Record Your Screen Free". Subtext: "No Upload • No Watermark • 100% Private". Modern indigo/teal/red accent palette, clean UI aesthetic, high detail, crisp typography, Tools Maya branding and "toolsmaya.com" at bottom, 3:4 aspect ratio, no clutter.
+
+DATE: 2026-12-17
+TOOL: Code Screenshot Generator (code-screenshot-generator)
+TYPE: Instagram/Facebook 3:4
+PROMPT: Create a premium 3:4 vertical social media poster for "Tools Maya" featuring a new "Code Screenshot Generator" tool. Show a confident, warm Indian woman creator (Maya persona, friendly smart smile, modern casual outfit) beside a floating beautiful code snippet card with macOS window dots, colorful syntax-highlighted code, and a vibrant purple-blue gradient background. Headline: "Turn Code Into Beautiful Images". Subtext: "Free • No Upload • No Watermark". Clean developer aesthetic, crisp UI, soft glow, indigo/purple/pink palette, Tools Maya branding and "toolsmaya.com" at bottom, 3:4 aspect ratio, no clutter.
