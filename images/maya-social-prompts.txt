@@ -537,3 +537,8 @@ DATE: 2026-12-17
 TOOL: Pomodoro Study Timer (pomodoro-study-timer)
 TYPE: Instagram/Facebook 3:4
 PROMPT: Create a premium 3:4 vertical social media poster for "Tools Maya" featuring a new "Pomodoro Study Timer" tool. Show a confident, warm Indian woman creator (Maya persona, calm focused smile, modern casual outfit) sitting at a tidy desk with a laptop/phone showing a clean Pomodoro timer UI (circular progress ring at 62%, 25:00 focus session, task list, small stats). Add soft motivational study vibe, notebook and tea cup, subtle sparkles. Bold headline: "Focus Better. Study Smarter." Subtext: "Free Pomodoro Timer • No Signup • 100% Private". Clean indigo/green/white palette, crisp typography, Tools Maya branding and "toolsmaya.com" at bottom, 3:4 aspect ratio, no clutter.
+
+DATE: 2026-12-17
+TOOL: Citation Generator — APA, MLA, Chicago, Harvard (citation-generator)
+TYPE: Instagram/Facebook 3:4
+PROMPT: Create a premium 3:4 vertical social media poster for "Tools Maya" featuring a new "Citation Generator (APA, MLA, Chicago, Harvard)" tool. Show a confident, warm Indian woman creator (Maya persona, smart friendly smile, modern casual-professional outfit) at a tidy study desk with a laptop displaying a clean citation generator interface: style dropdown (APA/MLA/Chicago/Harvard), source fields, a formatted reference card and a matching in-text citation badge. Add subtle floating icons for quote marks, book, and a checklist, with calm academic blue/indigo accent palette and a clean modern UI aesthetic. Bold readable headline: "Citations in Seconds". Subtext: "APA • MLA • Chicago • Harvard — Free, No Signup, 100% Private". Crisp typography, Tools Maya branding and "toolsmaya.com" at bottom, 3:4 aspect ratio, no clutter.

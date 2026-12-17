@@ -4606,6 +4606,23 @@
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='13' r='8'/><path d='M12 9v4l2 2'/><path d='M10 2h4'/></svg>"
     },
     {
+      "id": "citation-generator",
+      "slug": "citation-generator",
+      "name": "Citation Generator (APA, MLA, Chicago, Harvard)",
+      "category": "Study & Exam Prep",
+      "description": "Generate accurate APA 7, MLA 9, Chicago (author-date), and Harvard citations for websites, books, and journal articles. Copy reference and in-text citations instantly. 100% client-side, no sign-up.",
+      "status": "live",
+      "updatedAt": "2026-12-17",
+      "features": [
+        "APA 7, MLA 9, Chicago (author-date), and Harvard citation styles.",
+        "Website, book, and journal article source forms with the right fields.",
+        "Instant reference list entry plus in-text citation output.",
+        "Build a citation list and copy one or all references in one click.",
+        "100% private in-browser tool — no uploads, no sign-up, no tracking."
+      ],
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M10 11H5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3l2 2v-9z'/><path d='M21 11h-5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3l2 2v-9z'/><path d='M7 7h.01'/><path d='M17 7h.01'/></svg>"
+    },
+    {
       "id": 214,
       "slug": "free-printable-flashcard-maker-with-spaced-repetition-study",
       "name": "Flashcard Maker & Spaced Repetition Study",

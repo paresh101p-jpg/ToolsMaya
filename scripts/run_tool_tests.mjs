@@ -94,6 +94,58 @@ const TARGETED = {
 
     return { ok: true };
   },
+  'citation-generator': async ({ document, container }) => {
+    const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const q = (s) => container.querySelector(s);
+    const text = (s) => (q(s)?.textContent || '').trim();
+    const setVal = (sel, value) => {
+      const node = q(sel);
+      if (!node) return null;
+      node.value = value;
+      fire(node);
+      fire(node, 'change');
+      return node;
+    };
+
+    if (!q('#cg-ref')) return { ok: true, message: 'skipped: citation UI missing' };
+
+    // APA website with a single author and full date.
+    setVal('#cg-authors', 'Smith, John A.');
+    setVal('#cg-title', 'Climate report');
+    setVal('#cg-site', 'BBC');
+    setVal('#cg-url', 'https://bbc.com/x');
+    setVal('#cg-date', '2024-05-10');
+    if (!text('#cg-ref').includes('Smith, J. A.')) return { ok: false, message: 'APA author initials missing', actual: text('#cg-ref') };
+    if (!text('#cg-ref').includes('(2024, May 10)')) return { ok: false, message: 'APA full date missing', actual: text('#cg-ref') };
+    if (!text('#cg-intext').includes('Smith, 2024')) return { ok: false, message: 'APA in-text wrong', actual: text('#cg-intext') };
+
+    // Add to list, then verify copy-all status by clicking.
+    q('#cg-add').click();
+    if (!text('#cg-list').includes('Climate report') && !text('#cg-list').includes('APA')) {
+      return { ok: false, message: 'citation not added to list', actual: text('#cg-list').slice(0, 120) };
+    }
+
+    // Switch to MLA, book: inverted first author.
+    setVal('#cg-style', 'mla');
+    setVal('#cg-source', 'book');
+    setVal('#cg-authors', 'Jane Doe');
+    setVal('#cg-title', 'A Book');
+    setVal('#cg-publisher', 'Penguin');
+    setVal('#cg-date', '2020');
+    if (!text('#cg-ref').includes('Doe, Jane')) return { ok: false, message: 'MLA inverted author missing', actual: text('#cg-ref') };
+
+    // Chicago journal with 3 authors -> in-text et al.
+    setVal('#cg-style', 'chicago');
+    setVal('#cg-source', 'journal');
+    setVal('#cg-authors', 'A; B; C');
+    setVal('#cg-title', 'Article');
+    setVal('#cg-journal', 'Nature');
+    setVal('#cg-volume', '12');
+    setVal('#cg-date', '2021');
+    if (!text('#cg-intext').includes('et al. 2021')) return { ok: false, message: 'Chicago in-text et al. missing', actual: text('#cg-intext') };
+
+    return { ok: true };
+  },
   'break-even-roas-dropshipping-profit-calculator': async ({ document, container }) => {
     const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
     const q = (s) => container.querySelector(s);

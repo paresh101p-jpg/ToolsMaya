@@ -5863,6 +5863,35 @@ export const TOOL_CONTENT = {
       ['Does it work on a phone?', 'Yes. The layout stacks categories vertically on small screens and every input is touch-friendly.']
     ]
   },
+  'citation-generator': {
+    tagline: "Generate APA, MLA, Chicago, and Harvard citations fast — free, private, in your browser.",
+    intro: [
+      "Citations are easy to get wrong and annoying to format by hand. This Citation Generator helps you build clean reference list entries and matching in-text citations for websites, books, and journal articles in APA 7, MLA 9, Chicago (author-date), and Harvard style.",
+      "Fill in the source details, pick your style, and copy the result in one click. You can also build a small citation list for your assignment. Everything runs 100% in your browser — no sign-up, no uploads, and no tracking."
+    ],
+    features: [
+      ['Four citation styles', 'Switch between APA 7th, MLA 9th, Chicago (author-date), and Harvard formats.'],
+      ['Website, book, and journal support', 'The form shows the right fields for the source you are citing.'],
+      ['Reference + in-text output', 'Get both the full reference entry and the matching in-text citation.'],
+      ['Citation list builder', 'Add multiple citations to a list and copy them all at once.'],
+      ['Copy in one click', 'Copy the reference or in-text citation without reformatting.'],
+      ['Private by default', 'Your sources stay on your device. Nothing is uploaded to a server.']
+    ],
+    steps: [
+      ['Choose style and source', 'Select APA, MLA, Chicago, or Harvard and pick website, book, or journal.'],
+      ['Enter source details', 'Add author(s), title, date, URL/DOI, and other fields shown for that source.'],
+      ['Generate the citation', 'Review the reference entry and in-text citation instantly.'],
+      ['Copy or save to list', 'Copy the citation or add it to your list to build a quick bibliography.']
+    ],
+    faqs: [
+      ['Is this citation generator free?', 'Yes. It is free to use with no sign-up and no limits.'],
+      ['Which citation styles are supported?', 'APA 7th edition, MLA 9th edition, Chicago (author-date), and Harvard.'],
+      ['Can I cite websites, books, and journals?', 'Yes. Choose the source type and the form will show the relevant fields.'],
+      ['Is my data uploaded?', 'No. Everything runs in your browser. Your source details are not sent to a server.'],
+      ['Can I copy the in-text citation too?', 'Yes. The tool shows both the reference list entry and the in-text citation with separate copy buttons.'],
+      ['Are the citations always perfect?', 'The tool follows common formatting rules, but always double-check against your instructor or publisher guidelines.']
+    ]
+  },
   'pomodoro-study-timer': {
     tagline: "A calm Pomodoro study timer with tasks and stats — free, private, in your browser.",
     intro: [
