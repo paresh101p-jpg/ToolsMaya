@@ -14,11 +14,23 @@
         "Integer parity filter: Option to restrict generation to strictly even or strictly odd numbers."
       ],
       "discoveredAt": "2026-12-16T21:42:42.057Z"
+    },
+    {
+      "slug": "color-picker",
+      "name": "Color Picker",
+      "category": "Developer & Security",
+      "updatedAt": "2026-12-05",
+      "missingFeatures": [
+        "Color Harmony Generator: Generate complementary, analogous, triad, and tetradic color palettes instantly.",
+        "Contrast Checker: Check accessibility and WCAG contrast ratios between foreground and background colors.",
+        "Image Color Eyedropper: Upload an image or paste a screenshot to extract and pick colors directly from it.",
+        "Shades and Tints Generator: Generate lighter and darker variations of the selected color in a grid view.",
+        "CSS Gradient Generator: Create linear and radial gradients using the selected colors and export the CSS code."
+      ],
+      "discoveredAt": "2026-12-17T02:21:35.489Z"
     }
   ],
   "checkedToday": {
-    "debt-consolidation-calculator": "2026-12-16",
-    "auto-loan-calculator": "2026-12-16",
-    "random-number-generator": "2026-12-16"
+    "color-picker": "2026-12-17"
   }
 }
