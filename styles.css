@@ -1570,3 +1570,29 @@ body {
   font-weight: 600;
   cursor: pointer;
 }
+
+/* Staggered top-to-bottom loading animation */
+@keyframes tmFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.topbar { animation: tmFadeUp 0.25s ease backwards; }
+.search-wrap { animation: tmFadeUp 0.28s ease 0.04s backwards; }
+.hero { animation: tmFadeUp 0.3s ease 0.07s backwards; }
+#view-controls { animation: tmFadeUp 0.3s ease 0.1s backwards; }
+#tools-grid .tool-card { animation: tmFadeUp 0.28s ease backwards; }
+#tools-grid .tool-card:nth-child(1) { animation-delay: 0.05s; }
+#tools-grid .tool-card:nth-child(2) { animation-delay: 0.08s; }
+#tools-grid .tool-card:nth-child(3) { animation-delay: 0.11s; }
+#tools-grid .tool-card:nth-child(4) { animation-delay: 0.14s; }
+#tools-grid .tool-card:nth-child(5) { animation-delay: 0.17s; }
+#tools-grid .tool-card:nth-child(6) { animation-delay: 0.20s; }
+#tools-grid .tool-card:nth-child(n+7) { animation-delay: 0.22s; }
+#latest-blogs-section { animation: tmFadeUp 0.35s ease 0.24s backwards; }
