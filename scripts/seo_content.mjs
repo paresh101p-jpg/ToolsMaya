@@ -8949,6 +8949,36 @@ export const TOOL_CONTENT = {
       { q: 'Does it work offline and on a phone?', a: 'Yes. The layout is mobile-friendly and the PDF library is bundled with the site, so after the page loads the tool keeps working without a network connection.' }
     ]
   },
+  'ats-resume-score-checker': {
+    tagline: 'Paste your resume and a job description to get an instant ATS match score, missing keywords and section checks — all in your browser.',
+    intro: 'Sending a resume into an ATS black box is frustrating. You never know whether a real person will ever see it, or whether an automated filter rejected it before anyone looked. The ATS Resume Score Checker takes the guesswork out: paste your resume and the job description, and it compares keywords, scores the match from 0 to 100, lists the keywords you are missing, and checks whether all the important sections are present.\n\nIt works entirely in your browser. Your resume and the job description never leave your device, there is no signup, no upload and no paywall — unlike tools that charge per scan or hide results behind a subscription. Think of it as a free, private dress rehearsal before you hit apply.',
+    features: [
+      'Instant 0-100 ATS match score based on keyword overlap with the job description',
+      'Missing keyword list so you know exactly what to add',
+      'Common keywords already covered in both documents',
+      'Resume section check: contact, summary, experience, education and skills',
+      'Word counts, keyword counts and plain-language ATS formatting tips',
+      'One-click copy or download of the score report as a .txt file',
+      '100% client-side, free, private — no signup, no upload, no API key'
+    ],
+    steps: [
+      'Paste your resume text into the Resume text box.',
+      'Paste the job description into the Job description box.',
+      'Click Calculate ATS Score and watch the live progress reach 100%.',
+      'Read your match score, verdict, missing keywords and section checklist.',
+      'Add the missing keywords naturally, then re-check until you are happy.',
+      'Copy or download the report to keep it handy while you edit.'
+    ],
+    faqs: [
+      { q: 'Is this ATS score checker really free?', a: 'Yes. It is 100% free with no signup, no subscription, no paywall and no ads.' },
+      { q: 'Does my resume get uploaded anywhere?', a: 'No. Everything is calculated in your own browser. Your resume and job description never leave your device.' },
+      { q: 'Which jobs does this work for?', a: 'Any role where you have a job description to compare against — tech, marketing, operations, retail, healthcare and more.' },
+      { q: 'Does a high score guarantee an interview?', a: 'No. The score helps your resume pass keyword filters, but interviews still depend on your experience, portfolio and how you present yourself.' },
+      { q: 'Can I use this without a job description?', a: 'You need a job description for the comparison. Without one, there is nothing to match your resume against.' },
+      { q: 'What file formats does it support?', a: 'It works with plain text you paste in. Copy from PDF, Word or Google Docs and paste — the tool does not parse files directly.' },
+      { q: 'Does it work on a phone?', a: 'Yes. The layout is mobile-friendly, so you can check your resume from any phone or tablet.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

@@ -354,10 +354,12 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [1099 Self-Employment & Quarterly Estimated Tax Calculator](https://toolsmaya.com/?tool=1099-self-employment-quarterly-tax-calculator): Calculate US 1099-NEC self-employment tax (15.3%), federal income tax, and Q1-Q4 IRS quarterly estimated payments 100% locally.
 - [PDF Metadata Remover & Privacy Sanitizer](https://toolsmaya.com/?tool=pdf-metadata-remover-privacy-sanitizer): Strip PDF author names, XMP metadata, hidden scripts, links, comments and document IDs locally — zero upload, no signup.
 - [Classroom Seating Chart Maker](https://toolsmaya.com/?tool=classroom-seating-chart-maker): Build a classroom seating chart with rows, groups, or U-shape layouts. Add students, drag to assign, randomize fairly, and print or export as PNG — 100% private.
+- [ATS Resume Score Checker](https://toolsmaya.com/?tool=ats-resume-score-checker): Paste your resume and a job description to get an instant ATS match score, missing keywords, section checks and ATS-friendly tips — 100% local, no upload, no signup.
 
 ## Guides
 
 - [72+ Trending 9:16 AI Image Prompts for Men, Women & Couples (2026 Guide) | Tools Maya](https://toolsmaya.com/blog/trending-ai-image-prompts-guide): Copy-paste 72+ top world-trending 9:16 AI image prompts for Google Flow, Gemini, and Nano Banana. Keep your exact face and body proportions from any reference photo.
+- [ATS Resume Score Checker: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/ats-resume-score-checker): Guide: Paste your resume and a job description to get an instant ATS match score, missing keywords, section checks and ATS-friendly tips — 100% local, no.
 - [Citation Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/citation-generator): Guide: Generate accurate APA 7, MLA 9, Chicago (author-date), and Harvard citations for websites, books, and journal articles. Copy reference and in-text.
 - [Classroom Seating Chart Maker: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/classroom-seating-chart-maker): Guide: Build a classroom seating chart with rows, groups, or U-shape layouts. Add students, drag to assign, randomize fairly, and print or export as PNG .
 - [Code Screenshot Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/code-screenshot-generator): Guide: Turn code snippets into beautiful shareable images with themes, window frames, gradient backgrounds, padding, shadow, and line numbers — 100%.
