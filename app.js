@@ -1503,7 +1503,10 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
   let expanded = false;
 
   function renderSidebar() {
-    if (typeof allTools === 'undefined' || !Array.isArray(allTools) || allTools.length === 0) return;
+    if (typeof allTools === 'undefined' || !Array.isArray(allTools) || allTools.length === 0) {
+      setTimeout(renderSidebar, 120);
+      return;
+    }
     const cats = [...new Set(allTools.map((t) => t.category).filter(Boolean))];
     const visible = expanded ? cats : cats.slice(0, 30);
 
