@@ -547,3 +547,8 @@ DATE: 2026-12-17
 TOOL: Classroom Seating Chart Maker (classroom-seating-chart-maker)
 TYPE: Instagram/Facebook 3:4
 PROMPT: Create a premium 3:4 vertical social media poster for "Tools Maya" featuring a new "Classroom Seating Chart Maker" tool. Show a confident, warm Indian woman teacher (Maya persona, friendly smart smile, modern casual-professional outfit) standing in a bright classroom beside a chart display showing a clean seating grid with student name cards, a few group tables and a front-of-class label. Add subtle floating icons for drag-and-drop, shuffle/randomize and print, with a calm indigo/teal accent palette and a tidy, welcoming classroom vibe. Bold readable headline: "Seat Your Class in Minutes". Subtext: "Rows • Groups • U-Shape — Free, Private, No Signup". Crisp typography, Tools Maya branding and "toolsmaya.com" at bottom, 3:4 aspect ratio, no clutter.
+
+DATE: 2026-12-17
+TOOL: Image Compressor (image-compressor)
+TYPE: Instagram/Facebook 3:4
+PROMPT: Create a premium 3:4 vertical social media poster for "Tools Maya" featuring the upgraded "Image Compressor" tool. Show a confident, warm Indian woman creator (Maya persona, smart friendly smile, modern casual outfit) holding a phone that displays a clean image compressor interface: quality slider, before/after image cards with a comparison slider, JPG/PNG/WebP format labels, and a ZIP download button. Add subtle floating icons for compress, resize, and lock (privacy), with a clean indigo/teal premium palette and a tidy modern UI aesthetic. Bold readable headline: "Shrink Images. Keep Quality." Subtext: "JPG • PNG • WebP • ZIP Download • 100% Local & Private". Crisp typography, Tools Maya branding and "toolsmaya.com" at bottom, 3:4 aspect ratio, no clutter.
