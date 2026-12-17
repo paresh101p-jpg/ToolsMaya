@@ -1464,3 +1464,10 @@ body {
   margin: 0;
   opacity: 0.8;
 }
+
+/* Keep category tabs and 1/2/3/4/6 controls in one clean bar */
+#view-controls .category-tabs {
+  margin: 0;
+  padding: 0;
+  flex: 1 1 auto;
+}
