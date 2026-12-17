@@ -21,73 +21,40 @@
 
   const seoSection = document.querySelector('.pr-seo');
 
-  const CATEGORIES = [
-    {
-      id: 'festivals',
-      title: '🎉 Festivals & Royal Weddings',
-      desc: 'Diwali, Holi, Navratri Garba, Eid, Christmas, New Year & Royal Palace Wedding prompts.',
+  const catMap = new Map();
+  items.forEach(it => {
+    const c = (it.category || 'Trending').trim();
+    if (!catMap.has(c)) catMap.set(c, []);
+    catMap.get(c).push(it);
+  });
+
+  const CATEGORIES = [];
+  for (const [cname, list] of catMap.entries()) {
+    if (list.length < 3) continue;
+    const slug = cname.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    CATEGORIES.push({
+      id: slug,
+      title: cname,
+      desc: `Explore ${list.length} unique 9:16 reference-photo AI prompts for Men, Women, and Couples in ${cname}.`,
       seoLong: [
-        'Hi, I am Maya! Festival and royal wedding portraits are among the most searched and shared 9:16 vertical AI photo styles in the world. Whether you want a glowing Diwali balcony portrait with brass diyas, a vibrant Holi gulal color splash, a mirror-work Navratri Garba look, or a grand Rajasthani palace wedding shoot, these prompts are crafted to keep your real face and natural skin texture intact.',
-        'Each prompt in this collection is balanced for warm lantern lighting, intricate ethnic embroidery (silk sarees, Banarasi weaves, Zardozi lehengas, and royal sherwanis), and realistic festive bokeh so your generated photo looks like an authentic DSLR editorial shoot rather than a plastic AI filter.',
-        'Pro Tip: For the best result in Google Flow, Gemini, or Nano Banana, upload a clear front-facing reference photo in even lighting with no sunglasses. Copy any Men, Women, or Couple prompt above, paste it with your photo, and generate your 9:16 reel-ready portrait in seconds.'
+        `Hi, I am Maya! Explore our curated ${cname} 9:16 AI image prompt collection with ${list.length} unique, reference-ready prompts for Men, Women, and Couples.`,
+        `Every prompt in ${cname} is crafted for Google Flow, Gemini, and Nano Banana to preserve 100% of your real facial features, hairstyle, and exact body proportions while placing you into a realistic 8K cinematic scene.`,
+        `Pro Tip: Use the Men, Women, and Couple tabs above to filter by subject, click any image to preview full screen, and copy the exact prompt in 1 click.`
       ],
-      filter: i => ['diwali','holi','navratri','wedding','bridal','eid','christmas','new year','poshak','sharara','lehenga','temple'].some(k => (i.category + ' ' + i.prompt).toLowerCase().includes(k))
-    },
-    {
-      id: 'travel',
-      title: '✈️ Luxury & World Travel',
-      desc: 'Paris, Santorini, Dubai, Bali, London, New York, Tokyo, Swiss Alps, Kashmir & Yacht scenes.',
-      seoLong: [
-        'Dreaming of a golden-hour photoshoot in Paris, Santorini, Dubai, Bali, or the Swiss Alps? Our Luxury & World Travel 9:16 AI prompt collection lets Men, Women, and Couples step into iconic global destinations with realistic architectural depth, natural sunlight, and quiet-luxury styling.',
-        'Every prompt is engineered for 9:16 vertical reels and Shorts — from Old Money Italian Riviera yachts and private jet cabins to snowy Kashmir pine peaks, Kyoto sakura blossoms, and Marrakech riads. Your real facial features, hairstyle, and exact body proportions from your reference photo are preserved 100%.',
-        'Pro Tip: Pair travel prompts with a high-resolution reference selfie where your shoulders and head are clearly visible. That helps the AI match perspective, natural shadows, and golden-hour rim lighting seamlessly.'
-      ],
-      filter: i => ['old money','yacht','jet','paris','santorini','dubai','bali','london','new york','tokyo','cherry','swiss','kashmir','goa','milan','moroccan'].some(k => (i.category + ' ' + i.prompt).toLowerCase().includes(k))
-    },
-    {
-      id: 'cyber',
-      title: '⚡ Cyberpunk, Anime & 3D Pixar',
-      desc: 'Futuristic Tokyo neon streets, 3D Pixar characters, modern anime & RGB studio styles.',
-      seoLong: [
-        'Futuristic cyberpunk portraits, 3D Pixar-style character posters, and modern anime transformations are dominating Instagram Reels and YouTube Shorts. In this category, Maya brings together glowing Tokyo rain-slicked neon alleys, holographic couture, RGB gaming studios, and stylized 3D/anime art.',
-        'Unlike generic AI filters that erase your identity, these reference-ready prompts instruct the model to keep your recognizable facial structure and expression while rendering dramatic cyan-magenta rim lighting or crisp animated textures.',
-        'Pro Tip: Try both Men, Women, and Couple tabs above — 3D Pixar Couple Posters and Cyberpunk Neon Street portraits are especially popular for profile pictures, reel covers, and birthday surprises.'
-      ],
-      filter: i => ['cyberpunk','neon','studio','hologram','anime','pixar','3d'].some(k => (i.category + ' ' + i.prompt).toLowerCase().includes(k))
-    },
-    {
-      id: 'street',
-      title: '🕶️ Streetwear, Fitness & Cars',
-      desc: '90s Kodak film, Mafia aesthetic, Boss/CEO, Gym editorial, Supercars & Superbikes.',
-      seoLong: [
-        'Looking for bold, high-contrast editorial energy? Our Streetwear, Fitness & Cars category features 90s Kodak Portra film grain portraits, sharp Boss/CEO skyscraper shots, dark moody mafia overcoats, industrial gym lighting, matte supercars, and coastal sportbike riders.',
-        'Every prompt specifies camera realism, shallow depth of field, and crisp fabric textures so leather jackets, tailored suits, and athletic wear look genuinely photographed on location.',
-        'Pro Tip: Use the Men, Women, and Couple filter buttons above to quickly find matching solo or duo streetwear and luxury car prompts.'
-      ],
-      filter: i => ['streetwear','90s','supercar','superbike','mafia','boss','ceo','gym','athleisure'].some(k => (i.category + ' ' + i.prompt).toLowerCase().includes(k))
-    },
-    {
-      id: 'nature',
-      title: '🌿 Nature, Rain & Cozy',
-      desc: 'Golden Hour beaches, Monsoon rain, Autumn parks, Sunflower fields, Bookstores & Fireplaces.',
-      seoLong: [
-        'Soft natural light, monsoon rain reflections, golden-hour ocean waves, autumn leaves, and cozy fireplace evenings never go out of style. This category is curated for calm, aesthetic 9:16 storytelling portraits for Men, Women, and Couples.',
-        'Whether it is walking barefoot on the shoreline at sunset, sharing a clear umbrella on a rainy street, or sitting beside a blooming lotus pond, each prompt preserves your natural skin tone and authentic expression.',
-        'Pro Tip: Click any image card to open the full-screen preview and copy the complete 8K prompt in one tap.'
-      ],
-      filter: i => ['beach','rain','monsoon','autumn','winter','snow','sunflower','lotus','lavender','fireplace','coffee','bookstore','underwater'].some(k => (i.category + ' ' + i.prompt).toLowerCase().includes(k))
-    },
-    {
-      id: 'all',
-      title: '🌟 All Trending Prompts',
-      desc: 'Browse every single 9:16 AI image prompt across Men, Women, and Couples in one place.',
-      seoLong: [
-        'Explore the complete Tools Maya 9:16 AI Image Prompt Library in one place. Every prompt is researched from today’s top global and Indian social media trends and written to preserve 100% of your real face and likeness from your reference photo.',
-        'Use the All, Men, Women, and Couple tabs or the search bar above to instantly jump to any outfit, festival, travel destination, or cinematic style.'
-      ],
-      filter: () => true
-    }
-  ];
+      filter: i => (i.category || '').trim() === cname
+    });
+  }
+  CATEGORIES.sort((a, b) => items.filter(b.filter).length - items.filter(a.filter).length);
+  CATEGORIES.push({
+    id: 'all',
+    title: '🌟 All Trending Prompts',
+    desc: `Browse all ${items.length} 9:16 AI image prompts across every category for Men, Women, and Couples.`,
+    seoLong: [
+      'Explore the complete Tools Maya 9:16 AI Image Prompt Library in one place. Every prompt is researched from today’s top global and Indian social media trends and written to preserve 100% of your real face and likeness from your reference photo.',
+      'Use the All, Men, Women, and Couple tabs or the search bar above to instantly jump to any outfit, festival, travel destination, or cinematic style.'
+    ],
+    filter: () => true
+  });
 
   function copyText(text, btn) {
     navigator.clipboard.writeText(text).then(() => {
