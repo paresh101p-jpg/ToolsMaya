@@ -1501,13 +1501,20 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
   if (!sidebar || !layout) return;
 
   let expanded = false;
+  let cachedCats = null;
 
-  function renderSidebar() {
-    if (typeof allTools === 'undefined' || !Array.isArray(allTools) || allTools.length === 0) {
-      setTimeout(renderSidebar, 120);
-      return;
+  async function renderSidebar() {
+    if (!cachedCats) {
+      try {
+        const res = await fetch('tools_catalog.json');
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (data.tools || []);
+        cachedCats = [...new Set(list.map((t) => t.category).filter(Boolean))];
+      } catch (e) {
+        return;
+      }
     }
-    const cats = [...new Set(allTools.map((t) => t.category).filter(Boolean))];
+    const cats = cachedCats;
     const visible = expanded ? cats : cats.slice(0, 30);
 
     sidebar.innerHTML = visible.map((cat) => {
