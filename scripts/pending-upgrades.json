@@ -1,21 +1,6 @@
 {
   "tools": [
     {
-      "slug": "random-number-generator",
-      "name": "Random Number Generator",
-      "category": "General Utilities",
-      "updatedAt": "2026-12-05",
-      "missingFeatures": [
-        "List view and grid display options: Toggle between comma-separated lists, vertical columns, and grid layouts for generated numbers.",
-        "Integer and Decimal formatting: Control decimal places and thousands separators for cleaner output of large or fractional numbers.",
-        "Sorting options: Automatically sort generated numbers in ascending or descending order.",
-        "Export options: Export generated numbers directly to CSV, TXT, or JSON file formats.",
-        "Statistics summary: Instant calculation of sum, average, min, max, and count for the current batch of numbers.",
-        "Integer parity filter: Option to restrict generation to strictly even or strictly odd numbers."
-      ],
-      "discoveredAt": "2026-12-16T21:42:42.057Z"
-    },
-    {
       "slug": "color-picker",
       "name": "Color Picker",
       "category": "Developer & Security",
@@ -31,6 +16,9 @@
     }
   ],
   "checkedToday": {
+    "debt-consolidation-calculator": "2026-12-16",
+    "auto-loan-calculator": "2026-12-16",
+    "random-number-generator": "2026-12-17",
     "color-picker": "2026-12-17"
   }
 }

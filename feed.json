@@ -15,6 +15,24 @@
   ],
   "items": [
     {
+      "id": "https://toolsmaya.com/blog/random-number-generator",
+      "url": "https://toolsmaya.com/blog/random-number-generator",
+      "title": "Random Number Generator — Free, Fast & Private Guide |",
+      "summary": "Guide: Generate random numbers with custom range, step, count, unique/odd/even filters, sorting, grid/list views, stats, and CSV/TXT/JSON export. 100%.",
+      "image": "https://toolsmaya.com/assets/og/tool-random-number-generator.png",
+      "date_published": "2026-12-17T09:00:00Z",
+      "date_modified": "2026-12-17T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/1099-self-employment-quarterly-tax-calculator",
       "url": "https://toolsmaya.com/blog/1099-self-employment-quarterly-tax-calculator",
       "title": "1099 Self-Employment & Quarterly Estimated Tax Calculator",
@@ -6126,24 +6144,6 @@
       "date_modified": "2026-12-05T09:00:00Z",
       "tags": [
         "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/random-number-generator",
-      "url": "https://toolsmaya.com/blog/random-number-generator",
-      "title": "Random Number Generator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Generate random numbers with custom range, step, count, unique-only mode and optional seed — 100% client-side, no sign-up, no ads. Free, private and.",
-      "image": "https://toolsmaya.com/assets/og/tool-random-number-generator.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "General Utilities"
       ],
       "authors": [
         {

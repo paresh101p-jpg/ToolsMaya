@@ -57,7 +57,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [BMI Calculator (Metric & Imperial)](https://toolsmaya.com/?tool=bmi-calculator): Adult, child and pregnancy BMI with healthy ranges, waist risk context, alternative indices and a local trend chart. Metric or imperial, nothing uploaded.
 - [Word Counter & Text Analyzer](https://toolsmaya.com/?tool=word-counter): Count words, characters and reading time while you type, with readability scores, keyword density, clean-up actions, text-to-speech and a word goal. 100% local.
 - [Unit Converter — 70+ Length, Weight, Temp & Engineering Units](https://toolsmaya.com/?tool=unit-converter): Convert 70+ units across 12 categories: length, weight, temperature, volume, area, speed, data storage, time, pressure, energy, power, and angle. Instant swap, all-units table & CSV export — 100% offline.
-- [Random Number Generator](https://toolsmaya.com/?tool=random-number-generator): Generate random numbers with custom range, step, count, unique-only mode and optional seed — 100% client-side, no sign-up, no ads.
+- [Random Number Generator — Free, Fast & Private](https://toolsmaya.com/?tool=random-number-generator): Generate random numbers with custom range, step, count, unique/odd/even filters, sorting, grid/list views, stats, and CSV/TXT/JSON export. 100% client-side, no sign-up.
 - [Color Picker](https://toolsmaya.com/?tool=color-picker): Live color picker with HEX, RGB, HSL, HSV and CMYK conversions, color swatches/palette and copy-to-clipboard — 100% client-side, no sign-up, no ads.
 - [Image Resizer](https://toolsmaya.com/?tool=image-resizer): Resize images locally on canvas — custom dimensions, percentage, quality and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.
 - [Image Compressor](https://toolsmaya.com/?tool=image-compressor): Compress images locally on canvas — adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.
@@ -350,6 +350,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 
 ## Guides
 
+- [Random Number Generator — Free, Fast & Private Guide |](https://toolsmaya.com/blog/random-number-generator): Guide: Generate random numbers with custom range, step, count, unique/odd/even filters, sorting, grid/list views, stats, and CSV/TXT/JSON export. 100%.
 - [1099 Self-Employment & Quarterly Estimated Tax Calculator](https://toolsmaya.com/blog/1099-self-employment-quarterly-tax-calculator): Guide: Calculate US 1099-NEC self-employment tax (15.3%), federal income tax, and Q1-Q4 IRS quarterly estimated payments 100% locally. Free, private and.
 - [1RM, RPE & Progressive Overload Planner Guide | Tools Maya](https://toolsmaya.com/blog/one-rm-rpe-overload-planner): Guide: Calculate your 1-Rep Max (Epley, Brzycki, RPE-adjusted), barbell plate loading, and 6-week progressive overload schedule in kg or lbs.
 - [52-Week Money Saving Challenge Planner Guide | Tools Maya](https://toolsmaya.com/blog/52-week-money-saving-challenge-planner): Guide: Plan your 52-week money saving challenge with custom weekly deposits, 9+ global currencies, cumulative totals, and CSV export. Free, private and.
@@ -690,7 +691,6 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Image to PDF Converter: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/image-to-pdf): Guide: Turn JPG, PNG and WebP images into one clean PDF with page size, margins, rotation and multi-image layouts. Free, private, no watermark and no upload.
 - [Password Strength Checker: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/password-strength-checker): Guide: Check password strength locally — entropy, length, charset mix and common-pattern detection — 100% client-side, nothing is sent anywhere.
 - [Paycheck & Take-Home Pay Calculator Guide | Tools Maya](https://toolsmaya.com/blog/paycheck-calculator): Guide: Estimate take-home pay in the US, UK, Australia and India. See federal, state and payroll taxes, 401(k), FICA and net pay per paycheck — free.
-- [Random Number Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/random-number-generator): Guide: Generate random numbers with custom range, step, count, unique-only mode and optional seed — 100% client-side, no sign-up, no ads. Free, private and.
 - [Text to Speech Guide: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/text-to-speech): Guide: Type text and listen in the browser's built-in voice — voice select, rate, pitch and volume with play / pause / stop — 100% client-side, no server.
 
 ## Site

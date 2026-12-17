@@ -2020,23 +2020,34 @@ export const TOOL_CONTENT = {
     ]
   },
   'random-number-generator': {
-    tagline: "Random Number Generator — free, private, and instant browser tool by Tools Maya.",
+    tagline: "Pick fair random numbers in seconds — with the controls real work actually needs.",
     intro: [
-      "Random Number Generator is a focused, no-nonsense utility for a task that should not need an app install or an account. Enter your values, read the answer, and copy it where you need it — all on your device.",
-      "Everything is calculated locally in your browser, so you can try as many variations as you like without worrying about privacy. No values are uploaded or stored anywhere."
+      "Need a fair number for a giveaway, a classroom activity, a raffle ticket, a quick simulation, or a password-friendly PIN? You shouldn't have to install an app or hand your data to a random website just to get one. I built this Random Number Generator so you can set your range, hit generate, and get a clean result right in your browser.",
+      "It goes beyond a single dice roll. You can generate up to 10,000 numbers at once, force unique picks, limit results to even or odd integers, sort them, format decimals, and export the whole batch as CSV, TXT, or JSON. Add a seed when you want the same sequence again — handy for demos, tests, or classroom exercises. Everything runs on your device, so nothing you type is uploaded or saved anywhere."
     ],
     features: [
-
+      "Custom range, step, and count (1 to 10,000 numbers) so you can model anything from a 1–6 dice roll to a 1,000,000-row sample.",
+      "Unique-only mode prevents repeats, with even-only or odd-only filters for integer draws.",
+      "Sort results ascending or descending, control decimal places (0–10), and toggle thousands separators for big numbers.",
+      "See results as a comma list, a numbered column, or a grid — pick the view that fits how you'll use the numbers.",
+      "Instant stats for every batch: count, sum, average, minimum, maximum, and range.",
+      "Copy in one tap or export to CSV, TXT, or JSON. Runs 100% locally with no sign-up and no ads."
     ],
     steps: [
-      "Open Random Number Generator; there is nothing to install and no sign-up.",
-      "Type the numbers, dates, or text from your own case.",
-      "Adjust units, precision, or mode until the output matches what you need.",
-      "Read the result and the explanation so you can double-check it.",
-      "Copy or save the result for later use."
+      "Set your minimum and maximum. Add a step if you need jumps like 5, 10, or 0.5.",
+      "Choose how many numbers you want (up to 10,000) and set decimal places if you need fractional values.",
+      "Pick options that fit your case: unique-only, even/odd integers, sorting, and a display layout (list, column, or grid).",
+      "Click Generate Numbers and watch the progress bar reach 100%. For repeatable results, type a seed like \"classroom-1\" before generating.",
+      "Copy the result or export it as CSV, TXT, or JSON. The stats panel shows sum, average, min, max, and range so you can sanity-check the batch."
     ],
     faqs: [
-
+      { q: "Is this random number generator really free?", a: "Yes. It's completely free on Tools Maya with no sign-up, no paywall, and no usage limit." },
+      { q: "Are the numbers truly random?", a: "For everyday use — giveaways, games, sampling, classroom picks — the browser's random generator is more than fair. If you enter a seed, the result becomes reproducible on purpose, which is useful for testing and demos but not for security or cryptography." },
+      { q: "Can I generate numbers without repeats?", a: "Yes. Turn on \"Unique only\". The tool will pick each number once. If you ask for more unique numbers than the range allows (for example 20 unique numbers between 1 and 10), it will warn you so you can adjust the range." },
+      { q: "How do I pick only even or odd numbers?", a: "Choose \"Even integers only\" or \"Odd integers only\" in the Number type menu and keep decimal places at 0. The tool filters the pool before it picks, so every result matches." },
+      { q: "What does the seed do?", a: "A seed makes the result repeatable. The same range, count, and seed will produce the same numbers every time. Leave it empty when you want a fresh, unpredictable draw." },
+      { q: "Can I export the numbers to Excel or Google Sheets?", a: "Yes. Click Export CSV and open the file in Excel, Google Sheets, or Numbers. You can also export as TXT or JSON depending on what your project needs." },
+      { q: "Is my data uploaded anywhere?", a: "No. Every number is generated inside your browser. Your inputs, seeds, and results never leave your device." }
     ]
   },
   'color-picker': {

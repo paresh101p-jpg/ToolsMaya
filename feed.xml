@@ -6,7 +6,7 @@
   <description>Step-by-step guides, examples and FAQs for free privacy-first browser tools: PDF redaction, image conversion, US converters, passport photos and mortgage maths.</description>
   <language>en-US</language>
   <copyright>© 2026 Tools Maya</copyright>
-  <lastBuildDate>Wed, 16 Dec 2026 09:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 09:00:00 GMT</lastBuildDate>
   <generator>Tools Maya build_seo.mjs</generator>
   <atom:link href="https://toolsmaya.com/feed.xml" rel="self" type="application/rss+xml" />
   <image>
@@ -14,6 +14,17 @@
     <title>Tools Maya Blog</title>
     <link>https://toolsmaya.com/blog/</link>
   </image>
+  <item>
+    <title>Random Number Generator — Free, Fast &amp; Private Guide |</title>
+    <link>https://toolsmaya.com/blog/random-number-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/random-number-generator</guid>
+    <pubDate>Thu, 17 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>General Utilities</category>
+    <description>Guide: Generate random numbers with custom range, step, count, unique/odd/even filters, sorting, grid/list views, stats, and CSV/TXT/JSON export. 100%.</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-random-number-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-random-number-generator.png" width="1200" height="630" />
+  </item>
   <item>
     <title>1099 Self-Employment &amp; Quarterly Estimated Tax Calculator</title>
     <link>https://toolsmaya.com/blog/1099-self-employment-quarterly-tax-calculator</link>
@@ -3753,17 +3764,6 @@
     <description>Guide: Estimate take-home pay in the US, UK, Australia and India. See federal, state and payroll taxes, 401(k), FICA and net pay per paycheck — free.</description>
     <media:content url="https://toolsmaya.com/assets/og/tool-paycheck-calculator.png" medium="image" type="image/png" width="1200" height="630" />
     <media:thumbnail url="https://toolsmaya.com/assets/og/tool-paycheck-calculator.png" width="1200" height="630" />
-  </item>
-  <item>
-    <title>Random Number Generator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://toolsmaya.com/blog/random-number-generator</link>
-    <guid isPermaLink="true">https://toolsmaya.com/blog/random-number-generator</guid>
-    <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
-    <dc:creator>Tools Maya</dc:creator>
-    <category>General Utilities</category>
-    <description>Guide: Generate random numbers with custom range, step, count, unique-only mode and optional seed — 100% client-side, no sign-up, no ads. Free, private and.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-random-number-generator.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-random-number-generator.png" width="1200" height="630" />
   </item>
   <item>
     <title>Text to Speech Guide: Free Tool, Examples, Tips &amp; FAQ</title>
