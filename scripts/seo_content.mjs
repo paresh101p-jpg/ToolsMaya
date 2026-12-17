@@ -2053,22 +2053,37 @@ export const TOOL_CONTENT = {
   'color-picker': {
     tagline: "Color Picker — free, private, and instant browser tool by Tools Maya.",
     intro: [
-      "Color Picker handles a task that should take seconds. Paste your input, read the result, and copy it back into your work — no sign-up wall, no upload step, and no queue.",
-      "The processing runs in your browser with JavaScript. There is no upload endpoint and no account, so sensitive text, tokens, or values never leave your device."
+      "Picking a color shouldn't cost you an account, an upload, or ten minutes of your time. Whether you're matching a brand hex for a landing page or choosing text that reads well on a background, Color Picker gives you every conversion you need — HEX, RGB, HSL, HSV, CMYK — live as you type.",
+      "It runs entirely in your browser. Nothing is uploaded, nothing is stored on a Tools Maya server, and there's no sign-up wall. Your colors stay private to your device."
     ],
     features: [
-
+      ['Live HEX picker with swatch preview', 'Pick any color and see conversions to RGB, HSL, HSV and CMYK update instantly.'],
+      ['Color harmony palettes', 'Generate complementary, analogous, triad and tetradic palettes from your chosen color.'],
+      ['Shades and tints', 'Ten lighter-to-darker variations of the current color, each tap-to-apply.'],
+      ['WCAG contrast checker', 'Check foreground vs background text with AA/AAA pass/fail for normal and large text.'],
+      ['Image color eyedropper', 'Upload an image and tap any pixel to grab its exact color — processed locally, never uploaded.'],
+      ['CSS gradient generator', 'Build linear or radial gradients with an angle slider and copy-ready CSS code.'],
+      ['Copy everything', 'One-tap copy for HEX, RGB, or all formats at once.'],
+      ['Saved swatches', 'Save up to 24 recent colors and clear them anytime.'],
     ],
     steps: [
-      "Open Color Picker and paste the text, token, or value you are working with.",
-      "Choose the format, algorithm, or output style that matches your target system.",
-      "Read the output live as it updates while you type.",
-      "Copy the result using the copy control to avoid transcription errors.",
-      "Test an edge case such as empty or malformed input to see how errors are reported."
+      ['Pick a color', 'Type a HEX code, use the native color picker, or click Random to get a new color.'],
+      ['Read all formats', 'HEX, RGB, HSL, HSV and CMYK appear live as you change the input.'],
+      ['Build a palette', 'Open harmony or shades & tints, then tap any swatch to apply it.'],
+      ['Check contrast', 'Enter foreground and background colors to see WCAG AA / AAA results.'],
+      ['Pick from an image', 'Upload a photo and tap a pixel to grab its exact color.'],
+      ['Generate a gradient', 'Choose two colors, set type and angle, then copy the CSS.'],
+      ['Copy or save', 'Copy HEX/RGB/all, or save the color to your recent swatches.'],
     ],
     faqs: [
-
-    ]
+      ['Is Color Picker really free?', 'Yes. There is no account, no watermark and no daily limit.'],
+      ['Does Color Picker upload my data?', 'No. The tool runs in your browser and does not send your inputs to a Tools Maya server.'],
+      ['Does Color Picker work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app.'],
+      ['How do I open Color Picker?', 'Use the Open tool button on this page, or find it in the Developer & Security section of the Tools Maya directory.'],
+      ['Can I pick colors from an image?', 'Yes. Use the image eyedropper section — upload a photo and tap any pixel to grab its color.'],
+      ['Does it work offline?', 'Yes. Once the page loads, everything runs locally in your browser without an internet connection.'],
+      ['What contrast levels does it check?', 'It reports WCAG AA (4.5:1 normal / 3:1 large) and AAA (7:1 normal / 4.5:1 large) pass or fail.'],
+    ],
   },
   'image-resizer': {
     tagline: "Image Resizer — free, private, and instant browser tool by Tools Maya.",
