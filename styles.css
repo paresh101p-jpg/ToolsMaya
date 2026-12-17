@@ -1474,7 +1474,8 @@ body {
 
 /* Normal color for View All Categories button when not active */
 .cat-tab.view-all-btn:not(.active) {
-  background: transparent;
-  color: var(--text);
-  border-color: var(--border-outer);
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--text) !important;
+  border-color: var(--border-outer) !important;
 }
