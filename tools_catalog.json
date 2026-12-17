@@ -5736,7 +5736,7 @@
       "needsFix": false
     },
     {
-      "id": null,
+      "id": 342,
       "slug": "baby-milestones-growth-percentile-calculator",
       "name": "Baby Milestones & Growth Percentile Calculator",
       "category": "Baby & Kids",
@@ -6481,7 +6481,7 @@
       "needsFix": false
     },
     {
-      "id": null,
+      "id": 343,
       "slug": "dividend-yield-reinvestment-calculator",
       "name": "Dividend Yield & Reinvestment (DRIP) Calculator",
       "category": "Investing & Stocks",
@@ -7556,6 +7556,27 @@
       "updatedAt": "2026-12-16",
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
+      "needsFix": false
+    },
+    {
+      "id": 344,
+      "slug": "classroom-seating-chart-maker",
+      "name": "Classroom Seating Chart Maker",
+      "category": "Teachers & Classroom",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"7\" height=\"6\" rx=\"1\"/><rect x=\"14\" y=\"4\" width=\"7\" height=\"6\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"6\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"6\" rx=\"1\"/><path d=\"M8 7h2M8 17h2\"/></svg>",
+      "description": "Build a classroom seating chart with rows, groups, or U-shape layouts. Add students, drag to assign, randomize fairly, and print or export as PNG — 100% private.",
+      "features": [
+        "Rows, group tables, and U-shape classroom layouts",
+        "Drag-and-drop seat assignment with block/unblock seats",
+        "Randomize seats with keep-apart and sit-together rules",
+        "Print-ready chart and one-click PNG export",
+        "100% client-side, no signup, no uploads"
+      ],
+      "searchVolume": "22K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-17",
+      "createdAt": "2026-12-17",
+      "rankDate": "2026-12-17",
       "needsFix": false
     }
   ]

@@ -5863,6 +5863,35 @@ export const TOOL_CONTENT = {
       ['Does it work on a phone?', 'Yes. The layout stacks categories vertically on small screens and every input is touch-friendly.']
     ]
   },
+  'classroom-seating-chart-maker': {
+    tagline: 'Build a printable classroom seating chart in minutes, with drag-and-drop seats, fair randomizing, and simple keep-apart rules.',
+    intro: 'A seating chart sounds simple until you are the one making it five minutes before class. You need the quiet kids apart, the talkative pair separated, the group project tables balanced, and a layout that actually matches your room. This Classroom Seating Chart Maker gives teachers a fast, private way to plan seats without a spreadsheet or a paid app.\n\nPaste your class list, pick a layout (rows, group tables, or a U-shape), and place students by dragging names into seats. You can block desks you do not use, randomize the whole room, and add simple keep-apart or sit-together rules for the pairs that matter. When it looks right, print the chart or export it as a PNG. Everything runs in your browser, so student names never leave your device.',
+    features: [
+      'Rows & columns, group tables, and U-shape room layouts that match real classrooms',
+      'Drag-and-drop seat swaps, plus click-to-block for broken or unused desks',
+      'Fair randomize with keep-apart and sit-together pair rules',
+      'Print-ready seating chart and one-click PNG export for your lesson plan',
+      'Works for any class size up to 120 students, on desktop or phone',
+      '100% client-side and private: no login, no uploads, no ads'
+    ],
+    steps: [
+      'Type your class or period name, then paste student names (one per line or comma-separated).',
+      'Choose a layout and set rows, columns, or seats per group to match your room.',
+      'Click Apply layout / names to build the chart, then drag students to swap seats or click an empty seat to block it.',
+      'Use Randomize seats when you want a fresh mix, and add keep-apart or sit-together pairs for the students who need it.',
+      'Print the chart or export a PNG and you are ready for class.'
+    ],
+    faqs: [
+      { q: 'Is this classroom seating chart maker free?', a: 'Yes. It is completely free to use with no account, no trial, and no paywall.' },
+      { q: 'Do student names get uploaded anywhere?', a: 'No. The chart is built locally in your browser. Names and layouts stay on your device and are never sent to a server.' },
+      { q: 'Can I randomize seats but keep certain students apart?', a: 'Yes. Add a pair on a new line in the Keep apart box (for example, “Ava, Liam”) and the randomizer will try to avoid placing them next to each other.' },
+      { q: 'Can I make group tables or a U-shape?', a: 'Yes. Pick Group tables to arrange seats into table clusters, or U-shape to leave the middle open with an entrance at the front.' },
+      { q: 'How do I print or save the seating chart?', a: 'Use Print for a clean paper copy, or Export PNG to download an image you can drop into slides, a sub plan, or Google Classroom.' },
+      { q: 'Will it work on my phone?', a: 'Yes. The layout is mobile-friendly, and the chart area scrolls sideways on small screens so you can still edit and export.' },
+      { q: 'What if I have more students than seats?', a: 'The tool seats as many students as you have open desks and lists the remaining names as unseated, so you can add rows or columns until everyone fits.' }
+    ]
+  },
+
   'citation-generator': {
     tagline: "Generate APA, MLA, Chicago, and Harvard citations fast — free, private, in your browser.",
     intro: [
