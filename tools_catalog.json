@@ -1321,6 +1321,23 @@
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1'/></svg>"
     },
     {
+      "id": "screen-recorder",
+      "slug": "screen-recorder",
+      "name": "Free Online Screen Recorder",
+      "category": "General Utilities",
+      "description": "Record your screen, window, or tab with optional microphone and camera overlay — 100% client-side, no upload, no watermark, no sign-up. Download as WebM.",
+      "status": "live",
+      "updatedAt": "2026-12-17",
+      "features": [
+        "Record screen/window/tab or camera only using browser APIs.",
+        "Optional microphone audio and optional camera overlay.",
+        "Pause/resume, live timer, recorded size, and progress indicator.",
+        "Preview and download recording locally as WebM (no upload).",
+        "100% private, no watermark, no sign-up."
+      ],
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='3' fill='currentColor' stroke='none'/></svg>"
+    },
+    {
       "id": "percentage-calculator",
       "slug": "percentage-calculator",
       "name": "Percentage Calculator",

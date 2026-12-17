@@ -491,6 +491,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/screen-recorder</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/tools/percentage-calculator</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -2470,6 +2477,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-color-picker.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/screen-recorder</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/image-resizer</loc>
@@ -5176,6 +5190,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/es/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/es/tools/percentage-calculator.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-percentage-calculator.png</image:loc></image:image>
@@ -6919,6 +6938,11 @@
     <loc>https://toolsmaya.com/pt/tools/random-wheel-spinner.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/percentage-calculator.html</loc>
@@ -8666,6 +8690,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/hi/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/hi/tools/percentage-calculator.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-percentage-calculator.png</image:loc></image:image>
@@ -10409,6 +10438,11 @@
     <loc>https://toolsmaya.com/fr/tools/random-wheel-spinner.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/percentage-calculator.html</loc>
@@ -12156,6 +12190,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/de/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/de/tools/percentage-calculator.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-percentage-calculator.png</image:loc></image:image>
@@ -13899,6 +13938,11 @@
     <loc>https://toolsmaya.com/ar/tools/random-wheel-spinner.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/percentage-calculator.html</loc>
@@ -15646,6 +15690,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ja/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ja/tools/percentage-calculator.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-percentage-calculator.png</image:loc></image:image>
@@ -17389,6 +17438,11 @@
     <loc>https://toolsmaya.com/zh/tools/random-wheel-spinner.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/percentage-calculator.html</loc>
@@ -19136,6 +19190,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/id/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/id/tools/percentage-calculator.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-percentage-calculator.png</image:loc></image:image>
@@ -20879,6 +20938,11 @@
     <loc>https://toolsmaya.com/ko/tools/random-wheel-spinner.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/percentage-calculator.html</loc>
@@ -22626,6 +22690,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ru/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ru/tools/percentage-calculator.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-percentage-calculator.png</image:loc></image:image>
@@ -24369,6 +24438,11 @@
     <loc>https://toolsmaya.com/tr/tools/random-wheel-spinner.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/percentage-calculator.html</loc>
@@ -26116,6 +26190,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/vi/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/vi/tools/percentage-calculator.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-percentage-calculator.png</image:loc></image:image>
@@ -27859,6 +27938,11 @@
     <loc>https://toolsmaya.com/it/tools/random-wheel-spinner.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/percentage-calculator.html</loc>
@@ -29606,6 +29690,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/pl/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/pl/tools/percentage-calculator.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-percentage-calculator.png</image:loc></image:image>
@@ -31349,6 +31438,11 @@
     <loc>https://toolsmaya.com/nl/tools/random-wheel-spinner.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/percentage-calculator.html</loc>
@@ -33096,6 +33190,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/sv/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/sv/tools/percentage-calculator.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-percentage-calculator.png</image:loc></image:image>
@@ -34839,6 +34938,11 @@
     <loc>https://toolsmaya.com/da/tools/random-wheel-spinner.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/percentage-calculator.html</loc>
@@ -36586,6 +36690,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/no/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/no/tools/percentage-calculator.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-percentage-calculator.png</image:loc></image:image>
@@ -38329,6 +38438,11 @@
     <loc>https://toolsmaya.com/fi/tools/random-wheel-spinner.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/percentage-calculator.html</loc>
@@ -40076,6 +40190,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/he/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/he/tools/percentage-calculator.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-percentage-calculator.png</image:loc></image:image>
@@ -41819,6 +41938,11 @@
     <loc>https://toolsmaya.com/cs/tools/random-wheel-spinner.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/percentage-calculator.html</loc>
@@ -43566,6 +43690,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/el/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/el/tools/percentage-calculator.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-percentage-calculator.png</image:loc></image:image>
@@ -45309,6 +45438,11 @@
     <loc>https://toolsmaya.com/th/tools/random-wheel-spinner.html</loc>
     <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-random-wheel-spinner.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/screen-recorder.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-screen-recorder.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/percentage-calculator.html</loc>

@@ -2239,6 +2239,36 @@ export const TOOL_CONTENT = {
       ['Can I save my entries?', 'Yes. Use Export CSV to download the list. Your entries also stay saved in this browser until you clear them.']
     ]
   },
+  'screen-recorder': {
+    tagline: "Record your screen for free — no watermark, no upload, right in your browser.",
+    intro: [
+      "Need to show a bug, make a quick tutorial, or share a demo without installing heavy software? This free screen recorder lets you capture your screen, a window, or a browser tab in a couple of clicks. You can also add your microphone and a small camera overlay.",
+      "Everything happens locally in your browser using built-in recording APIs. Your video is not uploaded to a server, there’s no watermark, and you can download the recording as a WebM file when you’re done."
+    ],
+    features: [
+      ['Screen, window, or tab', 'Choose exactly what to share using your browser’s built-in screen picker.'],
+      ['Mic + camera overlay', 'Turn on your microphone for voice, and add an optional camera bubble for face-cam style recordings.'],
+      ['Pause and resume', 'Pause when you need a break and resume without starting over.'],
+      ['Live timer and size', 'See recording time and file size as you go, with a clear progress indicator.'],
+      ['Private local download', 'Preview the result and download it to your device — no upload, no watermark.'],
+      ['Works in modern browsers', 'Best in Chrome/Edge and modern Android browsers that support screen capture.'],
+    ],
+    steps: [
+      ['Pick your options', 'Choose screen or camera mode, quality, and whether to include mic/camera overlay.'],
+      ['Start recording', 'Click “Start Recording” and select the screen, window, or tab you want to share.'],
+      ['Record', 'Do your demo. Use Pause/Resume if needed, and watch the timer and size.'],
+      ['Stop and save', 'Click Stop, preview the video, then download the WebM file to your device.'],
+    ],
+    faqs: [
+      ['Is this screen recorder free?', 'Yes. It’s free to use with no sign-up and no watermark.'],
+      ['Are my recordings uploaded?', 'No. The recording is created locally in your browser and saved to your device when you download it.'],
+      ['Can I record my voice?', 'Yes. Turn on “Include microphone” before starting. Your browser will ask for mic permission.'],
+      ['Can I record system or tab audio?', 'In supported browsers (like Chrome/Edge), enable “Try system/tab audio” and check “Share audio” in the share prompt.'],
+      ['What format is the download?', 'Most browsers save recordings as WebM, which plays in modern browsers and video players.'],
+      ['Why doesn’t screen recording work on my browser?', 'Screen capture depends on browser support. For best results, use the latest Chrome, Edge, or a modern Android browser.'],
+      ['Can I add my camera?', 'Yes. Enable “Add camera overlay” to show a small camera bubble on screen recordings.'],
+    ],
+  },
   'random-wheel-spinner': {
     tagline: 'Random wheel spinner with presets, custom colours, shareable links and a winner history export.',
     intro: [
