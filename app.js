@@ -527,10 +527,6 @@ function renderCategories() {
   addChip(null, trUi('latest', 'Latest'), activeSort === 'latest', 'latest');
   addChip(null, trUi('topTrending', 'Top Trending Tools'), activeSort === 'trending', 'trending');
 
-  uniqueCats.slice(0, 4).forEach((cat) => {
-    addChip(cat, trCat(cat), cat === activeCategory, 'popular');
-  });
-
   // "View All Categories" card view at the end of the category list.
   if (uniqueCats.length > 0) {
     const allBtn = document.createElement('button');
