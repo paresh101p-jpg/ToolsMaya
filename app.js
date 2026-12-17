@@ -551,6 +551,7 @@ function createCategoryCard(cat) {
   const c2 = getCatColor2(cat);
   const card = document.createElement('div');
   card.className = 'category-card';
+  card.dataset.category = cat;
   card.style.setProperty('--cat-color', c1);
   card.style.setProperty('--cat-color-2', c2);
   card.innerHTML = `
