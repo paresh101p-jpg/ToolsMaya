@@ -567,3 +567,8 @@ TOOL: Startup Equity Dilution & Valuation Calculator (startup-equity-dilution-ca
 TYPE: Instagram/Facebook 3:4
 PROMPT: Create a premium 3:4 vertical social media poster for "Tools Maya" featuring a new "Startup Equity Dilution & Valuation Calculator" tool. Show a confident, warm Indian woman founder (Maya persona, smart encouraging smile, modern casual-professional outfit) at a clean desk with a laptop displaying a simple cap table dashboard: a rising bar chart of founder ownership vs investor stake, a highlighted "Post-money $38M" pill, and a small SAFE-to-equity conversion card. Add subtle floating icons of a pie chart, calculator, lock (privacy), and a CSV download arrow. Calm indigo/teal/white premium palette, crisp modern typography. Bold readable headline: "Know Your True Ownership". Subtext: "SAFE + Dilution + Cap Table • Free, Private, No Signup". Tools Maya branding and "toolsmaya.com" at bottom, 3:4 aspect ratio, no clutter.
 
+
+DATE: 2026-12-18
+TOOL: JSON-LD Schema Markup Generator & Rich Snippet Preview (https://toolsmaya.com/?tool=schema-markup-generator)
+TYPE: 3:4 Instagram/Facebook Reel & Carousel Cover
+PROMPT: Clean editorial flat-lay of a modern laptop displaying a glowing Google Rich Snippet search result with 5 gold stars and structured JSON-LD code card, warm minimal desk aesthetic, soft natural daylight, subtle teal and cobalt accents, high-contrast typography space at top, photorealistic, 3:4 vertical aspect ratio.
