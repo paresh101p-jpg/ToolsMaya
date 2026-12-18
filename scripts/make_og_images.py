@@ -207,6 +207,44 @@ def render(path, title, category, kicker):
 
     img.convert("RGB").save(path, "WEBP", quality=82, method=4)
     print(f"wrote {path.relative_to(ROOT)}")
+    try_upload_catbox(path)
+
+
+def try_upload_catbox(path):
+    """Try uploading WebP to Catbox CDN; if it fails, keep local file for Firebase."""
+    import urllib.request, uuid
+    map_file = ROOT / "assets" / "og_cdn_map.json"
+    rel = str(path.relative_to(ROOT)).replace("\\", "/")
+    try:
+        boundary = uuid.uuid4().hex
+        data = path.read_bytes()
+        body = (
+            f"--{boundary}\r\n"
+            f'Content-Disposition: form-data; name="reqtype"\r\n\r\n'
+            f"fileupload\r\n"
+            f"--{boundary}\r\n"
+            f'Content-Disposition: form-data; name="fileToUpload"; filename="{path.name}"\r\n'
+            f"Content-Type: image/webp\r\n\r\n"
+        ).encode("utf-8") + data + f"\r\n--{boundary}--\r\n".encode("utf-8")
+        req = urllib.request.Request(
+            "https://catbox.moe/user/api.php",
+            data=body,
+            headers={
+                "Content-Type": f"multipart/form-data; boundary={boundary}",
+                "User-Agent": "ToolsMaya-OG-Uploader/1.0",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            url = resp.read().decode("utf-8").strip()
+            if not url.startswith("https://"):
+                raise RuntimeError(f"Unexpected Catbox response: {url}")
+        cdn_map = json.loads(map_file.read_text(encoding="utf-8")) if map_file.exists() else {}
+        cdn_map[rel] = url
+        map_file.write_text(json.dumps(cdn_map, indent=2), encoding="utf-8")
+        path.unlink(missing_ok=True)
+        print(f"uploaded to Catbox: {rel} -> {url}")
+    except Exception as e:
+        print(f"Catbox upload failed ({e}); keeping local {rel} for Firebase")
 
 
 def clean(value):
