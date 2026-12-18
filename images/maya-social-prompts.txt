@@ -601,3 +601,9 @@ DATE: 2026-12-18
 TOOL: AI Prompt Optimizer & Token Cost Calculator (https://toolsmaya.com/?tool=ai-prompt-optimizer-token-calculator)
 TYPE: 3:4 Instagram/Facebook Post
 PROMPT: Sleek dark-mode AI workspace on a modern laptop screen showing a structured prompt builder with Role, Task, and Constraints cards alongside a glowing token cost comparison table, minimal studio lighting, 3:4 aspect ratio.
+
+---
+DATE: 2026-12-18
+TOOL: Color Palette & WCAG Contrast Checker (https://toolsmaya.com/?tool=color-palette-wcag-contrast-checker)
+TYPE: 3:4 Instagram/Facebook Post
+PROMPT: Vibrant editorial flat-lay of a designer's tablet showing a 5-color harmonious palette with HEX codes and a green WCAG AAA contrast pass badge, pantone-style color cards on a clean white desk, soft studio light, 3:4 aspect ratio.
