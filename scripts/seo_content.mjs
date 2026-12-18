@@ -9099,6 +9099,31 @@ export const TOOL_CONTENT = {
       ['Which currencies are supported?', 'USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, BRL, NGN and ZAR.'],
       ['Are these numbers legally binding?', 'No. This is an estimate for planning. Actual conversion terms, pool definitions and legal documents can change the outcome — always check the signed agreements.']
     ]
+  ,
+  'instagram-hashtag-generator': {
+    tagline: "Generate relevant Instagram hashtags based on post topic or keyword. 100% client-side, no API key needed, runs entirely in your browser.",
+    intro: "Instagram's algorithm favors posts with strategic hashtag usage. Without relevant hashtags, your content gets lost in the noise. Our Instagram Hashtag Generator helps you discover high-engagement hashtags based on your post topic, with platform-specific filtering and popularity estimates — all 100% client-side and private. No data is uploaded or stored on any server.",
+    features: [
+      "Generate hashtags based on post topic or keyword",
+      "Filter by platform (Instagram, Twitter, TikTok, LinkedIn)",
+      "Show hashtag popularity and reach estimates",
+      "Save favorite hashtag sets for reuse",
+      "One-click copy to clipboard"
+    ],
+    steps: [
+      "Enter a topic, keyword, or theme for your Instagram post",
+      "Select your target platform(s): Instagram, Twitter, TikTok, or LinkedIn",
+      "Review the generated hashtags with popularity scores and reach estimates",
+      "Save your favorite hashtag sets for future posts",
+      "Copy the selected hashtags to clipboard with one click"
+    ],
+    faqs: [
+      { q: "Are the hashtags generated truly private?", a: "Yes, 100%. All hashtag generation runs locally in your browser. No data is uploaded, stored, or transmitted to any server." },
+      { q: "Can I use these hashtags on other platforms?", a: "Absolutely. While optimized for Instagram, the same hashtags work on Twitter, TikTok, and LinkedIn with minor adjustments." },
+      { q: "How many hashtags should I use per post?", a: "Instagram allows up to 30 hashtags per post. Our tool generates optimized sets of 10-15 high-quality hashtags for best reach." },
+      { q: "Are the popularity estimates accurate?", a: "The estimates are based on relative popularity metrics and industry benchmarks. Actual reach may vary based on content quality and algorithm changes." },
+      { q: "Is this tool free to use?", a: "Yes, 100% free with no hidden paywalls, subscriptions, or ads." }
+    ]
   },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */

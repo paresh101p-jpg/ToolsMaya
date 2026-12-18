@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "lastIndex": 14,
-  "lastCategory": "Marketing & SEO",
-  "totalRuns": 98,
+  "lastIndex": 15,
+  "lastCategory": "Social Media & Creators",
+  "totalRuns": 99,
   "nextIndex": null,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
@@ -108,8 +108,11 @@
       "index": 15,
       "toolsAdded": 0,
       "lastPicked": null,
-      "lastResult": null,
-      "lastSlug": null
+      "lastResult": "built",
+      "lastSlug": "instagram-hashtag-generator",
+      "lastIndex": 15,
+      "lastCategory": "Social Media & Creators",
+      "totalRuns": 99
     },
     "YouTube Tools": {
       "index": 16,
