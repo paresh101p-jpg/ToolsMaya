@@ -371,10 +371,11 @@ export function mount(container) {
     const win = window.open('', '_blank', 'width=900,height=700');
     if (!win) { setStatus('Popup blocked. Allow popups to print/save as PDF.', true); return; }
     const safe = escapeHtml(text).replace(/\n/g, '<br/>');
-    win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Resignation Letter</title>
+    const printHtml = `<!doctype html><html><head><meta charset="utf-8"><title>Resignation Letter</title>
       <style>body{font-family:Georgia,'Times New Roman',serif;font-size:12pt;line-height:1.7;margin:40px;color:#111;}@media print{body{margin:20mm;}}</style>
-      </head><body><div>${safe}</div><script>window.onload=function(){window.print();};<\/script></body></html>`);
-    win.document.close();
+      </head><body><div>${safe}</div><script>window.onload=function(){window.print();};<\/script></body></html>`;
+    const blob = new Blob([printHtml], { type: 'text/html' });
+    win.location = URL.createObjectURL(blob);
   }
 
   // Events

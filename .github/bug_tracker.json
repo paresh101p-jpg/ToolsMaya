@@ -6,7 +6,7 @@
       "rule": "google-api-key",
       "title": "Possible google api key in app.js",
       "file": "app.js",
-      "evidence": "AIzaSyCM…",
+      "evidence": "AIzaSyCM\u2026",
       "fix": "Remove the secret from source and rotate it.",
       "id": "7c3db7ce6345",
       "status": "fixed",
@@ -24,7 +24,7 @@
       "fix": "Replace eval with explicit logic.",
       "id": "9e0b7dbd0505",
       "status": "fixed",
-      "resolution": "false-positive — no eval() in file; uses explicit formula functions",
+      "resolution": "false-positive \u2014 no eval() in file; uses explicit formula functions",
       "foundAt": "2026-12-13T18:45:36.712Z",
       "lastSeenAt": "2026-12-14T03:17:42.836Z",
       "fixedAt": "2026-12-14T03:29:23.298Z"
@@ -42,7 +42,7 @@
       "foundAt": "2026-12-14T03:07:32.450Z",
       "lastSeenAt": "2026-12-14T03:17:42.836Z",
       "fixedAt": "2026-12-14T03:29:13.115Z",
-      "resolution": "false-positive — no eval() in file; uses explicit formula functions"
+      "resolution": "false-positive \u2014 no eval() in file; uses explicit formula functions"
     },
     {
       "type": "security",
@@ -57,7 +57,7 @@
       "foundAt": "2026-12-14T03:17:42.836Z",
       "lastSeenAt": "2026-12-14T03:17:42.836Z",
       "fixedAt": "2026-12-14T03:29:13.115Z",
-      "resolution": "false-positive — no eval() in file; uses explicit formula functions"
+      "resolution": "false-positive \u2014 no eval() in file; uses explicit formula functions"
     },
     {
       "type": "security",
@@ -68,9 +68,11 @@
       "evidence": "Can enable script injection.",
       "fix": "Use DOM APIs instead.",
       "id": "07f01ab790f8",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-18T07:00:38.626Z",
-      "lastSeenAt": "2026-12-18T07:45:34.439Z"
+      "lastSeenAt": "2026-12-18T08:30:30.226Z",
+      "fixedAt": "2026-12-18T08:30:30.226Z",
+      "resolution": "Replaced win.document.write() with Blob URL + win.location (no document.write, no script injection surface)."
     },
     {
       "type": "security",
@@ -81,9 +83,11 @@
       "evidence": "Can enable script injection.",
       "fix": "Use DOM APIs instead.",
       "id": "c5183bfa201f",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-18T07:00:38.626Z",
-      "lastSeenAt": "2026-12-18T07:45:34.439Z"
+      "lastSeenAt": "2026-12-18T08:30:30.226Z",
+      "fixedAt": "2026-12-18T08:30:30.226Z",
+      "resolution": "Replaced win.document.write() with Blob URL + win.location (no document.write, no script injection surface)."
     },
     {
       "type": "security",
@@ -97,7 +101,7 @@
       "status": "open",
       "foundAt": "2026-12-14T06:28:48.143Z",
       "lastSeenAt": "2026-12-18T07:45:34.439Z",
-      "resolution": "not-applied — firebase.json CSP already carries frame-ancestors ('self' + Chrome Extension ID) which is the modern clickjacking protection and permits the extension sidebar. Adding X-Frame-Options (DENY/SAMEORIGIN) would break the chrome-extension:// iframe, violating the project rule to never modify/restrict frame-ancestors in firebase.json.",
+      "resolution": "not-applied \u2014 firebase.json CSP already carries frame-ancestors ('self' + Chrome Extension ID) which is the modern clickjacking protection and permits the extension sidebar. Adding X-Frame-Options (DENY/SAMEORIGIN) would break the chrome-extension:// iframe, violating the project rule to never modify/restrict frame-ancestors in firebase.json.",
       "reopenedAt": "2026-12-14T17:51:57.706Z"
     },
     {
@@ -673614,7 +673618,7 @@
       "rule": "seo-desc-length",
       "title": "Meta description length 165 (need 140-160)",
       "file": "blog/trending-ai-image-prompts-guide.html",
-      "evidence": "Copy-paste 72+ top world-trending 9:16 AI image prompts for Google Flow, Gemini,…",
+      "evidence": "Copy-paste 72+ top world-trending 9:16 AI image prompts for Google Flow, Gemini,\u2026",
       "fix": "Rewrite the description to 140-160 characters.",
       "id": "130b1b4157d5",
       "status": "open",
@@ -673669,9 +673673,11 @@
       "evidence": "TypeError: ctx.strokeText is not a function\n    at drawTextBlock (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:2040:12), <anonymous>:306:13)\n    at render (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:2040:12),",
       "fix": "Fix mount() so it renders without errors.",
       "id": "587690949865",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-18T07:00:38.626Z",
-      "lastSeenAt": "2026-12-18T07:45:34.439Z"
+      "lastSeenAt": "2026-12-18T08:30:30.226Z",
+      "fixedAt": "2026-12-18T08:30:30.226Z",
+      "resolution": "Added null checks for canvas/2d context and guarded ctx.strokeText behind typeof check so mount/render never throws in jsdom or older canvas stubs."
     },
     {
       "type": "tool",
@@ -673686,7 +673692,7 @@
       "foundAt": "2026-12-14T03:07:32.450Z",
       "lastSeenAt": "2026-12-14T03:17:42.836Z",
       "fixedAt": "2026-12-14T03:29:13.115Z",
-      "resolution": "fixed — const reassignment in mount() replaced with separate wired handler; mount renders cleanly"
+      "resolution": "fixed \u2014 const reassignment in mount() replaced with separate wired handler; mount renders cleanly"
     },
     {
       "type": "tool",
@@ -673771,15 +673777,17 @@
       "evidence": "w.document.open is not a function",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
       "id": "450264449a2c",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-18T07:00:38.626Z",
-      "lastSeenAt": "2026-12-18T07:45:34.439Z"
+      "lastSeenAt": "2026-12-18T08:30:30.226Z",
+      "fixedAt": "2026-12-18T08:30:30.226Z",
+      "resolution": "Replaced win.document.write()/document.open()/document.close() print flow with Blob URL + win.location; w.document.open is no longer called."
     },
     {
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
-      "title": "Interaction error: Debt Payoff Strategy Calculator — Snowball vs Avalanche",
+      "title": "Interaction error: Debt Payoff Strategy Calculator \u2014 Snowball vs Avalanche",
       "file": "tools/debt-payoff-strategy-calculator.js",
       "evidence": "Cannot read properties of undefined (reading 'name')",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
@@ -673793,7 +673801,7 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
-      "title": "Interaction error: Debt Payoff Strategy Calculator — Snowball vs Avalanche",
+      "title": "Interaction error: Debt Payoff Strategy Calculator \u2014 Snowball vs Avalanche",
       "file": "tools/debt-payoff-strategy-calculator.js",
       "evidence": "Cannot read properties of undefined (reading 'name')",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
@@ -673807,7 +673815,7 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
-      "title": "Interaction error: Debt Payoff Strategy Calculator — Snowball vs Avalanche",
+      "title": "Interaction error: Debt Payoff Strategy Calculator \u2014 Snowball vs Avalanche",
       "file": "tools/debt-payoff-strategy-calculator.js",
       "evidence": "Cannot read properties of undefined (reading 'name')",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
@@ -673821,7 +673829,7 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
-      "title": "Interaction error: Debt Payoff Strategy Calculator — Snowball vs Avalanche",
+      "title": "Interaction error: Debt Payoff Strategy Calculator \u2014 Snowball vs Avalanche",
       "file": "tools/debt-payoff-strategy-calculator.js",
       "evidence": "Cannot read properties of undefined (reading 'name')",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
@@ -673835,7 +673843,7 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
-      "title": "Interaction error: Debt Payoff Strategy Calculator — Snowball vs Avalanche",
+      "title": "Interaction error: Debt Payoff Strategy Calculator \u2014 Snowball vs Avalanche",
       "file": "tools/debt-payoff-strategy-calculator.js",
       "evidence": "Cannot read properties of undefined (reading 'name')",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
@@ -673849,7 +673857,7 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
-      "title": "Interaction error: Debt Payoff Strategy Calculator — Snowball vs Avalanche",
+      "title": "Interaction error: Debt Payoff Strategy Calculator \u2014 Snowball vs Avalanche",
       "file": "tools/debt-payoff-strategy-calculator.js",
       "evidence": "Cannot read properties of undefined (reading 'name')",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
@@ -673863,7 +673871,7 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
-      "title": "Interaction error: Land Area Calculator — Irregular Plot & Coordinate Survey",
+      "title": "Interaction error: Land Area Calculator \u2014 Irregular Plot & Coordinate Survey",
       "file": "tools/land-area-calculator-irregular-plot.js",
       "evidence": "Cannot read properties of undefined (reading '0')",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",

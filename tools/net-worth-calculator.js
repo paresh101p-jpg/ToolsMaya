@@ -121,7 +121,7 @@ export function mount(container) {
     curSel.appendChild(o);
   });
   curSel.value = CUR;
-  curSel.addEventListener('change', () => { CUR = curSel.value; render(); });
+  curSel.addEventListener('change', () => { CUR = curSel.value; render(compute()); });
 
   function sum(ids) {
     let s = 0;

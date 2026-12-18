@@ -181,7 +181,9 @@ export function mount(container) {
 
   const $ = (id) => container.querySelector('#' + id);
   const canvas = $('mg-canvas');
+  if (!canvas) { console.error('Meme Generator: #mg-canvas element not found'); return; }
   const ctx = canvas.getContext('2d');
+  if (!ctx) { console.error('Meme Generator: 2d canvas context not available'); return; }
   let img = null;
   let imgName = 'meme';
   let renderQueued = false;
@@ -297,7 +299,7 @@ export function mount(container) {
         ctx.fillText(line, x, ly);
         ctx.restore();
       }
-      if (s.stroke > 0) {
+      if (s.stroke > 0 && typeof ctx.strokeText === 'function') {
         ctx.lineJoin = 'round';
         ctx.miterLimit = 2;
         ctx.lineWidth = s.stroke;

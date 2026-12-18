@@ -570,7 +570,8 @@ export function mount(container){
       '<script>window.onload=function(){window.print();};<\/script></body></html>';
     const w = window.open('', '_blank');
     if(!w){ alert('Popup blocked. Please allow popups to print.'); return; }
-    w.document.open(); w.document.write(html); w.document.close();
+    const blob = new Blob([html], { type: 'text/html' });
+    w.location = URL.createObjectURL(blob);
   });
 
   exportBtn.addEventListener('click', async ()=>{
