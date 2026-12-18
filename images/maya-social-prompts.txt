@@ -577,3 +577,9 @@ DATE: 2026-12-18
 TOOL: Instagram Reels Caption & Hashtag Generator (https://toolsmaya.com/?tool=instagram-reels-caption-generator)
 TYPE: 3:4 Instagram/Facebook Reel & Carousel Cover
 PROMPT: Clean editorial flat-lay of a modern smartphone displaying a scroll-stopping Instagram Reel with an engaging caption, hook emojis and hashtags overlaid, vibrant mobile UI aesthetic, soft gradient background in coral and cream, high-contrast copy space at top for text, photorealistic, 3:4 vertical aspect ratio.
+
+---
+DATE: 2026-12-18
+TOOL: Instagram Reels Safe Zone & Cover Checker (https://toolsmaya.com/?tool=instagram-reels-safe-zone-checker)
+TYPE: 3:4 Instagram/Facebook Post
+PROMPT: Clean modern editorial flat-lay of a smartphone displaying a 9:16 Instagram Reels video frame with glowing green safe-zone guide lines and a 4:5 profile grid crop box, warm studio lighting, minimal pastel coral and purple gradient backdrop, crisp UI details, no text clutter, 3:4 aspect ratio.
