@@ -362,6 +362,11 @@ function patchBlogBody(blog) {
   const marker = /<\/div>(\s*)<section>/;
   if (marker.test(html)) {
     html = html.replace(marker, `</div>\n\n      ${figure}$1<section>`);
+  } else {
+    // Hand-written guides do not use the generated <section> layout.
+    // Put the hero right after the opening <article> so they stay compliant.
+    const articleOpen = /(<article\b[^>]*>)/;
+    if (articleOpen.test(html)) html = html.replace(articleOpen, `$1\n      ${figure}`);
   }
   fs.writeFileSync(file, html);
 

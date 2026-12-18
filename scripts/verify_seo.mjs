@@ -66,7 +66,7 @@ function checkPage(file, { article = false } = {}) {
     if (!types.includes('Article')) errors.push(`${file}: no Article schema`);
     if (!types.includes('BreadcrumbList')) errors.push(`${file}: no BreadcrumbList`);
     if (!types.includes('FAQPage')) warns.push(`${file}: no FAQPage`);
-    if (!/"image":"https:\/\//.test(head)) errors.push(`${file}: Article has no image`);
+    if (!/"image"\s*:\s*(?:"https:\/\/|\[\s*"https:\/\/)/.test(head)) errors.push(`${file}: Article has no image`);
     if (!/"logo":/.test(head)) errors.push(`${file}: publisher has no logo`);
     if (!/<figure data-seo-hero/.test(html)) errors.push(`${file}: no hero image`);
     const hero = (html.match(/<figure data-seo-hero[\s\S]*?<img[^>]*>/) || [''])[0];
