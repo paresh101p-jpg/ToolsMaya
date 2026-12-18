@@ -44,6 +44,12 @@ function money(value, currency) {
     return new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 0 }).format(value || 0);
   } catch { return (currency || '') + ' ' + Math.round(value || 0).toLocaleString('en-US'); }
 }
+function price(value, currency) {
+  if (!(value > 0)) return '—';
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 4 }).format(value);
+  } catch { return currency + ' ' + value.toFixed(4); }
+}
 function num(value) { return Math.round(value || 0).toLocaleString('en-US'); }
 function pct(value) { return (value || 0).toFixed(2) + '%'; }
 function val(node, fallback = 0) {
@@ -119,10 +125,13 @@ export function mount(container) {
     $('sed-bar').style.width = clamp(pctValue, 0, 100) + '%';
     $('sed-pct').textContent = Math.round(clamp(pctValue, 0, 100)) + '%';
   }
+  let animationId = 0;
   function animateProgress(done) {
+    const id = ++animationId;
     let p = 0;
     progress(0);
     const step = () => {
+      if (id !== animationId) return; // a newer action took over
       p = Math.min(100, p + 8 + Math.random() * 14);
       progress(p);
       if (p < 100) requestAnimationFrame(step);
@@ -303,7 +312,7 @@ export function mount(container) {
     summary.textContent = '';
     summary.appendChild(el('div', { style: 'display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;' }, [
       statCard('Final post-money', last ? money(last.post, cur) : '—', last ? last.name : 'No rounds yet'),
-      statCard('Price per share', last && last.pps > 0 ? money(last.pps, cur) : '—', 'Latest round'),
+      statCard('Price per share', price(last ? last.pps : 0, cur), 'Latest round'),
       statCard('Total shares', num(result.finalTotal), 'Fully diluted'),
       statCard('Investor stake', last ? pct(last.investorPct) : '—', 'Latest round')
     ]));
@@ -334,7 +343,7 @@ export function mount(container) {
         ['Round', 'Pre-money', 'Investment', 'Post-money', 'Price/share', 'New investor', 'SAFE shares', 'Pool added'],
         result.history.map((h) => [
           h.name, money(h.pre, cur), money(h.inv, cur), money(h.post, cur),
-          h.pps > 0 ? money(h.pps, cur) : '—', pct(h.investorPct), num(h.safeShares), num(h.poolAdded)
+          price(h.pps, cur), pct(h.investorPct), num(h.safeShares), num(h.poolAdded)
         ])
       ));
     }
@@ -357,7 +366,7 @@ export function mount(container) {
       lines.push('Pre-money: ' + money(r.last.pre, r.currency));
       lines.push('Investment: ' + money(r.last.inv, r.currency));
       lines.push('Post-money: ' + money(r.last.post, r.currency));
-      lines.push('Price/share: ' + (r.last.pps > 0 ? money(r.last.pps, r.currency) : '—'));
+      lines.push('Price/share: ' + price(r.last.pps, r.currency));
     }
     lines.push('Total fully diluted shares: ' + num(r.finalTotal));
     lines.push('', 'Final cap table:');
