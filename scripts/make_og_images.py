@@ -205,7 +205,7 @@ def render(path, title, category, kicker):
     tw = draw.textlength(tagline, font=small)
     draw.text((W - pad - tw, footer_y), tagline, font=small, fill="#8fa3bf")
 
-    img.convert("RGB").save(path, "PNG", optimize=True)
+    img.convert("RGB").save(path, "WEBP", quality=82, method=4)
     print(f"wrote {path.relative_to(ROOT)}")
 
 
@@ -221,7 +221,7 @@ def make_logo():
     try:
         logo = Image.open(LOGO_PATH).convert("RGBA")
         logo = logo.resize((size, size), Image.LANCZOS)
-        logo.save(OUT / "logo.png", "PNG", optimize=True)
+        logo.save(OUT / "logo.webp", "WEBP", quality=82, method=4)
     except Exception:
         img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
         draw = ImageDraw.Draw(img)
@@ -242,7 +242,7 @@ def make_logo():
             font=kfont,
             fill="#ffffff",
         )
-        img.save(OUT / "logo.png", "PNG", optimize=True)
+        img.save(OUT / "logo.webp", "WEBP", quality=82, method=4)
     print("wrote assets/og/logo.webp")
 
 
@@ -251,23 +251,23 @@ def main():
     catalog = json.loads((ROOT / "tools_catalog.json").read_text(encoding="utf-8"))
     tools = {t["slug"]: t for t in catalog["tools"] if t["status"] == "live"}
 
-    if force or not (OUT / "home.png").exists():
+    if force or not (OUT / "home.webp").exists():
         render(
-            OUT / "home.png",
+            OUT / "home.webp",
             "1000+ free tools that never upload your files",
             "Tools Maya",
             "100% local utilities",
         )
-    if force or not (OUT / "blog.png").exists():
+    if force or not (OUT / "blog.webp").exists():
         render(
-            OUT / "blog.png",
+            OUT / "blog.webp",
             "Guides for every Tools Maya utility",
             "Tools Maya",
             "Tools Maya blog",
         )
 
     for slug, tool in tools.items():
-        out_path = OUT / f"tool-{slug}.png"
+        out_path = OUT / f"tool-{slug}.webp"
         if force or not out_path.exists():
             render(
                 out_path,
@@ -279,7 +279,7 @@ def main():
     for blog in sorted((ROOT / "blog").glob("*.html")):
         if blog.name == "index.html":
             continue
-        out_path = OUT / f"{blog.stem}.png"
+        out_path = OUT / f"{blog.stem}.webp"
         if not force and out_path.exists():
             continue
         source = blog.read_text(encoding="utf-8")
@@ -296,7 +296,7 @@ def main():
             "Free guide",
         )
 
-    if force or not (OUT / "logo.png").exists():
+    if force or not (OUT / "logo.webp").exists():
         make_logo()
 
 
