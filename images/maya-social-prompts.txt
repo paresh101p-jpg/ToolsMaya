@@ -619,3 +619,9 @@ DATE: 2026-12-18
 TOOL: Password Strength Checker (https://toolsmaya.com/?tool=password-strength-checker)
 TYPE: 3:4 Instagram/Facebook Post
 PROMPT: Sleek privacy-first workspace on a laptop showing a glowing green strength meter, a passphrase made of colorful word tiles, a small shield icon and a circular crack-time dial, calm dark background with soft teal rim lighting, 3:4 aspect ratio.
+
+---
+DATE: 2026-12-18
+TOOL: Landed Cost Calculator (https://toolsmaya.com/?tool=landed-cost-calculator)
+TYPE: 3:4 Instagram/Facebook Post
+PROMPT: Clean ecommerce desk flat-lay with a tablet showing a colorful stacked bar of import costs (goods, freight, duty, tax) and a bold per-unit price tag, a small shipping box and calculator beside it, soft natural daylight, modern minimal aesthetic, 3:4 aspect ratio.
