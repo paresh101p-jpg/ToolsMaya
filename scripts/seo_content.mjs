@@ -9208,6 +9208,31 @@ export const TOOL_CONTENT = {
       { q: "Is this tool free and does it add a watermark?", a: "It is 100% free, requires no sign-up, and never adds watermarks to your exports." }
     ]
   },
+  "tiktok-shorts-earnings-calculator": {
+    tagline: "Estimate TikTok Creator Rewards, YouTube Shorts RPM earnings, engagement rate, and brand deal rates.",
+    intro: "Short-form creators often guess what 100,000 views actually pay—only to be surprised by regional RPM differences. A million views in the US pays very differently than a million views in India or Brazil, and engagement rate matters just as much as raw views when brands negotiate.\n\nI built this calculator so you can plug in your views, likes, comments, shares, saves, and follower count to see realistic RPM earnings, engagement rate, brand sponsorship ranges, and a 0–100 viral score in 12 global currencies—all locally in your browser.",
+    features: [
+      "Switch between TikTok Creator Rewards and YouTube Shorts Ad Share",
+      "12 global currencies including USD, EUR, GBP, INR, BRL, IDR, JPY, and AED",
+      "Audience tier selector (Tier 1, Tier 2, Tier 3) for realistic RPM ranges",
+      "Engagement rate by both views and followers, plus Viral Potential Score",
+      "Estimated brand sponsorship rate per video with one-click summary copy"
+    ],
+    steps: [
+      "Select your platform (TikTok or YouTube Shorts) and preferred currency.",
+      "Choose your audience/niche RPM tier (Tier 1, Tier 2, or Tier 3).",
+      "Enter your total views, likes, comments, shares, saves, and follower count.",
+      "Review your estimated earnings range, engagement rate, brand deal rate, and viral score.",
+      "Click Copy Results Summary to save or share your metrics."
+    ],
+    faqs: [
+      { q: "How much does TikTok pay per 1,000 views?", a: "Under TikTok Creator Rewards for qualified 1+ minute videos, RPM typically ranges from $0.35 to $1.15 per 1,000 views in Tier 1 countries, and lower in Tier 2/3 regions." },
+      { q: "How much does YouTube Shorts pay per 1,000 views?", a: "YouTube Shorts ad-revenue sharing typically pays around $0.04 to $0.14 per 1,000 views in Tier 1 countries, depending on niche and music licensing." },
+      { q: "What is a good engagement rate on TikTok or Shorts?", a: "An engagement rate above 5% (likes + comments + shares + saves divided by views) is solid, while 10%+ signals strong viral momentum." },
+      { q: "How are brand sponsorship rates estimated?", a: "Creators commonly charge $6 to $18 per 1,000 followers for dedicated short-form integrations, adjusted by audience region and engagement." },
+      { q: "Is my account data stored anywhere?", a: "No. All calculations run 100% locally in your browser with zero tracking or account login." }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

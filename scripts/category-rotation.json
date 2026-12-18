@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "lastIndex": 17,
-  "lastCategory": "Instagram & Reels Tools",
-  "totalRuns": 101,
+  "lastIndex": 18,
+  "lastCategory": "TikTok & Shorts Tools",
+  "totalRuns": 102,
   "nextIndex": null,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
@@ -130,10 +130,10 @@
     },
     "TikTok & Shorts Tools": {
       "index": 18,
-      "toolsAdded": 0,
-      "lastPicked": null,
-      "lastResult": null,
-      "lastSlug": null
+      "toolsAdded": 1,
+      "lastPicked": "2026-12-18",
+      "lastResult": "built",
+      "lastSlug": "tiktok-shorts-earnings-calculator"
     },
     "Writing & Content": {
       "index": 19,
