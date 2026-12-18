@@ -625,3 +625,9 @@ DATE: 2026-12-18
 TOOL: Landed Cost Calculator (https://toolsmaya.com/?tool=landed-cost-calculator)
 TYPE: 3:4 Instagram/Facebook Post
 PROMPT: Clean ecommerce desk flat-lay with a tablet showing a colorful stacked bar of import costs (goods, freight, duty, tax) and a bold per-unit price tag, a small shipping box and calculator beside it, soft natural daylight, modern minimal aesthetic, 3:4 aspect ratio.
+
+---
+DATE: 2026-12-18
+TOOL: Amazon Listing Image Checker (https://toolsmaya.com/?tool=amazon-listing-image-checker)
+TYPE: 3:4 Instagram/Facebook Post
+PROMPT: Bright product-photography desk scene with a tablet showing a square product photo on a white background surrounded by green check badges for size, background and fill, a small camera and softbox light in the background, clean modern ecommerce studio aesthetic, 3:4 aspect ratio.
