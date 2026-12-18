@@ -595,3 +595,9 @@ DATE: 2026-12-18
 TOOL: Readability & Clarity Checker (https://toolsmaya.com/?tool=readability-clarity-checker)
 TYPE: 3:4 Instagram/Facebook Post
 PROMPT: Clean editorial desk flat-lay with a tablet showing a minimalist writing editor with color-coded readability highlights (amber, blue, emerald), a warm cup of coffee, soft natural morning light, 3:4 aspect ratio.
+
+---
+DATE: 2026-12-18
+TOOL: AI Prompt Optimizer & Token Cost Calculator (https://toolsmaya.com/?tool=ai-prompt-optimizer-token-calculator)
+TYPE: 3:4 Instagram/Facebook Post
+PROMPT: Sleek dark-mode AI workspace on a modern laptop screen showing a structured prompt builder with Role, Task, and Constraints cards alongside a glowing token cost comparison table, minimal studio lighting, 3:4 aspect ratio.
