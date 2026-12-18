@@ -4501,6 +4501,37 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'youtube-chapter-timestamp-generator': {
+    tagline: 'Generate YouTube video chapters and timestamps (MM:SS Chapter Title) for long-form videos.',
+    intro: [
+      'Long YouTube videos need chapters so viewers can jump to the part they want. This tool lets you add chapter start times and titles, then exports them in YouTube description format (MM:SS Chapter Title) ready to paste into your video description.',
+      'Everything runs in your browser. No API key, no account, and nothing is uploaded. Your chapter list stays on your device until you copy or download it yourself.'
+    ],
+    features: [
+      ['Unlimited chapters', 'Add as many chapter rows as your video needs, each with a start time and title.'],
+      ['Auto time validation', 'Only MM:SS format is accepted (seconds 00–59), so you never export an invalid timestamp.'],
+      ['Live preview', 'See the formatted chapter list update as you add or edit rows.'],
+      ['YouTube export format', 'Every chapter is output as MM:SS Chapter Title, one per line, ready to paste into your video description.'],
+      ['Copy or download', 'Copy the full chapter list to clipboard or download it as a .txt file.'],
+      ['100% client-side', 'No sign-up, no API key, no upload — all chapter building happens in your own browser.']
+    ],
+    steps: [
+      'Enter a start time in MM:SS format and a chapter title, then tap Add chapter.',
+      'Add more rows for each section of your video (YouTube needs at least 3 chapters, starting at 00:00).',
+      'Edit or remove any row using the inputs and the remove button beside each row.',
+      'Preview the formatted export below the table.',
+      'Tap Copy export or Download .txt to save the chapter list for your YouTube video description.'
+    ],
+    faqs: [
+      ['Is the YouTube Chapter Generator free?', 'Yes. Adding chapters, previewing, copying and downloading are all free with no sign-up or watermark.'],
+      ['Do I need an API key?', 'No. This tool is 100% client-side — no API key, no account, no upload.'],
+      ['Which time format should I use?', 'Use MM:SS (for example, 01:30 for one minute thirty seconds). Seconds must be between 00 and 59.'],
+      ['How many chapters does YouTube require?', 'YouTube requires at least 3 chapters, and the first chapter must start at 00:00. Each chapter must be at least 10 seconds long.'],
+      ['Is my chapter data uploaded?', 'No. Everything runs in your own browser. The chapter list stays on your device until you copy or download it yourself.'],
+      ['Does it work offline?', 'Yes. Once loaded, it works completely offline with zero ads or sign-up.']
+    ]
+  },
+
   'text-case-converter': {
     tagline: 'Convert text between UPPER CASE, lower case, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE and dot.case.',
     intro: [
@@ -9099,7 +9130,7 @@ export const TOOL_CONTENT = {
       ['Which currencies are supported?', 'USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, BRL, NGN and ZAR.'],
       ['Are these numbers legally binding?', 'No. This is an estimate for planning. Actual conversion terms, pool definitions and legal documents can change the outcome — always check the signed agreements.']
     ]
-  ,
+  },
   'instagram-hashtag-generator': {
     tagline: "Generate relevant Instagram hashtags based on post topic or keyword. 100% client-side, no API key needed, runs entirely in your browser.",
     intro: "Instagram's algorithm favors posts with strategic hashtag usage. Without relevant hashtags, your content gets lost in the noise. Our Instagram Hashtag Generator helps you discover high-engagement hashtags based on your post topic, with platform-specific filtering and popularity estimates — all 100% client-side and private. No data is uploaded or stored on any server.",
