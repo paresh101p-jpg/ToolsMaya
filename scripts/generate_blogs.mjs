@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { buildContent, kitFor } from './tool_content.mjs';
+import { buildContent, kitFor, cleanEnd } from './tool_content.mjs';
 
 /*
  * Builds the long-form guide for every live tool: /blog/<slug>
@@ -57,7 +57,7 @@ function makeTitle(name) {
   for (const t of candidates) if (t.length <= 60) return t;
   let cut = candidates[candidates.length - 1].slice(0, 60);
   cut = cut.slice(0, cut.lastIndexOf(' '));
-  return cut;
+  return cleanEnd(cut);
 }
 
 function makeDescription(tool) {
@@ -82,11 +82,11 @@ function makeDescription(tool) {
   if (out.length > 158) {
     let cut = out.slice(0, 157);
     cut = cut.slice(0, cut.lastIndexOf(' '));
-    return `${cut.replace(/[,;:\-–—]$/, '')}.`;
+    return `${cleanEnd(cut)}.`;
   }
   if (out.length >= 140) return out;
   out += ' Open it and get the answer instantly.';
-  return out.length <= 158 ? out : `${out.slice(0, 157).trim()}.`;
+  return out.length <= 158 ? out : `${cleanEnd(out.slice(0, 157).trim())}.`;
 }
 
 const CAT_COLORS = {

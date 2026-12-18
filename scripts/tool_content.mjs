@@ -12,6 +12,21 @@
  */
 import { TOOL_CONTENT } from './seo_content.mjs';
 
+/* Trim a title/description at a word boundary and strip dangling short words
+ * so truncated SEO text never ends mid-phrase (e.g. "...instant — no." or "...Guide |"). */
+export function cleanEnd(s) {
+  const fn = new Set(['no','and','the','of','to','in','for','a','an','with','by','on','at','or','as','up','off']);
+  let c = s.trim();
+  let prev;
+  do {
+    prev = c;
+    c = c.replace(/[,;:\-–—|]+\s*$/, '').trimEnd();      // dangling punctuation / pipe + trailing space
+    const m = c.match(/\b([A-Za-z]{1,4})\s*$/);         // dangling short word
+    if (m && fn.has(m[1].toLowerCase())) c = c.slice(0, -m[0].length).trimEnd();
+  } while (c !== prev && c.length > 0);
+  return c || s.trim();
+}
+
 const KITS = {
   'US Finance & Tax': {
     audience: [
@@ -637,7 +652,7 @@ export function landingTitle(tool) {
   for (const t of candidates) if (t.length >= 30 && t.length <= 60) return t;
   let cut = candidates[candidates.length - 1].slice(0, 60);
   cut = cut.slice(0, cut.lastIndexOf(' '));
-  return cut;
+  return cleanEnd(cut);
 }
 
 /* 140–160 character meta description built from the catalog description. */
@@ -658,7 +673,7 @@ export function metaFor(tool, { max = 160 } = {}) {
   if (out.length > max) {
     let cut = out.slice(0, max - 1);
     cut = cut.slice(0, cut.lastIndexOf(' '));
-    return `${cut.replace(/[,;:\-–—]$/, '')}.`;
+    return `${cleanEnd(cut)}.`;
   }
   if (out.length >= 140) return out;
   out += ' Open it and get the answer instantly.';
