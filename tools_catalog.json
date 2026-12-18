@@ -157,7 +157,7 @@
       "name": "Fraction to Decimal & Inch to MM Converter",
       "category": "US Converters",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M4 7h16M4 17h16M9 3v4M15 3v4M9 13v4M15 13v4'/></svg>",
-      "description": "Convert fractions, decimals, inches and millimeters with a visual 1/64 ruler, tolerance limits, sheet-metal gauges and a full unit summary \u2014 100% local.",
+      "description": "Convert fractions, decimals, inches and millimeters with a visual 1/64 ruler, tolerance limits, sheet-metal gauges and a full unit summary — 100% local.",
       "status": "live",
       "updatedAt": "2026-12-11",
       "features": [
@@ -182,7 +182,7 @@
       "name": "Passport & Visa Photo Maker",
       "category": "Image & Media",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='12' cy='10' r='3'/><path d='M7 21v-1a5 5 0 0 1 10 0v1'/></svg>",
-      "description": "Make passport and visa photos for 30+ countries with auto face alignment, background cleanup, biometric guide checks and multi-photo print sheets \u2014 100% local.",
+      "description": "Make passport and visa photos for 30+ countries with auto face alignment, background cleanup, biometric guide checks and multi-photo print sheets — 100% local.",
       "status": "live",
       "updatedAt": "2026-12-11",
       "features": [
@@ -256,7 +256,7 @@
       "slug": "us-freelance-invoice-generator",
       "name": "US 1099 Freelance Invoice PDF Maker",
       "category": "US Finance & Tax",
-      "description": "Create clean, print-ready US 1099 freelance invoices with state sales tax, line items, client details, W-9 taxpayer ID, estimated quarterly tax, payment QR codes, expense tracking and instant PDF download \u2014 100% local, no uploads, no sign-up.",
+      "description": "Create clean, print-ready US 1099 freelance invoices with state sales tax, line items, client details, W-9 taxpayer ID, estimated quarterly tax, payment QR codes, expense tracking and instant PDF download — 100% local, no uploads, no sign-up.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><polyline points=\"8 13 12 17 16 13\"/><line x1=\"12\" y1=\"17\" x2=\"12\" y2=\"13\"/></svg>",
@@ -276,17 +276,17 @@
       "name": "Mortgage & HOA Payment Simulator",
       "category": "US Finance & Tax",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><polyline points='9 22 9 12 15 12 15 22'/></svg>",
-      "description": "Estimate mortgage payments with property tax, insurance, HOA and PMI. Includes month-by-month and year-by-year amortization, extra-payment frequency, refinance break-even, DTI ratio check, interest vs principal chart, term comparison and CSV export \u2014 100% local, no uploads.",
+      "description": "Estimate mortgage payments with property tax, insurance, HOA and PMI. Includes month-by-month and year-by-year amortization, extra-payment frequency, refinance break-even, DTI ratio check, interest vs principal chart, term comparison and CSV export — 100% local, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "features": [
         "P&I, escrow, HOA and PMI monthly payment breakdown with lifetime cost",
-        "Amortization schedule table \u2014 month-by-month and year-by-year view with cumulative interest",
+        "Amortization schedule table — month-by-month and year-by-year view with cumulative interest",
         "Extra payment frequency: monthly recurring and yearly lump-sum extra payments",
         "Refinance Break-Even Calculator: new rate/term vs closing costs, months to recoup",
         "Debt-to-Income (DTI) Ratio Check: front-end housing and back-end total DTI vs lender guidelines",
         "Interest vs Principal chart: cumulative interest, principal and remaining balance over time",
-        "15 vs 20 vs 30 year term comparison, affordability check, CSV export \u2014 100% local"
+        "15 vs 20 vs 30 year term comparison, affordability check, CSV export — 100% local"
       ]
     },
     {
@@ -294,7 +294,7 @@
       "slug": "roth-ira-401k-visualizer",
       "name": "401(k) & Roth IRA Retirement Visualizer",
       "category": "US Finance & Tax",
-      "description": "Project US 401(k) and Roth IRA retirement savings with employer match, inflation and compound growth \u2014 year-by-year table, 100% local, no uploads.",
+      "description": "Project US 401(k) and Roth IRA retirement savings with employer match, inflation and compound growth — year-by-year table, 100% local, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>",
@@ -303,9 +303,9 @@
         "Year-by-year growth table showing contributions, match, growth and balances",
         "Catch-up Contributions: extra annual contributions for age 50+ (IRS catch-up limits)",
         "Tax-Bracket & Withdrawal Modeling: compare traditional (pre-tax, taxed at withdrawal) vs Roth (after-tax, tax-free) take-home income",
-        "Roth Conversion Ladder: model Traditional \u2192 Roth conversions, tax paid, and tax-free growth",
+        "Roth Conversion Ladder: model Traditional → Roth conversions, tax paid, and tax-free growth",
         "Required Minimum Distribution (RMD) Calculator: mandatory withdrawals from age 73 per IRS Uniform Lifetime Table",
-        "Employer match, salary cap, contribution frequency \u2014 100% local, no uploads"
+        "Employer match, salary cap, contribution frequency — 100% local, no uploads"
       ]
     },
     {
@@ -313,7 +313,7 @@
       "slug": "hourly-to-salary-overtime",
       "name": "US Hourly to Salary & Overtime Calculator",
       "category": "US Finance & Tax",
-      "description": "Convert hourly wage to annual salary with 1.5x overtime pay, weekly and monthly breakdown plus federal tax bracket estimates \u2014 100% local, no uploads.",
+      "description": "Convert hourly wage to annual salary with 1.5x overtime pay, weekly and monthly breakdown plus federal tax bracket estimates — 100% local, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "features": [
@@ -332,7 +332,7 @@
       "name": "Bulk Image Compressor & WebP/AVIF Converter",
       "category": "Image & Media",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='8.5' cy='8.5' r='1.5'/><path d='M21 15l-5-5L5 21'/></svg>",
-      "description": "Compress & convert PNG/JPG images to AVIF, WebP, JPEG or PNG in bulk with resize and quality control \u2014 100% locally.",
+      "description": "Compress & convert PNG/JPG images to AVIF, WebP, JPEG or PNG in bulk with resize and quality control — 100% locally.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "features": [
@@ -373,7 +373,7 @@
       "slug": "us-sales-tax-calculator",
       "name": "US Sales Tax Calculator",
       "category": "US Finance & Tax",
-      "description": "Calculate state sales tax for any US state and Washington DC, with tax-inclusive or tax-exclusive pricing \u2014 instant tax amount and final total, 100% local, no uploads.",
+      "description": "Calculate state sales tax for any US state and Washington DC, with tax-inclusive or tax-exclusive pricing — instant tax amount and final total, 100% local, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "features": [
@@ -381,7 +381,7 @@
         "Local jurisdiction rates: combined state, county and municipal tax by zip code.",
         "Tax exemption toggle: exclude groceries, clothing and other exempt categories.",
         "Export & copy results: copy breakdown or export as CSV.",
-        "Runs 100% in your browser \u2014 no uploads, no sign-up."
+        "Runs 100% in your browser — no uploads, no sign-up."
       ],
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"23\"/><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>"
     },
@@ -442,7 +442,7 @@
       "name": "Refinance Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><polyline points='9 22 9 12 15 12 15 22'/></svg>",
-      "description": "Compare current mortgage with refinance \u2014 new rate, term, closing costs, monthly payment change, break-even point and total interest savings. 100% local.",
+      "description": "Compare current mortgage with refinance — new rate, term, closing costs, monthly payment change, break-even point and total interest savings. 100% local.",
       "status": "live",
       "updatedAt": "2026-12-13",
       "features": [
@@ -491,9 +491,9 @@
       "features": [
         "Add up to 20 debts with balance, APR, and minimum payment",
         "Side-by-side payoff timeline: minimums vs avalanche vs snowball vs consolidation loan",
-        "Origination/closing/transfer fees \u2014 roll into loan or pay upfront",
+        "Origination/closing/transfer fees — roll into loan or pay upfront",
         "Extra monthly payment simulator with interest/time saved",
-        "Amortization schedule and copyable summary \u2014 100% client-side"
+        "Amortization schedule and copyable summary — 100% client-side"
       ]
     },
     {
@@ -501,7 +501,7 @@
       "slug": "credit-card-payoff-calculator",
       "name": "US Credit Card Payoff Calculator",
       "category": "US Finance & Tax",
-      "description": "Multi-card credit card payoff planner with avalanche vs snowball strategy comparison \u2014 months to pay off, total interest, payoff date per strategy, enter balances/APRs/min payments. 100% local, no uploads.",
+      "description": "Multi-card credit card payoff planner with avalanche vs snowball strategy comparison — months to pay off, total interest, payoff date per strategy, enter balances/APRs/min payments. 100% local, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "features": [
@@ -510,7 +510,7 @@
         "Custom lump-sum windfall allocation to specific target cards.",
         "Debt-free date milestone summary and total interest saved.",
         "Print and export PDF summary of payoff schedule amortization table.",
-        "Runs 100% in your browser \u2014 no uploads, no sign-up."
+        "Runs 100% in your browser — no uploads, no sign-up."
       ],
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"1\" y=\"1\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><path d=\"M9 11l3 3L22 4\"/><path d=\"M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11\"/></svg>"
     },
@@ -519,7 +519,7 @@
       "slug": "age-calculator",
       "name": "Age Calculator & Date Difference",
       "category": "General Utilities",
-      "description": "Calculate age from birthdate in years, months, days \u2014 or find the difference between any two dates. Total days, weeks, months, years. 100% local, no uploads.",
+      "description": "Calculate age from birthdate in years, months, days — or find the difference between any two dates. Total days, weeks, months, years. 100% local, no uploads.",
       "features": [
         "Exact age in years, months and days from any birthdate.",
         "Date difference between any two dates, including future dates.",
@@ -531,7 +531,7 @@
         "Age comparison: exact age difference between two people.",
         "Workday and business day calculator between two dates.",
         "Historical age finder: age on any past or future calendar date.",
-        "Runs entirely in your browser \u2014 nothing is uploaded or stored."
+        "Runs entirely in your browser — nothing is uploaded or stored."
       ],
       "status": "live",
       "updatedAt": "2026-12-06",
@@ -542,7 +542,7 @@
       "slug": "tip-calculator",
       "name": "US Tip Calculator & Bill Splitter",
       "category": "US Finance & Tax",
-      "description": "Calculate tip amount, total bill, and per-person split \u2014 enter bill amount, tip percentage, and number of people. 100% local, no uploads.",
+      "description": "Calculate tip amount, total bill, and per-person split — enter bill amount, tip percentage, and number of people. 100% local, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "features": [
@@ -552,7 +552,7 @@
         "Split by different tip percentages per person.",
         "One-click copy to clipboard for bill breakdown.",
         "Quick tip percentage buttons (15%, 18%, 20%, 25%).",
-        "Runs 100% in your browser \u2014 no uploads, no sign-up."
+        "Runs 100% in your browser — no uploads, no sign-up."
       ],
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M22 12h-4l3 3 9-9\"/><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"/></svg>"
     },
@@ -561,7 +561,7 @@
       "slug": "us-federal-income-tax-calculator",
       "name": "US Federal Income Tax Calculator 2026-27",
       "category": "US Finance & Tax",
-      "description": "Estimate your 2026 federal + state income tax, refund or amount owed using IRS tax brackets, standard deduction, 65+/blind additions, Child Tax Credit and state tax rates \u2014 100% local, no signup.",
+      "description": "Estimate your 2026 federal + state income tax, refund or amount owed using IRS tax brackets, standard deduction, 65+/blind additions, Child Tax Credit and state tax rates — 100% local, no signup.",
       "features": [
         "Federal + state income tax estimate for tax year 2026 using IRS brackets.",
         "Side-by-side comparison of two tax scenarios with a difference column.",
@@ -572,7 +572,7 @@
         "Capital gains tax estimator: short-term, long-term and qualified dividends.",
         "Filing status breakdown: Single, Married Filing Jointly, Head of Household.",
         "NIIT (3.8%) on net investment income above thresholds.",
-        "Runs 100% in your browser \u2014 no uploads, no sign-up, no data leaves your device."
+        "Runs 100% in your browser — no uploads, no sign-up, no data leaves your device."
       ],
       "status": "live",
       "updatedAt": "2026-12-06",
@@ -583,7 +583,7 @@
       "slug": "ev-charging-cost-calculator",
       "name": "EV Charging Cost Calculator",
       "category": "General Utilities",
-      "description": "Estimate EV charging cost per charge, per month, per year \u2014 home vs public charging, gas-equivalent savings, multiple electricity rates. 100% local, no uploads.",
+      "description": "Estimate EV charging cost per charge, per month, per year — home vs public charging, gas-equivalent savings, multiple electricity rates. 100% local, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "features": [
@@ -593,7 +593,7 @@
         "Multi-rate tier & TOU pricing: off-peak, mid-peak and peak rates.",
         "Home vs public charging cost comparison and gas-equivalent savings.",
         "Per-charge, monthly and yearly cost breakdown.",
-        "Runs 100% in your browser \u2014 no uploads, no sign-up."
+        "Runs 100% in your browser — no uploads, no sign-up."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M23 21v-2a4 4 0 0 0-3-3.87'/><path d='M16 3.13a4 4 0 0 1 0 7.75'/></svg>"
     },
@@ -602,7 +602,7 @@
       "slug": "emi-calculator",
       "name": "Loan EMI Calculator",
       "category": "General Utilities",
-      "description": "Calculate loan EMI (Equated Monthly Installment), total interest, total payable, and amortization schedule \u2014 home, car, personal loan \u2014 100% local, no uploads.",
+      "description": "Calculate loan EMI (Equated Monthly Installment), total interest, total payable, and amortization schedule — home, car, personal loan — 100% local, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "features": [
@@ -612,7 +612,7 @@
         "Currency & number formatting: INR lakhs/crores or USD.",
         "Export & share: download amortization CSV or copy shareable report link.",
         "Loan comparison: side-by-side two loan offers with difference column.",
-        "Runs 100% in your browser \u2014 no uploads, no sign-up."
+        "Runs 100% in your browser — no uploads, no sign-up."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 22c-4.97 0-9-4.03-9-9s4.03-9 9-9 9 4.03 9 9-4.03 9-9 9Z'/><path d='M12 10v12M3 12h18'/></svg>"
     },
@@ -621,7 +621,7 @@
       "slug": "jwt-decoder",
       "name": "JWT Decoder & Inspector",
       "category": "Developer & Security",
-      "description": "Decode and inspect JWT header & payload claims (exp, iat, sub, role, permissions) with expiry countdown, per-claim copy, signature verification (HMAC secret / RSA-EC public key), JSON Schema validation, bulk decoding and JWT generation \u2014 token never leaves your browser.",
+      "description": "Decode and inspect JWT header & payload claims (exp, iat, sub, role, permissions) with expiry countdown, per-claim copy, signature verification (HMAC secret / RSA-EC public key), JSON Schema validation, bulk decoding and JWT generation — token never leaves your browser.",
       "status": "live",
       "updatedAt": "2026-12-06",
       "features": [
@@ -630,8 +630,8 @@
         "Algorithm warnings (alg: none, symmetric, asymmetric).",
         "Signature verification: HMAC secret (HS256/384/512) or RSA/ECDSA public key (SPKI PEM).",
         "JSON Schema validation of payload claims (draft-07 subset).",
-        "Bulk JWT decoder \u2014 inspect multiple tokens at once.",
-        "JWT generator/builder \u2014 create and sign custom JWTs.",
+        "Bulk JWT decoder — inspect multiple tokens at once.",
+        "JWT generator/builder — create and sign custom JWTs.",
         "100% client-side; token never leaves your browser."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='1' y='1' width='7' height='7' rx='1'/><rect x='16' y='1' width='7' height='7' rx='1'/><rect x='1' y='16' width='7' height='7' rx='1'/><rect x='16' y='16' width='7' height='7' rx='1'/><path d='M12 13h3M12 7v6M18 12l-3 3 3 3'/></svg>"
@@ -641,7 +641,7 @@
       "slug": "json-formatter",
       "name": "JSON Formatter & Validator",
       "category": "Developer & Security",
-      "description": "Format, validate, explore and convert JSON: collapsible tree view, JSONPath queries, CSV, XML, YAML and TypeScript export \u2014 100% local in your browser.",
+      "description": "Format, validate, explore and convert JSON: collapsible tree view, JSONPath queries, CSV, XML, YAML and TypeScript export — 100% local in your browser.",
       "status": "live",
       "updatedAt": "2026-12-07",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M6 3l3 2 3-2M6 21l3-2 3 2M12 6v12M3 12h18'/></svg>",
@@ -659,7 +659,7 @@
       "slug": "unixtimestamp",
       "name": "Unix Timestamp Converter",
       "category": "Developer & Security",
-      "description": "Convert Unix timestamps (seconds or ms) to UTC, local or any world timezone, bulk convert lists, copy code snippets and add time \u2014 100% local.",
+      "description": "Convert Unix timestamps (seconds or ms) to UTC, local or any world timezone, bulk convert lists, copy code snippets and add time — 100% local.",
       "status": "live",
       "updatedAt": "2026-12-07",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/></svg>",
@@ -677,7 +677,7 @@
       "slug": "case-converter",
       "name": "Case Converter",
       "category": "Developer & Security",
-      "description": "Convert text to camelCase, snake_case, kebab-case, Sentence case, path/case, dot.case, toggle, alternating or reversed \u2014 with copy on every case.",
+      "description": "Convert text to camelCase, snake_case, kebab-case, Sentence case, path/case, dot.case, toggle, alternating or reversed — with copy on every case.",
       "status": "live",
       "updatedAt": "2026-12-07",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M4 4h16v16H4z'/><polyline points='8 12 12 16 16 12'/></svg>",
@@ -713,12 +713,12 @@
       "slug": "base64",
       "name": "Base64 Encode & Decode",
       "category": "Developer & Security",
-      "description": "Encode and decode text or files to Base64 live as you type, in both directions, with URL-safe, charset and output-format options \u2014 100% local, nothing leaves your browser.",
+      "description": "Encode and decode text or files to Base64 live as you type, in both directions, with URL-safe, charset and output-format options — 100% local, nothing leaves your browser.",
       "status": "live",
       "updatedAt": "2026-12-07",
       "features": [
         "Standard and URL-safe Base64 (RFC 4648) encoding and decoding",
-        "Encode or decode whole files \u2014 images, PDFs, documents \u2014 entirely in your browser",
+        "Encode or decode whole files — images, PDFs, documents — entirely in your browser",
         "Character-set selection: UTF-8, UTF-16 and ISO-8859-1",
         "Multiple output formats: plain Base64, Data URI, hexadecimal and byte array",
         "Controllable line wrapping: no breaks or every 76 / 64 / 128 characters (MIME)",
@@ -731,16 +731,16 @@
       "slug": "color-contrast",
       "name": "Color Contrast Checker",
       "category": "Developer & Security",
-      "description": "Check WCAG contrast ratio with AA / AAA pass/fail for normal and large text, plus APCA score, color-blindness simulation, automatic contrast fixer, bulk CSV checker and shareable URL \u2014 100% local.",
+      "description": "Check WCAG contrast ratio with AA / AAA pass/fail for normal and large text, plus APCA score, color-blindness simulation, automatic contrast fixer, bulk CSV checker and shareable URL — 100% local.",
       "status": "live",
       "updatedAt": "2026-12-07",
       "features": [
         "WCAG contrast ratio with AA/AAA pass/fail for normal and large text",
         "APCA perceptual contrast score alongside WCAG ratios",
         "Color-blindness simulation: Protanopia, Deuteranopia and Tritanopia previews",
-        "Automatic contrast fixer \u2014 shifts colors just enough to hit AA or AAA target",
-        "Bulk contrast checker \u2014 test many pairs at once, copy or download CSV",
-        "Shareable URL \u2014 colors encoded in the link hash, nothing sent to a server",
+        "Automatic contrast fixer — shifts colors just enough to hit AA or AAA target",
+        "Bulk contrast checker — test many pairs at once, copy or download CSV",
+        "Shareable URL — colors encoded in the link hash, nothing sent to a server",
         "Copy/download results with one click, live stats as you type"
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><path d='M12 6v6M6 12h6'/></svg>"
@@ -750,14 +750,14 @@
       "slug": "meta-tags",
       "name": "Meta Tag Generator",
       "category": "Developer & Security",
-      "description": "Generate a complete HTML head block \u2014 title, description, canonical, Open Graph, Twitter Card, robots and optional JSON-LD \u2014 100% local.",
+      "description": "Generate a complete HTML head block — title, description, canonical, Open Graph, Twitter Card, robots and optional JSON-LD — 100% local.",
       "status": "live",
       "updatedAt": "2026-12-07",
       "features": [
-        "Live SERP preview \u2014 see how your title, description and site name render in Google, Facebook and Twitter/X",
-        "Content analysis \u2014 live character and pixel-length counters for SEO-optimal title and description",
-        "Bulk meta tag validator \u2014 paste HTML source to extract and audit every title, meta and canonical tag",
-        "Favicon & Apple Touch Icon generator \u2014 create platform-specific icons with theme colors and ready-to-paste HTML"
+        "Live SERP preview — see how your title, description and site name render in Google, Facebook and Twitter/X",
+        "Content analysis — live character and pixel-length counters for SEO-optimal title and description",
+        "Bulk meta tag validator — paste HTML source to extract and audit every title, meta and canonical tag",
+        "Favicon & Apple Touch Icon generator — create platform-specific icons with theme colors and ready-to-paste HTML"
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M9 19l-7-7 7-7m7 7v-4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2m-7-7v7'/></svg>"
     },
@@ -766,7 +766,7 @@
       "slug": "robots-txt",
       "name": "Robots.txt Generator",
       "category": "Developer & Security",
-      "description": "Generate a robots.txt file with user-agent rules, allow/disallow paths, sitemap and crawl-delay \u2014 100% local, nothing leaves your browser.",
+      "description": "Generate a robots.txt file with user-agent rules, allow/disallow paths, sitemap and crawl-delay — 100% local, nothing leaves your browser.",
       "status": "live",
       "updatedAt": "2026-12-07",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M18 18.6a4 4 0 0 0 0-5.286v-4.243a2 2 0 0 0-1.414-1.414L13.343 4.343a2 2 0 0 0-2.828 0L7.172 8.586a4 4 0 0 0 0 5.657v4.243a4 4 0 0 0 0 5.286M6 18h.01M16 18h.01M6 6h.01M12 18h.01M12 12h.01M12 6h.01M9 15h.01M9 9h.01M15 15h.01M15 9h.01'/></svg>",
@@ -783,7 +783,7 @@
       "slug": "uuid",
       "name": "UUID Generator",
       "category": "Developer & Security",
-      "description": "Generate cryptographically random UUID v4 identifiers, one at a time or in bulk, with per-UUID copy \u2014 100% local, nothing leaves your browser.",
+      "description": "Generate cryptographically random UUID v4 identifiers, one at a time or in bulk, with per-UUID copy — 100% local, nothing leaves your browser.",
       "status": "live",
       "updatedAt": "2026-12-07",
       "features": [
@@ -827,7 +827,7 @@
         "Current savings and monthly contribution tracking with progress bar.",
         "Inflation-adjusted expenses for a realistic future goal date.",
         "Months-to-goal and estimated completion month.",
-        "Copy, print and clear controls \u2014 100% local, no signup.",
+        "Copy, print and clear controls — 100% local, no signup.",
         "Income replacement breakdown: Calculate target based on gross vs. net income percentages instead of fixed expenses.",
         "Debt-to-income and stability risk modifier: Adjust emergency fund multiplier based on job stability, industry risk, and fixed debt obligations.",
         "Scenario modeling / What-if analysis: Simulate the impact of unexpected large expenses or income drops on the timeline to reach the goal.",
@@ -847,7 +847,7 @@
         "5 asset fields and 5 liability fields.",
         "Total assets, total liabilities and net worth breakdown.",
         "Debt-to-assets progress bar and plain-language status.",
-        "Copy, print and clear controls \u2014 100% local, no signup.",
+        "Copy, print and clear controls — 100% local, no signup.",
         "Asset Categorization & Visualization: Pie/doughnut chart showing asset allocation across categories.",
         "Historical Tracking & Comparison: Local storage-based timeline of net worth over time.",
         "Milestone Tracker: Progress bars and badges for $10k, $25k, $50k, $100k, $250k, $500k, $1M.",
@@ -865,12 +865,12 @@
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>",
       "description": "Set a target amount and date, enter current savings and monthly contribution, and see projected balance, months to goal, real purchasing power (inflation-adjusted), a year-by-year breakdown, a growth chart and reverse-calc mode. 100% local, no uploads.",
       "features": [
-        "Target amount, current savings, monthly contribution, expected annual return and target date \u2014 all adjustable with instant recalculation.",
-        "Inflation adjustment \u2014 enter an inflation rate to see the real purchasing power of your future balance in today\u2019s money.",
-        "Year-by-year breakdown table \u2014 contributions, interest earned, balance and inflation-adjusted value for every year.",
-        "Growth chart \u2014 interactive canvas chart showing contributions, interest earned and total balance over time.",
-        "Reverse calculation mode \u2014 enter a target date and get the required monthly contribution automatically.",
-        "Currency selector \u2014 USD, INR, EUR, GBP, CAD and AUD with local number formatting, remembered in your browser."
+        "Target amount, current savings, monthly contribution, expected annual return and target date — all adjustable with instant recalculation.",
+        "Inflation adjustment — enter an inflation rate to see the real purchasing power of your future balance in today’s money.",
+        "Year-by-year breakdown table — contributions, interest earned, balance and inflation-adjusted value for every year.",
+        "Growth chart — interactive canvas chart showing contributions, interest earned and total balance over time.",
+        "Reverse calculation mode — enter a target date and get the required monthly contribution automatically.",
+        "Currency selector — USD, INR, EUR, GBP, CAD and AUD with local number formatting, remembered in your browser."
       ],
       "status": "live",
       "updatedAt": "2026-12-07"
@@ -880,7 +880,7 @@
       "slug": "us-capital-gains-tax-calculator",
       "name": "US Capital Gains Tax Calculator 2026-27",
       "category": "US Finance & Tax",
-      "description": "Calculate capital gains tax on stock, crypto & real estate sales \u2014 short vs long-term rates, 2026 brackets, NIIT + state tax \u2014 100% local, no uploads.",
+      "description": "Calculate capital gains tax on stock, crypto & real estate sales — short vs long-term rates, 2026 brackets, NIIT + state tax — 100% local, no uploads.",
       "features": [
         "Short-term vs long-term 2026 federal tax brackets",
         "Crypto & digital asset mode (airdrops, mining, staking, wash-sale notes)",
@@ -906,7 +906,7 @@
         "Automatic W-2 wage base offset for side-hustlers with a day job",
         "50% Self-Employment tax deduction and 20% QBI (Section 199A) deduction estimate",
         "Q1-Q4 2026 IRS quarterly estimated tax payment schedule with exact due dates",
-        "100% client-side in your browser \u2014 no sign-up or data uploads"
+        "100% client-side in your browser — no sign-up or data uploads"
       ],
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M6 12h.01M18 12h.01\"/></svg>",
       "id": "us-self-employment-tax-calculator"
@@ -947,7 +947,7 @@
         "Income-Driven Repayment (IDR) estimate for SAVE, PAYE, and IBR plans",
         "Multi-loan consolidation calculator with weighted-average rate (federal 1/8% rounding)",
         "Student loan interest tax deduction estimator (max $2,500) with AGI phaseout",
-        "Shareable result link, copy summary, 100% client-side \u2014 no sign-up"
+        "Shareable result link, copy summary, 100% client-side — no sign-up"
       ]
     },
     {
@@ -965,7 +965,7 @@
         "Metric (kg/cm) and Imperial (lbs/ft) unit toggle",
         "Customizable macro ratios (protein / carbs / fat % and grams)",
         "Goal presets for fat loss, maintenance, and lean muscle gain",
-        "Per-meal calorie and macro split (1\u20138 meals/day)",
+        "Per-meal calorie and macro split (1–8 meals/day)",
         "Macro preset quick buttons: Balanced, High Protein, Low Carb, Keto",
         "Shareable result link and embeddable iframe widget"
       ]
@@ -1017,7 +1017,7 @@
       "slug": "us-hsa-fsa-calculator",
       "name": "US HSA & FSA Savings Calculator",
       "category": "US Finance & Tax",
-      "description": "Calculate HSA contribution limits (2026 IRS: self-only $4,300 / family $8,550 / $1,000 catch-up age 55+), employer match, tax savings from your marginal rate, and multi-year projected balance growth \u2014 plus FSA use-it-or-lose-it limits.",
+      "description": "Calculate HSA contribution limits (2026 IRS: self-only $4,300 / family $8,550 / $1,000 catch-up age 55+), employer match, tax savings from your marginal rate, and multi-year projected balance growth — plus FSA use-it-or-lose-it limits.",
       "status": "live",
       "updatedAt": "2026-12-08",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2'/><path d='M9 12l2 2 4-4M16 12l2 2 4-4'/></svg>",
@@ -1039,11 +1039,11 @@
       "name": "Auto Loan Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='1' y='1' width='18' height='18' rx='2' ry='2'/><circle cx='5.5' cy='5.5' r='1.5'/><path d='M19 10l-2 1 2 1'/><path d='M14 3h4l2 5'/></svg>",
-      "description": "Monthly car payment with down payment, trade-in, sales tax, fees, APR and term \u2014 plus extra-payment savings and a full amortization schedule. 100% local.",
+      "description": "Monthly car payment with down payment, trade-in, sales tax, fees, APR and term — plus extra-payment savings and a full amortization schedule. 100% local.",
       "status": "live",
       "updatedAt": "2026-12-16",
       "features": [
-        "Monthly payment: price, down payment, trade-in, sales tax, fees, APR and term \u2014 all in one calculator.",
+        "Monthly payment: price, down payment, trade-in, sales tax, fees, APR and term — all in one calculator.",
         "Down payment & trade-in: see how much you borrow after credits and tax.",
         "Extra monthly payment: pay off sooner and see total interest saved.",
         "Full amortization: month-by-month payment, interest, principal and balance schedule.",
@@ -1066,7 +1066,7 @@
         "Custom instructions field appended to the prompt for a specific audience or length.",
         "Export results as Markdown, TXT or a print-to-PDF page.",
         "Live word counter and estimated Gemini token count for input and output.",
-        "Bring-your-own Gemini API key stored only in the browser \u2014 no Tools Maya server in the middle."
+        "Bring-your-own Gemini API key stored only in the browser — no Tools Maya server in the middle."
       ]
     },
     {
@@ -1126,9 +1126,9 @@
     {
       "id": "unit-converter",
       "slug": "unit-converter",
-      "name": "Unit Converter \u2014 70+ Length, Weight, Temp & Engineering Units",
+      "name": "Unit Converter — 70+ Length, Weight, Temp & Engineering Units",
       "category": "General Utilities",
-      "description": "Convert 70+ units across 12 categories: length, weight, temperature, volume, area, speed, data storage, time, pressure, energy, power, and angle. Instant swap, all-units table & CSV export \u2014 100% offline.",
+      "description": "Convert 70+ units across 12 categories: length, weight, temperature, volume, area, speed, data storage, time, pressure, energy, power, and angle. Instant swap, all-units table & CSV export — 100% offline.",
       "status": "live",
       "updatedAt": "2026-12-16",
       "features": [
@@ -1144,18 +1144,18 @@
     {
       "id": "random-number-generator",
       "slug": "random-number-generator",
-      "name": "Random Number Generator \u2014 Free, Fast & Private",
+      "name": "Random Number Generator — Free, Fast & Private",
       "category": "General Utilities",
       "description": "Generate random numbers with custom range, step, count, unique/odd/even filters, sorting, grid/list views, stats, and CSV/TXT/JSON export. 100% client-side, no sign-up.",
       "status": "live",
       "updatedAt": "2026-12-17",
       "features": [
-        "Custom range, step, count (1\u201310,000) with optional seed for reproducible results",
+        "Custom range, step, count (1–10,000) with optional seed for reproducible results",
         "Unique-only mode plus even-only or odd-only integer filters",
         "Sort ascending/descending and format with decimals + thousands separators",
         "List, vertical column, and grid display layouts",
         "Instant stats: count, sum, average, min, max, range",
-        "Export results to CSV, TXT, or JSON \u2014 100% local, no sign-up"
+        "Export results to CSV, TXT, or JSON — 100% local, no sign-up"
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='M12 6l0 4M12 14l0 4M9 12l2 2M15 12l-2 2'/></svg>"
     },
@@ -1164,7 +1164,7 @@
       "slug": "color-picker",
       "name": "Color Picker",
       "category": "Developer & Security",
-      "description": "Live color picker with HEX, RGB, HSL, HSV and CMYK conversions, color harmony palettes, shades & tints, WCAG contrast checker, image color eyedropper, CSS gradient generator and copy-to-clipboard \u2014 100% client-side, no sign-up, no ads.",
+      "description": "Live color picker with HEX, RGB, HSL, HSV and CMYK conversions, color harmony palettes, shades & tints, WCAG contrast checker, image color eyedropper, CSS gradient generator and copy-to-clipboard — 100% client-side, no sign-up, no ads.",
       "status": "live",
       "updatedAt": "2026-12-17",
       "features": [
@@ -1186,7 +1186,7 @@
       "slug": "image-resizer",
       "name": "Image Resizer",
       "category": "Image & Media",
-      "description": "Resize images locally on canvas \u2014 custom dimensions, percentage, quality and output format (PNG/JPG/WEBP) \u2014 100% client-side, no uploads, no watermark.",
+      "description": "Resize images locally on canvas — custom dimensions, percentage, quality and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.",
       "status": "live",
       "updatedAt": "2026-12-17",
       "features": [
@@ -1203,7 +1203,7 @@
       "slug": "screenshot-beautifier",
       "name": "Screenshot Beautifier & Mockup Generator",
       "category": "Image & Media",
-      "description": "Turn plain screenshots into beautiful mockups with browser/phone frames, gradient or solid backgrounds, padding, shadow, rounded corners, and optional caption \u2014 100% client-side, no uploads, no watermark.",
+      "description": "Turn plain screenshots into beautiful mockups with browser/phone frames, gradient or solid backgrounds, padding, shadow, rounded corners, and optional caption — 100% client-side, no uploads, no watermark.",
       "status": "live",
       "updatedAt": "2026-12-17",
       "features": [
@@ -1211,7 +1211,7 @@
         "Gradient, solid, or transparent backgrounds with presets and custom colors.",
         "Adjust padding, corner radius, shadow, and image scale with live preview.",
         "Optional caption text for social posts and product shots.",
-        "Export as PNG, JPG, or WEBP \u2014 or copy image to clipboard.",
+        "Export as PNG, JPG, or WEBP — or copy image to clipboard.",
         "Live rendering with progress feedback; 100% local, no uploads."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2'/><line x1='8' y1='21' x2='16' y2='21'/><line x1='12' y1='17' x2='12' y2='21'/></svg>"
@@ -1221,7 +1221,7 @@
       "slug": "image-compressor",
       "name": "Image Compressor",
       "category": "Image & Media",
-      "description": "Compress images locally on canvas \u2014 adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) \u2014 100% client-side, no uploads, no watermark.",
+      "description": "Compress images locally on canvas — adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.",
       "status": "live",
       "updatedAt": "2026-12-17",
       "features": [
@@ -1257,7 +1257,7 @@
       "slug": "discount-calculator",
       "name": "Discount Calculator",
       "category": "General Utilities",
-      "description": "Calculate sale price and savings with percent or flat discounts, tax (before/after), tiered offers, reverse original-price, and deal comparison \u2014 100% client-side.",
+      "description": "Calculate sale price and savings with percent or flat discounts, tax (before/after), tiered offers, reverse original-price, and deal comparison — 100% client-side.",
       "status": "live",
       "updatedAt": "2026-12-18",
       "features": [
@@ -1275,11 +1275,11 @@
       "slug": "text-to-speech",
       "name": "Text to Speech",
       "category": "General Utilities",
-      "description": "Listen to text in the browser's built-in voice with live word highlighting, SSML-like pauses, auto chunking, saved presets and local WAV export \u2014 100% private.",
+      "description": "Listen to text in the browser's built-in voice with live word highlighting, SSML-like pauses, auto chunking, saved presets and local WAV export — 100% private.",
       "status": "live",
       "updatedAt": "2026-12-18",
       "features": [
-        "Web Speech API \u2014 all speech runs locally in your browser, nothing uploads.",
+        "Web Speech API — all speech runs locally in your browser, nothing uploads.",
         "Live word highlighting follows each word as the voice reads it.",
         "SSML-like tags for pauses, emphasis and per-section rate/pitch control.",
         "Automatic chunking of long text at sentence boundaries with live progress.",
@@ -1293,14 +1293,14 @@
       "slug": "password-strength-checker",
       "name": "Password Strength Checker",
       "category": "Developer & Security",
-      "description": "Check password strength locally \u2014 entropy, length, charset mix and common-pattern detection \u2014 100% client-side, nothing is sent anywhere.",
+      "description": "Check password strength locally — entropy, length, charset mix and common-pattern detection — 100% client-side, nothing is sent anywhere.",
       "status": "live",
       "updatedAt": "2026-12-05",
       "features": [
         "Strength score 0/5 with color-coded meter (very weak to very strong).",
         "Entropy estimate plus length, uppercase/lowercase/digit/symbol checks.",
         "Flags sequential patterns (abc, 123, qwerty) and repeated characters.",
-        "Flags common/guessable passwords (password, 123456, admin\u2026).",
+        "Flags common/guessable passwords (password, 123456, admin…).",
         "Actionable tips to improve a weak password; show/hide toggle."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='11' width='18' height='11' rx='2' ry='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4M7 11v4a5 5 0 0 0 10 0v-4'/></svg>"
@@ -1328,7 +1328,7 @@
       "slug": "screen-recorder",
       "name": "Free Online Screen Recorder",
       "category": "General Utilities",
-      "description": "Record your screen, window, or tab with optional microphone and camera overlay \u2014 100% client-side, no upload, no watermark, no sign-up. Download as WebM.",
+      "description": "Record your screen, window, or tab with optional microphone and camera overlay — 100% client-side, no upload, no watermark, no sign-up. Download as WebM.",
       "status": "live",
       "updatedAt": "2026-12-17",
       "features": [
@@ -1345,7 +1345,7 @@
       "slug": "percentage-calculator",
       "name": "Percentage Calculator",
       "category": "General Utilities",
-      "description": "Percent of, change, difference, fraction to percent, tip and bill split, and mark-up vs margin \u2014 in six currencies with CSV history export.",
+      "description": "Percent of, change, difference, fraction to percent, tip and bill split, and mark-up vs margin — in six currencies with CSV history export.",
       "status": "live",
       "updatedAt": "2026-12-09",
       "features": [
@@ -1381,7 +1381,7 @@
       "slug": "gpa-grade-calculator",
       "name": "GPA & Final Grade Calculator",
       "category": "General Utilities",
-      "description": "Calculate weighted GPA on the US 4.0, 10-point or percentage scale, find the final-exam score you need, and plan the GPA required to reach a cumulative target \u2014 100% in your browser.",
+      "description": "Calculate weighted GPA on the US 4.0, 10-point or percentage scale, find the final-exam score you need, and plan the GPA required to reach a cumulative target — 100% in your browser.",
       "status": "live",
       "updatedAt": "2026-12-05",
       "features": [
@@ -1399,7 +1399,7 @@
       "id": "hash-checksum-generator",
       "name": "Hash & Checksum Generator",
       "category": "Developer & Security",
-      "description": "Generate MD5 and SHA hashes for text or files, compute HMAC, hash files in bulk, switch hex or Base64 and verify checksums \u2014 all in your browser.",
+      "description": "Generate MD5 and SHA hashes for text or files, compute HMAC, hash files in bulk, switch hex or Base64 and verify checksums — all in your browser.",
       "features": [
         "Text and file hashing across MD5, SHA-1, SHA-256, SHA-384 and SHA-512.",
         "HMAC generation with a secret key using Web Crypto.",
@@ -1417,11 +1417,11 @@
       "slug": "paycheck-calculator",
       "name": "Paycheck & Take-Home Pay Calculator",
       "category": "US Finance & Tax",
-      "description": "Estimate take-home pay in the US, UK, Australia and India. See federal, state and payroll taxes, 401(k), FICA and net pay per paycheck \u2014 free.",
+      "description": "Estimate take-home pay in the US, UK, Australia and India. See federal, state and payroll taxes, 401(k), FICA and net pay per paycheck — free.",
       "status": "live",
       "updatedAt": "2026-12-05",
       "features": [
-        "US 2026 federal brackets, FICA and state tax \u2014 California and New York use published brackets.",
+        "US 2026 federal brackets, FICA and state tax — California and New York use published brackets.",
         "UK PAYE and National Insurance, Australia ATO brackets and Medicare, India new regime with 87A rebate.",
         "401(k) or pension, pre-tax and post-tax deductions, annual bonus and overtime premium.",
         "Annual, monthly, semi-monthly, bi-weekly and weekly take-home pay breakdown.",
@@ -2377,7 +2377,7 @@
       "category": "US Converters",
       "badge": "FRACTION",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M20 12H4M4 6l4 8M20 18l-4-8'/><path d='M20 12H4M4 6l4 8M20 18l-4-8'/><rect x='2' y='2' width='20' height='20' rx='2' ry='2'/></svg>",
-      "description": "Convert fractions, mixed numbers, decimals, tape-measure and metric lengths \u2014 inches, mm, cm, m, feet, yards, miles. Shows nearest fraction (1/2 to 1/64), works offline, nothing is uploaded.",
+      "description": "Convert fractions, mixed numbers, decimals, tape-measure and metric lengths — inches, mm, cm, m, feet, yards, miles. Shows nearest fraction (1/2 to 1/64), works offline, nothing is uploaded.",
       "features": [
         "Parse fractions (3/8), mixed numbers (1 1/2), decimals and feet & inches (2' 3 1/2\")",
         "Convert to decimal inches, nearest fraction, mm, cm, m, feet, yards, miles",
@@ -2442,10 +2442,10 @@
       "name": "Credit Card Utilization Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='11' width='18' height='14' rx='2' ry='2'/><path d='M15 15h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z'/></svg>",
-      "description": "Enter each credit card's balance and limit to compute per-card and overall credit utilization (balance \u00f7 limit). Shows a color-coded gauge and paydown guidance to stay under the recommended 30%. 100% local, no sign-up.",
+      "description": "Enter each credit card's balance and limit to compute per-card and overall credit utilization (balance ÷ limit). Shows a color-coded gauge and paydown guidance to stay under the recommended 30%. 100% local, no sign-up.",
       "features": [
-        "Per-card and overall credit utilization (balance \u00f7 limit).",
-        "Color-coded gauge: green under 30%, yellow 30\u201350%, red over 50%.",
+        "Per-card and overall credit utilization (balance ÷ limit).",
+        "Color-coded gauge: green under 30%, yellow 30–50%, red over 50%.",
         "Paydown guidance to bring overall utilization to ~30%.",
         "Add or remove any number of cards.",
         "Copy result; 100% local, no sign-up."
@@ -2463,7 +2463,7 @@
       "name": "Pregnancy Due Date Calculator",
       "category": "General Utilities",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 11c0-3.9 3.1-7 7-7s7 3.1 7 7' stroke-linecap='butt'/><path d='M14 11c0 2.8-2.2 5-5 5s-5-2.2-5-5'/><circle cx='12' cy='13' r='1.4' fill='currentColor'/></svg>",
-      "description": "Enter the first day of your last period, conception date or IVF transfer date to get the estimated due date, weeks and days along, days remaining, trimester date ranges and a week-by-week milestone guide \u2014 100% local, no sign-up.",
+      "description": "Enter the first day of your last period, conception date or IVF transfer date to get the estimated due date, weeks and days along, days remaining, trimester date ranges and a week-by-week milestone guide — 100% local, no sign-up.",
       "features": [
         "Estimated due date: LMP + 280 days (~40 weeks), conception + 266 days, or IVF transfer date minus embryo age.",
         "Weeks and days along: how far the pregnancy is today, plus days remaining until delivery.",
@@ -2485,7 +2485,7 @@
       "category": "Developer & Security",
       "badge": "CSS",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2' ry='2'/><path d='M7 15h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z'/></svg>",
-      "description": "Build box-shadow CSS with a live preview. Set horizontal and vertical offsets, blur and spread, pick a color, and toggle inset. The generated rule copies to your clipboard in one click. Everything runs locally in your browser \u2014 nothing is uploaded.",
+      "description": "Build box-shadow CSS with a live preview. Set horizontal and vertical offsets, blur and spread, pick a color, and toggle inset. The generated rule copies to your clipboard in one click. Everything runs locally in your browser — nothing is uploaded.",
       "features": [
         "Live preview box that updates as you adjust every shadow value",
         "Horizontal, vertical, blur and spread controls with px precision",
@@ -2507,7 +2507,7 @@
       "category": "Developer & Security",
       "badge": "Color",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><circle cx='12' cy='12' r='3'/><path d='M12 2v4M12 18v4M2 12h4M18 12h4M4.93 4.93l2.83 2.83M18.17 4.93l-2.83 2.83M4.93 18.17l2.83-2.83M18.17 18.17l-2.83-2.83'/></svg>",
-      "description": "Generate harmonious color palettes (monochromatic, analogous, complementary, triadic, tetradic) from a base color, with export (CSS/SCSS/JSON/PNG), color blindness simulation, WCAG contrast checks, and shareable URL \u2014 100% local, no sign-up.",
+      "description": "Generate harmonious color palettes (monochromatic, analogous, complementary, triadic, tetradic) from a base color, with export (CSS/SCSS/JSON/PNG), color blindness simulation, WCAG contrast checks, and shareable URL — 100% local, no sign-up.",
       "features": [
         "Generate harmonious palettes: monochromatic, analogous, complementary, triadic, tetradic",
         "Live swatch grid with one-click hex copy to clipboard",
@@ -2531,11 +2531,11 @@
       "category": "Developer & Security",
       "badge": "CSS",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>",
-      "description": "Generate linear and radial CSS gradients with live preview, adjustable color stops, angle control, and one-click CSS export \u2014 100% local, no sign-up, nothing leaves your browser.",
+      "description": "Generate linear and radial CSS gradients with live preview, adjustable color stops, angle control, and one-click CSS export — 100% local, no sign-up, nothing leaves your browser.",
       "features": [
         "Linear and radial gradient types with live preview",
         "Add, remove, and reorder color stops with custom offsets",
-        "Angle control for linear gradients (0\u2013360 degrees)",
+        "Angle control for linear gradients (0–360 degrees)",
         "One-click export of CSS and background-image rules",
         "Shareable result link encoding all stops and settings",
         "100% client-side, no sign-up, nothing leaves your browser"
@@ -2553,13 +2553,13 @@
       "name": "SIP (Systematic Investment Plan) Calculator",
       "category": "General Utilities",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'/><circle cx='12' cy='12' r='4' stroke='currentColor' stroke-width='2' fill='none'/></svg>",
-      "description": "Plan mutual fund SIP investments with monthly contributions, lump sum, annual step-up, expected return, inflation adjustment, reverse goal mode and milestone timeline \u2014 100% local, no sign-up.",
+      "description": "Plan mutual fund SIP investments with monthly contributions, lump sum, annual step-up, expected return, inflation adjustment, reverse goal mode and milestone timeline — 100% local, no sign-up.",
       "features": [
         "Monthly SIP plus optional lump-sum investment, both growing at the expected return",
         "Annual step-up top-up % to model salary hikes increasing your SIP each year",
         "Reverse goal mode: enter a target amount and get the monthly SIP needed to reach it",
         "Inflation-adjusted maturity value so you see real purchasing power",
-        "Milestone timeline showing the year each \u20b91L\u2013\u20b91Cr target is crossed",
+        "Milestone timeline showing the year each ₹1L–₹1Cr target is crossed",
         "Year-by-year invested vs value table with CSV export",
         "Currency selector (INR, USD, EUR, GBP) remembered in your browser"
       ],
@@ -2576,7 +2576,7 @@
       "name": "GST Calculator (India)",
       "category": "General Utilities",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2' ry='2'/><line x1='8' y1='3' x2='8' y2='7'/><line x1='12' y1='3' x2='12' y2='7'/><line x1='16' y1='3' x2='16' y2='7'/><line x1='8' y1='17' x2='8' y2='21'/><line x1='12' y1='17' x2='12' y2='21'/><line x1='16' y1='17' x2='16' y2='21'/></svg>",
-      "description": "Calculate GST (CGST/SGST/IGST) on goods and services with inclusive/exclusive modes, intra-state/inter-state breakdown, and reverse GST \u2014 100% local, no sign-up.",
+      "description": "Calculate GST (CGST/SGST/IGST) on goods and services with inclusive/exclusive modes, intra-state/inter-state breakdown, and reverse GST — 100% local, no sign-up.",
       "features": [
         "Inclusive GST: find base amount and GST from a total that already includes tax",
         "Exclusive GST: add CGST+SGST (intra-state) or IGST (inter-state) to a base amount",
@@ -2599,13 +2599,13 @@
       "name": "Income Tax Calculator (India)",
       "category": "General Utilities",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/><polyline points='22 12 18 12 15 21 9 21 6 12 2 12'/></svg>",
-      "description": "Calculate Indian income tax under old vs new tax regime with slab-wise breakdown, deductions (80C, 80D, standard deduction), surcharge and cess \u2014 100% local, no sign-up.",
+      "description": "Calculate Indian income tax under old vs new tax regime with slab-wise breakdown, deductions (80C, 80D, standard deduction), surcharge and cess — 100% local, no sign-up.",
       "features": [
         "Old vs New tax regime side-by-side comparison with recommendation",
         "India income tax slabs for FY 2025-26 (AY 2026-27) and earlier years",
-        "Age-based basic exemption: below 60, senior 60\u201380, super senior 80+",
-        "Deductions: Section 80C, 80D, standard deduction (\u20b950,000), HRA exemption",
-        "Surcharge (above \u20b950 lakh) and 4% health & education cess computed automatically",
+        "Age-based basic exemption: below 60, senior 60–80, super senior 80+",
+        "Deductions: Section 80C, 80D, standard deduction (₹50,000), HRA exemption",
+        "Surcharge (above ₹50 lakh) and 4% health & education cess computed automatically",
         "Taxable income, tax liability, cess, surcharge and total tax breakdown",
         "Copy result summary and CSV export of regime comparison",
         "INR currency with Indian number formatting, remembered in browser"
@@ -2623,14 +2623,14 @@
       "name": "PPF Calculator (India)",
       "category": "General Utilities",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2' ry='2'/><path d='M12 7v10M7 12h10'/></svg>",
-      "description": "Calculate PPF (Public Provident Fund) maturity value with yearly contributions, 7.1% annual interest, 15-year lock-in, loan and partial withdrawal eligibility, and year-by-year schedule \u2014 100% local, no sign-up.",
+      "description": "Calculate PPF (Public Provident Fund) maturity value with yearly contributions, 7.1% annual interest, 15-year lock-in, loan and partial withdrawal eligibility, and year-by-year schedule — 100% local, no sign-up.",
       "features": [
         "PPF maturity value with yearly contributions and 7.1% annual compound interest",
         "15-year lock-in period with year-by-year growth schedule",
-        "Loan against PPF eligibility (3rd\u20136th year, up to 25% of balance)",
+        "Loan against PPF eligibility (3rd–6th year, up to 25% of balance)",
         "Partial withdrawal eligibility (from 7th year, up to 50% of balance)",
-        "Tax benefit summary: Section 80C deduction (up to \u20b91.5L) and EEE tax-free status",
-        "Minimum \u20b9500 / maximum \u20b91.5 lakh per year contribution validation",
+        "Tax benefit summary: Section 80C deduction (up to ₹1.5L) and EEE tax-free status",
+        "Minimum ₹500 / maximum ₹1.5 lakh per year contribution validation",
         "Year-by-year table: opening balance, contribution, interest, closing balance",
         "Copy result summary and CSV export of the full schedule",
         "INR currency with Indian number formatting, remembered in browser"
@@ -2648,7 +2648,7 @@
       "name": "Debt-to-Income (DTI) Ratio Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>",
-      "description": "Calculate front-end and back-end Debt-to-Income (DTI) ratios with Conventional, FHA, and VA lender benchmarks, multi-currency support, and max housing budget \u2014 100% locally.",
+      "description": "Calculate front-end and back-end Debt-to-Income (DTI) ratios with Conventional, FHA, and VA lender benchmarks, multi-currency support, and max housing budget — 100% locally.",
       "status": "live",
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08",
@@ -2660,7 +2660,7 @@
         "Instant lender qualification checks for Conventional (36%/43%), VA (41%), and FHA (50%)",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Monthly or Annual gross income toggle with automatic 28% max housing budget",
-        "Shareable result link and embeddable widget support \u2014 100% client-side"
+        "Shareable result link and embeddable widget support — 100% client-side"
       ]
     },
     {
@@ -2669,7 +2669,7 @@
       "name": "House Affordability Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/></svg>",
-      "description": "Estimate how much house you can afford based on annual income, monthly debts, down payment, interest rate, property tax, and 28/36 lender rules \u2014 100% locally.",
+      "description": "Estimate how much house you can afford based on annual income, monthly debts, down payment, interest rate, property tax, and 28/36 lender rules — 100% locally.",
       "status": "live",
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08",
@@ -2681,7 +2681,7 @@
         "Supports Conservative (28/36), FHA (31/43), and Aggressive (36/45) DTI rules",
         "Full PITI breakdown: Principal & Interest, Property Tax, Insurance, and HOA",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
-        "Shareable result link and embeddable widget support \u2014 100% client-side"
+        "Shareable result link and embeddable widget support — 100% client-side"
       ]
     },
     {
@@ -2690,7 +2690,7 @@
       "name": "50/30/20 Budget Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"/><path d=\"M22 12A10 10 0 0 0 12 2v10z\"/></svg>",
-      "description": "Split your after-tax income into 50% Needs, 30% Wants, and 20% Savings & Debt with live actual-vs-target tracking and multi-currency support \u2014 100% locally.",
+      "description": "Split your after-tax income into 50% Needs, 30% Wants, and 20% Savings & Debt with live actual-vs-target tracking and multi-currency support — 100% locally.",
       "status": "live",
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08",
@@ -2702,7 +2702,7 @@
         "Actual vs. Target spending comparison with visual progress bars",
         "Monthly or Annual after-tax income toggle",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
-        "Shareable result link and embeddable widget support \u2014 100% client-side"
+        "Shareable result link and embeddable widget support — 100% client-side"
       ]
     },
     {
@@ -2711,7 +2711,7 @@
       "name": "Inflation & Purchasing Power Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"23 6 13.5 15.5 8.5 10.5 1 18\"/><polyline points=\"17 6 23 6 23 12\"/></svg>",
-      "description": "Calculate future cost of goods, cumulative inflation, and purchasing power erosion over time with custom or preset inflation rates \u2014 100% locally.",
+      "description": "Calculate future cost of goods, cumulative inflation, and purchasing power erosion over time with custom or preset inflation rates — 100% locally.",
       "status": "live",
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08",
@@ -2723,7 +2723,7 @@
         "Preset inflation rates (US Historical 3.2%, Fed Target 2.0%, High 5.5%)",
         "Cumulative inflation percentage and purchasing power lost metrics",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
-        "Shareable result link and embeddable widget support \u2014 100% client-side"
+        "Shareable result link and embeddable widget support — 100% client-side"
       ]
     },
     {
@@ -2732,7 +2732,7 @@
       "name": "ROI & Annualized Return Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 20V10\"/><path d=\"M18 20V4\"/><path d=\"M6 20v-4\"/></svg>",
-      "description": "Calculate Total ROI %, Net Profit, Annualized ROI (CAGR), and investment multiple from initial cost, final value, and holding period \u2014 100% locally.",
+      "description": "Calculate Total ROI %, Net Profit, Annualized ROI (CAGR), and investment multiple from initial cost, final value, and holding period — 100% locally.",
       "status": "live",
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08",
@@ -2743,7 +2743,7 @@
         "Calculates Total ROI %, Net Profit/Loss, and Investment Multiple",
         "Computes Annualized ROI (CAGR) over any holding period in years",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
-        "Shareable result link and embeddable widget support \u2014 100% client-side"
+        "Shareable result link and embeddable widget support — 100% client-side"
       ]
     },
     {
@@ -2752,7 +2752,7 @@
       "name": "Profit Margin & Markup Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"19\" y1=\"5\" x2=\"5\" y2=\"19\"/><circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\"/></svg>",
-      "description": "Calculate Gross Profit Margin %, Markup %, Gross Profit, and Cost % of Revenue from Cost and Selling Price \u2014 100% locally.",
+      "description": "Calculate Gross Profit Margin %, Markup %, Gross Profit, and Cost % of Revenue from Cost and Selling Price — 100% locally.",
       "status": "live",
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08",
@@ -2763,7 +2763,7 @@
         "Calculates Gross Profit Margin % and Markup % side-by-side",
         "Displays Gross Profit and Cost % of Revenue",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
-        "Shareable result link and embeddable widget support \u2014 100% client-side"
+        "Shareable result link and embeddable widget support — 100% client-side"
       ]
     },
     {
@@ -2772,7 +2772,7 @@
       "name": "Break-Even Point Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 3v18h18\"/><path d=\"M18 9l-5 5-4-4-3 3\"/></svg>",
-      "description": "Calculate Break-Even Units, Break-Even Revenue, Contribution Margin, and units needed for target profit \u2014 100% locally.",
+      "description": "Calculate Break-Even Units, Break-Even Revenue, Contribution Margin, and units needed for target profit — 100% locally.",
       "status": "live",
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08",
@@ -2784,7 +2784,7 @@
         "Computes Contribution Margin per unit and Contribution Margin Ratio %",
         "Target Profit planner showing exact units and revenue needed",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
-        "Shareable result link and embeddable widget support \u2014 100% client-side"
+        "Shareable result link and embeddable widget support — 100% client-side"
       ]
     },
     {
@@ -2793,7 +2793,7 @@
       "name": "CD (Certificate of Deposit) Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M6 12h.01M18 12h.01\"/></svg>",
-      "description": "Calculate Certificate of Deposit (CD) maturity balance, total interest earned, and effective APY with daily, monthly, quarterly, or annual compounding \u2014 100% locally.",
+      "description": "Calculate Certificate of Deposit (CD) maturity balance, total interest earned, and effective APY with daily, monthly, quarterly, or annual compounding — 100% locally.",
       "status": "live",
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08",
@@ -2805,7 +2805,7 @@
         "Supports Daily, Monthly, Quarterly, and Annual compounding",
         "Displays Effective APY and Total Return %",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
-        "Shareable result link and embeddable widget support \u2014 100% client-side"
+        "Shareable result link and embeddable widget support — 100% client-side"
       ]
     },
     {
@@ -2814,7 +2814,7 @@
       "name": "Dividend Yield & Income Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>",
-      "description": "Calculate Annual, Quarterly, and Monthly Dividend Income, Dividend Yield %, and Portfolio Value from share price, shares held, and dividend per share \u2014 100% locally.",
+      "description": "Calculate Annual, Quarterly, and Monthly Dividend Income, Dividend Yield %, and Portfolio Value from share price, shares held, and dividend per share — 100% locally.",
       "status": "live",
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08",
@@ -2825,7 +2825,7 @@
         "Calculates Annual, Quarterly, and Monthly Dividend Income",
         "Computes Dividend Yield % and Total Portfolio Value",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
-        "Shareable result link and embeddable widget support \u2014 100% client-side"
+        "Shareable result link and embeddable widget support — 100% client-side"
       ]
     },
     {
@@ -2834,7 +2834,7 @@
       "name": "Simple Interest Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>",
-      "description": "Calculate Simple Interest, Total Maturity Amount, and Monthly Interest from Principal, Annual Rate (%), and Time in Years or Months \u2014 100% locally.",
+      "description": "Calculate Simple Interest, Total Maturity Amount, and Monthly Interest from Principal, Annual Rate (%), and Time in Years or Months — 100% locally.",
       "status": "live",
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08",
@@ -2845,7 +2845,7 @@
         "Calculates Simple Interest, Total Maturity Amount, and Monthly Interest",
         "Supports Time Period in either Years or Months",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
-        "Shareable result link and embeddable widget support \u2014 100% client-side"
+        "Shareable result link and embeddable widget support — 100% client-side"
       ]
     },
     {
@@ -2854,7 +2854,7 @@
       "name": "Mortgage Payoff & Extra Payment Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><path d=\"M9 22V12h6v10\"/></svg>",
-      "description": "Calculate how many years and how much interest you save by making extra monthly or annual mortgage principal payments \u2014 100% locally.",
+      "description": "Calculate how many years and how much interest you save by making extra monthly or annual mortgage principal payments — 100% locally.",
       "status": "live",
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08",
@@ -2866,7 +2866,7 @@
         "Supports both extra monthly and extra annual principal payments",
         "Side-by-side original vs. accelerated payoff comparison",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
-        "Shareable result link and embeddable widget support \u2014 100% client-side"
+        "Shareable result link and embeddable widget support — 100% client-side"
       ]
     },
     {
@@ -2875,7 +2875,7 @@
       "name": "Rule of 72 & Doubling Time Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 20V10\"/><path d=\"M18 20V4\"/><path d=\"M6 20v-4\"/></svg>",
-      "description": "Calculate how many years it takes to double your money using both the Rule of 72 estimate and exact compound interest math \u2014 100% locally.",
+      "description": "Calculate how many years it takes to double your money using both the Rule of 72 estimate and exact compound interest math — 100% locally.",
       "status": "live",
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08",
@@ -2886,7 +2886,7 @@
         "Compares Rule of 72 estimate vs. exact logarithmic doubling time",
         "Calculates exact tripling time (3x) and doubled portfolio value",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
-        "Shareable result link and embeddable widget support \u2014 100% client-side"
+        "Shareable result link and embeddable widget support — 100% client-side"
       ]
     },
     {
@@ -2895,7 +2895,7 @@
       "name": "Cap Rate & Rental Property Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/></svg>",
-      "description": "Calculate Capitalization Rate (Cap Rate %), Net Operating Income (NOI), and Gross Rent Multiplier (GRM) for rental properties \u2014 100% locally.",
+      "description": "Calculate Capitalization Rate (Cap Rate %), Net Operating Income (NOI), and Gross Rent Multiplier (GRM) for rental properties — 100% locally.",
       "status": "live",
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08",
@@ -2907,7 +2907,7 @@
         "Accounts for Vacancy Rate % and Annual Operating Expenses",
         "Computes Effective Gross Income and Gross Rent Multiplier (GRM)",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
-        "Shareable result link and embeddable widget support \u2014 100% client-side"
+        "Shareable result link and embeddable widget support — 100% client-side"
       ]
     },
     {
@@ -2916,7 +2916,7 @@
       "name": "Debt Snowball vs. Avalanche Calculator",
       "category": "US Finance & Tax",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>",
-      "description": "Compare Debt Snowball (smallest balance first) vs. Debt Avalanche (highest APR first) payoff timeline and total interest paid \u2014 100% locally.",
+      "description": "Compare Debt Snowball (smallest balance first) vs. Debt Avalanche (highest APR first) payoff timeline and total interest paid — 100% locally.",
       "status": "live",
       "createdAt": "2026-12-08",
       "updatedAt": "2026-12-08",
@@ -2928,7 +2928,7 @@
         "Add unlimited debts with custom balance, APR %, and minimum payment",
         "Extra monthly payment slider to accelerate debt freedom",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
-        "Shareable result link and embeddable widget support \u2014 100% client-side"
+        "Shareable result link and embeddable widget support — 100% client-side"
       ]
     },
     {
@@ -3056,7 +3056,7 @@
       "name": "Google SERP Snippet Previewer",
       "category": "Developer & Security",
       "icon": "<svg width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg>",
-      "description": "Preview how your SEO title, URL, and meta description look in Google Search results with live character limits \u2014 100% offline.",
+      "description": "Preview how your SEO title, URL, and meta description look in Google Search results with live character limits — 100% offline.",
       "features": [
         "Live Google SERP preview",
         "60-char title limit warning",
@@ -3076,7 +3076,7 @@
       "name": "Keyword Density & Readability Analyzer",
       "category": "General Utilities",
       "icon": "<svg width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg>",
-      "description": "Analyze keyword density, word count, sentence count, and estimated reading time for any article or web page \u2014 100% offline.",
+      "description": "Analyze keyword density, word count, sentence count, and estimated reading time for any article or web page — 100% offline.",
       "features": [
         "Top 12 keyword density %",
         "Stop-word filtering",
@@ -3205,7 +3205,7 @@
         "Live camera scanning using rear or front camera",
         "Supports QR codes, EAN-13, EAN-8, Code 128, and UPC barcodes",
         "Automatic URL detection with one-click Open Link and Copy Result",
-        "100% client-side \u2014 your camera feed and images never leave your device"
+        "100% client-side — your camera feed and images never leave your device"
       ],
       "searchVolume": 165000,
       "status": "live",
@@ -3240,7 +3240,7 @@
       "name": "AI Text Cleaner & Markdown Stripper",
       "category": "General Utilities",
       "icon": "<svg width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 24 24\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z\"/></svg>",
-      "description": "Strip ChatGPT, Gemini, and Claude markdown (**bold**, # headings, code blocks), extra spaces, and AI filler text in 1 click \u2014 100% offline.",
+      "description": "Strip ChatGPT, Gemini, and Claude markdown (**bold**, # headings, code blocks), extra spaces, and AI filler text in 1 click — 100% offline.",
       "features": [
         "Strips **bold**, # headings & code",
         "Removes AI intro/outro filler",
@@ -3258,9 +3258,9 @@
     {
       "id": 150,
       "slug": "signature-maker",
-      "name": "Signature Maker \u2014 Draw, Type & Transparent PNG",
+      "name": "Signature Maker — Draw, Type & Transparent PNG",
       "category": "Image & Media",
-      "description": "Draw with a finger, type in a script font or clean up a photo, then download a transparent PNG or SVG signature \u2014 no sign-up, no watermark, no uploads.",
+      "description": "Draw with a finger, type in a script font or clean up a photo, then download a transparent PNG or SVG signature — no sign-up, no watermark, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-09",
       "createdAt": "2026-12-09",
@@ -3272,14 +3272,14 @@
         "Upload a photo of a signature and remove a white background with a threshold slider.",
         "Export a transparent PNG at 600, 1200 or 2400 pixels wide.",
         "Export a true vector SVG from draw and type modes that never blurs.",
-        "Copy the signature image straight to the clipboard \u2014 100% local, no account."
+        "Copy the signature image straight to the clipboard — 100% local, no account."
       ],
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 17c3-1 4.5-4 6-7s2.5-4 4-4 1.5 2 .5 4.5S10 15 10 16.5 11 19 13 18s3-3.5 4.5-3.5c1 0 1.2.8 2.5.8 1 0 1.5-.4 1-1.3-.4-.7-1.2-1-1.5-2\"/><path d=\"M4 21h16\"/></svg>"
     },
     {
       "id": 151,
       "slug": "time-card-calculator",
-      "name": "Time Card Calculator \u2014 Weekly Hours, Overtime & Pay",
+      "name": "Time Card Calculator — Weekly Hours, Overtime & Pay",
       "category": "US Finance & Tax",
       "description": "Enter daily clock-in and clock-out times to total weekly hours, split regular from overtime and estimate gross pay. Overnight shifts, unpaid breaks, CSV export and print.",
       "status": "live",
@@ -3293,7 +3293,7 @@
         "Unpaid break minutes deducted per day, with optional rounding to 5, 10 or 15 minutes.",
         "Automatic regular and overtime split at a configurable hours-per-week threshold.",
         "Optional hourly rate with overtime multiplier for an estimated gross pay total.",
-        "Download the timesheet as CSV or print a clean one-page time card \u2014 100% local."
+        "Download the timesheet as CSV or print a clean one-page time card — 100% local."
       ],
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/><path d=\"M9 15h2v4\"/><path d=\"M14 15h2\"/></svg>"
     },
@@ -3310,7 +3310,7 @@
         "Dialect support: Standard SQL, PostgreSQL, MySQL, SQLite",
         "Custom indentation (2 spaces, 4 spaces, Tab)",
         "Keyword casing (UPPERCASE, lowercase, Preserve)",
-        "100% client-side \u2014 proprietary schemas never leave your browser"
+        "100% client-side — proprietary schemas never leave your browser"
       ],
       "searchVolume": 135000,
       "status": "live",
@@ -3332,7 +3332,7 @@
         "Next 5 scheduled run times in local timezone",
         "1-click common presets (Every 5 min, Hourly, Daily, Weekdays, Monthly)",
         "Syntax validation with clear error messages",
-        "100% client-side \u2014 instant, ad-free, no sign-up"
+        "100% client-side — instant, ad-free, no sign-up"
       ],
       "searchVolume": 100000,
       "status": "live",
@@ -3354,7 +3354,7 @@
         "Character counter for OG title (60 chars) and description (155 chars)",
         "Auto-generated Open Graph & Twitter Card HTML meta tags",
         "1-click Copy HTML button",
-        "100% client-side \u2014 nothing uploaded to any server"
+        "100% client-side — nothing uploaded to any server"
       ],
       "searchVolume": 60000,
       "status": "live",
@@ -3376,7 +3376,7 @@
         "Supports g, i, m, s, u, y flags",
         "1-click presets for Email, URL, IPv4, Date, Hex Color",
         "Live Replace mode with capture group backreferences ($1, $2)",
-        "100% client-side \u2014 zero ads, zero server uploads"
+        "100% client-side — zero ads, zero server uploads"
       ],
       "searchVolume": 200000,
       "status": "live",
@@ -3390,7 +3390,7 @@
       "slug": "code-screenshot-generator",
       "name": "Code Screenshot Generator",
       "category": "Developer & Security",
-      "description": "Turn code snippets into beautiful shareable images with themes, window frames, gradient backgrounds, padding, shadow, and line numbers \u2014 100% client-side, no upload, no watermark.",
+      "description": "Turn code snippets into beautiful shareable images with themes, window frames, gradient backgrounds, padding, shadow, and line numbers — 100% client-side, no upload, no watermark.",
       "status": "live",
       "updatedAt": "2026-12-17",
       "features": [
@@ -3398,7 +3398,7 @@
         "Multiple themes, window frames, and gradient/solid/transparent backgrounds.",
         "Adjust padding, font size, corners, shadow, and line numbers.",
         "Simple syntax coloring for common keywords, strings, numbers, comments.",
-        "Copy image or download \u2014 100% local, no upload, no watermark."
+        "Copy image or download — 100% local, no upload, no watermark."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='16 18 22 12 16 6'/><polyline points='8 6 2 12 8 18'/><line x1='13' y1='4' x2='11' y2='20'/></svg>"
     },
@@ -3408,7 +3408,7 @@
       "name": "SVG to PNG, WebP & JPG Converter",
       "category": "Image & Media",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='8.5' cy='8.5' r='1.5'/><path d='M21 15l-5-5L5 21'/></svg>",
-      "description": "Convert SVG vector files or raw SVG markup to crisp PNG, WebP, or JPG images with 1x\u20138x Retina scaling and transparent or custom backgrounds \u2014 100% local.",
+      "description": "Convert SVG vector files or raw SVG markup to crisp PNG, WebP, or JPG images with 1x–8x Retina scaling and transparent or custom backgrounds — 100% local.",
       "status": "live",
       "updatedAt": "2026-12-09",
       "createdAt": "2026-12-09",
@@ -3428,7 +3428,7 @@
       "slug": "vat-calculator",
       "name": "VAT Calculator (UK & EU)",
       "category": "US Finance & Tax",
-      "description": "Calculate VAT-inclusive and VAT-exclusive prices for UK and EU countries, with currency selector, custom VAT rate override, and copy / CSV / print results \u2014 100% local, no sign-up.",
+      "description": "Calculate VAT-inclusive and VAT-exclusive prices for UK and EU countries, with currency selector, custom VAT rate override, and copy / CSV / print results — 100% local, no sign-up.",
       "status": "live",
       "updatedAt": "2026-12-09",
       "createdAt": "2026-12-09",
@@ -3440,9 +3440,9 @@
         "VAT-inclusive or exclusive: add VAT on top, or find the pre-VAT price from a total that already includes VAT.",
         "Custom rate override: enter any VAT rate instead of the country default.",
         "Currency selector: GBP, EUR, USD, CAD, AUD with Intl.NumberFormat formatting, remembered in your browser.",
-        "Copy result, export CSV, or print the breakdown \u2014 one click each.",
+        "Copy result, export CSV, or print the breakdown — one click each.",
         "Standard VAT rate table by country for quick reference.",
-        "100% local: every calculation runs in your browser \u2014 no uploads, no account, no ads."
+        "100% local: every calculation runs in your browser — no uploads, no account, no ads."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='18' rx='2'/><path d='M8 9h8M8 13h4M12 7v10M16 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0z'/></svg>"
     },
@@ -3452,7 +3452,7 @@
       "name": "AI Image Prompt Generator",
       "category": "Image & Media",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M2 12s3-4 9-4 9 4 9 4-3 4-9 4-9-4-9-4zm9-4.5c2.121 0 3.621 1.329 4.5 3.375C16.5 10.171 18 11.329 18 12.5s-1.5 2.329-4.5 2.329S13.5 13.671 13.5 12.5 16.879 11.125 17.5 7.5zm0 9c-2.121 0-3.621-1.329-4.5-3.375C10.5 13.829 9 12.671 9 12.5s1.5-2.329 4.5-2.329S18 11.329 18 12.5s-1.5 2.329-4.5 2.329z'/></svg>",
-      "description": "Build ready-to-copy image prompts for Midjourney, DALL-E 3, Google Flow, Stable Diffusion XL, Leonardo.ai and Flux. Style, lighting, camera and aspect ratio controls \u2014 100% local, no API key needed.",
+      "description": "Build ready-to-copy image prompts for Midjourney, DALL-E 3, Google Flow, Stable Diffusion XL, Leonardo.ai and Flux. Style, lighting, camera and aspect ratio controls — 100% local, no API key needed.",
       "status": "live",
       "updatedAt": "2026-12-09",
       "createdAt": "2026-12-09",
@@ -3463,8 +3463,8 @@
         "Ready-to-copy prompts for Midjourney, DALL-E 3, Google Flow, Stable Diffusion XL, Leonardo.ai and Flux.",
         "Style, lighting, camera and aspect ratio controls.",
         "Negative prompt and extra details fields for fine-tuning.",
-        "Shareable result link and .txt download \u2014 one click each.",
-        "100% local: every prompt builds in your browser \u2014 no uploads, no account, no ads."
+        "Shareable result link and .txt download — one click each.",
+        "100% local: every prompt builds in your browser — no uploads, no account, no ads."
       ]
     },
     {
@@ -3473,7 +3473,7 @@
       "name": "YouTube Thumbnail Downloader",
       "category": "Image & Media",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M23 4.993L19 6.493 19 18v-6c0-1.105-.895-2-2-2H6c-1.105 0-2 .895-2 2v6c0 1.105.895 2 2 2v6c0 1.105.895 2 2 2h12c1.105 0 2-.895 2-2V8.493l-4-1.5zM8 9v4l8-3-8-3z'/><path d='M15 5c.69 0 1.25.45 1.5 1.118C16.977 6.694 18 8.43 18 12c0 3.57-1.023 5.306-2.5 6.882A1.5 1.5 0 0 1 15 19c-.69 0-1.25-.45-1.5-1.118C13.023 17.306 12 15.57 12 12c0-3.57 1.023-5.306 2.5-6.882A1.5 1.5 0 0 1 15 5z'/></svg>",
-      "description": "Paste any YouTube video URL and download its thumbnail in every available quality \u2014 max resolution, high quality, medium, standard definition and default. 100% local, no API key, no sign-up.",
+      "description": "Paste any YouTube video URL and download its thumbnail in every available quality — max resolution, high quality, medium, standard definition and default. 100% local, no API key, no sign-up.",
       "status": "live",
       "updatedAt": "2026-12-09",
       "createdAt": "2026-12-09",
@@ -3486,7 +3486,7 @@
         "Preview the thumbnail full-size before downloading.",
         "Copy the direct thumbnail link to clipboard in one click.",
         "One-click download with a descriptive filename.",
-        "100% local: everything runs in your browser \u2014 no uploads, no account, no ads."
+        "100% local: everything runs in your browser — no uploads, no account, no ads."
       ]
     },
     {
@@ -3495,7 +3495,7 @@
       "name": "Text Case Converter",
       "category": "General Utilities",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 12a9 9 0 1 0 0-18 9 9 0 0 0 0 18z'/><path d='M12 6V4m0 2v12M4 9h16'/></svg>",
-      "description": "Convert text between UPPER CASE, lower case, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE and dot.case. Live preview as you type \u2014 100% local, no sign-up.",
+      "description": "Convert text between UPPER CASE, lower case, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE and dot.case. Live preview as you type — 100% local, no sign-up.",
       "status": "live",
       "updatedAt": "2026-12-09",
       "createdAt": "2026-12-09",
@@ -3506,7 +3506,7 @@
         "Live conversion between 10 text cases: UPPER CASE, lower case, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE and dot.case.",
         "Character, word and line count stats shown as you type.",
         "Copy result to clipboard, download as .txt, or share the exact setup via link.",
-        "100% local: every conversion runs in your browser \u2014 no uploads, no account, no ads."
+        "100% local: every conversion runs in your browser — no uploads, no account, no ads."
       ]
     },
     {
@@ -3515,7 +3515,7 @@
       "name": "Base64 Encoder & Decoder",
       "category": "Developer & Security",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>",
-      "description": "Encode text to Base64 or decode Base64 back to plain text with full UTF-8 support. Live preview as you type \u2014 100% local, no API key, no sign-up.",
+      "description": "Encode text to Base64 or decode Base64 back to plain text with full UTF-8 support. Live preview as you type — 100% local, no API key, no sign-up.",
       "status": "live",
       "updatedAt": "2026-12-09",
       "createdAt": "2026-12-09",
@@ -3527,7 +3527,7 @@
         "Full UTF-8 support for emoji and international characters.",
         "Live preview as you type with input/output character stats.",
         "Copy result to clipboard, download as .txt, or share via link.",
-        "100% local: every conversion runs in your browser \u2014 no uploads, no account, no ads."
+        "100% local: every conversion runs in your browser — no uploads, no account, no ads."
       ]
     },
     {
@@ -3536,7 +3536,7 @@
       "name": "Gitignore Generator",
       "category": "Developer & Security",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>",
-      "description": "Generate a .gitignore file for your project by combining templates \u2014 Node, Python, Java, Android, Unity, Docker and many more. Live preview, copy and download \u2014 100% local, no sign-up.",
+      "description": "Generate a .gitignore file for your project by combining templates — Node, Python, Java, Android, Unity, Docker and many more. Live preview, copy and download — 100% local, no sign-up.",
       "status": "live",
       "updatedAt": "2026-12-09",
       "createdAt": "2026-12-09",
@@ -3549,7 +3549,7 @@
         "Live preview of the combined .gitignore content.",
         "Copy to clipboard or download as .gitignore.",
         "Shareable link for your template selection.",
-        "100% local: every conversion runs in your browser \u2014 no uploads, no account, no ads."
+        "100% local: every conversion runs in your browser — no uploads, no account, no ads."
       ]
     },
     {
@@ -3558,7 +3558,7 @@
       "name": "HTML Encoder & Decoder",
       "category": "Developer & Security",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 12a9 9 0 1 0 0-18 9 9 0 0 0 0 18z'/><path d='M12 6V4m0 2v12M4 9h16'/></svg>",
-      "description": "Encode plain text into HTML entities (&amp; &lt; &gt; &quot;) and decode HTML entities back to plain text. Live preview as you type \u2014 100% local, no sign-up.",
+      "description": "Encode plain text into HTML entities (&amp; &lt; &gt; &quot;) and decode HTML entities back to plain text. Live preview as you type — 100% local, no sign-up.",
       "status": "live",
       "updatedAt": "2026-12-09",
       "createdAt": "2026-12-09",
@@ -3570,7 +3570,7 @@
         "Decode HTML entities back to plain text.",
         "Live preview as you type with input/output character stats.",
         "Copy result to clipboard, download as .txt, or share via link.",
-        "100% local: every conversion runs in your browser \u2014 no uploads, no account, no ads."
+        "100% local: every conversion runs in your browser — no uploads, no account, no ads."
       ]
     },
     {
@@ -3579,7 +3579,7 @@
       "name": "CSS Minifier",
       "category": "Developer & Security",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 6V4m0 2v12M4 9h16'/><path d='M3 12a9 9 0 1 0 0-18 9 9 0 0 0 0 18z'/></svg>",
-      "description": "Minify CSS by removing comments and whitespace to shrink file size. Live preview as you type \u2014 100% local, no sign-up.",
+      "description": "Minify CSS by removing comments and whitespace to shrink file size. Live preview as you type — 100% local, no sign-up.",
       "status": "live",
       "updatedAt": "2026-12-09",
       "createdAt": "2026-12-09",
@@ -3592,7 +3592,7 @@
         "Live preview as you type with byte savings stats.",
         "Copy minified CSS or download as styles.min.css.",
         "Shareable link for your CSS input.",
-        "100% local: every conversion runs in your browser \u2014 no uploads, no account, no ads."
+        "100% local: every conversion runs in your browser — no uploads, no account, no ads."
       ]
     },
     {
@@ -3601,7 +3601,7 @@
       "name": "Placeholder Image Generator",
       "category": "Image & Media",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='8.5' cy='8.5' r='1.5'/><polyline points='21 15 16 10 5 21'/></svg>",
-      "description": "Generate custom placeholder images with your own size, text and colors. Download as PNG \u2014 live preview, 100% local, no sign-up.",
+      "description": "Generate custom placeholder images with your own size, text and colors. Download as PNG — live preview, 100% local, no sign-up.",
       "status": "live",
       "updatedAt": "2026-12-09",
       "createdAt": "2026-12-09",
@@ -3609,13 +3609,13 @@
       "needsFix": false,
       "searchVolume": "40500",
       "features": [
-        "Custom width and height in pixels (up to 2000 \u00d7 2000).",
+        "Custom width and height in pixels (up to 2000 × 2000).",
         "Custom placeholder text (defaults to dimensions).",
         "Custom background and text colors.",
         "Live canvas preview.",
         "Download as PNG.",
         "Shareable link for your configuration.",
-        "100% local: images are drawn on canvas in your browser \u2014 no uploads, no account, no ads."
+        "100% local: images are drawn on canvas in your browser — no uploads, no account, no ads."
       ]
     },
     {
@@ -3645,13 +3645,13 @@
       "name": "Free PDF to JPG PNG Image Converter",
       "category": "Privacy & PDF",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/><circle cx=\"10\" cy=\"13\" r=\"2\"/><path d=\"m20 17-3.5-3.5a1 1 0 0 0-1.4 0L8 20\"/></svg>",
-      "description": "Convert PDF pages to high-quality JPG or PNG images locally in your browser. No upload, no sign-up, no watermark \u2014 choose pages, DPI/scale, and download all as ZIP.",
+      "description": "Convert PDF pages to high-quality JPG or PNG images locally in your browser. No upload, no sign-up, no watermark — choose pages, DPI/scale, and download all as ZIP.",
       "features": [
         "Convert every PDF page to JPG or PNG locally",
         "Select page ranges (e.g. 1-3,5) or export all pages",
         "Choose quality and resolution (1x to 3x) for print-ready images",
         "Download single images or all pages as a ZIP",
-        "100% private client-side processing \u2014 files never uploaded"
+        "100% private client-side processing — files never uploaded"
       ],
       "searchVolume": 2000000,
       "status": "live",
@@ -3672,7 +3672,7 @@
         "Resize output by width/height with auto aspect lock",
         "Rotate and flip images before export",
         "Export as JPG, PNG, or WebP with quality control",
-        "100% local browser processing \u2014 no uploads, no watermark"
+        "100% local browser processing — no uploads, no watermark"
       ],
       "searchVolume": 1200000,
       "status": "live",
@@ -3687,7 +3687,7 @@
       "name": "Free Online Signature Generator & Draw Signature PNG Tool",
       "category": "Image & Media",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z\"/><polyline points=\"17 21 17 14 7 14 7 2\"/><polyline points=\"7 3 7 8\"/><path d=\"M18 17l1-1a1 1 0 0 1 0 1.4l-1 1z\"/><circle cx=\"13\" cy=\"16\" r=\"2\"/></svg>",
-      "description": "Create a digital signature by drawing or typing on canvas. Download as transparent PNG for documents, emails, and PDFs \u2014 100% local, no upload, no sign-up, no watermark.",
+      "description": "Create a digital signature by drawing or typing on canvas. Download as transparent PNG for documents, emails, and PDFs — 100% local, no upload, no sign-up, no watermark.",
       "features": [
         "Draw signature with mouse or finger on canvas",
         "Type signature with handwritten-style fonts",
@@ -3708,7 +3708,7 @@
       "name": "Minecraft Circle Generator",
       "category": "Gaming & Fun",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9\"></path><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"21\"></line><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"></line></svg>",
-      "description": "Generate perfect circles and ovals for Minecraft builds with block coordinates. Place green blocks in-game to create towers, domes, and pixel art \u2014 100% local, no sign-up, no watermark.",
+      "description": "Generate perfect circles and ovals for Minecraft builds with block coordinates. Place green blocks in-game to create towers, domes, and pixel art — 100% local, no sign-up, no watermark.",
       "features": [
         "Generate circles and ovals by width/height in blocks",
         "Adjustable outline thickness (1-10 blocks)",
@@ -3729,7 +3729,7 @@
       "name": "Minecraft Sphere Generator",
       "category": "Gaming & Fun",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 2a10 10 0 0 1 10 10\"></path><path d=\"M2 12a10 10 0 0 1 10-10\"></path></svg>",
-      "description": "Generate sphere and dome layer-by-layer block layouts for Minecraft. Each Y layer shows exact blocks to place \u2014 perfect for domes, towers, and round structures \u2014 100% local, no sign-up, no watermark.",
+      "description": "Generate sphere and dome layer-by-layer block layouts for Minecraft. Each Y layer shows exact blocks to place — perfect for domes, towers, and round structures — 100% local, no sign-up, no watermark.",
       "features": [
         "Generate full spheres or half domes layer by layer",
         "Adjustable radius from 1 to 64 blocks",
@@ -3750,7 +3750,7 @@
       "name": "Minecraft XP Level Calculator",
       "category": "Gaming & Fun",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 2h6v6\"></path><path d=\"M14 2h6v6\"></path><path d=\"M2 14h6v6\"></path><path d=\"M14 14h6v6\"></path><path d=\"M18 18h-8\"></path><path d=\"M18 18v-8\"></path></svg>",
-      "description": "Convert between Minecraft XP and levels. Calculate total XP for a target level, or find what level your current XP gives you \u2014 100% local, no sign-up, no watermark.",
+      "description": "Convert between Minecraft XP and levels. Calculate total XP for a target level, or find what level your current XP gives you — 100% local, no sign-up, no watermark.",
       "features": [
         "Convert XP to Minecraft level",
         "Convert level to total XP required",
@@ -3771,7 +3771,7 @@
       "name": "Minecraft Name Generator",
       "category": "Gaming & Fun",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"></path><circle cx=\"8.5\" cy=\"7\" r=\"4\"></circle><line x1=\"18\" y1=\"8\" x2=\"23\" y2=\"13\"></line><line x1=\"18\" y1=\"13\" x2=\"23\" y2=\"8\"></line></svg>",
-      "description": "Generate cool, unique Minecraft usernames and gamertags. Pick a style, set length, and copy your favorite \u2014 100% local, no sign-up, no watermark.",
+      "description": "Generate cool, unique Minecraft usernames and gamertags. Pick a style, set length, and copy your favorite — 100% local, no sign-up, no watermark.",
       "features": [
         "Generate 12 unique Minecraft usernames at once",
         "Choose style: Mixed, Cool, Cute, OG, Fantasy, Pro",
@@ -3792,7 +3792,7 @@
       "name": "Minecraft Sensitivity Converter",
       "category": "Gaming & Fun",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 2h6v6\"></path><path d=\"M14 2h6v6\"></path><path d=\"M2 14h6v6\"></path><path d=\"M14 14h6v6\"></path><polyline points=\"18 6 23 11 18 16\"></polyline><polyline points=\"5 18 0 23 5 28\"></polyline></svg>",
-      "description": "Convert mouse sensitivity between Minecraft and other games like CS:GO, Valorant, Fortnite, Apex, Overwatch. Match your aim across titles \u2014 100% local, no sign-up, no watermark.",
+      "description": "Convert mouse sensitivity between Minecraft and other games like CS:GO, Valorant, Fortnite, Apex, Overwatch. Match your aim across titles — 100% local, no sign-up, no watermark.",
       "features": [
         "Convert sensitivity from any game to Minecraft",
         "Convert Minecraft sensitivity to other games",
@@ -3813,7 +3813,7 @@
       "name": "Minecraft Breeding Calculator",
       "category": "Gaming & Fun",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 2h6v6\"></path><path d=\"M14 2h6v6\"></path><path d=\"M2 14h6v6\"></path><path d=\"M14 14h6v6\"></path><path d=\"M7 7h1\"></path><path d=\"M16 16h1\"></path><path d=\"M16 7h1\"></path><path d=\"M7 16h1\"></path></svg>",
-      "description": "Calculate food needed to breed animals and grow babies in Minecraft. Plan your farm with exact food counts, pairs, growth time, and cooldown \u2014 100% local, no sign-up, no watermark.",
+      "description": "Calculate food needed to breed animals and grow babies in Minecraft. Plan your farm with exact food counts, pairs, growth time, and cooldown — 100% local, no sign-up, no watermark.",
       "features": [
         "Calculate food needed for target number of babies",
         "Supports cow, sheep, pig, chicken, wolf, cat, horse, rabbit, axolotl, turtle",
@@ -3834,7 +3834,7 @@
       "name": "Minecraft Seed Analyzer",
       "category": "Gaming & Fun",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 2h6v6\"></path><path d=\"M14 2h6v6\"></path><path d=\"M2 14h6v6\"></path><path d=\"M14 14h6v6\"></path><path d=\"M10 10H7\"></path><path d=\"M14 14h-3\"></path><path d=\"M10 14H7\"></path><path d=\"M14 10h-3\"></path></svg>",
-      "description": "Analyze Minecraft world seeds, convert block\u2194chunk coordinates, and get structure hints \u2014 100% local, no sign-up, no watermark.",
+      "description": "Analyze Minecraft world seeds, convert block↔chunk coordinates, and get structure hints — 100% local, no sign-up, no watermark.",
       "features": [
         "Analyze any Minecraft world seed (number or text)",
         "Convert block coordinates to chunk coordinates",
@@ -3855,7 +3855,7 @@
       "name": "Minecraft Enchantment Calculator",
       "category": "Gaming & Fun",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 2h6v6\"></path><path d=\"M14 2h6v6\"></path><path d=\"M2 14h6v6\"></path><path d=\"M14 14h6v6\"></path><path d=\"M7 7h1\"></path><path d=\"M16 16h1\"></path><path d=\"M16 7h1\"></path><path d=\"M7 16h1\"></path><polyline points=\"11 4 16 9 11 14\"></polyline></svg>",
-      "description": "Calculate Minecraft enchantment XP cost, lapis lazuli cost, and bookshelves needed for your enchantment table \u2014 100% local, no sign-up, no watermark.",
+      "description": "Calculate Minecraft enchantment XP cost, lapis lazuli cost, and bookshelves needed for your enchantment table — 100% local, no sign-up, no watermark.",
       "features": [
         "Calculate XP levels needed for enchantment level 1-30",
         "Show lapis lazuli cost (1-3)",
@@ -3873,12 +3873,12 @@
     {
       "slug": "minecraft-coordinate-distance",
       "name": "Minecraft Coordinate Distance",
-      "description": "Calculate the distance between two block coordinates in Minecraft. Includes 3D distance, horizontal distance, vertical difference, and nether conversion \u2014 100% local, no sign-up, no watermark.",
+      "description": "Calculate the distance between two block coordinates in Minecraft. Includes 3D distance, horizontal distance, vertical difference, and nether conversion — 100% local, no sign-up, no watermark.",
       "features": [
         "Calculate 3D distance between two block coordinates",
         "Show horizontal (XZ) distance and vertical difference",
-        "Show \u0394X / \u0394Y / \u0394Z deltas",
-        "Nether conversion (\u00f78 overworld \u2192 nether)",
+        "Show ΔX / ΔY / ΔZ deltas",
+        "Nether conversion (÷8 overworld → nether)",
         "100% client-side calculation; no server"
       ],
       "searchVolume": 180000,
@@ -3894,7 +3894,7 @@
     {
       "slug": "minecraft-server-status",
       "name": "Minecraft Server Status",
-      "description": "Save and format Minecraft server addresses with direct connect links. Browsers cannot ping game ports directly \u2014 status is recorded by you, stored locally \u2014 100% local, no sign-up, no watermark.",
+      "description": "Save and format Minecraft server addresses with direct connect links. Browsers cannot ping game ports directly — status is recorded by you, stored locally — 100% local, no sign-up, no watermark.",
       "features": [
         "Save Minecraft server addresses and ports locally",
         "Format direct connect strings (address:port)",
@@ -3918,7 +3918,7 @@
       "name": "Roblox Robux Calculator",
       "category": "Gaming & Fun",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 2h6v6\"></path><path d=\"M14 2h6v6\"></path><path d=\"M2 14h6v6\"></path><path d=\"M14 14h6v6\"></path><path d=\"M7 7h1\"></path><path d=\"M16 16h1\"></path><path d=\"M16 7h1\"></path><path d=\"M7 16h1\"></path><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"21\"></line><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"></line></svg>",
-      "description": "Convert Robux to USD and USD to Robux. Includes Roblox Premium payout estimates \u2014 100% local, no sign-up, no watermark.",
+      "description": "Convert Robux to USD and USD to Robux. Includes Roblox Premium payout estimates — 100% local, no sign-up, no watermark.",
       "features": [
         "Convert Robux to USD (80 Robux = $1)",
         "Convert USD to Robux",
@@ -3939,10 +3939,10 @@
       "name": "Roblox Username Generator",
       "category": "Gaming & Fun",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 2h6v6\"></path><path d=\"M14 2h6v6\"></path><path d=\"M2 14h6v6\"></path><path d=\"M14 14h6v6\"></path><path d=\"M7 7h1\"></path><path d=\"M16 16h1\"></path><path d=\"M16 7h1\"></path><path d=\"M7 16h1\"></path><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"21\"></line><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"></line></svg>",
-      "description": "Generate cool, unique Roblox usernames with style filters \u2014 mixed, cool, cute, OG, aesthetic, pro. 100% client-side, no sign-up.",
+      "description": "Generate cool, unique Roblox usernames with style filters — mixed, cool, cute, OG, aesthetic, pro. 100% client-side, no sign-up.",
       "features": [
         "Multiple username styles: Mixed, Cool, Cute, OG, Aesthetic, Pro",
-        "Adjustable length (3\u201320 characters)",
+        "Adjustable length (3–20 characters)",
         "Copy any generated name to clipboard",
         "12 instant suggestions per click",
         "100% local; no uploads, no sign-up"
@@ -4107,7 +4107,7 @@
       "name": "Roblox Avatar Outfit Cost Calculator",
       "category": "Gaming & Fun",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 2h6v6\"></path><path d=\"M14 2h6v6\"></path><path d=\"M2 14h6v6\"></path><path d=\"M14 14h6v6\"></path><path d=\"M7 7h1\"></path><path d=\"M16 16h1\"></path><path d=\"M16 7h1\"></path><path d=\"M7 16h1\"></path><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"21\"></line><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"></line></svg>",
-      "description": "Calculate total Robux cost of a Roblox avatar outfit \u2014 shirt, pants, t-shirt, and accessories. 100% client-side, no sign-up.",
+      "description": "Calculate total Robux cost of a Roblox avatar outfit — shirt, pants, t-shirt, and accessories. 100% client-side, no sign-up.",
       "features": [
         "Add shirt, pants, t-shirt, and accessories prices",
         "Shows total outfit cost in Robux",
@@ -4130,7 +4130,7 @@
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 2h6v6\"></path><path d=\"M14 2h6v6\"></path><path d=\"M2 14h6v6\"></path><path d=\"M14 14h6v6\"></path><path d=\"M7 7h1\"></path><path d=\"M16 16h1\"></path><path d=\"M16 7h1\"></path><path d=\"M7 16h1\"></path><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"21\"></line><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"></line></svg>",
       "description": "Convert V-Bucks to USD and USD to V-Bucks. Includes standard pack price estimates. 100% client-side, no sign-up.",
       "features": [
-        "Convert V-Bucks to USD (1,000 V-Bucks \u2248 $7.99)",
+        "Convert V-Bucks to USD (1,000 V-Bucks ≈ $7.99)",
         "Convert USD to V-Bucks",
         "Shows affordable pack estimates",
         "Works both directions instantly",
@@ -4173,7 +4173,7 @@
       "description": "Convert Fortnite sensitivity to eDPI, cm/360, and approximate equivalents in other games. 100% client-side, no sign-up.",
       "features": [
         "Convert Fortnite sens X/Y to eDPI",
-        "Shows cm/360\u00b0 and inches/360\u00b0",
+        "Shows cm/360° and inches/360°",
         "Speed category (very fast to very slow)",
         "Approximate cross-game equivalents",
         "100% local calculation; no server"
@@ -4298,7 +4298,7 @@
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"></rect><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"></rect><path d=\"M10 7h4\"></path><path d=\"M7 10v4\"></path><path d=\"M14 10l-2 2 2 2\"></path></svg>",
       "description": "Convert Minecraft Overworld and Nether coordinates instantly (8:1 ratio) and find the exact portal location to link portals without mislinks. 100% private, runs in your browser.",
       "features": [
-        "Overworld \u2194 Nether coordinate conversion (8:1)",
+        "Overworld ↔ Nether coordinate conversion (8:1)",
         "Exact linked portal location for Java & Bedrock",
         "One-click swap direction",
         "Teleport command output",
@@ -4338,9 +4338,9 @@
       "name": "Valorant eDPI Calculator",
       "category": "Gaming & Fun",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8\"></circle><circle cx=\"12\" cy=\"12\" r=\"3\"></circle><path d=\"M12 2v3\"></path><path d=\"M12 19v3\"></path><path d=\"M2 12h3\"></path><path d=\"M19 12h3\"></path></svg>",
-      "description": "Calculate Valorant eDPI (DPI \u00d7 sensitivity), cm/360, and in/360. See where your aim sensitivity sits vs common pro ranges. 100% private, runs in your browser.",
+      "description": "Calculate Valorant eDPI (DPI × sensitivity), cm/360, and in/360. See where your aim sensitivity sits vs common pro ranges. 100% private, runs in your browser.",
       "features": [
-        "eDPI = DPI \u00d7 in-game sensitivity",
+        "eDPI = DPI × in-game sensitivity",
         "cm/360 and inches/360 estimate",
         "Suggested sensitivity for target eDPI",
         "Pro-range visual indicator",
@@ -4557,7 +4557,7 @@
         "Add unlimited courses with name, credits and grade",
         "4.0, 4.33 (A+), 5.0 weighted and 10.0 point scales plus percentage mode",
         "Letter grade to grade-point conversion on every scale",
-        "Cumulative GPA = total quality points \u00f7 total credits",
+        "Cumulative GPA = total quality points ÷ total credits",
         "Target GPA planner: credits and average grade needed to reach a goal",
         "Add / remove courses with live recalculation",
         "100% client-side, no signup, no uploads"
@@ -4575,10 +4575,10 @@
       "name": "Weekly Study Timetable Generator",
       "category": "Students & Education",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><path d=\"M3 9h18M3 15h18M9 3v18M15 3v18\"/></svg>",
-      "description": "Build a weekly study timetable in seconds. Add your subjects with the hours you need each week, pick your study days and daily study hours, and get a day-by-day plan that fits your available time. Everything runs in your browser \u2014 no account, no uploads, no ads.",
+      "description": "Build a weekly study timetable in seconds. Add your subjects with the hours you need each week, pick your study days and daily study hours, and get a day-by-day plan that fits your available time. Everything runs in your browser — no account, no uploads, no ads.",
       "features": [
         "Add unlimited subjects with weekly hours needed",
-        "Pick study days (Mon\u2013Sun) and hours available per day",
+        "Pick study days (Mon–Sun) and hours available per day",
         "Auto-distributes subject hours across your study days",
         "Shows per-day plan with subject-wise hour split",
         "Flags overload when subjects need more hours than available",
@@ -4596,12 +4596,12 @@
       "slug": "pomodoro-study-timer",
       "name": "Pomodoro Study Timer",
       "category": "Students & Education",
-      "description": "Stay focused with a Pomodoro study timer \u2014 custom focus/break durations, task list, daily stats, sound alerts, browser notifications, and live 0\u2013100% progress. 100% client-side, no sign-up.",
+      "description": "Stay focused with a Pomodoro study timer — custom focus/break durations, task list, daily stats, sound alerts, browser notifications, and live 0–100% progress. 100% client-side, no sign-up.",
       "status": "live",
       "updatedAt": "2026-12-17",
       "features": [
         "Pomodoro focus, short break, and long break modes with custom minutes.",
-        "Live countdown, progress ring, and 0\u2013100% session progress bar.",
+        "Live countdown, progress ring, and 0–100% session progress bar.",
         "Task list with estimated pomodoros and auto-tracking.",
         "Daily stats for pomodoros, focus minutes, and completed tasks (saved locally).",
         "Sound alert and optional browser notifications. 100% private, no sign-up."
@@ -4621,7 +4621,7 @@
         "Website, book, and journal article source forms with the right fields.",
         "Instant reference list entry plus in-text citation output.",
         "Build a citation list and copy one or all references in one click.",
-        "100% private in-browser tool \u2014 no uploads, no sign-up, no tracking."
+        "100% private in-browser tool — no uploads, no sign-up, no tracking."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M10 11H5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3l2 2v-9z'/><path d='M21 11h-5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3l2 2v-9z'/><path d='M7 7h.01'/><path d='M17 7h.01'/></svg>"
     },
@@ -4631,7 +4631,7 @@
       "name": "Flashcard Maker & Spaced Repetition Study",
       "category": "Study & Exam Prep",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"13\" rx=\"2\"/><path d=\"M6 3h13a2 2 0 0 1 2 2v1\"/><path d=\"M6 12h12\"/><path d=\"M6 15.5h8\"/></svg>",
-      "description": "Make flashcards in seconds, import a CSV or pasted list, study with Leitner spaced repetition, and print double-sided A4 or US Letter cards with cut guides. Everything runs in your browser \u2014 no account, no uploads, no ads.",
+      "description": "Make flashcards in seconds, import a CSV or pasted list, study with Leitner spaced repetition, and print double-sided A4 or US Letter cards with cut guides. Everything runs in your browser — no account, no uploads, no ads.",
       "features": [
         "Create unlimited flashcards with front and back text",
         "Bulk import from CSV, TSV or pasted front | back lines",
@@ -4653,14 +4653,14 @@
       "name": "Test Grade Curve Calculator for Teachers",
       "category": "Teachers & Classroom",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"/><path d=\"M3 20V4\"/><path d=\"M6 16c3-9 9-12 15-12\"/><circle cx=\"9\" cy=\"11\" r=\"1.6\"/><circle cx=\"15\" cy=\"7\" r=\"1.6\"/></svg>",
-      "description": "Curve a class test in seconds. Paste scores, choose a flat, scale-to-highest, square-root or target-average curve, and get curved percentages with letter grades, class statistics, a method comparison and a printable report. 100% browser-based \u2014 no uploads, no signup.",
+      "description": "Curve a class test in seconds. Paste scores, choose a flat, scale-to-highest, square-root or target-average curve, and get curved percentages with letter grades, class statistics, a method comparison and a printable report. 100% browser-based — no uploads, no signup.",
       "features": [
-        "Paste a whole class list once \u2014 \u201cName, score\u201d or plain scores",
+        "Paste a whole class list once — “Name, score” or plain scores",
         "Four curve methods: flat points, scale to highest, square root and target average",
         "Set the test maximum so raw points convert to percentages correctly",
         "Before/after mean, median and highest score with letter-grade distribution",
         "Side-by-side comparison of every curve method on the same class",
-        "Printable report, CSV export and shareable result link \u2014 all client-side"
+        "Printable report, CSV export and shareable result link — all client-side"
       ],
       "searchVolume": "high",
       "status": "live",
@@ -4675,7 +4675,7 @@
       "name": "Job Offer Comparison Calculator (Total Compensation)",
       "category": "Resume & Career",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"7\" width=\"8\" height=\"14\" rx=\"1.5\"/><rect x=\"13\" y=\"3\" width=\"8\" height=\"18\" rx=\"1.5\"/><path d=\"M6 11h2\"/><path d=\"M6 14h2\"/><path d=\"M16 7h2\"/><path d=\"M16 10h2\"/><path d=\"M16 13h2\"/></svg>",
-      "description": "Compare job offers on real total compensation. Enter base salary, signing and annual bonus, equity, retirement match, benefits, commute and cost of living to see which offer actually pays more \u2014 including a purchasing-power ranking, monthly gross, effective hourly rate, printable report, CSV export and a shareable link. 100% browser-based, nothing uploaded.",
+      "description": "Compare job offers on real total compensation. Enter base salary, signing and annual bonus, equity, retirement match, benefits, commute and cost of living to see which offer actually pays more — including a purchasing-power ranking, monthly gross, effective hourly rate, printable report, CSV export and a shareable link. 100% browser-based, nothing uploaded.",
       "features": [
         "Compare up to four offers side by side",
         "Total comp from base, signing bonus, annual bonus, equity per year, retirement match and benefits",
@@ -4697,7 +4697,7 @@
       "name": "STAR Method Interview Answer Builder with Practice Plan",
       "category": "Jobs & Interview",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z\"/><path d=\"M8 22h8\"/></svg>",
-      "description": "Build a speakable STAR interview answer from rough notes. Pick a behavioural question, fill in Situation, Task, Action and Result, and get a structured answer, a speaking-time estimate, a 100-point readiness score, fixes to apply and a five-question practice plan. Save answers, print them, download as text or share a link \u2014 100% in your browser.",
+      "description": "Build a speakable STAR interview answer from rough notes. Pick a behavioural question, fill in Situation, Task, Action and Result, and get a structured answer, a speaking-time estimate, a 100-point readiness score, fixes to apply and a five-question practice plan. Save answers, print them, download as text or share a link — 100% in your browser.",
       "features": [
         "Curated behavioural question bank across eight interview themes, plus your own questions",
         "Situation, Task, Action and Result guidance with live character counts",
@@ -4721,12 +4721,12 @@
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18\"/><path d=\"M5 21V9\"/><path d=\"M9 21v-6\"/><path d=\"M13 21v-9\"/><path d=\"M17 21v-4\"/><path d=\"M3 5l6 3 4-4 5 2 3-3\"/></svg>",
       "description": "Project 18 months of startup cash flow from revenue growth, fixed and variable costs and one-off cash events. See runway in months, the zero-cash date, net and gross burn, break-even month, bear/base/bull growth scenarios, a cash curve chart, month-by-month table, printable report, CSV export and a shareable link. Runs 100% in your browser.",
       "features": [
-        "Runway in months with a zero-cash date, not just cash \u00f7 burn",
+        "Runway in months with a zero-cash date, not just cash ÷ burn",
         "Revenue growth, fixed costs, variable costs and one-off cash events",
         "Net burn, gross burn, break-even month and cash at month 12",
         "Bear, base and bull growth scenarios side by side",
         "18-month cash curve chart and month-by-month forecast table",
-        "Printable report, CSV export and shareable result link \u2014 100% local"
+        "Printable report, CSV export and shareable result link — 100% local"
       ],
       "searchVolume": "high",
       "status": "live",
@@ -4785,7 +4785,7 @@
       "name": "Wedding Budget Calculator",
       "category": "Weddings & Events",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M22 12c0-1.41-.36-2.77-.98-3.92C19.6 6.56 17.42 5 15 5c-1.75 0-3.28 1.05-4.02 2.57C10.28 6.05 8.75 5 7 5 4.58 5 2.4 6.56 1.98 8.08c-.62 1.15-.98 2.51-.98 3.92 0 2.17.69 4.22 1.89 5.79C3.68 14.86 5.21 16 7 16s3.32-1.14 4.11-2.21c1.2-1.57 1.89-3.62 1.89-5.79ZM7 11c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3Zm14-6c0 1.1-.89 2-2 2s-2-.9-2-2 .89-2 2-2 2 .9 2 2Z'/><path d='M12 18V22M12 12l2 2M12 12l-2 2'/></svg>",
-      "description": "Plan your wedding budget by category \u2014 venue, catering, attire, photography, flowers, music, invitations, rings, transportation, cake and favors. Track planned vs actual spend, deposits paid and balance due, and see per-head guest cost from your guest count. Export CSV and copy a shareable result link. 100% local, no uploads.",
+      "description": "Plan your wedding budget by category — venue, catering, attire, photography, flowers, music, invitations, rings, transportation, cake and favors. Track planned vs actual spend, deposits paid and balance due, and see per-head guest cost from your guest count. Export CSV and copy a shareable result link. 100% local, no uploads.",
       "status": "live",
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
@@ -4810,7 +4810,7 @@
       "name": "Social Media Character Counter",
       "category": "Social Media & Creators",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='2' y='3' width='20' height='14' rx='2'/><path d='M2 10h20M6 14h14M6 18h8'/><circle cx='20' cy='5' r='2'/></svg>",
-      "description": "Count characters, words, hashtags and emojis against X/Twitter, Instagram, LinkedIn, TikTok, YouTube, Facebook and Threads limits \u2014 live progress bars, reading time and one-click cleanup, all in your browser.",
+      "description": "Count characters, words, hashtags and emojis against X/Twitter, Instagram, LinkedIn, TikTok, YouTube, Facebook and Threads limits — live progress bars, reading time and one-click cleanup, all in your browser.",
       "status": "live",
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
@@ -5038,7 +5038,7 @@
     {
       "id": 233,
       "slug": "depreciation-calculator",
-      "name": "Depreciation Calculator \u2014 Straight-Line, MACRS & Book Value",
+      "name": "Depreciation Calculator — Straight-Line, MACRS & Book Value",
       "category": "Accounting & Bookkeeping",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"3 17 9 11 13 15 21 7\"/><polyline points=\"15 7 21 7 21 13\"/><line x1=\"3\" y1=\"21\" x2=\"21\" y2=\"21\"/></svg>",
       "description": "Depreciate any asset with straight-line, declining balance, sum-of-years-digits, units of production or US MACRS, with a full schedule and book value per year.",
@@ -5092,8 +5092,8 @@
         "Gratuity at 15/26 for covered employers or 15/30 for contract schemes",
         "Part-year service over six months rounds up to a full year",
         "Five-year eligibility warning",
-        "Leave encashment at a monthly \u00f7 26 or \u00f7 30 day rate",
-        "\u20b920 lakh gratuity and \u20b925 lakh leave-encashment exemption caps",
+        "Leave encashment at a monthly ÷ 26 or ÷ 30 day rate",
+        "₹20 lakh gratuity and ₹25 lakh leave-encashment exemption caps",
         "Exempt and taxable split with a settlement table",
         "CSV export and copyable summary, 100% local"
       ],
@@ -5179,7 +5179,7 @@
       "name": "Room Area & Square Footage Calculator",
       "category": "Architecture & Floor Plan",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 10h18M21 13v-4M12 3l4 8M16 3l-4 8\"/></svg>",
-      "description": "Calculate the floor area of one or more rooms in square feet, square metres, square inches and square yards, then add wastage and an optional flooring cost. Enter length and width in feet or metres, add as many rooms as you need, and get an instant material estimate \u2014 all in your browser, nothing uploaded.",
+      "description": "Calculate the floor area of one or more rooms in square feet, square metres, square inches and square yards, then add wastage and an optional flooring cost. Enter length and width in feet or metres, add as many rooms as you need, and get an instant material estimate — all in your browser, nothing uploaded.",
       "features": [
         "Room area in square feet, square metres, square inches and square yards",
         "Multiple rooms and L-shaped layouts using two rectangles",
@@ -5345,10 +5345,10 @@
     {
       "id": 256,
       "slug": "blueprint-scale-converter-floor-plan",
-      "name": "Blueprint Scale Converter \u2014 Floor Plan Scale Calculator",
+      "name": "Blueprint Scale Converter — Floor Plan Scale Calculator",
       "category": "Architecture & Floor Plan",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 3h18v18H3z\"/><path d=\"M7 7h2v2H7zM13 7h2v2h-2zM7 13h2v2H7zM13 13h2v2h-2z\"/><path d=\"M12 22c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2s-2 .9-2 2v12c0 1.1.9 2 2 2z\"/></svg>",
-      "description": "Convert blueprint and drawing measurements to real-world sizes (and back) using standard architectural and engineering scale ratios such as 1:50, 1:100 and 1:200. Supports mm, cm, m, inches and feet \u2014 100% client-side.",
+      "description": "Convert blueprint and drawing measurements to real-world sizes (and back) using standard architectural and engineering scale ratios such as 1:50, 1:100 and 1:200. Supports mm, cm, m, inches and feet — 100% client-side.",
       "features": [
         "Convert drawing size to real-world size, or real-world size to drawing size",
         "Standard scales 1:10 to 1:1000 plus a custom ratio option",
@@ -5407,7 +5407,7 @@
         "Automatic fitment notes for diameter, width, rim jump and clearance risks.",
         "Scaled side-view tire drawing and a top-view offset diagram.",
         "Ride height change and gearing impact in inches or millimetres.",
-        "Copy summary \u2014 no upload, no sign-up, no ads."
+        "Copy summary — no upload, no sign-up, no ads."
       ],
       "needsFix": false
     },
@@ -5428,8 +5428,8 @@
         "Charging time estimate for Level 2, public AC and DC fast chargers from charge % to charge %.",
         "Energy needed (kWh) and charging efficiency loss built into the maths.",
         "Per-charge, monthly and yearly cost estimate with home vs public rate comparison.",
-        "Works for cars, bikes, scooters and any EV \u2014 metric and imperial units.",
-        "Instant results, runs entirely in your browser \u2014 no upload, no sign-up, no ads."
+        "Works for cars, bikes, scooters and any EV — metric and imperial units.",
+        "Instant results, runs entirely in your browser — no upload, no sign-up, no ads."
       ],
       "needsFix": false
     },
@@ -5451,8 +5451,8 @@
         "Amortization schedule with month-by-month principal and interest breakdown.",
         "Prepayment / extra payment: one-time or recurring to reduce tenure and interest.",
         "Side-by-side comparison of two bike loan offers with difference column.",
-        "Multi-currency: INR (lakhs/crores), USD, EUR, GBP, AUD, CAD, SGD, AED, SAR, QAR, KWD, BHD, OMR, JOD, PKR, BDT \u2014 15 countries.",
-        "Copy result, export amortization CSV, shareable result link \u2014 no upload, no sign-up, no ads."
+        "Multi-currency: INR (lakhs/crores), USD, EUR, GBP, AUD, CAD, SGD, AED, SAR, QAR, KWD, BHD, OMR, JOD, PKR, BDT — 15 countries.",
+        "Copy result, export amortization CSV, shareable result link — no upload, no sign-up, no ads."
       ],
       "needsFix": false
     },
@@ -5483,7 +5483,7 @@
       "name": "Schengen 90/180-Day Visa Calculator & Overstay Checker",
       "category": "Visa & Immigration",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/></svg>",
-      "description": "Calculate your exact rolling 180-day Schengen Area stay, check remaining visa-free days out of 90, detect overstays, and export CSV reports \u2014 100% private.",
+      "description": "Calculate your exact rolling 180-day Schengen Area stay, check remaining visa-free days out of 90, detect overstays, and export CSV reports — 100% private.",
       "features": [
         "Exact rolling 180-day window calculation",
         "Instant overstay alert and remaining days counter",
@@ -5525,7 +5525,7 @@
       "name": "Recipe Scaler & Kitchen Unit Converter",
       "category": "Food & Cooking",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z\"/><line x1=\"6\" y1=\"17\" x2=\"18\" y2=\"17\"/></svg>",
-      "description": "Scale any recipe up or down by servings or multiplier, convert kitchen units (cups, tbsp, tsp, ml, grams, oz, lbs), and export CSV prep lists \u2014 100% private.",
+      "description": "Scale any recipe up or down by servings or multiplier, convert kitchen units (cups, tbsp, tsp, ml, grams, oz, lbs), and export CSV prep lists — 100% private.",
       "features": [
         "Instant recipe scaling by original vs target servings",
         "Built-in kitchen volume & weight unit converter",
@@ -5545,7 +5545,7 @@
       "name": "Recipe Nutrition & Macro Per-Serving Calculator",
       "category": "Recipe & Nutrition",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z\"/><path d=\"M12 12V6M12 12l4 2\"/></svg>",
-      "description": "Calculate exact per-serving calories, protein, carbs, and fat for any recipe using built-in ingredients and export CSV nutrition reports \u2014 100% private.",
+      "description": "Calculate exact per-serving calories, protein, carbs, and fat for any recipe using built-in ingredients and export CSV nutrition reports — 100% private.",
       "features": [
         "Instant per-serving calories, protein, carbs, and fat breakdown",
         "Built-in common ingredient presets",
@@ -5565,7 +5565,7 @@
       "name": "Body Surface Area (BSA) Calculator",
       "category": "Health & Fitness",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6M12 12l2 2M12 12l-2 2\"/></svg>",
-      "description": "Calculate body surface area in m\u00b2 using Mosteller, DuBois, Haycock, Gehan & George, and Boyd formulas \u2014 metric and imperial, 100% private.",
+      "description": "Calculate body surface area in m² using Mosteller, DuBois, Haycock, Gehan & George, and Boyd formulas — metric and imperial, 100% private.",
       "features": [
         "Five BSA formulas: Mosteller, DuBois & DuBois, Haycock, Gehan & George, Boyd",
         "Metric (cm, kg) and imperial (in, lb) units with instant conversion",
@@ -5586,12 +5586,12 @@
       "name": "One Rep Max (1RM) Calculator",
       "category": "Health & Fitness",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"2\" rx=\"1\"/><rect x=\"6\" y=\"3\" width=\"3\" height=\"4\" rx=\"1\"/><rect x=\"15\" y=\"3\" width=\"3\" height=\"4\" rx=\"1\"/><rect x=\"6\" y=\"17\" width=\"3\" height=\"4\" rx=\"1\"/><rect x=\"15\" y=\"17\" width=\"3\" height=\"4\" rx=\"1\"/></svg>",
-      "description": "Estimate your one-rep max (1RM) for bench press, squat, deadlift and other lifts using Epley, Brzycki, Lombardi, Mayhew and O'Conner formulas. Switch between kg and lbs, see a rep-to-max table, and plan working sets \u2014 100% private, no sign-up.",
+      "description": "Estimate your one-rep max (1RM) for bench press, squat, deadlift and other lifts using Epley, Brzycki, Lombardi, Mayhew and O'Conner formulas. Switch between kg and lbs, see a rep-to-max table, and plan working sets — 100% private, no sign-up.",
       "features": [
         "Five 1RM formulas: Epley, Brzycki, Lombardi, Mayhew and O'Conner",
         "Weight and reps to estimated one-rep max (kg / lbs toggle)",
         "Rep-to-max reference table for common rep ranges",
-        "Working set percentages (60\u201395%) for programming",
+        "Working set percentages (60–95%) for programming",
         "Autosaves your last lift in this browser",
         "100% client-side, no sign-up, no ads"
       ],
@@ -5608,11 +5608,11 @@
       "name": "Waist-to-Height Ratio Health Calculator",
       "category": "Health & Fitness",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"11\" r=\"7\"/><path d=\"M5 11h14\"/><path d=\"M12 4v14\"/></svg>",
-      "description": "Calculate your Waist-to-Height Ratio (WHtR) \u2014 waist circumference divided by height \u2014 a simple, evidence-based screening metric for abdominal fat and cardiometabolic risk. Metric and imperial units, color-coded risk band, and your healthy target waist size \u2014 100% private, no sign-up.",
+      "description": "Calculate your Waist-to-Height Ratio (WHtR) — waist circumference divided by height — a simple, evidence-based screening metric for abdominal fat and cardiometabolic risk. Metric and imperial units, color-coded risk band, and your healthy target waist size — 100% private, no sign-up.",
       "features": [
         "Waist-to-Height Ratio (WHtR) from waist and height in the same units",
         "Color-coded risk band: healthy / increased risk / higher risk",
-        "Healthy target waist size (height \u00d7 0.5) shown alongside your result",
+        "Healthy target waist size (height × 0.5) shown alongside your result",
         "Metric (cm) and imperial (inches) unit toggle with instant conversion",
         "Age-aware screening notes and keep-waist-under-half-height guidance",
         "Shareable result link and autosaved inputs in this browser",
@@ -5631,7 +5631,7 @@
       "name": "Yoga Calorie Burn Calculator",
       "category": "Yoga & Meditation",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5\"/><path d=\"M9 12l2 2 4-4M12 22V2\"/></svg>",
-      "description": "Estimate calories burned during a yoga session based on yoga style (Hatha, Vinyasa, Ashtanga, Power, Yin, Restorative, Hot, Kundalini), duration and body weight \u2014 MET-based, 100% private, no sign-up.",
+      "description": "Estimate calories burned during a yoga session based on yoga style (Hatha, Vinyasa, Ashtanga, Power, Yin, Restorative, Hot, Kundalini), duration and body weight — MET-based, 100% private, no sign-up.",
       "features": [
         "Calories burned by yoga style using MET values",
         "Duration in minutes plus body weight (kg / lbs toggle)",
@@ -5652,13 +5652,13 @@
       "name": "Pregnancy Weight Gain Tracker",
       "category": "Pregnancy & Parenting",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5\"/><path d=\"M9 12l2 2 4-4M12 22V2\"/></svg>",
-      "description": "Track recommended pregnancy weight gain by pre-pregnancy BMI using IOM 2009 guidelines, for single or twin pregnancies, with metric / imperial units, week-by-week target weight, a weekly log saved in your browser and a live progress bar \u2014 100% private, no sign-up.",
+      "description": "Track recommended pregnancy weight gain by pre-pregnancy BMI using IOM 2009 guidelines, for single or twin pregnancies, with metric / imperial units, week-by-week target weight, a weekly log saved in your browser and a live progress bar — 100% private, no sign-up.",
       "features": [
         "IOM 2009 total weight-gain range by pre-pregnancy BMI (underweight, normal, overweight, obese)",
         "Singleton and twin pregnancy modes",
         "Metric (kg/cm) and imperial (lb/inch) unit toggle with instant conversion",
-        "Week-by-week suggested weight and weekly gain rate in the 2nd\u20133rd trimester",
-        "Weekly weight log saved to localStorage \u2014 nothing leaves your browser",
+        "Week-by-week suggested weight and weekly gain rate in the 2nd–3rd trimester",
+        "Weekly weight log saved to localStorage — nothing leaves your browser",
         "Live progress bar toward the mid-range goal",
         "Print and reset controls, works offline"
       ],
@@ -5675,14 +5675,14 @@
       "name": "Baby Growth Percentile Calculator",
       "category": "Baby & Kids",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3L1 9l2 2v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9l2-2zM9 19H4l2-3 2 3M15 19h5l2-3-2-3\"/></svg>",
-      "description": "Track a baby's growth against the WHO Child Growth Standards (0\u201324 months). Computes weight-for-age, length/height-for-age, weight-for-length, head-circumference-for-age and BMI-for-age percentiles and z-scores locally in your browser, with metric/imperial units, a saved growth log and a printable record.",
+      "description": "Track a baby's growth against the WHO Child Growth Standards (0–24 months). Computes weight-for-age, length/height-for-age, weight-for-length, head-circumference-for-age and BMI-for-age percentiles and z-scores locally in your browser, with metric/imperial units, a saved growth log and a printable record.",
       "features": [
-        "WHO Child Growth Standards (0\u201324 months) percentiles and z-scores using the LMS method",
+        "WHO Child Growth Standards (0–24 months) percentiles and z-scores using the LMS method",
         "Weight-for-age, length/height-for-age, head-circumference-for-age, BMI-for-age and weight-for-length",
         "Metric (kg/cm) and imperial (lb/inch) toggle with instant conversion",
         "Age from birth and measurement dates, shown in years/months/days",
         "Color-coded percentile bands and live progress bars for every result",
-        "Growth log saved to your browser \u2014 nothing is uploaded or stored on a server",
+        "Growth log saved to your browser — nothing is uploaded or stored on a server",
         "Printable record and reset controls, works offline"
       ],
       "searchVolume": "~25K/mo",
@@ -5698,7 +5698,7 @@
       "name": "Popup & Modal Generator",
       "category": "Developer & Security",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"12\"/><line x1=\"8\" y1=\"16\" x2=\"8\" y2=\"16\"/></svg>",
-      "description": "Design customizable HTML/CSS popup modals and alert dialogs \u2014 center, top, bottom or corner placement, fade/slide/scale/bounce animations, light and dark themes, editable title/message/buttons, live preview, and copy-ready HTML, CSS and JavaScript code. 100% client-side, no sign-up, no ads, works offline.",
+      "description": "Design customizable HTML/CSS popup modals and alert dialogs — center, top, bottom or corner placement, fade/slide/scale/bounce animations, light and dark themes, editable title/message/buttons, live preview, and copy-ready HTML, CSS and JavaScript code. 100% client-side, no sign-up, no ads, works offline.",
       "features": [
         "Five modal types: standard popup, alert, confirm dialog, cookie consent banner and newsletter signup",
         "Seven placement options: center, top, bottom, top-left, top-right, bottom-left, bottom-right",
@@ -5707,7 +5707,7 @@
         "Custom width, editable title, message, primary and secondary button labels",
         "Live preview that updates as you change settings",
         "Copy-ready HTML, CSS and JavaScript code blocks plus an all-in-one copy button",
-        "100% client-side code generation \u2014 nothing uploaded, no sign-up, works offline"
+        "100% client-side code generation — nothing uploaded, no sign-up, works offline"
       ],
       "searchVolume": "~18K/mo",
       "status": "live",
@@ -5722,7 +5722,7 @@
       "name": "Contraction Timer",
       "category": "Pregnancy & Parenting",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l2 2\"/><path d=\"M10 2h4\"/><path d=\"M12 2v3\"/></svg>",
-      "description": "Time labor contractions with one tap. Track duration and frequency automatically, see 5-1-1 hospital guidance, keep a private history log saved in your browser, and copy a summary for your doctor or midwife \u2014 100% client-side, no sign-up, no ads.",
+      "description": "Time labor contractions with one tap. Track duration and frequency automatically, see 5-1-1 hospital guidance, keep a private history log saved in your browser, and copy a summary for your doctor or midwife — 100% client-side, no sign-up, no ads.",
       "features": [
         "One-tap start/stop contraction timer with live duration",
         "Automatic duration and frequency calculation for each contraction",
@@ -5990,7 +5990,7 @@
         "Automatic unit conversion (g/kg/oz/lb and ml/L) with waste % adjustment",
         "Batch packaging, labor/overhead, and target profit margin pricing",
         "Real-time Food Cost % health indicator & CSV cost sheet export",
-        "100% client-side and private \u2014 no sign-up or data upload"
+        "100% client-side and private — no sign-up or data upload"
       ],
       "searchVolume": "16K/mo",
       "status": "live",
@@ -6007,7 +6007,7 @@
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2L2 7l10 5 10-5-10-5z\"/><path d=\"M2 17l10 5 10-5\"/><path d=\"M2 12l10 5 10-5\"/></svg>",
       "description": "Predict your race finish time and average pace using Peter Riegel's formula. Enter any known distance & time, then see the projected time, pace per km/mile and kilometre/mile splits for 5K, 10K, half marathon, marathon or any custom distance. 100% client-side, no sign-up, no ads.",
       "features": [
-        "Riegel formula: T\u2082 = T\u2081 \u00d7 (D\u2082 \u00f7 D\u2081)\u00b9\u00b7\u2070\u2076",
+        "Riegel formula: T₂ = T₁ × (D₂ ÷ D₁)¹·⁰⁶",
         "Metric (km) and imperial (miles) unit toggle",
         "Predicts finish time, average pace and per-km/per-mile splits",
         "Quick presets: 5K, 10K, half marathon, marathon",
@@ -6159,9 +6159,9 @@
       "name": "Sunscreen Amount Calculator (Face & Body)",
       "category": "Beauty & Wellness",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41\"/></svg>",
-      "description": "Calculate how much sunscreen to apply for face, neck, arms, legs or full body using the 2 mg/cm\u00b2 guideline. See ml, teaspoons and applications per bottle. 100% client-side, no sign-up, no ads.",
+      "description": "Calculate how much sunscreen to apply for face, neck, arms, legs or full body using the 2 mg/cm² guideline. See ml, teaspoons and applications per bottle. 100% client-side, no sign-up, no ads.",
       "features": [
-        "Face and body sunscreen amount estimate (2 mg/cm\u00b2 guideline)",
+        "Face and body sunscreen amount estimate (2 mg/cm² guideline)",
         "Select areas: face, neck, arms, legs, torso, full body",
         "Results in ml, teaspoons and face finger-lengths",
         "Applications per bottle estimate",
@@ -6299,7 +6299,7 @@
       "description": "Calculate print bleed, trim size and safe area for print designs. Supports inches, millimetres and pixels at any DPI, with a visual canvas diagram and PNG download. 100% client-side, no sign-up, no ads.",
       "features": [
         "Calculate total canvas size (trim + bleed on all sides)",
-        "Calculate safe area size (trim \u2212 safe margin on all sides)",
+        "Calculate safe area size (trim − safe margin on all sides)",
         "Supports inches, millimetres and pixels units",
         "Custom DPI for pixel dimension output",
         "Visual bleed/trim/safe-area canvas diagram",
@@ -6320,9 +6320,9 @@
       "name": "Package Dimensional Weight Calculator",
       "category": "Packaging & Shipping",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\" ry=\"2\"/><line x1=\"16\" y1=\"3\" x2=\"16\" y2=\"7\"/><line x1=\"8\" y1=\"3\" x2=\"8\" y2=\"7\"/><line x1=\"16\" y1=\"17\" x2=\"16\" y2=\"21\"/><line x1=\"8\" y1=\"17\" x2=\"8\" y2=\"21\"/></svg>",
-      "description": "Calculate dimensional (volumetric) weight for shipping parcels from L \u00d7 W \u00d7 H, compare with actual weight, and find the chargeable weight. Supports DHL, FedEx, UPS, USPS and custom divisors, in inches or centimetres. 100% client-side, no sign-up, no ads.",
+      "description": "Calculate dimensional (volumetric) weight for shipping parcels from L × W × H, compare with actual weight, and find the chargeable weight. Supports DHL, FedEx, UPS, USPS and custom divisors, in inches or centimetres. 100% client-side, no sign-up, no ads.",
       "features": [
-        "Dimensional weight = (L \u00d7 W \u00d7 H) \u00f7 carrier divisor",
+        "Dimensional weight = (L × W × H) ÷ carrier divisor",
         "Compare dimensional vs actual weight",
         "Chargeable weight = the higher of the two",
         "Preset divisors: DHL, FedEx, UPS, USPS, or custom",
@@ -6346,8 +6346,8 @@
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"4\" width=\"22\" height=\"16\" rx=\"2\" ry=\"2\"/><line x1=\"1\" y1=\"10\" x2=\"23\" y2=\"10\"/><path d=\"M17 14h4\"/><path d=\"M17 18h4\"/><path d=\"M2 19h4\"/></svg>",
       "description": "Calculate freight density from parcel/pallet dimensions and weight, and estimate the NMFC freight class for LTL shipping quotes. Supports inches/centimetres, lb/kg, multiple pieces. 100% client-side, no sign-up, no ads.",
       "features": [
-        "Freight density = total weight \u00f7 total volume",
-        "Output in lbs/ft\u00b3 or kg/m\u00b3",
+        "Freight density = total weight ÷ total volume",
+        "Output in lbs/ft³ or kg/m³",
         "Estimated NMFC freight class (density-based tiers)",
         "Supports inches or centimetres",
         "Supports pounds or kilograms",
@@ -6368,7 +6368,7 @@
       "name": "NDA (Non-Disclosure Agreement) Generator",
       "category": "Legal & Compliance",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 8h20\"/><path d=\"M2 12h20\"/><path d=\"M2 16h20\"/><rect x=\"2\" y=\"3\" width=\"7\" height=\"10\" rx=\"2\" ry=\"2\"/><path d=\"M12 3v18\"/></svg>",
-      "description": "Generate a plain-text mutual or one-way Non-Disclosure Agreement (NDA) from party names, dates, governing state and term. Copy or download as .txt. Not legal advice \u2014 consult an attorney. 100% client-side, no sign-up, no ads.",
+      "description": "Generate a plain-text mutual or one-way Non-Disclosure Agreement (NDA) from party names, dates, governing state and term. Copy or download as .txt. Not legal advice — consult an attorney. 100% client-side, no sign-up, no ads.",
       "features": [
         "Generate mutual or one-way NDA",
         "Custom parties, effective date, governing state, term",
@@ -6394,7 +6394,7 @@
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\" ry=\"2\"/><line x1=\"8\" y1=\"21\" x2=\"16\" y2=\"21\"/><line x1=\"12\" y1=\"17\" x2=\"12\" y2=\"21\"/><line x1=\"5\" y1=\"11\" x2=\"19\" y2=\"11\"/></svg>",
       "description": "Calculate contract total value, installment amounts, retainer and a milestone/due-date payment schedule for service contracts. Supports multiple currencies, installment counts and frequencies. 100% client-side, no sign-up, no ads.",
       "features": [
-        "Total payable = contract value \u2212 down payment + retainer",
+        "Total payable = contract value − down payment + retainer",
         "Per-installment amount and balance after each payment",
         "Multiple currencies: USD, INR, EUR, GBP, CAD, AUD",
         "Monthly, quarterly, yearly and one-time frequency",
@@ -6418,9 +6418,9 @@
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12h20\"/><path d=\"M2 8h20\"/><path d=\"M2 16h20\"/><rect x=\"3\" y=\"3\" width=\"7\" height=\"10\" rx=\"2\" ry=\"2\"/><path d=\"M12 3v18\"/></svg>",
       "description": "Estimate recommended life insurance coverage using the Human Life Value approach. Enter annual income, working years left, debts, future expenses, existing cover and savings. 100% client-side, no sign-up, no ads.",
       "features": [
-        "Human Life Value = annual income \u00d7 years to retirement \u00d7 multiplier",
+        "Human Life Value = annual income × years to retirement × multiplier",
         "Total needs = HLV + outstanding debt + future expenses",
-        "Net recommended cover = total needs \u2212 existing coverage \u2212 savings",
+        "Net recommended cover = total needs − existing coverage − savings",
         "Multiple currencies: USD, INR, EUR, GBP, CAD, AUD",
         "Adjustable income multiplier and years to retirement",
         "Copy shareable result link, works offline",
@@ -6442,7 +6442,7 @@
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\" ry=\"2\"/><line x1=\"8\" y1=\"21\" x2=\"16\" y2=\"21\"/><line x1=\"12\" y1=\"17\" x2=\"12\" y2=\"21\"/><path d=\"M3 10h18\"/><path d=\"M3 14h18\"/></svg>",
       "description": "Calculate the maximum loan amount and EMI you can afford based on monthly income, existing EMIs, interest rate and loan term. Helps plan borrowing within your budget. 100% client-side, no sign-up, no ads.",
       "features": [
-        "Max affordable EMI = (monthly income \u00d7 affordability ratio) \u2212 existing EMIs",
+        "Max affordable EMI = (monthly income × affordability ratio) − existing EMIs",
         "Maximum loan amount from present value of affordable EMI",
         "Total interest and total amount payable over the term",
         "Multiple currencies: USD, INR, EUR, GBP, CAD, AUD",
@@ -6461,10 +6461,10 @@
     {
       "id": 296,
       "slug": "debt-payoff-strategy-calculator",
-      "name": "Debt Payoff Strategy Calculator \u2014 Snowball vs Avalanche",
+      "name": "Debt Payoff Strategy Calculator — Snowball vs Avalanche",
       "category": "Credit & Debt",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>",
-      "description": "Compare debt payoff strategies \u2014 snowball (smallest balance first) vs avalanche (highest interest first). Enter multiple debts with balance, APR and minimum payment, then see payoff dates, total interest and money saved with each method. 100% local, no sign-up.",
+      "description": "Compare debt payoff strategies — snowball (smallest balance first) vs avalanche (highest interest first). Enter multiple debts with balance, APR and minimum payment, then see payoff dates, total interest and money saved with each method. 100% local, no sign-up.",
       "features": [
         "Add multiple debts: credit cards, personal loans, medical bills and more",
         "Snowball method: pay smallest balance first for quick wins",
@@ -6545,7 +6545,7 @@
         "Global currency support (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
         "Live percentage progress indicator",
         "Reset to defaults button",
-        "100% client-side, free, private \u2014 no signup, no server upload, no ads"
+        "100% client-side, free, private — no signup, no server upload, no ads"
       ],
       "searchVolume": "~18K/mo",
       "status": "live",
@@ -6571,7 +6571,7 @@
         "Global currency support (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
         "Live percentage progress indicator",
         "Reset to defaults button",
-        "100% client-side, free, private \u2014 no signup, no server upload, no ads"
+        "100% client-side, free, private — no signup, no server upload, no ads"
       ],
       "searchVolume": "~22K/mo",
       "status": "live",
@@ -6597,7 +6597,7 @@
         "Global currency support: USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR",
         "Live percentage progress indicator while calculating",
         "Reset to defaults button",
-        "100% client-side, free, private \u2014 no signup, no server upload, no ads"
+        "100% client-side, free, private — no signup, no server upload, no ads"
       ],
       "searchVolume": "~25K/mo",
       "status": "live",
@@ -6622,7 +6622,7 @@
         "Reset to defaults button",
         "Live percentage progress indicator while calculating",
         "Mobile-safe responsive layout",
-        "100% client-side, free, private \u2014 no signup, no server upload, no ads"
+        "100% client-side, free, private — no signup, no server upload, no ads"
       ],
       "searchVolume": "~30K/mo",
       "status": "live",
@@ -6648,7 +6648,7 @@
         "Export full statistics to CSV",
         "Live percentage progress indicator while calculating",
         "Clear all button",
-        "100% client-side, free, private \u2014 no signup, no server upload, no ads"
+        "100% client-side, free, private — no signup, no server upload, no ads"
       ],
       "searchVolume": "~25K/mo",
       "status": "live",
@@ -6663,17 +6663,17 @@
       "name": "Ohm's Law Calculator",
       "category": "Science & Engineering",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/><path d=\"M5 12h14\"/></svg>",
-      "description": "Solve V = I \u00d7 R and power P = I\u00b2 \u00d7 R. Pick what you want to find, enter any two values, and get the third instantly.",
+      "description": "Solve V = I × R and power P = I² × R. Pick what you want to find, enter any two values, and get the third instantly.",
       "features": [
         "Four solve modes: Voltage (V), Current (I), Resistance (R), Power (P)",
-        "Dynamic input fields per mode with units (V, A, \u03a9, W)",
+        "Dynamic input fields per mode with units (V, A, Ω, W)",
         "Step-by-step calculation breakdown table",
         "Instant result display with unit",
         "Export result to CSV",
         "Reset to defaults button",
         "Live percentage progress indicator while calculating",
         "Mobile-safe responsive layout",
-        "100% client-side, free, private \u2014 no signup, no server upload, no ads"
+        "100% client-side, free, private — no signup, no server upload, no ads"
       ],
       "searchVolume": "~20K/mo",
       "status": "live",
@@ -6699,7 +6699,7 @@
         "Reset to defaults button",
         "Live percentage progress indicator while calculating",
         "Mobile-safe responsive layout",
-        "100% client-side, free, private \u2014 no signup, no server upload, no ads"
+        "100% client-side, free, private — no signup, no server upload, no ads"
       ],
       "searchVolume": "~25K/mo",
       "status": "live",
@@ -6714,18 +6714,18 @@
       "name": "Torque Calculator",
       "category": "Mechanical & Manufacturing",
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/><path d=\"M5 12h14\"/></svg>",
-      "description": "Calculate torque (\u03c4 = F \u00d7 r \u00d7 sin \u03b8). Solve for torque, force, distance or angle with unit conversion (N\u00b7m, lb\u00b7ft, kgf\u00b7m).",
+      "description": "Calculate torque (τ = F × r × sin θ). Solve for torque, force, distance or angle with unit conversion (N·m, lb·ft, kgf·m).",
       "features": [
-        "Four solve modes: Torque (\u03c4), Force (F), Distance (r), Angle (\u03b8)",
-        "Formula \u03c4 = F \u00d7 r \u00d7 sin(\u03b8) with angle in degrees",
-        "Unit conversion: N\u00b7m, lb\u00b7ft, kgf\u00b7m",
+        "Four solve modes: Torque (τ), Force (F), Distance (r), Angle (θ)",
+        "Formula τ = F × r × sin(θ) with angle in degrees",
+        "Unit conversion: N·m, lb·ft, kgf·m",
         "Step-by-step calculation breakdown table",
         "Instant result display with unit",
         "Export result to CSV",
         "Reset to defaults button",
         "Live percentage progress indicator while calculating",
         "Mobile-safe responsive layout",
-        "100% client-side, free, private \u2014 no signup, no server upload, no ads"
+        "100% client-side, free, private — no signup, no server upload, no ads"
       ],
       "searchVolume": "~18K/mo",
       "status": "live",
@@ -6737,7 +6737,7 @@
     {
       "id": 306,
       "slug": "land-area-calculator-irregular-plot",
-      "name": "Land Area Calculator \u2014 Irregular Plot & Coordinate Survey",
+      "name": "Land Area Calculator — Irregular Plot & Coordinate Survey",
       "category": "Civil & Surveying",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 2L2 7l10 5 10-5-10-5zM2 12l10 5 10-5M2 17l10 5 10-5'/></svg>",
       "description": "Calculate the area of irregular land plots and survey traverses. Enter side lengths with angles, or coordinate pairs (X, Y), to get area in sq ft, sq m, acres, hectares, bigha, kanal, marla and more. Includes perimeter, closure error, and coordinate adjustment. 100% local, no sign-up.",
@@ -6766,10 +6766,10 @@
       "name": "Mole Mass Converter & Solution Dilution Calculator",
       "category": "Chemistry & Lab",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><path d='M12 6v6l4 2'/><path d='M5 12h14'/><path d='M9 16h6'/></svg>",
-      "description": "Convert between moles, mass, and molarity for chemistry solutions. Calculate dilution (M\u2081V\u2081 = M\u2082V\u2082), percent solutions, and PPM. Includes molar mass lookup for common elements and compounds. 100% client-side, no signup.",
+      "description": "Convert between moles, mass, and molarity for chemistry solutions. Calculate dilution (M₁V₁ = M₂V₂), percent solutions, and PPM. Includes molar mass lookup for common elements and compounds. 100% client-side, no signup.",
       "features": [
-        "Mole \u2194 mass \u2194 molarity conversion with atomic weight lookup",
-        "Solution dilution calculator: M\u2081V\u2081 = M\u2082V\u2082 formula",
+        "Mole ↔ mass ↔ molarity conversion with atomic weight lookup",
+        "Solution dilution calculator: M₁V₁ = M₂V₂ formula",
         "Percent solution (w/v, w/w, v/v) preparation",
         "PPM (parts per million) converter for dilute solutions",
         "Molar mass calculator for common elements and compounds",
@@ -7075,16 +7075,16 @@
     {
       "id": 319,
       "slug": "free-online-teleprompter",
-      "name": "Free Online Teleprompter \u2014 Script Scroll, Mirror & Fullscreen",
+      "name": "Free Online Teleprompter — Script Scroll, Mirror & Fullscreen",
       "category": "News & Media Tools",
       "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M8 21h8\"/><path d=\"M7 8h10\"/><path d=\"M7 12h7\"/></svg>",
-      "description": "Free online teleprompter for creators, presenters and news readers. Paste your script, auto-scroll at your speed, mirror for beam-splitter setups, go fullscreen, and read naturally. 100% private in your browser \u2014 no uploads, no sign-up.",
+      "description": "Free online teleprompter for creators, presenters and news readers. Paste your script, auto-scroll at your speed, mirror for beam-splitter setups, go fullscreen, and read naturally. 100% private in your browser — no uploads, no sign-up.",
       "features": [
         "Smooth auto-scroll with adjustable speed, font size, line height and reading width",
         "Mirror horizontal/vertical for beam-splitter teleprompter glass setups",
         "Fullscreen reading mode with countdown timer (0/3/5/10 seconds)",
         "Live progress %, elapsed and remaining time while you read",
-        "Save script locally, copy to clipboard, or export as .txt \u2014 100% client-side"
+        "Save script locally, copy to clipboard, or export as .txt — 100% client-side"
       ],
       "searchVolume": 60000,
       "status": "live",
@@ -7103,9 +7103,9 @@
       "features": [
         "Instant NRR from total runs scored/conceded and overs faced/bowled",
         "Qualification scenario planner: batting-first margin or chase-in-overs target",
-        "Target NRR solver \u2014 see the runs or overs you need to qualify",
+        "Target NRR solver — see the runs or overs you need to qualify",
         "Correct all-out rule handling (use full quota overs when bowled out)",
-        "Live % progress, copyable summary, works offline \u2014 100% client-side"
+        "Live % progress, copyable summary, works offline — 100% client-side"
       ],
       "searchVolume": 90000,
       "status": "live",
@@ -7126,7 +7126,7 @@
         "Edit player names, numbers, roles, team name, coach, and shirt colors",
         "Live pitch preview with classic/striped styles and bench/substitutes",
         "Download high-quality PNG lineup image with no watermark",
-        "Copy shareable lineup link \u2014 100% client-side, no sign-up"
+        "Copy shareable lineup link — 100% client-side, no sign-up"
       ],
       "searchVolume": 120000,
       "status": "live",
@@ -7147,7 +7147,7 @@
         "BPP quality score with motion, FPS, resolution, and encoder (x264/NVENC/AV1) inputs",
         "Upload speed headroom check (70% rule) to avoid dropped frames",
         "OBS-ready settings summary: CBR, keyframe interval, encoder notes",
-        "Recording/storage estimate + copy/export summary \u2014 100% client-side"
+        "Recording/storage estimate + copy/export summary — 100% client-side"
       ],
       "searchVolume": 70000,
       "status": "live",
@@ -7164,11 +7164,11 @@
       "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2 2 7l10 5 10-5-10-5Z\"/><path d=\"m2 17 10 5 10-5\"/><path d=\"m2 12 10 5 10-5\"/></svg>",
       "description": "Calculate Texas Hold'em poker odds in real time. Enter your hole cards, board cards, and number of opponents to see win, tie, lose, and equity percentages with a Monte Carlo simulation. Free, private, 100% client-side.",
       "features": [
-        "Win/tie/lose and equity percentages vs 1\u20139 opponents",
+        "Win/tie/lose and equity percentages vs 1–9 opponents",
         "Monte Carlo simulation with fast/balanced/high accuracy modes",
         "Hand strength breakdown (pair to straight flush) with live % progress",
         "Supports preflop, flop, turn, and river board states",
-        "Copy summary for sharing \u2014 100% client-side, no sign-up"
+        "Copy summary for sharing — 100% client-side, no sign-up"
       ],
       "searchVolume": 110000,
       "status": "live",
@@ -7180,16 +7180,16 @@
     {
       "id": 324,
       "slug": "spin-the-wheel-random-picker",
-      "name": "Spin the Wheel \u2014 Random Name Picker & Decision Wheel",
+      "name": "Spin the Wheel — Random Name Picker & Decision Wheel",
       "category": "Gaming & Fun",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 3v9l6.3 6.3'/><circle cx='12' cy='12' r='2'/><path d='M12 2v2M22 12h-2M12 22v-2M2 12h2'/></svg>",
-      "description": "Spin a customizable random wheel to pick names, winners, or decisions. Add entries with weights, shuffle, remove winners, export CSV, and copy results \u2014 100% private, no signup.",
+      "description": "Spin a customizable random wheel to pick names, winners, or decisions. Add entries with weights, shuffle, remove winners, export CSV, and copy results — 100% private, no signup.",
       "features": [
         "Custom wheel entries with per-item weight (1-99) for fair or boosted odds",
         "Smooth animated spin with live 0-100% progress and winner confetti",
         "Presets for yes/no, lunch, classroom, and giveaways plus bulk paste",
         "Remove winner after spin, shuffle, sort A-Z, and recent winner history",
-        "Copy winner and export entries as CSV \u2014 runs fully in your browser"
+        "Copy winner and export entries as CSV — runs fully in your browser"
       ],
       "searchVolume": 450000,
       "status": "live",
@@ -7203,7 +7203,7 @@
       "slug": "meme-generator",
       "name": "Meme Generator (No Watermark)",
       "category": "Gaming & Fun",
-      "description": "Create memes from your own image or built-in templates. Add top/bottom text, adjust font, color, outline, position, and export as PNG/JPG/WEBP \u2014 100% client-side, no watermark, no sign-up.",
+      "description": "Create memes from your own image or built-in templates. Add top/bottom text, adjust font, color, outline, position, and export as PNG/JPG/WEBP — 100% client-side, no watermark, no sign-up.",
       "status": "live",
       "updatedAt": "2026-12-17",
       "features": [
@@ -7218,16 +7218,16 @@
     {
       "id": 325,
       "slug": "tax-saver-calculator",
-      "name": "Tax Saver Calculator \u2014 Income Tax Deductions & Savings Planner",
+      "name": "Tax Saver Calculator — Income Tax Deductions & Savings Planner",
       "category": "US Finance & Tax",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'/></svg>",
-      "description": "Calculate income tax deductions, compare Old vs New tax regimes (India 80C/80D/NPS) or US IRS Standard vs Itemized deductions, find unused tax-saving gaps, and export CSV \u2014 100% private.",
+      "description": "Calculate income tax deductions, compare Old vs New tax regimes (India 80C/80D/NPS) or US IRS Standard vs Itemized deductions, find unused tax-saving gaps, and export CSV — 100% private.",
       "features": [
         "Supports 10+ countries & currencies (India INR, US USD, UK GBP, Canada CAD, Australia AUD, EU EUR, UAE AED, Singapore SGD, Japan JPY, Switzerland CHF)",
         "India Old vs New Regime comparison with Section 80C, 80CCD(1B) NPS, 80D, 24(b), and HRA",
         "US IRS Standard vs Itemized Deduction comparison with 401(k), HSA, SALT (0k cap), Mortgage & Charity",
         "Unused deduction gap finder with per-section utilization % and extra savings potential",
-        "One-click Max Out Deductions simulator, Copy Summary, and CSV export \u2014 100% client-side"
+        "One-click Max Out Deductions simulator, Copy Summary, and CSV export — 100% client-side"
       ],
       "searchVolume": 22000,
       "status": "live",
@@ -7242,7 +7242,7 @@
       "name": "Subscription & Recurring Expense Tracker",
       "category": "US Finance & Tax",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='5' width='20' height='14' rx='2'/><path d='M2 10h20'/></svg>",
-      "description": "Track monthly, quarterly, and yearly subscriptions in 10+ currencies. Simulate cancellations to see annual savings, organize by category, and export CSV \u2014 100% private, no bank login.",
+      "description": "Track monthly, quarterly, and yearly subscriptions in 10+ currencies. Simulate cancellations to see annual savings, organize by category, and export CSV — 100% private, no bank login.",
       "features": [
         "Track Monthly, Quarterly, Yearly, and Weekly subscriptions in 10+ currencies (USD, INR, EUR, GBP, CAD, AUD, JPY, AED, SGD, CHF)",
         "One-click Keep/Cancel simulator to preview instant annual savings",
@@ -7289,7 +7289,7 @@
         "Full Coggan 7-Zone power table in Watts and W/kg",
         "Male and Female W/kg rider category benchmarks",
         "Climb time estimator by distance, grade, and target % FTP",
-        "One-click summary copy and CSV export \u2014 100% client-side"
+        "One-click summary copy and CSV export — 100% client-side"
       ],
       "searchVolume": "22K/mo",
       "status": "live",
@@ -7304,11 +7304,11 @@
       "name": "Christmas Card & Photo Frame Maker",
       "category": "Image & Media",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"8.5\" cy=\"9.5\" r=\"1.5\"/><path d=\"M21 15l-5-5L5 20\"/></svg>",
-      "description": "Design custom Christmas greeting cards and photo frames with festive themes, snowflakes, and HD PNG download \u2014 100% private in your browser.",
+      "description": "Design custom Christmas greeting cards and photo frames with festive themes, snowflakes, and HD PNG download — 100% private in your browser.",
       "features": [
         "4 festive themes: Classic Red & Gold, Snowy Pine, Midnight Starlight, Warm Cream",
         "Portrait (4:5), Square (1:1), and Landscape (16:9) HD canvas sizes",
-        "Optional family photo upload with automatic framing \u2014 never leaves your device",
+        "Optional family photo upload with automatic framing — never leaves your device",
         "Custom headline, holiday message, signature, and snowflake overlay",
         "Zero watermark HD PNG download with live progress"
       ],
@@ -7325,7 +7325,7 @@
       "name": "Santa Letter & Official Nice-List Certificate Generator",
       "category": "General Utilities",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20 12v10H4V12\"/><path d=\"M2 7h20v5H2z\"/><path d=\"M12 22V7\"/><path d=\"M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z\"/><path d=\"M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z\"/></svg>",
-      "description": "Create printable Official Nice-List Certificates and personalized letters from Santa Claus with gold seal \u2014 100% free and private.",
+      "description": "Create printable Official Nice-List Certificates and personalized letters from Santa Claus with gold seal — 100% free and private.",
       "features": [
         "Official Nice-List Certificate & Personal Santa Letter modes",
         "Custom child name, city, good deed, and gift hint",
@@ -7345,12 +7345,12 @@
       "name": "White Elephant & Yankee Swap Live Turn Board",
       "category": "Gaming & Fun",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20 12v10H4V12\"/><path d=\"M2 7h20v5H2z\"/><path d=\"M12 22V7\"/><path d=\"M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z\"/><path d=\"M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z\"/></svg>",
-      "description": "Run your White Elephant or Yankee Swap holiday party with a live randomized turn order and steal-limit tracker \u2014 100% free.",
+      "description": "Run your White Elephant or Yankee Swap holiday party with a live randomized turn order and steal-limit tracker — 100% free.",
       "features": [
         "Instant Fisher-Yates random player turn order",
         "Configurable max steals per gift",
         "Live active player & steal counter board",
-        "100% client-side \u2014 no app download or sign-up"
+        "100% client-side — no app download or sign-up"
       ],
       "searchVolume": "65K/mo",
       "status": "live",
@@ -7385,7 +7385,7 @@
       "name": "Christmas Potluck & Cookie Swap Planner",
       "category": "General Utilities",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20 12v10H4V12\"/><path d=\"M2 7h20v5H2z\"/><path d=\"M12 22V7\"/><path d=\"M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z\"/><path d=\"M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z\"/></svg>",
-      "description": "Organize your holiday potluck or cookie swap with guest dishes, allergen notes, shareable text list, and CSV export \u2014 zero ads.",
+      "description": "Organize your holiday potluck or cookie swap with guest dishes, allergen notes, shareable text list, and CSV export — zero ads.",
       "features": [
         "Track guest names, dish categories, and allergen notes",
         "One-click copy shareable list for WhatsApp/SMS",
@@ -7425,7 +7425,7 @@
       "name": "Vision Board & Goal Collage Maker",
       "category": "Image & Media",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>",
-      "description": "Create a custom 6-tile Vision Board and Goal Collage in HD PNG with pastel, midnight gold, or ocean themes \u2014 100% free and private.",
+      "description": "Create a custom 6-tile Vision Board and Goal Collage in HD PNG with pastel, midnight gold, or ocean themes — 100% free and private.",
       "features": [
         "6 customizable goal tiles",
         "3 aesthetic board themes",
@@ -7485,7 +7485,7 @@
       "name": "Happy New Year Card & Wishes Image Maker",
       "category": "Image & Media",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>",
-      "description": "Design custom Happy New Year greeting cards with editable year, personal wishes, and festive themes in HD PNG \u2014 zero watermark.",
+      "description": "Design custom Happy New Year greeting cards with editable year, personal wishes, and festive themes in HD PNG — zero watermark.",
       "features": [
         "Editable year for lifetime evergreen use",
         "3 festive themes: Midnight Gold, Emerald, Ivory Rose Gold",
@@ -7545,14 +7545,14 @@
       "name": "PDF Metadata Remover & Privacy Sanitizer",
       "category": "Privacy & PDF",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/><path d=\"m11.5 17.5-2-2 1-1 1 1 3-3\"/></svg>",
-      "description": "Strip PDF author names, XMP metadata, hidden scripts, links, comments and document IDs locally \u2014 zero upload, no signup.",
+      "description": "Strip PDF author names, XMP metadata, hidden scripts, links, comments and document IDs locally — zero upload, no signup.",
       "features": [
         "Detects author, title, creator, dates and XMP metadata",
         "Removes embedded JavaScript, external links, comments and forms",
         "Replaces the document fingerprint ID with a fresh random one",
         "Batch sanitize up to 10 PDFs with live 0-100% progress",
         "Before/after risk report plus downloadable .txt log",
-        "100% client-side \u2014 no upload, no signup, no watermark"
+        "100% client-side — no upload, no signup, no watermark"
       ],
       "searchVolume": "45K/mo",
       "status": "live",
@@ -7567,7 +7567,7 @@
       "name": "Classroom Seating Chart Maker",
       "category": "Teachers & Classroom",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"7\" height=\"6\" rx=\"1\"/><rect x=\"14\" y=\"4\" width=\"7\" height=\"6\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"6\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"6\" rx=\"1\"/><path d=\"M8 7h2M8 17h2\"/></svg>",
-      "description": "Build a classroom seating chart with rows, groups, or U-shape layouts. Add students, drag to assign, randomize fairly, and print or export as PNG \u2014 100% private.",
+      "description": "Build a classroom seating chart with rows, groups, or U-shape layouts. Add students, drag to assign, randomize fairly, and print or export as PNG — 100% private.",
       "features": [
         "Rows, group tables, and U-shape classroom layouts",
         "Drag-and-drop seat assignment with block/unblock seats",
@@ -7588,7 +7588,7 @@
       "name": "ATS Resume Score Checker",
       "category": "Resume & Career",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/><path d=\"M9 12h4M9 16h2\"/><path d=\"M18 14s1.5 2 4 2 4-2 4-2\"/><circle cx=\"18\" cy=\"8\" r=\"1\"/></svg>",
-      "description": "Paste your resume and a job description to get an instant ATS match score, missing keywords, section checks and ATS-friendly tips \u2014 100% local, no upload, no signup.",
+      "description": "Paste your resume and a job description to get an instant ATS match score, missing keywords, section checks and ATS-friendly tips — 100% local, no upload, no signup.",
       "features": [
         "Paste resume text and job description to compare keyword overlap",
         "Instant ATS match score with a simple 0-100 percent gauge",
@@ -7596,7 +7596,7 @@
         "Resume section completeness check (contact, summary, experience, education, skills)",
         "Word count, action-verb hints and ATS formatting warnings",
         "One-click copy or download of the score report",
-        "100% client-side \u2014 your resume never leaves your device"
+        "100% client-side — your resume never leaves your device"
       ],
       "searchVolume": "45K/mo",
       "status": "live",
@@ -7611,13 +7611,13 @@
       "name": "Resignation Letter Generator & Last Working Day Calculator",
       "category": "Jobs & Interview",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/><path d='M14 2v6h6'/><path d='M16 13H8'/><path d='M16 17H8'/><path d='M10 9H8'/></svg>",
-      "description": "Generate a professional resignation letter and calculate your last working day from your notice period. Copy, download, or print/save as PDF \u2014 100% client-side, no sign-up.",
+      "description": "Generate a professional resignation letter and calculate your last working day from your notice period. Copy, download, or print/save as PDF — 100% client-side, no sign-up.",
       "features": [
         "Professional resignation letter templates (professional, formal, friendly, short) with your details filled in.",
-        "Last working day calculator: calendar or working-day notice (Mon\u2013Fri) with manual override.",
-        "Country-aware notice defaults (US, UK, India, UAE, Canada, Australia and more) \u2014 fully editable.",
+        "Last working day calculator: calendar or working-day notice (Mon–Fri) with manual override.",
+        "Country-aware notice defaults (US, UK, India, UAE, Canada, Australia and more) — fully editable.",
         "Optional reason, gratitude, and handover paragraph toggles for the right tone.",
-        "Copy to clipboard, download as .txt, or print/save as PDF \u2014 with live progress indicator.",
+        "Copy to clipboard, download as .txt, or print/save as PDF — with live progress indicator.",
         "100% private: runs in your browser, no upload, no sign-up, no ads."
       ],
       "status": "live",
@@ -7632,13 +7632,13 @@
       "name": "Startup Equity Dilution & Valuation Calculator",
       "category": "Business & Startup",
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 3v18h18'/><path d='M7 16l4-5 3 3 5-7'/><path d='M16 7h3v3'/></svg>",
-      "description": "Model SAFE conversions and priced rounds, see founder dilution and a full cap table \u2014 free, private and 100% in your browser.",
+      "description": "Model SAFE conversions and priced rounds, see founder dilution and a full cap table — free, private and 100% in your browser.",
       "features": [
         "Multi-round cap table simulator with founders, option pool and new investors.",
         "SAFE / convertible note conversion at the lower of valuation cap price or discounted price.",
         "Pre-money, post-money, price per share and per-round investor stake, calculated live.",
         "Dilution report for every starting holder plus a final fully diluted cap table.",
-        "15 global currencies, CSV export, copy summary and a sample scenario \u2014 no sign-up.",
+        "15 global currencies, CSV export, copy summary and a sample scenario — no sign-up.",
         "100% client-side: nothing is uploaded, stored on a server, or shared."
       ],
       "searchVolume": "~24K/mo",
@@ -7750,6 +7750,27 @@
         "100% client-side, runs entirely in your browser"
       ],
       "searchVolume": "~60K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-18",
+      "createdAt": "2026-12-18",
+      "rankDate": "2026-12-18",
+      "needsFix": false
+    },
+    {
+      "id": 353,
+      "slug": "instagram-reels-safe-zone-checker",
+      "name": "Instagram Reels Safe Zone & Cover Checker",
+      "category": "Instagram & Reels Tools",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"3\"/><rect x=\"7\" y=\"5\" width=\"10\" height=\"12\" rx=\"1\" stroke-dasharray=\"2 2\"/></svg>",
+      "description": "Preview Instagram Reels safe zones, UI overlays, and 4:5 profile grid crops locally in your browser.",
+      "features": [
+        "9:16 Reels UI safe-zone overlay (top bar, right buttons, bottom captions)",
+        "4:5 Profile Grid crop preview",
+        "Supports both images and videos locally",
+        "Adjustable danger-zone opacity and rule-of-thirds grid",
+        "Export annotated safe-zone PNG or clean 1080x1350 4:5 cover"
+      ],
+      "searchVolume": "~22K/mo",
       "status": "live",
       "updatedAt": "2026-12-18",
       "createdAt": "2026-12-18",

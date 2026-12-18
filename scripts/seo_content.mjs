@@ -9183,6 +9183,31 @@ export const TOOL_CONTENT = {
       { q: "Does this work offline?", a: "Yes. Once the page loads, everything runs in your browser so it works offline too." }
     ]
   },
+  "instagram-reels-safe-zone-checker": {
+    tagline: "Check Instagram Reels UI safe zones and 4:5 profile grid crops before you post.",
+    intro: "Nothing ruins a great Reel faster than realizing your hook text sits right behind the Like button or gets sliced off on your profile grid. You spend an hour editing, hit publish, and watch your title disappear under the caption bar.\n\nI built this Reels Safe Zone Checker so you can test any 9:16 image or video frame in seconds—right in your browser, with zero uploads. Toggle the top header, right-side action icons, bottom caption area, and the 4:5 profile grid crop to see exactly what your viewers see.",
+    features: [
+      "Accurate 9:16 (1080×1920) Instagram Reels UI overlay",
+      "4:5 profile grid crop box so your cover text never gets cut off",
+      "Works with both images and video files locally in your browser",
+      "Adjustable danger-zone opacity and rule-of-thirds composition grid",
+      "One-click export for an annotated safe-zone PNG or a clean 1080×1350 cover"
+    ],
+    steps: [
+      "Click Upload Image / Video (9:16) or load the sample template.",
+      "Choose Combined Reels + Profile Grid Safe Zone mode.",
+      "Toggle the Top Bar, Right Action Bar, and Bottom Caption overlays.",
+      "Adjust the danger-zone opacity slider to inspect your text placement.",
+      "Download the annotated Safe-Zone PNG for your editor, or export a clean 4:5 cover."
+    ],
+    faqs: [
+      { q: "What is the safe zone for Instagram Reels in 2026?", a: "Keep your key text and faces inside the center area: avoid the top 11% (header), the right 16% (like/comment/share icons), and the bottom 22% (username, caption, and audio bar)." },
+      { q: "Why does my Reels cover look cropped on my Instagram profile?", a: "Instagram Reels play in 9:16 (1080×1920), but your profile grid displays a centered 4:5 (1080×1350) crop. Any text near the top or bottom edge will be hidden on your grid." },
+      { q: "Are my videos or images uploaded to a server?", a: "No. Everything runs 100% locally in your browser using HTML5 Canvas. Your unreleased drafts never leave your device." },
+      { q: "Can I export a clean 4:5 cover image?", a: "Yes. Click Export Clean 4:5 Cover to download a crisp 1080×1350 PNG cropped to the exact center of your 9:16 frame." },
+      { q: "Is this tool free and does it add a watermark?", a: "It is 100% free, requires no sign-up, and never adds watermarks to your exports." }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

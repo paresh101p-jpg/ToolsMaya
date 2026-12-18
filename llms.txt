@@ -362,6 +362,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Instagram Hashtag Generator](https://toolsmaya.com/?tool=instagram-hashtag-generator): Generate relevant Instagram hashtags based on post topic or keyword. 100% client-side, no API key needed, runs entirely in your browser.
 - [YouTube Chapter & Timestamp Generator](https://toolsmaya.com/?tool=youtube-chapter-timestamp-generator): Generate YouTube video chapters and timestamps for long-form videos. Enter time intervals and chapter titles, preview them live, and export in YouTube description format (MM:SS Chapter Title). 100% local, no uploads, no sign-up.
 - [Instagram Reels Caption & Hashtag Generator](https://toolsmaya.com/?tool=instagram-reels-caption-generator): Write scroll-stopping Instagram Reels captions with hooks, emojis, CTAs, and hashtags — 100% client-side, private, no API key or sign-up needed.
+- [Instagram Reels Safe Zone & Cover Checker](https://toolsmaya.com/?tool=instagram-reels-safe-zone-checker): Preview Instagram Reels safe zones, UI overlays, and 4:5 profile grid crops locally in your browser.
 
 ## Guides
 
@@ -369,6 +370,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Discount Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/discount-calculator): Guide: Calculate sale price and savings with percent or flat discounts, tax (before/after), tiered offers, reverse original-price, and deal comparison.
 - [Image to PDF Converter: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/image-to-pdf): Guide: Turn JPG, PNG and WebP images into one clean PDF with page size, margins, rotation and multi-image layouts. Free, private, no watermark and no upload.
 - [Instagram Reels Caption & Hashtag Generator Guide | Tools](https://toolsmaya.com/blog/instagram-reels-caption-generator): Guide: Write scroll-stopping Instagram Reels captions with hooks, emojis, CTAs, and hashtags — 100% client-side, private, no API key or sign-up needed.
+- [Instagram Reels Safe Zone & Cover Checker Guide | Tools Maya](https://toolsmaya.com/blog/instagram-reels-safe-zone-checker): Guide: Preview Instagram Reels safe zones, UI overlays, and 4:5 profile grid crops locally in your browser. Free, private and instant. No sign-up, no uploads.
 - [JSON-LD Schema Markup Generator & Rich Snippet Preview](https://toolsmaya.com/blog/schema-markup-generator): Guide: Generate valid JSON-LD Schema.org structured data for Article, FAQPage, Product, LocalBusiness, Event, Organization, SoftwareApplication.
 - [Resignation Letter Generator & Last Working Day Calculator](https://toolsmaya.com/blog/resignation-letter-generator): Guide: Generate a professional resignation letter and calculate your last working day from your notice period. Copy, download, or print/save as PDF — 100%.
 - [Startup Equity Dilution & Valuation Calculator Guide](https://toolsmaya.com/blog/startup-equity-dilution-calculator): Guide: Model SAFE conversions and priced rounds, see founder dilution and a full cap table — free, private and 100% in your browser. Free, private.
