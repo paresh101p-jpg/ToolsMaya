@@ -2155,43 +2155,96 @@ export const TOOL_CONTENT = {
     ],
   },
   'image-to-pdf': {
-    tagline: "Image to PDF Converter (JPG & PNG) — free, private, and instant browser tool by Tools Maya.",
+    tagline: "Turn photos and scans into a clean PDF in seconds — free, private, and right in your browser.",
     intro: [
-      "Image to PDF Converter (JPG & PNG) works directly on your files in the browser using canvas and File APIs. Pick a file, see a live preview, adjust the settings, and download the result — with no upload bar and no account.",
-      "Your photos never leave the device. Everything is processed locally, so sensitive images stay private and you do not have to trust a stranger"
+      "Need to send a few photos as one PDF? Drop your JPG, PNG, or WebP images in, put them in the right order, and download a single, neat PDF. No account, no watermark, and no waiting for an upload to finish.",
+      "Everything happens on your device. That matters when the files are ID scans, receipts, homework pages, or family photos. You can rotate sideways shots, crop the edges, switch on a scan-style grayscale filter, add page numbers, and even aim for a target file size before you save."
     ],
     features: [
-
+      "Add unlimited images and reorder pages by dragging them into place.",
+      "Rotate, flip, center-crop, and apply filters (grayscale, contrast, brighten, sepia) before export.",
+      "Choose A4, US Letter, Legal, square, or fit-to-image pages with auto/portrait/landscape orientation.",
+      "Place 1, 2, or 4 images per page, set margins and background color, and add optional page numbers.",
+      "Control file size with JPEG quality, max resolution, or a target size like “under 1 MB”.",
+      "100% local processing — your images never leave your browser."
     ],
     steps: [
-      "Open Image to PDF Converter (JPG & PNG) and choose one image or a batch, depending on the tool.",
-      "Pick the output format and quality that match where the image will be published.",
-      "Check the preview at 100% to verify edges, text, and detail.",
-      "Download the result under a clear new name.",
-      "Repeat for the rest of your files with the same settings."
+      "Drop your images in or tap to choose them (JPG, PNG, WebP, BMP, GIF).",
+      "Drag pages into the right order, then rotate/flip/crop or pick a filter if you need it.",
+      "Pick a page size, layout, margins, background, and optional page numbers.",
+      "Set quality or a target file size, then hit “Download PDF” and watch the progress reach 100%.",
+      "Open the PDF to double-check the order — then share it."
     ],
     faqs: [
-
+      ["Is the Image to PDF converter free?", "Yes. It’s free with no sign-up, no watermark, and no daily limit."],
+      ["Are my images uploaded to a server?", "No. The PDF is built locally in your browser. Your photos never leave your device."],
+      ["Can I reorder pages before making the PDF?", "Yes. Drag and drop image rows to rearrange them, or use the up/down buttons."],
+      ["Can I make the PDF smaller for email or WhatsApp?", "Yes. Pick a lower quality, a smaller max resolution, or choose a target size like “Under 1 MB”."],
+      ["Can I add page numbers?", "Yes. Turn on page numbers to stamp 1, 2, 3 (or 1 / N) at the top or bottom of each page."],
+      ["Does it work on my phone?", "Yes. It’s mobile-friendly, so you can turn phone photos into a PDF right from your browser."],
+      ["Can I edit the images before converting?", "You can rotate, flip, center-crop to common ratios, and apply filters like grayscale for a clean scan look."]
+    ]
+  },
+  'resignation-letter-generator': {
+    tagline: "Write a clear resignation letter and know your last working day — in minutes.",
+    intro: [
+      "Quitting a job is stressful enough. The letter shouldn’t be. This Resignation Letter Generator helps you put together a polite, professional resignation letter with the right details: your role, notice period, and last working day.",
+      "Pick a tone (professional, formal, friendly, or short), add an optional reason, and choose whether to include gratitude or a handover offer. The built-in last working day calculator handles calendar days or working days (Mon–Fri), so you’re not counting dates on your fingers. Everything stays on your device — nothing is uploaded."
+    ],
+    features: [
+      "Ready-to-use resignation letter templates with professional, formal, friendly, and short tones.",
+      "Last working day calculator with calendar or working-day (Mon–Fri) notice and manual override.",
+      "Country-aware notice defaults for US, UK, India, UAE, Canada, Australia, and more (fully editable).",
+      "Optional reason, gratitude, and handover paragraphs so the letter fits your situation.",
+      "Copy, download as .txt, or print/save as PDF with a simple progress indicator.",
+      "Private by design — runs 100% in your browser with no sign-up and no ads."
+    ],
+    steps: [
+      "Enter your name, job title, company, and manager/HR name (add contact details if you want them in the letter).",
+      "Choose your country/notice preset, set the resignation date and notice period, and confirm the calculated last working day.",
+      "Pick a tone and decide whether to include a short reason, a thank-you line, and a handover offer.",
+      "Click “Update letter preview” to generate your letter.",
+      "Copy it, download it as a .txt file, or use Print / Save as PDF to keep a clean copy."
+    ],
+    faqs: [
+      ["Is this resignation letter generator free?", "Yes. It’s free to use with no sign-up, no ads, and no watermark."],
+      ["Is my resignation letter private?", "Yes. Your details stay in your browser. Nothing is uploaded or stored on a server."],
+      ["How is the last working day calculated?", "You pick a start date and notice period. The tool can count calendar days or working days (Mon–Fri). You can also set the last day manually."],
+      ["Can I choose the tone of the letter?", "Yes. You can choose professional, formal, friendly, or a short & simple version."],
+      ["Can I download or print the letter?", "Yes. You can copy it, download a .txt file, or use Print / Save as PDF from your browser."],
+      ["Does it include country-specific notice periods?", "It offers common notice defaults for countries like the US, UK, India, UAE, Canada, and Australia. You should always confirm your contract and local rules."],
+      ["Is this legal advice?", "No. It’s a general template to help you write clearly. For legal or contract questions, check your employer policy or a local professional."]
     ]
   },
   'discount-calculator': {
-    tagline: "Discount Calculator — free, private, and instant browser tool by Tools Maya.",
+    tagline: "Figure out the real sale price — discounts, tax, and all — in a few seconds.",
     intro: [
-      "Discount Calculator is a focused, no-nonsense utility for a task that should not need an app install or an account. Enter your values, read the answer, and copy it where you need it — all on your device.",
-      "Everything is calculated locally in your browser, so you can try as many variations as you like without worrying about privacy. No values are uploaded or stored anywhere."
+      "A “30% off” tag sounds simple until tax shows up, or the store offers tiered deals like “10% off $50, 20% off $100”. This Discount Calculator tells you what you’ll actually pay, how much you save, and which deal wins.",
+      "Use it for quick percent-off math, flat-amount coupons, reverse price checks (what was the original price?), and side-by-side deal comparisons. Pick your currency, type the numbers, and the answer updates instantly. Nothing is sent anywhere — it all runs in your browser."
     ],
     features: [
-
+      "Percent or flat discounts with quantity support and a clear savings breakdown.",
+      "Sales tax/VAT option — apply tax before or after the discount to match real receipts.",
+      "Tiered discounts: enter spending thresholds and let the calculator pick the best tier automatically.",
+      "Reverse calculator: enter the final price and discount to find the original price.",
+      "Compare up to 3 deals side by side to see the lowest final price and biggest savings.",
+      "Works with global currencies (USD, EUR, GBP, INR, JPY, AED, and more). 100% client-side, no ads."
     ],
     steps: [
-      "Open Discount Calculator; there is nothing to install and no sign-up.",
-      "Type the numbers, dates, or text from your own case.",
-      "Adjust units, precision, or mode until the output matches what you need.",
-      "Read the result and the explanation so you can double-check it.",
-      "Copy or save the result for later use."
+      "Pick your currency and choose a mode: Standard, Tiered discount, Find original price, or Compare deals.",
+      "Enter the price and the discount (percent or flat amount). Add tax if you need it.",
+      "For tiered offers, add the minimum-spend thresholds and discount for each tier.",
+      "Read the result — you’ll see the discount, tax, total savings, and the final price you pay.",
+      "Copy the result or tweak the numbers to test another deal."
     ],
     faqs: [
-
+      ["Is this discount calculator free?", "Yes. It’s free, with no sign-up and no ads."],
+      ["Can I calculate sales tax with the discount?", "Yes. You can apply tax after the discount (most common) or before the discount, or turn tax off."],
+      ["How do tiered discounts work?", "Add tiers like 10% off over $50 and 20% off over $100. The calculator checks your subtotal and applies the best matching tier automatically."],
+      ["Can I find the original price from a sale price?", "Yes. Use the “Find original price” tab, enter the final price and the discount, and it calculates the original price for you."],
+      ["Can I compare two or three deals?", "Yes. The Compare tab lets you enter up to 3 deals and highlights the one with the lowest final price."],
+      ["Does it support my currency?", "It supports major currencies like USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, BRL, MXN, ZAR and more."],
+      ["Is my data private?", "Yes. All calculations run in your browser. Nothing is uploaded or saved to a server."]
     ]
   },
   'text-to-speech': {

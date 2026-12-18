@@ -1,34 +1,7 @@
 {
-  "tools": [
-    {
-      "slug": "image-to-pdf",
-      "name": "Image to PDF Converter (JPG & PNG)",
-      "category": "Image & Media",
-      "updatedAt": "2026-12-05",
-      "missingFeatures": [
-        "Page reordering via drag-and-drop: visual grid or list interface to easily drag and drop pages into a new sequence.",
-        "Built-in image editor: basic crop, flip, and filter tools before converting to PDF.",
-        "Password protection: encrypt and set open-passwords for generated PDFs directly in the browser.",
-        "Page number insertion: option to automatically stamp page numbers in the header or footer of the PDF.",
-        "Compression target size: specify a target maximum file size (e.g., under 1MB) for the output PDF."
-      ],
-      "discoveredAt": "2026-12-17T21:11:36.670Z"
-    },
-    {
-      "slug": "discount-calculator",
-      "name": "Discount Calculator",
-      "category": "General Utilities",
-      "updatedAt": "2026-12-05",
-      "missingFeatures": [
-        "Tax Inclusive/Exclusive Calculation: Ability to add sales tax or VAT before or after the discount is applied.",
-        "Tiered Discount Support: Calculate progressive discounts based on spending thresholds (e.g., 10% off over $50, 20% off over $100).",
-        "Original Price Reverse Calculator: Calculate the pre-discount original price given the final sale price and the discount rate.",
-        "Price Comparison / Savings Share: Compare multiple items to see which one offers the best value per unit after discounting."
-      ],
-      "discoveredAt": "2026-12-18T00:30:43.533Z"
-    }
-  ],
+  "tools": [],
   "checkedToday": {
-    "discount-calculator": "2026-12-18"
+    "discount-calculator": "2026-12-18",
+    "image-to-pdf": "2026-12-18"
   }
 }

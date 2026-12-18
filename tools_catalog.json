@@ -1241,13 +1241,13 @@
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='8.5' cy='8.5' r='1.5'/><path d='M21 15l-5-5L5 21'/><path d='M14 3h7v7'/></svg>",
       "description": "Turn JPG, PNG and WebP images into one clean PDF with page size, margins, rotation and multi-image layouts. Free, private, no watermark and no upload.",
       "status": "live",
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-18",
       "features": [
-        "Unlimited images: batch-add photos, scans or screenshots and reorder them before export.",
+        "Unlimited images: batch-add photos, scans or screenshots, then drag-and-drop to reorder pages before export.",
+        "Built-in image controls: rotate, flip, crop (center presets), and filters like grayscale/scan, contrast, brighten, or sepia before converting.",
         "Page control: A4, US Letter, Legal, square or fit-to-image pages with portrait, landscape or auto orientation.",
-        "Layouts: place one, two or four images per page with adjustable margins and background colour.",
-        "Rotate and remove: fix sideways phone photos and drop any file before building the PDF.",
-        "Smaller files: choose JPEG quality and a maximum resolution to keep the PDF light.",
+        "Layouts & page numbers: place one, two or four images per page, adjust margins/background, and optionally stamp page numbers.",
+        "Smaller files: choose JPEG quality, max resolution, or a target PDF size (e.g. under 1 MB) for email/WhatsApp.",
         "No watermark, no sign-up: every page is generated on your device and downloads instantly.",
         "Private by design: images never leave the browser, so IDs and family photos stay private."
       ]
@@ -1257,14 +1257,16 @@
       "slug": "discount-calculator",
       "name": "Discount Calculator",
       "category": "General Utilities",
-      "description": "Calculate sale price and savings from original price, discount percent or flat amount — for single or multiple items — 100% client-side, no ads, no sign-up.",
+      "description": "Calculate sale price and savings with percent or flat discounts, tax (before/after), tiered offers, reverse original-price, and deal comparison — 100% client-side.",
       "status": "live",
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-18",
       "features": [
-        "Discount by percentage or flat amount.",
-        "Multiple items with per-item and total breakdown.",
-        "Shows discount amount, final sale price and total savings percentage.",
-        "Instant client-side calculation, mobile-first UI, zero ads, zero sign-up."
+        "Discount by percentage or flat amount, with quantity support.",
+        "Tax/VAT option: apply tax before or after the discount to match real receipts.",
+        "Tiered discounts: set spending thresholds (e.g. 10% off over $50, 20% off over $100) and auto-apply the best tier.",
+        "Reverse calculator: find the original price from the final sale price and discount.",
+        "Compare deals: see which offer gives the lowest final price and biggest savings.",
+        "Global currencies (USD, EUR, GBP, INR, JPY, AED and more), instant client-side, no ads, no sign-up."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>"
     },
@@ -7600,6 +7602,27 @@
       "updatedAt": "2026-12-17",
       "createdAt": "2026-12-17",
       "rankDate": "2026-12-17",
+      "needsFix": false
+    },
+    {
+      "id": 346,
+      "slug": "resignation-letter-generator",
+      "name": "Resignation Letter Generator & Last Working Day Calculator",
+      "category": "Jobs & Interview",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/><path d='M14 2v6h6'/><path d='M16 13H8'/><path d='M16 17H8'/><path d='M10 9H8'/></svg>",
+      "description": "Generate a professional resignation letter and calculate your last working day from your notice period. Copy, download, or print/save as PDF — 100% client-side, no sign-up.",
+      "features": [
+        "Professional resignation letter templates (professional, formal, friendly, short) with your details filled in.",
+        "Last working day calculator: calendar or working-day notice (Mon–Fri) with manual override.",
+        "Country-aware notice defaults (US, UK, India, UAE, Canada, Australia and more) — fully editable.",
+        "Optional reason, gratitude, and handover paragraph toggles for the right tone.",
+        "Copy to clipboard, download as .txt, or print/save as PDF — with live progress indicator.",
+        "100% private: runs in your browser, no upload, no sign-up, no ads."
+      ],
+      "status": "live",
+      "updatedAt": "2026-12-18",
+      "createdAt": "2026-12-18",
+      "rankDate": "2026-12-18",
       "needsFix": false
     }
   ]

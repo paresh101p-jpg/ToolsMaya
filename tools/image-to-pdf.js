@@ -31,8 +31,45 @@ function fmtBytes(bytes) {
   return `${(kb / 1024).toFixed(2)} MB`;
 }
 
+function filterCss(filter) {
+  switch (filter) {
+    case 'grayscale': return 'grayscale(100%) contrast(1.05)';
+    case 'contrast': return 'contrast(1.25) saturate(1.05)';
+    case 'bright': return 'brightness(1.08) contrast(1.05)';
+    case 'sepia': return 'sepia(0.55) contrast(1.02)';
+    default: return 'none';
+  }
+}
+
+function getCropRect(item) {
+  const ratio = item.cropRatio && item.cropRatio !== 'none' ? Number(item.cropRatio) : 0;
+  const sw = item.img ? (item.img.naturalWidth || item.img.width) : item.w;
+  const sh = item.img ? (item.img.naturalHeight || item.img.height) : item.h;
+  if (!ratio || !Number.isFinite(ratio) || ratio <= 0) return { sx:0, sy:0, sw, sh };
+  // crop relative to the image's original orientation (before rotate)
+  let cw = sw, ch = Math.round(sw / ratio);
+  if (ch > sh) { ch = sh; cw = Math.round(sh * ratio); }
+  const sx = Math.round((sw - cw) / 2);
+  const sy = Math.round((sh - ch) / 2);
+  return { sx, sy, sw: cw, sh: ch };
+}
+
 function effDims(item) {
-  return item.rotate % 180 ? { w: item.h, h: item.w } : { w: item.w, h: item.h };
+  const r = getCropRect(item);
+  const w = r.sw, h = r.sh;
+  return item.rotate % 180 ? { w: h, h: w } : { w, h };
+}
+
+function drawTransformed(ctx, img, item, drawW, drawH) {
+  const crop = getCropRect(item);
+  ctx.save();
+  ctx.rotate((item.rotate * Math.PI) / 180);
+  const sx = item.flipH ? -1 : 1;
+  const sy = item.flipV ? -1 : 1;
+  ctx.scale(sx, sy);
+  ctx.filter = filterCss(item.filter || 'none');
+  ctx.drawImage(img, crop.sx, crop.sy, crop.sw, crop.sh, -drawW / 2, -drawH / 2, drawW, drawH);
+  ctx.restore();
 }
 
 function escHtml(value) {
@@ -108,7 +145,7 @@ function buildPages(items, settings) {
   return pages;
 }
 
-function paintPage(canvas, page, scale) {
+function paintPage(canvas, page, scale, pageNum, totalPages, pageNumOpt) {
   canvas.width = Math.max(1, Math.round(page.w * scale));
   canvas.height = Math.max(1, Math.round(page.h * scale));
   const ctx = canvas.getContext('2d');
@@ -117,16 +154,26 @@ function paintPage(canvas, page, scale) {
   page.placements.forEach((pl) => {
     const item = pl.item;
     if (!item.img) return;
-    const rotate = (item.rotate * Math.PI) / 180;
     const swapped = item.rotate % 180 !== 0;
     const drawW = (swapped ? pl.h : pl.w) * scale;
     const drawH = (swapped ? pl.w : pl.h) * scale;
     ctx.save();
     ctx.translate((pl.x + pl.w / 2) * scale, (pl.top + pl.h / 2) * scale);
-    ctx.rotate(rotate);
-    ctx.drawImage(item.img, -drawW / 2, -drawH / 2, drawW, drawH);
+    drawTransformed(ctx, item.img, item, drawW, drawH);
     ctx.restore();
   });
+  if (pageNumOpt && pageNumOpt.enabled) {
+    const text = pageNumOpt.format === 'n-of-total' ? `${pageNum} / ${totalPages}` : `${pageNum}`;
+    const fontSize = Math.max(9, 10 * scale);
+    ctx.save();
+    ctx.fillStyle = pageNumOpt.color || '#64748b';
+    ctx.font = `${fontSize}px -apple-system, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = pageNumOpt.position === 'top' ? 'top' : 'bottom';
+    const y = pageNumOpt.position === 'top' ? (10 * scale) : (canvas.height - 10 * scale);
+    ctx.fillText(text, canvas.width / 2, y);
+    ctx.restore();
+  }
 }
 
 function prepareImage(item, maxSide, quality) {
@@ -146,11 +193,10 @@ function prepareImage(item, maxSide, quality) {
       ctx.fillRect(0, 0, cw, ch);
       ctx.save();
       ctx.translate(cw / 2, ch / 2);
-      ctx.rotate((item.rotate * Math.PI) / 180);
       const swapped = item.rotate % 180 !== 0;
       const drawW = swapped ? ch : cw;
       const drawH = swapped ? cw : ch;
-      ctx.drawImage(item.img, -drawW / 2, -drawH / 2, drawW, drawH);
+      drawTransformed(ctx, item.img, item, drawW, drawH);
       ctx.restore();
 
       const dataUrl = canvas.toDataURL('image/jpeg', quality);
@@ -319,6 +365,47 @@ export function mount(container) {
             <input id="itp-bg" type="color" value="#ffffff" title="Custom background" style="width:36px;height:30px;border:1px solid var(--border-outer);border-radius:6px;background:var(--bg);padding:2px;" />
           </div>
 
+          <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));padding:10px;border:1px dashed var(--border-outer);border-radius:10px;">
+            <label style="font-size:0.82rem;">Page numbers
+              <select id="itp-pagenum" style="${inputStyle}">
+                <option value="off" selected>Off</option>
+                <option value="bottom-n">Bottom — 1, 2, 3</option>
+                <option value="bottom-n-of-total">Bottom — 1 / N</option>
+                <option value="top-n">Top — 1, 2, 3</option>
+              </select>
+            </label>
+            <label style="font-size:0.82rem;">Target max file size
+              <select id="itp-target" style="${inputStyle}">
+                <option value="0" selected>No target (use quality setting)</option>
+                <option value="0.5">Under 0.5 MB</option>
+                <option value="1">Under 1 MB</option>
+                <option value="2">Under 2 MB</option>
+                <option value="5">Under 5 MB</option>
+                <option value="10">Under 10 MB</option>
+              </select>
+            </label>
+            <label style="font-size:0.82rem;">Image filter (applied to all)
+              <select id="itp-filter" style="${inputStyle}">
+                <option value="none" selected>Original</option>
+                <option value="grayscale">Grayscale (scan look)</option>
+                <option value="contrast">High contrast</option>
+                <option value="bright">Brighten</option>
+                <option value="sepia">Sepia</option>
+              </select>
+            </label>
+            <label style="font-size:0.82rem;">Auto-crop (center)
+              <select id="itp-crop" style="${inputStyle}">
+                <option value="none" selected>No crop</option>
+                <option value="1">Square (1:1)</option>
+                <option value="1.3333">Landscape (4:3)</option>
+                <option value="0.75">Portrait (3:4)</option>
+                <option value="1.7778">Wide (16:9)</option>
+                <option value="0.5625">Tall (9:16)</option>
+              </select>
+            </label>
+          </div>
+          <p style="margin:0;font-size:0.74rem;color:var(--muted);">Tip: drag image rows to reorder. Use ⇋/⇅ to flip. Use the target size option to auto-shrink quality for email/WhatsApp limits.</p>
+
           <label style="font-size:0.82rem;">File name
             <input id="itp-name" type="text" value="toolsmaya-images" maxlength="60" style="${inputStyle}" />
           </label>
@@ -353,7 +440,10 @@ export function mount(container) {
     margin: 24,
     bg: '#ffffff',
     quality: 0.82,
-    maxSide: 2400
+    maxSide: 2400,
+    pageNum: 'off',
+    targetMb: 0,
+    filter: 'none'
   };
   let previewTimer = null;
   let busy = false;
@@ -366,8 +456,14 @@ export function mount(container) {
       margin: Number(q('#itp-margin').value),
       bg: q('#itp-bg').value,
       quality: Number(q('#itp-quality').value) / 100,
-      maxSide: Number(q('#itp-resize').value)
+      maxSide: Number(q('#itp-resize').value),
+      pageNum: q('#itp-pagenum') ? q('#itp-pagenum').value : 'off',
+      targetMb: q('#itp-target') ? Number(q('#itp-target').value) : 0,
+      filter: q('#itp-filter') ? q('#itp-filter').value : 'none',
+      crop: q('#itp-crop') ? q('#itp-crop').value : 'none'
     };
+    // apply global filter/crop to items for preview/build
+    items.forEach(it => { it.filter = settings.filter; it.cropRatio = settings.crop; });
   }
 
   function syncLayoutAvailability() {
@@ -384,6 +480,7 @@ export function mount(container) {
     return buildPages(items, settings);
   }
 
+  let dragId = null;
   function renderList() {
     const wrap = q('#itp-list');
     wrap.innerHTML = '';
@@ -394,7 +491,23 @@ export function mount(container) {
     items.forEach((item, index) => {
       const row = document.createElement('div');
       row.style.cssText =
-        'display:flex;gap:8px;align-items:center;padding:6px;border:1px solid var(--border-outer);border-radius:9px;min-width:0;background:var(--bg);';
+        'display:flex;gap:8px;align-items:center;padding:6px;border:1px solid var(--border-outer);border-radius:9px;min-width:0;background:var(--bg);cursor:grab;';
+      row.draggable = true;
+      row.dataset.id = item.id;
+      row.addEventListener('dragstart', (e) => { dragId = item.id; row.style.opacity = '0.4'; e.dataTransfer.effectAllowed = 'move'; });
+      row.addEventListener('dragend', () => { dragId = null; row.style.opacity = '1'; });
+      row.addEventListener('dragover', (e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; row.style.borderColor = 'var(--primary)'; });
+      row.addEventListener('dragleave', () => { row.style.borderColor = 'var(--border-outer)'; });
+      row.addEventListener('drop', (e) => {
+        e.preventDefault(); row.style.borderColor = 'var(--border-outer)';
+        if (!dragId || dragId === item.id) return;
+        const from = items.findIndex(it => it.id === dragId);
+        const to = items.findIndex(it => it.id === item.id);
+        if (from < 0 || to < 0) return;
+        const [moved] = items.splice(from, 1);
+        items.splice(to, 0, moved);
+        refresh();
+      });
       const thumb = document.createElement('img');
       thumb.src = item.url;
       thumb.alt = '';
@@ -446,6 +559,12 @@ export function mount(container) {
         })
       );
       actions.appendChild(
+        mk('⇋', 'Flip horizontal', () => { item.flipH = !item.flipH; refresh(); })
+      );
+      actions.appendChild(
+        mk('⇅', 'Flip vertical', () => { item.flipV = !item.flipV; refresh(); })
+      );
+      actions.appendChild(
         mk('✕', 'Remove', () => {
           items = items.filter((it) => it.id !== item.id);
           refresh();
@@ -457,6 +576,12 @@ export function mount(container) {
       row.appendChild(actions);
       wrap.appendChild(row);
     });
+  }
+
+  function pageNumOpt() {
+    const v = settings.pageNum || 'off';
+    if (v === 'off') return { enabled: false };
+    return { enabled: true, format: v.includes('n-of-total') ? 'n-of-total' : 'n', position: v.startsWith('top') ? 'top' : 'bottom', color: '#64748b' };
   }
 
   function paintPreview() {
@@ -478,7 +603,7 @@ export function mount(container) {
     }
     const scale = 560 / Math.max(pages[0].w, pages[0].h);
     try {
-      paintPage(canvas, pages[0], scale);
+      paintPage(canvas, pages[0], scale, 1, pages.length, pageNumOpt());
     } catch (err) {
       meta.textContent = 'Preview unavailable in this browser — the PDF will still export.';
     }
@@ -512,7 +637,11 @@ export function mount(container) {
             img,
             w: img.naturalWidth || img.width,
             h: img.naturalHeight || img.height,
-            rotate: 0
+            rotate: 0,
+            flipH: false,
+            flipV: false,
+            filter: 'none',
+            crop: 1 // 1 = no crop, else aspect ratio number (w/h) e.g. 1, 1.333, 0.75
           }
         });
       };
@@ -595,11 +724,11 @@ export function mount(container) {
     if (!t || !t.id) return;
     if (t.id === 'itp-margin') q('#itp-margin-val').textContent = `${t.value} pt`;
     if (t.id === 'itp-quality') q('#itp-quality-val').textContent = t.value;
-    if (['itp-size', 'itp-orient', 'itp-layout', 'itp-margin', 'itp-quality', 'itp-resize', 'itp-bg'].includes(t.id)) refresh();
+    if (['itp-size', 'itp-orient', 'itp-layout', 'itp-margin', 'itp-quality', 'itp-resize', 'itp-bg', 'itp-pagenum', 'itp-target', 'itp-filter', 'itp-crop'].includes(t.id)) refresh();
   });
   container.addEventListener('change', (e) => {
     const t = e.target;
-    if (t && ['itp-size', 'itp-orient', 'itp-layout', 'itp-resize'].includes(t.id)) refresh();
+    if (t && ['itp-size', 'itp-orient', 'itp-layout', 'itp-resize', 'itp-pagenum', 'itp-target', 'itp-filter', 'itp-crop'].includes(t.id)) refresh();
   });
 
   container.querySelectorAll('button[data-bg]').forEach((btn) => {
@@ -615,18 +744,86 @@ export function mount(container) {
     const button = q('#itp-download');
     busy = true;
     button.disabled = true;
-    button.textContent = 'Building PDF…';
+    button.textContent = 'Building PDF… 0%';
     status.style.color = 'var(--muted)';
-    status.textContent = `Encoding ${items.length} image${items.length === 1 ? '' : 's'} locally…`;
+    status.textContent = `Preparing ${items.length} image${items.length === 1 ? '' : 's'} locally…`;
     try {
       readSettings();
       const pages = buildPages(items, settings);
-      for (const page of pages) {
-        for (const pl of page.placements) {
-          pl.prepared = await prepareImage(pl.item, settings.maxSide, settings.quality);
+      const totalImages = pages.reduce((n, p) => n + p.placements.length, 0) || 1;
+      const targetBytes = settings.targetMb > 0 ? settings.targetMb * 1024 * 1024 : 0;
+
+      const encodeAll = async (maxSide, quality) => {
+        let done = 0;
+        for (let pi = 0; pi < pages.length; pi++) {
+          const page = pages[pi];
+          for (const pl of page.placements) {
+            pl.prepared = await prepareImage(pl.item, maxSide, quality);
+            done += 1;
+            const pct = Math.round((done / totalImages) * 85); // encoding is 0-85%
+            button.textContent = `Building PDF… ${pct}%`;
+            status.textContent = `Encoding image ${done}/${totalImages} (${pct}%)…`;
+            // yield to UI
+            await new Promise(r => setTimeout(r, 0));
+          }
+        }
+        button.textContent = 'Building PDF… 90%';
+        status.textContent = 'Writing PDF file (90%)…';
+        await new Promise(r => setTimeout(r, 0));
+        // stamp page numbers onto prepared images by re-rendering per-page canvases when page numbers on
+        // (page numbers are drawn in preview; for PDF we embed as part of image? simpler: draw onto a composite per placement)
+        // Simpler approach: if page numbers enabled, re-render each page to a single canvas and use that as one image per page.
+        if (pageNumOpt().enabled) {
+          // rebuild as one-image-per-page using composed canvases
+          const composedPages = [];
+          for (let pi = 0; pi < pages.length; pi++) {
+            const page = pages[pi];
+            // render at target pixel density
+            const baseLong = Math.max(page.w, page.h);
+            let pxScale = 2; // 2x for crisp
+            const maxDim = Math.max(maxSide || 2400, 800);
+            if (baseLong * pxScale > maxDim) pxScale = maxDim / baseLong;
+            const canvas = document.createElement('canvas');
+            paintPage(canvas, page, pxScale, pi + 1, pages.length, pageNumOpt());
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            const binary = atob(dataUrl.split(',')[1]);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+            composedPages.push({
+              w: page.w, h: page.h, bg: page.bg,
+              placements: [{ prepared: { bytes, pxW: canvas.width, pxH: canvas.height }, x:0, top:0, w:page.w, h:page.h }]
+            });
+            const pct = 90 + Math.round(((pi+1)/pages.length) * 8);
+            button.textContent = `Building PDF… ${pct}%`;
+            await new Promise(r => setTimeout(r, 0));
+          }
+          return buildPdf(composedPages);
+        }
+        return buildPdf(pages);
+      };
+
+      let maxSide = settings.maxSide || 2400;
+      let quality = settings.quality || 0.82;
+      let blob = await encodeAll(maxSide, quality);
+
+      // If target size set, iterate down (max 4 extra attempts)
+      if (targetBytes > 0 && blob.size > targetBytes) {
+        for (let attempt = 0; attempt < 4 && blob.size > targetBytes; attempt++) {
+          const ratio = targetBytes / blob.size;
+          // shrink quality and/or resolution
+          if (quality > 0.55) quality = Math.max(0.5, quality - 0.12);
+          if (ratio < 0.7) maxSide = Math.max(1000, Math.round(maxSide * Math.max(0.6, Math.sqrt(ratio))));
+          else maxSide = Math.max(1000, Math.round(maxSide * 0.85));
+          status.textContent = `Optimizing to meet target size (attempt ${attempt+2})…`;
+          button.textContent = `Optimizing… ${90 + attempt*2}%`;
+          blob = await encodeAll(maxSide, quality);
         }
       }
-      const blob = buildPdf(pages);
+
+      button.textContent = 'Building PDF… 100%';
+      status.textContent = 'Finalizing download (100%)…';
+      await new Promise(r => setTimeout(r, 0));
+
       const nameRaw = q('#itp-name').value.trim() || 'toolsmaya-images';
       const safe = nameRaw.replace(/[^a-z0-9\-_ ]/gi, '').replace(/\s+/g, '-').slice(0, 50) || 'toolsmaya-images';
       const url = URL.createObjectURL(blob);
@@ -636,13 +833,12 @@ export function mount(container) {
       a.style.display = 'none';
       document.body.appendChild(a);
       a.click();
-      setTimeout(() => {
-        a.remove();
-        URL.revokeObjectURL(url);
-      }, 15000);
+      setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 15000);
       status.style.color = '#059669';
-      status.textContent = `Done — ${pages.length} page${pages.length === 1 ? '' : 's'} · ${fmtBytes(blob.size)} · saved as ${safe}.pdf`;
+      const targetNote = (targetBytes > 0 && blob.size > targetBytes) ? ' (target size could not be reached without extreme quality loss)' : '';
+      status.textContent = `Done — ${pages.length} page${pages.length === 1 ? '' : 's'} · ${fmtBytes(blob.size)} · saved as ${safe}.pdf${targetNote}`;
     } catch (err) {
+      console.error('Image to PDF error:', err);
       status.style.color = '#ef4444';
       status.textContent = 'Could not build the PDF in this browser. Try fewer or smaller images.';
     } finally {
