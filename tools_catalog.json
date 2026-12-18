@@ -7732,6 +7732,29 @@
       "createdAt": "2026-12-18",
       "rankDate": "2026-12-18",
       "needsFix": false
+    },
+    {
+      "id": 352,
+      "slug": "instagram-reels-caption-generator",
+      "name": "Instagram Reels Caption & Hashtag Generator",
+      "category": "Instagram & Reels Tools",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\" ry=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M16.5 7.5l.01.01z\"/></svg>",
+      "description": "Write scroll-stopping Instagram Reels captions with hooks, emojis, CTAs, and hashtags — 100% client-side, private, no API key or sign-up needed.",
+      "features": [
+        "Generate Reels captions by niche (fitness, food, travel, business, fashion, tech, beauty, lifestyle, motivation)",
+        "Add your own custom caption text",
+        "Optional call-to-action (e.g. \"Tap the link in bio\")",
+        "Adjustable hashtag count (up to 30) and emoji count",
+        "Live character counter with 2,200 character limit",
+        "One-click copy to clipboard and .txt download",
+        "100% client-side, runs entirely in your browser"
+      ],
+      "searchVolume": "~60K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-18",
+      "createdAt": "2026-12-18",
+      "rankDate": "2026-12-18",
+      "needsFix": false
     }
   ]
 }

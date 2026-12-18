@@ -9156,6 +9156,33 @@ export const TOOL_CONTENT = {
       { q: "Is this tool free to use?", a: "Yes, 100% free with no hidden paywalls, subscriptions, or ads." }
     ]
   },
+  'instagram-reels-caption-generator': {
+    tagline: "Write scroll-stopping Instagram Reels captions with hooks, emojis, CTAs, and hashtags — 100% client-side, private, no API key or sign-up needed.",
+    intro: "Instagram Reels move fast, and a great caption is what turns a view into a follow. Without the right hook, call-to-action, and hashtags, even a great Reel gets scrolled past. Our Instagram Reels Caption & Hashtag Generator helps you craft captions by niche, with optional custom text, CTA, emoji and hashtag controls — all generated locally in your browser. No data is uploaded or stored on any server.",
+    features: [
+      "Generate Reels captions by niche (fitness, food, travel, business, fashion, tech, beauty, lifestyle, motivation)",
+      "Add your own custom caption text to personalize the result",
+      "Optional call-to-action such as \"Tap the link in bio\"",
+      "Adjustable hashtag count up to 30 and emoji count up to 5",
+      "Live character counter with the 2,200 character limit",
+      "One-click copy to clipboard and .txt download",
+      "100% client-side, runs entirely in your browser"
+    ],
+    steps: [
+      "Choose your content niche from the dropdown",
+      "Optionally add your own caption text or offer details",
+      "Toggle the call-to-action and set hashtag and emoji counts",
+      "Click Regenerate Caption to see your live preview",
+      "Copy the caption to clipboard or download it as a .txt file"
+    ],
+    faqs: [
+      { q: "Is the caption generator truly private?", a: "Yes, 100%. All caption and hashtag generation runs locally in your browser. No data is uploaded, stored, or transmitted to any server." },
+      { q: "Do I need an API key or sign-up?", a: "No. The tool is 100% free with no API key, no sign-up, no subscription, and no ads." },
+      { q: "How many hashtags should I use on a Reel?", a: "Instagram allows up to 30 hashtags per post. We recommend 5-15 highly relevant hashtags for best reach and engagement." },
+      { q: "Can I download my caption?", a: "Yes. Use the Download .txt button to save your caption as a plain text file." },
+      { q: "Does this work offline?", a: "Yes. Once the page loads, everything runs in your browser so it works offline too." }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
