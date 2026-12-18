@@ -1,9 +1,24 @@
 {
-  "tools": [],
+  "tools": [
+    {
+      "slug": "gpa-grade-calculator",
+      "name": "GPA & Final Grade Calculator",
+      "category": "General Utilities",
+      "updatedAt": "2026-12-05",
+      "missingFeatures": [
+        "Semester archiving: save and manage multiple semesters or terms locally in the browser to track cumulative GPA over a full degree path",
+        "What-if scenario builder: dynamically toggle or simulate hypothetical future course grades to test different academic pathways",
+        "Custom grading scales: allow users to define custom letter-grade thresholds (e.g. A+ = 97%, A = 93%) rather than relying only on preset scales",
+        "Export options: export academic records and grade breakdowns directly to CSV or PDF formats in addition to print and clipboard"
+      ],
+      "discoveredAt": "2026-12-18T18:52:04.479Z"
+    }
+  ],
   "checkedToday": {
     "discount-calculator": "2026-12-18",
     "image-to-pdf": "2026-12-18",
     "text-to-speech": "2026-12-18",
-    "password-strength-checker": "2026-12-18"
+    "password-strength-checker": "2026-12-18",
+    "gpa-grade-calculator": "2026-12-18"
   }
 }
