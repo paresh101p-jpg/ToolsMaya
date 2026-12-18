@@ -805,6 +805,10 @@ try { sharedToolViews = JSON.parse(localStorage.getItem('tm_cached_stats') || '{
 
 async function loadSharedToolStats() {
   try {
+    const cachedAt = Number(localStorage.getItem('tm_cached_stats_at') || 0);
+    if (cachedAt > 0 && (Date.now() - cachedAt) < 2 * 60 * 60 * 1000 && Object.keys(sharedToolViews).length > 0) {
+      return;
+    }
     const res = await fetch(`${FS_BASE}:runQuery?key=${encodeURIComponent(FS_KEY)}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -827,13 +831,18 @@ async function loadSharedToolStats() {
       if (slug && views > 0) map[slug] = views;
     });
     sharedToolViews = map;
-    try { localStorage.setItem('tm_cached_stats', JSON.stringify(map)); } catch {}
+    try {
+      localStorage.setItem('tm_cached_stats', JSON.stringify(map));
+      localStorage.setItem('tm_cached_stats_at', String(Date.now()));
+    } catch {}
     if (typeof renderGrid === 'function') renderGrid();
   } catch {}
 }
 
 function loadToolViews(slug, el) {
-  const count = sharedToolViews[slug] ?? Number(sessionStorage.getItem('tm_views_' + slug) || 0);
+  let clicksCount = 0;
+  try { clicksCount = JSON.parse(localStorage.getItem('toolsmaya_tool_clicks') || '{}')[slug] || 0; } catch {}
+  const count = sharedToolViews[slug] ?? (Number(sessionStorage.getItem('tm_views_' + slug) || 0) || clicksCount);
   if (count > 0) el.textContent = `👁 ${count.toLocaleString()} views`;
 }
 
@@ -843,6 +852,13 @@ function incrementSharedWebView(slug) {
   const lastAt = Number(localStorage.getItem('tm_view_ts_' + slug) || 0);
   if (lastAt > 0 && (now - lastAt) < 24 * 60 * 60 * 1000) return;
   localStorage.setItem('tm_view_ts_' + slug, String(now));
+  const next = (sharedToolViews[slug] || 0) + 1;
+  sharedToolViews[slug] = next;
+  sessionStorage.setItem('tm_views_' + slug, String(next));
+  try { localStorage.setItem('tm_cached_stats', JSON.stringify(sharedToolViews)); } catch {}
+  document.querySelectorAll(`.tc-views[data-slug="${slug}"]`).forEach((node) => {
+    node.textContent = `👁 ${next.toLocaleString()} views`;
+  });
   const docName = `projects/${FS_PROJECT}/databases/(default)/documents/tool_stats/${slug}`;
   fetch(`${FS_BASE}:commit?key=${encodeURIComponent(FS_KEY)}`, {
     method: 'POST',
@@ -858,16 +874,7 @@ function incrementSharedWebView(slug) {
         ]
       }]
     })
-  })
-    .then(() => {
-      const next = (sharedToolViews[slug] || 0) + 1;
-      sharedToolViews[slug] = next;
-      sessionStorage.setItem('tm_views_' + slug, String(next));
-      document.querySelectorAll(`.tc-views[data-slug="${slug}"]`).forEach((node) => {
-        node.textContent = `👁 ${next.toLocaleString()} views`;
-      });
-    })
-    .catch(() => {});
+  }).catch(() => {});
 }
 
 async function openTool(tool, push = true) {
