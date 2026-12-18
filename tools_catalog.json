@@ -7862,6 +7862,28 @@
       "createdAt": "2026-12-18",
       "rankDate": "2026-12-18",
       "needsFix": false
+    },
+    {
+      "id": 359,
+      "slug": "amazon-listing-image-checker",
+      "name": "Amazon Listing Image Checker",
+      "category": "Amazon & Marketplace Sellers",
+      "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='8.5' cy='8.5' r='1.5'/><path d='m21 15-5-5L5 21'/></svg>",
+      "description": "Check Amazon main-image rules locally — square size, white background, subject fill, borders and watermarks — without uploading a single photo.",
+      "features": [
+        "Pixel-level checks for square shape, 1000 px minimum and 2000 px zoom readiness",
+        "White-background and subject-fill estimates from a local canvas scan",
+        "Border and corner-watermark heuristics with honest manual-review notes",
+        "Drop multiple JPEG/PNG images at once and get Pass/Warn/Fail per check",
+        "Copy a plain-text report or download all checks as CSV",
+        "100% client-side, no sign-up, no image upload, works offline after load"
+      ],
+      "searchVolume": "~15K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-18",
+      "createdAt": "2026-12-18",
+      "rankDate": "2026-12-18",
+      "needsFix": false
     }
   ]
 }

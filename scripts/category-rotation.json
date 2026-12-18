@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "lastIndex": 22,
-  "lastCategory": "Ecommerce & Dropshipping",
-  "totalRuns": 106,
+  "lastIndex": 23,
+  "lastCategory": "Amazon & Marketplace Sellers",
+  "totalRuns": 107,
   "nextIndex": null,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
@@ -165,10 +165,10 @@
     },
     "Amazon & Marketplace Sellers": {
       "index": 23,
-      "toolsAdded": 1,
-      "lastPicked": "2026-12-12",
+      "toolsAdded": 2,
+      "lastPicked": "2026-12-18",
       "lastResult": "built",
-      "lastSlug": "marketplace-fee-net-payout-comparison-calculator"
+      "lastSlug": "amazon-listing-image-checker"
     },
     "Freelancers & Agencies": {
       "index": 24,

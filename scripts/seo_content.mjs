@@ -9344,6 +9344,34 @@ export const TOOL_CONTENT = {
       { q: "Does it work on a phone?", a: "Yes. The layout is mobile-friendly and the breakdown table scrolls sideways instead of squashing." }
     ]
   },
+  "amazon-listing-image-checker": {
+    tagline: "Check Amazon main-image rules on your own device — square size, white background, subject fill and watermarks — with zero uploads.",
+    intro: "A rejected main image can hold an entire listing back. Amazon expects a square image, a clean white background, a product that fills most of the frame, and no decorative borders, watermarks or text overlays. Most checklist tools either require a sign-in or ask you to upload your product photos to someone else's server.\n\nI built this Amazon Listing Image Checker so sellers can drop images into the page and get a local, pixel-level read on the common rules. It runs entirely in your browser — the photos are read by a canvas and never uploaded. One honest limitation: these are heuristics, not an official Amazon review. Exact rules vary by marketplace and category, so treat the result as a pre-flight check and confirm the final image in Seller Central.",
+    features: [
+      "Checks square shape, 1000 px minimum resolution and 2000 px zoom readiness",
+      "Estimates white-background purity and how much of the frame the product fills",
+      "Flags possible borders and corner watermarks with a manual-review note",
+      "Drop multiple JPEG/PNG images and switch between them with visual cards",
+      "Pass/Warn/Fail status per check plus a copyable report and CSV export",
+      "100% client-side — no sign-up, no upload, works offline after the page loads"
+    ],
+    steps: [
+      "Drop one or more JPEG or PNG product photos onto the upload area, or click to browse your files.",
+      "Watch the 0-100% progress bar while each image is analyzed locally in your browser.",
+      "Click an image card to see its individual checks with Pass, Warn or Fail status.",
+      "Read the notes on background, fill and corner marks — text overlays always need a visual check.",
+      "Copy the report or download the CSV, then confirm the final image in Amazon Seller Central."
+    ],
+    faqs: [
+      { q: "Are my product photos uploaded anywhere?", a: "No. The images are decoded by a canvas inside your browser tab. Nothing is sent to a server, and there is no account or stored history." },
+      { q: "Does this guarantee Amazon will accept my image?", a: "No. It checks common published rules with pixel heuristics. Exact requirements differ by marketplace and category, and Amazon makes the final decision. Always verify in Seller Central." },
+      { q: "What image sizes should I use?", a: "The main image should be square and at least 1000 pixels on each side. Aim for 2000 pixels or more so buyers can zoom in. The tool marks both thresholds." },
+      { q: "Why does it say text overlays need a manual check?", a: "Detecting text reliably from pixels would need OCR and would still produce false positives. A quick look at the image is faster and more accurate." },
+      { q: "Can it detect a watermark in the middle of an image?", a: "It looks for dark or saturated ink in the corners, where logos and watermarks usually sit. A central watermark may not be flagged, so review the image visually." },
+      { q: "Can I check several images at once?", a: "Yes. Drop multiple files and a card appears for each one. Click any card to see its checks, then copy or export the whole set." },
+      { q: "Does it work on a phone?", a: "Yes. The layout is mobile-friendly; on a phone you can pick images from your gallery and read the same report." }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

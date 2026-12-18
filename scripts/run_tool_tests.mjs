@@ -44,6 +44,33 @@ async function ensureJSDOM() {
 /* ------------------------------------------------------------------ */
 
 const TARGETED = {
+  'amazon-listing-image-checker': async ({ document, container, window }) => {
+    const analyze = window.__AMZ_ANALYZE__;
+    if (typeof analyze !== 'function') return { ok: false, message: 'pixel analyzer not exposed' };
+    if (!container.querySelector('input[type="file"][multiple]')) {
+      return { ok: false, message: 'multi-file input missing' };
+    }
+
+    // 100x100 white canvas with a 90x90 centered black square:
+    // edge band 100% white, subject bbox 81%, corners only 1 dark pixel each.
+    const w = 100, h = 100;
+    const data = new Uint8ClampedArray(w * h * 4);
+    for (let i = 0; i < w * h; i++) {
+      data[i * 4] = 255; data[i * 4 + 1] = 255; data[i * 4 + 2] = 255; data[i * 4 + 3] = 255;
+    }
+    for (let y = 5; y <= 94; y++) {
+      for (let x = 5; x <= 94; x++) {
+        const i = (y * w + x) * 4;
+        data[i] = 0; data[i + 1] = 0; data[i + 2] = 0; data[i + 3] = 255;
+      }
+    }
+    const m = analyze(w, h, data);
+    if (m.whiteFraction < 0.99) return { ok: false, message: 'white background not detected', actual: m.whiteFraction };
+    if (m.fill < 0.80 || m.fill > 0.82) return { ok: false, message: 'subject fill should be ~81%', actual: m.fill };
+    if (m.cornerFraction > 0.04) return { ok: false, message: 'corner detection too sensitive', actual: m.cornerFraction };
+    if (m.edgeFraction > 0.05) return { ok: false, message: 'border detection too sensitive', actual: m.edgeFraction };
+    return { ok: true };
+  },
   'landed-cost-calculator': async ({ document, container }) => {
     const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
     const q = (s) => container.querySelector(s);
