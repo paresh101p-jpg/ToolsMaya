@@ -607,3 +607,15 @@ DATE: 2026-12-18
 TOOL: Color Palette & WCAG Contrast Checker (https://toolsmaya.com/?tool=color-palette-wcag-contrast-checker)
 TYPE: 3:4 Instagram/Facebook Post
 PROMPT: Vibrant editorial flat-lay of a designer's tablet showing a 5-color harmonious palette with HEX codes and a green WCAG AAA contrast pass badge, pantone-style color cards on a clean white desk, soft studio light, 3:4 aspect ratio.
+
+---
+DATE: 2026-12-18
+TOOL: Instagram Hashtag Generator (https://toolsmaya.com/?tool=instagram-hashtag-generator)
+TYPE: 3:4 Instagram/Facebook Post
+PROMPT: Bright social-media creator desk scene with a phone showing a clean grid of pastel hashtag chips being typed into a caption box, warm natural window light, small camera and notebook nearby, friendly modern aesthetic, 3:4 aspect ratio.
+
+---
+DATE: 2026-12-18
+TOOL: Password Strength Checker (https://toolsmaya.com/?tool=password-strength-checker)
+TYPE: 3:4 Instagram/Facebook Post
+PROMPT: Sleek privacy-first workspace on a laptop showing a glowing green strength meter, a passphrase made of colorful word tiles, a small shield icon and a circular crack-time dial, calm dark background with soft teal rim lighting, 3:4 aspect ratio.
