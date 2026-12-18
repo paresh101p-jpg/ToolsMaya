@@ -115,9 +115,10 @@ for (const m of sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
 }
 const imageLocs = [...sitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((m) => m[1]);
 if (imageLocs.length !== locs.length) errors.push('sitemap: every URL should have one image');
+const cdnMap = fs.existsSync('assets/og_cdn_map.json') ? JSON.parse(fs.readFileSync('assets/og_cdn_map.json', 'utf8')) : {};
 for (const img of imageLocs) {
   const file = img.replace(SITE, '').replace(/^\//, '');
-  if (!fs.existsSync(file)) errors.push(`sitemap image missing on disk: ${file}`);
+  if (!fs.existsSync(file) && !cdnMap[file]) errors.push(`sitemap image missing on disk: ${file}`);
 }
 
 /* --------------------------------- feeds -------------------------------- */
