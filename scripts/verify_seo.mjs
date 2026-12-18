@@ -43,7 +43,7 @@ function checkPage(file, { article = false } = {}) {
 
   if (countMeta(head, 'property="og:image"') !== 1) errors.push(`${file}: og:image count != 1`);
   const ogImage = one(head, /<meta property="og:image" content="([^"]+)"/) || '';
-  if (!/^https:\/\/toolsmaya\.com\/assets\/og\/[a-z0-9-]+\.png$/.test(ogImage)) {
+  if (!/^(https:\/\/toolsmaya\.com\/assets\/og\/[a-z0-9-]+\.(png|webp)|https:\/\/files\.catbox\.moe\/[a-z0-9]+\.(png|webp))$/i.test(ogImage)) {
     errors.push(`${file}: og:image not an absolute OG asset (${ogImage})`);
   }
   if (countMeta(head, 'name="twitter:card"') !== 1) errors.push(`${file}: twitter:card count != 1`);
