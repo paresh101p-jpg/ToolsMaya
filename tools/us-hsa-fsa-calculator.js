@@ -14,6 +14,16 @@ const selectStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var
 const btnStyle = 'padding:7px 12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.82rem;cursor:pointer;';
 const chipStyle = 'padding:5px 10px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.78rem;cursor:pointer;white-space:nowrap;';
 
+const CURRENCIES = [
+  ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'], ['INR', 'Indian Rupee'],
+  ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'], ['JPY', 'Japanese Yen'],
+  ['AED', 'UAE Dirham'], ['SGD', 'Singapore Dollar'], ['CHF', 'Swiss Franc'],
+  ['CNY', 'Chinese Yuan'], ['SAR', 'Saudi Riyal'], ['BRL', 'Brazilian Real'],
+  ['NGN', 'Nigerian Naira'], ['ZAR', 'South African Rand']
+];
+
+let CUR = 'USD';
+
 // 2026 IRS HSA contribution limits.
 const HSA_LIMIT_SELF = 4300;
 const HSA_LIMIT_FAMILY = 8550;
@@ -33,7 +43,9 @@ const QME_CATEGORIES = [
 ];
 
 function money(n) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Number.isFinite(n) ? n : 0);
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 0 }).format(Number.isFinite(n) ? n : 0);
+  } catch { return CUR + ' ' + (Number.isFinite(n) ? n : 0).toFixed(0); }
 }
 
 function pct(n) {
@@ -43,6 +55,11 @@ function pct(n) {
 export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:16px;width:100%;min-width:0;">
+      <!-- Currency -->
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+        <label style="font-size:0.82rem;color:var(--muted);white-space:nowrap;">Currency</label>
+        <select id="hsa-currency" style="${selectStyle}"></select>
+      </div>
 
       <!-- Account type + inputs -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
@@ -71,11 +88,11 @@ export function mount(container) {
             </select>
           </div>
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Your Annual Contribution ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Your Annual Contribution</label>
             <input id="hsa-contrib" type="number" min="0" step="100" value="3000" style="${inputStyle}" />
           </div>
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Employer Match / Year ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Employer Match / Year</label>
             <input id="hsa-employer" type="number" min="0" step="100" value="500" style="${inputStyle}" />
           </div>
           <div>
@@ -170,19 +187,19 @@ export function mount(container) {
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;min-width:0;">
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Monthly Premium ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Monthly Premium</label>
             <input id="hsa-premium" type="number" min="0" step="10" value="250" style="${inputStyle}" />
           </div>
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Annual Deductible ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Annual Deductible</label>
             <input id="hsa-deductible" type="number" min="0" step="100" value="1600" style="${inputStyle}" />
           </div>
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Max Out-of-Pocket ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Max Out-of-Pocket</label>
             <input id="hsa-oopmax" type="number" min="0" step="100" value="8050" style="${inputStyle}" />
           </div>
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Expected Annual Medical Spend ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Expected Annual Medical Spend</label>
             <input id="hsa-medspend" type="number" min="0" step="100" value="1000" style="${inputStyle}" />
           </div>
         </div>
@@ -222,6 +239,16 @@ export function mount(container) {
 
   const q = (sel) => container.querySelector(sel);
   const status = q('#hsa-status');
+
+  // Populate currency selector
+  const curSel = q('#hsa-currency');
+  CURRENCIES.forEach(([code, name]) => {
+    const o = document.createElement('option');
+    o.value = code; o.textContent = `${code} — ${name}`;
+    curSel.appendChild(o);
+  });
+  curSel.value = CUR;
+  curSel.addEventListener('change', () => { CUR = curSel.value; runAll(); });
 
   const fsaRow = q('#hsa-fsa-row');
   q('#hsa-type').addEventListener('change', () => {

@@ -8,11 +8,25 @@ const STYLE_IN = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--
 const STYLE_BTN = 'padding:10px 14px;border:none;border-radius:8px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer;font-size:0.88rem;';
 const STYLE_BTN2 = 'padding:10px 14px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-weight:600;cursor:pointer;font-size:0.88rem;';
 
+const CURRENCIES = [
+  ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'], ['INR', 'Indian Rupee'],
+  ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'], ['JPY', 'Japanese Yen'],
+  ['AED', 'UAE Dirham'], ['SGD', 'Singapore Dollar'], ['CHF', 'Swiss Franc'],
+  ['CNY', 'Chinese Yuan'], ['SAR', 'Saudi Riyal'], ['BRL', 'Brazilian Real'],
+  ['NGN', 'Nigerian Naira'], ['ZAR', 'South African Rand']
+];
+
+let CUR = 'USD';
+
 function money(n) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Number(n) || 0);
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 0 }).format(Number(n) || 0);
+  } catch { return CUR + ' ' + (Number(n) || 0).toFixed(0); }
 }
 function money2(n) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(Number(n) || 0);
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 2 }).format(Number(n) || 0);
+  } catch { return CUR + ' ' + (Number(n) || 0).toFixed(2); }
 }
 function clamp(n, min, max) { return Math.min(max, Math.max(min, n)); }
 
@@ -105,10 +119,15 @@ function fmtMonths(m) {
 export function mount(root) {
   root.innerHTML = `
     <div style="display:flex;flex-direction:column;gap:18px;width:100%;max-width:100%;box-sizing:border-box;">
+      <!-- Currency -->
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+        <label style="font-size:0.82rem;color:var(--muted);white-space:nowrap;">Currency</label>
+        <select id="sl-currency" style="${STYLE_IN}"></select>
+      </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;width:100%;box-sizing:border-box;">
         <div style="background:var(--surface);border:1px solid var(--border-outer);border-radius:12px;padding:16px;min-width:0;box-sizing:border-box;">
           <h3 style="margin:0 0 12px 0;font-size:1.05rem;">1. Loan & Payoff Inputs</h3>
-          <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:10px;">Total Loan Balance ($)
+          <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:10px;">Total Loan Balance
             <input id="sl-bal" type="number" min="500" step="500" value="38000" style="${STYLE_IN}" />
           </label>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
@@ -120,7 +139,7 @@ export function mount(root) {
             </label>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
-            <label style="display:block;font-size:0.85rem;font-weight:600;">Extra Monthly ($)
+            <label style="display:block;font-size:0.85rem;font-weight:600;">Extra Monthly
               <input id="sl-extra" type="number" min="0" step="25" value="150" style="${STYLE_IN}" />
             </label>
             <label style="display:block;font-size:0.85rem;font-weight:600;">Refinance Rate (%)
@@ -162,7 +181,7 @@ export function mount(root) {
           <h3 style="margin:0 0 10px 0;font-size:1.05rem;">3. IDR Plan Comparison (SAVE / PAYE / IBR)</h3>
           <p style="margin:0 0 10px 0;font-size:0.8rem;opacity:0.8;">Estimate federal Income-Driven Repayment plans. Simplified for planning only (not official servicer results).</p>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
-            <label style="display:block;font-size:0.85rem;font-weight:600;">Annual Income (AGI $)
+            <label style="display:block;font-size:0.85rem;font-weight:600;">Annual Income (AGI)
               <input id="sl-agi" type="number" min="0" step="1000" value="65000" style="${STYLE_IN}" />
             </label>
             <label style="display:block;font-size:0.85rem;font-weight:600;">Family Size
@@ -205,7 +224,7 @@ export function mount(root) {
         <div style="overflow:auto;">
           <table style="width:100%;border-collapse:collapse;font-size:0.82rem;min-width:320px;">
             <thead><tr style="text-align:left;border-bottom:1px solid var(--border-outer);">
-              <th style="padding:8px 4px;">Loan</th><th style="padding:8px 4px;">Balance ($)</th><th style="padding:8px 4px;">Rate (%)</th><th style="padding:8px 4px;">Action</th>
+              <th style="padding:8px 4px;">Loan</th><th style="padding:8px 4px;">Balance</th><th style="padding:8px 4px;">Rate (%)</th><th style="padding:8px 4px;">Action</th>
             </tr></thead>
             <tbody id="sl-cons-body"></tbody>
           </table>
@@ -378,6 +397,17 @@ export function mount(root) {
     el.addEventListener('input', update);
     el.addEventListener('change', update);
   });
+
+  const curSel = root.querySelector('#sl-currency');
+  if (curSel) {
+    CURRENCIES.forEach(([code, name]) => {
+      const o = document.createElement('option');
+      o.value = code; o.textContent = `${code} — ${name}`;
+      curSel.appendChild(o);
+    });
+    curSel.value = CUR;
+    curSel.addEventListener('change', () => { CUR = curSel.value; update(); });
+  }
 
   $('sl-copy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(lastSummary); msgEl.textContent = 'Summary copied!'; }

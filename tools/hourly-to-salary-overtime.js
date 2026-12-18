@@ -6,6 +6,16 @@
 
 const inputStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 
+const CURRENCIES = [
+  ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'], ['INR', 'Indian Rupee'],
+  ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'], ['JPY', 'Japanese Yen'],
+  ['AED', 'UAE Dirham'], ['SGD', 'Singapore Dollar'], ['CHF', 'Swiss Franc'],
+  ['CNY', 'Chinese Yuan'], ['SAR', 'Saudi Riyal'], ['BRL', 'Brazilian Real'],
+  ['NGN', 'Nigerian Naira'], ['ZAR', 'South African Rand']
+];
+
+let CUR = 'USD';
+
 const FED_BRACKETS_2026_SINGLE = [
   { max: 11925, rate: 0.10 },
   { max: 48475, rate: 0.12 },
@@ -17,7 +27,9 @@ const FED_BRACKETS_2026_SINGLE = [
 ];
 
 function money(n) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n || 0);
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 0 }).format(Number(n) || 0);
+  } catch { return CUR + ' ' + (Number(n) || 0).toFixed(0); }
 }
 
 function fedTax(taxable) {
@@ -36,6 +48,12 @@ export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:16px;width:100%;min-width:0;">
 
+      <!-- Currency -->
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+        <label style="font-size:0.82rem;color:var(--muted);white-space:nowrap;">Currency</label>
+        <select id="hr-currency" style="${inputStyle}"></select>
+      </div>
+
       <!-- Hourly inputs -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
         <h3 style="margin:0 0 14px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
@@ -44,7 +62,7 @@ export function mount(container) {
         </h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;min-width:0;">
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Hourly Rate ($/hr)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Hourly Rate</label>
             <input id="hr-rate" type="number" min="0" step="0.01" value="25" style="${inputStyle}" />
           </div>
           <div>
@@ -125,7 +143,7 @@ export function mount(container) {
         </h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;min-width:0;">
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Annual Bonus ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Annual Bonus</label>
             <input id="hr-bonus" type="number" min="0" step="100" value="0" style="${inputStyle}" />
           </div>
           <div>
@@ -212,6 +230,16 @@ export function mount(container) {
 
   const q = (sel) => container.querySelector(sel);
   const status = q('#inv-status');
+
+  // Populate currency selector
+  const curSel = q('#hr-currency');
+  CURRENCIES.forEach(([code, name]) => {
+    const o = document.createElement('option');
+    o.value = code; o.textContent = `${code} — ${name}`;
+    curSel.appendChild(o);
+  });
+  curSel.value = CUR;
+  curSel.addEventListener('change', () => { CUR = curSel.value; runAll(); });
 
   function compute() {
     const rate = Number(q('#hr-rate').value) || 0;

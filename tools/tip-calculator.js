@@ -8,13 +8,31 @@
 const inputStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 const selectStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 
+const CURRENCIES = [
+  ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'], ['INR', 'Indian Rupee'],
+  ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'], ['JPY', 'Japanese Yen'],
+  ['AED', 'UAE Dirham'], ['SGD', 'Singapore Dollar'], ['CHF', 'Swiss Franc'],
+  ['CNY', 'Chinese Yuan'], ['SAR', 'Saudi Riyal'], ['BRL', 'Brazilian Real'],
+  ['NGN', 'Nigerian Naira'], ['ZAR', 'South African Rand']
+];
+
+let CUR = 'USD';
+
 function money(n) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(n || 0);
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 2 }).format(Number(n) || 0);
+  } catch { return CUR + ' ' + (Number(n) || 0).toFixed(2); }
 }
 
 export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:16px;width:100%;min-width:0;">
+
+      <!-- Currency -->
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+        <label style="font-size:0.82rem;color:var(--muted);white-space:nowrap;">Currency</label>
+        <select id="tip-currency" style="${selectStyle}"></select>
+      </div>
 
       <!-- Bill inputs -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
@@ -24,7 +42,7 @@ export function mount(container) {
         </h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;min-width:0;">
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Bill Amount ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Bill Amount</label>
             <input id="tip-bill" type="number" min="0" step="0.01" value="0" style="${inputStyle}" />
           </div>
           <div>
@@ -46,7 +64,7 @@ export function mount(container) {
             <input id="tip-percent" type="number" min="0" max="100" step="1" value="18" style="${inputStyle}" />
           </div>
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Custom Tip Amount ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Custom Tip Amount</label>
             <input id="tip-custom-amount" type="number" min="0" step="0.01" value="0" style="${inputStyle}" />
           </div>
           <div style="display:flex;align-items:end;gap:8px;min-width:0;">
@@ -126,6 +144,16 @@ export function mount(container) {
 
   const q = (sel) => container.querySelector(sel);
   const status = q('#tip-status');
+
+  // Populate currency selector
+  const curSel = q('#tip-currency');
+  CURRENCIES.forEach(([code, name]) => {
+    const o = document.createElement('option');
+    o.value = code; o.textContent = `${code} — ${name}`;
+    curSel.appendChild(o);
+  });
+  curSel.value = CUR;
+  curSel.addEventListener('change', () => { CUR = curSel.value; runAll(); });
   const customSplitBox = q('#tip-split-custom');
   const customSplitList = q('#tip-split-custom-list');
 

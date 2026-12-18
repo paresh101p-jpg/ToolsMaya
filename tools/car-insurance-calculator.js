@@ -13,6 +13,16 @@ const labelStyle = 'font-size:0.82rem;color:var(--muted);display:block;margin-bo
 const cellStyle = 'padding:7px 8px;border-bottom:1px solid var(--border);';
 const headStyle = 'padding:7px 8px;border-bottom:2px solid var(--border);text-align:left;font-size:0.8rem;color:var(--muted);';
 
+const CURRENCIES = [
+  ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'], ['INR', 'Indian Rupee'],
+  ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'], ['JPY', 'Japanese Yen'],
+  ['AED', 'UAE Dirham'], ['SGD', 'Singapore Dollar'], ['CHF', 'Swiss Franc'],
+  ['CNY', 'Chinese Yuan'], ['SAR', 'Saudi Riyal'], ['BRL', 'Brazilian Real'],
+  ['NGN', 'Nigerian Naira'], ['ZAR', 'South African Rand']
+];
+
+let CUR = 'USD';
+
 // State average annual full-coverage premium (approximate market averages) and
 // the state minimum liability limits drivers must carry.
 const STATES = {
@@ -101,15 +111,15 @@ const SAFETY_FACTOR = { '5': 0.92, '4': 1.0, '3': 1.08, '2': 1.18 };
 const ZIP_FACTOR = { 0: 1.05, 1: 1.08, 2: 1.02, 3: 1.0, 4: 0.95, 5: 0.95, 6: 0.98, 7: 1.02, 8: 1.0, 9: 1.1 };
 
 function money(n) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency', currency: 'USD', maximumFractionDigits: 0
-  }).format(Math.round(n || 0));
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 0 }).format(Math.round(Number(n) || 0));
+  } catch { return CUR + ' ' + Math.round(Number(n) || 0).toFixed(0); }
 }
 
 function money2(n) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2
-  }).format(n || 0);
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(n) || 0);
+  } catch { return CUR + ' ' + (Number(n) || 0).toFixed(2); }
 }
 
 function val(id) {
@@ -163,7 +173,7 @@ function quote({ state, zip, make, model, vehicleYear, safety, age, miles, cover
     ['ZIP region (' + (zip || '—') + ')', zf, '×'],
     ['Credit tier (' + credit + ')', CREDIT_FACTOR[credit] || 1.0, '×'],
     ['Coverage (' + cov.label + ')', cov.factor, '×'],
-    ['Deductible ($' + deductible + ')', DEDUCTIBLE_FACTOR[String(deductible)] || 1.0, '×']
+    ['Deductible (' + money(deductible) + ')', DEDUCTIBLE_FACTOR[String(deductible)] || 1.0, '×']
   ];
 
   let premium = st.avg;
@@ -210,6 +220,11 @@ export function mount(container) {
 
   container.innerHTML = `
     <div style="display:grid;gap:16px;width:100%;min-width:0;">
+      <!-- Currency -->
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+        <label style="font-size:0.82rem;color:var(--muted);white-space:nowrap;">Currency</label>
+        <select id="ci-currency" style="${inputStyle}"></select>
+      </div>
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
         <h2 style="margin:0 0 6px;font-size:1.2rem;">Car Insurance Calculator</h2>
         <p style="margin:0;color:var(--muted);font-size:0.88rem;">
@@ -351,6 +366,18 @@ export function mount(container) {
   const factorsTable = document.getElementById('ci-factors');
   const status = document.getElementById('ci-status');
   let summaryText = '';
+
+  // Populate currency selector
+  const curSel = document.getElementById('ci-currency');
+  if (curSel) {
+    CURRENCIES.forEach(([code, name]) => {
+      const o = document.createElement('option');
+      o.value = code; o.textContent = `${code} — ${name}`;
+      curSel.appendChild(o);
+    });
+    curSel.value = CUR;
+    curSel.addEventListener('change', () => { CUR = curSel.value; compute(); });
+  }
 
   function fillModels() {
     const models = Object.keys(VEHICLES[makeSel.value] || {});

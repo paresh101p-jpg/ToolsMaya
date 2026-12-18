@@ -7,10 +7,22 @@
 
 const inputStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 
+const CURRENCIES = [
+  ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'], ['INR', 'Indian Rupee'],
+  ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'], ['JPY', 'Japanese Yen'],
+  ['AED', 'UAE Dirham'], ['SGD', 'Singapore Dollar'], ['CHF', 'Swiss Franc'],
+  ['CNY', 'Chinese Yuan'], ['SAR', 'Saudi Riyal'], ['BRL', 'Brazilian Real'],
+  ['NGN', 'Nigerian Naira'], ['ZAR', 'South African Rand']
+];
+
+let CUR = 'USD';
+
 const esc = (t) => { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
 
 function money(n) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(Number.isFinite(n) ? n : 0);
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 2 }).format(Number.isFinite(n) ? n : 0);
+  } catch { return CUR + ' ' + (Number.isFinite(n) ? n : 0).toFixed(2); }
 }
 
 function pct(n, d) {
@@ -26,11 +38,11 @@ function cardRow(name, balance, limit) {
         <input type="text" value="${esc(name)}" class="ccu-name" style="${inputStyle}" />
       </div>
       <div>
-        <label style="font-size:0.78rem;color:var(--muted);display:block;margin-bottom:2px;">Balance ($)</label>
+        <label style="font-size:0.78rem;color:var(--muted);display:block;margin-bottom:2px;">Balance</label>
         <input type="number" min="0" step="0.01" value="${balance}" class="ccu-bal" style="${inputStyle}" />
       </div>
       <div>
-        <label style="font-size:0.78rem;color:var(--muted);display:block;margin-bottom:2px;">Credit limit ($)</label>
+        <label style="font-size:0.78rem;color:var(--muted);display:block;margin-bottom:2px;">Credit limit</label>
         <input type="number" min="0" step="0.01" value="${limit}" class="ccu-lim" style="${inputStyle}" />
       </div>
       <button type="button" class="ccu-rm" style="padding:2px 10px;border:none;border-radius:6px;background:rgba(239,68,68,0.15);color:#ef4444;font-size:1.1rem;cursor:pointer;line-height:1;">×</button>
@@ -41,6 +53,11 @@ function cardRow(name, balance, limit) {
 export function mount(container) {
   container.innerHTML = `
     <div style="display:flex;flex-direction:column;gap:14px;width:100%;min-width:0;">
+      <!-- Currency -->
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+        <label style="font-size:0.82rem;color:var(--muted);white-space:nowrap;">Currency</label>
+        <select id="ccu-currency" style="${inputStyle}"></select>
+      </div>
 
       <!-- About -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
@@ -103,6 +120,16 @@ export function mount(container) {
 
   const q = (sel) => container.querySelector(sel);
   const cardsEl = q('#ccu-cards');
+
+  // Populate currency selector
+  const curSel = q('#ccu-currency');
+  CURRENCIES.forEach(([code, name]) => {
+    const o = document.createElement('option');
+    o.value = code; o.textContent = `${code} — ${name}`;
+    curSel.appendChild(o);
+  });
+  curSel.value = CUR;
+  curSel.addEventListener('change', () => { CUR = curSel.value; runAll(); });
   const breakdown = q('#ccu-breakdown');
 
   let cards = [

@@ -1,6 +1,24 @@
 export function mount(container) {
+  const CURRENCIES = [
+    ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'], ['INR', 'Indian Rupee'],
+    ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'], ['JPY', 'Japanese Yen'],
+    ['AED', 'UAE Dirham'], ['SGD', 'Singapore Dollar'], ['CHF', 'Swiss Franc'],
+    ['CNY', 'Chinese Yuan'], ['SAR', 'Saudi Riyal'], ['BRL', 'Brazilian Real'],
+    ['NGN', 'Nigerian Naira'], ['ZAR', 'South African Rand']
+  ];
+  let CUR = 'USD';
+  function money(n) {
+    try {
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(n) || 0);
+    } catch { return CUR + ' ' + (Number(n) || 0).toFixed(2); }
+  }
   container.innerHTML = `
     <div class="max-w-4xl mx-auto p-4 sm:p-6 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+      <!-- Currency -->
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+        <label style="font-size:0.82rem;color:var(--muted);white-space:nowrap;">Currency</label>
+        <select id="drip-currency" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#0f172a;font-size:0.86rem;box-sizing:border-box;"></select>
+      </div>
       <div class="text-center mb-8">
         <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Dividend Yield & Reinvestment (DRIP) Calculator</h1>
         <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm sm:text-base">Calculate your long-term dividend growth, compound returns, and portfolio value with DRIP enabled.</p>
@@ -9,22 +27,22 @@ export function mount(container) {
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
         <div class="space-y-4">
           <div>
-            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Initial Investment ($)</label>
+            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Initial Investment</label>
             <input type="number" id="initialInvestment" value="10000" min="0" step="100" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none">
           </div>
           <div>
-            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Stock Price ($)</label>
+            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Stock Price</label>
             <input type="number" id="stockPrice" value="50" min="1" step="0.5" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none">
           </div>
           <div>
-            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Annual Dividend Per Share ($)</label>
+            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Annual Dividend Per Share</label>
             <input type="number" id="annualDividend" value="2.00" min="0" step="0.05" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none">
           </div>
         </div>
 
         <div class="space-y-4">
           <div>
-            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Monthly Contribution ($)</label>
+            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Monthly Contribution</label>
             <input type="number" id="monthlyContribution" value="300" min="0" step="50" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none">
           </div>
           <div>
@@ -107,6 +125,16 @@ export function mount(container) {
 
   let lastTableData = [];
 
+  const dripCurSel = document.getElementById('drip-currency');
+  CURRENCIES.forEach(([code, name]) => {
+    const o = document.createElement('option');
+    o.value = code;
+    o.textContent = `${code} — ${name}`;
+    dripCurSel.appendChild(o);
+  });
+  dripCurSel.value = CUR;
+  dripCurSel.addEventListener('change', () => { CUR = dripCurSel.value; calculate(); });
+
   function calculate() {
     const initialInvestment = parseFloat(document.getElementById('initialInvestment').value) || 0;
     let stockPrice = parseFloat(document.getElementById('stockPrice').value) || 1;
@@ -181,19 +209,19 @@ export function mount(container) {
 
     if (lastTableData.length > 0) {
       const finalRow = lastTableData[lastTableData.length - 1];
-      document.getElementById('finalVal').textContent = '$' + Number(finalRow.value).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-      document.getElementById('totalDividends').textContent = '$' + Number(totalDividendsEarned).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-      document.getElementById('endingIncome').textContent = '$' + Number(finalRow.monthlyIncome).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      document.getElementById('finalVal').textContent = money(Number(finalRow.value));
+      document.getElementById('totalDividends').textContent = money(Number(totalDividendsEarned));
+      document.getElementById('endingIncome').textContent = money(Number(finalRow.monthlyIncome));
 
       const tbody = document.getElementById('breakdownBody');
       tbody.innerHTML = lastTableData.map(row => `
         <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
           <td class="p-3 font-medium text-slate-900 dark:text-white">Year ${row.year}</td>
-          <td class="p-3">$${row.price}</td>
+          <td class="p-3">${money(row.price)}</td>
           <td class="p-3">${row.shares}</td>
-          <td class="p-3 font-semibold text-slate-900 dark:text-white">$${Number(row.value).toLocaleString()}</td>
-          <td class="p-3 text-emerald-600 dark:text-emerald-400">$${row.dividends}</td>
-          <td class="p-3 text-blue-600 dark:text-blue-400">$${row.monthlyIncome}/mo</td>
+          <td class="p-3 font-semibold text-slate-900 dark:text-white">${money(Number(row.value))}</td>
+          <td class="p-3 text-emerald-600 dark:text-emerald-400">${money(row.dividends)}</td>
+          <td class="p-3 text-blue-600 dark:text-blue-400">${money(row.monthlyIncome)}/mo</td>
         </tr>
       `).join('');
     }

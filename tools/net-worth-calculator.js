@@ -7,8 +7,20 @@
 
 const inputStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 
+const CURRENCIES = [
+  ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'], ['INR', 'Indian Rupee'],
+  ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'], ['JPY', 'Japanese Yen'],
+  ['AED', 'UAE Dirham'], ['SGD', 'Singapore Dollar'], ['CHF', 'Swiss Franc'],
+  ['CNY', 'Chinese Yuan'], ['SAR', 'Saudi Riyal'], ['BRL', 'Brazilian Real'],
+  ['NGN', 'Nigerian Naira'], ['ZAR', 'South African Rand']
+];
+
+let CUR = 'USD';
+
 function money(n) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Number.isFinite(n) ? n : 0);
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 0 }).format(Number.isFinite(n) ? n : 0);
+  } catch { return CUR + ' ' + (Number.isFinite(n) ? n : 0).toFixed(0); }
 }
 
 function pct(n, total) {
@@ -28,6 +40,11 @@ function fieldRow(label, id, value) {
 export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:16px;width:100%;min-width:0;">
+      <!-- Currency -->
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+        <label style="font-size:0.82rem;color:var(--muted);white-space:nowrap;">Currency</label>
+        <select id="nw-currency" style="${inputStyle}"></select>
+      </div>
 
       <!-- Assets -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
@@ -36,11 +53,11 @@ export function mount(container) {
           Assets — what you own
         </h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;min-width:0;">
-          ${fieldRow('Cash & bank ($)', 'nw-cash', '15000')}
-          ${fieldRow('Investments ($)', 'nw-invest', '45000')}
-          ${fieldRow('Property value ($)', 'nw-property', '0')}
-          ${fieldRow('Vehicles ($)', 'nw-vehicles', '12000')}
-          ${fieldRow('Other assets ($)', 'nw-other', '0')}
+          ${fieldRow('Cash & bank', 'nw-cash', '15000')}
+          ${fieldRow('Investments', 'nw-invest', '45000')}
+          ${fieldRow('Property value', 'nw-property', '0')}
+          ${fieldRow('Vehicles', 'nw-vehicles', '12000')}
+          ${fieldRow('Other assets', 'nw-other', '0')}
         </div>
       </section>
 
@@ -51,11 +68,11 @@ export function mount(container) {
           Liabilities — what you owe
         </h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;min-width:0;">
-          ${fieldRow('Credit card ($)', 'nw-cc', '3000')}
-          ${fieldRow('Personal / car loan ($)', 'nw-loan', '8000')}
-          ${fieldRow('Mortgage ($)', 'nw-mortgage', '0')}
-          ${fieldRow('Student loan ($)', 'nw-student', '0')}
-          ${fieldRow('Other debt ($)', 'nw-debt', '0')}
+          ${fieldRow('Credit card', 'nw-cc', '3000')}
+          ${fieldRow('Personal / car loan', 'nw-loan', '8000')}
+          ${fieldRow('Mortgage', 'nw-mortgage', '0')}
+          ${fieldRow('Student loan', 'nw-student', '0')}
+          ${fieldRow('Other debt', 'nw-debt', '0')}
         </div>
       </section>
 
@@ -95,6 +112,16 @@ export function mount(container) {
 
   const q = (sel) => container.querySelector(sel);
   const status = q('#nw-status');
+
+  // Populate currency selector
+  const curSel = q('#nw-currency');
+  CURRENCIES.forEach(([code, name]) => {
+    const o = document.createElement('option');
+    o.value = code; o.textContent = `${code} — ${name}`;
+    curSel.appendChild(o);
+  });
+  curSel.value = CUR;
+  curSel.addEventListener('change', () => { CUR = curSel.value; render(); });
 
   function sum(ids) {
     let s = 0;

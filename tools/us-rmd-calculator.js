@@ -12,6 +12,16 @@ const inputStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(
 const selectStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 const btnStyle = 'padding:7px 12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.82rem;cursor:pointer;';
 
+const CURRENCIES = [
+  ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'], ['INR', 'Indian Rupee'],
+  ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'], ['JPY', 'Japanese Yen'],
+  ['AED', 'UAE Dirham'], ['SGD', 'Singapore Dollar'], ['CHF', 'Swiss Franc'],
+  ['CNY', 'Chinese Yuan'], ['SAR', 'Saudi Riyal'], ['BRL', 'Brazilian Real'],
+  ['NGN', 'Nigerian Naira'], ['ZAR', 'South African Rand']
+];
+
+let CUR = 'USD';
+
 // IRS Uniform Lifetime Table: age -> distribution period (for owners age 73+).
 const UNIFORM_TABLE = {
   73: 26.5, 74: 25.5, 75: 24.6, 76: 23.7, 77: 22.9, 78: 22.0, 79: 21.1, 80: 20.2,
@@ -23,7 +33,9 @@ const UNIFORM_TABLE = {
 };
 
 function money(n) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Number.isFinite(n) ? n : 0);
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 0 }).format(Number.isFinite(n) ? n : 0);
+  } catch { return CUR + ' ' + (Number.isFinite(n) ? n : 0).toFixed(0); }
 }
 
 function pct(n) {
@@ -47,6 +59,11 @@ function rmdAgeByBirthYear(birthYear) {
 export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:16px;width:100%;min-width:0;">
+      <!-- Currency -->
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+        <label style="font-size:0.82rem;color:var(--muted);white-space:nowrap;">Currency</label>
+        <select id="rmd-currency" style="${selectStyle}"></select>
+      </div>
 
       <!-- Inputs -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
@@ -60,7 +77,7 @@ export function mount(container) {
             <input id="rmd-age" type="number" min="0" max="120" value="75" style="${inputStyle}" />
           </div>
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">IRA Balance (Dec 31 prior year, $)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">IRA Balance (Dec 31 prior year)</label>
             <input id="rmd-balance" type="number" min="0" step="1000" value="500000" style="${inputStyle}" />
           </div>
           <div>
@@ -101,7 +118,7 @@ export function mount(container) {
             <input id="rmd-acc-0" type="text" value="Traditional IRA" style="${inputStyle}" />
           </div>
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;padding:12px;min-width:0;">
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:6px;">Balance ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:6px;">Balance</label>
             <input id="rmd-bal-0" type="number" min="0" step="1000" value="500000" style="${inputStyle}" />
           </div>
         </div>
@@ -116,7 +133,7 @@ export function mount(container) {
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;min-width:0;">
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Amount to Convert ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Amount to Convert</label>
             <input id="rmd-roth-amt" type="number" min="0" step="1000" value="0" style="${inputStyle}" />
           </div>
           <div>
@@ -182,9 +199,9 @@ export function mount(container) {
               <tr style="text-align:left;border-bottom:2px solid var(--border-outer);">
                 <th style="padding:8px;color:var(--muted);">Age</th>
                 <th style="padding:8px;color:var(--muted);">Year</th>
-                <th style="padding:8px;color:var(--muted);">Year-End Balance ($)</th>
+                <th style="padding:8px;color:var(--muted);">Year-End Balance</th>
                 <th style="padding:8px;color:var(--muted);">Distribution Period</th>
-                <th style="padding:8px;color:var(--muted);">RMD ($)</th>
+                <th style="padding:8px;color:var(--muted);">RMD</th>
                 <th style="padding:8px;color:var(--muted);">Deadline</th>
               </tr>
             </thead>
@@ -211,6 +228,16 @@ export function mount(container) {
 
   const q = (sel) => container.querySelector(sel);
   const status = q('#rmd-status');
+
+  // Populate currency selector
+  const curSel = q('#rmd-currency');
+  CURRENCIES.forEach(([code, name]) => {
+    const o = document.createElement('option');
+    o.value = code; o.textContent = `${code} — ${name}`;
+    curSel.appendChild(o);
+  });
+  curSel.value = CUR;
+  curSel.addEventListener('change', () => { CUR = curSel.value; runAll(); });
   const spouseSel = q('#rmd-spouse');
   const spouseAgeIn = q('#rmd-spouse-age');
 
@@ -239,7 +266,7 @@ export function mount(container) {
         <input class="rmd-acc-name" type="text" value="${name}" style="${inputStyle}" />
       </div>
       <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;padding:12px;min-width:0;">
-        <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:6px;">Balance ($)</label>
+        <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:6px;">Balance</label>
         <input class="rmd-acc-bal" type="number" min="0" step="1000" value="${balance}" style="${inputStyle}" />
       </div>
       <div style="display:flex;align-items:flex-end;min-width:0;">

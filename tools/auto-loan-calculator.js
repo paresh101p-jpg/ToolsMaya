@@ -12,8 +12,20 @@ const inputStyle =
 const selectStyle =
   'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 
+const CURRENCIES = [
+  ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'], ['INR', 'Indian Rupee'],
+  ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'], ['JPY', 'Japanese Yen'],
+  ['AED', 'UAE Dirham'], ['SGD', 'Singapore Dollar'], ['CHF', 'Swiss Franc'],
+  ['CNY', 'Chinese Yuan'], ['SAR', 'Saudi Riyal'], ['BRL', 'Brazilian Real'],
+  ['NGN', 'Nigerian Naira'], ['ZAR', 'South African Rand']
+];
+
+let CUR = 'USD';
+
 function money(n) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n || 0);
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 0 }).format(Number(n) || 0);
+  } catch { return CUR + ' ' + (Number(n) || 0).toFixed(0); }
 }
 
 function fmtRate(n) {
@@ -23,6 +35,11 @@ function fmtRate(n) {
 export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:16px;width:100%;min-width:0;">
+      <!-- Currency -->
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+        <label style="font-size:0.82rem;color:var(--muted);white-space:nowrap;">Currency</label>
+        <select id="alt-currency" style="${selectStyle}"></select>
+      </div>
 
       <!-- About -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
@@ -144,6 +161,16 @@ export function mount(container) {
 
   const q = (sel) => container.querySelector(sel);
   const status = q('#alt-status');
+
+  // Populate currency selector
+  const curSel = q('#alt-currency');
+  CURRENCIES.forEach(([code, name]) => {
+    const o = document.createElement('option');
+    o.value = code; o.textContent = `${code} — ${name}`;
+    curSel.appendChild(o);
+  });
+  curSel.value = CUR;
+  curSel.addEventListener('change', () => { CUR = curSel.value; runAll(); });
 
   function compute() {
     const price = Number(q('#alt-price').value) || 0;
@@ -445,7 +472,7 @@ export function mount(container) {
         grid.appendChild(d);
         return i;
       };
-      const cbInp = mkIn('Cash-Back Rebate ($)', 2500);
+      const cbInp = mkIn('Cash-Back Rebate', 2500);
       const hiApr = mkIn('Standard APR (%)', 6.9);
       const loApr = mkIn('Promo Low APR (%)', 1.9);
       const termInp = mkIn('Term (months)', 60);
@@ -478,10 +505,10 @@ export function mount(container) {
         grid.appendChild(d);
         return i;
       };
-      const budgetInp = mkIn('Target Monthly Payment ($)', 500);
+      const budgetInp = mkIn('Target Monthly Payment', 500);
       const aprInp = mkIn('APR (%)', 6.5);
       const termInp = mkIn('Term (months)', 60);
-      const downInp = mkIn('Down + Trade-In ($)', 8000);
+      const downInp = mkIn('Down + Trade-In', 8000);
       const out = document.createElement('div');
       out.style.cssText = 'padding:12px;border-radius:8px;background:var(--bg);border:1px solid var(--border-outer);font-size:0.88rem;';
       const calcAff = () => {

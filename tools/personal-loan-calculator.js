@@ -11,8 +11,20 @@ const inputStyle =
 const cardStyle =
   'background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;min-width:0;';
 
+const CURRENCIES = [
+  ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'], ['INR', 'Indian Rupee'],
+  ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'], ['JPY', 'Japanese Yen'],
+  ['AED', 'UAE Dirham'], ['SGD', 'Singapore Dollar'], ['CHF', 'Swiss Franc'],
+  ['CNY', 'Chinese Yuan'], ['SAR', 'Saudi Riyal'], ['BRL', 'Brazilian Real'],
+  ['NGN', 'Nigerian Naira'], ['ZAR', 'South African Rand']
+];
+
+let CUR = 'USD';
+
 function money(n) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(Number(n) || 0);
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 2 }).format(Number(n) || 0);
+  } catch { return CUR + ' ' + (Number(n) || 0).toFixed(2); }
 }
 
 function pct(n) {
@@ -99,6 +111,24 @@ export function mount(container) {
     '<div style="font-size:0.85rem;color:var(--muted);line-height:1.6;">Estimate monthly payment, total interest, payoff date, debt-to-income (DTI), origination fee impact, and compare loan offers side by side. 100% client-side — no sign-up, no data upload.</div>';
   root.appendChild(intro);
 
+  // Currency selector
+  const curWrap = document.createElement('div');
+  curWrap.style.cssText = 'display:flex;gap:8px;align-items:center;margin-bottom:10px;';
+  const curLab = document.createElement('label');
+  curLab.style.cssText = 'font-size:0.82rem;color:var(--muted);white-space:nowrap;';
+  curLab.textContent = 'Currency';
+  const curSel = document.createElement('select');
+  curSel.id = 'pl-currency';
+  curSel.style.cssText = inputStyle;
+  CURRENCIES.forEach(([code, name]) => {
+    const o = document.createElement('option');
+    o.value = code; o.textContent = `${code} — ${name}`;
+    curSel.appendChild(o);
+  });
+  curSel.value = 'USD';
+  curWrap.appendChild(curLab); curWrap.appendChild(curSel);
+  root.appendChild(curWrap);
+
   const form = document.createElement('div');
   form.style.cssText = cardStyle;
   form.innerHTML = '<div style="font-size:1rem;font-weight:700;color:var(--text);margin-bottom:10px;">Loan details</div>';
@@ -120,13 +150,13 @@ export function mount(container) {
     return inp;
   }
 
-  const amount = field('Loan amount ($)', 'pl-amount', '15000', 'number', '100', '0');
+  const amount = field('Loan amount', 'pl-amount', '15000', 'number', '100', '0');
   const apr = field('APR (%)', 'pl-apr', '9.5', 'number', '0.01', '0');
   const term = field('Term (months)', 'pl-term', '60', 'number', '1', '1');
-  const fee = field('Origination fee ($)', 'pl-fee', '0', 'number', '1', '0');
-  const extra = field('Extra monthly payment ($)', 'pl-extra', '0', 'number', '10', '0');
-  const income = field('Gross monthly income ($)', 'pl-income', '5000', 'number', '100', '0');
-  const debts = field('Other monthly debts ($)', 'pl-debts', '800', 'number', '10', '0');
+  const fee = field('Origination fee', 'pl-fee', '0', 'number', '1', '0');
+  const extra = field('Extra monthly payment', 'pl-extra', '0', 'number', '10', '0');
+  const income = field('Gross monthly income', 'pl-income', '5000', 'number', '100', '0');
+  const debts = field('Other monthly debts', 'pl-debts', '800', 'number', '10', '0');
   form.appendChild(grid);
 
   // Compare offer
@@ -146,10 +176,10 @@ export function mount(container) {
     inp.style.cssText = inputStyle;
     wrap.appendChild(lab); wrap.appendChild(inp); grid2.appendChild(wrap); return inp;
   }
-  const amount2 = field2('Offer B amount ($)', 'pl2-amount', '15000');
+  const amount2 = field2('Offer B amount', 'pl2-amount', '15000');
   const apr2 = field2('Offer B APR (%)', 'pl2-apr', '11.0');
   const term2 = field2('Offer B term (months)', 'pl2-term', '48');
-  const fee2 = field2('Offer B origination fee ($)', 'pl2-fee', '300');
+  const fee2 = field2('Offer B origination fee', 'pl2-fee', '300');
   form.appendChild(grid2);
 
   const actions = document.createElement('div');
@@ -277,7 +307,7 @@ export function mount(container) {
     ctx.textAlign = 'center';
     ctx.fillText('Year', W / 2, H - 8);
     ctx.textAlign = 'right';
-    ctx.fillText('₹/ $', pad - 8, pad + 10);
+    ctx.fillText(CUR === 'INR' ? '₹' : '$', pad - 8, pad + 10);
     // Draw stacked bars by year
     for (let y = 0; y < years; y++) {
       let yrPrin = 0, yrInt = 0;
@@ -390,6 +420,7 @@ export function mount(container) {
     render();
   });
   [amount,apr,term,fee,extra,income,debts,amount2,apr2,term2,fee2].forEach(el=>el.addEventListener('input', render));
+  curSel.addEventListener('change', () => { CUR = curSel.value; render(); });
 
   render();
 }

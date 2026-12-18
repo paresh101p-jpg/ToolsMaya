@@ -203,10 +203,26 @@ export function buildModel(inputs) {
   };
 }
 
-const money = (n) => '$' + Math.max(0, Math.round(Number(n) || 0)).toLocaleString('en-US');
-const money2 = (n) =>
-  '$' +
-  (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const CURRENCIES = [
+  ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'], ['INR', 'Indian Rupee'],
+  ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'], ['JPY', 'Japanese Yen'],
+  ['AED', 'UAE Dirham'], ['SGD', 'Singapore Dollar'], ['CHF', 'Swiss Franc'],
+  ['CNY', 'Chinese Yuan'], ['SAR', 'Saudi Riyal'], ['BRL', 'Brazilian Real'],
+  ['NGN', 'Nigerian Naira'], ['ZAR', 'South African Rand']
+];
+
+let CUR = 'USD';
+
+const money = (n) => {
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 0 }).format(Math.max(0, Math.round(Number(n) || 0)));
+  } catch { return CUR + ' ' + Math.max(0, Math.round(Number(n) || 0)).toFixed(0); }
+};
+const money2 = (n) => {
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(n) || 0);
+  } catch { return CUR + ' ' + (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+};
 const monthYear = (d) => d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 const fullDate = (d) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 const duration = (months) => {
@@ -240,6 +256,11 @@ const statCard = (label, value, hint = '', tone = '') => `
 export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:16px;width:100%;min-width:0;">
+      <!-- Currency -->
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+        <label style="font-size:0.82rem;color:var(--muted);white-space:nowrap;">Currency</label>
+        <select id="m-currency" style="${inputStyle}"></select>
+      </div>
 
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;">
         ${PRESETS.map(
@@ -252,10 +273,10 @@ export function mount(container) {
       <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));min-width:0;">
         <div style="${cardStyle}">
           <strong style="font-size:0.82rem;">Loan</strong>
-          <label style="font-size:0.8rem;">Home price ($)
+          <label style="font-size:0.8rem;">Home price
             <input id="m-price" type="number" value="400000" min="0" step="5000" style="${inputStyle}" />
           </label>
-          <label style="font-size:0.8rem;">Down payment ($) · <span id="m-down-pct">20.0%</span>
+          <label style="font-size:0.8rem;">Down payment · <span id="m-down-pct">20.0%</span>
             <input id="m-down" type="number" value="80000" min="0" step="1000" style="${inputStyle}" />
           </label>
           <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));">
@@ -291,10 +312,10 @@ export function mount(container) {
 
         <div style="${cardStyle}">
           <strong style="font-size:0.82rem;">Extra payments &amp; PMI</strong>
-          <label style="font-size:0.8rem;">Extra monthly ($)
+          <label style="font-size:0.8rem;">Extra monthly
             <input id="m-extra" type="number" value="0" min="0" step="50" style="${inputStyle}" />
           </label>
-          <label style="font-size:0.8rem;">Extra yearly lump ($)
+          <label style="font-size:0.8rem;">Extra yearly lump
             <input id="m-extra-yr" type="number" value="0" min="0" step="500" style="${inputStyle}" />
           </label>
           <label style="font-size:0.8rem;">PMI rate (%/yr, if under 20% down)
@@ -346,7 +367,7 @@ export function mount(container) {
                 <option value="180">15 years</option>
               </select>
             </label>
-            <label style="font-size:0.8rem;">Closing costs ($)
+            <label style="font-size:0.8rem;">Closing costs
               <input id="refi-costs" type="number" value="5000" min="0" step="500" style="${inputStyle}" />
             </label>
             <div style="margin-top:6px;font-size:0.8rem;color:var(--muted);">
@@ -359,10 +380,10 @@ export function mount(container) {
         <div style="${cardStyle}">
           <strong style="font-size:0.86rem;">Debt-to-Income (DTI) Ratio</strong>
           <div style="display:grid;gap:8px;">
-            <label style="font-size:0.8rem;">Gross monthly income ($)
+            <label style="font-size:0.8rem;">Gross monthly income
               <input id="dti-income" type="number" value="0" min="0" step="1000" placeholder="e.g. 10000" style="${inputStyle}" />
             </label>
-            <label style="font-size:0.8rem;">Other monthly debts ($) — car, student loans, cards
+            <label style="font-size:0.8rem;">Other monthly debts — car, student loans, cards
               <input id="dti-debts" type="number" value="0" min="0" step="100" style="${inputStyle}" />
             </label>
             <div style="margin-top:6px;">
@@ -412,6 +433,16 @@ export function mount(container) {
   `;
 
   const q = (id) => container.querySelector(`#${id}`);
+
+  // Populate currency selector
+  const curSel = q('m-currency');
+  CURRENCIES.forEach(([code, name]) => {
+    const o = document.createElement('option');
+    o.value = code; o.textContent = `${code} — ${name}`;
+    curSel.appendChild(o);
+  });
+  curSel.value = CUR;
+  curSel.addEventListener('change', () => { CUR = curSel.value; render(); });
   let view = 'monthly';
   let model = null;
 

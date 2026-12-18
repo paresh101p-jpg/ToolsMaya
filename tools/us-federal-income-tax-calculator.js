@@ -9,8 +9,20 @@
 const inputStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 const selectStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 
+const CURRENCIES = [
+  ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'], ['INR', 'Indian Rupee'],
+  ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'], ['JPY', 'Japanese Yen'],
+  ['AED', 'UAE Dirham'], ['SGD', 'Singapore Dollar'], ['CHF', 'Swiss Franc'],
+  ['CNY', 'Chinese Yuan'], ['SAR', 'Saudi Riyal'], ['BRL', 'Brazilian Real'],
+  ['NGN', 'Nigerian Naira'], ['ZAR', 'South African Rand']
+];
+
+let CUR = 'USD';
+
 function money(n) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n || 0);
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 0 }).format(Number(n) || 0);
+  } catch { return CUR + ' ' + (Number(n) || 0).toFixed(0); }
 }
 
 function pc(n) {
@@ -168,6 +180,12 @@ export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:16px;width:100%;min-width:0;">
 
+      <!-- Currency -->
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+        <label style="font-size:0.82rem;color:var(--muted);white-space:nowrap;">Currency</label>
+        <select id="usfed-currency" style="${selectStyle}"></select>
+      </div>
+
       <!-- About -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
         <p style="margin:0 0 8px;color:var(--muted);font-size:0.88rem;">Tax Year 2026 (file in 2027) · Federal + State + FICA + Capital Gains · All figures are estimates; consult a tax professional for filing.</p>
@@ -181,7 +199,7 @@ export function mount(container) {
         </h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;min-width:0;">
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Gross Annual Income ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Gross Annual Income</label>
             <input id="it-income" type="number" min="0" step="1000" value="75000" style="${inputStyle}" />
           </div>
           <div>
@@ -323,7 +341,7 @@ export function mount(container) {
           <p style="margin:0;font-size:0.8rem;color:var(--muted);">Scenario B starts from your current entries — change any field to see the tax difference.</p>
           <div id="compare-inputs" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;min-width:0;">
             <div>
-              <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Gross Annual Income ($)</label>
+              <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Gross Annual Income</label>
               <input id="it-income-b" type="number" min="0" step="1000" value="75000" style="${inputStyle}" />
             </div>
             <div>
@@ -446,6 +464,16 @@ export function mount(container) {
 
   const q = (sel) => container.querySelector(sel);
   const status = q('#it-status-msg');
+
+  // Populate currency selector
+  const curSel = q('#usfed-currency');
+  CURRENCIES.forEach(([code, name]) => {
+    const o = document.createElement('option');
+    o.value = code; o.textContent = `${code} — ${name}`;
+    curSel.appendChild(o);
+  });
+  curSel.value = CUR;
+  curSel.addEventListener('change', () => { CUR = curSel.value; runAll(); });
 
   const freqMultiplier = { year: 1, month: 12, biweekly: 26, weekly: 52 };
 

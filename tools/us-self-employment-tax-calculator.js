@@ -9,8 +9,20 @@
 const inputStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 const selectStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 
+const CURRENCIES = [
+  ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'], ['INR', 'Indian Rupee'],
+  ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'], ['JPY', 'Japanese Yen'],
+  ['AED', 'UAE Dirham'], ['SGD', 'Singapore Dollar'], ['CHF', 'Swiss Franc'],
+  ['CNY', 'Chinese Yuan'], ['SAR', 'Saudi Riyal'], ['BRL', 'Brazilian Real'],
+  ['NGN', 'Nigerian Naira'], ['ZAR', 'South African Rand']
+];
+
+let CUR = 'USD';
+
 function money(n) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n || 0);
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 0 }).format(Number(n) || 0);
+  } catch { return CUR + ' ' + (Number(n) || 0).toFixed(0); }
 }
 
 function pc(n) {
@@ -136,11 +148,16 @@ const STATE_OPTIONS = Object.keys(STATE_RULES)
 export function mount(root) {
   root.innerHTML = `
     <div style="display:flex;flex-direction:column;gap:18px;width:100%;max-width:100%;box-sizing:border-box;">
+      <!-- Currency -->
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+        <label style="font-size:0.82rem;color:var(--muted);white-space:nowrap;">Currency</label>
+        <select id="se-currency" style="${selectStyle}"></select>
+      </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;width:100%;box-sizing:border-box;">
         <div style="background:var(--surface);border:1px solid var(--border-outer);border-radius:12px;padding:16px;min-width:0;box-sizing:border-box;">
           <h3 style="margin:0 0 12px 0;font-size:1.05rem;">1. Income &amp; Expenses (2026)</h3>
           <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:12px;">
-            Gross 1099 / Self-Employment Income ($)
+            Gross 1099 / Self-Employment Income
             <input id="se-gross" type="number" min="0" step="500" value="95000" style="${inputStyle}" />
           </label>
           <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:12px;">
@@ -148,7 +165,7 @@ export function mount(root) {
             <input id="se-expenses" type="number" min="0" step="250" value="12000" style="${inputStyle}" />
           </label>
           <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:12px;">
-            Other W-2 Wages (Optional, $)
+            Other W-2 Wages (Optional)
             <input id="se-w2" type="number" min="0" step="1000" value="0" style="${inputStyle}" />
           </label>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -370,6 +387,17 @@ export function mount(root) {
     el.addEventListener('input', update);
     el.addEventListener('change', update);
   });
+
+  const curSel = root.querySelector('#se-currency');
+  if (curSel) {
+    CURRENCIES.forEach(([code, name]) => {
+      const o = document.createElement('option');
+      o.value = code; o.textContent = `${code} — ${name}`;
+      curSel.appendChild(o);
+    });
+    curSel.value = CUR;
+    curSel.addEventListener('change', () => { CUR = curSel.value; update(); });
+  }
 
   root.querySelector('#se-copy').addEventListener('click', async () => {
     try {

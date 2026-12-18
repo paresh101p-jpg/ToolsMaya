@@ -9,10 +9,22 @@
 const inputStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 const selectStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 
+const CURRENCIES = [
+  ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'], ['INR', 'Indian Rupee'],
+  ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'], ['JPY', 'Japanese Yen'],
+  ['AED', 'UAE Dirham'], ['SGD', 'Singapore Dollar'], ['CHF', 'Swiss Franc'],
+  ['CNY', 'Chinese Yuan'], ['SAR', 'Saudi Riyal'], ['BRL', 'Brazilian Real'],
+  ['NGN', 'Nigerian Naira'], ['ZAR', 'South African Rand']
+];
+
+let CUR = 'USD';
+
 const esc = (t) => { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
 
 function money(n) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Number.isFinite(n) ? n : 0);
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 0 }).format(Number.isFinite(n) ? n : 0);
+  } catch { return CUR + ' ' + (Number.isFinite(n) ? n : 0).toFixed(0); }
 }
 
 function pct(n) {
@@ -26,6 +38,11 @@ function monthName(date) {
 export function mount(container) {
   container.innerHTML = `
     <div style="display:flex;flex-direction:column;gap:14px;width:100%;min-width:0;">
+      <!-- Currency -->
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+        <label style="font-size:0.82rem;color:var(--muted);white-space:nowrap;">Currency</label>
+        <select id="ef-currency" style="${selectStyle}"></select>
+      </div>
 
       <!-- Header -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
@@ -48,7 +65,7 @@ export function mount(container) {
         <h3 style="margin:0 0 10px;font-size:1rem;display:flex;align-items:center;gap:8px;">Core inputs</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;min-width:0;">
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Monthly Expenses ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Monthly Expenses</label>
             <input id="ef-expenses" type="number" min="0" step="50" value="4500" style="${inputStyle}" />
           </div>
           <div>
@@ -61,11 +78,11 @@ export function mount(container) {
             </select>
           </div>
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Current Savings ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Current Savings</label>
             <input id="ef-current" type="number" min="0" step="100" value="8000" style="${inputStyle}" />
           </div>
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Monthly Contribution ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Monthly Contribution</label>
             <input id="ef-contribution" type="number" min="0" step="50" value="750" style="${inputStyle}" />
           </div>
           <div>
@@ -87,7 +104,7 @@ export function mount(container) {
         <p style="margin:0 0 10px;color:var(--muted);font-size:0.85rem;">Target based on gross vs. net income percentage instead of fixed expenses.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;min-width:0;">
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Gross Monthly Income ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Gross Monthly Income</label>
             <input id="ef-gross" type="number" min="0" step="500" value="6500" style="${inputStyle}" />
           </div>
           <div>
@@ -116,7 +133,7 @@ export function mount(container) {
         <p style="margin:0 0 10px;color:var(--muted);font-size:0.85rem;">Adjust months multiplier based on job stability, industry risk and fixed debt obligations.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;min-width:0;">
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Monthly Debt Payments ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Monthly Debt Payments</label>
             <input id="ef-debt" type="number" min="0" step="50" value="0" style="${inputStyle}" />
           </div>
           <div>
@@ -153,7 +170,7 @@ export function mount(container) {
         <p style="margin:0 0 10px;color:var(--muted);font-size:0.85rem;">Simulate a large expense or income drop and see the timeline impact.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;min-width:0;">
           <div>
-            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">One-time Expense ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">One-time Expense</label>
             <input id="ef-shock-expense" type="number" min="0" step="100" value="0" style="${inputStyle}" />
           </div>
           <div>
@@ -228,6 +245,16 @@ export function mount(container) {
 
   const q = (sel) => container.querySelector(sel);
   const status = q('#ef-status');
+
+  // Populate currency selector
+  const curSel = q('#ef-currency');
+  CURRENCIES.forEach(([code, name]) => {
+    const o = document.createElement('option');
+    o.value = code; o.textContent = `${code} — ${name}`;
+    curSel.appendChild(o);
+  });
+  curSel.value = CUR;
+  curSel.addEventListener('change', () => { CUR = curSel.value; compute(); });
 
   // ---------- Calculation ----------
   const compute = () => {

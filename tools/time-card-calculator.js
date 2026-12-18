@@ -63,6 +63,22 @@ export function mount(container) {
     }
   } catch (_) { /* ignore */ }
 
+const CURRENCIES = [
+  ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'], ['INR', 'Indian Rupee'],
+  ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'], ['JPY', 'Japanese Yen'],
+  ['AED', 'UAE Dirham'], ['SGD', 'Singapore Dollar'], ['CHF', 'Swiss Franc'],
+  ['CNY', 'Chinese Yuan'], ['SAR', 'Saudi Riyal'], ['BRL', 'Brazilian Real'],
+  ['NGN', 'Nigerian Naira'], ['ZAR', 'South African Rand']
+];
+
+let CUR = 'USD';
+
+function money(n) {
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(n) || 0);
+  } catch { return CUR + ' ' + (Number(n) || 0).toFixed(2); }
+}
+
   const wrap = el('div', 'display:flex;flex-direction:column;gap:16px;width:100%;min-width:0;box-sizing:border-box;');
 
   const head = el('div', 'display:flex;flex-direction:column;gap:6px;');
@@ -102,6 +118,19 @@ export function mount(container) {
     state.hourlyRate = Number.isFinite(n) && n >= 0 ? n : 0;
     saveSettings(); recalc();
   });
+
+  const curGroup = el('div', 'min-width:0;');
+  curGroup.appendChild(el('label', labelStyle, 'Currency'));
+  const curSelect = el('select', inputStyle);
+  CURRENCIES.forEach(([code, name]) => {
+    const o = document.createElement('option');
+    o.value = code;
+    o.textContent = `${code} — ${name}`;
+    curSelect.appendChild(o);
+  });
+  curSelect.value = CUR;
+  curSelect.addEventListener('change', () => { CUR = curSelect.value; saveSettings(); recalc(); });
+  curGroup.appendChild(curSelect);
 
   const roundGroup = el('div', 'min-width:0;');
   roundGroup.appendChild(el('label', labelStyle, 'Round totals to'));
@@ -421,7 +450,7 @@ export function mount(container) {
     totalHoursVal.textContent = fmtHours(totalMin);
     regularVal.textContent = fmtHours(regularMin);
     overtimeVal.textContent = fmtHours(otMin);
-    grossVal.textContent = rateVal > 0 ? ('$' + gross.toFixed(2)) : 'Set rate';
+    grossVal.textContent = rateVal > 0 ? money(gross) : 'Set rate';
 
     state._totalHours = Number(fmtHours(totalMin));
     state._overtimeHours = Number(fmtHours(otMin));

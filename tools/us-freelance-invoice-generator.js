@@ -32,8 +32,20 @@ const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov
 const inputStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 const selectStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 
+const CURRENCIES = [
+  ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'], ['INR', 'Indian Rupee'],
+  ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'], ['JPY', 'Japanese Yen'],
+  ['AED', 'UAE Dirham'], ['SGD', 'Singapore Dollar'], ['CHF', 'Swiss Franc'],
+  ['CNY', 'Chinese Yuan'], ['SAR', 'Saudi Riyal'], ['BRL', 'Brazilian Real'],
+  ['NGN', 'Nigerian Naira'], ['ZAR', 'South African Rand']
+];
+
+let CUR = 'USD';
+
 function money(n) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n || 0);
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR }).format(Number(n) || 0);
+  } catch { return CUR + ' ' + (Number(n) || 0).toFixed(2); }
 }
 
 // Escape user-controlled text before inserting into the print invoice HTML (XSS prevention).
@@ -63,6 +75,11 @@ export function mount(container) {
 
   container.innerHTML = `
     <div style="display:grid;gap:16px;width:100%;min-width:0;">
+      <!-- Currency -->
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+        <label style="font-size:0.82rem;color:var(--muted);white-space:nowrap;">Currency</label>
+        <select id="inv-currency" style="${selectStyle}"></select>
+      </div>
 
       <!-- Header / Business Info -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
@@ -213,7 +230,7 @@ export function mount(container) {
         </h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;min-width:0;">
           <div style="display:grid;gap:4px;min-width:0;">
-            <label style="font-size:0.82rem;color:var(--muted);display:block;">Annual Net Income ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;">Annual Net Income</label>
             <input id="qtr-income" type="number" value="0" step="0.01" style="${inputStyle}" />
           </div>
           <div style="display:grid;gap:4px;min-width:0;">
@@ -239,7 +256,7 @@ export function mount(container) {
         </h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;min-width:0;">
           <div style="display:grid;gap:4px;min-width:0;">
-            <label style="font-size:0.82rem;color:var(--muted);display:block;">Amount ($)</label>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;">Amount</label>
             <input id="qr-amount" type="number" value="0" step="0.01" style="${inputStyle}" />
           </div>
           <div style="display:grid;gap:4px;min-width:0;">
@@ -284,6 +301,16 @@ export function mount(container) {
 
   const q = (sel) => container.querySelector(sel);
   const status = q('#inv-status');
+
+  // Populate currency selector
+  const curSel = q('#inv-currency');
+  CURRENCIES.forEach(([code, name]) => {
+    const o = document.createElement('option');
+    o.value = code; o.textContent = `${code} — ${name}`;
+    curSel.appendChild(o);
+  });
+  curSel.value = CUR;
+  curSel.addEventListener('change', () => { CUR = curSel.value; calcTotals(); renderItems(); });
 
   // ----- client history & auto-save (localStorage) -----
   const STORAGE_KEY = 'toolsmaya-invoice-client';

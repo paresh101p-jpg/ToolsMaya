@@ -95,22 +95,30 @@ const BENCHMARKS = {
   custom: { label: 'Custom rate (use the field)', rate: null }
 };
 
+const CURRENCIES = [
+  ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'], ['INR', 'Indian Rupee'],
+  ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'], ['JPY', 'Japanese Yen'],
+  ['AED', 'UAE Dirham'], ['SGD', 'Singapore Dollar'], ['CHF', 'Swiss Franc'],
+  ['CNY', 'Chinese Yuan'], ['SAR', 'Saudi Riyal'], ['BRL', 'Brazilian Real'],
+  ['NGN', 'Nigerian Naira'], ['ZAR', 'South African Rand']
+];
+
+let CUR = 'USD';
+
 function money(n) {
-  const v = Number.isFinite(n) ? n : 0;
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0
-  }).format(v);
+  try {
+    const v = Number.isFinite(n) ? n : 0;
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 0 }).format(v);
+  } catch { return CUR + ' ' + (Number.isFinite(n) ? n : 0).toFixed(0); }
 }
 
 function compact(n) {
   const v = Number.isFinite(n) ? n : 0;
   const sign = v < 0 ? '-' : '';
   const a = Math.abs(v);
-  if (a >= 1000000) return `${sign}$${(a / 1000000).toFixed(1)}M`;
-  if (a >= 1000) return `${sign}$${Math.round(a / 1000)}k`;
-  return `${sign}$${Math.round(a)}`;
+  if (a >= 1000000) return `${sign}${CUR}${(a / 1000000).toFixed(1)}M`;
+  if (a >= 1000) return `${sign}${CUR}${Math.round(a / 1000)}k`;
+  return `${sign}${CUR}${Math.round(a)}`;
 }
 
 export function mount(root) {
@@ -123,6 +131,11 @@ export function mount(root) {
 
   root.innerHTML = `
     <div style="display:flex;flex-direction:column;gap:18px;width:100%;max-width:100%;box-sizing:border-box;">
+      <!-- Currency -->
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+        <label style="font-size:0.82rem;color:var(--muted);white-space:nowrap;">Currency</label>
+        <select id="rb-currency" style="${selectStyle}"></select>
+      </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;width:100%;box-sizing:border-box;">
 
         <section style="${cardStyle}">
@@ -136,7 +149,7 @@ export function mount(root) {
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
             <label style="display:block;font-size:0.83rem;font-weight:600;">
-              Home Price ($)
+              Home Price
               <input id="rb-price" type="number" min="50000" step="5000" value="420000" style="${inputStyle}" />
             </label>
             <label style="display:block;font-size:0.83rem;font-weight:600;">
@@ -651,6 +664,17 @@ export function mount(root) {
     els[id].addEventListener('input', update);
     els[id].addEventListener('change', update);
   });
+
+  const curSel = root.querySelector('#rb-currency');
+  if (curSel) {
+    CURRENCIES.forEach(([code, name]) => {
+      const o = document.createElement('option');
+      o.value = code; o.textContent = `${code} — ${name}`;
+      curSel.appendChild(o);
+    });
+    curSel.value = CUR;
+    curSel.addEventListener('change', () => { CUR = curSel.value; update(); });
+  }
 
   root.querySelector('#rb-csv').addEventListener('click', downloadCsv);
 

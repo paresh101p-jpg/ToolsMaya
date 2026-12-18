@@ -1,4 +1,22 @@
 export function mount(container) {
+  const CURRENCIES = [
+    ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'], ['INR', 'Indian Rupee'],
+    ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'], ['JPY', 'Japanese Yen'],
+    ['AED', 'UAE Dirham'], ['SGD', 'Singapore Dollar'], ['CHF', 'Swiss Franc'],
+    ['CNY', 'Chinese Yuan'], ['SAR', 'Saudi Riyal'], ['BRL', 'Brazilian Real'],
+    ['NGN', 'Nigerian Naira'], ['ZAR', 'South African Rand']
+  ];
+  let CUR = 'USD';
+  function money(n) {
+    try {
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 0 }).format(Math.round(Number(n) || 0));
+    } catch { return CUR + ' ' + Math.round(Number(n) || 0).toFixed(0); }
+  }
+  function money2(n) {
+    try {
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(n) || 0);
+    } catch { return CUR + ' ' + (Number(n) || 0).toFixed(2); }
+  }
   const STD_DEDUCTION = { single: 15000, mfj: 30000, hoh: 22500 };
   const BRACKETS = {
     single: [[11925, 0.10], [48475, 0.12], [103350, 0.22], [197300, 0.24], [250525, 0.32], [626350, 0.35], [Infinity, 0.37]],
@@ -56,6 +74,24 @@ export function mount(container) {
   expInput.min = '0';
   expInput.value = '12000';
 
+  // Currency selector
+  const curWrap = el('div', 'se-field');
+  curWrap.appendChild(el('label', '', 'Currency'));
+  const curSel = el('select');
+  CURRENCIES.forEach(([code, name]) => {
+    const o = document.createElement('option');
+    o.value = code;
+    o.textContent = `${code} — ${name}`;
+    curSel.appendChild(o);
+  });
+  curSel.value = CUR;
+  curSel.className = '';
+  curSel.style.cssText = 'width:100%;padding:9px 12px;border:1px solid var(--border-color, #cbd5e1);border-radius:8px;font-size:0.94rem;background:var(--input-bg, #fff);color:inherit;box-sizing:border-box;';
+  curWrap.appendChild(curSel);
+  grid.appendChild(curWrap);
+
+  curSel.addEventListener('change', () => { CUR = curSel.value; update(); });
+
   const statusSel = el('select');
   [['single', 'Single'], ['mfj', 'Married Filing Jointly'], ['hoh', 'Head of Household']].forEach(([v, t]) => {
     const o = el('option', '', t);
@@ -70,8 +106,8 @@ export function mount(container) {
   statePct.step = '0.1';
   statePct.value = '5';
 
-  grid.appendChild(makeField('Gross 1099-NEC Income ($)', grossInput));
-  grid.appendChild(makeField('Business Expenses ($)', expInput));
+  grid.appendChild(makeField('Gross 1099-NEC Income', grossInput));
+  grid.appendChild(makeField('Business Expenses', expInput));
   grid.appendChild(makeField('Filing Status', statusSel));
   grid.appendChild(makeField('Est. State Tax Rate (%)', statePct));
   card.appendChild(grid);
@@ -144,10 +180,10 @@ export function mount(container) {
     const qState = stateTax / 4;
     const qTotal = totalAll / 4;
 
-    setKpi(kNet, 'Net Schedule C Profit', `$${netProfit.toLocaleString('en-US', { maximumFractionDigits: 0 })}`);
-    setKpi(kSe, 'Self-Employment Tax (15.3%)', `$${seTax.toLocaleString('en-US', { maximumFractionDigits: 0 })}`);
-    setKpi(kFed, 'Federal Income Tax', `$${fedTax.toLocaleString('en-US', { maximumFractionDigits: 0 })}`);
-    setKpi(kQtr, 'Total Quarterly Payment', `$${qTotal.toLocaleString('en-US', { maximumFractionDigits: 0 })}`);
+    setKpi(kNet, 'Net Schedule C Profit', money(netProfit));
+    setKpi(kSe, 'Self-Employment Tax (15.3%)', money(seTax));
+    setKpi(kFed, 'Federal Income Tax', money(fedTax));
+    setKpi(kQtr, 'Total Quarterly Payment', money(qTotal));
 
     const quarters = [
       ['Q1 (Jan–Mar)', 'April 15'],
@@ -160,9 +196,9 @@ export function mount(container) {
       const tr = el('tr');
       tr.appendChild(el('td', '', q));
       tr.appendChild(el('td', '', due));
-      tr.appendChild(el('td', '', `$${qFedSe.toFixed(2)}`));
-      tr.appendChild(el('td', '', `$${qState.toFixed(2)}`));
-      tr.appendChild(el('td', '', `$${qTotal.toFixed(2)}`));
+      tr.appendChild(el('td', '', money2(qFedSe)));
+      tr.appendChild(el('td', '', money2(qState)));
+      tr.appendChild(el('td', '', money2(qTotal)));
       tbody.appendChild(tr);
     });
     lastQ = { quarters, qFedSe, qState, qTotal };

@@ -8,21 +8,32 @@
 
 const inputStyle =
   'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
+const selectStyle =
+  'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 const labelStyle = 'font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;';
-const cellStyle = 'padding:7px 8px;border-bottom:1px solid var(--border);text-align:right;';
-const headStyle = 'padding:7px 8px;border-bottom:2px solid var(--border);text-align:right;font-size:0.8rem;color:var(--muted);';
+
+const CURRENCIES = [
+  ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'], ['INR', 'Indian Rupee'],
+  ['CAD', 'Canadian Dollar'], ['AUD', 'Australian Dollar'], ['JPY', 'Japanese Yen'],
+  ['AED', 'UAE Dirham'], ['SGD', 'Singapore Dollar'], ['CHF', 'Swiss Franc'],
+  ['CNY', 'Chinese Yuan'], ['SAR', 'Saudi Riyal'], ['BRL', 'Brazilian Real'],
+  ['NGN', 'Nigerian Naira'], ['ZAR', 'South African Rand']
+];
+
+let CUR = 'USD';
 
 function money(n) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency', currency: 'USD', maximumFractionDigits: 0
-  }).format(Math.round(n || 0));
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 0 }).format(Math.round(Number(n) || 0));
+  } catch { return CUR + ' ' + Math.round(Number(n) || 0).toFixed(0); }
 }
-
 function money2(n) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2
-  }).format(n || 0);
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(n) || 0);
+  } catch { return CUR + ' ' + (Number(n) || 0).toFixed(2); }
 }
+const cellStyle = 'padding:7px 8px;border-bottom:1px solid var(--border);text-align:right;';
+const headStyle = 'padding:7px 8px;border-bottom:2px solid var(--border);text-align:right;font-size:0.8rem;color:var(--muted);';
 
 function fmtRate(n) {
   return Number(n || 0).toFixed(2) + '%';
@@ -92,6 +103,11 @@ function yearTable(rows) {
 export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:16px;width:100%;min-width:0;">
+      <!-- Currency -->
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+        <label style="font-size:0.82rem;color:var(--muted);white-space:nowrap;">Currency</label>
+        <select id="rf-currency" style="${selectStyle}"></select>
+      </div>
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
         <h2 style="margin:0 0 6px;font-size:1.2rem;">Refinance Calculator</h2>
         <p style="margin:0;color:var(--muted);font-size:0.88rem;">
@@ -105,7 +121,7 @@ export function mount(container) {
         <h3 style="margin:0 0 14px;font-size:1.02rem;">Current Mortgage</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;min-width:0;">
           <div>
-            <label style="${labelStyle}" for="rf-balance">Remaining Balance (\$)</label>
+            <label style="${labelStyle}" for="rf-balance">Remaining Balance</label>
             <input id="rf-balance" type="number" min="0" step="1000" value="280000" style="${inputStyle}" />
           </div>
           <div>
@@ -117,7 +133,7 @@ export function mount(container) {
             <input id="rf-term" type="number" min="1" max="40" step="1" value="24" style="${inputStyle}" />
           </div>
           <div>
-            <label style="${labelStyle}" for="rf-home">Home Value (\$)</label>
+            <label style="${labelStyle}" for="rf-home">Home Value</label>
             <input id="rf-home" type="number" min="0" step="5000" value="400000" style="${inputStyle}" />
           </div>
           <div>
@@ -137,11 +153,11 @@ export function mount(container) {
             <input id="rf-newterm" type="number" min="1" max="40" step="1" value="30" style="${inputStyle}" />
           </div>
           <div>
-            <label style="${labelStyle}" for="rf-costs">Closing Costs (\$)</label>
+            <label style="${labelStyle}" for="rf-costs">Closing Costs</label>
             <input id="rf-costs" type="number" min="0" step="100" value="5000" style="${inputStyle}" />
           </div>
           <div>
-            <label style="${labelStyle}" for="rf-cashout">Cash-Out Amount (\$)</label>
+            <label style="${labelStyle}" for="rf-cashout">Cash-Out Amount</label>
             <input id="rf-cashout" type="number" min="0" step="1000" value="0" style="${inputStyle}" />
           </div>
           <div>
@@ -180,6 +196,17 @@ export function mount(container) {
   `;
 
   const ids = ['rf-balance', 'rf-rate', 'rf-term', 'rf-home', 'rf-bracket', 'rf-newrate', 'rf-newterm', 'rf-costs', 'rf-cashout', 'rf-roll', 'rf-biweekly'];
+
+  // Populate currency selector
+  const curSel = document.getElementById('rf-currency');
+  CURRENCIES.forEach(([code, name]) => {
+    const o = document.createElement('option');
+    o.value = code;
+    o.textContent = `${code} — ${name}`;
+    curSel.appendChild(o);
+  });
+  curSel.value = CUR;
+  curSel.addEventListener('change', () => { CUR = curSel.value; compute(); });
   const results = document.getElementById('rf-results');
   const table = document.getElementById('rf-table');
   const status = document.getElementById('rf-status');
