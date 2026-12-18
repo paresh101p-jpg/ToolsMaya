@@ -12,6 +12,20 @@
         "Export options: export academic records and grade breakdowns directly to CSV or PDF formats in addition to print and clipboard"
       ],
       "discoveredAt": "2026-12-18T18:52:04.479Z"
+    },
+    {
+      "slug": "paycheck-calculator",
+      "name": "Paycheck & Take-Home Pay Calculator",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-05",
+      "missingFeatures": [
+        "Paycheck comparison tool: Side-by-side comparison of different pay structures, locations, or tax years to visualize financial impact.",
+        "Custom tax bracket override: Manual entry fields for specific state tax rates, local/city taxes (e.g., NYC, Yonkers), or custom pre-tax deduction limits beyond standard defaults.",
+        "Employer cost breakdown: Calculation of total employer payroll expenses, including employer FICA matching, FUTA, SUTA, and workers' compensation insurance.",
+        "Hourly to salaried converter with annualized variable hours: Support for fluctuating weekly hours, irregular overtime multipliers, and shifting hourly rates within the same pay period.",
+        "Year-to-date (YTD) cumulative tracking: Input field for earnings already accumulated this calendar year to accurately calculate phase-outs for Social Security wage bases and additional Medicare taxes."
+      ],
+      "discoveredAt": "2026-12-18T22:45:01.521Z"
     }
   ],
   "checkedToday": {
@@ -19,6 +33,7 @@
     "image-to-pdf": "2026-12-18",
     "text-to-speech": "2026-12-18",
     "password-strength-checker": "2026-12-18",
-    "gpa-grade-calculator": "2026-12-18"
+    "gpa-grade-calculator": "2026-12-18",
+    "paycheck-calculator": "2026-12-18"
   }
 }
