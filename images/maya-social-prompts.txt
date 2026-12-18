@@ -572,3 +572,8 @@ DATE: 2026-12-18
 TOOL: JSON-LD Schema Markup Generator & Rich Snippet Preview (https://toolsmaya.com/?tool=schema-markup-generator)
 TYPE: 3:4 Instagram/Facebook Reel & Carousel Cover
 PROMPT: Clean editorial flat-lay of a modern laptop displaying a glowing Google Rich Snippet search result with 5 gold stars and structured JSON-LD code card, warm minimal desk aesthetic, soft natural daylight, subtle teal and cobalt accents, high-contrast typography space at top, photorealistic, 3:4 vertical aspect ratio.
+
+DATE: 2026-12-18
+TOOL: Instagram Reels Caption & Hashtag Generator (https://toolsmaya.com/?tool=instagram-reels-caption-generator)
+TYPE: 3:4 Instagram/Facebook Reel & Carousel Cover
+PROMPT: Clean editorial flat-lay of a modern smartphone displaying a scroll-stopping Instagram Reel with an engaging caption, hook emojis and hashtags overlaid, vibrant mobile UI aesthetic, soft gradient background in coral and cream, high-contrast copy space at top for text, photorealistic, 3:4 vertical aspect ratio.
