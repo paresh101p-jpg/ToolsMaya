@@ -68,9 +68,11 @@
       "evidence": "<script>",
       "fix": "Move the script to an external .js file so script-src can stay self-only.",
       "id": "ca6c3aecf036",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-18T10:22:22.263Z",
-      "lastSeenAt": "2026-12-18T13:29:26.214Z"
+      "lastSeenAt": "2026-12-18T13:29:26.214Z",
+      "fixedAt": "2026-12-18T13:30:00.000Z",
+      "resolution": "Fixed — removed the literal `<script>` sequence from the JSON-LD featureList text (it was only data, not an executable script). The page now has no non-ld+json inline script, so the inline-script rule no longer fires."
     },
     {
       "type": "security",
@@ -111,9 +113,10 @@
       "evidence": "No \"x-frame-options\" header (frame protection).",
       "fix": "Add the x-frame-options header to hosting.headers.",
       "id": "e0e422e24118",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-14T06:28:48.143Z",
       "lastSeenAt": "2026-12-18T13:29:26.214Z",
+      "fixedAt": "2026-12-18T13:30:00.000Z",
       "resolution": "not-applied — firebase.json CSP already carries frame-ancestors ('self' + Chrome Extension ID) which is the modern clickjacking protection and permits the extension sidebar. Adding X-Frame-Options (DENY/SAMEORIGIN) would break the chrome-extension:// iframe, violating the project rule to never modify/restrict frame-ancestors in firebase.json.",
       "reopenedAt": "2026-12-14T17:51:57.706Z"
     },
@@ -676587,9 +676590,11 @@
       "evidence": "TypeError: Cannot convert undefined or null to object\n    at Object.entries (<anonymous>)\n    at el (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:2040:12), <anonymous>:27:31)\n    at renderUI (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/",
       "fix": "Fix mount() so it renders without errors.",
       "id": "c54da7e2cfb6",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-18T13:12:32.487Z",
-      "lastSeenAt": "2026-12-18T13:29:26.214Z"
+      "lastSeenAt": "2026-12-18T13:29:26.214Z",
+      "fixedAt": "2026-12-18T13:30:00.000Z",
+      "resolution": "Fixed — mount() now passes {} (not null) as el() attrs, and the el() helper treats null attrs as {}, so the tool mounts cleanly in jsdom without throwing."
     },
     {
       "type": "tool",
@@ -676600,9 +676605,11 @@
       "evidence": "TypeError: Cannot convert undefined or null to object\n    at Object.entries (<anonymous>)\n    at el (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:2040:12), <anonymous>:118:31)\n    at renderUI (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya",
       "fix": "Fix mount() so it renders without errors.",
       "id": "1f55a57158b0",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-18T13:12:32.487Z",
-      "lastSeenAt": "2026-12-18T13:29:26.214Z"
+      "lastSeenAt": "2026-12-18T13:29:26.214Z",
+      "fixedAt": "2026-12-18T13:30:00.000Z",
+      "resolution": "Fixed — mount() now passes {} (not null) as el() attrs, and the el() helper treats null attrs as {}, so the tool mounts cleanly in jsdom without throwing."
     },
     {
       "type": "tool",

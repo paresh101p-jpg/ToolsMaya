@@ -23,6 +23,7 @@ const TOPIC_CATEGORIES = [
 
 function el(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
+  if (attrs == null) attrs = {};
   for (const [k, v] of Object.entries(attrs)) {
     if (k === 'className') node.className = v;
     else if (k === 'style' && typeof v === 'object') Object.assign(node.style, v);
@@ -147,7 +148,7 @@ function renderUI(state, platform) {
   };
   const tip = platformTips[state.platform || 'instagram'] || '';
 
-  return el('div', null, [header, inputSection, hashtagSection, tip ? el('p', { style: { color: 'var(--muted, #6b7280)', fontSize: '14px', margin: '16px 0 0' } }, tip) : '']);
+  return el('div', {}, [header, inputSection, hashtagSection, tip ? el('p', { style: { color: 'var(--muted, #6b7280)', fontSize: '14px', margin: '16px 0 0' } }, tip) : '']);
 }
 
 // Copy a single hashtag tag to clipboard

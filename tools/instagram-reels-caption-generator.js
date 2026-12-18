@@ -114,6 +114,7 @@ function buildCaption(state) {
 
 function el(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
+  if (attrs == null) attrs = {};
   for (const [k, v] of Object.entries(attrs)) {
     if (k === 'className') node.className = v;
     else if (k === 'style' && typeof v === 'object') Object.assign(node.style, v);
@@ -321,7 +322,7 @@ function renderUI(state) {
   const tip = el('p', { style: { color: 'var(--muted, #6b7280)', fontSize: '13px', margin: '0', fontStyle: 'italic' } },
     'Tip: Reels captions perform best with a strong hook in the first line, 3–10 relevant hashtags, and a clear call-to-action.');
 
-  return el('div', null, [header, controls, preview, tip]);
+  return el('div', {}, [header, controls, preview, tip]);
 }
 
 let hashtags = [];
