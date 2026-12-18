@@ -269,11 +269,21 @@ async function init() {
 
   const params = new URLSearchParams(window.location.search);
   const targetSlug = params.get('tool');
+  const targetCat = params.get('cat');
   if (targetSlug) {
     const match = catalog.tools.find((t) => t.slug === targetSlug && isToolVisible(t));
     if (match) {
       history.replaceState({ slug: match.slug, depth: 0 }, '', `?tool=${match.slug}`);
       openTool(match, false);
+    }
+  } else if (targetCat) {
+    if (targetCat === 'all-categories') {
+      viewCategories = true;
+      activeCategory = 'All';
+      renderCategories();
+      renderGrid();
+    } else {
+      selectCategory(targetCat);
     }
   }
   const savedTheme = localStorage.getItem(THEME_KEY);
@@ -446,6 +456,19 @@ function logIssue(slug, message) {
 
 let showAllCategories = false;
 let viewCategories = false; // show ALL categories as cards instead of the tools grid
+
+function selectCategory(cat) {
+  if (!cat) cat = 'All';
+  bumpCatUsage(cat);
+  viewCategories = false;
+  activeCategory = cat;
+  activeSort = 'popular';
+  currentPage = 1;
+  renderCategories();
+  renderGrid();
+  try { history.replaceState(null, '', '?cat=' + encodeURIComponent(cat)); } catch (e) {}
+}
+window.selectCategory = selectCategory;
 
 function bumpCatUsage(cat) {
   if (!cat || cat === 'All') return;
@@ -1614,16 +1637,23 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
 
   if (initialCat) {
     const timer = setInterval(() => {
-      if (typeof allTools !== 'undefined' && Array.isArray(allTools) && allTools.length > 0) {
+      const ready = (typeof catalog !== 'undefined' && catalog && Array.isArray(catalog.tools) && catalog.tools.length > 0);
+      if (ready) {
         clearInterval(timer);
         if (initialCat === 'all-categories') {
           const viewAllBtn = document.querySelector('.view-all-btn');
           if (viewAllBtn) viewAllBtn.click();
         } else if (typeof selectCategory === 'function') {
           selectCategory(initialCat);
+        } else {
+          // fallback: set category directly
+          activeCategory = initialCat;
+          viewCategories = false;
+          renderCategories();
+          renderGrid();
         }
       }
     }, 80);
-    setTimeout(() => clearInterval(timer), 5000);
+    setTimeout(() => clearInterval(timer), 8000);
   }
 })();
