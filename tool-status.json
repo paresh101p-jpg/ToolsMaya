@@ -1,5 +1,26 @@
 {
-  "generatedAt": "2026-12-18T10:22:50.997Z",
-  "count": 0,
-  "tools": {}
+  "generatedAt": "2026-12-18T13:13:11.245Z",
+  "count": 2,
+  "tools": {
+    "instagram-hashtag-generator": {
+      "name": "Instagram Hashtag Generator",
+      "category": "Social Media & Creators",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Instagram Hashtag Generator"
+      ]
+    },
+    "instagram-reels-caption-generator": {
+      "name": "Instagram Reels Caption & Hashtag Generator",
+      "category": "Instagram & Reels Tools",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Instagram Reels Caption & Hashtag Generator"
+      ]
+    }
+  }
 }
