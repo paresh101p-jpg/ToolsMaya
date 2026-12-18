@@ -801,6 +801,7 @@ const FS_PROJECT = 'toolsmaya-web-46cb8';
 const FS_KEY = 'AIzaSyCMdrcC0VJlAt4TRbcyoHZzpE2uVlmKEDQ';
 const FS_BASE = `https://firestore.googleapis.com/v1/projects/${FS_PROJECT}/databases/(default)/documents`;
 let sharedToolViews = {};
+try { sharedToolViews = JSON.parse(localStorage.getItem('tm_cached_stats') || '{}'); } catch {}
 
 async function loadSharedToolStats() {
   try {
@@ -811,7 +812,7 @@ async function loadSharedToolStats() {
         structuredQuery: {
           from: [{ collectionId: 'tool_stats' }],
           orderBy: [{ field: { fieldPath: 'views' }, direction: 'DESCENDING' }],
-          limit: 100000
+          limit: 1000
         }
       })
     });
@@ -826,6 +827,7 @@ async function loadSharedToolStats() {
       if (slug && views > 0) map[slug] = views;
     });
     sharedToolViews = map;
+    try { localStorage.setItem('tm_cached_stats', JSON.stringify(map)); } catch {}
     if (typeof renderGrid === 'function') renderGrid();
   } catch {}
 }
