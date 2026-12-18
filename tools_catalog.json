@@ -7625,6 +7625,28 @@
       "createdAt": "2026-12-18",
       "rankDate": "2026-12-18",
       "needsFix": false
+    },
+    {
+      "id": 347,
+      "slug": "startup-equity-dilution-calculator",
+      "name": "Startup Equity Dilution & Valuation Calculator",
+      "category": "Business & Startup",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 3v18h18'/><path d='M7 16l4-5 3 3 5-7'/><path d='M16 7h3v3'/></svg>",
+      "description": "Model SAFE conversions and priced rounds, see founder dilution and a full cap table — free, private and 100% in your browser.",
+      "features": [
+        "Multi-round cap table simulator with founders, option pool and new investors.",
+        "SAFE / convertible note conversion at the lower of valuation cap price or discounted price.",
+        "Pre-money, post-money, price per share and per-round investor stake, calculated live.",
+        "Dilution report for every starting holder plus a final fully diluted cap table.",
+        "15 global currencies, CSV export, copy summary and a sample scenario — no sign-up.",
+        "100% client-side: nothing is uploaded, stored on a server, or shared."
+      ],
+      "searchVolume": "~24K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-18",
+      "createdAt": "2026-12-18",
+      "rankDate": "2026-12-18",
+      "needsFix": false
     }
   ]
 }

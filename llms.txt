@@ -356,6 +356,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Classroom Seating Chart Maker](https://toolsmaya.com/?tool=classroom-seating-chart-maker): Build a classroom seating chart with rows, groups, or U-shape layouts. Add students, drag to assign, randomize fairly, and print or export as PNG — 100% private.
 - [ATS Resume Score Checker](https://toolsmaya.com/?tool=ats-resume-score-checker): Paste your resume and a job description to get an instant ATS match score, missing keywords, section checks and ATS-friendly tips — 100% local, no upload, no signup.
 - [Resignation Letter Generator & Last Working Day Calculator](https://toolsmaya.com/?tool=resignation-letter-generator): Generate a professional resignation letter and calculate your last working day from your notice period. Copy, download, or print/save as PDF — 100% client-side, no sign-up.
+- [Startup Equity Dilution & Valuation Calculator](https://toolsmaya.com/?tool=startup-equity-dilution-calculator): Model SAFE conversions and priced rounds, see founder dilution and a full cap table — free, private and 100% in your browser.
 
 ## Guides
 
@@ -363,6 +364,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Discount Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/discount-calculator): Guide: Calculate sale price and savings with percent or flat discounts, tax (before/after), tiered offers, reverse original-price, and deal comparison .
 - [Image to PDF Converter: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/image-to-pdf): Guide: Turn JPG, PNG and WebP images into one clean PDF with page size, margins, rotation and multi-image layouts. Free, private, no watermark and no upload.
 - [Resignation Letter Generator & Last Working Day Calculator](https://toolsmaya.com/blog/resignation-letter-generator): Guide: Generate a professional resignation letter and calculate your last working day from your notice period. Copy, download, or print/save as PDF — 100%.
+- [Startup Equity Dilution & Valuation Calculator Guide |](https://toolsmaya.com/blog/startup-equity-dilution-calculator): Guide: Model SAFE conversions and priced rounds, see founder dilution and a full cap table — free, private and 100% in your browser. Free, private and.
 - [Text to Speech Guide: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/text-to-speech): Guide: Listen to text in the browser's built-in voice with live word highlighting, SSML-like pauses, auto chunking, saved presets and local WAV export .
 - [ATS Resume Score Checker: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/ats-resume-score-checker): Guide: Paste your resume and a job description to get an instant ATS match score, missing keywords, section checks and ATS-friendly tips — 100% local, no.
 - [Citation Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/citation-generator): Guide: Generate accurate APA 7, MLA 9, Chicago (author-date), and Harvard citations for websites, books, and journal articles. Copy reference and in-text.

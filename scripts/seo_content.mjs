@@ -9044,6 +9044,37 @@ export const TOOL_CONTENT = {
       { q: 'Does it work on a phone?', a: 'Yes. The layout is mobile-friendly, so you can check your resume from any phone or tablet.' }
     ]
   },
+  'startup-equity-dilution-calculator': {
+    tagline: 'Model SAFE conversions and priced rounds, then see exactly how much dilution costs you.',
+    intro: [
+      'You raised a SAFE, you are planning a priced round, and you want to know what your cap table will actually look like afterwards. Put your founders, option pool and notes in once, then add each round. The tool shows price per share, post-money valuation and every holder’s ownership after the deal closes.',
+      'Founders usually feel dilution in the gap between a headline valuation and their real percentage. That gap comes from the option pool top-up and from notes converting below the new round price. This calculator makes both visible, side by side, so you can negotiate with numbers instead of guesswork. Everything runs locally in your browser — your cap table never gets uploaded.'
+    ],
+    features: [
+      ['Build your starting cap table', 'List founders and existing holders with their share counts, plus the current employee option pool. Add or remove holders as your company changes.'],
+      ['SAFE and note conversion', 'For each note, enter the amount, valuation cap and discount. The tool converts at the lower of the cap price and the discounted price, then adds those shares before the priced round.'],
+      ['Round-by-round modelling', 'Run several rounds in sequence. Each round takes a pre-money valuation, new investment and a target option pool percentage of the fully diluted post-round table.'],
+      ['See real dilution', 'A dilution report shows each starting holder before and after the rounds. A final cap table lists every holder, share count and ownership percentage.'],
+      ['Numbers you can take away', 'Copy a plain-text summary or download the cap table and round history as a CSV. Fifteen global currencies are supported, from USD and INR to AED and BRL.'],
+      ['Private and free', 'No account, no upload, no ads. The projection is computed in your browser and disappears when you close the tab.']
+    ],
+    steps: [
+      ['Set up the starting table', 'Choose your currency, enter the option pool shares, and add each founder or existing holder with their share count.'],
+      ['Add your first round', 'Give the round a name, pre-money valuation and investment amount. Set the option pool target you expect the investor to ask for.'],
+      ['List converting notes', 'Add any SAFEs or convertible notes that convert in this round, with their amount, cap and discount. Leave the cap at zero if there is none.'],
+      ['Add more rounds if needed', 'Repeat for Series A, B and beyond. Each round builds on the cap table left by the previous one.'],
+      ['Read and export', 'Check the summary, dilution report and round history, then copy the numbers or download the CSV for your records.']
+    ],
+    faqs: [
+      ['Is this equity dilution calculator free?', 'Yes. It is free to use with no sign-up, no paywall and no ads.'],
+      ['Does my cap table get uploaded?', 'No. Every calculation happens in your own browser. Nothing is sent to a server or stored anywhere.'],
+      ['How are SAFE notes converted?', 'Each note converts at the lower of its valuation cap price and the discounted price based on the pre-round share count. Those shares join the cap table before the priced round.'],
+      ['What is an option pool top-up?', 'It is the extra shares added so the employee pool reaches the percentage investors want after the round. The tool solves for the top-up that meets your target and shows the dilution it causes.'],
+      ['Can I model more than one round?', 'Yes. Add as many rounds as you like. Each one uses the fully diluted cap table produced by the round before it.'],
+      ['Which currencies are supported?', 'USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, BRL, NGN and ZAR.'],
+      ['Are these numbers legally binding?', 'No. This is an estimate for planning. Actual conversion terms, pool definitions and legal documents can change the outcome — always check the signed agreements.']
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
