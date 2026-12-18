@@ -24,7 +24,7 @@ const SHELL_URLS = [
   './icon-192.png',
   './icon-512.png',
   '/assets/analytics.js',
-  '/assets/og/logo.png'
+  '/assets/og/logo.webp'
 ];
 
 // Strip query strings / origin for cache-key matching.

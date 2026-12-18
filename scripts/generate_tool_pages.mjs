@@ -79,7 +79,7 @@ function pageHtml(tool) {
   const title = landingTitle(tool);
   const desc = metaFor(tool);
   const url = `${SITE}/tools/${tool.slug}`;
-  const image = `${SITE}/assets/og/tool-${tool.slug}.png`;
+  const image = `${SITE}/assets/og/tool-${tool.slug}.webp`;
   const [c1, c2] = CAT_COLORS[tool.category] || ['#6366f1', '#ec4899'];
   const related = relatedFor(tool, 4);
 
@@ -100,7 +100,7 @@ function pageHtml(tool) {
         '@type': 'Organization',
         name: 'Tools Maya',
         url: `${SITE}/`,
-        logo: { '@type': 'ImageObject', url: `${SITE}/assets/og/logo.png`, width: 600, height: 600 }
+        logo: { '@type': 'ImageObject', url: `${SITE}/assets/og/logo.webp`, width: 600, height: 600 }
       }
     },
     {
@@ -334,7 +334,7 @@ ${tools
   <meta property="og:title" content="All Free Tools — PDF, Image, Finance &amp; Dev | Tools Maya" />
   <meta property="og:description" content="${desc}" />
   <meta property="og:url" content="${SITE}/tools/" />
-  <meta property="og:image" content="${SITE}/assets/og/home.png" />
+  <meta property="og:image" content="${SITE}/assets/og/home.webp" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css?v=20261206e" />
   <script src="/assets/analytics.js" defer></script>

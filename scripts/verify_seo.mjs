@@ -173,7 +173,7 @@ for (const f of blogFiles) {
   const page = checkPage(path.join('blog', f), { article: true });
   const slug = f.replace(/\.html$/, '');
   if (page && !blogList.includes(`href="${slug}"`)) errors.push(`blog/index.html: no link to ${f}`);
-  if (page && !blogList.includes(`assets/og/tool-${slug}.png`)) {
+  if (page && !blogList.includes(`assets/og/tool-${slug}.webp`)) {
     errors.push(`blog/index.html: no card image for ${f}`);
   }
 }

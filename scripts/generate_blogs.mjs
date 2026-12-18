@@ -149,7 +149,7 @@ for (const tool of targetTools) {
       return `
     <a href="/blog/${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};padding:0;overflow:hidden;display:flex;flex-direction:column;">
       <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
-        <img src="/assets/og/tool-${t.slug}.png" alt="${esc(t.name)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" data-hide-on-error />
+        <img src="/assets/og/tool-${t.slug}.webp" alt="${esc(t.name)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" data-hide-on-error />
       </div>
       <div style="padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;">
         <div><span class="cat-tab active" style="--cat-color:${c1};--cat-color-2:${c2};font-size:0.75rem;padding:4px 10px;display:inline-block;">${esc(t.category)}</span></div>
@@ -175,7 +175,7 @@ for (const tool of targetTools) {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: `${tool.name}: Complete Guide, Benefits & Best Practices`,
-    image: [`${SITE}/assets/og/tool-${tool.slug}.png`],
+    image: [`${SITE}/assets/og/tool-${tool.slug}.webp`],
     datePublished: tool.updatedAt || today,
     dateModified: today,
     inLanguage: 'en-US',
@@ -184,7 +184,7 @@ for (const tool of targetTools) {
       '@type': 'Organization',
       name: 'Tools Maya',
       url: `${SITE}/`,
-      logo: { '@type': 'ImageObject', url: `${SITE}/assets/og/logo.png`, width: 600, height: 600 }
+      logo: { '@type': 'ImageObject', url: `${SITE}/assets/og/logo.webp`, width: 600, height: 600 }
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE}/blog/${tool.slug}` }
   };
@@ -197,7 +197,7 @@ for (const tool of targetTools) {
     operatingSystem: 'Any (browser-based)',
     description: tool.description,
     url: `${SITE}/?tool=${tool.slug}`,
-    image: `${SITE}/assets/og/tool-${tool.slug}.png`,
+    image: `${SITE}/assets/og/tool-${tool.slug}.webp`,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     isAccessibleForFree: true
   };

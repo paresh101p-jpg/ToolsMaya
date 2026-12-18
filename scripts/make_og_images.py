@@ -8,7 +8,7 @@ branded PNG cards from the catalogue and the blog HTML, so no external
 service or upload is ever involved.
 
 Run:  python3 scripts/make_og_images.py
-Out:  assets/og/*.png
+Out:  assets/og/*.webp
 """
 import html
 import json
@@ -243,7 +243,7 @@ def make_logo():
             fill="#ffffff",
         )
         img.save(OUT / "logo.png", "PNG", optimize=True)
-    print("wrote assets/og/logo.png")
+    print("wrote assets/og/logo.webp")
 
 
 def main():

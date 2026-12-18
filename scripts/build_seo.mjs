@@ -23,7 +23,7 @@ const SITE = 'https://toolsmaya.com';
 // Blog-only architecture: guides live in /blog/<slug>.html. No static
 // /tools/<slug>/ landing pages are generated (tools open via /?tool=<slug>).
 const TODAY = new Date().toISOString().slice(0, 10);
-const LOGO = `${SITE}/assets/og/logo.png`;
+const LOGO = `${SITE}/assets/og/logo.webp`;
 const OG_DIR = 'assets/og';
 
 const catalog = JSON.parse(fs.readFileSync('tools_catalog.json', 'utf8'));
@@ -542,7 +542,7 @@ ${items
     description:
       'Step-by-step guides, examples and FAQs for free privacy-first browser tools: PDF redaction, image conversion, US converters, passport photos and mortgage maths.',
     language: 'en-US',
-    icon: `${SITE}/assets/og/logo.png`,
+    icon: `${SITE}/assets/og/logo.webp`,
     favicon: `${SITE}/icon-192.png`,
     authors: [{ name: 'Tools Maya', url: `${SITE}/` }],
     items: items.map((b) => ({
@@ -672,7 +672,7 @@ ${tools.map((t) => `        <li><a href="/?tool=${t.slug}">${esc(t.name)}</a> â€
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(desc)}" />
   <meta property="og:url" content="${SITE_URL}/sitemap" />
-  <meta property="og:image" content="${SITE_URL}/assets/og/home.png" />
+  <meta property="og:image" content="${SITE_URL}/assets/og/home.webp" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css?v=20261206e" />
   <script src="/assets/analytics.js" defer></script>
