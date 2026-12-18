@@ -7797,6 +7797,27 @@
       "createdAt": "2026-12-18",
       "rankDate": "2026-12-18",
       "needsFix": false
+    },
+    {
+      "id": 356,
+      "slug": "ai-prompt-optimizer-token-calculator",
+      "name": "AI Prompt Optimizer & Token Cost Calculator",
+      "category": "AI Writing & Prompts",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2L2 7l10 5 10-5-10-5z\"/><path d=\"M2 17l10 5 10-5\"/><path d=\"M2 12l10 5 10-5\"/></svg>",
+      "description": "Structure AI prompts with Role, Context, and Constraints, count tokens, and estimate API costs across Gemini, GPT-4o, and Claude.",
+      "features": [
+        "Structured Role + Task + Context + Constraints prompt builder",
+        "Live token, word, and character counter",
+        "API cost estimator for Gemini, GPT-4o, and Claude",
+        "12 global currencies (USD, EUR, GBP, INR, JPY, AED, etc.)",
+        "100% client-side, instant copy, no API key required"
+      ],
+      "searchVolume": "~28K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-18",
+      "createdAt": "2026-12-18",
+      "rankDate": "2026-12-18",
+      "needsFix": false
     }
   ]
 }

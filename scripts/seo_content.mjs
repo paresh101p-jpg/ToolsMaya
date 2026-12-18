@@ -9258,6 +9258,31 @@ export const TOOL_CONTENT = {
       { q: "Is this tool free with no word limits?", a: "Yes, it is 100% free with no sign-up and no daily word limits." }
     ]
   },
+  "ai-prompt-optimizer-token-calculator": {
+    tagline: "Structure high-converting AI prompts, count tokens, and estimate API costs across Gemini, GPT-4o, and Claude.",
+    intro: "Vague prompts produce vague answers. When you give an AI model a clear role, concrete context, tone, and output constraints, the first draft is usually 10x better—saving you both time and API tokens.\n\nI built this AI Prompt Optimizer & Token Cost Calculator so you can turn rough ideas into structured prompts in seconds, check your exact token count, and compare API costs across Gemini, GPT-4o, and Claude in 12 global currencies—all locally in your browser.",
+    features: [
+      "Structured Role, Task, Context, Tone, Format, and Constraints builder",
+      "Real-time token, word, and character counter",
+      "Live API cost comparison for Gemini Flash/Pro, GPT-4o, and Claude Sonnet",
+      "12 global currencies including USD, EUR, GBP, INR, JPY, and AED",
+      "100% private—your prompts never leave your browser"
+    ],
+    steps: [
+      "Enter the AI Role/Persona and your Core Task.",
+      "Add Context & Audience details so the model understands your goal.",
+      "Pick your preferred Tone, Output Format, and Constraints.",
+      "Check the Optimized Prompt, token count, and API cost table on the right.",
+      "Click Copy Optimized Prompt and paste it into your AI tool."
+    ],
+    faqs: [
+      { q: "How are AI tokens calculated?", a: "For English text, 1 token is roughly 4 characters or 0.75 words. This tool estimates tokens live as you type." },
+      { q: "Does this tool require an API key?", a: "No. Everything runs 100% locally in your browser with no API key or login needed." },
+      { q: "Which AI models are included in the cost table?", a: "It compares Gemini Flash, Gemini Pro, GPT-4o mini, GPT-4o, and Claude 3.7 Sonnet." },
+      { q: "Are my prompts saved or sent to any server?", a: "No. Your prompts stay strictly on your device." },
+      { q: "Is this tool free?", a: "Yes, 100% free with unlimited prompts." }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
