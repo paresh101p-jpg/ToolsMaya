@@ -9233,6 +9233,31 @@ export const TOOL_CONTENT = {
       { q: "Is my account data stored anywhere?", a: "No. All calculations run 100% locally in your browser with zero tracking or account login." }
     ]
   },
+  "readability-clarity-checker": {
+    tagline: "Check Flesch-Kincaid grade level, reading ease, hard sentences, passive voice, and adverbs.",
+    intro: "Good writing feels effortless to read—even when the topic is complex. Most writers don't realize a paragraph has drifted into a 35-word maze until a reader bounces.\n\nI built this Readability & Clarity Checker as a fast, free alternative to paid desktop editors. Paste your draft to see your Flesch-Kincaid Grade Level, Reading Ease score, hard-to-read sentences, adverbs, and passive voice highlighted live—100% locally in your browser.",
+    features: [
+      "Instant Flesch-Kincaid Grade Level and Flesch Reading Ease (0–100)",
+      "Color-coded live preview for hard (14+ words) and very hard (23+ words) sentences",
+      "Automatic detection of adverbs (-ly) and passive voice",
+      "Real-time word count, sentence count, and estimated reading time",
+      "100% private—your drafts never leave your browser"
+    ],
+    steps: [
+      "Paste or type your article, email, or landing page copy into the editor.",
+      "Check your Grade Level and Flesch Reading Ease score on the right.",
+      "Look at the Live Highlighted Preview to spot red/amber long sentences.",
+      "Trim unnecessary adverbs and convert passive voice to active voice.",
+      "Click Copy Readability Report to save your final metrics."
+    ],
+    faqs: [
+      { q: "What is a good Flesch-Kincaid Grade Level for web content?", a: "Aim for Grade 6 to Grade 8 for blog posts, emails, and marketing copy so the widest audience can read it comfortably." },
+      { q: "What does Flesch Reading Ease mean?", a: "It scores text from 0 to 100—higher is easier. A score between 60 and 70 is ideal for general web readers." },
+      { q: "Is my text uploaded to any server?", a: "No. Every calculation and highlight runs 100% locally in your browser." },
+      { q: "Why should I reduce very hard sentences?", a: "Sentences over 22 words force readers to hold too many clauses in memory, which increases bounce rates on mobile screens." },
+      { q: "Is this tool free with no word limits?", a: "Yes, it is 100% free with no sign-up and no daily word limits." }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

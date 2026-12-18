@@ -7776,6 +7776,27 @@
       "createdAt": "2026-12-18",
       "rankDate": "2026-12-18",
       "needsFix": false
+    },
+    {
+      "id": 355,
+      "slug": "readability-clarity-checker",
+      "name": "Readability & Clarity Checker",
+      "category": "Writing & Content",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z\"/></svg>",
+      "description": "Check Flesch-Kincaid grade level, reading ease, hard sentences, passive voice, and adverbs locally in your browser.",
+      "features": [
+        "Flesch-Kincaid Grade Level & Flesch Reading Ease (0-100)",
+        "Color-coded highlighting for hard & very hard sentences",
+        "Adverb (-ly) and passive voice detection",
+        "Instant word, sentence, and reading time stats",
+        "100% client-side, private, no account required"
+      ],
+      "searchVolume": "~45K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-18",
+      "createdAt": "2026-12-18",
+      "rankDate": "2026-12-18",
+      "needsFix": false
     }
   ]
 }

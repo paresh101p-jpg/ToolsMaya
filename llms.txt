@@ -363,6 +363,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Instagram Reels Caption & Hashtag Generator](https://toolsmaya.com/?tool=instagram-reels-caption-generator): Write scroll-stopping Instagram Reels captions with hooks, emojis, CTAs, and hashtags — 100% client-side, private, no API key or sign-up needed.
 - [Instagram Reels Safe Zone & Cover Checker](https://toolsmaya.com/?tool=instagram-reels-safe-zone-checker): Preview Instagram Reels safe zones, UI overlays, and 4:5 profile grid crops locally in your browser.
 - [TikTok & Shorts Engagement & Earnings Calculator](https://toolsmaya.com/?tool=tiktok-shorts-earnings-calculator): Calculate TikTok Creator Rewards, YouTube Shorts RPM earnings, engagement rate, and brand deal rates in 12 global currencies.
+- [Readability & Clarity Checker](https://toolsmaya.com/?tool=readability-clarity-checker): Check Flesch-Kincaid grade level, reading ease, hard sentences, passive voice, and adverbs locally in your browser.
 
 ## Guides
 
@@ -373,6 +374,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Instagram Reels Caption & Hashtag Generator Guide | Tools](https://toolsmaya.com/blog/instagram-reels-caption-generator): Guide: Write scroll-stopping Instagram Reels captions with hooks, emojis, CTAs, and hashtags — 100% client-side, private, no API key or sign-up needed.
 - [Instagram Reels Safe Zone & Cover Checker Guide | Tools Maya](https://toolsmaya.com/blog/instagram-reels-safe-zone-checker): Guide: Preview Instagram Reels safe zones, UI overlays, and 4:5 profile grid crops locally in your browser. Free, private and instant. No sign-up, no uploads.
 - [JSON-LD Schema Markup Generator & Rich Snippet Preview](https://toolsmaya.com/blog/schema-markup-generator): Guide: Generate valid JSON-LD Schema.org structured data for Article, FAQPage, Product, LocalBusiness, Event, Organization, SoftwareApplication.
+- [Readability & Clarity Checker: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/readability-clarity-checker): Guide: Check Flesch-Kincaid grade level, reading ease, hard sentences, passive voice, and adverbs locally in your browser. Free, private and instant.
 - [Resignation Letter Generator & Last Working Day Calculator](https://toolsmaya.com/blog/resignation-letter-generator): Guide: Generate a professional resignation letter and calculate your last working day from your notice period. Copy, download, or print/save as PDF — 100%.
 - [Startup Equity Dilution & Valuation Calculator Guide](https://toolsmaya.com/blog/startup-equity-dilution-calculator): Guide: Model SAFE conversions and priced rounds, see founder dilution and a full cap table — free, private and 100% in your browser. Free, private.
 - [Text to Speech Guide: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/text-to-speech): Guide: Listen to text in the browser's built-in voice with live word highlighting, SSML-like pauses, auto chunking, saved presets and local WAV export.
