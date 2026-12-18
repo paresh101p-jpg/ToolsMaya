@@ -69,6 +69,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/schema-markup-generator",
+      "url": "https://toolsmaya.com/blog/schema-markup-generator",
+      "title": "JSON-LD Schema Markup Generator & Rich Snippet Preview",
+      "summary": "Guide: Generate valid JSON-LD Schema.org structured data for Article, FAQPage, Product, LocalBusiness, Event, Organization, SoftwareApplication.",
+      "image": "https://toolsmaya.com/assets/og/tool-schema-markup-generator.png",
+      "date_published": "2026-12-18T09:00:00Z",
+      "date_modified": "2026-12-18T09:00:00Z",
+      "tags": [
+        "Marketing & SEO"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/resignation-letter-generator",
       "url": "https://toolsmaya.com/blog/resignation-letter-generator",
       "title": "Resignation Letter Generator & Last Working Day Calculator",

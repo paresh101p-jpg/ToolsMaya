@@ -7,6 +7,31 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "schema-markup-generator": {
+    tagline: "Create valid JSON-LD Schema.org structured data and preview your Google Rich Snippet before publishing.",
+    intro: "Search engines don't guess what your page is about as well as you think. Without structured data, Google has to infer whether your page is a product listing, a local business, or a how-to guide—and you miss out on star ratings, FAQ dropdowns, and price badges in search results. Our JSON-LD Schema Markup Generator lets you build clean, Google-recommended structured data in seconds without paying for bloated SEO suites.\n\nEverything runs right in your browser. Pick a schema type like Article, FAQPage, Product, LocalBusiness, Event, SoftwareApplication, or BreadcrumbList, fill in your details, and watch both the live Google Rich Snippet preview and the Schema Completeness meter update in real time. When you're ready, copy the `<script type=\"application/ld+json\">` tag or download the `.json` file with one click.",
+    features: [
+      "Supports 8+ high-impact Schema.org types: Article, FAQPage, Product, LocalBusiness, Organization, Event, SoftwareApplication, and BreadcrumbList.",
+      "Live Google SERP Rich Snippet preview so you can see how your title, stars, price, and breadcrumbs look before deploying.",
+      "Real-time Schema Completeness meter (0% to 100%) that highlights missing recommended fields.",
+      "Global currency and country support (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, BRL, and more).",
+      "100% client-side and private—your business details, pricing, and URLs never leave your device."
+    ],
+    steps: [
+      "Select the Schema Type that matches your page (for example, Product for an e-commerce item or FAQPage for a help section).",
+      "Fill in the form fields on the left—you can add or remove FAQ questions and breadcrumb items dynamically.",
+      "Check the Schema Completeness meter to make sure you hit 100% of recommended properties.",
+      "Inspect the live Google Rich Snippet preview to verify how your listing will appear in search.",
+      "Click 'Copy <script> Tag' and paste it into the `<head>` or `<body>` of your HTML page, or download the `.json` file."
+    ],
+    faqs: [
+      { q: "Why does Google prefer JSON-LD over Microdata?", a: "Google officially recommends JSON-LD because it sits cleanly inside a single script tag without mixing into your HTML layout, making it far easier to maintain and debug." },
+      { q: "Does adding Schema markup guarantee Rich Snippets in Google?", a: "No. Valid structured data makes your page eligible for rich results, but Google's algorithms decide whether to show them based on search intent, page quality, and relevance." },
+      { q: "Where should I paste the generated JSON-LD script tag?", a: "You can paste the `<script type=\"application/ld+json\">` block inside your page's `<head>` section or anywhere in the `<body>`—Googlebot parses both." },
+      { q: "Can I use multiple Schema types on the same page?", a: "Yes. For example, a product page often includes both Product schema and BreadcrumbList schema. Just generate each one and include both script tags." },
+      { q: "Is this Schema Markup Generator free and private?", a: "Yes, 100%. Unlike paid SEO platforms that gate schema builders behind monthly subscriptions, Tools Maya runs everything locally in your browser with zero sign-up." }
+    ]
+  },
   'baby-milestones-growth-percentile-calculator': {
     tagline: 'Track WHO child growth percentiles, weight, length, head circumference and monthly developmental milestones.',
     intro: 'Monitoring your infant or toddler growth is vital for ensuring proper nutrition and development. The Baby Milestones & Growth Percentile Calculator uses World Health Organization (WHO) child growth standards to calculate weight-for-age, length-for-age, and head circumference percentiles for boys and girls from birth to 60 months.\n\nAlong with growth percentiles, this free tool features an interactive month-by-month developmental milestones checklist covering motor skills, communication, and social interaction, helping parents track every crucial milestone with confidence.',

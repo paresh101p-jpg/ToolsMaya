@@ -7647,6 +7647,27 @@
       "createdAt": "2026-12-18",
       "rankDate": "2026-12-18",
       "needsFix": false
+    },
+    {
+      "id": 348,
+      "slug": "schema-markup-generator",
+      "name": "JSON-LD Schema Markup Generator & Rich Snippet Preview",
+      "category": "Marketing & SEO",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M16 18l6-6-6-6M8 6l-6 6 6 6\"/><path d=\"M14 4l-4 16\"/></svg>",
+      "description": "Generate valid JSON-LD Schema.org structured data for Article, FAQPage, Product, LocalBusiness, Event, Organization, SoftwareApplication, and BreadcrumbList with live Google Rich Snippet preview.",
+      "features": [
+        "8+ Schema.org types including Article, FAQPage, Product, LocalBusiness, Event & Breadcrumbs",
+        "Live Google SERP Rich Snippet preview",
+        "16+ global currencies & 20+ countries supported",
+        "Real-time Schema Completeness meter (0% to 100%)",
+        "One-click copy <script> tag, raw JSON, or download .json"
+      ],
+      "searchVolume": "~22K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-18",
+      "createdAt": "2026-12-18",
+      "rankDate": "2026-12-18",
+      "needsFix": false
     }
   ]
 }
