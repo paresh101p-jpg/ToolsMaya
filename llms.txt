@@ -365,11 +365,13 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [TikTok & Shorts Engagement & Earnings Calculator](https://toolsmaya.com/?tool=tiktok-shorts-earnings-calculator): Calculate TikTok Creator Rewards, YouTube Shorts RPM earnings, engagement rate, and brand deal rates in 12 global currencies.
 - [Readability & Clarity Checker](https://toolsmaya.com/?tool=readability-clarity-checker): Check Flesch-Kincaid grade level, reading ease, hard sentences, passive voice, and adverbs locally in your browser.
 - [AI Prompt Optimizer & Token Cost Calculator](https://toolsmaya.com/?tool=ai-prompt-optimizer-token-calculator): Structure AI prompts with Role, Context, and Constraints, count tokens, and estimate API costs across Gemini, GPT-4o, and Claude.
+- [Color Palette & WCAG Contrast Checker](https://toolsmaya.com/?tool=color-palette-wcag-contrast-checker): Generate harmonious color palettes, check WCAG AA/AAA contrast ratios, and export CSS variables or PNGs locally.
 
 ## Guides
 
 - [72+ Trending 9:16 AI Image Prompts for Men, Women & Couples (2026 Guide) | Tools Maya](https://toolsmaya.com/blog/trending-ai-image-prompts-guide): Copy-paste 72+ top world-trending 9:16 AI image prompts for Google Flow, Gemini, and Nano Banana. Keep your exact face and body proportions from any reference photo.
 - [AI Prompt Optimizer & Token Cost Calculator Guide | Tools](https://toolsmaya.com/blog/ai-prompt-optimizer-token-calculator): Guide: Structure AI prompts with Role, Context, and Constraints, count tokens, and estimate API costs across Gemini, GPT-4o, and Claude. Free, private.
+- [Color Palette & WCAG Contrast Checker Guide | Tools Maya](https://toolsmaya.com/blog/color-palette-wcag-contrast-checker): Guide: Generate harmonious color palettes, check WCAG AA/AAA contrast ratios, and export CSS variables or PNGs locally. Free, private and instant.
 - [Discount Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/discount-calculator): Guide: Calculate sale price and savings with percent or flat discounts, tax (before/after), tiered offers, reverse original-price, and deal comparison.
 - [Image to PDF Converter: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/image-to-pdf): Guide: Turn JPG, PNG and WebP images into one clean PDF with page size, margins, rotation and multi-image layouts. Free, private, no watermark and no upload.
 - [Instagram Hashtag Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/instagram-hashtag-generator): Guide: Generate relevant Instagram hashtags based on post topic or keyword. 100% client-side, no API key needed, runs entirely in your browser.

@@ -9283,6 +9283,31 @@ export const TOOL_CONTENT = {
       { q: "Is this tool free?", a: "Yes, 100% free with unlimited prompts." }
     ]
   },
+  "color-palette-wcag-contrast-checker": {
+    tagline: "Generate harmonious color palettes, check WCAG AA/AAA contrast ratios, and export CSS variables or PNGs.",
+    intro: "Picking colors that look great together is only half the job—they also need enough contrast so everyone can read your text. Many designers build a sleek palette only to fail WCAG accessibility checks right before launch.\n\nI built this Color Palette & WCAG Contrast Checker so you can generate 5-color harmonies, copy HEX codes in one click, test foreground/background contrast ratios against AA and AAA standards, and export CSS variables or a PNG swatch card—all locally in your browser.",
+    features: [
+      "4 color harmony modes: Analogous, Complementary, Triadic, and Monochromatic",
+      "Real-time WCAG 2.1 contrast ratio checker (AA Normal, AA Large, AAA Normal, AAA Large)",
+      "Click any swatch to copy its HEX code instantly",
+      "Export ready-to-use CSS custom properties (:root variables) or a 1000×300 PNG",
+      "100% client-side with zero sign-up or limits"
+    ],
+    steps: [
+      "Pick a base color or click Randomize to explore new palettes.",
+      "Choose a harmony mode (Analogous, Complementary, Triadic, or Monochromatic).",
+      "Click any swatch to copy its HEX code, or export CSS Variables / PNG.",
+      "In the WCAG Contrast Checker below, set your Text Color and Background Color.",
+      "Verify that your contrast ratio passes AA (4.5:1) or AAA (7.0:1)."
+    ],
+    faqs: [
+      { q: "What is the minimum WCAG contrast ratio for normal text?", a: "WCAG AA requires at least 4.5:1 for normal text and 3.0:1 for large text (18pt+ or 14pt+ bold)." },
+      { q: "What is WCAG AAA contrast?", a: "WCAG AAA is the strictest accessibility level, requiring 7.0:1 for normal text and 4.5:1 for large text." },
+      { q: "Can I export my palette as CSS variables?", a: "Yes. Click Copy CSS Variables to copy a :root block with --color-1 through --color-5." },
+      { q: "Can I download the palette as an image?", a: "Yes. Click Download PNG to save a clean 1000×300 swatch card with HEX labels." },
+      { q: "Is this tool free and private?", a: "Yes, 100% free and everything runs locally in your browser." }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
