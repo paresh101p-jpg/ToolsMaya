@@ -1,19 +1,5 @@
 {
-  "tools": [
-    {
-      "slug": "password-strength-checker",
-      "name": "Password Strength Checker",
-      "category": "Developer & Security",
-      "updatedAt": "2026-12-05",
-      "missingFeatures": [
-        "Time-to-crack estimate: calculates how long it would take brute-force algorithms to crack the password",
-        "HIBP data breach check: checks the password against known leaked password databases via k-anonymity API",
-        "Passphrase generator: allows users to generate secure multi-word passphrases directly within the tool",
-        "Custom word exclusion: allows users to add personal or company-specific terms to test against"
-      ],
-      "discoveredAt": "2026-12-18T13:49:08.223Z"
-    }
-  ],
+  "tools": [],
   "checkedToday": {
     "discount-calculator": "2026-12-18",
     "image-to-pdf": "2026-12-18",

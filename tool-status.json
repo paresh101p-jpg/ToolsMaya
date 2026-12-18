@@ -1,18 +1,5 @@
 {
-  "generatedAt": "2026-12-18T14:27:14.211Z",
-  "count": 1,
-  "tools": {
-    "instagram-hashtag-generator": {
-      "name": "Instagram Hashtag Generator",
-      "category": "Social Media & Creators",
-      "status": "live",
-      "beta": true,
-      "reason": "5 open issue(s)",
-      "issues": [
-        "HIGH: Interaction error: Instagram Hashtag Generator",
-        "HIGH: Interaction error: Instagram Hashtag Generator",
-        "HIGH: Interaction error: Instagram Hashtag Generator"
-      ]
-    }
-  }
+  "generatedAt": "2026-12-18T16:18:53.252Z",
+  "count": 0,
+  "tools": {}
 }

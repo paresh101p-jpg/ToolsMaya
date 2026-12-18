@@ -676822,9 +676822,11 @@
       "evidence": "document.execCommand is not a function",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
       "id": "efc4a962b418",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-18T14:26:43.648Z",
-      "lastSeenAt": "2026-12-18T14:26:43.648Z"
+      "lastSeenAt": "2026-12-18T14:26:43.648Z",
+      "fixedAt": "2026-12-18T16:18:51.421378Z",
+      "resolution": "Fixed — rebuilt mount() with a one-time DOM shell and results-only refresh so typing no longer recreates the input and loses focus. Clipboard copy uses navigator.clipboard with a safe execCommand fallback. All 360 tool interaction tests pass."
     },
     {
       "type": "tool",
@@ -676835,9 +676837,11 @@
       "evidence": "document.execCommand is not a function",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
       "id": "efc4a962b418",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-18T14:26:43.648Z",
-      "lastSeenAt": "2026-12-18T14:26:43.648Z"
+      "lastSeenAt": "2026-12-18T14:26:43.648Z",
+      "fixedAt": "2026-12-18T16:18:51.421378Z",
+      "resolution": "Fixed — rebuilt mount() with a one-time DOM shell and results-only refresh so typing no longer recreates the input and loses focus. Clipboard copy uses navigator.clipboard with a safe execCommand fallback. All 360 tool interaction tests pass."
     },
     {
       "type": "tool",
@@ -676848,9 +676852,11 @@
       "evidence": "document.execCommand is not a function",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
       "id": "efc4a962b418",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-18T14:26:43.648Z",
-      "lastSeenAt": "2026-12-18T14:26:43.648Z"
+      "lastSeenAt": "2026-12-18T14:26:43.648Z",
+      "fixedAt": "2026-12-18T16:18:51.421378Z",
+      "resolution": "Fixed — rebuilt mount() with a one-time DOM shell and results-only refresh so typing no longer recreates the input and loses focus. Clipboard copy uses navigator.clipboard with a safe execCommand fallback. All 360 tool interaction tests pass."
     },
     {
       "type": "tool",
@@ -676861,9 +676867,11 @@
       "evidence": "document.execCommand is not a function",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
       "id": "efc4a962b418",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-18T14:26:43.648Z",
-      "lastSeenAt": "2026-12-18T14:26:43.648Z"
+      "lastSeenAt": "2026-12-18T14:26:43.648Z",
+      "fixedAt": "2026-12-18T16:18:51.421378Z",
+      "resolution": "Fixed — rebuilt mount() with a one-time DOM shell and results-only refresh so typing no longer recreates the input and loses focus. Clipboard copy uses navigator.clipboard with a safe execCommand fallback. All 360 tool interaction tests pass."
     },
     {
       "type": "tool",
@@ -676874,9 +676882,11 @@
       "evidence": "document.execCommand is not a function",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
       "id": "efc4a962b418",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-18T14:26:43.648Z",
-      "lastSeenAt": "2026-12-18T14:26:43.648Z"
+      "lastSeenAt": "2026-12-18T14:26:43.648Z",
+      "fixedAt": "2026-12-18T16:18:51.421378Z",
+      "resolution": "Fixed — rebuilt mount() with a one-time DOM shell and results-only refresh so typing no longer recreates the input and loses focus. Clipboard copy uses navigator.clipboard with a safe execCommand fallback. All 360 tool interaction tests pass."
     },
     {
       "type": "tool",

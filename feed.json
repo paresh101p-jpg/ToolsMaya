@@ -177,6 +177,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/password-strength-checker",
+      "url": "https://toolsmaya.com/blog/password-strength-checker",
+      "title": "Password Strength Checker: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Check password strength locally — entropy, offline crack time, breach history, passphrases and personal word exclusions — 100% client-side, nothing.",
+      "image": "https://toolsmaya.com/assets/og/tool-password-strength-checker.png",
+      "date_published": "2026-12-18T09:00:00Z",
+      "date_modified": "2026-12-18T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/readability-clarity-checker",
       "url": "https://toolsmaya.com/blog/readability-clarity-checker",
       "title": "Readability & Clarity Checker: Free Tool, Examples & FAQ",
@@ -6486,24 +6504,6 @@
       "date_modified": "2026-12-05T09:00:00Z",
       "tags": [
         "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/password-strength-checker",
-      "url": "https://toolsmaya.com/blog/password-strength-checker",
-      "title": "Password Strength Checker: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Check password strength locally — entropy, length, charset mix and common-pattern detection — 100% client-side, nothing is sent anywhere.",
-      "image": "https://toolsmaya.com/assets/og/tool-password-strength-checker.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "Developer & Security"
       ],
       "authors": [
         {

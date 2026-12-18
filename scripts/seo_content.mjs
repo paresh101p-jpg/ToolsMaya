@@ -1034,29 +1034,33 @@ export const TOOL_CONTENT = {
   },
 
   'password-strength-checker': {
-    tagline: 'Password strength checker — entropy, crack time, and safety tips for your passwords.',
+    tagline: 'Check password strength, offline crack time, breach history and generate passphrases — privately in your browser.',
     intro: [
-      'Not all passwords are equal. This checker measures your password\'s entropy in bits, estimates offline crack time at billions of guesses per second, and gives practical tips to make it stronger — all in your browser, so your password never leaves your device.',
-      'Type your password and see an instant strength score with breakdown by length, character variety, and common patterns. No password is stored or transmitted.'
+      'A password that looks clever can still be weak. This checker shows you why: length, character mix, tired patterns like qwerty or 123456, and a rough offline crack-time estimate. Add your own personal words — a name, a company, a city — and it flags those too. When you need something long but memorable, generate a passphrase right here.',
+      'There is an optional breach check as well. Turn it on and your browser sends only the first five characters of a SHA-1 hash to Have I Been Pwned, never the password itself. Everything else stays on your device. One honest note: the crack-time figure assumes ten billion guesses a second and is a direction, not a guarantee.'
     ],
     features: [
-      ['Entropy in bits', 'See how strong your password is measured in bits of entropy.'],
-      ['Crack time estimate', 'Estimated time to crack offline at billions of guesses per second.'],
-      ['Strength breakdown', 'Score by length, character variety, and common patterns.'],
-      ['Safety tips', 'Practical advice to make weak passwords stronger.'],
-      ['Nothing uploaded', 'Your password stays in your browser — never sent to a server.'],
+      ['Live strength score', 'A 0-5 score with a colour-coded meter, entropy in bits, and a checklist of what is working or missing.'],
+      ['Time-to-crack estimate', 'See offline crack time from "instantly" to "longer than the universe has existed", based on entropy.'],
+      ['Personal word exclusions', 'Add comma-separated words like your name, brand or city. Any password containing them is flagged as guessable.'],
+      ['Passphrase generator', 'Create a 4, 5 or 6-word passphrase with a hyphen, space or underscore separator, then copy it or use it instantly.'],
+      ['Optional breach check', 'Opt-in k-anonymity lookup against Have I Been Pwned with a live 0-100% progress bar. Only a 5-character hash prefix is sent.'],
+      ['Nothing uploaded', 'All scoring happens in your browser. No account, no server, no stored passwords.']
     ],
     steps: [
-      'Type your password into the field.',
-      'Read the strength score and entropy in bits.',
-      'Check the crack time estimate.',
-      'Follow the tips to improve your password.',
+      'Type or paste a password into the field. The score, entropy and crack time update as you type.',
+      'Add any personal words you want to avoid in the exclusions box.',
+      'Read the checklist and tips, then fix whatever is marked in red.',
+      'If you want, opt in to the breach check and press Check breach database.',
+      'For a new password, generate a passphrase and press Use as password to test it.'
     ],
     faqs: [
-      ['Is my password uploaded?', 'No. The check runs entirely in your browser tab. Nothing is sent to a server and nothing is stored.'],
-      ['Is the password strength checker free?', 'Yes. There is no account, no watermark and no daily limit.'],
-      ['Does it work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app.'],
-      ['What makes a strong password?', 'Length, randomness, and a mix of character types — avoid common words and patterns.']
+      ['Is my password uploaded?', 'No. Scoring runs entirely in your browser tab. Nothing is stored or sent to a Tools Maya server.'],
+      ['What does the breach check send?', 'Only the first five characters of a SHA-1 hash go to pwnedpasswords.com. Your actual password never leaves your device, and the check is off until you opt in.'],
+      ['Is the crack-time estimate exact?', 'No. It assumes an offline attacker making ten billion guesses per second and searching half the keyspace. Real results depend on the hardware and attack method, so use it as a rough guide.'],
+      ['What makes a strong password?', 'Length first, then randomness. A long passphrase of unusual words usually beats a short string of symbols, as long as the words are not predictable.'],
+      ['Does the breach check need internet?', 'Yes, because it queries the public HIBP range API. The rest of the tool works offline after the page loads. If the request is blocked, you get a clear message.'],
+      ['Is it free and does it work on a phone?', 'Yes. No sign-up, no ads, no daily limit, and the layout is mobile-friendly.']
     ]
   },
 
@@ -9132,28 +9136,32 @@ export const TOOL_CONTENT = {
     ]
   },
   'instagram-hashtag-generator': {
-    tagline: "Generate relevant Instagram hashtags based on post topic or keyword. 100% client-side, no API key needed, runs entirely in your browser.",
-    intro: "Instagram's algorithm favors posts with strategic hashtag usage. Without relevant hashtags, your content gets lost in the noise. Our Instagram Hashtag Generator helps you discover high-engagement hashtags based on your post topic, with platform-specific filtering and popularity estimates — all 100% client-side and private. No data is uploaded or stored on any server.",
+    tagline: 'Generate topic-based hashtags for Instagram, TikTok, X and LinkedIn — private, instant, no sign-up.',
+    intro: [
+      'You know the feeling: the photo is good, the caption is written, and then you stare at an empty hashtag line. This generator gives you a relevant set in one second. Type what your post is about, pick a platform, and get a clean list you can tap to copy — one tag at a time or all at once.',
+      'Everything happens in your browser with no account, no API key and no upload. I also made the scores stable, so the list does not jump around while you type. One honest caveat: these are topic-based suggestions, not live trend data. Use them as a starting point and keep the ones that fit your account.'
+    ],
     features: [
-      "Generate hashtags based on post topic or keyword",
-      "Filter by platform (Instagram, Twitter, TikTok, LinkedIn)",
-      "Show hashtag popularity and reach estimates",
-      "Save favorite hashtag sets for reuse",
-      "One-click copy to clipboard"
+      'Topic-based hashtags with a stable relevance score — no reshuffle on every keystroke',
+      'Platform-aware limits: 30 for Instagram and TikTok, 5 for X and LinkedIn',
+      'Platform-specific tips so you know how many tags to actually use',
+      'Tap any hashtag to copy it, or copy the whole set in one click',
+      '100% client-side, works offline after the page loads, no sign-up or ads'
     ],
     steps: [
-      "Enter a topic, keyword, or theme for your Instagram post",
-      "Select your target platform(s): Instagram, Twitter, TikTok, or LinkedIn",
-      "Review the generated hashtags with popularity scores and reach estimates",
-      "Save your favorite hashtag sets for future posts",
-      "Copy the selected hashtags to clipboard with one click"
+      'Type your post topic or a few keywords into the topic box.',
+      'Choose the platform you are posting to.',
+      'Review the hashtags — the list updates as you type without stealing focus.',
+      'Tap a single tag to copy it, or use Copy all hashtags.',
+      'Paste them into your caption or first comment and post.'
     ],
     faqs: [
-      { q: "Are the hashtags generated truly private?", a: "Yes, 100%. All hashtag generation runs locally in your browser. No data is uploaded, stored, or transmitted to any server." },
-      { q: "Can I use these hashtags on other platforms?", a: "Absolutely. While optimized for Instagram, the same hashtags work on Twitter, TikTok, and LinkedIn with minor adjustments." },
-      { q: "How many hashtags should I use per post?", a: "Instagram allows up to 30 hashtags per post. Our tool generates optimized sets of 10-15 high-quality hashtags for best reach." },
-      { q: "Are the popularity estimates accurate?", a: "The estimates are based on relative popularity metrics and industry benchmarks. Actual reach may vary based on content quality and algorithm changes." },
-      { q: "Is this tool free to use?", a: "Yes, 100% free with no hidden paywalls, subscriptions, or ads." }
+      { q: 'Are my hashtags uploaded anywhere?', a: 'No. Generation runs entirely in your browser. Nothing is stored, uploaded or sent to a server.' },
+      { q: 'Do I need an API key or an account?', a: 'No. It is free, needs no sign-up, and works offline once the page is loaded.' },
+      { q: 'How many hashtags does it generate?', a: 'Instagram and TikTok get up to 30, X and LinkedIn up to 5, matching what each platform actually allows.' },
+      { q: 'Are these trending hashtags?', a: 'They are topic-relevant suggestions with a stable relevance score, not live trend data. Treat them as a starting point and mix in tags you know work for your audience.' },
+      { q: 'Can I use the list on more than one platform?', a: 'Yes. Switch the platform dropdown and the limits and tips update instantly.' },
+      { q: 'Does it work on a phone?', a: 'Yes. The layout is mobile-friendly and the one-tap copy is built for touch screens.' }
     ]
   },
   'instagram-reels-caption-generator': {
