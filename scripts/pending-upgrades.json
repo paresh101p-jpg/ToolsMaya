@@ -13,13 +13,22 @@
         "Compression target size: specify a target maximum file size (e.g., under 1MB) for the output PDF."
       ],
       "discoveredAt": "2026-12-17T21:11:36.670Z"
+    },
+    {
+      "slug": "discount-calculator",
+      "name": "Discount Calculator",
+      "category": "General Utilities",
+      "updatedAt": "2026-12-05",
+      "missingFeatures": [
+        "Tax Inclusive/Exclusive Calculation: Ability to add sales tax or VAT before or after the discount is applied.",
+        "Tiered Discount Support: Calculate progressive discounts based on spending thresholds (e.g., 10% off over $50, 20% off over $100).",
+        "Original Price Reverse Calculator: Calculate the pre-discount original price given the final sale price and the discount rate.",
+        "Price Comparison / Savings Share: Compare multiple items to see which one offers the best value per unit after discounting."
+      ],
+      "discoveredAt": "2026-12-18T00:30:43.533Z"
     }
   ],
   "checkedToday": {
-    "random-number-generator": "2026-12-17",
-    "color-picker": "2026-12-17",
-    "image-resizer": "2026-12-17",
-    "image-compressor": "2026-12-17",
-    "image-to-pdf": "2026-12-17"
+    "discount-calculator": "2026-12-18"
   }
 }
