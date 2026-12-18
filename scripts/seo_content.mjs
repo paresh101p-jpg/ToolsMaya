@@ -9316,6 +9316,34 @@ export const TOOL_CONTENT = {
       { q: "Is this tool free and private?", a: "Yes, 100% free and everything runs locally in your browser." }
     ]
   },
+  "landed-cost-calculator": {
+    tagline: "Work out the true per-unit cost of imported goods — freight, duty, tax and fees — and a price that protects your margin.",
+    intro: "A $10 product is never a $10 product by the time it reaches your warehouse. Freight, insurance, customs duty, GST or VAT, and a broker fee all pile on — and if you price from the supplier invoice alone, your margin quietly disappears. This calculator puts every cost in one row so you can see what each unit actually costs you.\n\nI built it for small importers and dropshippers who do not want a sign-up wall or a spreadsheet full of formulas. Pick your currency and route, enter your real rates, and get a per-unit landed cost plus a suggested selling price for your target margin. One honest limit: duty depends on the HS code and the destination's current tariff, so the tool uses the rate you enter. Always verify it with a broker before you commit to a price.",
+    features: [
+      "Full breakdown: product cost, freight, insurance, customs duty, VAT/GST and broker handling",
+      "Per-unit and whole-shipment numbers with a colour-coded cost-composition bar",
+      "Suggested selling price for your target profit margin, and gross profit per unit",
+      "20 world currencies and 20 origin/destination countries with reference tax rates",
+      "Copy a plain-text summary or download the breakdown as CSV",
+      "100% client-side — no sign-up, no upload, works offline after the page loads"
+    ],
+    steps: [
+      "Choose the currency you want to enter all amounts in, plus your origin and destination countries.",
+      "Enter the product cost per unit, number of units, freight for the whole shipment and insurance percentage.",
+      "Fill in your customs duty rate, the destination tax rate and any broker or handling fee.",
+      "Press Calculate landed cost and watch the 0-100% progress bar finish.",
+      "Read the per-unit landed cost and suggested price, then copy the summary or download the CSV."
+    ],
+    faqs: [
+      { q: "What is landed cost?", a: "It is the total cost of a product once it arrives at your door: the supplier price plus freight, insurance, customs duty, taxes and handling. Dividing by the number of units gives your true cost per unit." },
+      { q: "Does it look up live customs duty rates?", a: "No. Duty depends on the product's HS code, origin and current trade rules, so a generic lookup would be wrong more often than right. You enter the rate your broker gives you, and the calculator does the maths." },
+      { q: "Can I use different currencies for costs and selling price?", a: "All cost fields use one selected currency. If you sell in another currency, convert the suggested price with your own exchange rate and add your payment gateway fees." },
+      { q: "How is the suggested selling price calculated?", a: "Landed cost per unit divided by (1 minus your target margin). For a $15 unit and a 30% margin, that is about $21.45. It is a guide, not a competitor or demand analysis." },
+      { q: "Is my shipment data uploaded?", a: "No. Everything is calculated inside your browser tab. There is no account, no server and no stored shipment history." },
+      { q: "Can I download the breakdown?", a: "Yes. Download CSV gives you every component with per-unit and shipment totals, ready to paste into a spreadsheet." },
+      { q: "Does it work on a phone?", a: "Yes. The layout is mobile-friendly and the breakdown table scrolls sideways instead of squashing." }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

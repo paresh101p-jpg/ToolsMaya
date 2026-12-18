@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "lastIndex": 21,
-  "lastCategory": "AI Image & Design",
-  "totalRuns": 105,
+  "lastIndex": 22,
+  "lastCategory": "Ecommerce & Dropshipping",
+  "totalRuns": 106,
   "nextIndex": null,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
@@ -158,10 +158,10 @@
     },
     "Ecommerce & Dropshipping": {
       "index": 22,
-      "toolsAdded": 1,
-      "lastPicked": "2026-12-12",
+      "toolsAdded": 2,
+      "lastPicked": "2026-12-18",
       "lastResult": "built",
-      "lastSlug": "break-even-roas-dropshipping-profit-calculator"
+      "lastSlug": "landed-cost-calculator"
     },
     "Amazon & Marketplace Sellers": {
       "index": 23,

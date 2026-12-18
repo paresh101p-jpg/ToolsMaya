@@ -7840,6 +7840,28 @@
       "createdAt": "2026-12-18",
       "rankDate": "2026-12-18",
       "needsFix": false
+    },
+    {
+      "id": 358,
+      "slug": "landed-cost-calculator",
+      "name": "Landed Cost Calculator",
+      "category": "Ecommerce & Dropshipping",
+      "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 6h13v11H3z'/><path d='M16 10h3l2 3v4h-5z'/><circle cx='7' cy='18' r='2'/><circle cx='18' cy='18' r='2'/><path d='M3 6V4h11v2'/></svg>",
+      "description": "Calculate the real per-unit landed cost of imported goods — freight, insurance, duty, tax and fees — plus a target-margin price, 100% client-side.",
+      "features": [
+        "Full cost breakdown: goods, freight, insurance, customs duty, VAT/GST and handling",
+        "Per-unit and whole-shipment figures with a visual cost-composition bar",
+        "Suggested selling price for your target profit margin",
+        "20 world currencies and 20 origin/destination countries with reference tax rates",
+        "Copy a plain-text summary or download the breakdown as CSV",
+        "100% client-side, no sign-up, no upload, works offline after load"
+      ],
+      "searchVolume": "~20K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-18",
+      "createdAt": "2026-12-18",
+      "rankDate": "2026-12-18",
+      "needsFix": false
     }
   ]
 }

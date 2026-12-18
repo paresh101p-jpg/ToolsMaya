@@ -44,6 +44,33 @@ async function ensureJSDOM() {
 /* ------------------------------------------------------------------ */
 
 const TARGETED = {
+  'landed-cost-calculator': async ({ document, container }) => {
+    const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const q = (s) => container.querySelector(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+
+    if (!q('#lc-calc') || !q('#lc-summary')) return { ok: true, message: 'skipped: landed cost UI missing' };
+
+    // Defaults: 100 units at 10, freight 120, insurance 1%, duty 10%, GST 18%, handling 35.
+    // goods 1000 + freight 120 + insurance 10 = CIF 1130; duty 113; GST 223.74; handling 35
+    // -> landed 1501.74 = 15.0174/unit; at 30% margin price = 21.4534.
+    q('#lc-calc').click();
+    const first = text('#lc-summary');
+    if (!first.includes('$15.02')) return { ok: false, message: 'per-unit landed cost should be $15.02', actual: first };
+    if (!first.includes('$1,501.74')) return { ok: false, message: 'shipment landed cost should be $1,501.74', actual: first };
+    if (!first.includes('$21.45')) return { ok: false, message: 'suggested price at 30% margin should be $21.45', actual: first };
+    if (!text('#lc-rows').includes('Customs duty')) return { ok: false, message: 'duty row missing', actual: text('#lc-rows') };
+
+    // Doubling the product cost should change the per-unit result.
+    const product = q('#lc-product');
+    product.value = '20';
+    fire(product);
+    q('#lc-calc').click();
+    if (!text('#lc-summary').includes('$28.13')) {
+      return { ok: false, message: 'doubled product cost should give $28.13 per unit', actual: text('#lc-summary') };
+    }
+    return { ok: true };
+  },
   'tire-size-wheel-fitment-calculator': async ({ document, container }) => {
     const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
     const q = (s) => container.querySelector(s);

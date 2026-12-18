@@ -366,6 +366,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Readability & Clarity Checker](https://toolsmaya.com/?tool=readability-clarity-checker): Check Flesch-Kincaid grade level, reading ease, hard sentences, passive voice, and adverbs locally in your browser.
 - [AI Prompt Optimizer & Token Cost Calculator](https://toolsmaya.com/?tool=ai-prompt-optimizer-token-calculator): Structure AI prompts with Role, Context, and Constraints, count tokens, and estimate API costs across Gemini, GPT-4o, and Claude.
 - [Color Palette & WCAG Contrast Checker](https://toolsmaya.com/?tool=color-palette-wcag-contrast-checker): Generate harmonious color palettes, check WCAG AA/AAA contrast ratios, and export CSS variables or PNGs locally.
+- [Landed Cost Calculator](https://toolsmaya.com/?tool=landed-cost-calculator): Calculate the real per-unit landed cost of imported goods — freight, insurance, duty, tax and fees — plus a target-margin price, 100% client-side.
 
 ## Guides
 
@@ -378,6 +379,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Instagram Reels Caption & Hashtag Generator Guide | Tools](https://toolsmaya.com/blog/instagram-reels-caption-generator): Guide: Write scroll-stopping Instagram Reels captions with hooks, emojis, CTAs, and hashtags — 100% client-side, private, no API key or sign-up needed.
 - [Instagram Reels Safe Zone & Cover Checker Guide | Tools Maya](https://toolsmaya.com/blog/instagram-reels-safe-zone-checker): Guide: Preview Instagram Reels safe zones, UI overlays, and 4:5 profile grid crops locally in your browser. Free, private and instant. No sign-up, no uploads.
 - [JSON-LD Schema Markup Generator & Rich Snippet Preview](https://toolsmaya.com/blog/schema-markup-generator): Guide: Generate valid JSON-LD Schema.org structured data for Article, FAQPage, Product, LocalBusiness, Event, Organization, SoftwareApplication.
+- [Landed Cost Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/landed-cost-calculator): Guide: Calculate the real per-unit landed cost of imported goods — freight, insurance, duty, tax and fees — plus a target-margin price, 100% client-side.
 - [Password Strength Checker: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/password-strength-checker): Guide: Check password strength locally — entropy, offline crack time, breach history, passphrases and personal word exclusions — 100% client-side, nothing.
 - [Readability & Clarity Checker: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/readability-clarity-checker): Guide: Check Flesch-Kincaid grade level, reading ease, hard sentences, passive voice, and adverbs locally in your browser. Free, private and instant.
 - [Resignation Letter Generator & Last Working Day Calculator](https://toolsmaya.com/blog/resignation-letter-generator): Guide: Generate a professional resignation letter and calculate your last working day from your notice period. Copy, download, or print/save as PDF — 100%.
