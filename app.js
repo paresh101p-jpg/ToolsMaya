@@ -623,6 +623,7 @@ function getFilteredTools() {
       const scoreA = (sharedToolViews[a.slug] || 0) + (clicks[a.slug] || 0);
       return scoreB - scoreA;
     });
+    if (activeSort === 'trending') filtered = filtered.slice(0, 50);
   }
 
   return filtered;
@@ -810,7 +811,7 @@ async function loadSharedToolStats() {
         structuredQuery: {
           from: [{ collectionId: 'tool_stats' }],
           orderBy: [{ field: { fieldPath: 'views' }, direction: 'DESCENDING' }],
-          limit: 200
+          limit: 100000
         }
       })
     });
