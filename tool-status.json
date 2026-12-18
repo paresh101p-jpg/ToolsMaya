@@ -1,5 +1,37 @@
 {
-  "generatedAt": "2026-12-17T02:38:36.692Z",
-  "count": 0,
-  "tools": {}
+  "generatedAt": "2026-12-18T07:01:11.601Z",
+  "count": 3,
+  "tools": {
+    "meme-generator": {
+      "name": "Meme Generator (No Watermark)",
+      "category": "Gaming & Fun",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Meme Generator (No Watermark)"
+      ]
+    },
+    "classroom-seating-chart-maker": {
+      "name": "Classroom Seating Chart Maker",
+      "category": "Teachers & Classroom",
+      "status": "live",
+      "beta": true,
+      "reason": "2 open issue(s)",
+      "issues": [
+        "HIGH: Interaction error: Classroom Seating Chart Maker",
+        "MEDIUM: document.write() used in tools/classroom-seating-chart-maker.js"
+      ]
+    },
+    "resignation-letter-generator": {
+      "name": "Resignation Letter Generator & Last Working Day Calculator",
+      "category": "Jobs & Interview",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "MEDIUM: document.write() used in tools/resignation-letter-generator.js"
+      ]
+    }
+  }
 }
