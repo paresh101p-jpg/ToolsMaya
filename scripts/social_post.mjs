@@ -151,7 +151,7 @@ function buildPostText(tool) {
 
 function findOgImage(slug) {
   const candidates = [
-    path.join(OG_DIR, `tool-${slug}.png`),
+    path.join(OG_DIR, `tool-${slug}.webp`),
     path.join(OG_DIR, `tool-${slug}.jpg`),
     path.join(OG_DIR, `blog-${slug}.png`),
     path.join(OG_DIR, `blog-${slug}.jpg`),

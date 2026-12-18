@@ -142,7 +142,7 @@ function writeBlogIndex(blogs) {
       const [c1, c2] = BLOG_CAT_COLORS[b.category] || ['#6366f1', '#ec4899'];
       return `<a href="${b.slug}" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};padding:0;overflow:hidden;display:flex;flex-direction:column;">
         <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
-          <img src="../${OG_DIR}/tool-${b.slug}.png" alt="${esc(b.h1)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <img src="../${OG_DIR}/tool-${b.slug}.webp" alt="${esc(b.h1)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />
         </div>
         <div style="padding:14px;display:flex;flex-direction:column;gap:6px;flex:1;">
           <div>
@@ -351,7 +351,7 @@ function patchJsonLd(file, { image, url, title, desc, date, toolSlug }) {
 function patchBlogBody(blog) {
   const file = path.join('blog', blog.file);
   let html = fs.readFileSync(file, 'utf8');
-  const image = `${OG_DIR}/tool-${blog.slug}.png`;
+  const image = `${OG_DIR}/tool-${blog.slug}.webp`;
   const figure = `<figure data-seo-hero style="margin:0;">
         <img src="../${image}" alt="${esc(blog.h1)}" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border-outer);" />
       </figure>`;
@@ -438,21 +438,21 @@ function patchCorePages() {
 function writeSitemap(blogs) {
   const urls = [];
 
-  urls.push({ loc: `${SITE}/`, lastmod: TODAY, changefreq: 'daily', priority: '1.0', image: `${SITE}/${OG_DIR}/home.png` });
-  urls.push({ loc: `${SITE}/blog/`, lastmod: blogs[0] ? blogs[0].date : TODAY, changefreq: 'daily', priority: '0.9', image: `${SITE}/${OG_DIR}/blog.png` });
+  urls.push({ loc: `${SITE}/`, lastmod: TODAY, changefreq: 'daily', priority: '1.0', image: `${SITE}/${OG_DIR}/home.webp` });
+  urls.push({ loc: `${SITE}/blog/`, lastmod: blogs[0] ? blogs[0].date : TODAY, changefreq: 'daily', priority: '0.9', image: `${SITE}/${OG_DIR}/blog.webp` });
 
   for (const page of CORE_PAGES.filter((p) => p.file !== 'index.html' && p.file !== 'blog/index.html')) {
     urls.push({ loc: page.url, lastmod: TODAY, changefreq: 'monthly', priority: '0.4', image: `${SITE}/${OG_DIR}/${page.image}` });
   }
 
-  urls.push({ loc: `${SITE}/tools/`, lastmod: TODAY, changefreq: 'weekly', priority: '0.8', image: `${SITE}/${OG_DIR}/home.png` });
+  urls.push({ loc: `${SITE}/tools/`, lastmod: TODAY, changefreq: 'weekly', priority: '0.8', image: `${SITE}/${OG_DIR}/home.webp` });
 
   for (const tool of liveTools) {
     urls.push({ loc: `${SITE}/tools/${tool.slug}`,
       lastmod: tool.updatedAt || TODAY,
       changefreq: 'monthly',
       priority: '0.8',
-      image: `${SITE}/${OG_DIR}/tool-${tool.slug}.png`
+      image: `${SITE}/${OG_DIR}/tool-${tool.slug}.webp`
     });
   }
 
@@ -462,7 +462,7 @@ function writeSitemap(blogs) {
       lastmod: b.date,
       changefreq: 'monthly',
       priority: '0.7',
-      image: `${SITE}/${OG_DIR}/tool-${b.slug}.png`
+      image: `${SITE}/${OG_DIR}/tool-${b.slug}.webp`
     });
   }
 
@@ -510,7 +510,7 @@ function writeFeeds(blogs) {
   <generator>Tools Maya build_seo.mjs</generator>
   <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml" />
   <image>
-    <url>${SITE}/${OG_DIR}/blog.png</url>
+    <url>${SITE}/${OG_DIR}/blog.webp</url>
     <title>Tools Maya Blog</title>
     <link>${SITE}/blog/</link>
   </image>
