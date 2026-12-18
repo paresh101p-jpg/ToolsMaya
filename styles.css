@@ -1522,6 +1522,10 @@ body {
     grid-template-columns: 240px 1fr;
     gap: 20px;
   }
+  .cat-layout.has-sidebar .cat-sidebar {
+    position: sticky;
+    top: 80px;
+  }
 }
 
 .cat-sidebar {
