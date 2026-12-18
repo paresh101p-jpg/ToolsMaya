@@ -1,20 +1,5 @@
 {
-  "tools": [
-    {
-      "slug": "text-to-speech",
-      "name": "Text to Speech",
-      "category": "General Utilities",
-      "updatedAt": "2026-12-05",
-      "missingFeatures": [
-        "Audio Export: Download the generated speech as an MP3 or WAV file using browser-based media recording.",
-        "Word Highlighting: Visually highlight words or sentences in real-time as the speech is being read aloud.",
-        "SSML Support: Support Speech Synthesis Markup Language tags to control pauses, phonemes, and inflection.",
-        "Saved Presets: Save favorite voice configurations and commonly used text snippets to local storage.",
-        "Bulk Text Chunking: Automatically split long texts into manageable blocks to bypass browser utterance character limits."
-      ],
-      "discoveredAt": "2026-12-18T06:32:30.293Z"
-    }
-  ],
+  "tools": [],
   "checkedToday": {
     "discount-calculator": "2026-12-18",
     "image-to-pdf": "2026-12-18",

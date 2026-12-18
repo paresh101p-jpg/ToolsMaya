@@ -87,6 +87,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/text-to-speech",
+      "url": "https://toolsmaya.com/blog/text-to-speech",
+      "title": "Text to Speech Guide: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Listen to text in the browser's built-in voice with live word highlighting, SSML-like pauses, auto chunking, saved presets and local WAV export .",
+      "image": "https://toolsmaya.com/assets/og/tool-text-to-speech.png",
+      "date_published": "2026-12-18T09:00:00Z",
+      "date_modified": "2026-12-18T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/ats-resume-score-checker",
       "url": "https://toolsmaya.com/blog/ats-resume-score-checker",
       "title": "ATS Resume Score Checker: Free Tool, Examples, Tips & FAQ",
@@ -347,7 +365,7 @@
       "date_published": "2026-12-16T09:00:00Z",
       "date_modified": "2026-12-16T09:00:00Z",
       "tags": [
-        "Personal Finance"
+        "Budgeting & Savings"
       ],
       "authors": [
         {
@@ -6324,24 +6342,6 @@
       "date_modified": "2026-12-05T09:00:00Z",
       "tags": [
         "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/text-to-speech",
-      "url": "https://toolsmaya.com/blog/text-to-speech",
-      "title": "Text to Speech Guide: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Type text and listen in the browser's built-in voice — voice select, rate, pitch and volume with play / pause / stop — 100% client-side, no server.",
-      "image": "https://toolsmaya.com/assets/og/tool-text-to-speech.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "General Utilities"
       ],
       "authors": [
         {

@@ -1275,15 +1275,16 @@
       "slug": "text-to-speech",
       "name": "Text to Speech",
       "category": "General Utilities",
-      "description": "Type text and listen in the browser's built-in voice — voice select, rate, pitch and volume with play / pause / stop — 100% client-side, no server, no ads.",
+      "description": "Listen to text in the browser's built-in voice with live word highlighting, SSML-like pauses, auto chunking, saved presets and local WAV export — 100% private.",
       "status": "live",
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-18",
       "features": [
-        "Web Speech API — all processing happens locally in your browser.",
-        "Choose from all installed system voices (Hindi/Indian preferred first).",
-        "Adjustable speech rate, pitch and volume.",
-        "Play, pause, resume and stop controls with live status.",
-        "Mobile-first UI, zero ads, zero sign-up, nothing uploads."
+        "Web Speech API — all speech runs locally in your browser, nothing uploads.",
+        "Live word highlighting follows each word as the voice reads it.",
+        "SSML-like tags for pauses, emphasis and per-section rate/pitch control.",
+        "Automatic chunking of long text at sentence boundaries with live progress.",
+        "Saved voice presets in local storage and local audio export to WAV/WebM.",
+        "Voice select, rate, pitch, volume, play, pause and stop controls."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 5L6 9v2a6 6 0 0 0 6 6v6a6 6 0 0 0 6-6V9l-5-4z'/><path d='M19 9v2a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z'/></svg>"
     },
@@ -7442,7 +7443,7 @@
       "id": 336,
       "slug": "52-week-money-saving-challenge-planner",
       "name": "52-Week Money Saving Challenge Planner",
-      "category": "Personal Finance",
+      "category": "Budgeting & Savings",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>",
       "description": "Plan your 52-week money saving challenge with custom weekly deposits, 9+ global currencies, cumulative totals, and CSV export.",
       "features": [

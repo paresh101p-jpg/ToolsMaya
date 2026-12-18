@@ -59,6 +59,17 @@
     <media:thumbnail url="https://toolsmaya.com/assets/og/tool-resignation-letter-generator.png" width="1200" height="630" />
   </item>
   <item>
+    <title>Text to Speech Guide: Free Tool, Examples, Tips &amp; FAQ</title>
+    <link>https://toolsmaya.com/blog/text-to-speech</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/text-to-speech</guid>
+    <pubDate>Fri, 18 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>General Utilities</category>
+    <description>Guide: Listen to text in the browser's built-in voice with live word highlighting, SSML-like pauses, auto chunking, saved presets and local WAV export .</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-text-to-speech.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-text-to-speech.png" width="1200" height="630" />
+  </item>
+  <item>
     <title>ATS Resume Score Checker: Free Tool, Examples, Tips &amp; FAQ</title>
     <link>https://toolsmaya.com/blog/ats-resume-score-checker</link>
     <guid isPermaLink="true">https://toolsmaya.com/blog/ats-resume-score-checker</guid>
@@ -218,7 +229,7 @@
     <guid isPermaLink="true">https://toolsmaya.com/blog/52-week-money-saving-challenge-planner</guid>
     <pubDate>Wed, 16 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>Tools Maya</dc:creator>
-    <category>Personal Finance</category>
+    <category>Budgeting &amp; Savings</category>
     <description>Guide: Plan your 52-week money saving challenge with custom weekly deposits, 9+ global currencies, cumulative totals, and CSV export. Free, private and.</description>
     <media:content url="https://toolsmaya.com/assets/og/tool-52-week-money-saving-challenge-planner.png" medium="image" type="image/png" width="1200" height="630" />
     <media:thumbnail url="https://toolsmaya.com/assets/og/tool-52-week-money-saving-challenge-planner.png" width="1200" height="630" />
@@ -3874,17 +3885,6 @@
     <description>Guide: Estimate take-home pay in the US, UK, Australia and India. See federal, state and payroll taxes, 401(k), FICA and net pay per paycheck — free.</description>
     <media:content url="https://toolsmaya.com/assets/og/tool-paycheck-calculator.png" medium="image" type="image/png" width="1200" height="630" />
     <media:thumbnail url="https://toolsmaya.com/assets/og/tool-paycheck-calculator.png" width="1200" height="630" />
-  </item>
-  <item>
-    <title>Text to Speech Guide: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://toolsmaya.com/blog/text-to-speech</link>
-    <guid isPermaLink="true">https://toolsmaya.com/blog/text-to-speech</guid>
-    <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
-    <dc:creator>Tools Maya</dc:creator>
-    <category>General Utilities</category>
-    <description>Guide: Type text and listen in the browser's built-in voice — voice select, rate, pitch and volume with play / pause / stop — 100% client-side, no server.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-text-to-speech.png" medium="image" type="image/png" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-text-to-speech.png" width="1200" height="630" />
   </item>
 </channel>
 </rss>

@@ -471,7 +471,7 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/text-to-speech</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-text-to-speech.png</image:loc></image:image>
@@ -2540,6 +2540,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-resignation-letter-generator.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/text-to-speech</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-text-to-speech.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/ats-resume-score-checker</loc>
@@ -4969,12 +4976,5 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-paycheck-calculator.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/text-to-speech</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-text-to-speech.png</image:loc></image:image>
   </url>
 </urlset>
