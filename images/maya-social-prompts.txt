@@ -583,3 +583,9 @@ DATE: 2026-12-18
 TOOL: Instagram Reels Safe Zone & Cover Checker (https://toolsmaya.com/?tool=instagram-reels-safe-zone-checker)
 TYPE: 3:4 Instagram/Facebook Post
 PROMPT: Clean modern editorial flat-lay of a smartphone displaying a 9:16 Instagram Reels video frame with glowing green safe-zone guide lines and a 4:5 profile grid crop box, warm studio lighting, minimal pastel coral and purple gradient backdrop, crisp UI details, no text clutter, 3:4 aspect ratio.
+
+---
+DATE: 2026-12-18
+TOOL: TikTok & Shorts Engagement & Earnings Calculator (https://toolsmaya.com/?tool=tiktok-shorts-earnings-calculator)
+TYPE: 3:4 Instagram/Facebook Post
+PROMPT: Sleek dark-mode creator analytics dashboard on a modern smartphone showing TikTok and YouTube Shorts earnings in multiple currencies, glowing cyan and magenta viral score meter, clean studio desk setup with soft rim lighting, 3:4 aspect ratio.
