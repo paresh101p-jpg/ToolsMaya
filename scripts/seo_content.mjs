@@ -423,6 +423,55 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'personal-color-analysis-palette-generator': {
+    tagline: 'Find your seasonal color type (Spring, Summer, Autumn, Winter) from skin undertone, hair, eyes, veins and jewelry — then get a matching clothing, makeup and hair palette.',
+    intro: 'Most people pick clothing and makeup colors by guessing, then end up with shades that wash them out. I built this Personal Color Analysis and Seasonal Palette Generator so you can discover your true seasonal color type — Spring, Summer, Autumn or Winter — and get a curated palette that genuinely flatters your natural coloring, without paying $50 to $200 for a professional color analysis.\n\nAnswer five quick questions about your skin undertone, hair color, eye color, vein color and jewelry preference. The tool compares your answers against seasonal color analysis rules and assigns you one of four types. You instantly see clothing, makeup and hair colors that work for your season, complete with hex color codes and swatch previews. Everything runs in your browser — your answers never leave your device.',
+    features: [
+      'Seasonal color type classification (Spring, Summer, Autumn, Winter)',
+      'Matching clothing, makeup and hair color palettes for each season',
+      'Skin undertone, vein color and jewelry preference analysis',
+      'Hex color codes with swatch previews for every palette',
+      'Live 0-100% progress indicator while the analysis runs',
+      '100% client-side, free and private with no sign-up or uploads'
+    ],
+    steps: [
+      'Select your skin undertone, hair color, eye color, vein color and jewelry preference.',
+      'Click Find My Season and watch the live progress reach 100%.',
+      'Read your seasonal type, confidence score and styling tips.',
+      'Copy the hex codes for clothes, makeup and hair colors that suit you.'
+    ],
+    faqs: [
+      {
+        q: 'What is personal color analysis?',
+        a: 'Personal color analysis is a method that identifies which colors harmonize with your natural features — skin undertone, hair, eyes and veins — to group you into one of four seasonal types: Spring, Summer, Autumn or Winter.'
+      },
+      {
+        q: 'Is my data uploaded anywhere?',
+        a: 'No. Every calculation happens in your browser. Nothing is stored on a server or shared with third parties.'
+      },
+      {
+        q: 'Which seasonal types does the tool detect?',
+        a: 'Spring (warm and bright), Summer (cool and soft), Autumn (warm and muted) and Winter (cool and vivid). Each type comes with a curated palette and styling tips.'
+      },
+      {
+        q: 'Can I use this on a phone?',
+        a: 'Yes. The layout is responsive and the swatch grids work on any phone or tablet.'
+      },
+      {
+        q: 'Are the hex codes accurate?',
+        a: 'The hex codes are representative swatches for each seasonal palette. Screen colors vary by device, so treat them as a starting point and try shades in person before buying.'
+      },
+      {
+        q: 'Is the seasonal result 100% accurate?',
+        a: 'It is a practical guide based on common color analysis rules. Personal preference and confidence matter just as much — wear what makes you feel good.'
+      },
+      {
+        q: 'Does the tool cost anything?',
+        a: 'No, it is completely free with no ads, account or hidden paywall.'
+      }
+    ]
+  },
+
   'international-clothing-size-converter': {
     tagline: 'Convert clothing sizes across US, UK, EU, Italy, Japan, Korea, India, Brazil and Russia, with a measurement-based fit finder.',
     intro: 'Buying clothes from another country often means guessing whether a US 8 is a UK 12, an EU 36 or a Japanese 9. This International Clothing Size Converter removes the guesswork by mapping your size across nine major size systems for women, men and kids. Choose your department, source country and current size, then see the equivalent label for every other region in one clear table.\n\nIf you do not know your size yet, enter bust, waist and hip measurements in centimetres and the tool suggests a balanced women\'s dress size, then converts it worldwide. A live progress indicator shows the conversion in real time, and everything runs locally in your browser with no account, upload or tracking.',

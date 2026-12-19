@@ -5862,6 +5862,28 @@
       "needsFix": false
     },
     {
+      "id": 382,
+      "slug": "personal-color-analysis-palette-generator",
+      "name": "Personal Color Analysis & Seasonal Palette Generator",
+      "category": "Fashion & Clothing",
+      "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 3.012a9 9 0 016.577 7.834 13.6 13.6 0 011.798 3.396 3 3 0 01-1.017-1.017 13.6 13.6 0 01-3.396-1.798 9 9 0 01-7.834-6.577 9 9 0 00-6.577 7.834 13.6 13.6 0 001.798 3.396 3 3 0 001.017-1.017 13.6 13.6 0 003.396-1.798 9 9 0 007.834-6.577z\"/></svg>",
+      "description": "Find your seasonal color type (Spring, Summer, Autumn, Winter) from skin undertone, hair color, eye color, vein color, and jewelry preference — then get a matching clothing, makeup, and hair color palette. 100% free, private and client-side.",
+      "features": [
+        "Seasonal color type classification (Spring, Summer, Autumn, Winter)",
+        "Matching clothing, makeup and hair color palettes per season",
+        "Skin undertone, vein color and jewelry preference analysis",
+        "Hex color codes with swatch previews for every palette",
+        "Live 0-100% progress indicator",
+        "100% client-side with no sign-up or uploads"
+      ],
+      "searchVolume": "~40K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
+    },
+    {
       "id": 267,
       "slug": "international-clothing-size-converter",
       "name": "International Clothing Size Converter",
