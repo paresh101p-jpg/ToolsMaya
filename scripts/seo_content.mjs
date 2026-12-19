@@ -7,6 +7,46 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "recipe-nutrition-label-calculator": {
+    tagline: "Calculate exact recipe calories, macros, and cost per serving—and download a clean FDA-style Nutrition Facts label in seconds.",
+    intro: "You just nailed a homemade protein pancake or sourdough batch, and now you want to know the real numbers per serving—without hitting a 5-recipe-a-day paywall or creating another account. Most recipe analyzers lock FDA-style nutrition labels behind monthly subscriptions. I built this calculator so home cooks, meal preppers, food bloggers, and cottage-food bakers can get accurate macros, cost per serving, and a crisp downloadable PNG label right in the browser.\n\nPick ingredients from the built-in USDA-style database (or type in your own custom nutrition values), choose grams, ounces, cups, or tablespoons, and scale your batch from 0.5x to 2x with one tap. Every calculation happens locally on your device—your secret family recipes and ingredient costs never touch a server.",
+    features: [
+      "Built-in USDA-style ingredient database covering flours, proteins, oils, dairy, grains, produce, and sweeteners—plus custom ingredient entry.",
+      "Live FDA-style Nutrition Facts label rendered on canvas with % Daily Value (%DV) and one-click PNG download.",
+      "Instant batch scaling (0.5x, 2x, or custom servings) and unit conversion across g, kg, oz, lb, cup, tbsp, tsp, and piece.",
+      "Global currency cost-per-serving tracker supporting USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, and BRL.",
+      "100% private and client-side—no sign-up, no daily recipe limits, and no ads."
+    ],
+    steps: [
+      "Enter your recipe name, number of servings, and preferred currency at the top.",
+      "Select an ingredient from the USDA-style dropdown (or choose '+ Custom Ingredient...' to enter your own per-100g values).",
+      "Enter the quantity, unit (grams, cups, ounces, etc.), and total ingredient cost, then click '+ Add'.",
+      "Watch the per-serving calories, protein, carbs, fat, and FDA-style Nutrition Facts label update automatically.",
+      "Click 'Download Label PNG' to save the nutrition label for your blog or packaging, or 'Copy Summary' to paste macros into your notes."
+    ],
+    faqs: [
+      {
+        q: "Is this recipe nutrition calculator really free with no daily limits?",
+        a: "Yes. Unlike freemium recipe analyzers that cap you at 5 recipes a day or charge for label exports, you can calculate unlimited recipes and download as many PNG labels as you want."
+      },
+      {
+        q: "How accurate are the nutrition numbers?",
+        a: "The built-in database uses standard USDA-style per-100g values for raw/dry ingredients. For packaged sauces, protein powders, or regional brands, use the '+ Custom Ingredient' option and copy the exact numbers from your package."
+      },
+      {
+        q: "Can I use this for cottage food or small bakery packaging?",
+        a: "It's great for blog posts, meal prep, and draft packaging. If you are selling regulated commercial food products, always verify your final label against local FDA or food-authority rounding and lab-testing rules."
+      },
+      {
+        q: "Does it convert cups and tablespoons to grams automatically?",
+        a: "Yes. You can enter amounts in g, kg, oz, lb, cup, tbsp, tsp, or piece. For baking precision, weighing ingredients in grams gives the most accurate calorie and macro counts."
+      },
+      {
+        q: "Is my recipe data uploaded anywhere?",
+        a: "No. Everything runs 100% in your browser using JavaScript and HTML5 Canvas. Nothing is sent to any server."
+      }
+    ]
+  },
   "schema-markup-generator": {
     tagline: "Create valid JSON-LD Schema.org structured data and preview your Google Rich Snippet before publishing.",
     intro: "Search engines don't guess what your page is about as well as you think. Without structured data, Google has to infer whether your page is a product listing, a local business, or a how-to guide—and you miss out on star ratings, FAQ dropdowns, and price badges in search results. Our JSON-LD Schema Markup Generator lets you build clean, Google-recommended structured data in seconds without paying for bloated SEO suites.\n\nEverything runs right in your browser. Pick a schema type like Article, FAQPage, Product, LocalBusiness, Event, SoftwareApplication, or BreadcrumbList, fill in your details, and watch both the live Google Rich Snippet preview and the Schema Completeness meter update in real time. When you're ready, copy the `<script type=\"application/ld+json\">` tag or download the `.json` file with one click.",

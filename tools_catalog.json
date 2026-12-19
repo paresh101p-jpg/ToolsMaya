@@ -8253,6 +8253,27 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 374,
+      "slug": "recipe-nutrition-label-calculator",
+      "name": "Recipe Nutrition & FDA Label Calculator",
+      "category": "Food & Cooking",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19h16\"/><path d=\"M6 15a6 6 0 0 1 12 0\"/><path d=\"M12 9V5\"/><path d=\"M9 5h6\"/></svg>",
+      "description": "Calculate recipe calories, macros, cost per serving, and generate downloadable FDA-style Nutrition Facts labels 100% privately in your browser.",
+      "features": [
+        "Built-in USDA-style ingredient database + custom ingredients",
+        "Real-time FDA-style Nutrition Facts label with PNG export",
+        "Serving scaler (0.5x, 2x) and unit converter (g, oz, cup, tbsp)",
+        "Global currency cost-per-serving calculator (USD, EUR, GBP, INR, etc.)",
+        "100% client-side — no sign-up, no daily limits"
+      ],
+      "searchVolume": "22K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }
