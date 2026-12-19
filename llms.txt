@@ -388,6 +388,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Body Recomposition & Adaptive TDEE Calculator](https://toolsmaya.com/?tool=body-recomposition-tdee-calculator): Calculate BMR, TDEE, and custom Cut, Recomposition, or Lean Bulk macros using Mifflin-St Jeor or Katch-McArdle formulas 100% privately.
 - [Guided Meditation & Binaural Soundscape Timer](https://toolsmaya.com/?tool=meditation-binaural-timer): Meditate with real-time Web Audio binaural beats (Theta, Alpha, Delta, 432Hz, 528Hz), interval bells, live % progress, and local session tracking.
 - [Baby Feeding, Diaper & Sleep Schedule Tracker](https://toolsmaya.com/?tool=baby-feeding-sleep-tracker): Track baby bottle/breast feeds (ml/oz), diapers, and naps with age-based wake windows, daily goal progress, and pediatrician CSV export.
+- [Childcare, Preschool & Kids Activity Cost Planner](https://toolsmaya.com/?tool=childcare-preschool-cost-planner): Calculate monthly and annual daycare, preschool, sibling discounts, after-school care, and tax credit savings in your local currency.
 
 ## Guides
 
@@ -396,6 +397,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Bike Gear Ratio & Speed Calculator Guide | Tools Maya](https://toolsmaya.com/blog/bike-gear-calculator): Guide: Calculate bike gear ratio, gear inches, development, and speed at cadence, with multi-cog comparison and skid patch reference. Free, private.
 - [Body Recomposition & Adaptive TDEE Calculator Guide | Tools](https://toolsmaya.com/blog/body-recomposition-tdee-calculator): Guide: Calculate BMR, TDEE, and custom Cut, Recomposition, or Lean Bulk macros using Mifflin-St Jeor or Katch-McArdle formulas 100% privately.
 - [Cash Conversion Cycle Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/cash-conversion-cycle-calculator): Guide: Calculate your cash conversion cycle from DSO, DIO and DPO to see how many days cash is tied up in operations — 100% client-side. Free, private.
+- [Childcare, Preschool & Kids Activity Cost Planner Guide](https://toolsmaya.com/blog/childcare-preschool-cost-planner): Guide: Calculate monthly and annual daycare, preschool, sibling discounts, after-school care, and tax credit savings in your local currency.
 - [Early Payment Discount Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/early-payment-discount-calculator): Guide: Calculate early-payment discount savings, discount deadline, net due date and the annualized cost of missing terms like 2/10 Net 30. Free, private.
 - [Freelance Quote & Proposal Builder Guide | Tools Maya](https://toolsmaya.com/blog/freelance-quote-proposal-builder): Guide: Build a clean freelance quote or project proposal with line items, discount, tax, deposit and a print-ready PDF — 100% client-side. Free, private.
 - [Gravel, Sand & Stone Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/gravel-calculator): Guide: Estimate gravel, sand, or crushed stone volume, weight, bags, and cost from area and depth with material density presets. Free, private and instant.

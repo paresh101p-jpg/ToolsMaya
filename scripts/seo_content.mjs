@@ -7,6 +7,42 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "childcare-preschool-cost-planner": {
+    tagline: "Calculate monthly and annual daycare, preschool, sibling discounts, and tax savings—and compare childcare costs against take-home pay.",
+    intro: "Daycare and preschool bills can quietly rival a mortgage, especially when you add after-school care, swim lessons, and supplies. Most online calculators only ask for one flat tuition number and ignore sibling discounts or tax credits. I built this planner so parents can see the real net monthly and annual cost in their own currency before committing to a program.\n\nEnter the number of children, your sibling discount percentage, tuition, activities, and any annual Dependent Care FSA or tax credit. You'll immediately see what percentage of a second parent's net income goes toward childcare—and whether working or staying home makes more sense financially right now.",
+    features: [
+      "Full breakdown across daycare/preschool tuition, after-school care, extracurriculars, and monthly supplies.",
+      "Automatic sibling discount calculation for families with two or more children.",
+      "Dependent Care FSA / tax credit deduction to show true net monthly and annual costs.",
+      "Global currency support (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, BRL).",
+      "100% client-side and private—download your cost plan as CSV with zero sign-up."
+    ],
+    steps: [
+      "Select your currency and enter the number of children plus any sibling discount percentage.",
+      "Fill in monthly daycare/preschool tuition, after-school care, activities, and supplies per child.",
+      "Add your estimated annual Dependent Care tax credit or FSA savings.",
+      "Enter the second parent's monthly net income to see the net financial gain after childcare.",
+      "Click 'Download Cost Plan CSV' or 'Copy Summary' to save your budget."
+    ],
+    faqs: [
+      {
+        q: "How does the sibling discount work in this calculator?",
+        a: "The first child pays full tuition, and each additional child receives the sibling discount percentage you enter (typically 5% to 15% at most daycares)."
+      },
+      {
+        q: "Does this include Dependent Care FSA or tax credits?",
+        a: "Yes. Enter your estimated annual tax or FSA savings, and the calculator divides it by 12 to show your true net monthly childcare cost."
+      },
+      {
+        q: "Can I use this outside the US?",
+        a: "Yes. Switch the currency dropdown to EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, or any of the 13 supported global currencies."
+      },
+      {
+        q: "Is my family income data stored anywhere?",
+        a: "No. Everything runs 100% in your browser. Nothing is uploaded or saved on any server."
+      }
+    ]
+  },
   "baby-feeding-sleep-tracker": {
     tagline: "Log baby feeds (ml/oz), diapers, and naps privately in your browser—with age-based wake windows and pediatrician CSV export.",
     intro: "At 3 a.m., nobody wants to create an account, dismiss an upsell popup, or wonder which side they fed on last. Most baby tracking apps lock multi-day summaries or export features behind $10/month subscriptions. I built this tracker so tired parents can log a bottle, breastfeed, diaper change, or nap in two taps—100% free and completely private.\n\nSelect your baby's age group (0–12 months) to see typical feeding intervals and wake windows right at the top. Your daily feeding goal updates live as you log, everything saves automatically in your browser's local storage, and you can export a clean CSV before your next pediatrician visit.",
