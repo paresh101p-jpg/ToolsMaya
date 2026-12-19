@@ -10247,6 +10247,43 @@ export const TOOL_CONTENT = {
       { q: 'Is it free?', a: 'Yes, 100% free with no ads, sign-up or paywall, and it works on mobile.' }
     ]
   },
+
+  'wedding-guest-list-rsvp-tracker': {
+    tagline: 'Build your wedding guest list with names, RSVP status, plus-ones, dietary restrictions and table numbers, plus a live count of confirmed, pending and declined guests.',
+    intro: 'Keeping track of wedding guests by spreadsheet quickly becomes messy — names get lost, RSVPs go unanswered, and dietary needs are forgotten. I built this Wedding Guest List and RSVP Tracker so you can add every guest with their name, contact, RSVP status, plus-one, dietary restrictions and table number, and see a live count of confirmed, pending and declined guests.\\n\\nAdd each guest, mark their RSVP as confirmed, pending or declined, and the dashboard updates instantly. Everything runs in your browser — your guest list stays private and nothing is uploaded or stored on a server.',
+    features: [
+      'Guest list with name, contact, RSVP status and plus-one',
+      'Dietary restrictions and table number per guest',
+      'Live counts: total, confirmed, pending and declined',
+      'Filter and sort by RSVP status or table',
+      'Live 0-100% progress indicator',
+      '100% client-side, free and private with no sign-up or uploads'
+    ],
+    steps: [
+      'Enter each guest\'s name and choose their RSVP status.',
+      'Add plus-one, dietary restrictions and table number if needed.',
+      'Click Add Guest — the live counts update right away.',
+      'Copy the full guest list to share or save.'
+    ],
+    faqs: [
+      {
+        q: 'Is my guest list uploaded anywhere?',
+        a: 'No. Everything runs in your browser. Nothing is stored on a server or shared with third parties.'
+      },
+      {
+        q: 'Can I use this on a phone?',
+        a: 'Yes. The layout is responsive and works on any phone or tablet.'
+      },
+      {
+        q: 'Does it count plus-ones in the total?',
+        a: 'Yes. Each guest marked with a plus-one is included in the final headcount so you know the total number of people.'
+      },
+      {
+        q: 'Is the tool free?',
+        a: 'Yes, it is completely free with no ads, account or hidden paywall.'
+      }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
