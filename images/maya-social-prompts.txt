@@ -637,3 +637,9 @@ DATE: 2026-12-19
 TOOL: Freelance Quote & Proposal Builder (https://toolsmaya.com/?tool=freelance-quote-proposal-builder)
 TYPE: 3:4 Instagram/Facebook Post
 PROMPT: Clean freelancer workspace with a laptop showing a polished project quote with line items, a bold total and deposit section, a coffee cup and notebook beside it, soft morning light, modern minimal business aesthetic, 3:4 aspect ratio.
+
+---
+DATE: 2026-12-19
+TOOL: Cash Conversion Cycle (CCC) Calculator (https://toolsmaya.com/?tool=cash-conversion-cycle-calculator)
+TYPE: 3:4 Instagram/Facebook Post
+PROMPT: Clean finance desk with a tablet showing a circular cash-flow timeline labeled DSO, DIO, DPO and a bold CCC days number, calculator and ledger notebook beside it, soft neutral studio light, trustworthy modern business aesthetic, 3:4 aspect ratio.
