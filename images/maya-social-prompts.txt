@@ -679,3 +679,9 @@ DATE: 2026-12-19
 TOOL: Roof Pitch Calculator (https://toolsmaya.com/?tool=roof-pitch-calculator)
 TYPE: 3:4 Instagram/Facebook Post
 PROMPT: Clean architectural workspace with a house roof blueprint, a measuring tape and pencil on top, and a tablet showing roof pitch angle and rafter length diagram, bright natural light, professional home-design aesthetic, 3:4 aspect ratio.
+
+---
+DATE: 2026-12-19
+TOOL: Trip Fuel Cost & Gas Mileage Calculator (https://toolsmaya.com/?tool=trip-fuel-cost-calculator)
+TYPE: 3:4 Instagram/Facebook Post
+PROMPT: Scenic road trip scene from a car dashboard view showing an open highway, with a phone on mount displaying fuel cost and MPG calculation, warm golden-hour light, clean travel aesthetic, 3:4 aspect ratio.
