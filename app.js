@@ -1180,7 +1180,10 @@ function openSuggestModal(tool) {
         },
         body: JSON.stringify(payload)
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === 'false' || data.success === false) {
+        throw new Error(`HTTP ${res.status}`);
+      }
       try {
         await fetch(`${FS_BASE}/suggestions?documentId=${sugId}&key=${encodeURIComponent(FS_KEY)}`, {
           method: 'POST',
@@ -1297,7 +1300,10 @@ function openReportModal(tool) {
           message: details
         })
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === 'false' || data.success === false) {
+        throw new Error(`HTTP ${res.status}`);
+      }
       try {
         const sugId = 'sug_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
         await fetch(`${FS_BASE}/suggestions?documentId=${sugId}&key=${encodeURIComponent(FS_KEY)}`, {
@@ -1462,7 +1468,9 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
           if (match) finalUrl = `/?tool=${encodeURIComponent(match.slug)}`;
         }
         const safeName = (item.name || 'Your Tool').replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
-        const linkHtml = `<div style="margin-top:10px;"><a href="${finalUrl || '/tools/'}" style="display:inline-block;padding:6px 14px;background:#fff;color:#4f46e5;border-radius:10px;font-weight:700;text-decoration:none;font-size:0.82rem;box-shadow:0 4px 12px rgba(0,0,0,0.12);">Open Tool &rarr;</a></div>`;
+        const isSafeUrl = finalUrl && (finalUrl.startsWith('/') || finalUrl.startsWith('https://'));
+        const safeHref = isSafeUrl ? finalUrl.replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c])) : '/tools/';
+        const linkHtml = `<div style="margin-top:10px;"><a href="${safeHref}" style="display:inline-block;padding:6px 14px;background:#fff;color:#4f46e5;border-radius:10px;font-weight:700;text-decoration:none;font-size:0.82rem;box-shadow:0 4px 12px rgba(0,0,0,0.12);">Open Tool &rarr;</a></div>`;
         b.innerHTML = `<div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0;">✨</div><div style="flex:1;"><div style="font-weight:700;font-size:0.9rem;margin-bottom:2px;">Maya from Tools Maya <span style="font-weight:500;opacity:0.85;font-size:0.78rem;">• just now</span></div><div>Hey! Good news 🎉 I've just made <b>${safeName}</b> live for you, just like you asked!</div>${linkHtml}</div><button style="background:transparent;border:none;color:rgba(255,255,255,0.8);font-size:1.1rem;cursor:pointer;padding:0;line-height:1;">✕</button>`;
         b.querySelector('button').onclick = () => {
           b.remove();

@@ -8,8 +8,8 @@
  * links keep working when offline.
  */
 
-const CACHE_NAME = 'toolsmaya-v61';
-const TOOLS_CACHE = 'toolsmaya-tools-v57';
+const CACHE_NAME = 'toolsmaya-v62';
+const TOOLS_CACHE = 'toolsmaya-tools-v58';
 
 // App shell: everything needed to show the directory + install prompt.
 const SHELL_URLS = [
@@ -89,6 +89,9 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  if (!e.request.url.startsWith(location.origin)) return;
+
   const url = normalize(e.request.url);
 
   // App shell: cache-first.
@@ -97,9 +100,15 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Static assets under /assets/ and /tools/<slug>.js: cache-first.
-  if (url.startsWith('/assets/') || /^\/tools\/.+\.js$/.test(url)) {
+  // Static assets under /assets/: cache-first.
+  if (url.startsWith('/assets/')) {
     e.respondWith(cacheFirst(e.request, TOOLS_CACHE));
+    return;
+  }
+
+  // Tool modules: network-first so bug fixes reach returning users quickly.
+  if (/^\/tools\/.+\.js$/.test(url)) {
+    e.respondWith(networkFirst(e.request, TOOLS_CACHE));
     return;
   }
 
