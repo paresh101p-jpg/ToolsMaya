@@ -345,6 +345,9 @@ export function mount(container) {
 
   function copyPalette() {
     const data = SEASON_DATA[$('pc-season').textContent.toLowerCase()];
+    if (!data) {
+      return; // No result analyzed yet — nothing to copy.
+    }
     const lines = [
       'Season: ' + data.name,
       'Confidence: ' + $('pc-confidence').textContent,
