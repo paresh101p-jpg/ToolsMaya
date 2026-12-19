@@ -377,10 +377,12 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Gravel, Sand & Stone Calculator](https://toolsmaya.com/?tool=gravel-calculator): Estimate gravel, sand, or crushed stone volume, weight, bags, and cost from area and depth with material density presets.
 - [Roof Pitch Calculator](https://toolsmaya.com/?tool=roof-pitch-calculator): Calculate roof pitch, angle, slope, rafter length, rise, and roof area from rise/run, pitch, degrees, or percent slope.
 - [Trip Fuel Cost & Gas Mileage Calculator](https://toolsmaya.com/?tool=trip-fuel-cost-calculator): Calculate trip fuel cost, gas needed, MPG/L per 100km conversions, round-trip totals, and per-person split from distance and fuel price.
+- [Bike Gear Ratio & Speed Calculator](https://toolsmaya.com/?tool=bike-gear-calculator): Calculate bike gear ratio, gear inches, development, and speed at cadence, with multi-cog comparison and skid patch reference.
 
 ## Guides
 
 - [72+ Trending 9:16 AI Image Prompts for Men, Women & Couples (2026 Guide) | Tools Maya](https://toolsmaya.com/blog/trending-ai-image-prompts-guide): Copy-paste 72+ top world-trending 9:16 AI image prompts for Google Flow, Gemini, and Nano Banana. Keep your exact face and body proportions from any reference photo.
+- [Bike Gear Ratio & Speed Calculator Guide | Tools Maya](https://toolsmaya.com/blog/bike-gear-calculator): Guide: Calculate bike gear ratio, gear inches, development, and speed at cadence, with multi-cog comparison and skid patch reference. Free, private.
 - [Cash Conversion Cycle Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/cash-conversion-cycle-calculator): Guide: Calculate your cash conversion cycle from DSO, DIO and DPO to see how many days cash is tied up in operations — 100% client-side. Free, private.
 - [Early Payment Discount Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/early-payment-discount-calculator): Guide: Calculate early-payment discount savings, discount deadline, net due date and the annualized cost of missing terms like 2/10 Net 30. Free, private.
 - [Freelance Quote & Proposal Builder Guide | Tools Maya](https://toolsmaya.com/blog/freelance-quote-proposal-builder): Guide: Build a clean freelance quote or project proposal with line items, discount, tax, deposit and a print-ready PDF — 100% client-side. Free, private.

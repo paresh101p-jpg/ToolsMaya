@@ -9624,6 +9624,34 @@ export const TOOL_CONTENT = {
       { q: "Does it work on a phone?", a: "Yes. The calculator is mobile-friendly and works in your browser with no sign-up." }
     ]
   },
+  "bike-gear-calculator": {
+    tagline: "Calculate bike gear ratio, gear inches, and speed at cadence — compare multiple cogs instantly.",
+    intro: "Choosing bike gearing is easier when you can see what the numbers actually mean. A 50/17 feels very different from a 34/28, but chainring and cog teeth alone don't tell you speed, rollout, or how a cassette will feel on the road.\\n\\nThis calculator turns chainring, cog, tire size, and cadence into gear ratio, gear inches, development (meters per pedal revolution), and speed in km/h and mph. Add multiple cogs to compare a whole cassette at once. It also shows fixed-gear skid patches for reference. Everything runs in your browser — no data is uploaded.",
+    features: [
+      "Gear ratio, gear inches, development, and speed at cadence",
+      "Compare multiple cogs/cassette steps in one table",
+      "Road, gravel, MTB, BMX and custom tire diameter presets",
+      "Speed shown in km/h and mph for any cadence (RPM)",
+      "Fixed-gear skid patch reference (single-sided and ambidextrous)",
+      "Copy report or download CSV — 100% client-side, no sign-up, no upload"
+    ],
+    steps: [
+      "Enter your chainring teeth and primary cog teeth.",
+      "Pick a tire preset or enter a custom tire diameter in mm.",
+      "Enter your cadence (RPM) to estimate speed.",
+      "Optionally list extra cogs to compare a full cassette range.",
+      "Press Calculate gear, then copy the report or download CSV."
+    ],
+    faqs: [
+      { q: "What is bike gear ratio?", a: "Gear ratio is chainring teeth divided by cog teeth. A higher ratio is harder but faster per pedal stroke; a lower ratio is easier for climbing." },
+      { q: "What are gear inches?", a: "Gear inches combine gear ratio with wheel diameter to estimate effective gearing. It helps compare setups with different tire sizes." },
+      { q: "What is development?", a: "Development is the distance the bike travels for one full pedal revolution, usually shown in meters." },
+      { q: "How accurate is the speed estimate?", a: "It's a math estimate based on cadence and tire rollout. Real speed changes with wind, hills, tire pressure, and drivetrain losses." },
+      { q: "Can I compare a full cassette?", a: "Yes. Enter multiple cogs separated by spaces or commas and the table will show ratio, gear inches, development, and speed for each." },
+      { q: "What are skid patches?", a: "Skid patches are a fixed-gear concept showing how many tire contact points you use when skid-stopping. The tool shows single-sided and ambidextrous values for reference." },
+      { q: "Does it work on a phone?", a: "Yes. The calculator and comparison table are mobile-friendly and run in your browser." }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

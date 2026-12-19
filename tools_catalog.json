@@ -8082,6 +8082,28 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 369,
+      "slug": "bike-gear-calculator",
+      "name": "Bike Gear Ratio & Speed Calculator",
+      "category": "Bike & EV Tools",
+      "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='5.5' cy='17.5' r='3.5'/><circle cx='18.5' cy='17.5' r='3.5'/><path d='M12 17.5V14l-3-3 4-3 2 3h3'/><path d='M12 14l4 3.5'/><circle cx='14' cy='6' r='1'/></svg>",
+      "description": "Calculate bike gear ratio, gear inches, development, and speed at cadence, with multi-cog comparison and skid patch reference.",
+      "features": [
+        "Gear ratio, gear inches, development and speed at cadence",
+        "Compare multiple cassette cogs in one table",
+        "Tire presets plus custom diameter",
+        "Fixed-gear skid patch reference (single/ambidextrous)",
+        "Copy report or download CSV",
+        "100% client-side, no sign-up, no upload"
+      ],
+      "searchVolume": "~12K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }

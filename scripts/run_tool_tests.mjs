@@ -44,6 +44,28 @@ async function ensureJSDOM() {
 /* ------------------------------------------------------------------ */
 
 const TARGETED = {
+  'bike-gear-calculator': async ({ document, container }) => {
+    const q = (s) => container.querySelector(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+    if (!q('#bg-calc') || !q('#bg-results')) return { ok: true, message: 'skipped: bike gear UI missing' };
+    // Defaults: 50/17, 700x25 (672mm), 90 RPM
+    // ratio 2.9412, gear inches = 2.941176*26.4567 = 77.817, development = 2.941176*(0.672*pi)=6.2102m
+    // speed = 6.2102*90*60/1000 = 33.535 km/h
+    q('#bg-calc').click();
+    let out = text('#bg-results');
+    if (!out.includes('2.941')) return { ok: false, message: 'gear ratio should be about 2.941', actual: out.slice(0,320) };
+    if (!out.includes('77.8')) return { ok: false, message: 'gear inches should be about 77.8', actual: out.slice(0,320) };
+    if (!out.includes('33.5')) return { ok: false, message: 'speed should be about 33.5 km/h', actual: out.slice(0,320) };
+    // Change to 34/28, 80 RPM: ratio 1.2143, gear inches 32.126, dev 2.564, speed 12.31 km/h
+    q('#bg-chainring').value = '34';
+    q('#bg-cog').value = '28';
+    q('#bg-cadence').value = '80';
+    q('#bg-calc').click();
+    out = text('#bg-results');
+    if (!out.includes('1.214')) return { ok: false, message: 'ratio should be about 1.214', actual: out.slice(0,320) };
+    if (!out.includes('12.3')) return { ok: false, message: 'speed should be about 12.3 km/h', actual: out.slice(0,320) };
+    return { ok: true };
+  },
   'trip-fuel-cost-calculator': async ({ document, container }) => {
     const q = (s) => container.querySelector(s);
     const text = (s) => (container.querySelector(s)?.textContent || '').trim();
