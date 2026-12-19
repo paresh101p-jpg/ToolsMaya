@@ -114,6 +114,7 @@ node scripts/verify_seo.mjs
 ```bash
 git add .
 git commit -m "Add <tool-name> tool with SEO content"
+git pull --rebase --autostash origin master
 git push origin master
 ```
 
