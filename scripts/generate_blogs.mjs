@@ -175,7 +175,7 @@ for (const tool of targetTools) {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: `${tool.name}: Complete Guide, Benefits & Best Practices`,
-    image: [`${SITE}/assets/og/tool-${tool.slug}.webp`],
+    image: [tool.imageUrl || `${SITE}/assets/og/tool-${tool.slug}.webp`],
     datePublished: tool.updatedAt || today,
     dateModified: today,
     inLanguage: 'en-US',
@@ -197,7 +197,7 @@ for (const tool of targetTools) {
     operatingSystem: 'Any (browser-based)',
     description: tool.description,
     url: `${SITE}/?tool=${tool.slug}`,
-    image: `${SITE}/assets/og/tool-${tool.slug}.webp`,
+    image: tool.imageUrl || `${SITE}/assets/og/tool-${tool.slug}.webp`,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     isAccessibleForFree: true
   };

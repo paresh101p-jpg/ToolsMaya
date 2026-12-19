@@ -117,6 +117,8 @@ const imageLocs = [...sitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(
 if (imageLocs.length !== locs.length) errors.push('sitemap: every URL should have one image');
 const cdnMap = fs.existsSync('assets/og_cdn_map.json') ? JSON.parse(fs.readFileSync('assets/og_cdn_map.json', 'utf8')) : {};
 for (const img of imageLocs) {
+  // External CDN URLs (Catbox etc.) are valid without a local file
+  if (/^https?:\/\//.test(img)) continue;
   const file = img.replace(SITE, '').replace(/^\//, '');
   if (!fs.existsSync(file) && !cdnMap[file]) errors.push(`sitemap image missing on disk: ${file}`);
 }

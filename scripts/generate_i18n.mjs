@@ -115,7 +115,8 @@ for (const lang of LANGUAGES) {
 
     fs.writeFileSync(path.join(toolsDir, `${t.slug}.html`), toolHtml);
     const ogImgRel = `assets/og/tool-${t.slug}.webp`;
-    const ogImgUrl = fs.existsSync(ogImgRel) ? `${SITE}/${ogImgRel}` : `${SITE}/assets/og/home.webp`;
+    const cdnMap = fs.existsSync('assets/og_cdn_map.json') ? JSON.parse(fs.readFileSync('assets/og_cdn_map.json', 'utf8')) : {};
+    const ogImgUrl = t.imageUrl || cdnMap[ogImgRel] || (fs.existsSync(ogImgRel) ? `${SITE}/${ogImgRel}` : `${SITE}/assets/og/home.webp`);
     newSitemapUrls.push({ loc: toolUrl, lastmod: t.updatedAt || today, image: ogImgUrl });
   }
 

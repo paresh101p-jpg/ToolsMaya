@@ -366,7 +366,10 @@
         "Saved designs: keep a finished style in your browser and swap the destination link later.",
         "Logo and export: centre logo with automatic error-correction boost, PNG up to 2048 px and vector SVG.",
         "Private by design: every code is rendered on your device, so Wi-Fi passwords and contact lists never leave the browser."
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/f5yop0.webp",
+      "imageCdn": "catbox",
+      "imageUpdatedAt": "2026-12-19T08:03:01.892037Z"
     },
     {
       "id": 12,
@@ -3422,7 +3425,10 @@
         "Preserve transparent backgrounds or apply solid white/black backgrounds",
         "Adjustable output quality (10-100) for WebP and JPG",
         "100% client-side Canvas rendering with zero server uploads"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/jy8ida.webp",
+      "imageCdn": "catbox",
+      "imageUpdatedAt": "2026-12-19T08:03:01.892260Z"
     },
     {
       "id": 157,
@@ -3659,7 +3665,10 @@
       "updatedAt": "2026-12-09",
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/u9svu9.webp",
+      "imageCdn": "catbox",
+      "imageUpdatedAt": "2026-12-19T08:03:01.891140Z"
     },
     {
       "id": 169,
@@ -4310,7 +4319,10 @@
       "updatedAt": "2026-12-10",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/8p0jdh.webp",
+      "imageCdn": "catbox",
+      "imageUpdatedAt": "2026-12-19T08:03:01.891491Z"
     },
     {
       "id": 200,
@@ -4331,7 +4343,10 @@
       "updatedAt": "2026-12-10",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/8bd1to.webp",
+      "imageCdn": "catbox",
+      "imageUpdatedAt": "2026-12-19T08:03:01.891678Z"
     },
     {
       "id": 201,
@@ -4352,7 +4367,10 @@
       "updatedAt": "2026-12-10",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/6qsoto.webp",
+      "imageCdn": "catbox",
+      "imageUpdatedAt": "2026-12-19T08:03:01.892441Z"
     },
     {
       "id": 202,
@@ -4373,7 +4391,10 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/j0h6be.webp",
+      "imageCdn": "catbox",
+      "imageUpdatedAt": "2026-12-19T08:03:01.890959Z"
     },
     {
       "id": 203,
@@ -4394,7 +4415,10 @@
       "updatedAt": "2026-12-10",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/8qk3x1.webp",
+      "imageCdn": "catbox",
+      "imageUpdatedAt": "2026-12-19T08:03:01.891316Z"
     },
     {
       "id": 204,
@@ -4415,7 +4439,10 @@
       "updatedAt": "2026-12-10",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/iuikgd.webp",
+      "imageCdn": "catbox",
+      "imageUpdatedAt": "2026-12-19T08:03:01.890562Z"
     },
     {
       "id": 205,
@@ -4436,7 +4463,10 @@
       "updatedAt": "2026-12-10",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/vcdiyp.webp",
+      "imageCdn": "catbox",
+      "imageUpdatedAt": "2026-12-19T08:03:01.890775Z"
     },
     {
       "id": 206,
@@ -4457,7 +4487,10 @@
       "updatedAt": "2026-12-10",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/r4etj4.webp",
+      "imageCdn": "catbox",
+      "imageUpdatedAt": "2026-12-19T08:03:01.891853Z"
     },
     {
       "id": 207,
@@ -4478,7 +4511,10 @@
       "updatedAt": "2026-12-10",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/dls5f9.webp",
+      "imageCdn": "catbox",
+      "imageUpdatedAt": "2026-12-19T08:03:01.890162Z"
     },
     {
       "id": 209,
@@ -5977,7 +6013,9 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/w8pqsn.webp",
+      "imageCdn": "catbox"
     },
     {
       "id": 274,

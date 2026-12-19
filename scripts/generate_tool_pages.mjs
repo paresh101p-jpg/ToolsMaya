@@ -79,7 +79,7 @@ function pageHtml(tool) {
   const title = landingTitle(tool);
   const desc = metaFor(tool);
   const url = `${SITE}/tools/${tool.slug}`;
-  const image = `${SITE}/assets/og/tool-${tool.slug}.webp`;
+  const image = tool.imageUrl || `${SITE}/assets/og/tool-${tool.slug}.webp`;
   const [c1, c2] = CAT_COLORS[tool.category] || ['#6366f1', '#ec4899'];
   const related = relatedFor(tool, 4);
 

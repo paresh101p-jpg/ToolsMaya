@@ -448,21 +448,24 @@ function writeSitemap(blogs) {
   urls.push({ loc: `${SITE}/tools/`, lastmod: TODAY, changefreq: 'weekly', priority: '0.8', image: `${SITE}/${OG_DIR}/home.webp` });
 
   for (const tool of liveTools) {
+    const toolImage = tool.imageUrl ? tool.imageUrl : `${SITE}/${OG_DIR}/tool-${tool.slug}.webp`;
     urls.push({ loc: `${SITE}/tools/${tool.slug}`,
       lastmod: tool.updatedAt || TODAY,
       changefreq: 'monthly',
       priority: '0.8',
-      image: `${SITE}/${OG_DIR}/tool-${tool.slug}.webp`
+      image: toolImage
     });
   }
 
   for (const b of blogs) {
+    const blogTool = liveTools.find((t) => t.slug === b.slug);
+    const blogImage = (blogTool && blogTool.imageUrl) ? blogTool.imageUrl : `${SITE}/${OG_DIR}/tool-${b.slug}.webp`;
     urls.push({
       loc: `${SITE}/blog/${b.slug}`,
       lastmod: b.date,
       changefreq: 'monthly',
       priority: '0.7',
-      image: `${SITE}/${OG_DIR}/tool-${b.slug}.webp`
+      image: blogImage
     });
   }
 
