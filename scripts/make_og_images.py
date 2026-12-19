@@ -210,8 +210,13 @@ def render(path, title, category, kicker):
     try_upload_catbox(path)
 
 
+_catbox_down = False
+
 def try_upload_catbox(path):
-    """Try uploading WebP to Catbox CDN; if it fails, keep local file for Firebase."""
+    """Try uploading WebP to Catbox CDN; if it fails once, skip remaining uploads in this run."""
+    global _catbox_down
+    if _catbox_down:
+        return
     import urllib.request, uuid
     map_file = ROOT / "assets" / "og_cdn_map.json"
     rel = str(path.relative_to(ROOT)).replace("\\", "/")
@@ -244,7 +249,8 @@ def try_upload_catbox(path):
         path.unlink(missing_ok=True)
         print(f"uploaded to Catbox: {rel} -> {url}")
     except Exception as e:
-        print(f"Catbox upload failed ({e}); keeping local {rel} for Firebase")
+        _catbox_down = True
+        print(f"Catbox upload failed ({e}); keeping local {rel} for Firebase (skipping Catbox for rest of run)")
 
 
 def clean(value):
@@ -285,57 +291,93 @@ def make_logo():
 
 
 def main():
-    force = "--force" in __import__("sys").argv
+    argv = __import__("sys").argv
+    force = "--force" in argv
+    slug = None
+    for arg in argv:
+        if arg.startswith("--slug="):
+            slug = arg.split("=", 1)[1]
+
     catalog = json.loads((ROOT / "tools_catalog.json").read_text(encoding="utf-8"))
     tools = {t["slug"]: t for t in catalog["tools"] if t["status"] == "live"}
 
-    if force or not (OUT / "home.webp").exists():
-        render(
-            OUT / "home.webp",
-            "1000+ free tools that never upload your files",
-            "Tools Maya",
-            "100% local utilities",
-        )
-    if force or not (OUT / "blog.webp").exists():
-        render(
-            OUT / "blog.webp",
-            "Guides for every Tools Maya utility",
-            "Tools Maya",
-            "Tools Maya blog",
-        )
+    if slug is None or slug == "home":
+        if force or not (OUT / "home.webp").exists():
+            render(
+                OUT / "home.webp",
+                "1000+ free tools that never upload your files",
+                "Tools Maya",
+                "100% local utilities",
+            )
+    if slug is None or slug == "blog":
+        if force or not (OUT / "blog.webp").exists():
+            render(
+                OUT / "blog.webp",
+                "Guides for every Tools Maya utility",
+                "Tools Maya",
+                "Tools Maya blog",
+            )
+    if slug is None or slug == "logo":
+        if force or not (OUT / "logo.webp").exists():
+            make_logo()
 
-    for slug, tool in tools.items():
-        out_path = OUT / f"tool-{slug}.webp"
-        if force or not out_path.exists():
+    if slug is None:
+        for tool_slug, tool in tools.items():
+            out_path = OUT / f"tool-{tool_slug}.webp"
+            if force or not out_path.exists():
+                render(
+                    out_path,
+                    tool["name"],
+                    tool["category"],
+                    tool["category"],
+                )
+
+        for blog in sorted((ROOT / "blog").glob("*.html")):
+            if blog.name == "index.html":
+                continue
+            out_path = OUT / f"{blog.stem}.webp"
+            if not force and out_path.exists():
+                continue
+            source = blog.read_text(encoding="utf-8")
+            title_match = re.search(r"<title>(.*?)</title>", source, re.S)
+            h1_match = re.search(r"<h1[^>]*>(.*?)</h1>", source, re.S)
+            cat_match = re.search(r'class="badge-local">(.*?)</span>', source, re.S)
+            title = clean(re.sub(r"<[^>]+>", "", (h1_match.group(1) if h1_match else title_match.group(1))))
+            # keep cards readable: drop the trailing " - ..." tail after a colon
+            title = re.sub(r":\s.*$", "", title).strip() or title
             render(
                 out_path,
-                tool["name"],
-                tool["category"],
-                tool["category"],
+                title,
+                clean(cat_match.group(1)) if cat_match else "Tools Maya",
+                "Free guide",
             )
-
-    for blog in sorted((ROOT / "blog").glob("*.html")):
-        if blog.name == "index.html":
-            continue
-        out_path = OUT / f"{blog.stem}.webp"
-        if not force and out_path.exists():
-            continue
-        source = blog.read_text(encoding="utf-8")
-        title_match = re.search(r"<title>(.*?)</title>", source, re.S)
-        h1_match = re.search(r"<h1[^>]*>(.*?)</h1>", source, re.S)
-        cat_match = re.search(r'class="badge-local">(.*?)</span>', source, re.S)
-        title = clean(re.sub(r"<[^>]+>", "", (h1_match.group(1) if h1_match else title_match.group(1))))
-        # keep cards readable: drop the trailing " - ..." tail after a colon
-        title = re.sub(r":\s.*$", "", title).strip() or title
-        render(
-            out_path,
-            title,
-            clean(cat_match.group(1)) if cat_match else "Tools Maya",
-            "Free guide",
-        )
-
-    if force or not (OUT / "logo.webp").exists():
-        make_logo()
+    else:
+        # Single slug mode: generate only this tool or blog image
+        if slug in tools:
+            tool = tools[slug]
+            out_path = OUT / f"tool-{slug}.webp"
+            if force or not out_path.exists():
+                render(
+                    out_path,
+                    tool["name"],
+                    tool["category"],
+                    tool["category"],
+                )
+        else:
+            blog_path = ROOT / "blog" / f"{slug}.html"
+            if blog_path.exists() and slug != "index":
+                source = blog_path.read_text(encoding="utf-8")
+                title_match = re.search(r"<title>(.*?)</title>", source, re.S)
+                h1_match = re.search(r"<h1[^>]*>(.*?)</h1>", source, re.S)
+                cat_match = re.search(r'class="badge-local">(.*?)</span>', source, re.S)
+                title = clean(re.sub(r"<[^>]+>", "", (h1_match.group(1) if h1_match else title_match.group(1))))
+                title = re.sub(r":\s.*$", "", title).strip() or title
+                render(
+                    OUT / f"{slug}.webp",
+                    title,
+                    clean(cat_match.group(1)) if cat_match else "Tools Maya",
+                    "Free guide",
+                )
 
 
 if __name__ == "__main__":
