@@ -10423,6 +10423,40 @@ export const TOOL_CONTENT = {
       }
     ]
   },
+
+  'pallet-calculator': {
+    tagline: 'Calculate how many cartons fit on a pallet — free, private, and offline.',
+    intro: [
+      'Shipping goods on a pallet? This free pallet calculator works out how many cartons fit per layer, how many layers stack, total cartons, gross weight and pallet utilization — all right in your browser. Enter pallet and carton dimensions in cm or inches, add weights, and get a layer-by-layer load plan.',
+      'Everything runs locally. Your dimensions and weights stay on your device. It works offline once the page loads, and you can print the load plan or download it as an HTML file to share with your warehouse team.'
+    ],
+    features: [
+      'Pallet and carton dimensions in cm or inches',
+      'Cartons per layer and total layers calculation',
+      'Best-fit orientation (carton length along pallet length or width)',
+      'Total cartons, carton weight, pallet weight and gross weight',
+      'Max pallet weight check with weight utilization %',
+      'Volume utilization % of the pallet',
+      'Live 0-100% progress while calculating',
+      'Print or download pallet load plan as HTML',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Choose cm or inches as the unit.',
+      'Enter the pallet length, width and height, plus max pallet weight and pallet own weight.',
+      'Enter the carton length, width, height and weight.',
+      'Tap Calculate pallet load to preview the layer-by-layer plan.',
+      'Print from your browser (Ctrl+P / Cmd+P) or download the plan as an HTML file.'
+    ],
+    faqs: [
+      ['Is this pallet calculator free?', 'Yes. It is free with no ads, no sign-up and no paywall.'],
+      ['Do I need to enter exact carton orientation?', 'No. The tool tries both orientations (carton length along pallet length or width) and picks the one that fits more cartons.'],
+      ['Is my data uploaded anywhere?', 'No. Everything is processed locally in your browser. Nothing is sent to a server.'],
+      ['Can I print the result?', 'Yes. Use your browser print dialog (Ctrl+P / Cmd+P) or download the load plan as an HTML file.'],
+      ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.'],
+      ['Does it account for interlocking stacking or carrier rules?', 'No. It is a simple footprint and height estimate. Confirm stacking rules with your carrier before shipping.']
+    ]
+  }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

@@ -8604,6 +8604,32 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 391,
+      "slug": "pallet-calculator",
+      "name": "Pallet Calculator",
+      "category": "Packaging & Shipping",
+      "imageUrl": "https://files.catbox.moe/clqexx.webp",
+      "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3 10h18M3 10v10a2 2 0 002 2h12a2 2 0 002-2V10M3 10L12 3l9 7M12 3v10z\"/></svg>",
+      "description": "Calculate how many cartons fit on a pallet in your browser. Enter pallet and carton dimensions, weights and unit, then get cartons per layer, total cartons, gross weight and utilization %. No uploads, no signup, 100% client-side.",
+      "features": [
+        "Pallet and carton dimensions in cm or inches",
+        "Cartons per layer and total layers calculation",
+        "Best-fit orientation (carton length along pallet length or width)",
+        "Total cartons, carton weight, pallet weight and gross weight",
+        "Max pallet weight check with weight utilization %",
+        "Volume utilization % of the pallet",
+        "Live 0-100% progress while calculating",
+        "Print or download pallet load plan as HTML",
+        "No API, no signup, 100% client-side and private"
+      ],
+      "searchVolume": "~6K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }
