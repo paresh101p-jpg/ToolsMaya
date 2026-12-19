@@ -8466,6 +8466,28 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 384,
+      "slug": "necklace-length-style-advisor",
+      "name": "Necklace Length & Style Advisor",
+      "category": "Jewelry & Accessories",
+      "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 6.253v13m0-13C10.832 8.068 9.246 9.14 8 10h4c1.246-.86 2.832-1.932 4-3.747\"/></svg>",
+      "description": "Enter your neck measurement and neckline type to get the ideal necklace length (choker, princess, matinee, opera, rope) with style tips and inch/cm conversion. 100% free, private and client-side.",
+      "features": [
+        "Necklace length recommendation from neck size and neckline",
+        "Length tiers: choker, princess, matinee, opera and rope",
+        "Inch and centimetre conversion",
+        "Neckline-specific styling tips (crew, V-neck, scoop, off-shoulder, strapless)",
+        "Live 0-100% progress indicator",
+        "100% client-side with no sign-up or uploads"
+      ],
+      "searchVolume": "~30K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }

@@ -10176,6 +10176,47 @@ export const TOOL_CONTENT = {
       }
     ]
   },
+
+  'necklace-length-style-advisor': {
+    tagline: 'Enter your neck measurement and neckline type to get the ideal necklace length (choker, princess, matinee, opera, rope) with style tips and inch/cm conversion.',
+    intro: 'Buying a necklace online is a guessing game — too short and it chokes, too long and it hides your neckline. I built this Necklace Length and Style Advisor so you can enter your neck measurement in inches or centimetres, pick your neckline type, and get the ideal chain length tier (choker, princess, matinee, opera or rope) with styling tips.\\n\\nThe tool converts your measurement, adds the right ease for comfort, and recommends a length tier that sits well with your chosen neckline — crew, V-neck, scoop, off-shoulder or strapless. Everything runs in your browser — nothing is uploaded or stored.',
+    features: [
+      'Necklace length recommendation from neck size and neckline type',
+      'Length tiers: choker, princess, matinee, opera and rope',
+      'Inch and centimetre conversion for your measurement',
+      'Neckline-specific styling tips (crew, V-neck, scoop, off-shoulder, strapless)',
+      'Live 0-100% progress indicator while the advice is generated',
+      '100% client-side, free and private with no sign-up or uploads'
+    ],
+    steps: [
+      'Enter your neck measurement in inches or centimetres.',
+      'Pick your neckline type from the dropdown.',
+      'Click Find My Length and watch the live progress reach 100%.',
+      'Read your recommended length tier, where it sits, and styling tips.'
+    ],
+    faqs: [
+      {
+        q: 'How do I measure my neck for a necklace?',
+        a: 'Wrap a flexible tape measure around the base of your neck where the necklace will sit, keep it snug but not tight, and note the measurement in inches or centimetres.'
+      },
+      {
+        q: 'Which necklace length should I choose?',
+        a: 'It depends on your neck size and neckline. Choker sits high on the neck, princess at the collarbone, matinee at the bust, opera below the bust, and rope is very long. The tool recommends a tier for you.'
+      },
+      {
+        q: 'Can I use this on a phone?',
+        a: 'Yes. The layout is responsive and works on any phone or tablet.'
+      },
+      {
+        q: 'Is my measurement data uploaded anywhere?',
+        a: 'No. Everything runs in your browser. Nothing is stored on a server or shared with third parties.'
+      },
+      {
+        q: 'Is the tool free?',
+        a: 'Yes, it is completely free with no ads, account or hidden paywall.'
+      }
+    ]
+  },
   "photography-exposure-calculator": {
     tagline: "Calculate photography Exposure Value (EV) from aperture, shutter speed and ISO — equivalent exposures, scene presets, ND filters and flash guide number math.",
     intro: "Getting the right exposure is the foundation of a good photo, but juggling aperture, shutter speed and ISO by hand is error-prone. The Photography Exposure Value (EV) Calculator does the math for you so you can set your camera with confidence.\n\nEnter your aperture, shutter speed and ISO to get the EV and EV100 value instantly. The tool then shows equivalent exposures — all aperture/shutter/ISO combinations that give the same exposure — so you can trade depth of field for motion blur without changing brightness. Scene presets (sunny, cloudy, indoor, night and more) suggest starting settings based on lighting conditions. The ND filter calculator tells you what shutter speed to use when you add a filter, and the flash guide number calculator finds the right aperture for your subject distance. Everything runs in your browser — no uploads, no sign-up, no ads.",
