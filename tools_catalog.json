@@ -8532,6 +8532,29 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 388,
+      "slug": "audio-vocal-remover-karaoke-maker",
+      "name": "Audio Vocal Remover & Karaoke Maker",
+      "category": "Audio & Music",
+      "imageUrl": "https://files.catbox.moe/clqexx.webp",
+      "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 19V6l12-3v13M9 19c0 1.105-1.343 1.657-2 1.77M9 19c-1 .657-1 1.77-1 1.77s3-.214 3-1.77M9 19v-5c0-1 .3-.4 1-.4s1 .4 1 .4v4M6 7h.01M12 10h.01M18 6h.01\"/></svg>",
+      "description": "Remove or reduce center-panned vocals from any stereo audio file to make karaoke/instrumental tracks, or isolate the vocal-center. Works entirely in your browser — nothing is uploaded, no signup, no limits. Output as WAV.",
+      "features": [
+        "Center-channel vocal removal (karaoke / instrumental) using mid/side cancellation",
+        "Vocal-focus mode to keep center-panned audio",
+        "Adjustable removal strength slider (0-100%)",
+        "Live 0-100% progress while processing",
+        "Preview original and result audio in the browser",
+        "Download processed audio as WAV, 100% client-side and offline"
+      ],
+      "searchVolume": "~70K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }

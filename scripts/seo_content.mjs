@@ -8190,6 +8190,38 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'audio-vocal-remover-karaoke-maker': {
+    tagline: 'Remove or reduce vocals from a song to make a karaoke track, right in your browser.',
+    intro: [
+      'Want to sing along to a song but cannot find a karaoke version? This free vocal remover takes any stereo audio file and reduces the center-panned vocals so you get an instrumental track you can sing over — or isolate the vocal-center if you just want the voice.',
+      'Everything runs locally in your browser using the Web Audio API. Your audio is never uploaded, no account is needed, and there are no ads or paywalls. It works offline once the page is loaded, and the result downloads as WAV.'
+    ],
+    features: [
+      'Remove or reduce center-panned vocals (karaoke / instrumental)',
+      'Keep-vocals mode to isolate the vocal-center',
+      'Adjustable removal strength slider (0-100%)',
+      'Live 0-100% progress while processing',
+      'Preview original and processed audio before downloading',
+      'Download processed audio as WAV',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Choose a stereo audio file (MP3, WAV, OGG or AAC).',
+      'Pick Remove vocals for karaoke, or Keep vocals for vocal focus.',
+      'Set the removal strength with the slider.',
+      'Tap Process audio and watch the live progress bar.',
+      'Preview the result, then download it as WAV.'
+    ],
+    faqs: [
+      ['Is this vocal remover free?', 'Yes. It is free with no ads, no sign-up and no paywall.'],
+      ['Which audio formats are supported?', 'MP3, WAV, OGG and AAC, plus most formats your browser can decode. Stereo files give the best vocal removal.'],
+      ['Is my audio uploaded anywhere?', 'No. Everything is processed locally in your browser. Nothing is sent to a server.'],
+      ['What format is the download?', 'The processed audio downloads as a WAV file.'],
+      ['Will it remove all the vocals perfectly?', 'Not always. Center-cancellation works best when vocals are dead-center. Bass, kick drums and other center-panned sounds are reduced too — it is not AI stem separation, so treat it as a practical karaoke tool rather than a perfect vocal extractor.'],
+      ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.']
+    ]
+  },
+
   'print-bleed-safe-area-calculator': {
     tagline: 'Calculate print bleed, trim size and safe area — free and private.',
     intro: [
