@@ -113,9 +113,11 @@
       "evidence": "Can enable script injection.",
       "fix": "Use DOM APIs instead.",
       "id": "832fdff568a4",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-19T04:54:45.390Z",
-      "lastSeenAt": "2026-12-19T05:19:33.855Z"
+      "lastSeenAt": "2026-12-19T05:19:33.855Z",
+      "fixedAt": "2026-12-19T11:00:00.000Z",
+      "resolution": "Replaced win.document.write() with Blob URL + win.location (no document.write, no script injection surface)."
     },
     {
       "type": "security",
@@ -126,9 +128,11 @@
       "evidence": "Can enable script injection.",
       "fix": "Use DOM APIs instead.",
       "id": "7067259928ad",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-19T05:10:58.673Z",
-      "lastSeenAt": "2026-12-19T05:19:33.855Z"
+      "lastSeenAt": "2026-12-19T05:19:33.855Z",
+      "fixedAt": "2026-12-19T11:00:00.000Z",
+      "resolution": "Replaced win.document.write() with Blob URL + win.location (no document.write, no script injection surface)."
     },
     {
       "type": "security",

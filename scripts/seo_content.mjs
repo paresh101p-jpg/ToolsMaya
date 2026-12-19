@@ -9708,6 +9708,36 @@ export const TOOL_CONTENT = {
       { q: 'Is it free and does it work on mobile?', a: 'Yes, 100% free with no ads, sign-up or paywall. The checklist is mobile-friendly and works in your browser.' }
     ]
   },
+  "photography-exposure-calculator": {
+    tagline: "Calculate photography Exposure Value (EV) from aperture, shutter speed and ISO — equivalent exposures, scene presets, ND filters and flash guide number math.",
+    intro: "Getting the right exposure is the foundation of a good photo, but juggling aperture, shutter speed and ISO by hand is error-prone. The Photography Exposure Value (EV) Calculator does the math for you so you can set your camera with confidence.\n\nEnter your aperture, shutter speed and ISO to get the EV and EV100 value instantly. The tool then shows equivalent exposures — all aperture/shutter/ISO combinations that give the same exposure — so you can trade depth of field for motion blur without changing brightness. Scene presets (sunny, cloudy, indoor, night and more) suggest starting settings based on lighting conditions. The ND filter calculator tells you what shutter speed to use when you add a filter, and the flash guide number calculator finds the right aperture for your subject distance. Everything runs in your browser — no uploads, no sign-up, no ads.",
+    features: [
+      "EV calculator from aperture, shutter speed and ISO",
+      "Equivalent exposure table — same EV with different f-stop, shutter and ISO combos",
+      "Scene lighting presets: sunny, partly cloudy, overcast, indoor, night, snow",
+      "ND filter exposure adjustment — calculate new shutter speed with filters",
+      "Flash guide number calculator for subject distance and aperture",
+      "Stop difference between two exposure settings",
+      "100% client-side, no sign-up, no uploads, works offline"
+    ],
+    steps: [
+      "Enter your aperture (f-stop), shutter speed and ISO in the exposure settings panel.",
+      "Read the EV and EV100 values shown at the top of the panel.",
+      "Check the Equivalent exposures table for alternative settings with the same EV.",
+      "Pick a scene preset (Sunny, Overcast, Indoor, Night, etc.) to see suggested starting settings.",
+      "Use the ND filter calculator if you are shooting with neutral-density filters.",
+      "Use the Flash guide number calculator to find the right aperture for your subject distance.",
+      "Copy your results or reset to start a new calculation."
+    ],
+    faqs: [
+      { q: 'What is Exposure Value (EV)?', a: 'EV is a single number that represents a combination of aperture, shutter speed and ISO. The same EV means the same exposure, so you can trade settings (for example wider aperture with faster shutter) without changing brightness.' },
+      { q: 'Does this tool work offline?', a: 'Yes. Everything runs in your browser. Once the page loads, no internet connection is needed.' },
+      { q: 'Do I need to upload any photos?', a: 'No. This is a calculator only — it never touches your photos or camera.' },
+      { q: 'What are equivalent exposures?', a: 'Different aperture/shutter/ISO combinations that produce the same EV. For example, f/2.8 at 1/125s ISO 100 gives the same EV as f/4 at 1/60s ISO 100.' },
+      { q: 'How does the ND filter calculator work?', a: 'Enter the number of stops your ND filter blocks, and the tool calculates the longer shutter speed you need to keep the same exposure.' },
+      { q: 'Is it free?', a: 'Yes, 100% free with no ads, sign-up or paywall, and it works on mobile.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

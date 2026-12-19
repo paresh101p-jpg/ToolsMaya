@@ -8148,6 +8148,29 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 372,
+      "slug": "photography-exposure-calculator",
+      "name": "Photography Exposure Value (EV) Calculator",
+      "category": "Photography & Video",
+      "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2l2.5 4.7L17 10H7l1.3-3.3L2 10h10z'/><path d='M12 14l5 3-5 3z'/><circle cx='12' cy='14' r='1'/></svg>",
+      "description": "Calculate photography Exposure Value (EV) from aperture, shutter speed and ISO. Get equivalent exposures, scene-based lighting recommendations (sunny, cloudy, indoor, night), ND filter exposure adjustments, and flash guide number math — all in your browser, no uploads.",
+      "features": [
+        "EV calculator from aperture, shutter speed and ISO",
+        "Equivalent exposure table — same EV with different f-stop/shutter/ISO combos",
+        "Scene lighting presets: sunny, partly cloudy, overcast, indoor, night, snow",
+        "ND filter exposure adjustment — calculate new shutter speed with filters",
+        "Flash guide number calculator for distance and aperture",
+        "Stop difference between two exposure settings",
+        "100% client-side, no sign-up, no uploads, works offline"
+      ],
+      "searchVolume": "~8K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }

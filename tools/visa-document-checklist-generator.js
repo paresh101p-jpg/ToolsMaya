@@ -270,14 +270,15 @@ export function mount(container) {
       const lis = items.filter(i => i.category === cat).map(i => `<li style="margin:6px 0;"><span style="display:inline-block;width:14px;height:14px;border:1px solid #555;border-radius:3px;margin-right:8px;vertical-align:middle;${i.checked ? 'background:#4f46e5;' : ''}"></span><span style="${i.checked ? 'text-decoration:line-through;color:#666;' : ''}">${esc(i.name)}</span></li>`).join('');
       return `<section style="break-inside:avoid;margin:0 0 16px;"><h2 style="font-size:16px;margin:0 0 8px;border-bottom:1px solid #ddd;padding-bottom:4px;">${esc(cat)}</h2><ul style="list-style:none;padding:0;margin:0;">${lis}</ul></section>`;
     }).join('');
-    win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(name)} - Visa Document Checklist</title>
+    const printHtml = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(name)} - Visa Document Checklist</title>
       <style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px;color:#111;max-width:900px;margin:0 auto;} .meta{color:#444;margin-bottom:16px;font-size:14px;} @media print{button{display:none}}</style></head>
       <body><button onclick="window.print()" style="padding:10px 14px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;margin-bottom:16px;">Print / Save as PDF</button>
       <h1 style="margin:0 0 6px;font-size:28px;">${esc(name)} — Visa Document Checklist</h1>
       <div class="meta">${esc(destination.options[destination.selectedIndex].text)} · ${esc(purpose.options[purpose.selectedIndex].text)} · ${esc(duration.input.value)} day(s) · ${esc(nationality.input.value)} · Gathered ${done}/${total}</div>
       <div style="column-gap:24px;columns:2 320px;">${body}</div>
-      <p style="margin-top:20px;font-size:12px;color:#666;">Generated with Tools Maya — https://toolsmaya.com<br>Disclaimer: Requirements change. Confirm with the destination embassy or consulate before applying.</p></body></html>`);
-    win.document.close();
+      <p style="margin-top:20px;font-size:12px;color:#666;">Generated with Tools Maya — https://toolsmaya.com<br>Disclaimer: Requirements change. Confirm with the destination embassy or consulate before applying.</p></body></html>`;
+    const blob = new Blob([printHtml], { type: 'text/html' });
+    win.location = URL.createObjectURL(blob);
   }
 
   const genBtn = h('button', { type: 'button', style: btn, id: 'vd-generate', text: 'Generate checklist' });
