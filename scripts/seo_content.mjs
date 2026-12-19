@@ -372,6 +372,57 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'face-shape-style-advisor': {
+    tagline: 'Measure your forehead, cheekbones, jawline and face length to find your face shape — then get matching hairstyles, beard styles, glasses frames and hats.',
+    intro: 'Most men pick a haircut or beard style by guessing, then end up with a cut that does not suit them. I built this Face Shape and Style Advisor so you can measure four points on your face, see your actual face shape, and get styles that genuinely match — without creating an account or paying for a styling app.\n\nEnter your forehead width, cheekbone width, jawline width and face length in centimetres. The tool compares your proportions against standard face-shape ratios and classifies your face as Oval, Round, Square, Rectangle, Heart, Diamond or Triangle. You instantly see hairstyles, beard styles, glasses frames and hats that work for your shape, plus grooming tips and mistakes to avoid. Everything runs in your browser — your measurements never leave your device.',
+    features: [
+      'Face shape classification from four face measurements (forehead, cheekbones, jawline, face length)',
+      'Matching hairstyles, beard styles, glasses frames and hats for each shape',
+      'Grooming tips and common mistakes to avoid for your face shape',
+      'Measurements summary table with length-to-width ratio',
+      'Live 0-100% progress indicator while the analysis runs',
+      '17 global currencies for optional grooming budget estimates',
+      '100% client-side, free and private with no sign-up or uploads'
+    ],
+    steps: [
+      'Measure your forehead width, cheekbone width, jawline width and face length in centimetres.',
+      'Enter each measurement in the input fields (values between 1 and 35 cm).',
+      'Optionally pick your currency and a one-time grooming budget.',
+      'Click Find My Face Shape and watch the live progress reach 100%.',
+      'Read your face shape, confidence score, style matches and grooming tips.'
+    ],
+    faqs: [
+      {
+        q: 'How do I measure my face correctly?',
+        a: 'Use a flexible tape measure or ruler. Forehead width is the widest part of your forehead; cheekbone width is across the highest point of both cheekbones; jawline width is the widest part of your jaw below the ears; face length is from the center of your hairline to the bottom of your chin.'
+      },
+      {
+        q: 'Is my measurement data uploaded anywhere?',
+        a: 'No. Every calculation happens in your browser. Nothing is stored on a server or shared with third parties.'
+      },
+      {
+        q: 'Which face shapes does the tool detect?',
+        a: 'Oval, Round, Square, Rectangle (Oblong), Heart, Diamond and Triangle (Pear). The classifier uses standard face-shape ratios and gives a confidence percentage.'
+      },
+      {
+        q: 'Can I use this on a phone?',
+        a: 'Yes. The layout is responsive and the results table scrolls horizontally on small screens.'
+      },
+      {
+        q: 'Which currencies are supported?',
+        a: 'USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SAR, SGD, CHF, CNY, BRL, RUB, IDR, TRY and VND are supported for the optional budget estimate.'
+      },
+      {
+        q: 'Is the face shape result 100% accurate?',
+        a: 'It is a practical guide based on standard ratios. Personal style, hair texture and comfort matter just as much — treat the result as a starting point, not a rule.'
+      },
+      {
+        q: 'Does the tool cost anything?',
+        a: 'No, it is completely free with no ads, account or hidden paywall.'
+      }
+    ]
+  },
+
   'international-clothing-size-converter': {
     tagline: 'Convert clothing sizes across US, UK, EU, Italy, Japan, Korea, India, Brazil and Russia, with a measurement-based fit finder.',
     intro: 'Buying clothes from another country often means guessing whether a US 8 is a UK 12, an EU 36 or a Japanese 9. This International Clothing Size Converter removes the guesswork by mapping your size across nine major size systems for women, men and kids. Choose your department, source country and current size, then see the equivalent label for every other region in one clear table.\n\nIf you do not know your size yet, enter bust, waist and hip measurements in centimetres and the tool suggests a balanced women\'s dress size, then converts it worldwide. A live progress indicator shows the conversion in real time, and everything runs locally in your browser with no account, upload or tracking.',
