@@ -389,6 +389,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Guided Meditation & Binaural Soundscape Timer](https://toolsmaya.com/?tool=meditation-binaural-timer): Meditate with real-time Web Audio binaural beats (Theta, Alpha, Delta, 432Hz, 528Hz), interval bells, live % progress, and local session tracking.
 - [Baby Feeding, Diaper & Sleep Schedule Tracker](https://toolsmaya.com/?tool=baby-feeding-sleep-tracker): Track baby bottle/breast feeds (ml/oz), diapers, and naps with age-based wake windows, daily goal progress, and pediatrician CSV export.
 - [Childcare, Preschool & Kids Activity Cost Planner](https://toolsmaya.com/?tool=childcare-preschool-cost-planner): Calculate monthly and annual daycare, preschool, sibling discounts, after-school care, and tax credit savings in your local currency.
+- [Private Period, Cycle & Symptom Tracker](https://toolsmaya.com/?tool=private-period-cycle-tracker): Track your menstrual cycle, predict your next period and fertile window, and log daily symptoms 100% privately in your browser.
 
 ## Guides
 
@@ -407,6 +408,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Meal Prep Macro & Grocery Budget Planner Guide | Tools Maya](https://toolsmaya.com/blog/meal-prep-macro-budget-planner): Guide: Plan a 7-day meal prep, track daily calories and macros against your targets, auto-generate a grocery list, and stay under your weekly budget.
 - [Pay Raise & Salary Increase Calculator Guide | Tools Maya](https://toolsmaya.com/blog/pay-raise-calculator): Guide: Calculate your new pay after a raise by percent, flat amount, or new salary, with a full hourly-to-yearly breakdown. Free, private and instant.
 - [Photography Exposure Value Calculator Guide | Tools Maya](https://toolsmaya.com/blog/photography-exposure-calculator): Guide: Calculate photography Exposure Value (EV) from aperture, shutter speed and ISO. Get equivalent exposures, scene-based lighting recommendations.
+- [Private Period, Cycle & Symptom Tracker Guide | Tools Maya](https://toolsmaya.com/blog/private-period-cycle-tracker): Guide: Track your menstrual cycle, predict your next period and fertile window, and log daily symptoms 100% privately in your browser. Free, private.
 - [Prorated Rent Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/prorated-rent-calculator): Guide: Calculate prorated rent for a move-in or move-out by actual days, 30-day, or yearly method, with utilities and second-month support. Free, private.
 - [Recipe Nutrition & FDA Label Calculator Guide | Tools Maya](https://toolsmaya.com/blog/recipe-nutrition-label-calculator): Guide: Calculate recipe calories, macros, cost per serving, and generate downloadable FDA-style Nutrition Facts labels 100% privately in your browser.
 - [Roof Pitch Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/roof-pitch-calculator): Guide: Calculate roof pitch, angle, slope, rafter length, rise, and roof area from rise/run, pitch, degrees, or percent slope. Free, private and instant.

@@ -7,6 +7,41 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "private-period-cycle-tracker": {
+    tagline: "Track your period, cycle phases, ovulation window, and daily symptoms 100% privately in your browser—with zero cloud sync.",
+    intro: "Your cycle data is deeply personal, yet most period-tracking apps require an account, store your health history on remote servers, and charge $40–$120/year for basic predictions. I built this tracker so you can check your current cycle day, see your next period and fertile window, and log daily symptoms without ever sending a single byte of data off your device.\n\nEnter the start date of your last period, your average cycle length (e.g., 28 days), and your typical period duration. The tool immediately calculates your current phase (Menstrual, Follicular, Ovulation, or Luteal), estimates your next period, and lets you export your symptom logs as a clean CSV for doctor visits.",
+    features: [
+      "Instant predictions for your next period, estimated ovulation day, and fertile window.",
+      "Live Cycle Day & Phase indicator (Menstrual, Follicular, Ovulation Window, or Luteal Phase).",
+      "Daily logger for flow intensity, mood/energy, cramps, and personal notes.",
+      "100% private local storage—no account, no cloud sync, no ads, and no tracking.",
+      "One-click CSV export for OB-GYN or healthcare appointments."
+    ],
+    steps: [
+      "Enter your last period start date, average cycle length (20–45 days), and period duration.",
+      "View your current cycle day, phase, next period date, and estimated fertile window.",
+      "Log daily flow, mood/symptoms, and optional notes, then click '+ Save Log'.",
+      "Click 'Export CSV' anytime to download your symptom history for your doctor."
+    ],
+    faqs: [
+      {
+        q: "Is my period and symptom data really 100% private?",
+        a: "Yes. Everything is stored only in your browser's localStorage on your own device. Nothing is ever uploaded to any server."
+      },
+      {
+        q: "Can this tracker be used as birth control?",
+        a: "No. Cycle predictions are mathematical estimates based on average cycle length and should not be used as a contraceptive method."
+      },
+      {
+        q: "What if my cycle is irregular?",
+        a: "You can update your last period start date and cycle length anytime, and use the daily symptom logger to spot patterns you can share with your doctor via CSV."
+      },
+      {
+        q: "Do I need to create an account or pay?",
+        a: "No. It's 100% free with no sign-up required."
+      }
+    ]
+  },
   "childcare-preschool-cost-planner": {
     tagline: "Calculate monthly and annual daycare, preschool, sibling discounts, and tax savings—and compare childcare costs against take-home pay.",
     intro: "Daycare and preschool bills can quietly rival a mortgage, especially when you add after-school care, swim lessons, and supplies. Most online calculators only ask for one flat tuition number and ignore sibling discounts or tax credits. I built this planner so parents can see the real net monthly and annual cost in their own currency before committing to a program.\n\nEnter the number of children, your sibling discount percentage, tuition, activities, and any annual Dependent Care FSA or tax credit. You'll immediately see what percentage of a second parent's net income goes toward childcare—and whether working or staying home makes more sense financially right now.",

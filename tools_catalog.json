@@ -8379,6 +8379,27 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 380,
+      "slug": "private-period-cycle-tracker",
+      "name": "Private Period, Cycle & Symptom Tracker",
+      "category": "Women & Lifestyle",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 8v4l2 2\"/></svg>",
+      "description": "Track your menstrual cycle, predict your next period and fertile window, and log daily symptoms 100% privately in your browser.",
+      "features": [
+        "Next period, ovulation day, and fertile window predictions",
+        "Current cycle day and phase indicator (Menstrual, Follicular, Ovulation, Luteal)",
+        "Daily flow, mood, energy, and symptom logger",
+        "100% local browser storage — zero cloud sync, zero account required",
+        "One-click CSV export for OB-GYN or doctor appointments"
+      ],
+      "searchVolume": "35K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }
