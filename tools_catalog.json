@@ -8171,6 +8171,28 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 373,
+      "slug": "hotel-points-redemption-value-calculator",
+      "name": "Hotel Points vs Cash Redemption Value Calculator",
+      "category": "Hotel & Booking",
+      "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><path d='M12 17v3'/><path d='M7 9h10'/><circle cx='7' cy='18' r='1'/><circle cx='17' cy='18' r='1'/></svg>",
+      "description": "Compare booking a hotel stay with cash vs loyalty points. Get cents-per-point (CPP) value, cost-per-night, and a points-or-cash recommendation across Marriott Bonvoy, Hilton Honors, World of Hyatt, IHG One Rewards and custom programs — all in your browser, no uploads.",
+      "features": [
+        "Cents-per-point (CPP) value for hotel loyalty redemptions",
+        "Built-in Marriott Bonvoy, Hilton Honors, World of Hyatt, IHG One Rewards presets plus custom program",
+        "Taxes & fees not covered by points deducted from redeemable value",
+        "Cost-per-night and points-per-night breakdown",
+        "16 global currencies supported (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, THB, VND, BRL, TRY)",
+        "100% client-side, no sign-up, no ads, works offline"
+      ],
+      "searchVolume": "~22K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }

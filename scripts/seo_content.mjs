@@ -6959,6 +6959,41 @@ export const TOOL_CONTENT = {
       result: 'The calculator showed the Airbnb true total was $1,097.24 ($219.45/night) vs $1,350.50 ($270.10/night) for the hotel — saving $253.26.'
     }
   },
+  'hotel-points-redemption-value-calculator': {
+    tagline: 'Work out whether your hotel night is cheaper in cash or loyalty points — and what each point is really worth.',
+    intro: [
+      'A "free" hotel night paid with points isn\'t always free. If a room costs $240 in cash or 40,000 points plus $45 in taxes and fees, each point is worth about 0.49¢ — a weak deal. But if that same room is 15,000 points plus the same $45, each point jumps to 1.3¢, which is solid value.',
+      'I built this Hotel Points vs Cash Redemption Value Calculator so you can stop guessing. Enter the cash price, the points the program charges, the taxes and fees points don\'t cover, and your currency. You\'ll get cents-per-point (CPP), cost per night, and a straight points-or-cash recommendation — all calculated in your browser, nothing uploaded.'
+    ],
+    features: [
+      'Cents-per-point (CPP) value for every hotel loyalty redemption you enter',
+      'Presets for Marriott Bonvoy, Hilton Honors, World of Hyatt, IHG One Rewards, plus a custom program option',
+      'Taxes and resort/parking fees deducted from redeemable value so CPP stays honest',
+      'Cost-per-night and points-per-night breakdown for multi-night stays',
+      '16 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, THB, VND, BRL, TRY)',
+      '100% client-side, no sign-up, no ads, works offline'
+    ],
+    steps: [
+      'Pick your loyalty program — Marriott Bonvoy, Hilton Honors, World of Hyatt, IHG One Rewards, or Custom.',
+      'Enter the cash price of the room, the points required per stay, and the taxes and fees that points don\'t cover.',
+      'Choose your currency and the number of nights.',
+      'Read the CPP value, per-night cost, and the points-or-cash verdict.',
+      'Tap Copy results to save the comparison, or Reset to try another redemption.'
+    ],
+    faqs: [
+      ['What is cents-per-point (CPP) and why does it matter?', 'CPP = (cash price minus fees covered by points) ÷ points, times 100. It tells you how much value you get from each loyalty point. Higher CPP means your points are working harder for you.'],
+      ['Is a higher CPP always better?', 'Generally yes. Around 1.0¢ per point is fair value; 2.0¢ or more is strong. But if you were never going to pay the cash price anyway, a lower CPP can still be worth it if it saves you out-of-pocket cash.'],
+      ['Do taxes and fees count toward CPP?', 'Only the taxes and fees you still pay out of pocket on an award stay are subtracted. Points cover the room rate; anything extra (resort fees, parking, occupancy tax) reduces your redeemable value.'],
+      ['Can I use this for any hotel program?', 'Yes. Choose Marriott Bonvoy, Hilton Honors, World of Hyatt, or IHG One Rewards for program notes, or pick Custom and enter your own numbers for any program.'],
+      ['Does this tool upload my trip or credit card details?', 'No. Everything runs locally in your browser. No data is sent to a server, and there\'s no sign-up.'],
+      ['Which currencies are supported?', '16 global currencies including USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, THB, VND, BRL, and TRY.']
+    ],
+    caseStudy: {
+      title: '$240 hotel room: 40,000 points vs 15,000 points',
+      scenario: 'A traveler found a room priced at $240 per night in cash. The loyalty program offered two award options: 40,000 points plus $45 in fees, or 15,000 points plus the same $45 in fees, for a 2-night stay.',
+      result: 'The calculator showed the 40,000-point option at 0.49¢ per point — weak value, book with cash. The 15,000-point option at 1.3¢ per point — solid value, book with points. Over two nights that\'s roughly $435 saved by picking the right redemption.'
+    }
+  },
   'recipe-scaler-unit-converter': {
     tagline: 'Scale any recipe up or down by servings and convert between cups, tablespoons, teaspoons, milliliters, grams, and ounces.',
     intro: [
