@@ -65,12 +65,27 @@
         "Cost of Selling vs. Staying: Factor in realtor commissions and closing costs to evaluate long-term financial returns of selling"
       ],
       "discoveredAt": "2026-12-19T14:06:38.784Z"
+    },
+    {
+      "slug": "roth-ira-401k-visualizer",
+      "name": "401(k) & Roth IRA Retirement Visualizer",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Monte Carlo Simulation: run probability-based success rates for portfolio longevity against market volatility",
+        "Social Security Integration: estimate and factor in monthly Social Security benefits based on past earnings and claiming age",
+        "Spousal IRA & Multi-Account Modeling: combine contributions and projections for married filing jointly scenarios",
+        "State Tax Bracket Inclusion: factor in state-level income taxes alongside federal taxes for traditional vs Roth withdrawal comparisons",
+        "Early Retirement (FIRE) Safe Withdrawal Rate Analyzer: model SWR percentages like the 4% rule for early retirement timelines"
+      ],
+      "discoveredAt": "2026-12-19T18:23:01.481Z"
     }
   ],
   "checkedToday": {
     "concrete-calculator": "2026-12-19",
     "paycheck-calculator": "2026-12-19",
     "us-freelance-invoice-generator": "2026-12-19",
-    "mortgage-hoa-simulator": "2026-12-19"
+    "mortgage-hoa-simulator": "2026-12-19",
+    "roth-ira-401k-visualizer": "2026-12-19"
   }
 }
