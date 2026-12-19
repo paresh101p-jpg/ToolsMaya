@@ -673,3 +673,9 @@ DATE: 2026-12-19
 TOOL: Gravel, Sand & Stone Calculator (https://toolsmaya.com/?tool=gravel-calculator)
 TYPE: 3:4 Instagram/Facebook Post
 PROMPT: Clean outdoor landscaping scene with a gravel path being measured by tape, a wheelbarrow of crushed stone, and a tablet showing cubic yards and tons estimate, bright natural daylight, practical DIY construction aesthetic, 3:4 aspect ratio.
+
+---
+DATE: 2026-12-19
+TOOL: Roof Pitch Calculator (https://toolsmaya.com/?tool=roof-pitch-calculator)
+TYPE: 3:4 Instagram/Facebook Post
+PROMPT: Clean architectural workspace with a house roof blueprint, a measuring tape and pencil on top, and a tablet showing roof pitch angle and rafter length diagram, bright natural light, professional home-design aesthetic, 3:4 aspect ratio.
