@@ -685,3 +685,9 @@ DATE: 2026-12-19
 TOOL: Trip Fuel Cost & Gas Mileage Calculator (https://toolsmaya.com/?tool=trip-fuel-cost-calculator)
 TYPE: 3:4 Instagram/Facebook Post
 PROMPT: Scenic road trip scene from a car dashboard view showing an open highway, with a phone on mount displaying fuel cost and MPG calculation, warm golden-hour light, clean travel aesthetic, 3:4 aspect ratio.
+
+---
+DATE: 2026-12-19
+TOOL: Bike Gear Ratio & Speed Calculator (https://toolsmaya.com/?tool=bike-gear-calculator)
+TYPE: 3:4 Instagram/Facebook Post
+PROMPT: Clean cycling workshop scene with a road bike drivetrain close-up, chainring and cassette in focus, and a phone showing gear ratio and speed chart, bright natural light, modern sporty aesthetic, 3:4 aspect ratio.
