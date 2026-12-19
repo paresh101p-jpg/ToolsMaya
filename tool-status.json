@@ -1,7 +1,17 @@
 {
-  "generatedAt": "2026-12-19T07:29:30.238Z",
-  "count": 1,
+  "generatedAt": "2026-12-19T07:33:36.263Z",
+  "count": 2,
   "tools": {
+    "paycheck-calculator": {
+      "name": "Paycheck & Take-Home Pay Calculator",
+      "category": "US Finance & Tax",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Paycheck & Take-Home Pay Calculator"
+      ]
+    },
     "concrete-calculator": {
       "name": "Concrete Calculator",
       "category": "General Utilities",

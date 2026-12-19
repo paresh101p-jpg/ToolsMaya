@@ -393,7 +393,6 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Gravel, Sand & Stone Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/gravel-calculator): Guide: Estimate gravel, sand, or crushed stone volume, weight, bags, and cost from area and depth with material density presets. Free, private and instant.
 - [Hotel Points vs Cash Redemption Value Calculator Guide](https://toolsmaya.com/blog/hotel-points-redemption-value-calculator): Guide: Compare booking a hotel stay with cash vs loyalty points. Get cents-per-point (CPP) value, cost-per-night, and a points-or-cash recommendation across.
 - [Pay Raise & Salary Increase Calculator Guide | Tools Maya](https://toolsmaya.com/blog/pay-raise-calculator): Guide: Calculate your new pay after a raise by percent, flat amount, or new salary, with a full hourly-to-yearly breakdown. Free, private and instant.
-- [Paycheck & Take-Home Pay Calculator Guide | Tools Maya](https://toolsmaya.com/blog/paycheck-calculator): Guide: Estimate take-home pay in the US, UK, Australia and India. See federal, state and payroll taxes, 401(k), FICA and net pay per paycheck — free.
 - [Photography Exposure Value Calculator Guide | Tools Maya](https://toolsmaya.com/blog/photography-exposure-calculator): Guide: Calculate photography Exposure Value (EV) from aperture, shutter speed and ISO. Get equivalent exposures, scene-based lighting recommendations.
 - [Prorated Rent Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/prorated-rent-calculator): Guide: Calculate prorated rent for a move-in or move-out by actual days, 30-day, or yearly method, with utilities and second-month support. Free, private.
 - [Roof Pitch Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/roof-pitch-calculator): Guide: Calculate roof pitch, angle, slope, rafter length, rise, and roof area from rise/run, pitch, degrees, or percent slope. Free, private and instant.
@@ -763,6 +762,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [World Time Converter: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/world-time-converter): Guide: Current local time in 10 major world cities (New York, London, Tokyo, Mumbai, Dubai, Singapore and more) with IANA timezones and a from-to time.
 - [Concrete Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/concrete-calculator): Guide: Estimate concrete volume, bags, rebar, weight and cost for slabs, footings, columns and stairs in feet or metres. Free and 100% in your browser.
 - [GPA & Final Grade Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/gpa-grade-calculator): Guide: Calculate weighted GPA on the US 4.0, 10-point or percentage scale, find the final-exam score you need, and plan the GPA required to reach.
+- [Paycheck & Take-Home Pay Calculator Guide | Tools Maya](https://toolsmaya.com/blog/paycheck-calculator): Guide: Estimate take-home pay in the US, UK, Australia and India. See federal, state and payroll taxes, 401(k), FICA and net pay per paycheck — free.
 
 ## Site
 
