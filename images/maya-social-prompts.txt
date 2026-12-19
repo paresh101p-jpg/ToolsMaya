@@ -667,3 +667,9 @@ DATE: 2026-12-19
 TOOL: Wallpaper Roll Calculator (https://toolsmaya.com/?tool=wallpaper-roll-calculator)
 TYPE: 3:4 Instagram/Facebook Post
 PROMPT: Bright home interior renovation scene with a partially wallpapered accent wall, a tape measure and wallpaper roll on a clean table, a tablet showing roll count and wall measurements, soft natural daylight, modern DIY home-decor aesthetic, 3:4 aspect ratio.
+
+---
+DATE: 2026-12-19
+TOOL: Gravel, Sand & Stone Calculator (https://toolsmaya.com/?tool=gravel-calculator)
+TYPE: 3:4 Instagram/Facebook Post
+PROMPT: Clean outdoor landscaping scene with a gravel path being measured by tape, a wheelbarrow of crushed stone, and a tablet showing cubic yards and tons estimate, bright natural daylight, practical DIY construction aesthetic, 3:4 aspect ratio.
