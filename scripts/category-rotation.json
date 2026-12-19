@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "lastIndex": 34,
-  "lastCategory": "Travel & Trip Planning",
+  "lastIndex": 35,
+  "lastCategory": "Visa & Immigration",
   "totalRuns": 118,
   "nextIndex": null,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
@@ -250,9 +250,9 @@
     "Visa & Immigration": {
       "index": 35,
       "toolsAdded": 2,
-      "lastPicked": "2026-12-14",
+      "lastPicked": "2026-12-19",
       "lastResult": "built",
-      "lastSlug": "passport-validity-visa-expiry-checker"
+      "lastSlug": "visa-document-checklist-generator"
     },
     "Hotel & Booking": {
       "index": 36,
