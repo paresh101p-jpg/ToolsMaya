@@ -9568,6 +9568,34 @@ export const TOOL_CONTENT = {
       { q: "Does it work on a phone?", a: "Yes. The calculator is mobile-friendly and works in your browser with no sign-up." }
     ]
   },
+  "roof-pitch-calculator": {
+    tagline: "Calculate roof pitch, angle, rafter length, and roof area from rise, run, or slope.",
+    intro: "Roof pitch shows how steep a roof is, and it affects everything from rafter cuts to drainage, materials, and usable attic space. It's usually written as rise over 12 (like 6:12), but plans and site measurements can come as degrees, percent slope, or plain rise and run.\\n\\nThis calculator converts between those formats and estimates common rafter length, hip/valley rafter length, roof rise, and roof surface area for a simple gable roof. Add your run, roof length, and overhangs to get a practical planning estimate. Everything runs in your browser. It's for planning only — real framing depends on local code, loads, and structure, so confirm with a qualified builder or engineer.",
+    features: [
+      "Convert between roof pitch (x:12), angle (degrees), slope (%), and rise/run",
+      "Common rafter length and hip/valley rafter length estimates",
+      "Roof rise for a given run and roof area multiplier",
+      "Optional eave and rake overhangs for a more realistic roof area",
+      "Imperial (ft) or metric (m) units with clear breakdown",
+      "Copy report or download CSV — 100% client-side, no sign-up, no upload"
+    ],
+    steps: [
+      "Choose your unit and the value you know (pitch, rise/run, angle, or slope %).",
+      "Enter the roof measurement (for example 6 for a 6:12 pitch).",
+      "Enter roof run (half span), roof length, and any eave/rake overhangs.",
+      "Press Calculate roof pitch to see pitch, angle, rafter lengths, and roof area.",
+      "Copy the report or download CSV for your plans or material estimate."
+    ],
+    faqs: [
+      { q: "What does a 6:12 roof pitch mean?", a: "It means the roof rises 6 inches (or 6 units) for every 12 inches (or 12 units) of horizontal run. This calculator converts that to angle, slope percent, and rafter length." },
+      { q: "How do I calculate roof pitch?", a: "Divide rise by run, then multiply by 12 to get the x:12 pitch. For example, a 5 ft rise over a 10 ft run is 6:12. You can also enter angle or slope percent and the tool will convert it." },
+      { q: "What is roof run vs roof span?", a: "Span is the full horizontal width of the building. Run is usually half the span — the horizontal distance from the outside wall to the ridge." },
+      { q: "Does this calculate rafter length?", a: "Yes. It estimates common rafter length from run and pitch, and also shows a hip/valley rafter estimate. Real cut length depends on framing details and overhang style." },
+      { q: "Can I use this to estimate roof area?", a: "Yes. Enter run, roof length, and overhangs to get an estimated roof surface area for a simple gable roof. Add waste when ordering materials." },
+      { q: "Is this suitable for building permits or construction?", a: "It's a planning estimate only. Roof design depends on local building codes, loads, materials, and structural details, so confirm with a qualified professional." },
+      { q: "Does it work on a phone?", a: "Yes. The calculator is mobile-friendly and runs in your browser with no sign-up." }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

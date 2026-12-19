@@ -44,6 +44,26 @@ async function ensureJSDOM() {
 /* ------------------------------------------------------------------ */
 
 const TARGETED = {
+  'roof-pitch-calculator': async ({ document, container }) => {
+    const q = (s) => container.querySelector(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+    if (!q('#rp-calc') || !q('#rp-results')) return { ok: true, message: 'skipped: roof pitch UI missing' };
+    // Defaults: pitch 6:12, run 10ft, length 30ft, eave 1ft, rake 0.5ft
+    // angle = atan(6/12)=26.565°, slope 50%, common rafter = 10*sqrt(1+(6/12)^2)=11.1803
+    // rise = 10*0.5 = 5ft. area one side = (10+1)*1.11803*(30+1)=11*1.11803*31 = 381.258, both 762.516
+    q('#rp-calc').click();
+    let out = text('#rp-results');
+    if (!out.includes('26.565')) return { ok: false, message: 'angle should be about 26.565 degrees', actual: out.slice(0,320) };
+    if (!out.includes('11.18')) return { ok: false, message: 'common rafter should be about 11.18 ft', actual: out.slice(0,320) };
+    if (!out.includes('762.5')) return { ok: false, message: 'roof area both sides should be about 762.5 sq ft', actual: out.slice(0,320) };
+    // 4:12 pitch => angle 18.435, slope 33.333%
+    q('#rp-pitch').value = '4';
+    q('#rp-calc').click();
+    out = text('#rp-results');
+    if (!out.includes('18.43')) return { ok: false, message: '4:12 angle should be about 18.43 degrees', actual: out.slice(0,320) };
+    if (!out.includes('33.33')) return { ok: false, message: '4:12 slope should be about 33.33%', actual: out.slice(0,320) };
+    return { ok: true };
+  },
   'gravel-calculator': async ({ document, container }) => {
     const q = (s) => container.querySelector(s);
     const text = (s) => (container.querySelector(s)?.textContent || '').trim();

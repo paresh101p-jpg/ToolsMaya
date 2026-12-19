@@ -8038,6 +8038,28 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 367,
+      "slug": "roof-pitch-calculator",
+      "name": "Roof Pitch Calculator",
+      "category": "Architecture & Floor Plan",
+      "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 20h18'/><path d='M4 18 12 6l8 12'/><path d='M12 6v12'/><path d='M9 20v-4h6v4'/></svg>",
+      "description": "Calculate roof pitch, angle, slope, rafter length, rise, and roof area from rise/run, pitch, degrees, or percent slope.",
+      "features": [
+        "Convert between pitch (x:12), angle, slope %, and rise/run",
+        "Common rafter and hip/valley rafter length estimates",
+        "Roof rise and roof surface area for a simple gable roof",
+        "Optional eave and rake overhang inputs",
+        "Imperial/metric units with copy report and CSV export",
+        "100% client-side, no sign-up, no upload"
+      ],
+      "searchVolume": "~30K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roof Pitch Calculator — Free &amp; Private | Tools Maya</title>
+  <meta name="description" content="Calculate roof pitch, angle, slope, rafter length, rise, and roof area from rise/run, pitch, degrees, or percent slope. Free, private and instant." />
+  <link rel="canonical" href="https://toolsmaya.com/tools/roof-pitch-calculator" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tools Maya" />
+  <meta property="og:title" content="Roof Pitch Calculator — Free &amp; Private | Tools Maya" />
+  <meta property="og:description" content="Calculate roof pitch, angle, slope, rafter length, rise, and roof area from rise/run, pitch, degrees, or percent slope. Free, private and instant." />
+  <meta property="og:url" content="https://toolsmaya.com/tools/roof-pitch-calculator" />
+  <meta property="og:image" content="https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Roof Pitch Calculator — Free &amp; Private | Tools Maya" />
+  <meta name="twitter:description" content="Calculate roof pitch, angle, slope, rafter length, rise, and roof area from rise/run, pitch, degrees, or percent slope. Free, private and instant." />
+  <meta name="twitter:image" content="https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css?v=20261206e" />
+  <link rel="alternate" type="application/rss+xml" title="Tools Maya Blog RSS" href="https://toolsmaya.com/feed.xml" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Roof Pitch Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","description":"Calculate roof pitch, angle, slope, rafter length, rise, and roof area from rise/run, pitch, degrees, or percent slope.","url":"https://toolsmaya.com/tools/roof-pitch-calculator","image":"https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"featureList":["Convert between pitch (x:12), angle, slope %, and rise/run","Common rafter and hip/valley rafter length estimates","Roof rise and roof surface area for a simple gable roof","Optional eave and rake overhang inputs","Imperial/metric units with copy report and CSV export","100% client-side, no sign-up, no upload"],"publisher":{"@type":"Organization","name":"Tools Maya","url":"https://toolsmaya.com/","logo":{"@type":"ImageObject","url":"https://toolsmaya.com/assets/og/logo.webp","width":600,"height":600}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolsmaya.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://toolsmaya.com/tools/"},{"@type":"ListItem","position":3,"name":"Roof Pitch Calculator","item":"https://toolsmaya.com/tools/roof-pitch-calculator"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a 6:12 roof pitch mean?","acceptedAnswer":{"@type":"Answer","text":"It means the roof rises 6 inches (or 6 units) for every 12 inches (or 12 units) of horizontal run. This calculator converts that to angle, slope percent, and rafter length."}},{"@type":"Question","name":"How do I calculate roof pitch?","acceptedAnswer":{"@type":"Answer","text":"Divide rise by run, then multiply by 12 to get the x:12 pitch. For example, a 5 ft rise over a 10 ft run is 6:12. You can also enter angle or slope percent and the tool will convert it."}},{"@type":"Question","name":"What is roof run vs roof span?","acceptedAnswer":{"@type":"Answer","text":"Span is the full horizontal width of the building. Run is usually half the span — the horizontal distance from the outside wall to the ridge."}},{"@type":"Question","name":"Does this calculate rafter length?","acceptedAnswer":{"@type":"Answer","text":"Yes. It estimates common rafter length from run and pitch, and also shows a hip/valley rafter estimate. Real cut length depends on framing details and overhang style."}}]}</script>
+  <script src="/assets/analytics.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand"><img src="/Logo/logo.png" alt="Logo" class="brand-logo" /><span class="brand-name">Tools Maya</span></a>
+      <div class="topbar-actions">
+        <a href="/tools/" class="btn-ghost" style="text-decoration:none;">All Tools</a>
+        <a href="/blog/" class="btn-ghost" style="text-decoration:none;">Guides</a>
+        <a href="/about" class="btn-ghost" style="text-decoration:none;">About</a>
+        <a href="/?tool=roof-pitch-calculator" class="btn-primary" style="text-decoration:none;">Open Tool</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding:26px 16px 40px;max-width:900px;">
+    <nav aria-label="Breadcrumb" style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">
+      <a href="/" style="color:inherit;">Home</a> / <a href="/tools/" style="color:inherit;">Tools</a> / <span>Roof Pitch Calculator</span>
+    </nav>
+
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+      <span class="cat-tab active" style="--cat-color:#6366f1;--cat-color-2:#ec4899;display:inline-block;">Architecture &amp; Floor Plan</span>
+      <span style="color:var(--muted);font-size:0.85rem;">Free · No sign-up · Runs in your browser</span>
+    </div>
+
+    <h1 style="margin:6px 0 8px;font-size:1.9rem;line-height:1.2;">Roof Pitch Calculator</h1>
+    <p style="color:var(--muted);font-size:1rem;margin:0 0 16px;">Calculate roof pitch, angle, rafter length, and roof area from rise, run, or slope.</p>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+      <a href="/?tool=roof-pitch-calculator" class="btn-primary" style="text-decoration:none;">Open Roof Pitch Calculator &rarr;</a>
+      <a href="/blog/roof-pitch-calculator" class="btn-ghost" style="text-decoration:none;">Read the full guide</a>
+    </div>
+
+    <figure style="margin:0 0 22px;">
+      <img src="https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp" alt="Roof Pitch Calculator — Tools Maya" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border-outer);" />
+    </figure>
+
+    <section>
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">What Roof Pitch Calculator does</h2>
+      <p style="margin:0 0 10px;">Roof pitch shows how steep a roof is, and it affects everything from rafter cuts to drainage, materials, and usable attic space. It's usually written as rise over 12 (like 6:12), but plans and site measurements can come as degrees, percent slope, or plain rise and run.\n\nThis calculator converts between those formats and estimates common rafter length, hip/valley rafter length, roof rise, and roof surface area for a simple gable roof. Add your run, roof length, and overhangs to get a practical planning estimate. Everything runs in your browser. It's for planning only — real framing depends on local code, loads, and structure, so confirm with a qualified builder or engineer.</p>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:10px;">Key features</h2>
+      <div style="display:grid;gap:10px;">
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">C</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">o</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">C</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">o</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">R</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">o</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">O</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">p</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">I</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">m</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">C</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">o</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">How to use it</h2>
+      <ol style="margin:0 0 0 20px;display:grid;gap:8px;">
+          <li><strong>Step 1</strong> — Choose your unit and the value you know (pitch, rise/run, angle, or slope %).</li>
+          <li><strong>Step 2</strong> — Enter the roof measurement (for example 6 for a 6:12 pitch).</li>
+          <li><strong>Step 3</strong> — Enter roof run (half span), roof length, and any eave/rake overhangs.</li>
+          <li><strong>Step 4</strong> — Press Calculate roof pitch to see pitch, angle, rafter lengths, and roof area.</li>
+      </ol>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">Example</h2>
+      <p style="margin:0 0 10px;">Run one real case through Roof Pitch Calculator rather than a made-up example. Then change one input and check that the result moves in the direction you expect.</p>
+      <div style="overflow-x:auto;border:1px solid var(--border-outer);border-radius:10px;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+          <thead>
+            <tr><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">What you do</th><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">A realistic input</th><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">What the page shows</th></tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Enter a real case</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Use values from your own document, recipe or plan.</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Roof Pitch Calculator returns the answer immediately.</td></tr>
+            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Change one input</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Adjust a number or switch the unit.</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">You see which input has the biggest effect.</td></tr>
+            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Read the breakdown</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Look at the calculation notes, not only the headline.</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">You can explain or double-check the result.</td></tr>
+            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Copy the output</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Use the copy control.</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">The value goes into your message or document without retyping.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="color:var(--muted);font-size:0.85rem;margin-top:8px;">Results are computed from the values you enter. Where a health, finance or measurement figure is involved, the page explains the formula and its limits.</p>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">Real-life example</h2>
+      <p style="margin:0 0 10px;"><strong>Realistic example using Roof Pitch Calculator</strong></p>
+      <p style="margin:0 0 10px;">Imagine you need to use Roof Pitch Calculator for a real task today. Instead of searching through multiple websites or installing an app, you open Tools Maya, enter your values, and get the answer in seconds — all without uploading anything.</p>
+      <p style="margin:0 0 10px;"><strong>Result:</strong> The page shows you the result with a clear breakdown, so you can see exactly how the number was calculated and trust the output.</p>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">Frequently asked questions</h2>
+      <div style="display:grid;gap:12px;">
+          <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
+            <strong>What does a 6:12 roof pitch mean?</strong>
+            <p style="color:var(--muted);margin-top:4px;">It means the roof rises 6 inches (or 6 units) for every 12 inches (or 12 units) of horizontal run. This calculator converts that to angle, slope percent, and rafter length.</p>
+          </div>
+          <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
+            <strong>How do I calculate roof pitch?</strong>
+            <p style="color:var(--muted);margin-top:4px;">Divide rise by run, then multiply by 12 to get the x:12 pitch. For example, a 5 ft rise over a 10 ft run is 6:12. You can also enter angle or slope percent and the tool will convert it.</p>
+          </div>
+          <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
+            <strong>What is roof run vs roof span?</strong>
+            <p style="color:var(--muted);margin-top:4px;">Span is the full horizontal width of the building. Run is usually half the span — the horizontal distance from the outside wall to the ridge.</p>
+          </div>
+          <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
+            <strong>Does this calculate rafter length?</strong>
+            <p style="color:var(--muted);margin-top:4px;">Yes. It estimates common rafter length from run and pitch, and also shows a hip/valley rafter estimate. Real cut length depends on framing details and overhang style.</p>
+          </div>
+      </div>
+      <p style="margin-top:12px;"><a href="/blog/roof-pitch-calculator">Read the complete Roof Pitch Calculator guide, with worked examples and tips &rarr;</a></p>
+    </section>
+
+    <section style="margin-top:30px;">
+      <h2 style="font-size:1.2rem;margin-bottom:12px;">Related tools</h2>
+      <div class="tools-grid">
+      <a href="/?tool=room-area-square-footage-calculator" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:#6366f1;--cat-color-2:#ec4899;">
+        <div class="tool-card-top">
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="tool-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 10h18M21 13v-4M12 3l4 8M16 3l-4 8"/></svg></span>
+            <span>Architecture &amp; Floor Plan</span>
+          </span>
+          <span class="badge-local">Ready</span>
+        </div>
+        <h3>Room Area &amp; Square Footage Calculator</h3>
+        <p>Calculate the floor area of one or more rooms in square feet, square metres, square inches and square yards, then add wastage and an optional flooring cost. Enter length and width in feet or metres, add as many rooms as you need, and get an instant material estimate — all in your browser, nothing uploaded.</p>
+        <div class="use-tool-btn"><span>View tool</span><span class="use-tool-arrow">&rarr;</span></div>
+      </a>
+      <a href="/?tool=2d-floor-plan-room-layout-designer" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:#6366f1;--cat-color-2:#ec4899;">
+        <div class="tool-card-top">
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="tool-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg></span>
+            <span>Architecture &amp; Floor Plan</span>
+          </span>
+          <span class="badge-local">Ready</span>
+        </div>
+        <h3>2D Floor Plan &amp; Room Layout Designer</h3>
+        <p>Design 2D floor plans and room layouts in your browser with drag-and-drop rooms, doors, windows, furniture, live area calculation, and free PNG/SVG export without watermarks.</p>
+        <div class="use-tool-btn"><span>View tool</span><span class="use-tool-arrow">&rarr;</span></div>
+      </a>
+      <a href="/?tool=blueprint-scale-converter-floor-plan" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:#6366f1;--cat-color-2:#ec4899;">
+        <div class="tool-card-top">
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="tool-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"/><path d="M7 7h2v2H7zM13 7h2v2h-2zM7 13h2v2H7zM13 13h2v2h-2z"/><path d="M12 22c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2s-2 .9-2 2v12c0 1.1.9 2 2 2z"/></svg></span>
+            <span>Architecture &amp; Floor Plan</span>
+          </span>
+          <span class="badge-local">Ready</span>
+        </div>
+        <h3>Blueprint Scale Converter — Floor Plan Scale Calculator</h3>
+        <p>Convert blueprint and drawing measurements to real-world sizes (and back) using standard architectural and engineering scale ratios such as 1:50, 1:100 and 1:200. Supports mm, cm, m, inches and feet — 100% client-side.</p>
+        <div class="use-tool-btn"><span>View tool</span><span class="use-tool-arrow">&rarr;</span></div>
+      </a>
+      <a href="/?tool=stair-railing-calculator" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:#6366f1;--cat-color-2:#ec4899;">
+        <div class="tool-card-top">
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="tool-icon-badge"><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M2 21h4v-4h4v-4h4V9h4V5h4'/><path d='M6 21v-4h4v-4h4V9h4'/></svg></span>
+            <span>Architecture &amp; Floor Plan</span>
+          </span>
+          <span class="badge-local">Ready</span>
+        </div>
+        <h3>Stair &amp; Railing Calculator with Code Check</h3>
+        <p>Calculate stair risers, treads, run, stringer length and pitch, check IRC code limits, get a railing and baluster take-off and a live side elevation. 100% local.</p>
+        <div class="use-tool-btn"><span>View tool</span><span class="use-tool-arrow">&rarr;</span></div>
+      </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Tools Maya. 100% local-first browser utilities.</span>
+      <nav class="footer-links">
+        <a href="/tools/">All tools</a>
+        <a href="/blog/">Guides</a>
+        <a href="/about">About</a>
+        <a href="/privacy-policy">Privacy</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

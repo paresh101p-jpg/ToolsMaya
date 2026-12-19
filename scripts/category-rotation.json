@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "lastIndex": 30,
-  "lastCategory": "Construction & Renovation",
-  "totalRuns": 114,
+  "lastIndex": 31,
+  "lastCategory": "Architecture & Floor Plan",
+  "totalRuns": 115,
   "nextIndex": null,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
@@ -221,10 +221,10 @@
     },
     "Architecture & Floor Plan": {
       "index": 31,
-      "toolsAdded": 1,
-      "lastPicked": "2026-12-13",
-      "lastResult": "added",
-      "lastSlug": "stair-railing-calculator"
+      "toolsAdded": 2,
+      "lastPicked": "2026-12-19",
+      "lastResult": "built",
+      "lastSlug": "roof-pitch-calculator"
     },
     "Automotive & Car": {
       "index": 32,
