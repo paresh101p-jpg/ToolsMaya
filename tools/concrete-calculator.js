@@ -23,7 +23,9 @@ const SHAPES = [
   { id: 'footing', label: 'Footing / strip', icon: '═', fields: ['length', 'widthIn', 'depth', 'qty'] },
   { id: 'round', label: 'Round column', icon: '◯', fields: ['diameter', 'height', 'qty'] },
   { id: 'square', label: 'Square column', icon: '□', fields: ['side', 'height', 'qty'] },
-  { id: 'stairs', label: 'Stairs', icon: '🪜', fields: ['steps', 'rise', 'run', 'width'] }
+  { id: 'stairs', label: 'Stairs', icon: '🪜', fields: ['steps', 'rise', 'run', 'width'] },
+  { id: 'posthole', label: 'Post hole / fence post', icon: '🕳️', fields: ['holeDiameter', 'postDiameter', 'depth', 'qty', 'gravel'] },
+  { id: 'curb', label: 'Curb and gutter', icon: '🧱', fields: ['length', 'curbHeight', 'gutterWidth', 'thickness', 'apron'] }
 ];
 
 const FIELD_DEFS = {
@@ -38,7 +40,15 @@ const FIELD_DEFS = {
   steps: { label: 'Number of steps', kind: 'count', def: 4 },
   rise: { label: 'Rise per step', kind: 'small', def: 7 },
   run: { label: 'Run per step', kind: 'small', def: 11 },
-  qty: { label: 'How many', kind: 'count', def: 1 }
+  qty: { label: 'How many', kind: 'count', def: 1 },
+  holeDiameter: { label: 'Hole diameter', kind: 'small', def: 12 },
+  postDiameter: { label: 'Post diameter', kind: 'small', def: 4 },
+  depth: { label: 'Hole depth', kind: 'small', def: 24 },
+  gravel: { label: 'Gravel at bottom (in)', kind: 'small', def: 6 },
+  curbHeight: { label: 'Curb height', kind: 'small', def: 6 },
+  gutterWidth: { label: 'Gutter width', kind: 'small', def: 18 },
+  thickness: { label: 'Slab thickness', kind: 'small', def: 4 },
+  apron: { label: 'Apron width (in)', kind: 'small', def: 12 }
 };
 
 const UNIT_SETS = {
@@ -139,20 +149,45 @@ export function calculateConcrete(input) {
     formula = `${fmt(side, 2)} × ${fmt(side, 2)} × ${fmt(values.height, 2)} ${u.length} × ${values.qty}`;
   } else if (shape.id === 'stairs') {
     rawVolume = values.steps * 0.5 * small('rise') * small('run') * values.width;
-    formula = `${values.steps} steps × ½ × ${fmt(small('rise'), 2)} × ${fmt(small('run'), 2)} × ${fmt(values.width, 2)} ${u.length}`;
+    formula = `${values.steps} steps × ½ × ${fmt(small('rise'), 2)} × ${fmt(small('run'), 2)} × ${fmt(small('width'), 2)} ${u.length}`;
+  } else if (shape.id === 'posthole') {
+    // Cylinder hole minus the post displacement, times qty. Gravel sits at the
+    // bottom of each hole and is reported separately.
+    const holeRadius = small('holeDiameter') / 2;
+    const postRadius = small('postDiameter') / 2;
+    const holeVol = Math.PI * holeRadius * holeRadius * small('depth');
+    const postVol = Math.PI * postRadius * postRadius * small('depth');
+    const concreteVol = Math.max(0, holeVol - postVol);
+    const gravelVol = Math.PI * holeRadius * holeRadius * small('gravel');
+    rawVolume = concreteVol * values.qty;
+    formula = `${values.qty} × [π × (${fmt(small('holeDiameter'), 2)} ÷ 2)² − π × (${fmt(small('postDiameter'), 2)} ÷ 2)²] × ${fmt(small('depth'), 2)} ${u.length}`;
+    result.gravelVol = gravelVol * values.qty;
+  } else if (shape.id === 'curb') {
+    // Curb (vertical face) + gutter (flat pan) + apron (slab in front), all
+    // sharing the same thickness, times length.
+    rawVolume = values.length * small('thickness') * (small('curbHeight') + small('gutterWidth') + small('apron'));
+    formula = `${fmt(values.length, 2)} ${u.length} × ${fmt(small('thickness'), 2)} × (${fmt(small('curbHeight'), 2)} + ${fmt(small('gutterWidth'), 2)} + ${fmt(small('apron'), 2)}) ${u.length}`;
   }
 
   const wastePct = Number.isFinite(toNumber(input.waste)) ? Math.max(0, toNumber(input.waste)) : 0;
   const volume = rawVolume * (1 + wastePct / 100);
   const volumeDisplay = volume / u.volumeToDisplay;
   const yieldPerBag = Number(input.bagYield) > 0 ? Number(input.bagYield) : u.bagOptions[0].yield;
-  const bags = Math.ceil(volume / yieldPerBag);
+  const dryToWetFactor = Number.isFinite(toNumber(input.dryToWetFactor)) ? Math.max(0.1, toNumber(input.dryToWetFactor)) : 1;
+  const effectiveYield = yieldPerBag * dryToWetFactor;
+  const bags = Math.ceil(volume / effectiveYield);
   const bagPrice = Number.isFinite(toNumber(input.bagPrice)) ? Math.max(0, toNumber(input.bagPrice)) : 0;
-  const bagCost = bags * bagPrice;
+  const deliveryFee = Number.isFinite(toNumber(input.deliveryFee)) ? Math.max(0, toNumber(input.deliveryFee)) : 0;
+  const regionalFactor = Number.isFinite(toNumber(input.regionalFactor)) ? Math.max(0.1, toNumber(input.regionalFactor)) : 1;
+  const bagCost = bags * bagPrice * regionalFactor;
   const readyMixPrice = Number.isFinite(toNumber(input.readyMixPrice)) ? Math.max(0, toNumber(input.readyMixPrice)) : 0;
-  const readyMixCost = volumeDisplay * readyMixPrice;
+  const readyMixCost = volumeDisplay * readyMixPrice * regionalFactor;
   const weight = volume * u.density;
   const truckloads = unitKey === 'imperial' ? volumeDisplay / 10 : volumeDisplay / 7.6;
+  // Delivery truck minimum load fee: charged when ready-mix volume falls below
+  // a typical supplier minimum (3 yd³ imperial / 2.3 m³ metric).
+  const minLoad = unitKey === 'imperial' ? 3 : 2.3;
+  const deliveryCharge = volumeDisplay > 0 && volumeDisplay < minLoad ? deliveryFee : 0;
 
   let rebar = null;
   if ((shape.id === 'slab' || shape.id === 'footing') && values.length > 0) {
@@ -194,6 +229,12 @@ export function calculateConcrete(input) {
     bagCost,
     readyMixPrice,
     readyMixCost,
+    gravelVol,
+    deliveryCharge,
+    deliveryFee,
+    regionalFactor,
+    dryToWetFactor,
+    effectiveYield,
     weight,
     truckloads,
     rebar
@@ -236,6 +277,18 @@ export function mount(container) {
           </label>
           <label style="font-size:0.78rem;font-weight:700;color:var(--muted);">Ready-mix price per <span class="cnc-rm-unit">yd³</span> ($)
             <input id="cnc-rm-price" type="number" min="0" step="1" value="175" inputmode="decimal" style="${inputStyle}margin-top:4px;" />
+          </label>
+          <label style="font-size:0.78rem;font-weight:700;color:var(--muted);">Delivery min. load fee ($)
+            <input id="cnc-delivery-fee" type="number" min="0" step="1" value="0" inputmode="decimal" style="${inputStyle}margin-top:4px;" />
+            <span style="display:block;font-size:0.68rem;color:var(--muted);margin-top:2px;">Charged when volume is below supplier minimum.</span>
+          </label>
+          <label style="font-size:0.78rem;font-weight:700;color:var(--muted);">Regional cost factor (×)
+            <input id="cnc-regional-factor" type="number" min="0.5" max="3" step="0.05" value="1" inputmode="decimal" style="${inputStyle}margin-top:4px;" />
+            <span style="display:block;font-size:0.68rem;color:var(--muted);margin-top:2px;">1.00 = average; adjust for your region/zip code.</span>
+          </label>
+          <label style="font-size:0.78rem;font-weight:700;color:var(--muted);">Dry→wet yield factor (×)
+            <input id="cnc-dry-wet-factor" type="number" min="0.5" max="2" step="0.05" value="1.05" inputmode="decimal" style="${inputStyle}margin-top:4px;" />
+            <span style="display:block;font-size:0.68rem;color:var(--muted);margin-top:2px;">Dry bag mix gains volume when water is added (typical 1.05×).</span>
           </label>
         </div>
       </section>
@@ -330,6 +383,9 @@ export function mount(container) {
   const rmPrice = $('cnc-rm-price');
   const rebarSpacing = $('cnc-rebar-spacing');
   const rebarSize = $('cnc-rebar-size');
+  const deliveryFeeInput = $('cnc-delivery-fee');
+  const regionalFactorInput = $('cnc-regional-factor');
+  const dryToWetFactorInput = $('cnc-dry-wet-factor');
   const status = $('cnc-status');
 
   let units = 'imperial';
@@ -340,7 +396,9 @@ export function mount(container) {
     footing: { length: 20, widthIn: 16, depth: 8, qty: 1 },
     round: { diameter: 12, height: 4, qty: 1 },
     square: { side: 12, height: 4, qty: 1 },
-    stairs: { steps: 4, rise: 7, run: 11, width: 3 }
+    stairs: { steps: 4, rise: 7, run: 11, width: 3 },
+    posthole: { holeDiameter: 12, postDiameter: 4, depth: 24, qty: 1, gravel: 6 },
+    curb: { length: 20, curbHeight: 6, gutterWidth: 18, thickness: 4, apron: 12 }
   };
 
   const currentUnitSet = () => UNIT_SETS[units];
@@ -407,6 +465,9 @@ export function mount(container) {
       waste: wasteInput.value,
       bagYield: bagOption.yield,
       bagPrice: bagPrice.value,
+      deliveryFee: deliveryFeeInput.value,
+      regionalFactor: regionalFactorInput.value,
+      dryToWetFactor: dryToWetFactorInput.value,
       readyMixPrice: rmPrice.value,
       rebarSpacing: rebarSpacing.value,
       rebarSize: rebarSize.value
@@ -424,7 +485,7 @@ export function mount(container) {
     const cubicMetres = units === 'imperial' ? result.volume * 0.0283168 : result.volume;
     const cubicYards = units === 'imperial' ? result.volume / 27 : result.volume / 0.764555;
 
-    $('cnc-breakdown').innerHTML = [
+    const rows = [
       breakdownRow('Shape', SHAPES.find((s) => s.id === shape).label),
       breakdownRow('Volume before waste', `${fmt(result.rawVolume / u.volumeToDisplay, 2)} ${u.volume}`),
       breakdownRow('Waste added', `${fmt(result.wastePct, 0)}%`),
@@ -433,11 +494,18 @@ export function mount(container) {
       breakdownRow('Volume in m³', `${fmt(cubicMetres, 3)} m³`),
       breakdownRow('Volume in yd³', `${fmt(cubicYards, 2)} yd³`),
       breakdownRow('Bags needed', `${fmt(result.bags, 0)} × ${bagOption.label}`, true),
+      breakdownRow('Dry→wet yield per bag', `${fmt(result.effectiveYield, 2)} ${units === 'imperial' ? 'ft³' : 'm³'} (×${fmt(result.dryToWetFactor, 2)})`),
       breakdownRow('Bag cost', money(result.bagCost)),
       breakdownRow(`Ready-mix estimate (${fmt(result.truckloads, 1)} truckload${result.truckloads >= 1.05 ? 's' : ''})`, money(result.readyMixCost)),
       breakdownRow('Estimated weight', `${fmt(result.weight, 0)} ${u.weight}`)
-    ].join('');
-
+    ];
+    if (result.deliveryCharge > 0) {
+      rows.splice(9, 0, breakdownRow('Delivery min-load fee', money(result.deliveryCharge), true));
+    }
+    if (result.gravelVol) {
+      rows.push(breakdownRow('Gravel at post bases', `${fmt(result.gravelVol / u.volumeToDisplay, 2)} ${u.volume}`));
+    }
+    $('cnc-breakdown').innerHTML = rows.join('');
     $('cnc-steps').innerHTML = `
       <div><strong style="color:var(--text);">1. Volume:</strong> ${result.formula} = ${fmt(result.rawVolume, 2)} ${units === 'imperial' ? 'ft³' : 'm³'}</div>
       <div><strong style="color:var(--text);">2. Waste:</strong> ${fmt(result.rawVolume, 2)} × ${(1 + result.wastePct / 100).toFixed(2)} = ${fmt(result.volume, 2)} ${units === 'imperial' ? 'ft³' : 'm³'}</div>
@@ -519,7 +587,9 @@ export function mount(container) {
     { label: '24 ft footing, 16 in wide', units: 'imperial', shape: 'footing', values: { length: 24, widthIn: 16, depth: 12, qty: 1 } },
     { label: '12 in sonotube, 4 ft tall', units: 'imperial', shape: 'round', values: { diameter: 12, height: 4, qty: 1 } },
     { label: '4-step porch stairs', units: 'imperial', shape: 'stairs', values: { steps: 4, rise: 7, run: 11, width: 3 } },
-    { label: '3×3 m slab, 10 cm', units: 'metric', shape: 'slab', values: { length: 3, width: 3, thickness: 10 } }
+    { label: '3×3 m slab, 10 cm', units: 'metric', shape: 'slab', values: { length: 3, width: 3, thickness: 10 } },
+    { label: '6×4 in post hole, 24 in deep', units: 'imperial', shape: 'posthole', values: { holeDiameter: 12, postDiameter: 4, depth: 24, qty: 1, gravel: 6 } },
+    { label: '20 ft curb and gutter', units: 'imperial', shape: 'curb', values: { length: 20, curbHeight: 6, gutterWidth: 18, thickness: 4, apron: 12 } }
   ];
 
   const applyExample = (example) => {
@@ -544,7 +614,7 @@ export function mount(container) {
   $('cnc-units-imperial').addEventListener('click', () => setUnits('imperial'));
   $('cnc-units-metric').addEventListener('click', () => setUnits('metric'));
 
-  [wasteInput, bagPrice, rmPrice, rebarSpacing].forEach((input) => input.addEventListener('input', update));
+  [wasteInput, bagPrice, rmPrice, rebarSpacing, deliveryFeeInput, regionalFactorInput, dryToWetFactorInput].forEach((input) => input.addEventListener('input', update));
   bagSelect.addEventListener('change', update);
   rebarSize.addEventListener('change', update);
 
