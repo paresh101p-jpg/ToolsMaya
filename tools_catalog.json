@@ -8630,6 +8630,48 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 392,
+      "slug": "courier-tracking-number-validator",
+      "name": "Courier Tracking Number Validator & Identifier",
+      "category": "Logistics & Courier",
+      "imageUrl": "https://files.catbox.moe/clqexx.webp",
+      "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 15l-2 5L9 9l11 4-5 2-2-5 5-2z\"/></svg>",
+      "description": "Validate and identify any courier tracking number in your browser. Enter a tracking number to detect the carrier (FedEx, UPS, DHL, USPS, India Post, Blue Dart, Delhivery, Aramex and more), check the format and get a direct tracking link. No uploads, no signup, 100% client-side and private.",
+      "features": ["Auto-detect carrier from tracking number pattern","Validate tracking number format and length","Supports FedEx, UPS, DHL, USPS, India Post, Blue Dart, Delhivery, Aramex and more","Direct carrier tracking link per detected courier","Bulk validate multiple tracking numbers at once","Copy results to clipboard","Live 0-100% progress while validating","No API, no signup, 100% client-side and private"],
+      "searchVolume": "~14K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
+    },
+    {
+      "id": 393,
+      "slug": "shipping-zone-calculator",
+      "name": "USPS Shipping Zone Calculator",
+      "category": "Logistics & Courier",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/><polyline points='7 10 12 15 17 10'/><line x1='12' y1='15' x2='12' y2='3'/></svg>",
+      "description": "Find the USPS shipping zone between any two US ZIP codes in your browser. Enter origin and destination ZIPs to get the zone (1-9), mileage band, distance estimate and indicative Priority Mail delivery time — with a zone reference table, batch lookups and offline support — 100% local, no uploads, no sign-up.",
+      "features": [
+        "Origin and destination US ZIP code lookup to shipping zone (1-9)",
+        "Mileage band and distance estimate between ZIPs",
+        "Zone reference table: zones 1-9 with mileage ranges",
+        "Indicative Priority Mail delivery estimate by zone",
+        "Batch lookups: multiple origin-destination pairs at once",
+        "Live 0-100% progress while calculating",
+        "Embedded ZIP centroid database — works offline once loaded",
+        "Copy a shareable result link",
+        "Download result as plain-text summary",
+        "No API, no signup, 100% client-side and private"
+      ],
+      "searchVolume": "~22K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }

@@ -8387,6 +8387,38 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'courier-tracking-number-validator': {
+    tagline: 'Validate and identify any courier tracking number — detect carrier, check format, get a direct tracking link — free and private.',
+    intro: [
+      'Got a tracking number but not sure which courier it belongs to? This free validator lets you paste one or many tracking numbers, auto-detects the carrier (FedEx, UPS, DHL, USPS, India Post, Blue Dart, Delhivery, Aramex and more), checks the format and gives you a direct tracking link — all in your browser.',
+      'Everything runs locally — no tracking numbers are uploaded, no account is needed, and there are no ads or paywalls. It works offline once loaded. Bulk mode lets you validate many numbers at once, and you can copy the results or download them as a tab-separated list.'
+    ],
+    features: [
+      'Auto-detect carrier from tracking number pattern',
+      'Validate tracking number format and length',
+      'Supports FedEx, UPS, DHL, USPS, India Post, Blue Dart, Delhivery, Aramex and more',
+      'Direct carrier tracking link per detected courier',
+      'Bulk validate multiple tracking numbers at once',
+      'Copy results to clipboard',
+      'Live 0-100% progress while validating',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Paste one or more tracking numbers, one per line.',
+      'Turn on bulk mode if you want to validate many numbers together.',
+      'Tap Validate tracking numbers to detect carrier, check format and get results.',
+      'Copy the results or click a tracking link to open the carrier website.'
+    ],
+    faqs: [
+      ['Is this tracking validator free?', 'Yes. It is free with no ads, no sign-up and no paywall.'],
+      ['Does it contact the courier to check delivery status?', 'No. Carrier detection is based on tracking number patterns only — it does not contact the courier or confirm delivery status. Verify on the carrier website.'],
+      ['Is my tracking number uploaded anywhere?', 'No. Everything is processed locally in your browser. Nothing is sent to a server.'],
+      ['Can I validate many tracking numbers at once?', 'Yes. Paste tracking numbers one per line in bulk mode and validate them all together.'],
+      ['Which couriers are supported?', 'FedEx, UPS, DHL, USPS, India Post, Blue Dart, Delhivery, Aramex, Australia Post, Royal Mail, China Post and more. Unknown patterns are flagged for review.'],
+      ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.'] 
+    ]
+  },
+
   'nda-generator': {
     tagline: 'Generate a mutual or one-way Non-Disclosure Agreement (NDA) in plain text — free and private.',
     intro: [
@@ -10455,6 +10487,42 @@ export const TOOL_CONTENT = {
       ['Can I print the result?', 'Yes. Use your browser print dialog (Ctrl+P / Cmd+P) or download the load plan as an HTML file.'],
       ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.'],
       ['Does it account for interlocking stacking or carrier rules?', 'No. It is a simple footprint and height estimate. Confirm stacking rules with your carrier before shipping.']
+    ]
+  },
+
+  'shipping-zone-calculator': {
+    tagline: 'Find the USPS shipping zone (1-9) between any two US ZIP codes — free, private, offline.',
+    intro: [
+      'USPS prices Priority Mail by shipping zone, which is based on the distance between origin and destination ZIP codes. This free calculator takes two US ZIP codes, works out the straight-line distance, and maps it to a USPS zone from 1 (local) to 9 (furthest). You get the zone, mileage band, distance and an indicative Priority Mail delivery estimate — all in your browser.',
+      'Everything runs locally — no ZIP pairs are uploaded, no account is needed, and there are no ads or paywalls. It works offline once loaded thanks to an embedded ZIP centroid database. Batch lookups let you check many origin-destination pairs at once, and you can copy a shareable link or download a text summary.'
+    ],
+    features: [
+      'Origin and destination US ZIP code lookup to shipping zone (1-9)',
+      'Straight-line distance estimate in miles or kilometres',
+      'Zone reference table: zones 1-9 with mileage ranges',
+      'Indicative Priority Mail delivery estimate by zone',
+      'Batch lookups: multiple origin-destination pairs at once',
+      'Live 0-100% progress while calculating',
+      'Embedded ZIP centroid database — works offline once loaded',
+      'Copy a shareable result link',
+      'Download result as plain-text summary',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Enter the origin US ZIP code.',
+      'Enter the destination US ZIP code.',
+      'Choose miles or kilometres for distance.',
+      'Read the shipping zone, distance, mileage band and delivery estimate.',
+      'Optionally run batch lookups for multiple pairs, then copy the link or download the summary.'
+    ],
+    faqs: [
+      ['Is this shipping zone calculator free?', 'Yes. It is free with no ads, no sign-up and no paywall.'],
+      ['What is a USPS shipping zone?', 'It is a distance-based zone from 1 to 9 that USPS uses to price Priority Mail. Zone 1 is local; zone 9 is the furthest.'],
+      ['How is the zone determined?', 'From the straight-line distance between the two ZIP centroids, mapped to USPS mileage bands for zones 1-9.'],
+      ['Is my ZIP data uploaded anywhere?', 'No. Everything is processed locally in your browser. Nothing is sent to a server.'],
+      ['Which ZIP codes are supported?', 'Common US ZIPs are in the embedded database. ZIPs not in the database are estimated from the nearest known centroid.'],
+      ['Is the delivery estimate a real USPS quote?', 'No. It is indicative only. Confirm actual rates and delivery times with USPS before shipping.'],
+      ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.'] 
     ]
   }
 };
