@@ -661,3 +661,9 @@ DATE: 2026-12-19
 TOOL: Prorated Rent Calculator (https://toolsmaya.com/?tool=prorated-rent-calculator)
 TYPE: 3:4 Instagram/Facebook Post
 PROMPT: Bright rental apartment desk scene with a calendar showing a mid-month move-in date, a tablet displaying prorated rent total and daily rate, keys and a small house plant beside it, clean modern real-estate aesthetic, 3:4 aspect ratio.
+
+---
+DATE: 2026-12-19
+TOOL: Wallpaper Roll Calculator (https://toolsmaya.com/?tool=wallpaper-roll-calculator)
+TYPE: 3:4 Instagram/Facebook Post
+PROMPT: Bright home interior renovation scene with a partially wallpapered accent wall, a tape measure and wallpaper roll on a clean table, a tablet showing roll count and wall measurements, soft natural daylight, modern DIY home-decor aesthetic, 3:4 aspect ratio.
