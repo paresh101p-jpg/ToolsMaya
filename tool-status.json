@@ -1,5 +1,16 @@
 {
-  "generatedAt": "2026-12-19T04:22:52.054Z",
-  "count": 0,
-  "tools": {}
+  "generatedAt": "2026-12-19T04:55:17.690Z",
+  "count": 1,
+  "tools": {
+    "travel-packing-list-generator": {
+      "name": "Travel Packing List Generator",
+      "category": "Travel & Trip Planning",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "MEDIUM: document.write() used in tools/travel-packing-list-generator.js"
+      ]
+    }
+  }
 }

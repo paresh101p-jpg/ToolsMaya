@@ -5299,7 +5299,6 @@
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-paycheck-calculator.webp</image:loc></image:image>
   </url>
-<<<<<<< HEAD
   <url>
     <loc>https://toolsmaya.com/es/</loc>
     <lastmod>2026-12-19</lastmod>
@@ -7162,6 +7161,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/es/tools/bike-gear-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -9061,6 +9065,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/pt/tools/travel-packing-list-generator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/pt/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -10952,6 +10961,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/hi/tools/bike-gear-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -12851,6 +12865,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/fr/tools/travel-packing-list-generator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/fr/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -14742,6 +14761,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/de/tools/bike-gear-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -16641,6 +16665,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ar/tools/travel-packing-list-generator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ar/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -18532,6 +18561,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ja/tools/bike-gear-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -20431,6 +20465,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/zh/tools/travel-packing-list-generator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/zh/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -22322,6 +22361,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/id/tools/bike-gear-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -24221,6 +24265,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ko/tools/travel-packing-list-generator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ko/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -26112,6 +26161,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ru/tools/bike-gear-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -28011,6 +28065,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tr/tools/travel-packing-list-generator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/tr/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -29902,6 +29961,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/vi/tools/bike-gear-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -31801,6 +31865,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/it/tools/travel-packing-list-generator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/it/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -33692,6 +33761,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/pl/tools/bike-gear-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -35591,6 +35665,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/nl/tools/travel-packing-list-generator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/nl/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -37482,6 +37561,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/sv/tools/bike-gear-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -39381,6 +39465,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/da/tools/travel-packing-list-generator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/da/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -41272,6 +41361,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/no/tools/bike-gear-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -43171,6 +43265,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/fi/tools/travel-packing-list-generator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/fi/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -45062,6 +45161,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/he/tools/bike-gear-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -46961,6 +47065,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/cs/tools/travel-packing-list-generator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/cs/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -48852,6 +48961,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/el/tools/bike-gear-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -50751,6 +50865,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/th/tools/travel-packing-list-generator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/th/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -50780,6 +50899,4 @@
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
-=======
->>>>>>> b345f7a65 (Add Travel Packing List Generator with SEO guide, i18n and targeted tests)
 </urlset>
