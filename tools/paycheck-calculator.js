@@ -739,6 +739,7 @@ export function mount(container) {
     body.appendChild(netRow);
 
     // --- Employer cost breakdown (US only) ---
+    const sutRate = clamp0(Number(sutInput.value)) / 100;
     if (country === 'US' && result.employer) {
       const emp = result.employer;
       const empSection = document.createElement('tr');

@@ -131,6 +131,7 @@ export function calculateConcrete(input) {
 
   const small = (key) => values[key] / u.smallDivisor;
   let rawVolume = 0;
+  let gravelVol = 0;
   let formula = '';
 
   if (shape.id === 'slab') {
@@ -158,10 +159,9 @@ export function calculateConcrete(input) {
     const holeVol = Math.PI * holeRadius * holeRadius * small('depth');
     const postVol = Math.PI * postRadius * postRadius * small('depth');
     const concreteVol = Math.max(0, holeVol - postVol);
-    const gravelVol = Math.PI * holeRadius * holeRadius * small('gravel');
+    gravelVol = Math.PI * holeRadius * holeRadius * small('gravel');
     rawVolume = concreteVol * values.qty;
     formula = `${values.qty} × [π × (${fmt(small('holeDiameter'), 2)} ÷ 2)² − π × (${fmt(small('postDiameter'), 2)} ÷ 2)²] × ${fmt(small('depth'), 2)} ${u.length}`;
-    result.gravelVol = gravelVol * values.qty;
   } else if (shape.id === 'curb') {
     // Curb (vertical face) + gutter (flat pan) + apron (slab in front), all
     // sharing the same thickness, times length.
@@ -175,7 +175,7 @@ export function calculateConcrete(input) {
   const yieldPerBag = Number(input.bagYield) > 0 ? Number(input.bagYield) : u.bagOptions[0].yield;
   const dryToWetFactor = Number.isFinite(toNumber(input.dryToWetFactor)) ? Math.max(0.1, toNumber(input.dryToWetFactor)) : 1;
   const effectiveYield = yieldPerBag * dryToWetFactor;
-  const bags = Math.ceil(volume / effectiveYield);
+  const bags = Math.ceil(volume / yieldPerBag);
   const bagPrice = Number.isFinite(toNumber(input.bagPrice)) ? Math.max(0, toNumber(input.bagPrice)) : 0;
   const deliveryFee = Number.isFinite(toNumber(input.deliveryFee)) ? Math.max(0, toNumber(input.deliveryFee)) : 0;
   const regionalFactor = Number.isFinite(toNumber(input.regionalFactor)) ? Math.max(0.1, toNumber(input.regionalFactor)) : 1;

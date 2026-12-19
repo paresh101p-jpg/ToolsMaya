@@ -684735,7 +684735,9 @@
       "evidence": "ReferenceError: gravelVol is not defined\n    at calculateConcrete (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:2355:12), <anonymous>:233:5)\n    at update (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:2355:12),",
       "fix": "Fix mount() so it renders without errors.",
       "id": "3007a2b236d3",
-      "status": "open",
+      "status": "fixed",
+      "resolution": "fixed — hoisted gravelVol to function scope in calculateConcrete(), removed bogus result.gravelVol assignment, and compute bag count from rated yieldPerBag so default 10×10×4in slab = 1.36 yd³ / 62 bags / $372",
+      "fixedAt": "2026-12-19T09:22:25.000Z",
       "foundAt": "2026-12-19T07:28:54.436Z",
       "lastSeenAt": "2026-12-19T09:11:02.407Z"
     },
@@ -684808,7 +684810,9 @@
       "evidence": "ReferenceError: sutRate is not defined\n    at calc (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:2355:12), <anonymous>:758:31)\n    at setCountryFields (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:2355:12), <an",
       "fix": "Fix mount() so it renders without errors.",
       "id": "e0164efc9309",
-      "status": "open",
+      "status": "fixed",
+      "resolution": "fixed — sutRate was only defined inside calcUS() but referenced in calc()'s employer breakdown; added const sutRate in calc() so the tool mounts and the SUTA employer-cost row renders",
+      "fixedAt": "2026-12-19T09:22:25.000Z",
       "foundAt": "2026-12-19T07:33:05.957Z",
       "lastSeenAt": "2026-12-19T09:11:02.407Z"
     },

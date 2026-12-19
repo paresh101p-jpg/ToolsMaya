@@ -1,26 +1,5 @@
 {
-  "generatedAt": "2026-12-19T09:11:39.095Z",
-  "count": 2,
-  "tools": {
-    "paycheck-calculator": {
-      "name": "Paycheck & Take-Home Pay Calculator",
-      "category": "US Finance & Tax",
-      "status": "live",
-      "beta": true,
-      "reason": "1 open issue(s)",
-      "issues": [
-        "CRITICAL: Tool mount threw: Paycheck & Take-Home Pay Calculator"
-      ]
-    },
-    "concrete-calculator": {
-      "name": "Concrete Calculator",
-      "category": "General Utilities",
-      "status": "live",
-      "beta": true,
-      "reason": "1 open issue(s)",
-      "issues": [
-        "CRITICAL: Tool mount threw: Concrete Calculator"
-      ]
-    }
-  }
+  "generatedAt": "2026-12-19T09:22:25.000Z",
+  "count": 0,
+  "tools": {}
 }
