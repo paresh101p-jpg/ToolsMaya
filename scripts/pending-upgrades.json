@@ -53,11 +53,24 @@
         "Itemized Discount & Shipping Fields: dedicated fields for applying percentage or flat-rate discounts, shipping fees, and handling charges"
       ],
       "discoveredAt": "2026-12-19T07:50:37.976Z"
+    },
+    {
+      "slug": "mortgage-hoa-simulator",
+      "name": "Mortgage & HOA Payment Simulator",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Bi-Weekly Payment Schedule: Model the impact of paying half every 2 weeks resulting in 13 annual payments instead of 12",
+        "Home Appreciation & Equity Growth: Project future property value alongside mortgage paydown to calculate future net worth and LTV",
+        "Cost of Selling vs. Staying: Factor in realtor commissions and closing costs to evaluate long-term financial returns of selling"
+      ],
+      "discoveredAt": "2026-12-19T14:06:38.784Z"
     }
   ],
   "checkedToday": {
     "concrete-calculator": "2026-12-19",
     "paycheck-calculator": "2026-12-19",
-    "us-freelance-invoice-generator": "2026-12-19"
+    "us-freelance-invoice-generator": "2026-12-19",
+    "mortgage-hoa-simulator": "2026-12-19"
   }
 }
