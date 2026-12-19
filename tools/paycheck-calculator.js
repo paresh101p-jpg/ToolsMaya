@@ -170,8 +170,20 @@ export function mount(container) {
           <label style="${labelStyle}">Annual bonus (optional)
             <input id="pc-bonus" type="number" min="0" step="100" value="0" inputmode="decimal" style="${inputStyle}" />
           </label>
+          <label style="${labelStyle}">Year-to-date earnings this year
+            <input id="pc-ytd" type="number" min="0" step="1000" value="0" inputmode="decimal" style="${inputStyle}" />
+            <span style="display:block;font-size:0.72rem;color:var(--muted);margin-top:3px;">Earnings already received this calendar year — affects Social Security cap and Additional Medicare phase-outs.</span>
+          </label>
           <label style="${labelStyle}">Hours per week (optional)
             <input id="pc-hours" type="number" min="0" max="168" step="1" value="40" inputmode="decimal" style="${inputStyle}" />
+          </label>
+          <label style="${labelStyle}" style="display:flex;align-items:center;gap:8px;">
+            <input id="pc-hourly-mode" type="checkbox" style="width:16px;height:16px;margin:0;" />
+            <span>Paid by the hour? (annual = hourly × hours/week × 52)</span>
+          </label>
+          <label style="${labelStyle}">Hourly rate
+            <input id="pc-hourly-rate" type="number" min="0" step="0.5" value="0" inputmode="decimal" style="${inputStyle}" disabled />
+            <span style="display:block;font-size:0.72rem;color:var(--muted);margin-top:3px;">When hourly mode is on, this overrides the annual salary above.</span>
           </label>
           <label style="${labelStyle}">Overtime hours / week (optional)
             <input id="pc-ot" type="number" min="0" max="168" step="1" value="0" inputmode="decimal" style="${inputStyle}" />
@@ -196,6 +208,18 @@ export function mount(container) {
           <label style="${labelStyle}" id="pc-state-rate-wrap">State effective rate (%)
             <input id="pc-state-rate" type="number" min="0" max="20" step="0.1" value="0" inputmode="decimal" style="${inputStyle}" />
             <span id="pc-state-hint" style="display:block;font-size:0.72rem;color:var(--muted);margin-top:3px;line-height:1.4;"></span>
+          </label>
+          <label style="${labelStyle}">Local / city tax rate (%)
+            <input id="pc-local-tax" type="number" min="0" max="5" step="0.1" value="0" inputmode="decimal" style="${inputStyle}" />
+            <span style="display:block;font-size:0.72rem;color:var(--muted);margin-top:3px;">For city income taxes such as NYC or Yonkers. Applied to gross pay on top of state tax.</span>
+          </label>
+          <label style="${labelStyle}">SUTA / state unemployment rate (%)
+            <input id="pc-suta-rate" type="number" min="0" max="20" step="0.1" value="2.7" inputmode="decimal" style="${inputStyle}" />
+            <span style="display:block;font-size:0.72rem;color:var(--muted);margin-top:3px;">Employer-paid state unemployment tax on the first $7,000 of wages (default 2.7%).</span>
+          </label>
+          <label style="${labelStyle}">Workers' comp rate (per $100)
+            <input id="pc-wc-rate" type="number" min="0" max="50" step="0.1" value="0" inputmode="decimal" style="${inputStyle}" />
+            <span style="display:block;font-size:0.72rem;color:var(--muted);margin-top:3px;">Employer-paid workers' compensation per $100 of gross wages.</span>
           </label>
           <label style="${labelStyle}">401(k) contribution / year
             <input id="pc-401k" type="number" min="0" step="100" value="0" inputmode="decimal" style="${inputStyle}" />
@@ -271,6 +295,48 @@ export function mount(container) {
         <button id="pc-reset" class="btn-ghost btn-sm" type="button">Reset</button>
       </div>
 
+      <details id="pc-compare-details" style="border:1px solid var(--border-outer);border-radius:12px;padding:10px 12px;min-width:0;background:var(--surface);margin-top:12px;">
+        <summary style="cursor:pointer;font-weight:700;font-size:0.88rem;">Compare with another scenario</summary>
+        <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));min-width:0;margin-top:8px;">
+          <label style="${labelStyle}">Scenario B — gross annual
+            <input id="pc-comp-gross" type="number" min="0" step="1000" value="80000" inputmode="decimal" style="${inputStyle}" />
+          </label>
+          <label style="${labelStyle}">Scenario B — bonus
+            <input id="pc-comp-bonus" type="number" min="0" step="1000" value="0" inputmode="decimal" style="${inputStyle}" />
+          </label>
+          <label style="${labelStyle}">Scenario B — frequency
+            <select id="pc-comp-freq" style="${inputStyle}">
+              ${FREQUENCIES.map((f) => `<option value="${f.id}">${f.label}</option>`).join('')}
+            </select>
+          </label>
+          <label style="${labelStyle}">Scenario B — state
+            <select id="pc-comp-state" style="${inputStyle}">
+              ${Object.entries(US_STATES).map(([code, s]) => `<option value="${code}">${s.name}</option>`).join('')}
+            </select>
+          </label>
+          <label style="${labelStyle}">Scenario B — filing
+            <select id="pc-comp-filing" style="${inputStyle}">
+              <option value="single">Single</option>
+              <option value="married">Married filing jointly</option>
+              <option value="head">Head of household</option>
+            </select>
+          </label>
+        </div>
+        <div style="overflow-x:auto;min-width:0;margin-top:8px;">
+          <table id="pc-comp-table" style="width:100%;border-collapse:collapse;font-size:0.85rem;min-width:420px;">
+            <thead>
+              <tr>
+                <th scope="col" style="text-align:left;padding:7px 8px;border-bottom:1px solid var(--border-outer);">Line</th>
+                <th scope="col" style="text-align:right;padding:7px 8px;border-bottom:1px solid var(--border-outer);">Scenario A</th>
+                <th scope="col" style="text-align:right;padding:7px 8px;border-bottom:1px solid var(--border-outer);">Scenario B</th>
+                <th scope="col" style="text-align:right;padding:7px 8px;border-bottom:1px solid var(--border-outer);">Difference</th>
+              </tr>
+            </thead>
+            <tbody id="pc-comp-body"></tbody>
+          </table>
+        </div>
+      </details>
+
       <details style="border:1px solid var(--border-outer);border-radius:12px;padding:10px 12px;min-width:0;background:var(--surface);">
         <summary style="cursor:pointer;font-weight:700;font-size:0.88rem;">How this estimate works</summary>
         <div id="pc-assumptions" style="font-size:0.8rem;color:var(--muted);line-height:1.6;margin-top:8px;"></div>
@@ -291,9 +357,20 @@ export function mount(container) {
   const bonusInput = q('#pc-bonus');
   const hoursInput = q('#pc-hours');
   const otInput = q('#pc-ot');
+  const hourlyMode = q('#pc-hourly-mode');
+  const hourlyRate = q('#pc-hourly-rate');
   const filingSelect = q('#pc-filing');
   const stateSelect = q('#pc-state');
   const stateRateInput = q('#pc-state-rate');
+  const localTaxInput = q('#pc-local-tax');
+  const ytdInput = q('#pc-ytd');
+  const sutInput = q('#pc-suta-rate');
+  const wcInput = q('#pc-wc-rate');
+  const compGrossInput = q('#pc-comp-gross');
+  const compBonusInput = q('#pc-comp-bonus');
+  const compFreqSelect = q('#pc-comp-freq');
+  const compStateSelect = q('#pc-comp-state');
+  const compFilingSelect = q('#pc-comp-filing');
   const kInput = q('#pc-401k');
   const pretaxInput = q('#pc-pretax');
   const posttaxInput = q('#pc-posttax');
@@ -361,21 +438,37 @@ export function mount(container) {
     }
   };
 
-  const calcUS = (gross, bonus) => {
-    const filing = filingSelect.value;
+  const calcUS = (gross, bonus, filingOverride, stateOverride) => {
+    const filing = filingOverride || filingSelect.value;
     const rule = US_BRACKETS[filing] || US_BRACKETS.single;
     const k = clamp0(Number(kInput.value));
     const health = clamp0(Number(pretaxInput.value));
     const post = clamp0(Number(posttaxInput.value));
-    const state = US_STATES[stateSelect.value] || US_STATES.TX;
+    const state = stateOverride ? US_STATES[stateOverride] : (US_STATES[stateSelect.value] || US_STATES.TX);
     const stateRate = clamp0(Number(stateRateInput.value)) / 100;
+    const localRate = clamp0(Number(localTaxInput.value)) / 100;
+    const ytd = clamp0(Number(ytdInput.value));
 
     const taxable = clamp0(gross + bonus - k - health - rule.deduction);
     const federal = bracketTax(taxable, rule.brackets);
     const ficaBase = clamp0(gross + bonus - health);
-    const social = Math.min(ficaBase, US_FICA.socialCap) * US_FICA.socialRate;
+
+    // --- Year-to-date cumulative tracking ---
+    // Social Security: 6.2% on wages up to the annual cap ($184,500 for 2026).
+    // Only the portion of this paycheck that still falls under the cap is taxed.
+    const capRemaining = Math.max(0, US_FICA.socialCap - Math.min(ytd, US_FICA.socialCap));
+    const social = Math.max(0, Math.min(ficaBase, capRemaining)) * US_FICA.socialRate;
+
+    // Medicare: 1.45% on all wages (no cap).
     const medicare = ficaBase * US_FICA.medicareRate;
-    const extraMedicare = Math.max(0, ficaBase - (US_EXTRA_MEDICARE[filing] || 200000)) * US_FICA.extraRate;
+
+    // Additional Medicare: 0.9% on cumulative wages above the filing threshold.
+    // Taxed incrementally: only the slice of this paycheck that crosses the threshold.
+    const threshold = US_EXTRA_MEDICARE[filing] || 200000;
+    const cumulativeBase = ytd + ficaBase;
+    const extraMedicare = Math.max(0, cumulativeBase - threshold) * US_FICA.extraRate
+      - Math.max(0, ytd - threshold) * US_FICA.extraRate;
+
     const fica = social + medicare + extraMedicare;
 
     let stateTax = 0;
@@ -394,31 +487,72 @@ export function mount(container) {
       stateLabel = `${state.name} (no wage income tax)`;
     }
 
-    const totalDeductions = k + health + stateTax + federal + fica + post;
+    // Local / city income tax (e.g. NYC, Yonkers) on gross pay.
+    const localTax = clamp0(gross + bonus) * localRate;
+
+    const totalDeductions = k + health + stateTax + federal + fica + localTax + post;
     const net = clamp0(gross + bonus - totalDeductions);
+
+    // --- Employer cost breakdown ---
+    // Employer matches FICA (Social Security + Medicare) but not Additional Medicare.
+    const employerSocial = social;
+    const employerMedicare = medicare;
+    // FUTA: 6.0% on first $7,000, effective 0.6% after credit ($42/yr max per employee).
+    const futaBaseRemaining = Math.max(0, 7000 - Math.min(ytd, 7000));
+    const futa = Math.max(0, Math.min(ficaBase, futaBaseRemaining)) * 0.006;
+    const sutRate = clamp0(Number(sutInput.value)) / 100;
+    const sutBaseRemaining = Math.max(0, 7000 - Math.min(ytd, 7000));
+    const suta = Math.max(0, Math.min(ficaBase, sutBaseRemaining)) * sutRate;
+    const wcRate = clamp0(Number(wcInput.value)); // per $100 of wages
+    const workersComp = (ficaBase / 100) * wcRate;
+    const employerTotal = employerSocial + employerMedicare + futa + suta + workersComp;
+
     const lines = [
       { label: 'Gross pay', amount: gross + bonus, kind: 'gross' },
       { label: '401(k) contribution', amount: k, kind: 'ded' },
       { label: 'Health & other pre-tax', amount: health, kind: 'ded' },
       { label: 'Federal income tax', amount: federal, kind: 'tax' },
-      { label: `Social Security (6.2%${ficaBase > US_FICA.socialCap ? ', capped' : ''})`, amount: social, kind: 'tax' },
-      { label: 'Medicare (1.45%)', amount: medicare + extraMedicare, kind: 'tax' },
+      { label: `Social Security (6.2%${ficaBase > US_FICA.socialCap || ytd >= US_FICA.socialCap ? ', capped' : ''})`, amount: social, kind: 'tax' },
+      { label: 'Medicare (1.45%)', amount: medicare, kind: 'tax' },
+      { label: 'Additional Medicare (0.9%)', amount: extraMedicare, kind: 'tax' },
       { label: `State tax — ${stateLabel}`, amount: stateTax, kind: 'tax' },
+      { label: `Local / city tax (${pct(localRate * 100)})`, amount: localTax, kind: 'tax' },
       { label: 'Post-tax deductions', amount: post, kind: 'ded' }
     ];
 
     return {
       gross: gross + bonus,
       net,
-      totalTax: federal + fica + stateTax,
+      totalTax: federal + fica + stateTax + localTax,
       totalDeductions,
-      effective: (gross + bonus) > 0 ? ((federal + fica + stateTax) / (gross + bonus)) * 100 : 0,
+      effective: (gross + bonus) > 0 ? ((federal + fica + stateTax + localTax) / (gross + bonus)) * 100 : 0,
       marginal: marginalRate(taxable, rule.brackets) * 100,
       lines,
+      employer: {
+        social: employerSocial,
+        medicare: employerMedicare,
+        futa,
+        suta,
+        workersComp,
+        total: employerTotal
+      },
       note: state.type === 'custom' && stateRate === 0
         ? `State tax for ${state.name} is not included — enter an effective rate above if you want it in the estimate.`
         : ''
     };
+  };
+
+  const calcCompare = () => {
+    const cg = clamp0(Number(compGrossInput.value));
+    const cb = clamp0(Number(compBonusInput.value));
+    const country = countrySelect.value;
+    let result;
+    if (country === 'US') result = calcUS(cg, cb, compFilingSelect.value, compStateSelect.value);
+    else if (country === 'UK') result = calcUK(cg, cb);
+    else if (country === 'AU') result = calcAU(cg, cb);
+    else result = calcIN(cg, cb);
+    const freq = FREQUENCIES.find((f) => f.id === compFreqSelect.value) || FREQUENCIES[1];
+    return { result, freq, per: freq.periods };
   };
 
   const calcUK = (gross, bonus) => {
@@ -533,7 +667,9 @@ export function mount(container) {
     const country = countrySelect.value;
     const per = periods();
     const freq = FREQUENCIES.find((f) => f.id === freqSelect.value) || FREQUENCIES[1];
-    const grossAnnual = clamp0(Number(grossInput.value));
+    const grossAnnual = clamp0(hourlyMode.checked
+      ? clamp0(Number(hourlyRate.value)) * clamp0(Number(hoursInput.value)) * 52
+      : Number(grossInput.value));
     let bonus = clamp0(Number(bonusInput.value));
 
     const hours = clamp0(Number(hoursInput.value));
@@ -602,6 +738,62 @@ export function mount(container) {
     netRow.append(netLabel, netAnnual, netPeriod, netShare);
     body.appendChild(netRow);
 
+    // --- Employer cost breakdown (US only) ---
+    if (country === 'US' && result.employer) {
+      const emp = result.employer;
+      const empSection = document.createElement('tr');
+      empSection.style.cssText = 'border-top:2px solid var(--border-outer);';
+      const empLabel = document.createElement('td');
+      empLabel.colSpan = 4;
+      empLabel.textContent = 'Employer cost breakdown (what the employer pays on top of gross pay)';
+      empLabel.style.cssText = 'padding:8px;border-top:2px solid var(--border-outer);font-weight:800;';
+      empSection.appendChild(empLabel);
+      body.appendChild(empSection);
+
+      const empRows = [
+        { label: 'Employer Social Security match (6.2%)', amount: emp.social },
+        { label: 'Employer Medicare match (1.45%)', amount: emp.medicare },
+        { label: 'FUTA (0.6% effective, first $7,000)', amount: emp.futa },
+        { label: `SUTA (${pct(sutRate * 100)}, first $7,000)`, amount: emp.suta },
+        { label: `Workers' comp (per $100 wages)`, amount: emp.workersComp },
+        { label: 'Total employer payroll cost', amount: emp.total }
+      ];
+      empRows.forEach((row) => {
+        const tr = document.createElement('tr');
+        const label = document.createElement('td');
+        label.textContent = row.label;
+        label.style.cssText = 'padding:6px 8px;border-bottom:1px solid var(--border-outer);font-size:0.9rem;';
+        const annual = document.createElement('td');
+        annual.textContent = money(Math.abs(row.amount), country);
+        annual.style.cssText = 'padding:6px 8px;border-bottom:1px solid var(--border-outer);text-align:right;white-space:nowrap;font-size:0.9rem;';
+        const period = document.createElement('td');
+        period.textContent = money(Math.abs(row.amount) / per, country);
+        period.style.cssText = 'padding:6px 8px;border-bottom:1px solid var(--border-outer);text-align:right;white-space:nowrap;font-size:0.9rem;';
+        const share = document.createElement('td');
+        share.textContent = gross ? `${Math.abs((row.amount / gross) * 100).toFixed(1)}%` : '—';
+        share.style.cssText = 'padding:6px 8px;border-bottom:1px solid var(--border-outer);text-align:right;white-space:nowrap;font-size:0.9rem;';
+        tr.append(label, annual, period, share);
+        body.appendChild(tr);
+      });
+
+      const totalRow = document.createElement('tr');
+      totalRow.style.fontWeight = '800';
+      const tLabel = document.createElement('td');
+      tLabel.textContent = 'Total cost to employer';
+      tLabel.style.cssText = 'padding:8px;border-top:2px solid var(--border-outer);';
+      const tAnnual = document.createElement('td');
+      tAnnual.textContent = money(result.gross + emp.total, country);
+      tAnnual.style.cssText = 'padding:8px;border-top:2px solid var(--border-outer);text-align:right;white-space:nowrap;';
+      const tPeriod = document.createElement('td');
+      tPeriod.textContent = money((result.gross + emp.total) / per, country);
+      tPeriod.style.cssText = 'padding:8px;border-top:2px solid var(--border-outer);text-align:right;white-space:nowrap;';
+      const tShare = document.createElement('td');
+      tShare.textContent = gross ? `${(((result.gross + emp.total) / gross) * 100).toFixed(1)}%` : '—';
+      tShare.style.cssText = 'padding:8px;border-top:2px solid var(--border-outer);text-align:right;white-space:nowrap;';
+      totalRow.append(tLabel, tAnnual, tPeriod, tShare);
+      body.appendChild(totalRow);
+    }
+
     lastSummary = [
       `Take-home pay (${COUNTRIES[country].name})`,
       `Gross: ${money(result.gross, country)} per year`,
@@ -613,12 +805,55 @@ export function mount(container) {
     msg.textContent = result.note || `Estimated with ${per === 1 ? 'annual' : freq.label.toLowerCase()} pay. Figures are an estimate, not tax advice.`;
     msg.style.color = result.note ? '#f59e0b' : 'var(--muted)';
 
+    renderCompare(result, per, country, freq);
+
     q('#pc-assumptions').innerHTML = assumptions(country);
+  };
+
+  const renderCompare = (mainResult, mainPer, country, mainFreq) => {
+    const body = q('#pc-comp-body');
+    body.innerHTML = '';
+    const details = q('#pc-compare-details');
+    if (!details.open) return;
+    const comp = calcCompare();
+    const a = mainResult;
+    const b = comp.result;
+    const aPeriod = a.net / mainPer;
+    const bPeriod = b.net / comp.per;
+    const moneyA = (v) => money(v, country);
+    const rows = [
+      { label: 'Gross pay (per year)', av: a.gross, bv: b.gross },
+      { label: 'Take-home pay (per year)', av: a.net, bv: b.net },
+      { label: `Take-home (${mainFreq.label})`, av: aPeriod, bv: bPeriod },
+      { label: 'Total tax & deductions', av: a.totalTax, bv: b.totalTax },
+      { label: 'Effective tax rate', av: a.effective, bv: b.effective, pct: true }
+    ];
+    rows.forEach((row) => {
+      const tr = document.createElement('tr');
+      const label = document.createElement('td');
+      label.textContent = row.label;
+      label.style.cssText = 'padding:6px 8px;border-bottom:1px solid var(--border-outer);font-size:0.85rem;';
+      const cell = (v, isPct) => {
+        const td = document.createElement('td');
+        td.textContent = isPct ? pct(v) : moneyA(Math.abs(v));
+        td.style.cssText = 'padding:6px 8px;border-bottom:1px solid var(--border-outer);text-align:right;white-space:nowrap;font-size:0.85rem;';
+        return td;
+      };
+      const diff = row.pct ? (b.av - a.av) : (b.av - a.av);
+      const diffLabel = row.pct ? `${(diff).toFixed(1)} pp` : moneyA(Math.abs(diff)) + (diff >= 0 ? ' more' : ' less');
+      tr.append(label, cell(row.av, row.pct), cell(row.bv, row.pct), (() => {
+        const td = document.createElement('td');
+        td.textContent = diffLabel;
+        td.style.cssText = 'padding:6px 8px;border-bottom:1px solid var(--border-outer);text-align:right;white-space:nowrap;font-size:0.85rem;color:' + (diff >= 0 ? '#10b981' : '#ef4444') + ';';
+        return td;
+      })());
+      body.appendChild(tr);
+    });
   };
 
   const assumptions = (country) => {
     const text = {
-      US: 'Federal income tax uses the 2026 IRS brackets and standard deduction ($16,100 single, $32,200 joint, $24,150 head of household). FICA is 6.2% Social Security up to $184,500 and 1.45% Medicare, plus 0.9% additional Medicare above $200,000 single / $250,000 joint. 401(k) contributions reduce income tax but not FICA; health premiums reduce both. California and New York use their published graduated brackets; other graduated states use the effective rate you enter. Local taxes, credits and itemized deductions are not included.',
+      US: 'Federal income tax uses the 2026 IRS brackets and standard deduction ($16,100 single, $32,200 joint, $24,150 head of household). FICA is 6.2% Social Security up to $184,500 and 1.45% Medicare, plus 0.9% additional Medicare above $200,000 single / $250,000 joint. Enter year-to-date earnings to correctly phase out the Social Security cap and additional Medicare threshold. Local/city tax (e.g. NYC, Yonkers) is applied on top of state tax. The employer cost breakdown shows employer FICA match, FUTA, SUTA and workers\' compensation on top of gross pay. 401(k) contributions reduce income tax but not FICA; health premiums reduce both. California and New York use their published graduated brackets; other graduated states use the effective rate you enter. Local taxes, credits and itemized deductions are not included.',
       UK: 'Uses 2025/26 PAYE bands for England, Wales and Northern Ireland (Scotland has different bands). Personal allowance is £12,570, tapering above £100,000. Employee National Insurance is 8% between £12,570 and £50,270 and 2% above. Student loan repayments, Scottish taxes and local taxes are not included.',
       AU: 'Uses 2025/26 ATO resident tax brackets, the low income tax offset and the 2% Medicare levy. The Medicare levy surcharge, HELP/HECS repayments, superannuation and offsets other than LITO are not included.',
       IN: 'Uses the FY 2025-26 new tax regime for salaried employees: ₹75,000 standard deduction, Section 87A rebate up to ₹12,00,000 taxable income, 4% health and education cess, and an estimated ₹2,400 professional tax. EPF, gratuity, allowances and the old regime are not included.'
@@ -669,9 +904,22 @@ Effective tax rate: ${pct(result.effective)}</pre><p>Calculated locally in the b
     countrySelect.value = 'US';
     freqSelect.value = 'monthly';
     grossInput.value = '100000';
+    grossInput.disabled = false;
     bonusInput.value = '0';
     hoursInput.value = '40';
     otInput.value = '0';
+    hourlyMode.checked = false;
+    hourlyRate.disabled = true;
+    hourlyRate.value = '0';
+    localTaxInput.value = '0';
+    ytdInput.value = '0';
+    sutInput.value = '2.7';
+    wcInput.value = '0';
+    compGrossInput.value = '80000';
+    compBonusInput.value = '0';
+    compFreqSelect.value = 'monthly';
+    compStateSelect.value = 'TX';
+    compFilingSelect.value = 'single';
     filingSelect.value = 'single';
     stateSelect.value = 'TX';
     stateRateInput.value = '0';
@@ -684,8 +932,19 @@ Effective tax rate: ${pct(result.effective)}</pre><p>Calculated locally in the b
   countrySelect.addEventListener('change', setCountryFields);
   freqSelect.addEventListener('change', calc);
   stateSelect.addEventListener('change', () => { updateStateField(); calc(); });
-  [grossInput, bonusInput, hoursInput, otInput, stateRateInput, kInput, pretaxInput, posttaxInput].forEach((el) => {
+  [grossInput, bonusInput, hoursInput, otInput, stateRateInput, localTaxInput, ytdInput, kInput, pretaxInput, posttaxInput, hourlyRate, compGrossInput, compBonusInput].forEach((el) => {
     el.addEventListener('input', calc);
+  });
+  [compFreqSelect, compStateSelect, compFilingSelect].forEach((el) => {
+    el.addEventListener('change', calc);
+  });
+  hourlyMode.addEventListener('change', () => {
+    const on = hourlyMode.checked;
+    hourlyRate.disabled = !on;
+    grossInput.disabled = on;
+    if (on) grossInput.value = '';
+    else { hourlyRate.value = '0'; grossInput.disabled = false; }
+    calc();
   });
   filingSelect.addEventListener('change', calc);
   q('#pc-copy').addEventListener('click', (event) => copySummary(event.currentTarget));

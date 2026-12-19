@@ -159,6 +159,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/paycheck-calculator",
+      "url": "https://toolsmaya.com/blog/paycheck-calculator",
+      "title": "Paycheck & Take-Home Pay Calculator Guide | Tools Maya",
+      "summary": "Guide: Estimate take-home pay in the US, UK, Australia and India. See federal, state and payroll taxes, 401(k), FICA and net pay per paycheck — free.",
+      "image": "https://toolsmaya.com/assets/og/tool-paycheck-calculator.png",
+      "date_published": "2026-12-19T09:00:00Z",
+      "date_modified": "2026-12-19T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/photography-exposure-calculator",
       "url": "https://toolsmaya.com/blog/photography-exposure-calculator",
       "title": "Photography Exposure Value Calculator Guide | Tools Maya",
@@ -6792,24 +6810,6 @@
       "date_modified": "2026-12-05T09:00:00Z",
       "tags": [
         "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/paycheck-calculator",
-      "url": "https://toolsmaya.com/blog/paycheck-calculator",
-      "title": "Paycheck & Take-Home Pay Calculator Guide | Tools Maya",
-      "summary": "Guide: Estimate take-home pay in the US, UK, Australia and India. See federal, state and payroll taxes, 401(k), FICA and net pay per paycheck — free.",
-      "image": "https://toolsmaya.com/assets/og/tool-paycheck-calculator.png",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
       ],
       "authors": [
         {
