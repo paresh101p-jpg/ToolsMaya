@@ -2626,6 +2626,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/prorated-rent-calculator</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
@@ -2659,6 +2666,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/prorated-rent-calculator</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/ai-prompt-optimizer-token-calculator</loc>
@@ -7037,6 +7051,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/es/tools/prorated-rent-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/es/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -8898,6 +8917,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/pay-raise-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -10767,6 +10791,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/hi/tools/prorated-rent-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/hi/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -12628,6 +12657,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/pay-raise-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -14497,6 +14531,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/de/tools/prorated-rent-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/de/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -16358,6 +16397,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/pay-raise-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -18227,6 +18271,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ja/tools/prorated-rent-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ja/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -20088,6 +20137,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/pay-raise-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -21957,6 +22011,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/id/tools/prorated-rent-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/id/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -23818,6 +23877,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/pay-raise-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -25687,6 +25751,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ru/tools/prorated-rent-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ru/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -27548,6 +27617,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/pay-raise-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -29417,6 +29491,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/vi/tools/prorated-rent-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/vi/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -31278,6 +31357,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/pay-raise-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -33147,6 +33231,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/pl/tools/prorated-rent-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/pl/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -35008,6 +35097,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/pay-raise-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -36877,6 +36971,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/sv/tools/prorated-rent-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/sv/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -38738,6 +38837,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/pay-raise-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -40607,6 +40711,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/no/tools/prorated-rent-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/no/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -42468,6 +42577,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/pay-raise-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -44337,6 +44451,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/he/tools/prorated-rent-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/he/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -46198,6 +46317,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/pay-raise-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -48067,6 +48191,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/el/tools/prorated-rent-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/el/about.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -49928,6 +50057,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/pay-raise-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>

@@ -9484,6 +9484,34 @@ export const TOOL_CONTENT = {
       { q: "Does it work on a phone?", a: "Yes. The calculator and breakdown table are mobile-friendly." }
     ]
   },
+  "prorated-rent-calculator": {
+    tagline: "Calculate prorated rent for a move-in or move-out — by actual days, 30-day, or yearly method.",
+    intro: "When you move in or out mid-month, you usually shouldn't pay a full month's rent. Prorated rent charges you only for the days you actually occupy the place. The tricky part is that landlords use different methods: actual days in the month, a 30-day banker month, or a yearly average.\n\nThis calculator handles all three. Enter monthly rent, the billing month, and your move-in or move-out date to see the daily rate, days charged, and the exact prorated amount. You can also include utilities and calculate a second partial month. Everything runs in your browser — no lease details are uploaded. Always confirm the method in your lease or with your landlord.",
+    features: [
+      "Three proration methods: actual days in month, 30-day month, and yearly (monthly × 12 ÷ 365)",
+      "Move-in and move-out date support with inclusive day counting",
+      "Optional monthly utilities/parking proration",
+      "Second partial month for move-in and move-out in different months",
+      "Shows daily rate, charge period, days charged, and total with copy/CSV export",
+      "14 currencies, 100% client-side, no sign-up, no upload"
+    ],
+    steps: [
+      "Enter your monthly rent and optional utilities/parking amount.",
+      "Choose a proration method and the billing month.",
+      "Set the move-in date, move-out date, or both (dates inside the billing month are used).",
+      "Optionally add a second partial month if move-in and move-out fall in different months.",
+      "Press Calculate prorated rent, then copy the report or download CSV."
+    ],
+    faqs: [
+      { q: "How is prorated rent calculated?", a: "A common method is (monthly rent ÷ days in the month) × days you occupy. Some leases use a 30-day month or a yearly average (monthly rent × 12 ÷ 365). This tool supports all three." },
+      { q: "Which proration method should I use?", a: "Use the method written in your lease. If it isn't specified, the actual-days-in-month method is the most common and usually the fairest." },
+      { q: "Are the move-in and move-out days counted?", a: "Yes. This calculator counts the start and end date as occupied (inclusive). If your lease treats the move-out day differently, adjust the date by one day." },
+      { q: "Can I prorate utilities too?", a: "Yes. Add a monthly utilities/parking amount and it will be prorated using the same method and day count." },
+      { q: "What if my move-in and move-out are in different months?", a: "Calculate the first month, then set the Second partial month field to the other month. The tool shows both partial months and a combined total." },
+      { q: "Is this legal advice?", a: "No. It's a math estimate. Local laws and lease terms control how rent is prorated, so confirm with your landlord or property manager." },
+      { q: "Does it work on a phone?", a: "Yes. The form and results are mobile-friendly." }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

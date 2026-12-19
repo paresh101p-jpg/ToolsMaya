@@ -7972,6 +7972,28 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 364,
+      "slug": "prorated-rent-calculator",
+      "name": "Prorated Rent Calculator",
+      "category": "Real Estate & Property",
+      "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 10.5 12 3l9 7.5'/><path d='M5 9.5V21h14V9.5'/><path d='M9 21v-6h6v6'/></svg>",
+      "description": "Calculate prorated rent for a move-in or move-out by actual days, 30-day, or yearly method, with utilities and second-month support.",
+      "features": [
+        "Prorate by actual days in month, 30-day month, or yearly (x12/365) method",
+        "Move-in and move-out date support with inclusive day count",
+        "Optional utilities/parking proration and second partial month",
+        "Shows daily rate, charge period, days charged and total",
+        "Copy report or download CSV",
+        "14 currencies, 100% client-side, no sign-up, no upload"
+      ],
+      "searchVolume": "~18K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }

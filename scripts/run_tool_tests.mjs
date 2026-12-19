@@ -44,6 +44,29 @@ async function ensureJSDOM() {
 /* ------------------------------------------------------------------ */
 
 const TARGETED = {
+  'prorated-rent-calculator': async ({ document, container }) => {
+    const q = (s) => container.querySelector(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+    if (!q('#prr-calc') || !q('#prr-results')) return { ok: true, message: 'skipped: prorated rent UI missing' };
+    // 1500 rent, move in 2026-12-10 in Dec (31 days) => days charged 22 (10..31 inclusive)
+    // daily = 1500/31 = 48.387... prorated = 1064.516 => 1,064.52
+    q('#prr-rent').value = '1500';
+    q('#prr-month').value = '2026-12';
+    q('#prr-move-in').value = '2026-12-10';
+    q('#prr-move-out').value = '';
+    q('#prr-method').value = 'actual';
+    q('#prr-second-month').value = '';
+    q('#prr-calc').click();
+    let out = text('#prr-results');
+    if (!out.includes('1,064.52')) return { ok: false, message: 'actual-days prorated should be 1,064.52', actual: out.slice(0,320) };
+    if (!out.includes('22')) return { ok: false, message: 'days charged should include 22', actual: out.slice(0,320) };
+    // 30-day method: 1500/30*22 = 1100.00
+    q('#prr-method').value = '30day';
+    q('#prr-calc').click();
+    out = text('#prr-results');
+    if (!out.includes('1,100.00')) return { ok: false, message: '30-day prorated should be 1,100.00', actual: out.slice(0,320) };
+    return { ok: true };
+  },
   'pay-raise-calculator': async ({ document, container }) => {
     const q = (s) => container.querySelector(s);
     const text = (s) => (container.querySelector(s)?.textContent || '').trim();
