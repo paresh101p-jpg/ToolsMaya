@@ -7,6 +7,42 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "meditation-binaural-timer": {
+    tagline: "Meditate with real-time binaural beats (Theta, Alpha, Delta, 432Hz, 528Hz), interval bells, and a clean session timer—100% free.",
+    intro: "You shouldn't have to pay $70 a year just to sit quietly for ten minutes with a gentle bell and calming background frequencies. Most meditation apps lock basic timers, interval chimes, and binaural beats behind monthly paywalls. I built this timer so you can open a browser tab, put on your headphones, and start a focused session in seconds.\n\nEverything is synthesized live in your browser using the Web Audio API—no heavy MP3 downloads, no buffering, and no tracking. Choose Theta (6 Hz) for deep meditation, Alpha (10 Hz) for calm focus, Delta (2 Hz) for sleep, or 432 Hz / 528 Hz tones, set your interval bell, and track your completed minutes locally.",
+    features: [
+      "Real-time Web Audio API binaural beats: Theta (6 Hz), Alpha (10 Hz), Delta (2 Hz), 432 Hz, 528 Hz, or Silent Bell-Only mode.",
+      "Synthesized singing-bowl chime for session start, custom interval reminders, and completion.",
+      "Live 0% to 100% session progress bar with pause, resume, and reset controls.",
+      "Local session and total-minutes counter stored privately in your browser.",
+      "100% client-side—works offline with zero ads, zero accounts, and zero subscriptions."
+    ],
+    steps: [
+      "Select your preferred soundscape (Theta, Alpha, Delta, 432 Hz, 528 Hz, or Silent).",
+      "Set your session duration in minutes and optional interval bell (or 0 to disable).",
+      "Adjust the volume slider to a comfortable level (headphones recommended for binaural beats).",
+      "Click 'Start Session' to hear the opening bell and begin your countdown.",
+      "When the timer reaches 100%, the closing bell sounds and your session is logged locally."
+    ],
+    faqs: [
+      {
+        q: "Do I need headphones for binaural beats?",
+        a: "Yes, for Theta (6 Hz), Alpha (10 Hz), and Delta (2 Hz) modes, stereo headphones are recommended because each ear receives a slightly different frequency to create the binaural beat."
+      },
+      {
+        q: "Does this work offline without downloading audio files?",
+        a: "Yes. All tones and bells are generated mathematically in real time by your browser's Web Audio API, so there are no large audio files to stream."
+      },
+      {
+        q: "Is my meditation history private?",
+        a: "Yes. Your completed sessions and total minutes are saved only in your browser's localStorage and never sent anywhere."
+      },
+      {
+        q: "Can I use it as a silent meditation timer?",
+        a: "Yes. Select 'Silent Timer (Bell Only)' from the dropdown to hear only the start, interval, and end bells."
+      }
+    ]
+  },
   "body-recomposition-tdee-calculator": {
     tagline: "Calculate your BMR, TDEE, and exact Cut, Recomposition, or Lean Bulk macros using Mifflin-St Jeor or Katch-McArdle—100% free.",
     intro: "Trying to lose fat while keeping hard-earned muscle—or lean bulking without adding unwanted fluff—starts with getting your maintenance calories right. Most coaching apps charge $12/month just to run basic BMR and TDEE math. I built this calculator so you can get science-backed calorie and macro targets in seconds without any subscription or account.\n\nIf you know your body fat percentage, enter it and the tool automatically switches from Mifflin-St Jeor to the Katch-McArdle Lean Body Mass formula for tighter accuracy. Toggle between Metric (kg/cm) and Imperial (lb/in), pick your goal (Fat Loss, Body Recomposition, or Lean Bulk), and copy your daily protein, carb, and fat targets with one click.",

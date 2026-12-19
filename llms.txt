@@ -386,6 +386,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Recipe Nutrition & FDA Label Calculator](https://toolsmaya.com/?tool=recipe-nutrition-label-calculator): Calculate recipe calories, macros, cost per serving, and generate downloadable FDA-style Nutrition Facts labels 100% privately in your browser.
 - [Meal Prep Macro & Grocery Budget Planner](https://toolsmaya.com/?tool=meal-prep-macro-budget-planner): Plan a 7-day meal prep, track daily calories and macros against your targets, auto-generate a grocery list, and stay under your weekly budget.
 - [Body Recomposition & Adaptive TDEE Calculator](https://toolsmaya.com/?tool=body-recomposition-tdee-calculator): Calculate BMR, TDEE, and custom Cut, Recomposition, or Lean Bulk macros using Mifflin-St Jeor or Katch-McArdle formulas 100% privately.
+- [Guided Meditation & Binaural Soundscape Timer](https://toolsmaya.com/?tool=meditation-binaural-timer): Meditate with real-time Web Audio binaural beats (Theta, Alpha, Delta, 432Hz, 528Hz), interval bells, live % progress, and local session tracking.
 
 ## Guides
 
@@ -396,6 +397,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Early Payment Discount Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/early-payment-discount-calculator): Guide: Calculate early-payment discount savings, discount deadline, net due date and the annualized cost of missing terms like 2/10 Net 30. Free, private.
 - [Freelance Quote & Proposal Builder Guide | Tools Maya](https://toolsmaya.com/blog/freelance-quote-proposal-builder): Guide: Build a clean freelance quote or project proposal with line items, discount, tax, deposit and a print-ready PDF — 100% client-side. Free, private.
 - [Gravel, Sand & Stone Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/gravel-calculator): Guide: Estimate gravel, sand, or crushed stone volume, weight, bags, and cost from area and depth with material density presets. Free, private and instant.
+- [Guided Meditation & Binaural Soundscape Timer Guide | Tools](https://toolsmaya.com/blog/meditation-binaural-timer): Guide: Meditate with real-time Web Audio binaural beats (Theta, Alpha, Delta, 432Hz, 528Hz), interval bells, live % progress, and local session tracking.
 - [Hotel Points vs Cash Redemption Value Calculator Guide](https://toolsmaya.com/blog/hotel-points-redemption-value-calculator): Guide: Compare booking a hotel stay with cash vs loyalty points. Get cents-per-point (CPP) value, cost-per-night, and a points-or-cash recommendation across.
 - [Hotel Revenue & OTA Commission Calculator Guide | Tools Maya](https://toolsmaya.com/blog/hotel-revenue-calculator): Guide: Estimate hotel room revenue, RevPAR and net earnings after OTA commissions (Booking.com, Expedia, Airbnb). Compare direct booking vs OTA payout per.
 - [Meal Prep Macro & Grocery Budget Planner Guide | Tools Maya](https://toolsmaya.com/blog/meal-prep-macro-budget-planner): Guide: Plan a 7-day meal prep, track daily calories and macros against your targets, auto-generate a grocery list, and stay under your weekly budget.

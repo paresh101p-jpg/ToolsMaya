@@ -8316,6 +8316,27 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 377,
+      "slug": "meditation-binaural-timer",
+      "name": "Guided Meditation & Binaural Soundscape Timer",
+      "category": "Yoga & Meditation",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 3\"/></svg>",
+      "description": "Meditate with real-time Web Audio binaural beats (Theta, Alpha, Delta, 432Hz, 528Hz), interval bells, live % progress, and local session tracking.",
+      "features": [
+        "Real-time Web Audio API binaural beats (Theta 6Hz, Alpha 10Hz, Delta 2Hz, 432Hz, 528Hz)",
+        "Synthesized Tibetan singing bowl start, interval, and completion bells",
+        "Live 0% to 100% session progress bar and countdown timer",
+        "Local session & total minutes tracker saved in your browser",
+        "100% client-side — no sign-up, no subscription, works offline"
+      ],
+      "searchVolume": "24K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }
