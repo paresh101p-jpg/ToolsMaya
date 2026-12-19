@@ -7950,6 +7950,28 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 363,
+      "slug": "pay-raise-calculator",
+      "name": "Pay Raise & Salary Increase Calculator",
+      "category": "HR & Payroll",
+      "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2v20'/><path d='M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'/><path d='M16 16l2 2 4-4'/></svg>",
+      "description": "Calculate your new pay after a raise by percent, flat amount, or new salary, with a full hourly-to-yearly breakdown.",
+      "features": [
+        "Raise by percent, flat amount, or target new salary",
+        "Hourly, daily, weekly, monthly and yearly pay breakdown",
+        "Shows increase amount and percent change",
+        "Optional rough after-tax difference estimate",
+        "Copy report or download CSV",
+        "14 currencies, 100% client-side, no sign-up, no upload"
+      ],
+      "searchVolume": "~25K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }

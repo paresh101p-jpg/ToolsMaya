@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "lastIndex": 26,
-  "lastCategory": "Invoice & Billing",
-  "totalRuns": 110,
+  "lastIndex": 27,
+  "lastCategory": "HR & Payroll",
+  "totalRuns": 111,
   "nextIndex": null,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
@@ -193,10 +193,10 @@
     },
     "HR & Payroll": {
       "index": 27,
-      "toolsAdded": 1,
-      "lastPicked": "2026-12-12",
-      "lastResult": "added",
-      "lastSlug": "gratuity-leave-encashment-calculator"
+      "toolsAdded": 2,
+      "lastPicked": "2026-12-19",
+      "lastResult": "built",
+      "lastSlug": "pay-raise-calculator"
     },
     "Real Estate & Property": {
       "index": 28,

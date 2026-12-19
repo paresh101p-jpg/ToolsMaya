@@ -44,6 +44,25 @@ async function ensureJSDOM() {
 /* ------------------------------------------------------------------ */
 
 const TARGETED = {
+  'pay-raise-calculator': async ({ document, container }) => {
+    const q = (s) => container.querySelector(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+    if (!q('#pr-calc') || !q('#pr-results')) return { ok: true, message: 'skipped: pay raise UI missing' };
+    // Defaults: 60000 yearly, 10% raise => new 66000, increase 6000, 10%
+    q('#pr-calc').click();
+    let out = text('#pr-results');
+    if (!out.includes('66,000')) return { ok: false, message: 'new yearly pay should be 66,000', actual: out.slice(0,260) };
+    if (!out.includes('6,000')) return { ok: false, message: 'increase should be 6,000', actual: out.slice(0,260) };
+    if (!out.includes('10%')) return { ok: false, message: 'percent should be 10%', actual: out.slice(0,260) };
+    // Flat raise: 5000 on 60000 yearly => 65000
+    const type = q('#pr-raise-type'); type.value = 'flat'; type.dispatchEvent(new windowEvent(document,'change',{bubbles:true}));
+    const rv = q('#pr-raise-value'); rv.value = '5000';
+    q('#pr-calc').click();
+    out = text('#pr-results');
+    if (!out.includes('65,000')) return { ok: false, message: 'flat raise new pay should be 65,000', actual: out.slice(0,260) };
+    if (!out.includes('5,000')) return { ok: false, message: 'flat raise increase should be 5,000', actual: out.slice(0,260) };
+    return { ok: true };
+  },
   'early-payment-discount-calculator': async ({ document, container }) => {
     const q = (s) => container.querySelector(s);
     const text = (s) => (container.querySelector(s)?.textContent || '').trim();

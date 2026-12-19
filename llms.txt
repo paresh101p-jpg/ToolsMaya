@@ -371,6 +371,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Freelance Quote & Proposal Builder](https://toolsmaya.com/?tool=freelance-quote-proposal-builder): Build a clean freelance quote or project proposal with line items, discount, tax, deposit and a print-ready PDF — 100% client-side.
 - [Cash Conversion Cycle (CCC) Calculator](https://toolsmaya.com/?tool=cash-conversion-cycle-calculator): Calculate your cash conversion cycle from DSO, DIO and DPO to see how many days cash is tied up in operations — 100% client-side.
 - [Early Payment Discount Calculator (2/10 Net 30)](https://toolsmaya.com/?tool=early-payment-discount-calculator): Calculate early-payment discount savings, discount deadline, net due date and the annualized cost of missing terms like 2/10 Net 30.
+- [Pay Raise & Salary Increase Calculator](https://toolsmaya.com/?tool=pay-raise-calculator): Calculate your new pay after a raise by percent, flat amount, or new salary, with a full hourly-to-yearly breakdown.
 
 ## Guides
 
@@ -378,6 +379,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Cash Conversion Cycle Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/cash-conversion-cycle-calculator): Guide: Calculate your cash conversion cycle from DSO, DIO and DPO to see how many days cash is tied up in operations — 100% client-side. Free, private.
 - [Early Payment Discount Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/early-payment-discount-calculator): Guide: Calculate early-payment discount savings, discount deadline, net due date and the annualized cost of missing terms like 2/10 Net 30. Free, private.
 - [Freelance Quote & Proposal Builder Guide | Tools Maya](https://toolsmaya.com/blog/freelance-quote-proposal-builder): Guide: Build a clean freelance quote or project proposal with line items, discount, tax, deposit and a print-ready PDF — 100% client-side. Free, private.
+- [Pay Raise & Salary Increase Calculator Guide | Tools Maya](https://toolsmaya.com/blog/pay-raise-calculator): Guide: Calculate your new pay after a raise by percent, flat amount, or new salary, with a full hourly-to-yearly breakdown. Free, private and instant.
 - [AI Prompt Optimizer & Token Cost Calculator Guide | Tools](https://toolsmaya.com/blog/ai-prompt-optimizer-token-calculator): Guide: Structure AI prompts with Role, Context, and Constraints, count tokens, and estimate API costs across Gemini, GPT-4o, and Claude. Free, private.
 - [Amazon Listing Image Checker: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/amazon-listing-image-checker): Guide: Check Amazon main-image rules locally — square size, white background, subject fill, borders and watermarks — without uploading a single photo.
 - [Color Palette & WCAG Contrast Checker Guide | Tools Maya](https://toolsmaya.com/blog/color-palette-wcag-contrast-checker): Guide: Generate harmonious color palettes, check WCAG AA/AAA contrast ratios, and export CSS variables or PNGs locally. Free, private and instant.

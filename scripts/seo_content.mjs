@@ -9456,6 +9456,34 @@ export const TOOL_CONTENT = {
       { q: "Does it work on a phone?", a: "Yes. The form and results are mobile-friendly." }
     ]
   },
+  "pay-raise-calculator": {
+    tagline: "Calculate your new salary after a raise — with percent, flat amount, and full pay-period breakdown.",
+    intro: "A raise sounds simple until you try to compare it across pay periods. A 10% increase means one number yearly, a different number monthly, and another hourly. This calculator shows the full picture so you can understand what a raise actually changes in your pay.\n\nEnter your current pay, choose a percent increase, flat amount, or a new salary, and see the updated pay across hourly, daily, weekly, monthly, and yearly periods. You can also add a rough tax rate to estimate take-home difference. Everything runs in your browser and no salary data is uploaded. Tax estimates are rough and vary by country and deductions.",
+    features: [
+      "Calculate raises by percent, flat amount, or a target new salary",
+      "Full breakdown across hourly, daily, weekly, bi-weekly, monthly, and yearly pay",
+      "Shows increase amount and percent change instantly",
+      "Optional rough after-tax difference estimate using your tax rate",
+      "Copy report or download CSV for negotiations or records",
+      "14 currencies, 100% client-side, no sign-up, no upload"
+    ],
+    steps: [
+      "Select your currency and the period your current pay is based on.",
+      "Enter your current pay and choose raise type (percent, flat amount, or new pay).",
+      "Enter the raise value, and optionally add hours/days per week and a rough tax rate.",
+      "Press Calculate raise to see the new pay and full period breakdown.",
+      "Copy the report or download CSV to save or share the result."
+    ],
+    faqs: [
+      { q: "How do I calculate a 10% raise?", a: "Multiply your current pay by 0.10 to get the increase, then add it to your current pay. This tool does it automatically and shows the result across pay periods." },
+      { q: "Can I enter a flat raise amount instead of a percent?", a: "Yes. Choose Flat increase amount and enter the raise in the same period as your current pay (for example, $5,000 yearly or $2 hourly)." },
+      { q: "Can I calculate what percent raise I got?", a: "Yes. Choose New pay amount, enter your new salary, and the tool shows the increase amount and percent change." },
+      { q: "Does the calculator include taxes?", a: "By default it shows gross pay. If you enter an estimated tax rate, it also shows a rough after-tax difference. Real take-home depends on local tax rules and deductions." },
+      { q: "Is my salary information saved?", a: "No. Everything runs in your browser. No salary data is sent to a server or stored by ToolsMaya." },
+      { q: "Why does hourly/yearly conversion need hours per week?", a: "Hourly and yearly pay are connected by how many hours you work. The calculator uses your hours per week and 52 weeks per year for the conversion." },
+      { q: "Does it work on a phone?", a: "Yes. The calculator and breakdown table are mobile-friendly." }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
