@@ -9428,6 +9428,34 @@ export const TOOL_CONTENT = {
       { q: "Does it work on a phone?", a: "Yes. The form and result cards are mobile-friendly." }
     ]
   },
+  "early-payment-discount-calculator": {
+    tagline: "Calculate 2/10 Net 30 savings, discount deadlines, and the real annualized cost of paying late.",
+    intro: "Supplier terms like 2/10 Net 30 sound small, but they hide a big money decision. A 2% discount for paying 20 days early can be worth far more than it looks, and missing it can be like borrowing cash at a very high annualized rate. This calculator turns those terms into clear numbers you can act on.\n\nEnter the invoice amount, invoice date, and the discount terms. You'll see the discounted payment, the exact deadline, the net due date, and the annualized cost of skipping the discount. Everything runs in your browser, so invoice details stay private. It's a planning tool, not accounting or legal advice.",
+    features: [
+      "Common presets like 2/10 Net 30, 1/10 Net 30, and 2/15 Net 45 plus custom terms",
+      "Discount amount, discounted payment, discount deadline, and net due date",
+      "Annualized APR-style cost of forgoing the early-payment discount",
+      "Copy a plain-text report or download CSV",
+      "14 currencies and invoice-date based deadline calculation",
+      "100% client-side — no sign-up, no upload, works offline after load"
+    ],
+    steps: [
+      "Choose a currency and a payment-terms preset, or enter custom terms.",
+      "Enter the invoice amount and invoice date.",
+      "Set the discount percent, discount days, and net due days.",
+      "Press Calculate discount to see savings, deadlines, and the annualized cost.",
+      "Copy the report or download CSV for your records or approval workflow."
+    ],
+    faqs: [
+      { q: "What does 2/10 Net 30 mean?", a: "It means you get a 2% discount if you pay within 10 days; otherwise the full invoice amount is due within 30 days." },
+      { q: "How is the annualized cost calculated?", a: "It uses the formula (Discount% / (100 − Discount%)) × (365 / (Net days − Discount days)). It estimates the yearly cost of skipping the discount." },
+      { q: "Is a bigger APR always bad?", a: "A high APR means missing the discount is expensive. Whether to take it depends on your cash flow and financing options, but the number helps you compare." },
+      { q: "Does this store my invoice data?", a: "No. The calculation runs inside your browser. Nothing is uploaded or saved to a server." },
+      { q: "Can I use custom terms?", a: "Yes. Pick Custom or edit the discount percent, discount days, and net days to match your supplier terms." },
+      { q: "What if net days are not greater than discount days?", a: "The tool will still show the discount and dates, but the annualized cost needs a positive gap between net days and discount days." },
+      { q: "Does it work on a phone?", a: "Yes. The form and results are mobile-friendly." }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

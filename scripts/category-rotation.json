@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "lastIndex": 25,
-  "lastCategory": "Accounting & Bookkeeping",
-  "totalRuns": 109,
+  "lastIndex": 26,
+  "lastCategory": "Invoice & Billing",
+  "totalRuns": 110,
   "nextIndex": null,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
@@ -186,10 +186,10 @@
     },
     "Invoice & Billing": {
       "index": 26,
-      "toolsAdded": 1,
-      "lastPicked": "2026-12-12",
-      "lastResult": "added",
-      "lastSlug": "late-payment-interest-calculator"
+      "toolsAdded": 2,
+      "lastPicked": "2026-12-19",
+      "lastResult": "built",
+      "lastSlug": "early-payment-discount-calculator"
     },
     "HR & Payroll": {
       "index": 27,

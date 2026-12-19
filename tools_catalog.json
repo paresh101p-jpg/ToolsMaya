@@ -7928,6 +7928,28 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 362,
+      "slug": "early-payment-discount-calculator",
+      "name": "Early Payment Discount Calculator (2/10 Net 30)",
+      "category": "Invoice & Billing",
+      "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='5' width='20' height='14' rx='2'/><path d='M2 10h20'/><path d='M7 15h.01'/><path d='M17 15h2'/></svg>",
+      "description": "Calculate early-payment discount savings, discount deadline, net due date and the annualized cost of missing terms like 2/10 Net 30.",
+      "features": [
+        "2/10 Net 30 presets plus fully custom discount terms",
+        "Discount amount, discounted payment, deadline and net due date",
+        "Shows annualized APR cost of skipping the discount",
+        "Copy report or download CSV",
+        "14 currencies and invoice-date based deadlines",
+        "100% client-side, no sign-up, no upload"
+      ],
+      "searchVolume": "~8K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }

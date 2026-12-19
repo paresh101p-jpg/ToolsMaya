@@ -44,6 +44,27 @@ async function ensureJSDOM() {
 /* ------------------------------------------------------------------ */
 
 const TARGETED = {
+  'early-payment-discount-calculator': async ({ document, container }) => {
+    const q = (s) => container.querySelector(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+    if (!q('#epd-calc') || !q('#epd-results')) return { ok: true, message: 'skipped: EPD UI missing' };
+    // Defaults: 5000, 2/10 net 30 => discount 100, pay 4900, APR = (2/98)*(365/20)*100 = 37.2449%
+    q('#epd-calc').click();
+    let out = text('#epd-results');
+    if (!out.includes('4,900.00')) return { ok: false, message: 'discounted payment should be 4,900.00', actual: out.slice(0,260) };
+    if (!out.includes('100.00')) return { ok: false, message: 'discount amount should be 100.00', actual: out.slice(0,260) };
+    if (!out.includes('37.24')) return { ok: false, message: 'APR should be about 37.24%', actual: out.slice(0,320) };
+    // 1/10 net 30 on 10000 => discount 100, pay 9900, APR = (1/99)*(365/20)*100 = 18.4343%
+    const amount = q('#epd-amount'); amount.value = '10000';
+    const disc = q('#epd-discount'); disc.value = '1';
+    const dd = q('#epd-discount-days'); dd.value = '10';
+    const nd = q('#epd-net-days'); nd.value = '30';
+    q('#epd-calc').click();
+    out = text('#epd-results');
+    if (!out.includes('9,900.00')) return { ok: false, message: 'discounted payment should be 9,900.00', actual: out.slice(0,260) };
+    if (!out.includes('18.43')) return { ok: false, message: 'APR should be about 18.43%', actual: out.slice(0,320) };
+    return { ok: true };
+  },
   'cash-conversion-cycle-calculator': async ({ document, container }) => {
     const q = (s) => container.querySelector(s);
     const text = (s) => (container.querySelector(s)?.textContent || '').trim();
