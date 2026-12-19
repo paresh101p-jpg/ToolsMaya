@@ -1,5 +1,16 @@
 {
-  "generatedAt": "2026-12-19T07:08:31.168Z",
-  "count": 0,
-  "tools": {}
+  "generatedAt": "2026-12-19T07:29:30.238Z",
+  "count": 1,
+  "tools": {
+    "concrete-calculator": {
+      "name": "Concrete Calculator",
+      "category": "General Utilities",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Concrete Calculator"
+      ]
+    }
+  }
 }

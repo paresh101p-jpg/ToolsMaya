@@ -69,24 +69,6 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/concrete-calculator",
-      "url": "https://toolsmaya.com/blog/concrete-calculator",
-      "title": "Concrete Calculator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Guide: Estimate concrete volume, bags, rebar, weight and cost for slabs, footings, columns and stairs in feet or metres. Free and 100% in your browser.",
-      "image": "https://toolsmaya.com/assets/og/tool-concrete-calculator.png",
-      "date_published": "2026-12-19T09:00:00Z",
-      "date_modified": "2026-12-19T09:00:00Z",
-      "tags": [
-        "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
       "id": "https://toolsmaya.com/blog/early-payment-discount-calculator",
       "url": "https://toolsmaya.com/blog/early-payment-discount-calculator",
       "title": "Early Payment Discount Calculator: Free Tool, Examples & FAQ",
@@ -6774,6 +6756,24 @@
       "date_modified": "2026-12-06T09:00:00Z",
       "tags": [
         "US Converters"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/concrete-calculator",
+      "url": "https://toolsmaya.com/blog/concrete-calculator",
+      "title": "Concrete Calculator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Estimate concrete volume, bags, rebar, weight and cost for slabs, footings, columns and stairs in feet or metres. Free and 100% in your browser.",
+      "image": "https://toolsmaya.com/assets/og/tool-concrete-calculator.png",
+      "date_published": "2026-12-05T09:00:00Z",
+      "date_modified": "2026-12-05T09:00:00Z",
+      "tags": [
+        "General Utilities"
       ],
       "authors": [
         {
