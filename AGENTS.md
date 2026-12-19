@@ -110,10 +110,13 @@ node scripts/verify_seo.mjs
 ```
 सभी URLs valid होने चाहिए, कोई Devanagari नहीं होना चाहिए blog में।
 
-### Step 7: Git Commit + Push
+### Step 7: Git Commit + Batched Push (10-Tool Batch Rule)
+- Har tool ke baad sirf local `git add` aur `git commit` karein.
+- `git pull --rebase --autostash origin master && git push origin master` **sirf har 10 tools complete hone ke baad** (ya jab user bole) ek saath karein, taaki Firebase Hosting ka daily storage quota (`429 RESOURCE_EXHAUSTED`) hit na ho.
 ```bash
 git add .
 git commit -m "Add <tool-name> tool with SEO content"
+# Push only every 10 tools:
 git pull --rebase --autostash origin master
 git push origin master
 ```
