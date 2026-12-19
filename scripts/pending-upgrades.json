@@ -79,6 +79,20 @@
         "Early Retirement (FIRE) Safe Withdrawal Rate Analyzer: model SWR percentages like the 4% rule for early retirement timelines"
       ],
       "discoveredAt": "2026-12-19T18:23:01.481Z"
+    },
+    {
+      "slug": "hourly-to-salary-overtime",
+      "name": "US Hourly to Salary & Overtime Calculator",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "State and Local Tax Integration: State income tax and local/city tax estimations based on US state selection.",
+        "Pay Frequency Toggle: Flexible breakdown view allowing users to switch instantly between weekly, bi-weekly, semi-monthly, and monthly paystub estimates.",
+        "Standard vs. Itemized Deductions: Estimated tax deductions tailored for standard versus itemized filing statuses (Single, Married Filing Jointly, Head of Household).",
+        "FICA Tax Breakdown: Detailed calculations explicitly showing Social Security (6.2%) and Medicare (1.45%) withholdings.",
+        "Annual vs. Hourly Reverse Lookup: Ability to input a target annual salary to instantly calculate the required hourly rate and overtime needed to reach it."
+      ],
+      "discoveredAt": "2026-12-19T22:05:00.228Z"
     }
   ],
   "checkedToday": {
@@ -86,6 +100,7 @@
     "paycheck-calculator": "2026-12-19",
     "us-freelance-invoice-generator": "2026-12-19",
     "mortgage-hoa-simulator": "2026-12-19",
-    "roth-ira-401k-visualizer": "2026-12-19"
+    "roth-ira-401k-visualizer": "2026-12-19",
+    "hourly-to-salary-overtime": "2026-12-19"
   }
 }
