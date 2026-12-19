@@ -655,3 +655,9 @@ DATE: 2026-12-19
 TOOL: Pay Raise & Salary Increase Calculator (https://toolsmaya.com/?tool=pay-raise-calculator)
 TYPE: 3:4 Instagram/Facebook Post
 PROMPT: Clean modern workspace with a laptop showing a salary raise breakdown chart (before vs after), a coffee mug and notebook, soft daylight, confident professional aesthetic, 3:4 aspect ratio.
+
+---
+DATE: 2026-12-19
+TOOL: Prorated Rent Calculator (https://toolsmaya.com/?tool=prorated-rent-calculator)
+TYPE: 3:4 Instagram/Facebook Post
+PROMPT: Bright rental apartment desk scene with a calendar showing a mid-month move-in date, a tablet displaying prorated rent total and daily rate, keys and a small house plant beside it, clean modern real-estate aesthetic, 3:4 aspect ratio.
