@@ -44,6 +44,29 @@ async function ensureJSDOM() {
 /* ------------------------------------------------------------------ */
 
 const TARGETED = {
+  'travel-packing-list-generator': async ({ document, container }) => {
+    const q = (s) => container.querySelector(s);
+    const qa = (s) => Array.from(container.querySelectorAll(s));
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+    if (!q('#pk-generate') || !q('#pk-results')) return { ok: true, message: 'skipped: packing list UI missing' };
+    // generate() runs on mount, so list should already exist
+    let out = text('#pk-results');
+    if (!out.includes('Essentials')) return { ok: false, message: 'Essentials category missing', actual: out.slice(0,240) };
+    if (!out.includes('Phone charger')) return { ok: false, message: 'base item missing', actual: out.slice(0,240) };
+    // Switch to beach + warm + swimming and regenerate
+    q('#pk-type').value = 'beach';
+    q('#pk-weather').value = 'warm';
+    const swim = qa('input[type="checkbox"]').find(c=>c.value==='swimming');
+    if (swim) swim.checked = true;
+    q('#pk-generate').click();
+    out = text('#pk-results');
+    if (!out.toLowerCase().includes('swimsuit')) return { ok: false, message: 'swimsuit missing for beach/swimming', actual: out.slice(0,320) };
+    if (!out.toLowerCase().includes('sunscreen')) return { ok: false, message: 'sunscreen missing for warm/beach', actual: out.slice(0,320) };
+    // progress label should reflect items
+    const prog = text('#pk-progress-label');
+    if (!prog.includes('packed')) return { ok: false, message: 'progress label missing', actual: prog };
+    return { ok: true };
+  },
   'bike-gear-calculator': async ({ document, container }) => {
     const q = (s) => container.querySelector(s);
     const text = (s) => (container.querySelector(s)?.textContent || '').trim();
@@ -2264,7 +2287,7 @@ export async function testTool(tool) {
   }
   // jsdom does not implement window.open; return a minimal print-window stub.
   window.open = () => ({
-    document: { documentElement: { innerHTML: '' } },
+    document: { documentElement: { innerHTML: '' }, write: () => {}, close: () => {} },
     print: () => {}, focus: () => {}, close: () => {},
     addEventListener: () => {}, removeEventListener: () => {}
   });

@@ -9652,6 +9652,34 @@ export const TOOL_CONTENT = {
       { q: "Does it work on a phone?", a: "Yes. The calculator and comparison table are mobile-friendly and run in your browser." }
     ]
   },
+  "travel-packing-list-generator": {
+    tagline: "Generate a smart travel packing checklist by trip type, weather, and activities.",
+    intro: "Packing for a trip is easy to overthink and easy to mess up. Forget a charger, medicine, or the right jacket and the trip gets annoying fast. Generic lists help, but they usually miss the details that matter for your actual trip.\n\nThis Travel Packing List Generator builds a checklist based on your trip type, weather, number of days, travelers, and activities. You get a category-wise list you can check off as you pack, plus you can add your own items, copy the list, print/save it as PDF, or download CSV. Everything runs in your browser — your trip details stay private.",
+    features: [
+      "Smart packing checklist by trip type, weather, days, and travelers",
+      "Activity extras like swimming, hiking, gym, work, photography, baby, and international travel",
+      "Check off items with packed progress tracking",
+      "Add or remove custom items in each category",
+      "Copy list, print/save as PDF, or download CSV",
+      "100% client-side, no sign-up, no upload"
+    ],
+    steps: [
+      "Enter your trip name, trip type, weather, days, and number of travelers.",
+      "Select activities or extras that apply to your trip.",
+      "Click Generate packing list to build a category-wise checklist.",
+      "Check off items as you pack and add any custom items you need.",
+      "Copy the list, download CSV, or print/save it as a PDF checklist."
+    ],
+    faqs: [
+      { q: "How does the packing list generator work?", a: "It combines a base travel checklist with extras based on your trip type, weather, trip length, travelers, and selected activities. You can then customize and check off items." },
+      { q: "Can I add my own items?", a: "Yes. Each category has an Add item field so you can include personal items and remove anything you don't need." },
+      { q: "Can I print the packing list?", a: "Yes. Use Print / Save PDF to open a printable checklist view. You can print it or save it as a PDF from your browser." },
+      { q: "Does it save my list?", a: "The list stays on the page while you use it. For keeping a copy, use Copy list, Download CSV, or Print / Save PDF. No data is uploaded to Tools Maya." },
+      { q: "Is this good for international travel?", a: "Yes. Select the International activity to include passport, visa/entry documents, travel adapter, insurance details, and copies of important documents." },
+      { q: "Is the travel packing list generator free?", a: "Yes. It's free to use with no sign-up, no ads required, and no upload." },
+      { q: "Does it work on a phone?", a: "Yes. The checklist is mobile-friendly and works in your browser so you can use it while packing." }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

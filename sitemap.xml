@@ -2668,6 +2668,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/travel-packing-list-generator</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
@@ -2729,6 +2736,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/travel-packing-list-generator</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/trip-fuel-cost-calculator</loc>
@@ -5285,6 +5299,7 @@
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-paycheck-calculator.webp</image:loc></image:image>
   </url>
+<<<<<<< HEAD
   <url>
     <loc>https://toolsmaya.com/es/</loc>
     <lastmod>2026-12-19</lastmod>
@@ -50765,4 +50780,6 @@
     <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
+=======
+>>>>>>> b345f7a65 (Add Travel Packing List Generator with SEO guide, i18n and targeted tests)
 </urlset>
