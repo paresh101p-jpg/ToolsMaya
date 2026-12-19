@@ -10284,6 +10284,47 @@ export const TOOL_CONTENT = {
       }
     ]
   },
+
+  'nd-filter-long-exposure-calculator': {
+    tagline: 'Calculate the new shutter speed when you add an ND filter (3, 6, 10 stops or custom) to your base exposure — perfect for long exposure photography.',
+    intro: 'Long exposure photography needs the right shutter speed once you add an ND filter, and doing the stop math in your head is easy to get wrong. I built this ND Filter and Long Exposure Calculator so you can enter your base shutter speed, pick an ND filter strength (3, 6, 10 stops or a custom value), and instantly see the new exposure time.\\n\\nIt also shows a reference table for common ND strengths so you can plan your shot before you reach for the filter. Aperture and ISO fields are included for your notes. Everything runs in your browser — nothing is uploaded or stored.',
+    features: [
+      'ND filter stop calculator (3, 6, 10 stops or custom value)',
+      'New shutter speed from base exposure and filter strength',
+      'Exposure time table for common ND strengths',
+      'Aperture and ISO fields for reference',
+      'Live 0-100% progress indicator',
+      '100% client-side, free and private with no sign-up or uploads'
+    ],
+    steps: [
+      'Enter your base shutter speed (seconds or 1/x fraction).',
+      'Pick the ND filter strength (3, 6, 10 stops or custom).',
+      'Click Calculate Exposure and watch the live progress reach 100%.',
+      'Read the new shutter speed and the exposure time table.'
+    ],
+    faqs: [
+      {
+        q: 'How does an ND filter affect shutter speed?',
+        a: 'Each stop of ND filter halves the light reaching the sensor, so you double the shutter speed to keep the same exposure. For example, a 6-stop ND64 filter turns 1/125 s into about 0.5 seconds.'
+      },
+      {
+        q: 'Which ND strength should I use?',
+        a: 'ND3 (3 stops) for mild long exposures, ND6 (6 stops) for smoother water, and ND10 (10 stops) for very long daytime exposures that blur clouds and water.'
+      },
+      {
+        q: 'Can I use this on a phone?',
+        a: 'Yes. The layout is responsive and works on any phone or tablet.'
+      },
+      {
+        q: 'Is my calculation data uploaded anywhere?',
+        a: 'No. Everything runs in your browser. Nothing is stored on a server or shared with third parties.'
+      },
+      {
+        q: 'Is the tool free?',
+        a: 'Yes, it is completely free with no ads, account or hidden paywall.'
+      }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 48,
-  "lastCategory": "Weddings & Events",
-  "totalRuns": 131,
-  "nextIndex": 49,
+  "lastIndex": 49,
+  "lastCategory": "Photography & Video",
+  "totalRuns": 132,
+  "nextIndex": 50,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
@@ -347,10 +347,10 @@
     },
     "Photography & Video": {
       "index": 49,
-      "toolsAdded": 0,
-      "lastPicked": null,
-      "lastResult": null,
-      "lastSlug": null
+      "toolsAdded": 1,
+      "lastPicked": "2026-12-19",
+      "lastResult": "built",
+      "lastSlug": "nd-filter-long-exposure-calculator"
     },
     "Audio & Music": {
       "index": 50,
