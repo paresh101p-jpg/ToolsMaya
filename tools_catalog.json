@@ -5958,6 +5958,28 @@
       "needsFix": false
     },
     {
+      "id": 374,
+      "slug": "hotel-revenue-calculator",
+      "name": "Hotel Revenue & OTA Commission Calculator",
+      "category": "Hotel & Booking",
+      "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3 10l9-6 9 6v10H3V10z\"/><path d=\"M9 20v-6h6v6\"/></svg>",
+      "description": "Estimate hotel room revenue, RevPAR and net earnings after OTA commissions (Booking.com, Expedia, Airbnb). Compare direct booking vs OTA payout per room night — free and 100% in your browser.",
+      "features": [
+        "RevPAR = ADR × occupancy rate, per night and per month",
+        "Total room revenue and average daily rate by stay length",
+        "OTA commission deduction for Booking.com, Expedia and Airbnb",
+        "Direct booking vs OTA net revenue side-by-side comparison",
+        "Tax and platform fee estimates with editable commission %",
+        "100% client-side, no sign-up, nothing uploaded"
+      ],
+      "searchVolume": "~40K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
+    },
+    {
       "id": 274,
       "slug": "grocery-unit-price-comparison-calculator",
       "name": "Grocery Unit Price Comparison Calculator",

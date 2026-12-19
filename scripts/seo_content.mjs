@@ -309,6 +309,35 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'hotel-revenue-calculator': {
+    tagline: 'Estimate hotel room revenue, RevPAR and net earnings after OTA commissions. Compare direct booking vs OTA payout per room night.',
+    intro: 'A room night sold through an OTA is not the same as a room night sold direct. Booking.com, Expedia and Airbnb commissions eat into every reservation, so the advertised ADR rarely equals what actually lands in the property owner\'s pocket. This calculator turns your average daily rate, number of rooms, occupancy rate and OTA commission into a clear monthly revenue picture, with RevPAR per available room, gross room revenue, OTA commission, direct-booking fee and a line-by-line breakdown.\n\nUse it to decide whether to push direct bookings or accept OTA volume, model tax on room revenue, and compare net payout per room night side by side in your local currency. Everything runs in your browser — no signup, nothing uploaded, no server involved.',
+    features: [
+      'RevPAR = ADR × occupancy rate, per night and per month',
+      'Total room revenue and average daily rate by stay length',
+      'OTA commission deduction for Booking.com, Expedia and Airbnb',
+      'Direct booking vs OTA net revenue side-by-side comparison',
+      'Tax and platform fee estimates with editable commission %',
+      '100% client-side, no sign-up, nothing uploaded'
+    ],
+    steps: [
+      'Enter your average daily rate (ADR) per room and the number of rooms.',
+      'Set the occupancy rate, days per month and your currency.',
+      'Enter the OTA commission percentage (typically 12–20%) and any direct booking fee.',
+      'Optionally add tax on room revenue.',
+      'Review RevPAR, room nights, gross revenue, OTA commission and net payout per channel.',
+      'Compare net via OTA against net via direct booking to see which channel keeps more per room night.'
+    ],
+    faqs: [
+      { q: 'What is RevPAR?', a: 'RevPAR (Revenue Per Available Room) equals average daily rate multiplied by occupancy rate. It measures how much revenue each available room generates on average, whether sold or not.' },
+      { q: 'Which OTA commissions does it support?', a: 'Any commission percentage you enter — typical OTA rates range from about 12% to 20% depending on the platform and market. You can edit the rate to match your contract.' },
+      { q: 'Can I compare direct vs OTA?', a: 'Yes. The tool shows net payout via OTA and net via direct booking side by side, so you can see which channel keeps more per room night after fees and tax.' },
+      { q: 'Does it support multiple currencies?', a: 'Yes — USD, EUR, GBP, INR, CAD and AUD are supported, with amounts formatted for each locale.' },
+      { q: 'Is my hotel data uploaded?', a: 'No. All calculations happen in your browser and nothing is stored or shared.' },
+      { q: 'Is it free?', a: 'Yes, 100% free with no ads, sign-up or paywall.' }
+    ]
+  },
+
   'grocery-unit-price-comparison-calculator': {
     tagline: 'Compare grocery pack sizes by true price per kilogram, litre or item and find the best value instantly.',
     intro: 'A bigger pack is not always cheaper. Supermarket shelves make comparison hard by mixing grams, kilograms, ounces, millilitres and litres. This calculator normalizes every item to a single base — cost per kilogram, per litre or per item — so you can see which pack actually gives you more for your money. Add as many products as you like, in any supported unit, and the best value in each measurement type is highlighted automatically.\n\nPrices and quantities stay in your browser, and you can switch between ten currencies to plan a shop at home or abroad. A live progress indicator confirms each comparison, and the results table shows pack size, price and unit price side by side. It is completely free, private and works on any phone or desktop.',

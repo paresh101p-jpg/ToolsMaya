@@ -2003,6 +2003,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/hotel-revenue-calculator</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/tools/grocery-unit-price-comparison-calculator</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -2743,6 +2750,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-points-redemption-value-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/hotel-revenue-calculator</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/pay-raise-calculator</loc>
@@ -6732,6 +6746,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/es/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/es/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -7129,17 +7148,17 @@
   <url>
     <loc>https://toolsmaya.com/es/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/es/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/es/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/es/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -7149,7 +7168,7 @@
   <url>
     <loc>https://toolsmaya.com/es/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/es/tools/amazon-listing-image-checker.html</loc>
@@ -7159,27 +7178,27 @@
   <url>
     <loc>https://toolsmaya.com/es/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/es/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/es/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/es/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/es/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/es/tools/wallpaper-roll-calculator.html</loc>
@@ -7189,32 +7208,32 @@
   <url>
     <loc>https://toolsmaya.com/es/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/es/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/es/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/es/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/es/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/es/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/es/tools/photography-exposure-calculator.html</loc>
@@ -8647,6 +8666,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/pt/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/pt/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -9044,17 +9068,17 @@
   <url>
     <loc>https://toolsmaya.com/pt/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -9064,7 +9088,7 @@
   <url>
     <loc>https://toolsmaya.com/pt/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/amazon-listing-image-checker.html</loc>
@@ -9074,27 +9098,27 @@
   <url>
     <loc>https://toolsmaya.com/pt/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/wallpaper-roll-calculator.html</loc>
@@ -9104,32 +9128,32 @@
   <url>
     <loc>https://toolsmaya.com/pt/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/photography-exposure-calculator.html</loc>
@@ -10562,6 +10586,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/hi/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/hi/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -10959,17 +10988,17 @@
   <url>
     <loc>https://toolsmaya.com/hi/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/hi/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/hi/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/hi/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -10979,7 +11008,7 @@
   <url>
     <loc>https://toolsmaya.com/hi/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/hi/tools/amazon-listing-image-checker.html</loc>
@@ -10989,27 +11018,27 @@
   <url>
     <loc>https://toolsmaya.com/hi/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/hi/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/hi/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/hi/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/hi/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/hi/tools/wallpaper-roll-calculator.html</loc>
@@ -11019,32 +11048,32 @@
   <url>
     <loc>https://toolsmaya.com/hi/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/hi/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/hi/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/hi/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/hi/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/hi/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/hi/tools/photography-exposure-calculator.html</loc>
@@ -12477,6 +12506,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/fr/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/fr/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -12874,17 +12908,17 @@
   <url>
     <loc>https://toolsmaya.com/fr/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -12894,7 +12928,7 @@
   <url>
     <loc>https://toolsmaya.com/fr/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/amazon-listing-image-checker.html</loc>
@@ -12904,27 +12938,27 @@
   <url>
     <loc>https://toolsmaya.com/fr/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/wallpaper-roll-calculator.html</loc>
@@ -12934,32 +12968,32 @@
   <url>
     <loc>https://toolsmaya.com/fr/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/photography-exposure-calculator.html</loc>
@@ -14392,6 +14426,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/de/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/de/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -14789,17 +14828,17 @@
   <url>
     <loc>https://toolsmaya.com/de/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/de/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/de/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/de/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -14809,7 +14848,7 @@
   <url>
     <loc>https://toolsmaya.com/de/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/de/tools/amazon-listing-image-checker.html</loc>
@@ -14819,27 +14858,27 @@
   <url>
     <loc>https://toolsmaya.com/de/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/de/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/de/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/de/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/de/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/de/tools/wallpaper-roll-calculator.html</loc>
@@ -14849,32 +14888,32 @@
   <url>
     <loc>https://toolsmaya.com/de/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/de/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/de/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/de/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/de/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/de/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/de/tools/photography-exposure-calculator.html</loc>
@@ -16307,6 +16346,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ar/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ar/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -16704,17 +16748,17 @@
   <url>
     <loc>https://toolsmaya.com/ar/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -16724,7 +16768,7 @@
   <url>
     <loc>https://toolsmaya.com/ar/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/amazon-listing-image-checker.html</loc>
@@ -16734,27 +16778,27 @@
   <url>
     <loc>https://toolsmaya.com/ar/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/wallpaper-roll-calculator.html</loc>
@@ -16764,32 +16808,32 @@
   <url>
     <loc>https://toolsmaya.com/ar/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/photography-exposure-calculator.html</loc>
@@ -18222,6 +18266,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ja/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ja/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -18619,17 +18668,17 @@
   <url>
     <loc>https://toolsmaya.com/ja/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ja/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ja/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ja/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -18639,7 +18688,7 @@
   <url>
     <loc>https://toolsmaya.com/ja/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ja/tools/amazon-listing-image-checker.html</loc>
@@ -18649,27 +18698,27 @@
   <url>
     <loc>https://toolsmaya.com/ja/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ja/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ja/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ja/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ja/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ja/tools/wallpaper-roll-calculator.html</loc>
@@ -18679,32 +18728,32 @@
   <url>
     <loc>https://toolsmaya.com/ja/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ja/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ja/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ja/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ja/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ja/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ja/tools/photography-exposure-calculator.html</loc>
@@ -20137,6 +20186,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/zh/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/zh/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -20534,17 +20588,17 @@
   <url>
     <loc>https://toolsmaya.com/zh/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -20554,7 +20608,7 @@
   <url>
     <loc>https://toolsmaya.com/zh/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/amazon-listing-image-checker.html</loc>
@@ -20564,27 +20618,27 @@
   <url>
     <loc>https://toolsmaya.com/zh/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/wallpaper-roll-calculator.html</loc>
@@ -20594,32 +20648,32 @@
   <url>
     <loc>https://toolsmaya.com/zh/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/photography-exposure-calculator.html</loc>
@@ -22052,6 +22106,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/id/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/id/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -22449,17 +22508,17 @@
   <url>
     <loc>https://toolsmaya.com/id/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/id/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/id/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/id/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -22469,7 +22528,7 @@
   <url>
     <loc>https://toolsmaya.com/id/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/id/tools/amazon-listing-image-checker.html</loc>
@@ -22479,27 +22538,27 @@
   <url>
     <loc>https://toolsmaya.com/id/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/id/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/id/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/id/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/id/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/id/tools/wallpaper-roll-calculator.html</loc>
@@ -22509,32 +22568,32 @@
   <url>
     <loc>https://toolsmaya.com/id/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/id/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/id/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/id/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/id/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/id/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/id/tools/photography-exposure-calculator.html</loc>
@@ -23967,6 +24026,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ko/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ko/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -24364,17 +24428,17 @@
   <url>
     <loc>https://toolsmaya.com/ko/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -24384,7 +24448,7 @@
   <url>
     <loc>https://toolsmaya.com/ko/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/amazon-listing-image-checker.html</loc>
@@ -24394,27 +24458,27 @@
   <url>
     <loc>https://toolsmaya.com/ko/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/wallpaper-roll-calculator.html</loc>
@@ -24424,32 +24488,32 @@
   <url>
     <loc>https://toolsmaya.com/ko/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/photography-exposure-calculator.html</loc>
@@ -25882,6 +25946,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ru/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ru/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -26279,17 +26348,17 @@
   <url>
     <loc>https://toolsmaya.com/ru/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ru/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ru/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ru/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -26299,7 +26368,7 @@
   <url>
     <loc>https://toolsmaya.com/ru/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ru/tools/amazon-listing-image-checker.html</loc>
@@ -26309,27 +26378,27 @@
   <url>
     <loc>https://toolsmaya.com/ru/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ru/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ru/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ru/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ru/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ru/tools/wallpaper-roll-calculator.html</loc>
@@ -26339,32 +26408,32 @@
   <url>
     <loc>https://toolsmaya.com/ru/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ru/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ru/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ru/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ru/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ru/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ru/tools/photography-exposure-calculator.html</loc>
@@ -27797,6 +27866,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tr/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/tr/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -28194,17 +28268,17 @@
   <url>
     <loc>https://toolsmaya.com/tr/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -28214,7 +28288,7 @@
   <url>
     <loc>https://toolsmaya.com/tr/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/amazon-listing-image-checker.html</loc>
@@ -28224,27 +28298,27 @@
   <url>
     <loc>https://toolsmaya.com/tr/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/wallpaper-roll-calculator.html</loc>
@@ -28254,32 +28328,32 @@
   <url>
     <loc>https://toolsmaya.com/tr/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/photography-exposure-calculator.html</loc>
@@ -29712,6 +29786,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/vi/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/vi/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -30109,17 +30188,17 @@
   <url>
     <loc>https://toolsmaya.com/vi/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/vi/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/vi/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/vi/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -30129,7 +30208,7 @@
   <url>
     <loc>https://toolsmaya.com/vi/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/vi/tools/amazon-listing-image-checker.html</loc>
@@ -30139,27 +30218,27 @@
   <url>
     <loc>https://toolsmaya.com/vi/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/vi/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/vi/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/vi/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/vi/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/vi/tools/wallpaper-roll-calculator.html</loc>
@@ -30169,32 +30248,32 @@
   <url>
     <loc>https://toolsmaya.com/vi/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/vi/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/vi/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/vi/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/vi/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/vi/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/vi/tools/photography-exposure-calculator.html</loc>
@@ -31627,6 +31706,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/it/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/it/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -32024,17 +32108,17 @@
   <url>
     <loc>https://toolsmaya.com/it/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -32044,7 +32128,7 @@
   <url>
     <loc>https://toolsmaya.com/it/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/amazon-listing-image-checker.html</loc>
@@ -32054,27 +32138,27 @@
   <url>
     <loc>https://toolsmaya.com/it/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/wallpaper-roll-calculator.html</loc>
@@ -32084,32 +32168,32 @@
   <url>
     <loc>https://toolsmaya.com/it/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/photography-exposure-calculator.html</loc>
@@ -33542,6 +33626,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/pl/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/pl/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -33939,17 +34028,17 @@
   <url>
     <loc>https://toolsmaya.com/pl/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pl/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pl/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pl/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -33959,7 +34048,7 @@
   <url>
     <loc>https://toolsmaya.com/pl/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pl/tools/amazon-listing-image-checker.html</loc>
@@ -33969,27 +34058,27 @@
   <url>
     <loc>https://toolsmaya.com/pl/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pl/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pl/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pl/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pl/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pl/tools/wallpaper-roll-calculator.html</loc>
@@ -33999,32 +34088,32 @@
   <url>
     <loc>https://toolsmaya.com/pl/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pl/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pl/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pl/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pl/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pl/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pl/tools/photography-exposure-calculator.html</loc>
@@ -35457,6 +35546,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/nl/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/nl/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -35854,17 +35948,17 @@
   <url>
     <loc>https://toolsmaya.com/nl/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -35874,7 +35968,7 @@
   <url>
     <loc>https://toolsmaya.com/nl/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/amazon-listing-image-checker.html</loc>
@@ -35884,27 +35978,27 @@
   <url>
     <loc>https://toolsmaya.com/nl/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/wallpaper-roll-calculator.html</loc>
@@ -35914,32 +36008,32 @@
   <url>
     <loc>https://toolsmaya.com/nl/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/photography-exposure-calculator.html</loc>
@@ -37372,6 +37466,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/sv/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/sv/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -37769,17 +37868,17 @@
   <url>
     <loc>https://toolsmaya.com/sv/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/sv/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/sv/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/sv/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -37789,7 +37888,7 @@
   <url>
     <loc>https://toolsmaya.com/sv/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/sv/tools/amazon-listing-image-checker.html</loc>
@@ -37799,27 +37898,27 @@
   <url>
     <loc>https://toolsmaya.com/sv/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/sv/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/sv/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/sv/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/sv/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/sv/tools/wallpaper-roll-calculator.html</loc>
@@ -37829,32 +37928,32 @@
   <url>
     <loc>https://toolsmaya.com/sv/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/sv/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/sv/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/sv/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/sv/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/sv/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/sv/tools/photography-exposure-calculator.html</loc>
@@ -39287,6 +39386,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/da/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/da/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -39684,17 +39788,17 @@
   <url>
     <loc>https://toolsmaya.com/da/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -39704,7 +39808,7 @@
   <url>
     <loc>https://toolsmaya.com/da/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/amazon-listing-image-checker.html</loc>
@@ -39714,27 +39818,27 @@
   <url>
     <loc>https://toolsmaya.com/da/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/wallpaper-roll-calculator.html</loc>
@@ -39744,32 +39848,32 @@
   <url>
     <loc>https://toolsmaya.com/da/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/photography-exposure-calculator.html</loc>
@@ -41202,6 +41306,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/no/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/no/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -41599,17 +41708,17 @@
   <url>
     <loc>https://toolsmaya.com/no/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/no/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/no/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/no/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -41619,7 +41728,7 @@
   <url>
     <loc>https://toolsmaya.com/no/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/no/tools/amazon-listing-image-checker.html</loc>
@@ -41629,27 +41738,27 @@
   <url>
     <loc>https://toolsmaya.com/no/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/no/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/no/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/no/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/no/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/no/tools/wallpaper-roll-calculator.html</loc>
@@ -41659,32 +41768,32 @@
   <url>
     <loc>https://toolsmaya.com/no/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/no/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/no/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/no/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/no/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/no/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/no/tools/photography-exposure-calculator.html</loc>
@@ -43117,6 +43226,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/fi/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/fi/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -43514,17 +43628,17 @@
   <url>
     <loc>https://toolsmaya.com/fi/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -43534,7 +43648,7 @@
   <url>
     <loc>https://toolsmaya.com/fi/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/amazon-listing-image-checker.html</loc>
@@ -43544,27 +43658,27 @@
   <url>
     <loc>https://toolsmaya.com/fi/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/wallpaper-roll-calculator.html</loc>
@@ -43574,32 +43688,32 @@
   <url>
     <loc>https://toolsmaya.com/fi/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/photography-exposure-calculator.html</loc>
@@ -45032,6 +45146,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/he/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/he/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -45429,17 +45548,17 @@
   <url>
     <loc>https://toolsmaya.com/he/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/he/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/he/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/he/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -45449,7 +45568,7 @@
   <url>
     <loc>https://toolsmaya.com/he/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/he/tools/amazon-listing-image-checker.html</loc>
@@ -45459,27 +45578,27 @@
   <url>
     <loc>https://toolsmaya.com/he/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/he/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/he/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/he/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/he/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/he/tools/wallpaper-roll-calculator.html</loc>
@@ -45489,32 +45608,32 @@
   <url>
     <loc>https://toolsmaya.com/he/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/he/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/he/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/he/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/he/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/he/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/he/tools/photography-exposure-calculator.html</loc>
@@ -46947,6 +47066,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/cs/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/cs/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -47344,17 +47468,17 @@
   <url>
     <loc>https://toolsmaya.com/cs/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -47364,7 +47488,7 @@
   <url>
     <loc>https://toolsmaya.com/cs/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/amazon-listing-image-checker.html</loc>
@@ -47374,27 +47498,27 @@
   <url>
     <loc>https://toolsmaya.com/cs/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/wallpaper-roll-calculator.html</loc>
@@ -47404,32 +47528,32 @@
   <url>
     <loc>https://toolsmaya.com/cs/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/photography-exposure-calculator.html</loc>
@@ -48862,6 +48986,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/el/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/el/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -49259,17 +49388,17 @@
   <url>
     <loc>https://toolsmaya.com/el/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/el/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/el/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/el/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -49279,7 +49408,7 @@
   <url>
     <loc>https://toolsmaya.com/el/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/el/tools/amazon-listing-image-checker.html</loc>
@@ -49289,27 +49418,27 @@
   <url>
     <loc>https://toolsmaya.com/el/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/el/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/el/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/el/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/el/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/el/tools/wallpaper-roll-calculator.html</loc>
@@ -49319,32 +49448,32 @@
   <url>
     <loc>https://toolsmaya.com/el/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/el/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/el/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/el/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/el/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/el/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/el/tools/photography-exposure-calculator.html</loc>
@@ -50777,6 +50906,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-vacation-rental-host-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/th/tools/hotel-revenue-calculator.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-hotel-revenue-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/th/tools/grocery-unit-price-comparison-calculator.html</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-grocery-unit-price-comparison-calculator.webp</image:loc></image:image>
@@ -51174,17 +51308,17 @@
   <url>
     <loc>https://toolsmaya.com/th/tools/tiktok-shorts-earnings-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tiktok-shorts-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/readability-clarity-checker.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-readability-clarity-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/ai-prompt-optimizer-token-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-ai-prompt-optimizer-token-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/color-palette-wcag-contrast-checker.html</loc>
@@ -51194,7 +51328,7 @@
   <url>
     <loc>https://toolsmaya.com/th/tools/landed-cost-calculator.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-landed-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/amazon-listing-image-checker.html</loc>
@@ -51204,27 +51338,27 @@
   <url>
     <loc>https://toolsmaya.com/th/tools/freelance-quote-proposal-builder.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-quote-proposal-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/cash-conversion-cycle-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cash-conversion-cycle-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/early-payment-discount-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-early-payment-discount-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/pay-raise-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pay-raise-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/prorated-rent-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-prorated-rent-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/wallpaper-roll-calculator.html</loc>
@@ -51234,32 +51368,32 @@
   <url>
     <loc>https://toolsmaya.com/th/tools/gravel-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gravel-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/roof-pitch-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-roof-pitch-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/trip-fuel-cost-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trip-fuel-cost-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/bike-gear-calculator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bike-gear-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/travel-packing-list-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-travel-packing-list-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/visa-document-checklist-generator.html</loc>
     <lastmod>2026-12-19</lastmod>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-visa-document-checklist-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/photography-exposure-calculator.html</loc>
