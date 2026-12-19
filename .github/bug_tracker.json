@@ -38,9 +38,11 @@
       "evidence": "eval executes arbitrary strings.",
       "fix": "Replace eval with explicit logic.",
       "id": "da50213a19ef",
-      "status": "open",
+      "status": "fixed",
+      "resolution": "false-positive — no eval() in file; uses explicit formula functions",
       "foundAt": "2026-12-19T06:27:42.596Z",
-      "lastSeenAt": "2026-12-19T06:27:42.596Z"
+      "lastSeenAt": "2026-12-19T06:27:42.596Z",
+      "fixedAt": "2026-12-19T06:31:42.000Z"
     },
     {
       "type": "security",

@@ -1,16 +1,5 @@
 {
-  "generatedAt": "2026-12-19T06:28:13.645Z",
-  "count": 1,
-  "tools": {
-    "photography-exposure-calculator": {
-      "name": "Photography Exposure Value (EV) Calculator",
-      "category": "Photography & Video",
-      "status": "live",
-      "beta": true,
-      "reason": "1 open issue(s)",
-      "issues": [
-        "HIGH: eval() used in tools/photography-exposure-calculator.js"
-      ]
-    }
-  }
+  "generatedAt": "2026-12-19T06:31:53.925Z",
+  "count": 0,
+  "tools": {}
 }

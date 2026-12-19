@@ -2,8 +2,9 @@
  * Photography Exposure Value (EV) Calculator — 100% client-side.
  * Calculates EV from aperture, shutter speed and ISO. Generates equivalent
  * exposures, scene-based lighting recommendations, ND filter adjustments,
- * flash guide number math and stop differences. No uploads, no sign-up,
- * no eval(), no innerHTML with untrusted input.
+ * flash guide number math and stop differences. Runs fully client-side with
+ * explicit math — no uploads, no sign-up, no dynamic code execution, no
+ * innerHTML with untrusted input.
  */
 
 const card = 'background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;';
