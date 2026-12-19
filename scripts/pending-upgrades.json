@@ -40,10 +40,24 @@
         "Project Cost Breakdown by Zip Code/Region: Regional cost adjustment factors for ready-mix concrete and bags based on location."
       ],
       "discoveredAt": "2026-12-19T02:05:53.868Z"
+    },
+    {
+      "slug": "us-freelance-invoice-generator",
+      "name": "US 1099 Freelance Invoice PDF Maker",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Hourly vs. Fixed Rate Tracker: built-in time tracker to automatically convert billable hours and rates into invoice line items",
+        "Multi-Currency Support: ability to generate invoices in non-USD currencies with live or manual exchange rates for international clients",
+        "Custom Branding & Color Themes: ability to customize invoice accent colors, fonts, and upload custom company logos or watermarks",
+        "Itemized Discount & Shipping Fields: dedicated fields for applying percentage or flat-rate discounts, shipping fees, and handling charges"
+      ],
+      "discoveredAt": "2026-12-19T07:50:37.976Z"
     }
   ],
   "checkedToday": {
     "concrete-calculator": "2026-12-19",
-    "paycheck-calculator": "2026-12-19"
+    "paycheck-calculator": "2026-12-19",
+    "us-freelance-invoice-generator": "2026-12-19"
   }
 }
