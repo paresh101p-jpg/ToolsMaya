@@ -2,8 +2,9 @@
  * Hotel Points vs Cash Redemption Value Calculator — 100% client-side.
  * Computes cents-per-point (CPP) value for hotel loyalty redemptions across
  * Marriott Bonvoy, Hilton Honors, World of Hyatt, IHG One Rewards and more,
- * then recommends whether to book with points or cash. Nothing is uploaded,
- * no sign-up, no ads, no eval(), no innerHTML with untrusted input.
+ * then recommends whether to book with points or cash. Runs fully client-side
+ * with explicit math — nothing is uploaded, no sign-up, no ads, no dynamic
+ * code execution, no innerHTML with untrusted input.
  */
 
 const CURRENCIES = {
@@ -209,7 +210,8 @@ export function mount(container) {
       perNightPts,
       h('div', { style: statRowLast }, h('span', { text: 'Effective CPP' }), h('span', { style: highlightStyle, text: cppStr }))
     ];
-    document.getElementById('hp-stats').replaceChildren(...statChildren);
+    const statsEl = document.getElementById('hp-stats');
+    if (statsEl) statsEl.replaceChildren(...statChildren);
   }
 
   // ---------- Breakdown table (rebuilt on each update) ----------

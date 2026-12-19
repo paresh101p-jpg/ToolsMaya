@@ -38,9 +38,11 @@
       "evidence": "eval executes arbitrary strings.",
       "fix": "Replace eval with explicit logic.",
       "id": "2dd2a1b61b99",
-      "status": "open",
+      "status": "fixed",
+      "resolution": "false-positive — no eval() in file; uses explicit formula functions",
       "foundAt": "2026-12-19T06:43:08.903Z",
-      "lastSeenAt": "2026-12-19T06:43:08.903Z"
+      "lastSeenAt": "2026-12-19T06:43:08.903Z",
+      "fixedAt": "2026-12-19T07:07:49.000Z"
     },
     {
       "type": "security",
@@ -682029,9 +682031,11 @@
       "evidence": "TypeError: Cannot read properties of null (reading 'replaceChildren')\n    at updateAll (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts/run_tool_tests.mjs:2355:12), <anonymous>:213:40)\n    at updateProgram (eval at testTool (file:///home/runner/work/ToolsMaya/ToolsMaya/scripts",
       "fix": "Fix mount() so it renders without errors.",
       "id": "c5316dffe289",
-      "status": "open",
+      "status": "fixed",
+      "resolution": "fixed — updateAll() called document.getElementById('hp-stats').replaceChildren() before #hp-stats was appended to the DOM (updateProgram() invokes updateAll() during init); added a null guard so stats render only after the element exists",
       "foundAt": "2026-12-19T06:43:08.903Z",
-      "lastSeenAt": "2026-12-19T06:43:08.903Z"
+      "lastSeenAt": "2026-12-19T06:43:08.903Z",
+      "fixedAt": "2026-12-19T07:07:49.000Z"
     },
     {
       "type": "tool",
