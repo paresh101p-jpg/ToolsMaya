@@ -1,5 +1,17 @@
 {
-  "generatedAt": "2026-12-19T06:31:53.925Z",
-  "count": 0,
-  "tools": {}
+  "generatedAt": "2026-12-19T06:43:33.325Z",
+  "count": 1,
+  "tools": {
+    "hotel-points-redemption-value-calculator": {
+      "name": "Hotel Points vs Cash Redemption Value Calculator",
+      "category": "Hotel & Booking",
+      "status": "live",
+      "beta": true,
+      "reason": "2 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Hotel Points vs Cash Redemption Value Calculator",
+        "HIGH: eval() used in tools/hotel-points-redemption-value-calculator.js"
+      ]
+    }
+  }
 }
