@@ -44,6 +44,32 @@ async function ensureJSDOM() {
 /* ------------------------------------------------------------------ */
 
 const TARGETED = {
+  'freelance-quote-proposal-builder': async ({ document, container }) => {
+    const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
+    const q = (s) => container.querySelector(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+
+    if (!q('#q-calc') || !q('#q-preview')) return { ok: true, message: 'skipped: quote UI missing' };
+
+    // Defaults: 500 + 1800 + 400 = 2700 subtotal, 0 discount, 0 tax, 30% deposit => 810 / 1890.
+    q('#q-calc').click();
+    let preview = text('#q-preview');
+    if (!preview.includes('2,700.00')) return { ok: false, message: 'default total should be 2700.00', actual: preview.slice(0, 260) };
+    if (!preview.includes('810.00')) return { ok: false, message: 'deposit should be 810.00', actual: preview.slice(0, 260) };
+
+    // Change discount to 10% and tax to 5%:
+    // subtotal 2700, discount 270 => 2430, tax 121.50 => total 2551.50, deposit 30% 765.45, balance 1786.05.
+    const discount = q('#q-discount');
+    const tax = q('#q-tax');
+    discount.value = '10'; fire(discount); fire(discount, 'change');
+    tax.value = '5'; fire(tax); fire(tax, 'change');
+    q('#q-calc').click();
+    preview = text('#q-preview');
+    if (!preview.includes('2,551.50')) return { ok: false, message: 'total after discount/tax should be 2551.50', actual: preview.slice(0, 320) };
+    if (!preview.includes('765.45')) return { ok: false, message: 'deposit should be 765.45', actual: preview.slice(0, 320) };
+    if (!preview.includes('1,786.05')) return { ok: false, message: 'balance should be 1786.05', actual: preview.slice(0, 320) };
+    return { ok: true };
+  },
   'amazon-listing-image-checker': async ({ document, container, window }) => {
     const analyze = window.__AMZ_ANALYZE__;
     if (typeof analyze !== 'function') return { ok: false, message: 'pixel analyzer not exposed' };

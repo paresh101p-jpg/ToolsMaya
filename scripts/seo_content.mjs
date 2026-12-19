@@ -9372,6 +9372,34 @@ export const TOOL_CONTENT = {
       { q: "Does it work on a phone?", a: "Yes. The layout is mobile-friendly; on a phone you can pick images from your gallery and read the same report." }
     ]
   },
+  "freelance-quote-proposal-builder": {
+    tagline: "Build a clear freelance quote with line items, tax, deposit and a print-ready proposal — privately in your browser.",
+    intro: "A good quote does two jobs: it shows the client exactly what they are paying for, and it protects you from vague scope. Many quote tools make that simple task harder by asking for an account before you can even see a total. This builder keeps it direct — add line items, set a discount or tax, and see the numbers update live.\n\nI made it for freelancers and small agencies who need a clean proposal they can send today. You can copy the quote as text, download a CSV, or print/save the preview as a PDF. Everything runs on your device. One limit to know: this is a quote, not a signed contract or a tax-compliant e-invoice. Use your own terms and local rules before you send it.",
+    features: [
+      "Line items with quantity or hours, rate and automatic line totals",
+      "Live subtotal, discount, tax, grand total, deposit and balance due",
+      "Fixed-price or hourly mode with 14 currencies",
+      "Print-ready proposal preview you can save as a PDF from your browser",
+      "Copy the full quote as text or export the numbers as CSV",
+      "100% client-side — no sign-up, no upload, works offline after the page loads"
+    ],
+    steps: [
+      "Fill in your details, the client's name, the project name and the quote dates.",
+      "Add line items with a description, quantity or hours, and a rate.",
+      "Set discount, tax and deposit percentages if they apply to this job.",
+      "Review the live total and the print-ready proposal preview.",
+      "Copy the quote, download the CSV, or use Print / save PDF to share it with the client."
+    ],
+    faqs: [
+      { q: "Is this the same as an invoice?", a: "No. A quote or proposal is sent before the work is approved. Once the client accepts and the work is delivered, you would usually issue an invoice." },
+      { q: "Can I save the quote as a PDF?", a: "Yes. Use the Print / save PDF button. Your browser's print dialog lets you save the preview as a PDF without uploading anything." },
+      { q: "Does it store client data on a server?", a: "No. The quote lives in your browser tab only. Refreshing or closing the page clears it, so copy or export anything you need to keep." },
+      { q: "Can I charge tax or add a discount?", a: "Yes. Enter a discount percentage, a tax percentage, or both. The totals update automatically, including the deposit and balance due." },
+      { q: "Which currencies are supported?", a: "There are 14 common currencies including USD, EUR, GBP, INR, CAD, AUD, AED and SGD. The currency symbol/format is used for display; no exchange rates are fetched." },
+      { q: "Is this legally binding?", a: "The numbers and terms can be part of an agreement, but this tool does not create a signed contract. Add your own terms and get written approval before starting work." },
+      { q: "Does it work on a phone?", a: "Yes. The form and line-item table are mobile-friendly, and the table scrolls sideways on small screens." }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
