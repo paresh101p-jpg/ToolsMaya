@@ -1,5 +1,16 @@
 {
-  "generatedAt": "2026-12-19T10:26:28.000Z",
-  "count": 0,
-  "tools": {}
+  "generatedAt": "2026-12-19T10:32:43.641Z",
+  "count": 1,
+  "tools": {
+    "personal-color-analysis-palette-generator": {
+      "name": "Personal Color Analysis & Seasonal Palette Generator",
+      "category": "Fashion & Clothing",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "HIGH: Interaction error: Personal Color Analysis & Seasonal Palette Generator"
+      ]
+    }
+  }
 }
