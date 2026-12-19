@@ -15,8 +15,8 @@ const TOOLS_CACHE = 'toolsmaya-tools-v58';
 const SHELL_URLS = [
   './',
   './index.html',
-  './styles.css?v=20261218b',
-  './app.js?v=20261218b',
+  './styles.css?v=20261219a',
+  './app.js?v=20261219a',
   './grammar-assistant.js?v=20261204g',
   './manifest.webmanifest',
   './favicon.svg',
