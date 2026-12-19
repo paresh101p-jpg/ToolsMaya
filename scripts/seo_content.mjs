@@ -7,6 +7,46 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "meal-prep-macro-budget-planner": {
+    tagline: "Plan your 7-day meal prep, hit daily macro targets, auto-generate a grocery list, and stay under your weekly budget.",
+    intro: "Meal prepping saves hours during the workweek, but most macro-planning apps lock weekly meal plans and grocery lists behind $60–$75/year subscriptions. I built this planner so you can map out all 7 days, check your daily protein, carbs, and calories against your targets, and see your exact weekly grocery bill before you ever step into a store.\n\nPick from balanced high-protein templates or add your own custom meals with exact macros and costs. As you build your week, the tool automatically consolidates your ingredients into a clean shopping list and exports your full 7-day schedule to CSV—100% locally in your browser.",
+    features: [
+      "7-day interactive meal prep calendar (Mon–Sun) with one-click 'Copy Day to All 7 Days' for batch cooking.",
+      "Live daily macro comparison against your custom Calorie, Protein, Carb, Fat, and Weekly Budget targets.",
+      "Auto-generated consolidated grocery shopping list with item counts and one-click clipboard copy.",
+      "Global currency support (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, BRL).",
+      "100% client-side and private—download your weekly plan as CSV with no sign-up or paywall."
+    ],
+    steps: [
+      "Set your daily Calorie, Protein, Carb, Fat, and Weekly Budget targets at the top, and choose your currency.",
+      "Click a day tab (Mon–Sun) and add meals from the template list or create a '+ Custom Meal...' with your own macros and cost.",
+      "Use 'Copy Day to All 7 Days' if you eat the same batch-cooked meals on weekdays.",
+      "Check the Weekly Budget badge to see if your plan is under or over budget.",
+      "Click 'Copy Grocery List' before shopping or 'Download Weekly Plan CSV' to save your schedule."
+    ],
+    faqs: [
+      {
+        q: "Is this meal prep and macro planner completely free?",
+        a: "Yes. Unlike subscription meal planners that charge monthly for weekly schedules or grocery lists, every feature here is 100% free with no account required."
+      },
+      {
+        q: "Can I add my own custom recipes and prices?",
+        a: "Yes. Select '+ Custom Meal...' in the dropdown to enter any meal name, calories, protein, carbs, fat, and cost in your local currency."
+      },
+      {
+        q: "How does the grocery list work?",
+        a: "As you add meals across Monday through Sunday, the planner automatically groups matching ingredients and counts how many portions you need for the week."
+      },
+      {
+        q: "Can I export my 7-day meal plan?",
+        a: "Yes. Click 'Download Weekly Plan CSV' to export a spreadsheet-ready file with every day, meal, macro count, and cost."
+      },
+      {
+        q: "Is my diet or budget data stored on any server?",
+        a: "No. Everything runs locally in your browser. Nothing is uploaded or tracked."
+      }
+    ]
+  },
   "recipe-nutrition-label-calculator": {
     tagline: "Calculate exact recipe calories, macros, and cost per serving—and download a clean FDA-style Nutrition Facts label in seconds.",
     intro: "You just nailed a homemade protein pancake or sourdough batch, and now you want to know the real numbers per serving—without hitting a 5-recipe-a-day paywall or creating another account. Most recipe analyzers lock FDA-style nutrition labels behind monthly subscriptions. I built this calculator so home cooks, meal preppers, food bloggers, and cottage-food bakers can get accurate macros, cost per serving, and a crisp downloadable PNG label right in the browser.\n\nPick ingredients from the built-in USDA-style database (or type in your own custom nutrition values), choose grams, ounces, cups, or tablespoons, and scale your batch from 0.5x to 2x with one tap. Every calculation happens locally on your device—your secret family recipes and ingredient costs never touch a server.",

@@ -8274,6 +8274,27 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 375,
+      "slug": "meal-prep-macro-budget-planner",
+      "name": "Meal Prep Macro & Grocery Budget Planner",
+      "category": "Recipe & Nutrition",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4\"/><path d=\"M8 2v4\"/><path d=\"M3 10h18\"/></svg>",
+      "description": "Plan a 7-day meal prep, track daily calories and macros against your targets, auto-generate a grocery list, and stay under your weekly budget.",
+      "features": [
+        "7-day interactive meal prep planner with one-click day copy",
+        "Daily calorie, protein, carb, and fat target tracking",
+        "Auto-generated consolidated weekly grocery shopping list",
+        "Global currency weekly budget tracker (USD, EUR, GBP, INR, etc.)",
+        "100% client-side — no sign-up, CSV export with live progress"
+      ],
+      "searchVolume": "19K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }
