@@ -691,3 +691,9 @@ DATE: 2026-12-19
 TOOL: Bike Gear Ratio & Speed Calculator (https://toolsmaya.com/?tool=bike-gear-calculator)
 TYPE: 3:4 Instagram/Facebook Post
 PROMPT: Clean cycling workshop scene with a road bike drivetrain close-up, chainring and cassette in focus, and a phone showing gear ratio and speed chart, bright natural light, modern sporty aesthetic, 3:4 aspect ratio.
+
+---
+DATE: 2026-12-19
+TOOL: Travel Packing List Generator (https://toolsmaya.com/?tool=travel-packing-list-generator)
+TYPE: 3:4 Instagram/Facebook Post
+PROMPT: Open suitcase on a hotel bed neatly packed with folded clothes, passport, camera and toiletries beside it, with a smartphone showing a smart packing checklist on screen, bright travel aesthetic, 3:4 aspect ratio.
