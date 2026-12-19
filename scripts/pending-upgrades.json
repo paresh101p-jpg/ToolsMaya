@@ -26,14 +26,23 @@
         "Year-to-date (YTD) cumulative tracking: Input field for earnings already accumulated this calendar year to accurately calculate phase-outs for Social Security wage bases and additional Medicare taxes."
       ],
       "discoveredAt": "2026-12-18T22:45:01.521Z"
+    },
+    {
+      "slug": "concrete-calculator",
+      "name": "Concrete Calculator",
+      "category": "General Utilities",
+      "updatedAt": "2026-12-05",
+      "missingFeatures": [
+        "Post-Hole / Fence Post Calculator: Specific volume and bag estimation tailored for setting fence posts with gravel allowance.",
+        "Curb and Gutter Estimator: Specialized shape calculator for calculating volume and materials for concrete curbs, gutters, and sidewalks with aprons.",
+        "Dry Mix vs Wet Yield Conversion: Adjusting yield calculations based on the actual water-to-cement ratio and volume loss from dry mix to mixed concrete.",
+        "Delivery Truck Minimum Load Fee Estimator: Calculates whether the required cubic yards/meters fall below standard supplier minimums and adds extra delivery charges.",
+        "Project Cost Breakdown by Zip Code/Region: Regional cost adjustment factors for ready-mix concrete and bags based on location."
+      ],
+      "discoveredAt": "2026-12-19T02:05:53.868Z"
     }
   ],
   "checkedToday": {
-    "discount-calculator": "2026-12-18",
-    "image-to-pdf": "2026-12-18",
-    "text-to-speech": "2026-12-18",
-    "password-strength-checker": "2026-12-18",
-    "gpa-grade-calculator": "2026-12-18",
-    "paycheck-calculator": "2026-12-18"
+    "concrete-calculator": "2026-12-19"
   }
 }
