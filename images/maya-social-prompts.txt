@@ -631,3 +631,9 @@ DATE: 2026-12-18
 TOOL: Amazon Listing Image Checker (https://toolsmaya.com/?tool=amazon-listing-image-checker)
 TYPE: 3:4 Instagram/Facebook Post
 PROMPT: Bright product-photography desk scene with a tablet showing a square product photo on a white background surrounded by green check badges for size, background and fill, a small camera and softbox light in the background, clean modern ecommerce studio aesthetic, 3:4 aspect ratio.
+
+---
+DATE: 2026-12-19
+TOOL: Freelance Quote & Proposal Builder (https://toolsmaya.com/?tool=freelance-quote-proposal-builder)
+TYPE: 3:4 Instagram/Facebook Post
+PROMPT: Clean freelancer workspace with a laptop showing a polished project quote with line items, a bold total and deposit section, a coffee cup and notebook beside it, soft morning light, modern minimal business aesthetic, 3:4 aspect ratio.
