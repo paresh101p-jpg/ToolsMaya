@@ -44,6 +44,25 @@ async function ensureJSDOM() {
 /* ------------------------------------------------------------------ */
 
 const TARGETED = {
+  'trip-fuel-cost-calculator': async ({ document, container }) => {
+    const q = (s) => container.querySelector(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+    if (!q('#tf-calc') || !q('#tf-results')) return { ok: true, message: 'skipped: trip fuel UI missing' };
+    // Defaults: 120 miles one-way, 25 MPG (US), $3.50/US gallon, 1 passenger
+    // Fuel = 120/25 = 4.8 gal, cost = 16.80, cost/mile = 0.14, L/100km = 9.4086
+    q('#tf-calc').click();
+    let out = text('#tf-results');
+    if (!out.includes('16.80')) return { ok: false, message: 'one-way cost should be 16.80', actual: out.slice(0,320) };
+    if (!out.includes('4.8')) return { ok: false, message: 'fuel needed should be 4.8 US gal', actual: out.slice(0,320) };
+    if (!out.includes('9.41') && !out.includes('9.409')) return { ok: false, message: 'L/100km should be about 9.41', actual: out.slice(0,320) };
+    // Round trip: 240 miles => 9.6 gal => $33.60
+    q('#tf-trip').value = 'round';
+    q('#tf-calc').click();
+    out = text('#tf-results');
+    if (!out.includes('33.60')) return { ok: false, message: 'round trip cost should be 33.60', actual: out.slice(0,320) };
+    if (!out.includes('9.6')) return { ok: false, message: 'round trip fuel should be 9.6 gal', actual: out.slice(0,320) };
+    return { ok: true };
+  },
   'roof-pitch-calculator': async ({ document, container }) => {
     const q = (s) => container.querySelector(s);
     const text = (s) => (container.querySelector(s)?.textContent || '').trim();

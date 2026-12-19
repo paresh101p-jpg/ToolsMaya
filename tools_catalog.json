@@ -8060,6 +8060,28 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 368,
+      "slug": "trip-fuel-cost-calculator",
+      "name": "Trip Fuel Cost & Gas Mileage Calculator",
+      "category": "Automotive & Car",
+      "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 22V8l9-5 9 5v14'/><path d='M7 22v-4h4v4'/><path d='M14 10h2'/><path d='M14 14h2'/><path d='M6 10h2'/><path d='M6 14h2'/></svg>",
+      "description": "Calculate trip fuel cost, gas needed, MPG/L per 100km conversions, round-trip totals, and per-person split from distance and fuel price.",
+      "features": [
+        "Trip fuel cost from distance, efficiency, and fuel price",
+        "MPG (US/UK), km/L, and L/100km efficiency conversions",
+        "One-way or round-trip with cost per mile/km",
+        "Fuel needed in US gallons, UK gallons, and liters",
+        "Optional passenger split and 14 currencies",
+        "Copy report or download CSV — 100% client-side, no sign-up, no upload"
+      ],
+      "searchVolume": "~40K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }

@@ -9596,6 +9596,34 @@ export const TOOL_CONTENT = {
       { q: "Does it work on a phone?", a: "Yes. The calculator is mobile-friendly and runs in your browser with no sign-up." }
     ]
   },
+  "trip-fuel-cost-calculator": {
+    tagline: "Calculate trip fuel cost, gas needed, and MPG conversions for one-way or round trips.",
+    intro: "Fuel costs add up fast on road trips, daily commutes, and delivery routes. But the math gets annoying when distance is in miles, efficiency is in MPG or L/100km, and fuel is priced per gallon or per liter. A small mistake can throw off your budget.\\n\\nThis calculator estimates how much fuel you need and what the trip will cost. Enter distance, fuel efficiency, and fuel price, then switch between one-way and round trip. It also shows cost per mile/km, a per-person split, and conversions between MPG (US/UK), km/L, and L/100km. Everything runs in your browser — no trip data is uploaded.",
+    features: [
+      "Trip fuel cost from distance, fuel efficiency, and fuel price",
+      "One-way or round-trip totals with per-mile and per-km cost",
+      "MPG (US/UK), km/L, and L/100km conversions shown together",
+      "Fuel needed in US gallons, UK gallons, and liters",
+      "Optional passenger split and 14 currencies",
+      "Copy report or download CSV — 100% client-side, no sign-up, no upload"
+    ],
+    steps: [
+      "Choose your currency, distance unit, and enter the trip distance.",
+      "Select one-way or round trip, then enter your vehicle's fuel efficiency.",
+      "Enter the fuel price and choose the price unit (per US gallon, liter, or UK gallon).",
+      "Optionally add passengers to split the total cost.",
+      "Press Calculate fuel cost, then copy the report or download CSV."
+    ],
+    faqs: [
+      { q: "How do I calculate fuel cost for a trip?", a: "Divide trip distance by fuel efficiency to get fuel needed, then multiply by fuel price. This calculator does it automatically and supports round trips and different units." },
+      { q: "What's the difference between MPG and L/100km?", a: "MPG (miles per gallon) measures how far you go per unit of fuel — higher is better. L/100km measures fuel used per 100 km — lower is better. The tool converts between them." },
+      { q: "Does this support round trips?", a: "Yes. Choose Round trip and the calculator doubles the distance for fuel and cost totals." },
+      { q: "Can I split fuel cost between passengers?", a: "Yes. Enter the number of passengers to see the per-person cost." },
+      { q: "Which gallon does it use?", a: "You can choose fuel price per US gallon or UK (imperial) gallon. Results also show fuel needed in US gallons, UK gallons, and liters." },
+      { q: "Is the result exact?", a: "It's an estimate. Real fuel use depends on speed, traffic, terrain, load, tire pressure, weather, and driving style." },
+      { q: "Does it work on a phone?", a: "Yes. The calculator is mobile-friendly and works in your browser with no sign-up." }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

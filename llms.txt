@@ -376,6 +376,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Wallpaper Roll Calculator](https://toolsmaya.com/?tool=wallpaper-roll-calculator): Estimate how many wallpaper rolls you need from wall sizes, openings, roll size and pattern repeat — with cost and CSV export.
 - [Gravel, Sand & Stone Calculator](https://toolsmaya.com/?tool=gravel-calculator): Estimate gravel, sand, or crushed stone volume, weight, bags, and cost from area and depth with material density presets.
 - [Roof Pitch Calculator](https://toolsmaya.com/?tool=roof-pitch-calculator): Calculate roof pitch, angle, slope, rafter length, rise, and roof area from rise/run, pitch, degrees, or percent slope.
+- [Trip Fuel Cost & Gas Mileage Calculator](https://toolsmaya.com/?tool=trip-fuel-cost-calculator): Calculate trip fuel cost, gas needed, MPG/L per 100km conversions, round-trip totals, and per-person split from distance and fuel price.
 
 ## Guides
 
@@ -387,6 +388,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Pay Raise & Salary Increase Calculator Guide | Tools Maya](https://toolsmaya.com/blog/pay-raise-calculator): Guide: Calculate your new pay after a raise by percent, flat amount, or new salary, with a full hourly-to-yearly breakdown. Free, private and instant.
 - [Prorated Rent Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/prorated-rent-calculator): Guide: Calculate prorated rent for a move-in or move-out by actual days, 30-day, or yearly method, with utilities and second-month support. Free, private.
 - [Roof Pitch Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/roof-pitch-calculator): Guide: Calculate roof pitch, angle, slope, rafter length, rise, and roof area from rise/run, pitch, degrees, or percent slope. Free, private and instant.
+- [Trip Fuel Cost & Gas Mileage Calculator Guide | Tools Maya](https://toolsmaya.com/blog/trip-fuel-cost-calculator): Guide: Calculate trip fuel cost, gas needed, MPG/L per 100km conversions, round-trip totals, and per-person split from distance and fuel price.
 - [Wallpaper Roll Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/wallpaper-roll-calculator): Guide: Estimate how many wallpaper rolls you need from wall sizes, openings, roll size and pattern repeat — with cost and CSV export. Free, private.
 - [AI Prompt Optimizer & Token Cost Calculator Guide | Tools](https://toolsmaya.com/blog/ai-prompt-optimizer-token-calculator): Guide: Structure AI prompts with Role, Context, and Constraints, count tokens, and estimate API costs across Gemini, GPT-4o, and Claude. Free, private.
 - [Amazon Listing Image Checker: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/amazon-listing-image-checker): Guide: Check Amazon main-image rules locally — square size, white background, subject fill, borders and watermarks — without uploading a single photo.
