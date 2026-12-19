@@ -8444,6 +8444,28 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 383,
+      "slug": "skincare-routine-step-order-am-pm-organizer",
+      "name": "Skincare Routine Step Order & AM/PM Organizer",
+      "category": "Beauty & Skincare",
+      "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z\"/></svg>",
+      "description": "Enter your skincare products and get them ordered by correct application sequence (cleanser to SPF), split into AM and PM routines, with ingredient compatibility warnings. 100% free, private and client-side.",
+      "features": [
+        "Product list with category and AM/PM assignment",
+        "Correct application order from cleanser to SPF",
+        "Ingredient compatibility warnings (e.g., retinol + vitamin C)",
+        "Morning and evening routine split with step numbers",
+        "Live 0-100% progress indicator",
+        "100% client-side with no sign-up or uploads"
+      ],
+      "searchVolume": "~35K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }

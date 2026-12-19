@@ -10131,6 +10131,51 @@ export const TOOL_CONTENT = {
       { q: 'Is it free and does it work on mobile?', a: 'Yes, 100% free with no ads, sign-up or paywall. The checklist is mobile-friendly and works in your browser.' }
     ]
   },
+
+  'skincare-routine-step-order-am-pm-organizer': {
+    tagline: 'Enter your skincare products and get them ordered by correct application sequence (cleanser to SPF), split into AM and PM routines, with ingredient compatibility warnings.',
+    intro: 'Using great skincare products in the wrong order can stop them from working — or even irritate your skin. I built this Skincare Routine Step Order and AM/PM Organizer so you can list your products, see the right application sequence from cleanser to SPF, and split everything into morning and evening routines with compatibility warnings.\n\nAdd each product with its category (cleanser, toner, serum, exfoliant, eye cream, moisturizer, face oil, sunscreen or mask) and mark AM or PM. The tool sorts everything by the standard application order, builds your AM and PM step lists, and flags common ingredient clashes such as retinol with vitamin C or AHA/BHA with retinol. Everything runs in your browser — your routine stays private.',
+    features: [
+      'Product list with category and AM/PM assignment',
+      'Correct application order from cleanser to SPF',
+      'Ingredient compatibility warnings (e.g., retinol + vitamin C, AHA/BHA + retinol)',
+      'Morning and evening routine split with step numbers',
+      'Live 0-100% progress indicator while organizing',
+      '100% client-side, free and private with no sign-up or uploads'
+    ],
+    steps: [
+      'Add each product with its name and category.',
+      'Mark each product as AM or PM by tapping it.',
+      'Click Organize My Routine and watch the live progress reach 100%.',
+      'Read your ordered AM and PM routines and any compatibility warnings.'
+    ],
+    faqs: [
+      {
+        q: 'Why does skincare application order matter?',
+        a: 'Products are generally applied from thinnest to thickest so each layer can absorb. Sunscreen always goes last in the morning to protect your skin, and treatments such as retinol belong in the evening.'
+      },
+      {
+        q: 'Is my routine data uploaded anywhere?',
+        a: 'No. Everything runs in your browser. Nothing is stored on a server or shared with third parties.'
+      },
+      {
+        q: 'Which product categories are supported?',
+        a: 'Cleanser, toner/essence, serum/treatment, exfoliant (AHA/BHA), eye cream, moisturizer, face oil, sunscreen (SPF), mask and other.'
+      },
+      {
+        q: 'Can I use this on a phone?',
+        a: 'Yes. The layout is responsive and works on any phone or tablet.'
+      },
+      {
+        q: 'What does the compatibility warning mean?',
+        a: 'It flags common ingredient clashes — for example retinol with vitamin C, or AHA/BHA exfoliants with retinol — and suggests using them at different times or on alternate nights.'
+      },
+      {
+        q: 'Is the tool free?',
+        a: 'Yes, it is completely free with no ads, account or hidden paywall.'
+      }
+    ]
+  },
   "photography-exposure-calculator": {
     tagline: "Calculate photography Exposure Value (EV) from aperture, shutter speed and ISO — equivalent exposures, scene presets, ND filters and flash guide number math.",
     intro: "Getting the right exposure is the foundation of a good photo, but juggling aperture, shutter speed and ISO by hand is error-prone. The Photography Exposure Value (EV) Calculator does the math for you so you can set your camera with confidence.\n\nEnter your aperture, shutter speed and ISO to get the EV and EV100 value instantly. The tool then shows equivalent exposures — all aperture/shutter/ISO combinations that give the same exposure — so you can trade depth of field for motion blur without changing brightness. Scene presets (sunny, cloudy, indoor, night and more) suggest starting settings based on lighting conditions. The ND filter calculator tells you what shutter speed to use when you add a filter, and the flash guide number calculator finds the right aperture for your subject distance. Everything runs in your browser — no uploads, no sign-up, no ads.",
