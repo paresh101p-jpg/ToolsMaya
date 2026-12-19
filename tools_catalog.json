@@ -8579,6 +8579,31 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 390,
+      "slug": "shipping-label-packing-slip-generator",
+      "name": "Shipping Label & Packing Slip Generator",
+      "category": "Printing & Labels",
+      "imageUrl": "https://files.catbox.moe/clqexx.webp",
+      "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 002-2H6a2 2 0 002-2v12a2 2 0 002 2z\"/></svg>",
+      "description": "Create print-ready shipping labels and packing slips in your browser. Add sender/recipient addresses, package weight and dimensions, shipping method, tracking number and order items — then print or download. No uploads, no signup, 100% client-side.",
+      "features": [
+        "Sender and recipient address blocks with country support",
+        "Package weight, dimensions and declared value fields",
+        "Shipping method, tracking number and order date inputs",
+        "Order line items table with quantity, SKU and description",
+        "Live 0-100% progress while generating the label and packing slip",
+        "Print-ready shipping label and packing slip preview",
+        "Print via browser (Ctrl+P) or download as HTML file",
+        "Copy shareable tool link, no API, no signup, 100% client-side and private"
+      ],
+      "searchVolume": "~8K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }

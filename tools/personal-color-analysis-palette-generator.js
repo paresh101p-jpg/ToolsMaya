@@ -273,6 +273,12 @@ export function mount(container) {
 
   function renderResults(result, answers) {
     const data = SEASON_DATA[result.season];
+    if (!data) {
+      $('pc-result').classList.add('hidden');
+      $('pc-empty').classList.remove('hidden');
+      $('pc-progress-label').textContent = 'Analysis could not complete — please try again.';
+      return;
+    }
     $('pc-season').textContent = data.name;
     $('pc-season-name').textContent = data.name;
     $('pc-season-icon').textContent = data.icon;
@@ -338,7 +344,8 @@ export function mount(container) {
         clearInterval(timer);
         const result = classifySeason(answers.undertone, answers.hair, answers.eyes, answers.veins, answers.jewelry);
         renderResults(result, answers);
-        $('pc-progress-label').textContent = 'Analysis complete — ' + SEASON_DATA[result.season].name;
+        const seasonData = SEASON_DATA[result.season];
+        $('pc-progress-label').textContent = 'Analysis complete — ' + (seasonData ? seasonData.name : result.season);
       }
     }, 60);
   }

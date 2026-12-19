@@ -8321,6 +8321,39 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'shipping-label-packing-slip-generator': {
+    tagline: 'Create print-ready shipping labels and packing slips — free, private, and offline.',
+    intro: [
+      'Selling online and need to ship orders? This free generator builds a clean, print-ready shipping label and packing slip right in your browser. Fill in sender and recipient addresses, package details, shipping method and order items, then print or download — no account, no carrier login, and nothing leaves your computer.',
+      'Everything runs locally. Your customer addresses and order details stay on your device. It works offline once the page loads, and you can print straight from your browser or save the label as an HTML file.'
+    ],
+    features: [
+      'Sender and recipient address blocks with country support',
+      'Package weight, dimensions and declared value fields',
+      'Shipping method, tracking number and order date inputs',
+      'Order line items table with quantity, SKU and description',
+      'Live 0-100% progress while generating the label and packing slip',
+      'Print-ready shipping label and packing slip preview',
+      'Print via browser (Ctrl+P) or download as HTML file',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Enter the sender and recipient addresses, including city, state, ZIP and country.',
+      'Add package details: weight, dimensions, declared value, shipping method and tracking number.',
+      'Tap + Add item for each product in the order and fill in SKU, name and quantity.',
+      'Tap Generate label & packing slip to preview both documents.',
+      'Print from your browser (Ctrl+P / Cmd+P) or download the label as an HTML file.'
+    ],
+    faqs: [
+      ['Is this shipping label generator free?', 'Yes. It is free with no ads, no sign-up and no paywall.'],
+      ['Do I need a carrier account?', 'No. This tool only formats the label — you buy postage through your carrier (USPS, FedEx, DHL, etc.) and attach the printed label to your package.'],
+      ['Is my customer data uploaded anywhere?', 'No. Everything is processed locally in your browser. Nothing is sent to a server.'],
+      ['Can I print this as a PDF?', 'Yes. Use your browser print dialog (Ctrl+P / Cmd+P) and choose "Save as PDF" as the printer.'],
+      ['What file do I download?', 'An HTML file containing your formatted shipping label and packing slip.'],
+      ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.']
+    ]
+  },
+
   'freight-density-class-calculator': {
     tagline: 'Calculate freight density and estimate NMFC class for LTL shipping — free and private.',
     intro: [
