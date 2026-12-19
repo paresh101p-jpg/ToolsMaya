@@ -8126,6 +8126,28 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 371,
+      "slug": "visa-document-checklist-generator",
+      "name": "Visa Document Checklist Generator",
+      "category": "Visa & Immigration",
+      "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/><circle cx='8.5' cy='7' r='4'/><line x1='18' y1='8' x2='23' y2='13'/><line x1='8' y1='1' x2='8' y2='7'/><line x1='4' y1='1' x2='4' y2='7'/></svg>",
+      "description": "Build a visa document checklist by destination, nationality, trip purpose and stay duration. Tick off documents as you gather them, add embassy-specific items, then copy, print/save PDF or export CSV — 100% client-side.",
+      "features": [
+        "Document checklist by destination (Schengen, USA, UK, Canada, Australia, UAE, Other)",
+        "Purpose extras: tourism, business, student, work and transit",
+        "Check off documents with completion progress bar",
+        "Add/remove custom embassy-specific items per category",
+        "Copy list, print/save PDF, or download CSV",
+        "100% client-side, no sign-up, no upload"
+      ],
+      "searchVolume": "~33K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }

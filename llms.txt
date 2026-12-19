@@ -379,6 +379,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Trip Fuel Cost & Gas Mileage Calculator](https://toolsmaya.com/?tool=trip-fuel-cost-calculator): Calculate trip fuel cost, gas needed, MPG/L per 100km conversions, round-trip totals, and per-person split from distance and fuel price.
 - [Bike Gear Ratio & Speed Calculator](https://toolsmaya.com/?tool=bike-gear-calculator): Calculate bike gear ratio, gear inches, development, and speed at cadence, with multi-cog comparison and skid patch reference.
 - [Travel Packing List Generator](https://toolsmaya.com/?tool=travel-packing-list-generator): Generate a smart travel packing checklist by trip type, weather, days, and activities. Check off items, add custom items, copy, print, or export CSV.
+- [Visa Document Checklist Generator](https://toolsmaya.com/?tool=visa-document-checklist-generator): Build a visa document checklist by destination, nationality, trip purpose and stay duration. Tick off documents as you gather them, add embassy-specific items, then copy, print/save PDF or export CSV — 100% client-side.
 
 ## Guides
 

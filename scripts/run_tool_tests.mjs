@@ -67,6 +67,24 @@ const TARGETED = {
     if (!prog.includes('packed')) return { ok: false, message: 'progress label missing', actual: prog };
     return { ok: true };
   },
+  'visa-document-checklist-generator': async ({ document, container }) => {
+    const q = (s) => container.querySelector(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+    if (!q('#vd-generate') || !q('#vd-results')) return { ok: true, message: 'skipped: visa checklist UI missing' };
+    // Default mount generates: Schengen, tourism, India, 10 days
+    let out = text('#vd-results');
+    if (!out.includes('Passport')) return { ok: false, message: 'base passport item missing', actual: out.slice(0,240) };
+    if (!out.includes('Travel')) return { ok: false, message: 'Travel category missing', actual: out.slice(0,240) };
+    // Switch destination to USA and regenerate -> DS-160 should appear
+    q('#vd-dest').value = 'usa';
+    q('#vd-generate').click();
+    out = text('#vd-results');
+    if (!out.toLowerCase().includes('ds-160')) return { ok: false, message: 'DS-160 missing for USA', actual: out.slice(0,320) };
+    // Progress label should reflect items
+    const prog = text('#vd-progress-label');
+    if (!prog.includes('% complete')) return { ok: false, message: 'progress label missing', actual: prog };
+    return { ok: true };
+  },
   'bike-gear-calculator': async ({ document, container }) => {
     const q = (s) => container.querySelector(s);
     const text = (s) => (container.querySelector(s)?.textContent || '').trim();

@@ -9680,6 +9680,34 @@ export const TOOL_CONTENT = {
       { q: "Does it work on a phone?", a: "Yes. The checklist is mobile-friendly and works in your browser so you can use it while packing." }
     ]
   },
+
+  'visa-document-checklist-generator': {
+    tagline: 'Build a visa document checklist by destination, nationality, trip purpose and stay duration — tick off documents as you gather them.',
+    intro: 'Visa refusals often come down to missing or outdated documents rather than the applicant\u2019s profile. Every embassy has its own list, and requirements change without much notice, so arriving at an appointment with the wrong paperwork can cost weeks. This Visa Document Checklist Generator helps you assemble the right documents before you apply.\n\nPick your destination (Schengen Area, USA, UK, Canada, Australia, UAE or Other), your nationality, trip purpose and planned stay in days. The tool builds a category-wise checklist — identity, application, photos, travel, financial, support documents, ties to home country and more — plus destination-specific extras such as Schengen travel insurance and DS-160 confirmation for the USA. You can check documents off as you gather them, add embassy-specific items, then copy the list, print/save as PDF, or download CSV. Everything runs in your browser — your trip details stay private.',
+    features: [
+      'Visa document checklist by destination: Schengen Area, USA, UK, Canada, Australia, UAE and Other',
+      'Trip-purpose extras: tourism, business, student, work and transit',
+      'Category-wise checklist with check-off progress tracking',
+      'Add and remove custom embassy-specific items in each category',
+      'Copy list, print/save as PDF, or download CSV',
+      '100% client-side, no sign-up, no upload'
+    ],
+    steps: [
+      'Enter your name (optional), nationality, destination, trip purpose and planned stay in days.',
+      'Click Generate checklist to build a category-wise document list.',
+      'Check off documents as you gather them and add any embassy-specific custom items.',
+      'Review your progress with the completion bar and per-category counts.',
+      'Copy the list, download CSV, or print/save it as a PDF checklist.'
+    ],
+    faqs: [
+      { q: 'Does this tool guarantee my visa will be approved?', a: 'No. It is a planning aid that helps you gather commonly requested documents. Final approval depends on the destination\u2019s embassy or consulate and your individual profile.' },
+      { q: 'Can I add my own documents?', a: 'Yes. Each category has an Add item field so you can include embassy-specific documents and remove anything you do not need.' },
+      { q: 'Can I print or save the checklist?', a: 'Yes. Use Print / Save PDF to open a printable checklist view, or download CSV to keep a spreadsheet copy.' },
+      { q: 'Does it store my passport or travel details?', a: 'No. Everything is processed in your browser and nothing is uploaded or saved on Tools Maya.' },
+      { q: 'Which destinations are covered?', a: 'Schengen Area, USA, UK, Canada, Australia, UAE and Other country presets are included, with destination-specific document extras.' },
+      { q: 'Is it free and does it work on mobile?', a: 'Yes, 100% free with no ads, sign-up or paywall. The checklist is mobile-friendly and works in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
