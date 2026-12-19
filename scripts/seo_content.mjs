@@ -7,6 +7,42 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "baby-feeding-sleep-tracker": {
+    tagline: "Log baby feeds (ml/oz), diapers, and naps privately in your browser—with age-based wake windows and pediatrician CSV export.",
+    intro: "At 3 a.m., nobody wants to create an account, dismiss an upsell popup, or wonder which side they fed on last. Most baby tracking apps lock multi-day summaries or export features behind $10/month subscriptions. I built this tracker so tired parents can log a bottle, breastfeed, diaper change, or nap in two taps—100% free and completely private.\n\nSelect your baby's age group (0–12 months) to see typical feeding intervals and wake windows right at the top. Your daily feeding goal updates live as you log, everything saves automatically in your browser's local storage, and you can export a clean CSV before your next pediatrician visit.",
+    features: [
+      "Two-tap logging for Bottle Feeds, Breast Feeds, Wet/Dirty Diapers, and Sleep/Naps.",
+      "Instant ml and fl oz switching plus age-based feeding & wake-window reference (0–12 months).",
+      "Live 0% to 100% daily feeding goal progress bar and total sleep/diaper summary.",
+      "100% private local storage—your baby's schedule never leaves your phone or browser.",
+      "One-click CSV export for sharing logs with your pediatrician or partner."
+    ],
+    steps: [
+      "Select your baby's age range (0–1m, 1–3m, 3–6m, 6–9m, or 9–12m) and preferred volume unit (ml or oz).",
+      "Choose an activity type (Feed, Diaper, or Sleep), enter the amount or minutes, and add an optional note.",
+      "Click '+ Log Entry' to record it with the current timestamp.",
+      "Check the Daily Feeding Goal bar and summary cards to monitor intake, diapers, and total sleep.",
+      "Click 'Export CSV' anytime to download your log for your pediatrician."
+    ],
+    faqs: [
+      {
+        q: "Is my baby's data stored on any server?",
+        a: "No. Everything is saved locally in your browser's localStorage. Nothing is uploaded, shared, or tracked."
+      },
+      {
+        q: "Can I switch between milliliters (ml) and ounces (oz)?",
+        a: "Yes. Use the Volume Unit dropdown at the top to switch between ml and fl oz at any time."
+      },
+      {
+        q: "Are the wake windows and daily feeding targets medical advice?",
+        a: "No—they are general age-based reference ranges. Always follow your pediatrician's specific guidance for your baby."
+      },
+      {
+        q: "Does this tracker work offline?",
+        a: "Yes. Once loaded, it works 100% client-side with no internet connection required."
+      }
+    ]
+  },
   "meditation-binaural-timer": {
     tagline: "Meditate with real-time binaural beats (Theta, Alpha, Delta, 432Hz, 528Hz), interval bells, and a clean session timer—100% free.",
     intro: "You shouldn't have to pay $70 a year just to sit quietly for ten minutes with a gentle bell and calming background frequencies. Most meditation apps lock basic timers, interval chimes, and binaural beats behind monthly paywalls. I built this timer so you can open a browser tab, put on your headphones, and start a focused session in seconds.\n\nEverything is synthesized live in your browser using the Web Audio API—no heavy MP3 downloads, no buffering, and no tracking. Choose Theta (6 Hz) for deep meditation, Alpha (10 Hz) for calm focus, Delta (2 Hz) for sleep, or 432 Hz / 528 Hz tones, set your interval bell, and track your completed minutes locally.",

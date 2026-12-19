@@ -8337,6 +8337,27 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 378,
+      "slug": "baby-feeding-sleep-tracker",
+      "name": "Baby Feeding, Diaper & Sleep Schedule Tracker",
+      "category": "Pregnancy & Parenting",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2a5 5 0 0 1 5 5v2a5 5 0 0 1-10 0V7a5 5 0 0 1 5-5z\"/><path d=\"M5 20a7 7 0 0 1 14 0\"/></svg>",
+      "description": "Track baby bottle/breast feeds (ml/oz), diapers, and naps with age-based wake windows, daily goal progress, and pediatrician CSV export.",
+      "features": [
+        "Quick-log bottle/breast feeds (ml or oz), wet/dirty diapers, and sleep naps",
+        "Age-based feeding interval & wake window reference (0–12 months)",
+        "Live 0% to 100% daily feeding goal progress bar",
+        "Local browser storage — 100% private, no baby data uploaded",
+        "One-click CSV export for pediatrician checkups"
+      ],
+      "searchVolume": "26K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }
