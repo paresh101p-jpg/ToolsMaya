@@ -1,0 +1,60 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /tool_stats/{slug} {
+      allow read: if true;
+
+      allow create: if request.resource.data.keys().hasAll(['slug', 'views', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['slug', 'views', 'webViews', 'appViews', 'updatedAt'])
+        && request.resource.data.slug == slug
+        && request.resource.data.views == 1
+        && request.resource.data.get('webViews', 0) is int
+        && request.resource.data.get('appViews', 0) is int
+        && request.resource.data.get('webViews', 0) >= 0
+        && request.resource.data.get('appViews', 0) >= 0
+        && request.resource.data.get('webViews', 0) + request.resource.data.get('appViews', 0) == 1
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if request.resource.data.keys().hasAll(['slug', 'views', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['slug', 'views', 'webViews', 'appViews', 'updatedAt'])
+        && request.resource.data.slug == resource.data.slug
+        && request.resource.data.views == resource.data.views + 1
+        && request.resource.data.updatedAt == request.time
+        && (
+          (request.resource.data.get('webViews', 0) == resource.data.get('webViews', 0) + 1
+           && request.resource.data.get('appViews', 0) == resource.data.get('appViews', 0))
+          ||
+          (request.resource.data.get('appViews', 0) == resource.data.get('appViews', 0) + 1
+           && request.resource.data.get('webViews', 0) == resource.data.get('webViews', 0))
+        );
+
+      allow delete: if false;
+    }
+
+    match /suggestions/{sugId} {
+      allow read: if true;
+
+      allow create: if request.resource.data.keys().hasOnly(['toolName', 'type', 'status', 'email', 'message'])
+        && request.resource.data.toolName is string
+        && request.resource.data.toolName.size() > 0
+        && request.resource.data.toolName.size() <= 200
+        && request.resource.data.type in ['new', 'bug', 'update']
+        && request.resource.data.status == 'pending'
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 200
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 5000;
+
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status == 'live'
+        && resource.data.status == 'pending';
+
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
