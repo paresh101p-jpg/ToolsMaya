@@ -9540,6 +9540,34 @@ export const TOOL_CONTENT = {
       { q: "Does it work on a phone?", a: "Yes. The calculator is mobile-friendly and the tables scroll on small screens." }
     ]
   },
+  "gravel-calculator": {
+    tagline: "Calculate how much gravel, sand, or stone you need — volume, tons, bags, and cost.",
+    intro: "Ordering gravel or crushed stone is one of those jobs where guessing gets expensive. Too little and your project stalls mid-way; too much and you're paying to haul away a pile you didn't need. The right answer depends on area, depth, and the material's density.\\n\\nThis calculator estimates volume in cubic yards/meters, weight in US tons and tonnes, and optional bag count and cost. Pick a material preset (gravel, crushed stone, sand, topsoil) or enter your own density, then add a waste/compaction percentage for a realistic order. Everything runs in your browser. It's an estimate — material density varies with moisture and rock type, so confirm with your supplier before ordering.",
+    features: [
+      "Length × width or total area input with depth in imperial or metric units",
+      "Material presets: gravel, crushed stone, pea gravel, river rock, dry/wet sand, topsoil, decomposed granite",
+      "Custom density (kg/m³) for any aggregate or soil",
+      "Volume (cu yd/cu ft/m³), weight (US tons/tonnes/lb), and bag count",
+      "Optional cost by cubic yard, cubic meter, ton, tonne, or bag with 14 currencies",
+      "Extra waste/compaction % — copy report or download CSV, 100% client-side"
+    ],
+    steps: [
+      "Choose imperial or metric and enter area (length × width) or a total area.",
+      "Enter the depth you want to fill (for example 3 inches for a path).",
+      "Pick a material preset or enter a custom density, then add a waste/compaction %.",
+      "Optionally enter bag weight and a price to estimate bags and cost.",
+      "Press Calculate gravel, then copy the report or download CSV for your supplier."
+    ],
+    faqs: [
+      { q: "How much gravel do I need?", a: "Multiply area by depth to get volume, then convert to cubic yards or tons using the material density. This calculator does it for you and adds a waste/compaction allowance." },
+      { q: "How many cubic yards are in a ton of gravel?", a: "It depends on density. A common rule is about 1.4 tons per cubic yard for typical gravel, but crushed stone, sand, and wet material vary. Use the material preset or enter the supplier's density." },
+      { q: "How deep should gravel be for a driveway or path?", a: "Paths often use 2–3 inches (5–8 cm). Driveways commonly use 4–6 inches (10–15 cm) in layers. Check your project's requirements and local practice." },
+      { q: "Why add a waste or compaction percentage?", a: "Gravel compacts after spreading, and ground is rarely perfectly level. Adding 5–15% helps avoid ordering too little." },
+      { q: "Does this work for sand, topsoil, or crushed stone?", a: "Yes. Choose the matching preset or enter a custom density in kg/m³ for any bulk material." },
+      { q: "Is the weight exact?", a: "No. It's an estimate based on typical density. Moisture and rock type change weight, so confirm with your supplier whether they sell by ton or cubic yard." },
+      { q: "Does it work on a phone?", a: "Yes. The calculator is mobile-friendly and works in your browser with no sign-up." }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

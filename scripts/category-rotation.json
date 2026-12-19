@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "lastIndex": 29,
-  "lastCategory": "Home & Interior",
-  "totalRuns": 113,
+  "lastIndex": 30,
+  "lastCategory": "Construction & Renovation",
+  "totalRuns": 114,
   "nextIndex": null,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
@@ -214,10 +214,10 @@
     },
     "Construction & Renovation": {
       "index": 30,
-      "toolsAdded": 1,
-      "lastPicked": "2026-12-12",
-      "lastResult": "added",
-      "lastSlug": "tile-quantity-cost-calculator"
+      "toolsAdded": 2,
+      "lastPicked": "2026-12-19",
+      "lastResult": "built",
+      "lastSlug": "gravel-calculator"
     },
     "Architecture & Floor Plan": {
       "index": 31,

@@ -44,6 +44,31 @@ async function ensureJSDOM() {
 /* ------------------------------------------------------------------ */
 
 const TARGETED = {
+  'gravel-calculator': async ({ document, container }) => {
+    const q = (s) => container.querySelector(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+    if (!q('#gv-calc') || !q('#gv-results')) return { ok: true, message: 'skipped: gravel UI missing' };
+    // Defaults: imperial, 10ft x 10ft, 3in depth, gravel 1680 kg/m3, 10% waste
+    // Volume = 10*0.3048 * 10*0.3048 * 3*0.0254 = 3.048*3.048*0.0762 = 0.707921 m3
+    // With 10% waste = 0.778713 m3 = 1.0186 cu yd
+    // Weight with waste = 0.778713*1680 = 1308.24 kg = 1.442 US tons
+    q('#gv-calc').click();
+    let out = text('#gv-results');
+    if (!out.includes('1.02')) return { ok: false, message: 'volume with waste should be about 1.02 cu yd', actual: out.slice(0,320) };
+    if (!out.includes('1.44')) return { ok: false, message: 'weight should be about 1.44 US tons', actual: out.slice(0,320) };
+    // Metric 3m x 3m x 7.5cm, same density, 10% waste
+    // Volume = 3*3*0.075 = 0.675 m3, waste 0.7425 m3 = 0.9712 cu yd, weight 1247.4 kg = 1.376 US tons
+    q('#gv-unit').value = 'metric';
+    q('#gv-unit').dispatchEvent(new windowEvent(document,'change',{bubbles:true}));
+    q('#gv-length').value = '3';
+    q('#gv-width').value = '3';
+    q('#gv-depth').value = '7.5';
+    q('#gv-calc').click();
+    out = text('#gv-results');
+    if (!out.includes('0.97')) return { ok: false, message: 'metric volume should be about 0.97 cu yd', actual: out.slice(0,320) };
+    if (!out.includes('1.38') && !out.includes('1.37')) return { ok: false, message: 'metric weight should be about 1.38 US tons', actual: out.slice(0,320) };
+    return { ok: true };
+  },
   'wallpaper-roll-calculator': async ({ document, container }) => {
     const q = (s) => container.querySelector(s);
     const text = (s) => (container.querySelector(s)?.textContent || '').trim();

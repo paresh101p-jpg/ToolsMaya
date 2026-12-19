@@ -8016,6 +8016,28 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 366,
+      "slug": "gravel-calculator",
+      "name": "Gravel, Sand & Stone Calculator",
+      "category": "Construction & Renovation",
+      "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 20h18'/><path d='M5 20l2-8h10l2 8'/><path d='M8 12l1-4h6l1 4'/><path d='M10 8l.5-2h3l.5 2'/></svg>",
+      "description": "Estimate gravel, sand, or crushed stone volume, weight, bags, and cost from area and depth with material density presets.",
+      "features": [
+        "Length×width or total area with depth in imperial/metric units",
+        "Material presets for gravel, crushed stone, sand, topsoil and custom density",
+        "Volume, US tons/tonnes, and bag count estimates",
+        "Optional cost by cubic yard, cubic meter, ton, tonne, or bag",
+        "Extra waste/compaction % included",
+        "Copy report or download CSV — 100% client-side, no sign-up, no upload"
+      ],
+      "searchVolume": "~35K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }
