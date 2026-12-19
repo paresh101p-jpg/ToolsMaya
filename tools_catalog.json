@@ -7386,7 +7386,7 @@
       "id": 328,
       "slug": "cycling-ftp-power-zones-calculator",
       "name": "Cycling FTP & Power-to-Weight Zones Calculator",
-      "category": "Sports & Fitness",
+      "category": "Health & Fitness",
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/><path d=\"M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2\"/></svg>",
       "description": "Calculate your Cycling FTP, Coggan 7-zone power targets, W/kg rider category, and climb time estimates 100% locally in your browser.",
       "features": [
@@ -8550,6 +8550,30 @@
         "Download processed audio as WAV, 100% client-side and offline"
       ],
       "searchVolume": "~70K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
+    },
+    {
+      "id": 389,
+      "slug": "podcast-rss-feed-generator",
+      "name": "Podcast RSS Feed Generator",
+      "category": "Podcasting & Streaming",
+      "imageUrl": "https://files.catbox.moe/clqexx.webp",
+      "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M11 3.055A9.001 9.001 0 1020.943 11H11a9 9 0 00-9-9zM20.488 9H15V3.512.000M20.488A9 9 0 013.512 20.488M9 13l3 3 3-3\"/></svg>",
+      "description": "Generate a valid RSS 2.0 + iTunes podcast feed XML in your browser. Add episodes with title, description, audio URL, duration and publish date — no uploads, no signup, no server. Download the feed XML and publish to any podcast platform.",
+      "features": [
+        "Valid RSS 2.0 + iTunes podcast feed XML output",
+        "Add unlimited episodes with title, description, audio URL, duration, publish date",
+        "Channel-level details: title, description, website, language, author, email, category, explicit, iTunes image",
+        "Episode-level: explicit, type (full/trailer/bonus), season, episode number",
+        "Live 0-100% progress while generating the feed",
+        "Download feed as .xml file, preview in browser",
+        "Copy shareable tool link, no API, no signup, 100% client-side and private"
+      ],
+      "searchVolume": "~12K/mo",
       "status": "live",
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",

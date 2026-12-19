@@ -6,7 +6,7 @@
       "rule": "google-api-key",
       "title": "Possible google api key in app.js",
       "file": "app.js",
-      "evidence": "AIzaSyCM…",
+      "evidence": "AIzaSyCM\u2026",
       "fix": "Remove the secret from source and rotate it.",
       "id": "7c3db7ce6345",
       "status": "fixed",
@@ -24,7 +24,7 @@
       "fix": "Replace eval with explicit logic.",
       "id": "9e0b7dbd0505",
       "status": "fixed",
-      "resolution": "false-positive — no eval() in file; uses explicit formula functions",
+      "resolution": "false-positive \u2014 no eval() in file; uses explicit formula functions",
       "foundAt": "2026-12-13T18:45:36.712Z",
       "lastSeenAt": "2026-12-14T03:17:42.836Z",
       "fixedAt": "2026-12-14T03:29:23.298Z"
@@ -39,7 +39,7 @@
       "fix": "Replace eval with explicit logic.",
       "id": "2dd2a1b61b99",
       "status": "fixed",
-      "resolution": "false-positive — no eval() in file; uses explicit formula functions",
+      "resolution": "false-positive \u2014 no eval() in file; uses explicit formula functions",
       "foundAt": "2026-12-19T06:43:08.903Z",
       "lastSeenAt": "2026-12-19T06:43:08.903Z",
       "fixedAt": "2026-12-19T07:07:49.000Z"
@@ -54,7 +54,7 @@
       "fix": "Replace eval with explicit logic.",
       "id": "da50213a19ef",
       "status": "fixed",
-      "resolution": "false-positive — no eval() in file; uses explicit formula functions",
+      "resolution": "false-positive \u2014 no eval() in file; uses explicit formula functions",
       "foundAt": "2026-12-19T06:27:42.596Z",
       "lastSeenAt": "2026-12-19T06:27:42.596Z",
       "fixedAt": "2026-12-19T06:31:42.000Z"
@@ -72,7 +72,7 @@
       "foundAt": "2026-12-14T03:07:32.450Z",
       "lastSeenAt": "2026-12-14T03:17:42.836Z",
       "fixedAt": "2026-12-14T03:29:13.115Z",
-      "resolution": "false-positive — no eval() in file; uses explicit formula functions"
+      "resolution": "false-positive \u2014 no eval() in file; uses explicit formula functions"
     },
     {
       "type": "security",
@@ -87,7 +87,7 @@
       "foundAt": "2026-12-14T03:17:42.836Z",
       "lastSeenAt": "2026-12-14T03:17:42.836Z",
       "fixedAt": "2026-12-14T03:29:13.115Z",
-      "resolution": "false-positive — no eval() in file; uses explicit formula functions"
+      "resolution": "false-positive \u2014 no eval() in file; uses explicit formula functions"
     },
     {
       "type": "security",
@@ -102,7 +102,7 @@
       "foundAt": "2026-12-18T10:22:22.263Z",
       "lastSeenAt": "2026-12-18T13:29:26.214Z",
       "fixedAt": "2026-12-18T13:30:00.000Z",
-      "resolution": "Fixed — removed the literal `<script>` sequence from the JSON-LD featureList text (it was only data, not an executable script). The page now has no non-ld+json inline script, so the inline-script rule no longer fires."
+      "resolution": "Fixed \u2014 removed the literal `<script>` sequence from the JSON-LD featureList text (it was only data, not an executable script). The page now has no non-ld+json inline script, so the inline-script rule no longer fires."
     },
     {
       "type": "security",
@@ -176,7 +176,7 @@
       "status": "open",
       "foundAt": "2026-12-14T06:28:48.143Z",
       "lastSeenAt": "2026-12-19T11:11:01.361Z",
-      "resolution": "not-applied-by-design — firebase.json CSP already carries frame-ancestors ('self' + Chrome Extension ID) which is the modern clickjacking protection and permits the extension sidebar. Adding X-Frame-Options (DENY/SAMEORIGIN) would break the chrome-extension:// iframe, violating the project rule to never modify/restrict frame-ancestors in firebase.json.",
+      "resolution": "not-applied-by-design \u2014 firebase.json CSP already carries frame-ancestors ('self' + Chrome Extension ID) which is the modern clickjacking protection and permits the extension sidebar. Adding X-Frame-Options (DENY/SAMEORIGIN) would break the chrome-extension:// iframe, violating the project rule to never modify/restrict frame-ancestors in firebase.json.",
       "reopenedAt": "2026-12-19T10:25:47.337Z"
     },
     {
@@ -686762,12 +686762,14 @@
       "rule": "seo-desc-length",
       "title": "Meta description length 165 (need 140-160)",
       "file": "blog/trending-ai-image-prompts-guide.html",
-      "evidence": "Copy-paste 72+ top world-trending 9:16 AI image prompts for Google Flow, Gemini,…",
+      "evidence": "Copy-paste 72+ top world-trending 9:16 AI image prompts for Google Flow, Gemini,\u2026",
       "fix": "Rewrite the description to 140-160 characters.",
       "id": "130b1b4157d5",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-18T07:00:38.626Z",
-      "lastSeenAt": "2026-12-19T11:11:01.361Z"
+      "lastSeenAt": "2026-12-19T11:11:01.361Z",
+      "resolution": "fixed \u2014 meta description shortened to 158 chars in trending-ai-image-prompts-guide.html",
+      "fixedAt": "2026-12-19T14:40:03.837Z"
     },
     {
       "type": "website",
@@ -686778,9 +686780,11 @@
       "evidence": "",
       "fix": "Add SoftwareApplication JSON-LD.",
       "id": "5beea96bf482",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-18T07:00:38.626Z",
-      "lastSeenAt": "2026-12-19T11:11:01.361Z"
+      "lastSeenAt": "2026-12-19T11:11:01.361Z",
+      "resolution": "fixed \u2014 added SoftwareApplication JSON-LD schema to trending-ai-image-prompts-guide.html",
+      "fixedAt": "2026-12-19T14:40:03.837Z"
     },
     {
       "type": "website",
@@ -686791,9 +686795,11 @@
       "evidence": "72+ Trending 9:16 AI Image Prompts for Men, Women & Couples (2026 Guide) | Tools Maya",
       "fix": "Rewrite the title to 50-60 characters.",
       "id": "7a704d80bc1c",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-18T07:00:38.626Z",
-      "lastSeenAt": "2026-12-19T11:11:01.361Z"
+      "lastSeenAt": "2026-12-19T11:11:01.361Z",
+      "resolution": "fixed \u2014 title shortened to 53 chars in trending-ai-image-prompts-guide.html",
+      "fixedAt": "2026-12-19T14:40:03.837Z"
     },
     {
       "type": "website",
@@ -686804,9 +686810,11 @@
       "evidence": "cycling-ftp-power-zones-calculator",
       "fix": "Use a category listed in catalog.categories.",
       "id": "705fd210d5f3",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-14T19:15:36.144Z",
-      "lastSeenAt": "2026-12-19T11:11:01.361Z"
+      "lastSeenAt": "2026-12-19T11:11:01.361Z",
+      "resolution": "fixed \u2014 cycling-ftp-power-zones-calculator category Sports & Fitness \u2192 Health & Fitness",
+      "fixedAt": "2026-12-19T14:40:03.837Z"
     },
     {
       "type": "tool",
@@ -686818,7 +686826,7 @@
       "fix": "Fix mount() so it renders without errors.",
       "id": "3007a2b236d3",
       "status": "fixed",
-      "resolution": "fixed — hoisted gravelVol to function scope in calculateConcrete(), removed bogus result.gravelVol assignment, and compute bag count from rated yieldPerBag so default 10×10×4in slab = 1.36 yd³ / 62 bags / $372",
+      "resolution": "fixed \u2014 hoisted gravelVol to function scope in calculateConcrete(), removed bogus result.gravelVol assignment, and compute bag count from rated yieldPerBag so default 10\u00d710\u00d74in slab = 1.36 yd\u00b3 / 62 bags / $372",
       "fixedAt": "2026-12-19T09:22:25.000Z",
       "foundAt": "2026-12-19T07:28:54.436Z",
       "lastSeenAt": "2026-12-19T09:11:02.407Z"
@@ -686833,7 +686841,7 @@
       "fix": "Fix mount() so it renders without errors.",
       "id": "c5316dffe289",
       "status": "fixed",
-      "resolution": "fixed — updateAll() called document.getElementById('hp-stats').replaceChildren() before #hp-stats was appended to the DOM (updateProgram() invokes updateAll() during init); added a null guard so stats render only after the element exists",
+      "resolution": "fixed \u2014 updateAll() called document.getElementById('hp-stats').replaceChildren() before #hp-stats was appended to the DOM (updateProgram() invokes updateAll() during init); added a null guard so stats render only after the element exists",
       "foundAt": "2026-12-19T06:43:08.903Z",
       "lastSeenAt": "2026-12-19T06:43:08.903Z",
       "fixedAt": "2026-12-19T07:07:49.000Z"
@@ -686851,7 +686859,7 @@
       "foundAt": "2026-12-18T13:12:32.487Z",
       "lastSeenAt": "2026-12-18T13:29:26.214Z",
       "fixedAt": "2026-12-18T13:30:00.000Z",
-      "resolution": "Fixed — mount() now passes {} (not null) as el() attrs, and the el() helper treats null attrs as {}, so the tool mounts cleanly in jsdom without throwing."
+      "resolution": "Fixed \u2014 mount() now passes {} (not null) as el() attrs, and the el() helper treats null attrs as {}, so the tool mounts cleanly in jsdom without throwing."
     },
     {
       "type": "tool",
@@ -686866,7 +686874,7 @@
       "foundAt": "2026-12-18T13:12:32.487Z",
       "lastSeenAt": "2026-12-18T13:29:26.214Z",
       "fixedAt": "2026-12-18T13:30:00.000Z",
-      "resolution": "Fixed — mount() now passes {} (not null) as el() attrs, and the el() helper treats null attrs as {}, so the tool mounts cleanly in jsdom without throwing."
+      "resolution": "Fixed \u2014 mount() now passes {} (not null) as el() attrs, and the el() helper treats null attrs as {}, so the tool mounts cleanly in jsdom without throwing."
     },
     {
       "type": "tool",
@@ -686893,7 +686901,7 @@
       "fix": "Fix mount() so it renders without errors.",
       "id": "e0164efc9309",
       "status": "fixed",
-      "resolution": "fixed — sutRate was only defined inside calcUS() but referenced in calc()'s employer breakdown; added const sutRate in calc() so the tool mounts and the SUTA employer-cost row renders",
+      "resolution": "fixed \u2014 sutRate was only defined inside calcUS() but referenced in calc()'s employer breakdown; added const sutRate in calc() so the tool mounts and the SUTA employer-cost row renders",
       "fixedAt": "2026-12-19T09:22:25.000Z",
       "foundAt": "2026-12-19T07:33:05.957Z",
       "lastSeenAt": "2026-12-19T09:11:02.407Z"
@@ -686911,7 +686919,7 @@
       "foundAt": "2026-12-14T03:07:32.450Z",
       "lastSeenAt": "2026-12-14T03:17:42.836Z",
       "fixedAt": "2026-12-14T03:29:13.115Z",
-      "resolution": "fixed — const reassignment in mount() replaced with separate wired handler; mount renders cleanly"
+      "resolution": "fixed \u2014 const reassignment in mount() replaced with separate wired handler; mount renders cleanly"
     },
     {
       "type": "tool",
@@ -686922,10 +686930,12 @@
       "evidence": "recipe-nutrition-label-calculator",
       "fix": "Give every tool a unique id.",
       "id": "f3e699597766",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-15T12:49:32.772Z",
       "lastSeenAt": "2026-12-19T11:11:01.361Z",
-      "reopenedAt": "2026-12-19T08:36:28.779Z"
+      "reopenedAt": "2026-12-19T08:36:28.779Z",
+      "resolution": "fixed \u2014 recipe-nutrition-label-calculator id changed 374\u2192387 in tools_catalog.json",
+      "fixedAt": "2026-12-19T14:40:03.837Z"
     },
     {
       "type": "tool",
@@ -687006,7 +687016,7 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
-      "title": "Interaction error: Debt Payoff Strategy Calculator — Snowball vs Avalanche",
+      "title": "Interaction error: Debt Payoff Strategy Calculator \u2014 Snowball vs Avalanche",
       "file": "tools/debt-payoff-strategy-calculator.js",
       "evidence": "Cannot read properties of undefined (reading 'name')",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
@@ -687020,7 +687030,7 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
-      "title": "Interaction error: Debt Payoff Strategy Calculator — Snowball vs Avalanche",
+      "title": "Interaction error: Debt Payoff Strategy Calculator \u2014 Snowball vs Avalanche",
       "file": "tools/debt-payoff-strategy-calculator.js",
       "evidence": "Cannot read properties of undefined (reading 'name')",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
@@ -687034,7 +687044,7 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
-      "title": "Interaction error: Debt Payoff Strategy Calculator — Snowball vs Avalanche",
+      "title": "Interaction error: Debt Payoff Strategy Calculator \u2014 Snowball vs Avalanche",
       "file": "tools/debt-payoff-strategy-calculator.js",
       "evidence": "Cannot read properties of undefined (reading 'name')",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
@@ -687048,7 +687058,7 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
-      "title": "Interaction error: Debt Payoff Strategy Calculator — Snowball vs Avalanche",
+      "title": "Interaction error: Debt Payoff Strategy Calculator \u2014 Snowball vs Avalanche",
       "file": "tools/debt-payoff-strategy-calculator.js",
       "evidence": "Cannot read properties of undefined (reading 'name')",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
@@ -687062,7 +687072,7 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
-      "title": "Interaction error: Debt Payoff Strategy Calculator — Snowball vs Avalanche",
+      "title": "Interaction error: Debt Payoff Strategy Calculator \u2014 Snowball vs Avalanche",
       "file": "tools/debt-payoff-strategy-calculator.js",
       "evidence": "Cannot read properties of undefined (reading 'name')",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
@@ -687076,7 +687086,7 @@
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
-      "title": "Interaction error: Debt Payoff Strategy Calculator — Snowball vs Avalanche",
+      "title": "Interaction error: Debt Payoff Strategy Calculator \u2014 Snowball vs Avalanche",
       "file": "tools/debt-payoff-strategy-calculator.js",
       "evidence": "Cannot read properties of undefined (reading 'name')",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
@@ -687099,7 +687109,7 @@
       "foundAt": "2026-12-18T14:26:43.648Z",
       "lastSeenAt": "2026-12-18T14:26:43.648Z",
       "fixedAt": "2026-12-18T16:18:51.421378Z",
-      "resolution": "Fixed — rebuilt mount() with a one-time DOM shell and results-only refresh so typing no longer recreates the input and loses focus. Clipboard copy uses navigator.clipboard with a safe execCommand fallback. All 360 tool interaction tests pass."
+      "resolution": "Fixed \u2014 rebuilt mount() with a one-time DOM shell and results-only refresh so typing no longer recreates the input and loses focus. Clipboard copy uses navigator.clipboard with a safe execCommand fallback. All 360 tool interaction tests pass."
     },
     {
       "type": "tool",
@@ -687114,7 +687124,7 @@
       "foundAt": "2026-12-18T14:26:43.648Z",
       "lastSeenAt": "2026-12-18T14:26:43.648Z",
       "fixedAt": "2026-12-18T16:18:51.421378Z",
-      "resolution": "Fixed — rebuilt mount() with a one-time DOM shell and results-only refresh so typing no longer recreates the input and loses focus. Clipboard copy uses navigator.clipboard with a safe execCommand fallback. All 360 tool interaction tests pass."
+      "resolution": "Fixed \u2014 rebuilt mount() with a one-time DOM shell and results-only refresh so typing no longer recreates the input and loses focus. Clipboard copy uses navigator.clipboard with a safe execCommand fallback. All 360 tool interaction tests pass."
     },
     {
       "type": "tool",
@@ -687129,7 +687139,7 @@
       "foundAt": "2026-12-18T14:26:43.648Z",
       "lastSeenAt": "2026-12-18T14:26:43.648Z",
       "fixedAt": "2026-12-18T16:18:51.421378Z",
-      "resolution": "Fixed — rebuilt mount() with a one-time DOM shell and results-only refresh so typing no longer recreates the input and loses focus. Clipboard copy uses navigator.clipboard with a safe execCommand fallback. All 360 tool interaction tests pass."
+      "resolution": "Fixed \u2014 rebuilt mount() with a one-time DOM shell and results-only refresh so typing no longer recreates the input and loses focus. Clipboard copy uses navigator.clipboard with a safe execCommand fallback. All 360 tool interaction tests pass."
     },
     {
       "type": "tool",
@@ -687144,7 +687154,7 @@
       "foundAt": "2026-12-18T14:26:43.648Z",
       "lastSeenAt": "2026-12-18T14:26:43.648Z",
       "fixedAt": "2026-12-18T16:18:51.421378Z",
-      "resolution": "Fixed — rebuilt mount() with a one-time DOM shell and results-only refresh so typing no longer recreates the input and loses focus. Clipboard copy uses navigator.clipboard with a safe execCommand fallback. All 360 tool interaction tests pass."
+      "resolution": "Fixed \u2014 rebuilt mount() with a one-time DOM shell and results-only refresh so typing no longer recreates the input and loses focus. Clipboard copy uses navigator.clipboard with a safe execCommand fallback. All 360 tool interaction tests pass."
     },
     {
       "type": "tool",
@@ -687159,13 +687169,13 @@
       "foundAt": "2026-12-18T14:26:43.648Z",
       "lastSeenAt": "2026-12-18T14:26:43.648Z",
       "fixedAt": "2026-12-18T16:18:51.421378Z",
-      "resolution": "Fixed — rebuilt mount() with a one-time DOM shell and results-only refresh so typing no longer recreates the input and loses focus. Clipboard copy uses navigator.clipboard with a safe execCommand fallback. All 360 tool interaction tests pass."
+      "resolution": "Fixed \u2014 rebuilt mount() with a one-time DOM shell and results-only refresh so typing no longer recreates the input and loses focus. Clipboard copy uses navigator.clipboard with a safe execCommand fallback. All 360 tool interaction tests pass."
     },
     {
       "type": "tool",
       "severity": "high",
       "rule": "tool-interaction-error",
-      "title": "Interaction error: Land Area Calculator — Irregular Plot & Coordinate Survey",
+      "title": "Interaction error: Land Area Calculator \u2014 Irregular Plot & Coordinate Survey",
       "file": "tools/land-area-calculator-irregular-plot.js",
       "evidence": "Cannot read properties of undefined (reading '0')",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
@@ -687184,9 +687194,11 @@
       "evidence": "Cannot read properties of undefined (reading 'name')",
       "fix": "Fix the runtime error so inputs and buttons work without throwing.",
       "id": "b9d6426b5634",
-      "status": "open",
+      "status": "fixed",
       "foundAt": "2026-12-19T10:32:16.574Z",
-      "lastSeenAt": "2026-12-19T11:11:01.361Z"
+      "lastSeenAt": "2026-12-19T11:11:01.361Z",
+      "resolution": "fixed \u2014 added undefined guard in renderResults() and analyze() so data.name is never read on undefined",
+      "fixedAt": "2026-12-19T14:40:03.837Z"
     },
     {
       "type": "tool",

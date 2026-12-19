@@ -8288,6 +8288,39 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'podcast-rss-feed-generator': {
+    tagline: 'Generate a valid RSS 2.0 + iTunes podcast feed XML — free, private, and offline.',
+    intro: [
+      'Starting a podcast and need an RSS feed to submit to Apple Podcasts, Spotify, Google Podcasts, and other platforms? This free generator creates a valid RSS 2.0 feed with iTunes tags right in your browser. Add your show details and episodes, then download the feed.xml file — no hosting account, no sign-up, and no server uploads.',
+      'Everything runs locally in your browser. Your podcast details and episode information never leave your device. It works offline once the page is loaded, and the generated feed downloads as an XML file you can publish anywhere.'
+    ],
+    features: [
+      'Valid RSS 2.0 + iTunes podcast feed XML output',
+      'Add unlimited episodes with title, description, audio URL, duration, and publish date',
+      'Channel details: title, description, website, language, author, email, category, explicit rating, iTunes image',
+      'Episode details: explicit, type (full/trailer/bonus), season, and episode number',
+      'Live 0-100% progress while generating the feed',
+      'Preview the generated RSS in the browser before downloading',
+      'Download feed as .xml file, copy shareable tool link',
+      'No API, no signup, 100% client-side and private'
+    ],
+    steps: [
+      'Enter your podcast channel details: title, description, language, author, and category.',
+      'Optionally add website, owner email, iTunes author, summary, and cover image URL.',
+      'Tap + Add episode for each episode and fill in title, description, audio URL, duration, and date.',
+      'Add as many episodes as you need, then tap Generate RSS feed.',
+      'Preview the feed, then download it as podcast-feed.xml and submit it to your podcast platforms.'
+    ],
+    faqs: [
+      ['Is this RSS feed generator free?', 'Yes. It is free with no ads, no sign-up and no paywall.'],
+      ['Which platforms accept this feed?', 'Apple Podcasts, Spotify, Google Podcasts, Amazon Music, and any platform that accepts RSS 2.0 with iTunes tags.'],
+      ['Is my podcast data uploaded anywhere?', 'No. Everything is processed locally in your browser. Nothing is sent to a server.'],
+      ['What file do I download?', 'A podcast-feed.xml file containing your RSS 2.0 feed with iTunes extensions.'],
+      ['Do I need to host my audio files?', 'Yes. This tool generates the feed XML only — you host your audio files separately and put their URLs in the episode fields.'],
+      ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.']
+    ]
+  },
+
   'freight-density-class-calculator': {
     tagline: 'Calculate freight density and estimate NMFC class for LTL shipping — free and private.',
     intro: [
