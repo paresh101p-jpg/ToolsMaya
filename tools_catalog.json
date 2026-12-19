@@ -7994,6 +7994,28 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 365,
+      "slug": "wallpaper-roll-calculator",
+      "name": "Wallpaper Roll Calculator",
+      "category": "Home & Interior",
+      "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='18' rx='1'/><rect x='14' y='3' width='7' height='18' rx='1'/><path d='M10 7h4'/><path d='M10 12h4'/><path d='M10 17h4'/></svg>",
+      "description": "Estimate how many wallpaper rolls you need from wall sizes, openings, roll size and pattern repeat — with cost and CSV export.",
+      "features": [
+        "Strip/drop-based roll estimate (better for pattern repeats) plus area reference",
+        "Multiple walls and door/window openings",
+        "Pattern repeat, trim allowance and extra waste %",
+        "Metric/imperial units and roll cost estimate",
+        "Copy report or download CSV",
+        "14 currencies, 100% client-side, no sign-up, no upload"
+      ],
+      "searchVolume": "~12K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }

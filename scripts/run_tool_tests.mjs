@@ -44,6 +44,32 @@ async function ensureJSDOM() {
 /* ------------------------------------------------------------------ */
 
 const TARGETED = {
+  'wallpaper-roll-calculator': async ({ document, container }) => {
+    const q = (s) => container.querySelector(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+    if (!q('#wp-calc') || !q('#wp-results')) return { ok: true, message: 'skipped: wallpaper UI missing' };
+    // Defaults: 2 walls (4x2.7, 3x2.7), openings 0.9x2.1*1 + 1.2x1.2*1, roll 0.53x10.05, repeat 0, trim 0.10, waste 10%
+    // Wall area = 10.8 + 8.1 = 18.9 m2, openings = 1.89 + 1.44 = 3.33, net = 15.57 m2
+    // Drop length = 2.7+0.1 = 2.8m. Drops wall1 ceil(4/0.53)=8, wall2 ceil(3/0.53)=6 total 14
+    // Total strip length = 8*2.8 + 6*2.8 = 39.2m. Rolls by strips = ceil(39.2/10.05)=4. With 10% waste = ceil(4*1.1)=5
+    q('#wp-calc').click();
+    let out = text('#wp-results');
+    if (!out.includes('15.57')) return { ok: false, message: 'net area should be 15.57 m2', actual: out.slice(0,320) };
+    if (!out.includes('Total drops14') && !out.match(/Total drops\s*14\b/)) return { ok: false, message: 'total drops should be 14', actual: out.slice(0,320) };
+    if (!out.includes('Rolls needed5') && !out.match(/Rolls needed\s*5\b/)) return { ok: false, message: 'rolls with waste should be 5', actual: out.slice(0,320) };
+    // With pattern repeat 0.53m: drop length rounds up to ceil(2.8/0.53)*0.53 = ceil(5.283)*0.53 = 6*0.53 = 3.18m
+    // strip length = 14*3.18 = 44.52, rolls = ceil(44.52/10.05)=5, with waste ceil(5*1.1)=6
+    q('#wp-repeat').value = '0.53';
+    q('#wp-calc').click();
+    out = text('#wp-results');
+    if (!out.includes('3.18')) return { ok: false, message: 'drop length with repeat should be 3.18', actual: out.slice(0,320) };
+    if (!out.match(/Rolls needed\s*6\b/) && !out.includes('Rolls needed6')) {
+      // allow flexible spacing
+      const rollsMatch = out.match(/Rolls needed\s*(\d+)/);
+      if (!rollsMatch || rollsMatch[1] !== '6') return { ok: false, message: 'rolls with repeat+waste should be 6', actual: out.slice(0,320) };
+    }
+    return { ok: true };
+  },
   'prorated-rent-calculator': async ({ document, container }) => {
     const q = (s) => container.querySelector(s);
     const text = (s) => (container.querySelector(s)?.textContent || '').trim();

@@ -9512,6 +9512,34 @@ export const TOOL_CONTENT = {
       { q: "Does it work on a phone?", a: "Yes. The form and results are mobile-friendly." }
     ]
   },
+  "wallpaper-roll-calculator": {
+    tagline: "Estimate how many wallpaper rolls you need — with wall measurements, openings, and pattern repeat.",
+    intro: "Buying wallpaper is easy to misjudge. A quick area calculation can leave you short when pattern repeat, trimming, and awkward wall widths waste material. Running out mid-job is worse, because the next batch may not match perfectly.\n\nThis calculator estimates rolls using a strip/drop method, which is closer to how installers actually cut wallpaper. Add each wall, subtract doors and windows, set your roll size, and include pattern repeat if your wallpaper has one. You'll see rolls needed, net area, drops, and an optional cost estimate. Everything runs in your browser. It's an estimate — always confirm with your installer and buy a little extra from the same batch.",
+    features: [
+      "Strip/drop-based roll estimate that accounts for pattern repeat and trim allowance",
+      "Multiple walls plus door/window openings with quantities",
+      "Metric (m) and imperial (ft) units with common roll defaults",
+      "Extra waste % and optional cost-per-roll estimate",
+      "Area-based roll count shown as a reference comparison",
+      "Copy report or download CSV — 100% client-side, no sign-up, no upload"
+    ],
+    steps: [
+      "Choose meters or feet and enter your wallpaper roll size (width and length).",
+      "Add each wall's width and height. Add doors/windows as openings to subtract.",
+      "Set pattern repeat and trim allowance if your wallpaper is patterned (use 0 for plain).",
+      "Add an extra waste % and optional cost per roll.",
+      "Press Calculate rolls, then copy the report or download CSV."
+    ],
+    faqs: [
+      { q: "How many wallpaper rolls do I need?", a: "It depends on wall area, roll size, and pattern repeat. This tool calculates drops (strips) per wall and divides by usable roll length, then adds your waste allowance for a practical estimate." },
+      { q: "Why is the strip method better than area only?", a: "Wallpaper is hung in vertical strips. Pattern repeats and wall heights create offcuts that area math ignores. The strip/drop method usually gives a more realistic roll count." },
+      { q: "What is pattern repeat?", a: "Pattern repeat is the vertical distance before the design matches again. For patterned wallpaper, each drop may need extra length so patterns line up. Set it to 0 for plain wallpaper." },
+      { q: "Should I subtract doors and windows?", a: "You can, and this tool does. But many installers still keep some extra because openings create offcuts. That's why an extra waste % is included." },
+      { q: "What roll size should I enter?", a: "Check your wallpaper label. Common sizes are 0.53 m × 10.05 m or 1.73 ft × 33 ft, but rolls vary by brand." },
+      { q: "Does this include glue or installation cost?", a: "No. It estimates rolls and optional roll material cost only. Labor, adhesive, and wall prep are separate." },
+      { q: "Does it work on a phone?", a: "Yes. The calculator is mobile-friendly and the tables scroll on small screens." }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "lastIndex": 28,
-  "lastCategory": "Real Estate & Property",
-  "totalRuns": 112,
+  "lastIndex": 29,
+  "lastCategory": "Home & Interior",
+  "totalRuns": 113,
   "nextIndex": null,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
@@ -207,10 +207,10 @@
     },
     "Home & Interior": {
       "index": 29,
-      "toolsAdded": 1,
-      "lastPicked": "2026-12-12",
-      "lastResult": "added",
-      "lastSlug": "paint-quantity-cost-calculator"
+      "toolsAdded": 2,
+      "lastPicked": "2026-12-19",
+      "lastResult": "built",
+      "lastSlug": "wallpaper-roll-calculator"
     },
     "Construction & Renovation": {
       "index": 30,
