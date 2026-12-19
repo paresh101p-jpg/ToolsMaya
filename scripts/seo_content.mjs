@@ -7,6 +7,42 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "body-recomposition-tdee-calculator": {
+    tagline: "Calculate your BMR, TDEE, and exact Cut, Recomposition, or Lean Bulk macros using Mifflin-St Jeor or Katch-McArdle—100% free.",
+    intro: "Trying to lose fat while keeping hard-earned muscle—or lean bulking without adding unwanted fluff—starts with getting your maintenance calories right. Most coaching apps charge $12/month just to run basic BMR and TDEE math. I built this calculator so you can get science-backed calorie and macro targets in seconds without any subscription or account.\n\nIf you know your body fat percentage, enter it and the tool automatically switches from Mifflin-St Jeor to the Katch-McArdle Lean Body Mass formula for tighter accuracy. Toggle between Metric (kg/cm) and Imperial (lb/in), pick your goal (Fat Loss, Body Recomposition, or Lean Bulk), and copy your daily protein, carb, and fat targets with one click.",
+    features: [
+      "Smart formula switching: uses Mifflin-St Jeor by default, or Katch-McArdle (Lean Body Mass) when you enter Body Fat %.",
+      "Three goal modes: Fat Loss (-20% deficit), Body Recomposition (maintenance), and Lean Bulk (+10% surplus).",
+      "Customizable protein target (g per kg of body weight) with automatic fat (25% kcal) and carb allocation.",
+      "Instant Metric (kg/cm) and Imperial (lb/in) unit switching.",
+      "100% client-side and private—your body stats never leave your browser."
+    ],
+    steps: [
+      "Choose Metric (kg/cm) or Imperial (lb/in) at the top right.",
+      "Enter your sex, age, weight, height, and optional Body Fat %.",
+      "Select your weekly activity level and your goal (Fat Loss, Body Recomposition, or Lean Bulk).",
+      "Adjust your protein-per-kg ratio (default 2.0 g/kg for lifting/recomp).",
+      "Click 'Copy Macro Plan' to save your daily calories, protein, carbs, and fat."
+    ],
+    faqs: [
+      {
+        q: "When should I enter my Body Fat %?",
+        a: "If you have a reliable estimate (from DEXA, calipers, or U.S. Navy tape measurements), entering it switches the calculator to Katch-McArdle, which bases your BMR on lean mass rather than total weight."
+      },
+      {
+        q: "What is Body Recomposition?",
+        a: "Body recomposition means eating around your maintenance TDEE with high protein (around 2.0 g/kg) while strength training, allowing you to gradually lose fat and build muscle at the same time."
+      },
+      {
+        q: "How much protein should I set?",
+        a: "For fat loss or recomposition, 1.8 to 2.2 g/kg of body weight is the sweet spot for preserving muscle. For general fitness, 1.4 to 1.6 g/kg works well."
+      },
+      {
+        q: "Is this tool free with no sign-up?",
+        a: "Yes. Everything runs 100% in your browser with zero paywalls, ads, or accounts."
+      }
+    ]
+  },
   "meal-prep-macro-budget-planner": {
     tagline: "Plan your 7-day meal prep, hit daily macro targets, auto-generate a grocery list, and stay under your weekly budget.",
     intro: "Meal prepping saves hours during the workweek, but most macro-planning apps lock weekly meal plans and grocery lists behind $60–$75/year subscriptions. I built this planner so you can map out all 7 days, check your daily protein, carbs, and calories against your targets, and see your exact weekly grocery bill before you ever step into a store.\n\nPick from balanced high-protein templates or add your own custom meals with exact macros and costs. As you build your week, the tool automatically consolidates your ingredients into a clean shopping list and exports your full 7-day schedule to CSV—100% locally in your browser.",

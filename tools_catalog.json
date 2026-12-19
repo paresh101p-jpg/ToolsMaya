@@ -8295,6 +8295,27 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 376,
+      "slug": "body-recomposition-tdee-calculator",
+      "name": "Body Recomposition & Adaptive TDEE Calculator",
+      "category": "Health & Fitness",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z\"/><line x1=\"16\" y1=\"8\" x2=\"2\" y2=\"22\"/><line x1=\"17.5\" y1=\"15\" x2=\"9\" y2=\"15\"/></svg>",
+      "description": "Calculate BMR, TDEE, and custom Cut, Recomposition, or Lean Bulk macros using Mifflin-St Jeor or Katch-McArdle formulas 100% privately.",
+      "features": [
+        "Automatic Mifflin-St Jeor or Katch-McArdle (LBM) formula selection",
+        "Cut (-20%), Body Recomposition (Maintenance), and Lean Bulk (+10%) targets",
+        "Custom protein-per-kg slider and automatic carb/fat split",
+        "Metric (kg/cm) and Imperial (lb/in) instant toggle",
+        "100% client-side — no sign-up, no paywall"
+      ],
+      "searchVolume": "28K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }
