@@ -369,10 +369,12 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Landed Cost Calculator](https://toolsmaya.com/?tool=landed-cost-calculator): Calculate the real per-unit landed cost of imported goods — freight, insurance, duty, tax and fees — plus a target-margin price, 100% client-side.
 - [Amazon Listing Image Checker](https://toolsmaya.com/?tool=amazon-listing-image-checker): Check Amazon main-image rules locally — square size, white background, subject fill, borders and watermarks — without uploading a single photo.
 - [Freelance Quote & Proposal Builder](https://toolsmaya.com/?tool=freelance-quote-proposal-builder): Build a clean freelance quote or project proposal with line items, discount, tax, deposit and a print-ready PDF — 100% client-side.
+- [Cash Conversion Cycle (CCC) Calculator](https://toolsmaya.com/?tool=cash-conversion-cycle-calculator): Calculate your cash conversion cycle from DSO, DIO and DPO to see how many days cash is tied up in operations — 100% client-side.
 
 ## Guides
 
 - [72+ Trending 9:16 AI Image Prompts for Men, Women & Couples (2026 Guide) | Tools Maya](https://toolsmaya.com/blog/trending-ai-image-prompts-guide): Copy-paste 72+ top world-trending 9:16 AI image prompts for Google Flow, Gemini, and Nano Banana. Keep your exact face and body proportions from any reference photo.
+- [Cash Conversion Cycle Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/cash-conversion-cycle-calculator): Guide: Calculate your cash conversion cycle from DSO, DIO and DPO to see how many days cash is tied up in operations — 100% client-side. Free, private.
 - [Freelance Quote & Proposal Builder Guide | Tools Maya](https://toolsmaya.com/blog/freelance-quote-proposal-builder): Guide: Build a clean freelance quote or project proposal with line items, discount, tax, deposit and a print-ready PDF — 100% client-side. Free, private.
 - [AI Prompt Optimizer & Token Cost Calculator Guide | Tools](https://toolsmaya.com/blog/ai-prompt-optimizer-token-calculator): Guide: Structure AI prompts with Role, Context, and Constraints, count tokens, and estimate API costs across Gemini, GPT-4o, and Claude. Free, private.
 - [Amazon Listing Image Checker: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/amazon-listing-image-checker): Guide: Check Amazon main-image rules locally — square size, white background, subject fill, borders and watermarks — without uploading a single photo.

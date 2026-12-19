@@ -7906,6 +7906,28 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false
+    },
+    {
+      "id": 361,
+      "slug": "cash-conversion-cycle-calculator",
+      "name": "Cash Conversion Cycle (CCC) Calculator",
+      "category": "Accounting & Bookkeeping",
+      "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 3'/><path d='M16 3l2 2-2 2'/></svg>",
+      "description": "Calculate your cash conversion cycle from DSO, DIO and DPO to see how many days cash is tied up in operations — 100% client-side.",
+      "features": [
+        "CCC from DSO + DIO − DPO, with direct-days or balance-based inputs",
+        "Shows cash tied in the cycle from revenue/COGS and balances",
+        "Clear status: strong, typical or cash tied up",
+        "Copy a plain-text report or download CSV",
+        "14 currencies and a 365-day (or custom) period",
+        "100% client-side, no sign-up, no upload, works offline after load"
+      ],
+      "searchVolume": "~9K/mo",
+      "status": "live",
+      "updatedAt": "2026-12-19",
+      "createdAt": "2026-12-19",
+      "rankDate": "2026-12-19",
+      "needsFix": false
     }
   ]
 }

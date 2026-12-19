@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "lastIndex": 24,
-  "lastCategory": "Freelancers & Agencies",
-  "totalRuns": 108,
+  "lastIndex": 25,
+  "lastCategory": "Accounting & Bookkeeping",
+  "totalRuns": 109,
   "nextIndex": null,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
@@ -179,10 +179,10 @@
     },
     "Accounting & Bookkeeping": {
       "index": 25,
-      "toolsAdded": 1,
-      "lastPicked": "2026-12-12",
-      "lastResult": "added",
-      "lastSlug": "depreciation-calculator"
+      "toolsAdded": 2,
+      "lastPicked": "2026-12-19",
+      "lastResult": "built",
+      "lastSlug": "cash-conversion-cycle-calculator"
     },
     "Invoice & Billing": {
       "index": 26,

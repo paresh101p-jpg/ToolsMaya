@@ -9400,6 +9400,34 @@ export const TOOL_CONTENT = {
       { q: "Does it work on a phone?", a: "Yes. The form and line-item table are mobile-friendly, and the table scrolls sideways on small screens." }
     ]
   },
+  "cash-conversion-cycle-calculator": {
+    tagline: "See how many days cash is tied up in your business with a clear DSO + DIO − DPO cash conversion cycle.",
+    intro: "Profit on paper does not always mean cash in the bank. If customers pay slowly and inventory sits on shelves, cash gets stuck in the business. The cash conversion cycle (CCC) measures that gap in days: how long it takes to turn money spent on stock and operations back into cash from sales.\n\nI built this calculator so owners and bookkeepers can see the number without a spreadsheet. Enter your balances or type DSO, DIO and DPO directly, and you get the cycle in days plus a plain-English read on whether cash is moving fast or getting trapped. The result is a guide, not audited advice — compare it with your own history and industry norms.",
+    features: [
+      "Computes CCC = DSO + DIO − DPO from balances or direct day inputs",
+      "Shows DSO, DIO, DPO and total cycle days with a clear status label",
+      "Estimates cash tied in the cycle when you enter revenue/COGS and balances",
+      "Copy a plain-text report or download the numbers as CSV",
+      "14 currencies and a custom period (default 365 days)",
+      "100% client-side — no sign-up, no upload, works offline after the page loads"
+    ],
+    steps: [
+      "Pick a currency and choose whether to enter balances or known day values.",
+      "For balances, enter annual revenue, COGS, average receivables, inventory and payables.",
+      "Or switch to days mode and type DSO, DIO and DPO directly.",
+      "Press Calculate CCC to see the cycle, each component and the status.",
+      "Copy the report or download CSV to share it with your accountant or team."
+    ],
+    faqs: [
+      { q: "What is a good cash conversion cycle?", a: "Lower is usually better, and a negative CCC means you collect cash before paying suppliers. What counts as good depends heavily on your industry, so compare with your own past months." },
+      { q: "What do DSO, DIO and DPO mean?", a: "DSO is days sales outstanding (how fast customers pay). DIO is days inventory outstanding (how long stock sits). DPO is days payable outstanding (how long you take to pay suppliers)." },
+      { q: "Can I use this without revenue and COGS numbers?", a: "Yes. Switch to days mode and enter DSO, DIO and DPO directly if you already know them." },
+      { q: "Is the cash-tied figure exact?", a: "It is an estimate based on COGS × CCC / 365. Real working capital depends on timing, seasonality and accounting method." },
+      { q: "Does this tool store my financial data?", a: "No. The calculation runs inside your browser. Nothing is uploaded or saved on a server." },
+      { q: "Can I export the result?", a: "Yes. You can copy a plain-text report or download a CSV with the component days and CCC." },
+      { q: "Does it work on a phone?", a: "Yes. The form and result cards are mobile-friendly." }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

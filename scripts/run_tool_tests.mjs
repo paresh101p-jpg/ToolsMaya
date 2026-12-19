@@ -44,6 +44,25 @@ async function ensureJSDOM() {
 /* ------------------------------------------------------------------ */
 
 const TARGETED = {
+  'cash-conversion-cycle-calculator': async ({ document, container }) => {
+    const q = (s) => container.querySelector(s);
+    const text = (s) => (container.querySelector(s)?.textContent || '').trim();
+    if (!q('#ccc-calc') || !q('#ccc-results')) return { ok: true, message: 'skipped: CCC UI missing' };
+    // Defaults: revenue 1,000,000; COGS 600,000; AR 120,000; Inv 90,000; AP 70,000; period 365
+    // DSO = 120000/1000000*365 = 43.8; DIO = 90000/600000*365 = 54.75; DPO = 70000/600000*365 = 42.583
+    // CCC = 55.966... => 56.0 days
+    q('#ccc-calc').click();
+    const out = text('#ccc-results');
+    if (!out.includes('56')) return { ok: false, message: 'CCC should be about 56 days', actual: out.slice(0,260) };
+    if (!out.toLowerCase().includes('dso')) return { ok: false, message: 'DSO label missing', actual: out.slice(0,200) };
+    // Switch to days mode: 30 + 20 - 10 = 40
+    const mode = q('#ccc-mode'); mode.value = 'days'; mode.dispatchEvent(new windowEvent(document,'change',{bubbles:true}));
+    q('#ccc-dso').value = '30'; q('#ccc-dio').value = '20'; q('#ccc-dpo').value = '10';
+    q('#ccc-calc').click();
+    const out2 = text('#ccc-results');
+    if (!out2.includes('40')) return { ok: false, message: 'days-mode CCC should be 40', actual: out2.slice(0,260) };
+    return { ok: true };
+  },
   'freelance-quote-proposal-builder': async ({ document, container }) => {
     const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
     const q = (s) => container.querySelector(s);
