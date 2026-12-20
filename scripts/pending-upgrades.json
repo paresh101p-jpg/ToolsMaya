@@ -132,11 +132,26 @@
         "Visual Payoff Amortization Chart: Interactive timeline graphs showing the declining balance curve over months for both avalanche and snowball methods."
       ],
       "discoveredAt": "2026-12-20T12:19:06.459Z"
+    },
+    {
+      "slug": "age-calculator",
+      "name": "Age Calculator & Date Difference",
+      "category": "General Utilities",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Dog Age Calculator: convert human years into dog years based on breed size",
+        "Cat Age Calculator: convert human years into cat years for accurate feline age estimation",
+        "Chronological Age vs Mental Age: fun questionnaire to determine mental age versus actual age",
+        "Time Zone Date Difference: calculate age and time between dates across different global time zones",
+        "Export & Share: download your age report or milestone countdown as an image or ICS calendar file"
+      ],
+      "discoveredAt": "2026-12-20T17:43:26.681Z"
     }
   ],
   "checkedToday": {
     "bulk-webp-avif-converter": "2026-12-20",
     "us-sales-tax-calculator": "2026-12-20",
-    "credit-card-payoff-calculator": "2026-12-20"
+    "credit-card-payoff-calculator": "2026-12-20",
+    "age-calculator": "2026-12-20"
   }
 }
