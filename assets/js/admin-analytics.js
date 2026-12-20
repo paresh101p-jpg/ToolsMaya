@@ -89,7 +89,9 @@ function unlock() {
     sessionStorage.setItem('tm_admin_ok', '1');
     document.getElementById('lockScreen').style.display = 'none';
     document.getElementById('app').style.display = 'grid';
-    const savedUrl = localStorage.getItem('tm_gas_url') || 'https://script.google.com/macros/s/AKfycby1qbuA45CKgsX_gVWQ9mQpj8aJPmF48u3_bq-JKxm0bZcvWQaUOrpjNzNR8jsXScm6/exec';
+    const NEW_URL = 'https://script.google.com/macros/s/AKfycby1qbuA45CKgsX_gVWQ9mQpj8aJPmF48u3_bq-JKxm0bZcvWQaUOrpjNzNR8jsXScm6/exec';
+    let savedUrl = localStorage.getItem('tm_gas_url') || NEW_URL;
+    if (savedUrl.includes('AKfycbzRJRkT6wj')) { savedUrl = NEW_URL; localStorage.setItem('tm_gas_url', NEW_URL); }
     document.getElementById('gasUrl').value = savedUrl;
     render();
     document.getElementById('fetchLiveBtn').click();
@@ -132,7 +134,10 @@ document.getElementById('fetchLiveBtn').addEventListener('click', async () => {
 if (sessionStorage.getItem('tm_admin_ok') === '1') {
   document.getElementById('lockScreen').style.display = 'none';
   document.getElementById('app').style.display = 'grid';
-  document.getElementById('gasUrl').value = localStorage.getItem('tm_gas_url') || 'https://script.google.com/macros/s/AKfycby1qbuA45CKgsX_gVWQ9mQpj8aJPmF48u3_bq-JKxm0bZcvWQaUOrpjNzNR8jsXScm6/exec';
+  const NEW_URL = 'https://script.google.com/macros/s/AKfycby1qbuA45CKgsX_gVWQ9mQpj8aJPmF48u3_bq-JKxm0bZcvWQaUOrpjNzNR8jsXScm6/exec';
+  let savedUrl = localStorage.getItem('tm_gas_url') || NEW_URL;
+  if (savedUrl.includes('AKfycbzRJRkT6wj')) { savedUrl = NEW_URL; localStorage.setItem('tm_gas_url', NEW_URL); }
+  document.getElementById('gasUrl').value = savedUrl;
   render();
   document.getElementById('fetchLiveBtn').click();
 }
