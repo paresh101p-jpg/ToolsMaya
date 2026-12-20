@@ -10062,6 +10062,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 463,
+      "slug": "css-border-radius-generator",
+      "name": "CSS Border-Radius & Organic Shape Generator",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"6\"/></svg>",
+      "description": "Design custom CSS border-radius shapes and organic blobs with 4-corner percentage sliders and instant CSS copy.",
+      "features": [
+        "Live interactive shape preview",
+        "4-corner percentage sliders (0-100%)",
+        "1-click CSS copy, 100% client-side"
+      ],
+      "searchVolume": 18000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

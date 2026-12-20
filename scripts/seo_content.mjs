@@ -12096,6 +12096,23 @@ export const TOOL_CONTENT = {
       { q: 'Does it upload my JSON payloads?', a: 'No. Everything runs locally in your browser.' }
     ]
   },
+  'css-border-radius-generator': {
+    tagline: 'Design custom CSS border-radius shapes and organic blobs with live preview.',
+    intro: 'Custom rounded corners and organic blob shapes add personality to cards and avatars without needing SVG files. Our CSS Border-Radius & Organic Shape Generator lets you adjust all four corners independently with a live preview.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Live interactive shape preview',
+      'Independent Top-Left, Top-Right, Bottom-Right, and Bottom-Left sliders',
+      'One-click CSS copy'
+    ],
+    steps: [
+      'Adjust the 4 corner sliders (0% to 100%).',
+      'Click Copy border-radius CSS and paste into your stylesheet.'
+    ],
+    faqs: [
+      { q: 'Is the CSS Border-Radius Generator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Can I use percentage border-radius on any div?', a: 'Yes, percentage border-radius scales smoothly with any element width and height.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

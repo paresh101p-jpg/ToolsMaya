@@ -471,6 +471,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Secure Random Password Generator](https://toolsmaya.com/?tool=secure-password-passphrase-gen): Generate cryptographically strong random passwords (8-128 chars) locally using browser Web Crypto API.
 - [IPv4 Subnet Mask & CIDR Calculator](https://toolsmaya.com/?tool=ipv4-subnet-cidr-calculator): Calculate IPv4 network address, broadcast address, subnet mask, and usable host count from any IP and CIDR prefix (/0 to /32).
 - [JSON Diff & Key Comparator](https://toolsmaya.com/?tool=json-diff-comparator): Compare two JSON objects side-by-side and highlight added, removed, and changed keys recursively in your browser.
+- [CSS Border-Radius & Organic Shape Generator](https://toolsmaya.com/?tool=css-border-radius-generator): Design custom CSS border-radius shapes and organic blobs with 4-corner percentage sliders and instant CSS copy.
 
 ## Guides
 
@@ -490,6 +491,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Cron Expression Builder & Human-Readable Explainer Guide](https://toolsmaya.com/blog/cron-expression-builder): Guide: Build, validate, and decode 5-field Linux/Unix cron expressions into plain English schedules with instant presets. Free, private and instant.
 - [Cron Expression Builder & Next 5 Runs Explainer Guide](https://toolsmaya.com/blog/cron-expression-builder-explainer): Guide: Build, validate, and translate 5-field cron expressions into plain English with the next 5 exact local run timestamps. Free, private and instant.
 - [CSP Header & Content Security Policy Generator Guide](https://toolsmaya.com/blog/csp-header-generator): Guide: Build and customize Content-Security-Policy (CSP) HTTP headers for Nginx, Apache, Cloudflare, and Firebase Hosting. Free, private and instant.
+- [CSS Border-Radius & Organic Shape Generator Guide | Tools](https://toolsmaya.com/blog/css-border-radius-generator): Guide: Design custom CSS border-radius shapes and organic blobs with 4-corner percentage sliders and instant CSS copy. Free, private and instant.
 - [CSS Clamp() Fluid Typography & Spacing Generator Guide](https://toolsmaya.com/blog/css-clamp-fluid-generator): Guide: Generate responsive CSS clamp() values for fluid typography and spacing between mobile and desktop viewports with live preview. Free, private.
 - [CSS Glassmorphism & Backdrop-Filter Generator Guide | Tools](https://toolsmaya.com/blog/css-glassmorphism-generator): Guide: Design frosted-glass UI cards with live blur, opacity, saturation, and border controls and copy cross-browser backdrop-filter CSS. Free, private.
 - [CSS Gradient Text Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/css-gradient-text-generator): Guide: Create eye-catching CSS gradient headlines with live angle, start/end color controls, and cross-browser background-clip CSS. Free, private and instant.
