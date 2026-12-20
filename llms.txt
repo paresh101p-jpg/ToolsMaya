@@ -435,6 +435,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Coffee Brew Ratio, TDS & Extraction Yield Calculator](https://toolsmaya.com/?tool=coffee-brew-ratio-calculator): Calculate exact coffee-to-water brew ratios, bloom water, beverage weight, and extraction yield % for V60, French Press, AeroPress, and Espresso.
 - [Audio Bitrate & Podcast File Size Calculator](https://toolsmaya.com/?tool=audio-bitrate-filesize-calculator): Calculate exact MP3, AAC, and WAV audio file sizes in MB and GB from duration and bitrate (kbps) for podcasts and music.
 - [Video Bitrate & SD Card Storage Calculator](https://toolsmaya.com/?tool=video-bitrate-storage-calculator): Calculate video file size in GB/MB and maximum SD card recording time from video bitrate (Mbps), audio bitrate, and duration.
+- [Print DPI, Megapixels & Poster Size Calculator](https://toolsmaya.com/?tool=print-dpi-size-calculator): Convert image pixel dimensions and target print DPI (300/150/72) into maximum print size in inches and centimeters, megapixels, and aspect ratio.
 
 ## Guides
 
@@ -463,6 +464,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [NDA & Mutual Confidentiality Agreement Generator Guide](https://toolsmaya.com/blog/nda-confidentiality-agreement-generator): Guide: Generate a customizable Mutual or One-Way Non-Disclosure Agreement (NDA) with jurisdiction, term, and signature blocks 100% locally. Free, private.
 - [Paint, Primer & Wall Coverage Calculator Guide | Tools Maya](https://toolsmaya.com/blog/paint-wall-coverage-calculator): Guide: Calculate exact paintable wall area minus doors and windows, gallons and liters needed for 1–3 coats, and total paint cost in 12 currencies.
 - [Podcast Show Notes & Timestamp Chapter Generator Guide](https://toolsmaya.com/blog/podcast-show-notes-chapter-generator): Guide: Format podcast show notes, key takeaways, and YouTube/Spotify MM:SS timestamp chapters in Markdown with one-click copy or .MD export.
+- [Print DPI, Megapixels & Poster Size Calculator Guide](https://toolsmaya.com/blog/print-dpi-size-calculator): Guide: Convert image pixel dimensions and target print DPI (300/150/72) into maximum print size in inches and centimeters, megapixels, and aspect ratio.
 - [Remote Salary & Purchasing Power Parity (PPP) Converter](https://toolsmaya.com/blog/remote-salary-ppp-converter): Guide: Compare remote job offers and salaries across 15 countries using Purchasing Power Parity (PPP) and local currency conversion. Free, private.
 - [Rent vs Buy Home Affordability Calculator Guide | Tools Maya](https://toolsmaya.com/blog/rent-vs-buy-home-calculator): Guide: Compare the 5 to 30 year net wealth of buying a home versus renting and investing the down payment across 12 global currencies. Free, private.
 - [SaaS Churn, LTV & CAC Payback Calculator Guide | Tools Maya](https://toolsmaya.com/blog/saas-ltv-cac-churn-calculator): Guide: Calculate SaaS Customer Lifetime Value (LTV), LTV:CAC ratio, CAC payback period in months, and annualized churn rate. Free, private and instant.

@@ -9371,6 +9371,26 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 427,
+      "slug": "print-dpi-size-calculator",
+      "name": "Print DPI, Megapixels & Poster Size Calculator",
+      "category": "Image & Media",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><path d=\"M21 15l-5-5L5 21\"/></svg>",
+      "description": "Convert image pixel dimensions and target print DPI (300/150/72) into maximum print size in inches and centimeters, megapixels, and aspect ratio.",
+      "features": [
+        "Converts pixel width & height + DPI into inches and cm",
+        "Calculates total megapixels and exact aspect ratio",
+        "Supports 300 DPI fine art, 150 DPI poster, and custom PPI",
+        "1-click summary copy, 100% client-side"
+      ],
+      "searchVolume": 21000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

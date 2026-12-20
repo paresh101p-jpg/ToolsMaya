@@ -11439,6 +11439,26 @@ export const TOOL_CONTENT = {
       { q: 'Does it upload any video files?', a: 'No. Everything is calculated locally in your browser.' }
     ]
   },
+  'print-dpi-size-calculator': {
+    tagline: 'Convert image pixel dimensions and DPI into exact print size in inches, centimeters, megapixels, and aspect ratio.',
+    intro: 'Printing a digital photo or AI artwork without checking DPI can result in blurry posters or cropped edges. Our Print DPI, Megapixels & Poster Size Calculator converts your pixel width, pixel height, and target DPI into maximum print dimensions in both inches and centimeters.\n\nBuilt for photographers, graphic designers, and print-on-demand sellers, it runs 100% locally in your browser with zero sign-up or image uploads.',
+    features: [
+      'Converts pixel dimensions and DPI into inches and centimeters',
+      'Calculates total megapixels and simplified aspect ratio',
+      'Works for 300 DPI photo prints, 150 DPI posters, and large banners',
+      'One-click summary copy'
+    ],
+    steps: [
+      'Enter your image width and height in pixels.',
+      'Set your target print DPI (300 DPI for sharp photo prints, 150 DPI for wall posters).',
+      'Review maximum print size in inches and cm, plus megapixels and aspect ratio.'
+    ],
+    faqs: [
+      { q: 'Is the Print DPI & Size Calculator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'What DPI is best for printing photos?', a: '300 DPI is the industry standard for sharp handheld photo prints and books, while 150 DPI works well for large wall posters.' },
+      { q: 'Does it upload my images?', a: 'No. You only enter pixel dimensions and everything runs locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

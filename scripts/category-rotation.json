@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 89,
-  "lastCategory": "Video & Filmmaking",
-  "totalRuns": 172,
-  "nextIndex": 90,
+  "lastIndex": 90,
+  "lastCategory": "Design & Print",
+  "totalRuns": 173,
+  "nextIndex": 91,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
