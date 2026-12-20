@@ -463,6 +463,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [HEX, RGB & HSL Color Code Converter](https://toolsmaya.com/?tool=color-hex-rgb-hsl-converter): Convert HEX color codes into RGB, HSL, and CSS custom properties with a live interactive color picker.
 - [Text Case Converter & URL Slug Generator](https://toolsmaya.com/?tool=text-case-slug-converter): Convert any text or headline into URL slugs (kebab-case), camelCase, snake_case, Title Case, and UPPERCASE locally.
 - [HTTP Status Code Lookup Reference](https://toolsmaya.com/?tool=http-status-code-reference): Searchable HTTP status code reference (200, 301, 401, 403, 404, 429, 500, 502, 503, 504) for API and web debugging.
+- [URL Encoder, Decoder & Query String Parser](https://toolsmaya.com/?tool=url-encoder-query-parser): Encode or decode URLs with encodeURIComponent/decodeURIComponent and inspect URL query string parameters as JSON.
 
 ## Guides
 
@@ -522,6 +523,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [TDEE, BMR & Macro Split Calculator Guide | Tools Maya](https://toolsmaya.com/blog/tdee-bmr-macro-calculator): Guide: Calculate your Mifflin-St Jeor BMR, daily TDEE maintenance calories, and protein/carbs/fat macro split for fat loss or lean bulk. Free, private.
 - [Text Case Converter & URL Slug Generator Guide | Tools Maya](https://toolsmaya.com/blog/text-case-slug-converter): Guide: Convert any text or headline into URL slugs (kebab-case), camelCase, snake_case, Title Case, and UPPERCASE locally. Free, private and instant.
 - [Unix Timestamp & ISO 8601 Date Converter Guide | Tools Maya](https://toolsmaya.com/blog/unix-timestamp-iso-converter): Guide: Convert Unix epoch timestamps (seconds or milliseconds) into UTC, ISO 8601, and local human-readable dates locally. Free, private and instant.
+- [URL Encoder, Decoder & Query String Parser Guide | Tools](https://toolsmaya.com/blog/url-encoder-query-parser): Guide: Encode or decode URLs with encodeURIComponent/decodeURIComponent and inspect URL query string parameters as JSON. Free, private and instant.
 - [UTM Campaign URL Builder: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/utm-campaign-url-builder): Guide: Build clean Google Analytics 4 (GA4) UTM tracking URLs with source, medium, campaign, term, and content parameters. Free, private and instant.
 - [UUID v4, ULID & NanoID Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/uuid-ulid-nanoid-generator): Guide: Generate cryptographically secure UUID v4, lexicographically sortable ULID, and URL-safe NanoID identifiers in bulk locally. Free, private and instant.
 - [Video Bitrate & SD Card Storage Calculator Guide | Tools](https://toolsmaya.com/blog/video-bitrate-storage-calculator): Guide: Calculate video file size in GB/MB and maximum SD card recording time from video bitrate (Mbps), audio bitrate, and duration. Free, private.

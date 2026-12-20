@@ -1023,6 +1023,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/url-encoder-query-parser",
+      "url": "https://toolsmaya.com/blog/url-encoder-query-parser",
+      "title": "URL Encoder, Decoder & Query String Parser Guide | Tools",
+      "summary": "Guide: Encode or decode URLs with encodeURIComponent/decodeURIComponent and inspect URL query string parameters as JSON. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-url-encoder-query-parser.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/utm-campaign-url-builder",
       "url": "https://toolsmaya.com/blog/utm-campaign-url-builder",
       "title": "UTM Campaign URL Builder: Free Tool, Examples, Tips & FAQ",

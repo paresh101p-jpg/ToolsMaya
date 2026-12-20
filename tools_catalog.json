@@ -9910,6 +9910,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 455,
+      "slug": "url-encoder-query-parser",
+      "name": "URL Encoder, Decoder & Query String Parser",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/></svg>",
+      "description": "Encode or decode URLs with encodeURIComponent/decodeURIComponent and inspect URL query string parameters as JSON.",
+      "features": [
+        "Percent-encodes and decodes URL strings",
+        "Parses URL query parameters into clean JSON",
+        "100% client-side, no server uploads"
+      ],
+      "searchVolume": 34000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

@@ -11954,6 +11954,24 @@ export const TOOL_CONTENT = {
       { q: 'What is the difference between 401 and 403?', a: '401 Unauthorized means missing or invalid authentication, while 403 Forbidden means you are authenticated but lack permission.' }
     ]
   },
+  'url-encoder-query-parser': {
+    tagline: 'Encode or decode URLs and parse query string parameters into clean JSON locally.',
+    intro: 'Debugging OAuth callbacks, webhook URLs, and analytics links often requires encoding or decoding percent-encoded strings and inspecting query parameters. Our URL Encoder, Decoder & Query String Parser handles both in one clean interface.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Instant encodeURIComponent and decodeURIComponent',
+      'Automatic URL query parameter to JSON parser',
+      '100% client-side privacy'
+    ],
+    steps: [
+      'Paste any URL or text string.',
+      'Click Encode or Decode.',
+      'Inspect parsed query parameters in JSON below.'
+    ],
+    faqs: [
+      { q: 'Is the URL Encoder & Query Parser free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it upload my URLs or tokens?', a: 'No. Everything runs locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
