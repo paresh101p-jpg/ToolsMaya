@@ -10081,6 +10081,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 464,
+      "slug": "random-number-dice-coin-tool",
+      "name": "Random Number, Dice & Coin Flip Simulator",
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><circle cx=\"15.5\" cy=\"15.5\" r=\"1.5\"/></svg>",
+      "description": "Generate cryptographically fair random numbers, roll D6 or D20 dice, and flip a virtual coin locally in your browser.",
+      "features": [
+        "Uses Web Crypto API (crypto.getRandomValues) for fair randomness",
+        "Custom min/max random number generator",
+        "Instant D6 dice, D20 dice, and Heads/Tails coin flip"
+      ],
+      "searchVolume": 42000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

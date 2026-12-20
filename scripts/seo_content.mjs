@@ -12113,6 +12113,22 @@ export const TOOL_CONTENT = {
       { q: 'Can I use percentage border-radius on any div?', a: 'Yes, percentage border-radius scales smoothly with any element width and height.' }
     ]
   },
+  'random-number-dice-coin-tool': {
+    tagline: 'Generate fair random numbers, roll D6/D20 dice, and flip a virtual coin locally.',
+    intro: 'Whether you are running a giveaway, playing tabletop RPGs, or settling a tie, you want a fast, ad-free randomizer. Our Random Number, Dice & Coin Flip Simulator uses window.crypto.getRandomValues() for fair, unbiased results right in your browser.\n\nEverything runs 100% locally with zero ads or tracking.',
+    features: [
+      'Custom Min/Max random integer generator',
+      'One-click D6 Dice, D20 Dice, and Coin Flip',
+      'Uses Web Crypto API for unbiased randomness'
+    ],
+    steps: [
+      'Set Min and Max values and click Generate Number, or click Roll D6, Roll D20, or Flip Coin.'
+    ],
+    faqs: [
+      { q: 'Is the Random Number & Dice Simulator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Are the rolls truly random?', a: 'Yes, it uses crypto.getRandomValues() rather than basic Math.random().' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
