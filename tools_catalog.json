@@ -10864,6 +10864,22 @@
         "Billable capacity utilization alert (spots overbooking automatically)",
         "12 global currencies and one-click Copy Proposal Numbers"
       ]
+    },
+    {
+      "id": 509,
+      "slug": "ebitda-profit-calculator",
+      "name": "EBITDA & Net Profit Margin Calculator",
+      "category": "Accounting & Bookkeeping",
+      "description": "Build a full P&L waterfall from Revenue to Gross Profit, EBITDA, EBIT, and Net Income with margin percentages, 12 global currencies, and CSV export.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"10\"/><line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"4\"/><line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"14\"/></svg>",
+      "features": [
+        "Complete P&L waterfall: Revenue, COGS, Gross Profit, OpEx, EBITDA, D&A, EBIT, Interest, Taxes, Net Income",
+        "Margin % displayed for every single line item",
+        "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
+        "One-click Copy P&L Summary and CSV Download, 100% client-side"
+      ]
     }
   ]
 }
