@@ -10553,6 +10553,34 @@ export const TOOL_CONTENT = {
       { q: 'Why does it export as WAV?', a: 'WAV is lossless and fast to encode client-side without quality loss before your final edit.' }
     ]
   },
+  'freelance-retainer-scope-calculator': {
+    tagline: 'See your real effective hourly rate, catch unpaid scope creep early, and calculate exact client overage fees.',
+    intro: [
+      'Monthly retainers feel predictable until a few extra calls and quick revisions quietly add 9 unpaid hours to your month. Paid agency trackers charge  to  per seat just to show you that your effective rate dropped.',
+      'Enter your retainer fee, included hours, actual hours logged, and overage multiplier. You get an instant breakdown of scope creep, recommended overage billing, and net take-home pay in 12 global currencies.'
+    ],
+    features: [
+      'Supports 12 global currencies including USD, EUR, GBP, INR, CAD, AUD, and AED',
+      'Instant comparison between contracted hourly rate and true effective rate',
+      'Configurable overage multiplier (1.0x to 2.0x) for out-of-scope work',
+      'Net take-home estimate after your tax and overhead percentage',
+      'One-click copyable client overage summary for invoices'
+    ],
+    steps: [
+      'Select your billing currency and enter your monthly retainer fee.',
+      'Enter the hours included in your contract and the actual hours you worked.',
+      'Set your overage multiplier (1.25x is standard for rush or extra scope).',
+      'Enter your estimated tax and overhead percentage.',
+      'Click Copy Client Overage Summary to paste the breakdown into your invoice.'
+    ],
+    faqs: [
+      { q: 'What is a good overage multiplier for retainer scope creep?', a: 'Most freelancers and agencies charge 1.25x to 1.5x their base hourly rate for unscheduled out-of-scope hours.' },
+      { q: 'Does this tool save my client rates or financial data?', a: 'No. Everything runs locally in your browser with zero server storage.' },
+      { q: 'How is effective hourly rate calculated?', a: 'It divides your base monthly retainer fee by the actual hours you worked before overage billing.' },
+      { q: 'Can I use this for non-USD clients?', a: 'Yes, you can switch between 12 major global currencies at any time.' },
+      { q: 'When should I send an overage summary to a client?', a: 'Send it as soon as you cross 80–90% of included hours so the client can approve extra budget before month-end.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

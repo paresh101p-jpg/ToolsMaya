@@ -8702,6 +8702,27 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 395,
+      "slug": "freelance-retainer-scope-calculator",
+      "name": "Freelance Retainer & Scope Creep Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/></svg>",
+      "description": "Calculate your true effective hourly rate, detect unpaid scope creep hours, and generate a client overage invoice summary in 12 global currencies.",
+      "features": [
+        "12 global currencies (USD, EUR, GBP, INR, etc.)",
+        "Effective vs contracted hourly rate",
+        "Scope creep % & overage multiplier",
+        "Net take-home after tax & overhead",
+        "One-click client summary copy"
+      ],
+      "searchVolume": 19000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }
