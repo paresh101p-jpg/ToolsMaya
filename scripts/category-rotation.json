@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 56,
-  "lastCategory": "Freelance & Agency Finance",
-  "totalRuns": 139,
-  "nextIndex": 57,
+  "lastIndex": 57,
+  "lastCategory": "Legal & Compliance",
+  "totalRuns": 140,
+  "nextIndex": 58,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {

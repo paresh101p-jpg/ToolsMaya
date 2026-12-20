@@ -10581,6 +10581,34 @@ export const TOOL_CONTENT = {
       { q: 'When should I send an overage summary to a client?', a: 'Send it as soon as you cross 80–90% of included hours so the client can approve extra budget before month-end.' }
     ]
   },
+  'cookie-consent-banner-generator': {
+    tagline: 'Build a lightweight, GDPR and CCPA-ready cookie consent banner with zero monthly subscription fees.',
+    intro: [
+      'Paid cookie consent platforms charge $10 to $29 per month per domain and inject heavy third-party scripts that slow down your Core Web Vitals.',
+      'This generator creates a clean, self-contained HTML and JavaScript banner you can paste before your closing body tag. It includes equal Accept and Reject buttons, custom colors, and localStorage persistence.'
+    ],
+    features: [
+      'Live banner preview as you customize colors, position, and wording',
+      'Equal-prominence Accept All and Reject Non-Essential buttons',
+      'Zero external CDN requests, tracking pixels, or recurring fees',
+      'Persists visitor choice cleanly in browser localStorage',
+      'One-click copyable HTML and vanilla JavaScript snippet'
+    ],
+    steps: [
+      'Choose your banner position (Bottom Bar, Bottom Left, or Bottom Right).',
+      'Pick your background and Accept button colors to match your brand.',
+      'Enter your Privacy Policy URL and customize the consent message.',
+      'Preview the live banner above the code box.',
+      'Click Copy Embed Code and paste it before </body> on your website.'
+    ],
+    faqs: [
+      { q: 'Is this cookie banner free for commercial websites?', a: 'Yes, you can use the generated HTML and JavaScript on unlimited personal or commercial sites with zero fees.' },
+      { q: 'Does it slow down my website or hurt LCP?', a: 'No. It is under 2 KB of inline HTML/JS with zero external network requests.' },
+      { q: 'Why does it include a Reject button?', a: 'GDPR and ePrivacy guidelines require rejecting non-essential cookies to be just as easy as accepting them.' },
+      { q: 'Where is the user choice stored?', a: 'It is saved locally in the visitor browser under localStorage key tm_cookie_consent.' },
+      { q: 'Does this tool collect any data about my site?', a: 'No. Everything is generated 100% locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
