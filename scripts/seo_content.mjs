@@ -11169,6 +11169,34 @@ export const TOOL_CONTENT = {
       { q: 'Is it free?', a: 'Yes, completely free.' }
     ]
   },
+  'podcast-show-notes-chapter-generator': {
+    tagline: 'Build clean podcast show notes and YouTube/Spotify timestamp chapters in Markdown without paid suites.',
+    intro: [
+      'Formatting episode summaries, guest bios, key takeaways, and MM:SS chapters before publishing every week gets repetitive fast. Paid podcast platforms charge $12 to $24 a month for simple show-notes templates.',
+      'Fill in your episode details and chapter timestamps to generate clean Markdown show notes you can copy or download as a .MD file in one click.'
+    ],
+    features: [
+      'Dynamic MM:SS timestamp chapter builder',
+      'Structured Markdown output for YouTube, Spotify, and RSS',
+      'One-click Copy Show Notes and Download .MD',
+      '100% client-side with zero audio or script uploads',
+      'Works offline in any browser'
+    ],
+    steps: [
+      'Enter your Episode Title, Guest Name, and Summary.',
+      'List your Key Takeaways (one per line).',
+      'Add or edit Timestamp Chapters starting at 00:00.',
+      'Preview the formatted Markdown output.',
+      'Click Copy Show Notes or Download .MD.'
+    ],
+    faqs: [
+      { q: 'Why must YouTube chapters start at 00:00?', a: 'YouTube requires the first timestamp to be 00:00 and at least 3 chapters for automatic chapter bars.' },
+      { q: 'Can I paste these into Spotify for Podcasters?', a: 'Yes, MM:SS chapter lines and Markdown/plain text summaries work cleanly.' },
+      { q: 'Does this tool store my episode drafts?', a: 'No. Everything runs locally in your browser.' },
+      { q: 'Is it free?', a: 'Yes, 100% free.' },
+      { q: 'Can I add unlimited chapters?', a: 'Yes, click + Add Chapter as many times as needed.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

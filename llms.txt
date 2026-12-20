@@ -424,6 +424,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Camera Depth of Field (DoF) & Hyperfocal Calculator](https://toolsmaya.com/?tool=camera-dof-hyperfocal-calculator): Calculate near focus, far focus, total depth of field, and hyperfocal distance for Full Frame, APS-C, Micro 4/3, and 1-inch sensors.
 - [Paint, Primer & Wall Coverage Calculator](https://toolsmaya.com/?tool=paint-wall-coverage-calculator): Calculate exact paintable wall area minus doors and windows, gallons and liters needed for 1–3 coats, and total paint cost in 12 currencies.
 - [BPM Tap Tempo & Delay Time (ms) Calculator](https://toolsmaya.com/?tool=bpm-tap-delay-ms-calculator): Tap to find BPM and calculate exact straight, dotted, and triplet delay times in milliseconds plus LFO Hz for music mixing.
+- [Podcast Show Notes & Timestamp Chapter Generator](https://toolsmaya.com/?tool=podcast-show-notes-chapter-generator): Format podcast show notes, key takeaways, and YouTube/Spotify MM:SS timestamp chapters in Markdown with one-click copy or .MD export.
 
 ## Guides
 
@@ -445,6 +446,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [KDP & Print Book Spine & Cover Size Calculator Guide](https://toolsmaya.com/blog/book-spine-cover-calculator): Guide: Calculate exact paperback spine width and full wrap cover dimensions in inches, millimeters, and 300 DPI pixels with 0.125-inch bleed.
 - [NDA & Mutual Confidentiality Agreement Generator Guide](https://toolsmaya.com/blog/nda-confidentiality-agreement-generator): Guide: Generate a customizable Mutual or One-Way Non-Disclosure Agreement (NDA) with jurisdiction, term, and signature blocks 100% locally. Free, private.
 - [Paint, Primer & Wall Coverage Calculator Guide | Tools Maya](https://toolsmaya.com/blog/paint-wall-coverage-calculator): Guide: Calculate exact paintable wall area minus doors and windows, gallons and liters needed for 1–3 coats, and total paint cost in 12 currencies.
+- [Podcast Show Notes & Timestamp Chapter Generator Guide](https://toolsmaya.com/blog/podcast-show-notes-chapter-generator): Guide: Format podcast show notes, key takeaways, and YouTube/Spotify MM:SS timestamp chapters in Markdown with one-click copy or .MD export.
 - [Remote Salary & Purchasing Power Parity (PPP) Converter](https://toolsmaya.com/blog/remote-salary-ppp-converter): Guide: Compare remote job offers and salaries across 15 countries using Purchasing Power Parity (PPP) and local currency conversion. Free, private.
 - [Rent vs Buy Home Affordability Calculator Guide | Tools Maya](https://toolsmaya.com/blog/rent-vs-buy-home-calculator): Guide: Compare the 5 to 30 year net wealth of buying a home versus renting and investing the down payment across 12 global currencies. Free, private.
 - [SaaS MRR, Churn & LTV/CAC Calculator Guide | Tools Maya](https://toolsmaya.com/blog/saas-mrr-churn-ltv-calculator): Guide: Calculate SaaS MRR, ARR, customer lifetime value (LTV), LTV:CAC ratio, and CAC payback months in 12 global currencies. Free, private and instant.

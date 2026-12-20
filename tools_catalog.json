@@ -9143,6 +9143,27 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 416,
+      "slug": "podcast-show-notes-chapter-generator",
+      "name": "Podcast Show Notes & Timestamp Chapter Generator",
+      "category": "Image & Media",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/></svg>",
+      "description": "Format podcast show notes, key takeaways, and YouTube/Spotify MM:SS timestamp chapters in Markdown with one-click copy or .MD export.",
+      "features": [
+        "YouTube & Spotify MM:SS chapter builder",
+        "Markdown show notes & takeaways formatter",
+        "One-click copy & .MD download",
+        "Zero subscription or upload",
+        "100% client-side privacy"
+      ],
+      "searchVolume": 21000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }
