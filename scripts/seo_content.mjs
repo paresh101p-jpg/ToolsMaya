@@ -10693,6 +10693,34 @@ export const TOOL_CONTENT = {
       { q: 'Can HR teams use this for global compensation bands?', a: 'Yes, it gives a fast baseline for location-adjusted remote pay.' }
     ]
   },
+  'ai-system-prompt-json-schema-builder': {
+    tagline: 'Build structured AI system prompts and strict JSON Schema outputs with live token counts in your browser.',
+    intro: [
+      'Hand-writing nested JSON Schema objects for LLM structured outputs is tedious and one missing required field breaks production API calls. Paid prompt studios charge $20 to $50 a month for basic schema editing.',
+      'This builder lets you define your AI role, goal, and hard constraints alongside a strict JSON Schema. You see live token estimates and can copy a ready-to-use payload in one click.'
+    ],
+    features: [
+      'Structured Role, Goal, and Hard Constraints prompt template',
+      'Dynamic field editor for string, number, boolean, and array types',
+      'Strict JSON Schema with additionalProperties: false',
+      'Live character and token count estimate',
+      '100% client-side with zero prompt data sent to any server'
+    ],
+    steps: [
+      'Enter the AI Role, Primary Goal, and Hard Constraints.',
+      'Add or edit fields in the Output JSON Schema section.',
+      'Mark essential fields as Required (Req).',
+      'Check the live token estimate below the field list.',
+      'Click Copy System Prompt + JSON Schema to paste into your API code.'
+    ],
+    faqs: [
+      { q: 'Which LLM APIs support strict JSON Schema?', a: 'OpenAI, Google Gemini, and Anthropic all support structured JSON Schema outputs.' },
+      { q: 'Why is additionalProperties: false included?', a: 'Strict mode requires additionalProperties: false so the model cannot invent extra keys.' },
+      { q: 'How accurate is the token estimate?', a: 'It uses the standard ~4 characters per token rule of thumb for English/JSON.' },
+      { q: 'Are my proprietary system prompts uploaded?', a: 'No. Everything runs locally in your browser.' },
+      { q: 'Can I add or remove schema fields?', a: 'Yes, click + Add Field or × to customize the schema.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

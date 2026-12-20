@@ -8807,6 +8807,27 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 400,
+      "slug": "ai-system-prompt-json-schema-builder",
+      "name": "AI System Prompt & JSON Schema Builder",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/></svg>",
+      "description": "Design structured AI system prompts and strict JSON Schema response formats with live token estimates for OpenAI, Gemini, and Anthropic.",
+      "features": [
+        "Role, goal & hard constraint builder",
+        "Dynamic strict JSON Schema editor",
+        "Live character & token count estimate",
+        "One-click copyable API payload",
+        "100% client-side privacy"
+      ],
+      "searchVolume": 21000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

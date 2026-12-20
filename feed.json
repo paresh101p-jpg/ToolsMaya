@@ -33,6 +33,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/ai-system-prompt-json-schema-builder",
+      "url": "https://toolsmaya.com/blog/ai-system-prompt-json-schema-builder",
+      "title": "AI System Prompt & JSON Schema Builder Guide | Tools Maya",
+      "summary": "Guide: Design structured AI system prompts and strict JSON Schema response formats with live token estimates for OpenAI, Gemini, and Anthropic.",
+      "image": "https://toolsmaya.com/assets/og/tool-ai-system-prompt-json-schema-builder.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/audio-silence-noise-remover",
       "url": "https://toolsmaya.com/blog/audio-silence-noise-remover",
       "title": "Audio Silence & Noise Remover: Free Tool, Examples & FAQ",

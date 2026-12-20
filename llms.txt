@@ -408,10 +408,12 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [E-Commerce Profit Margin & Break-Even ROAS Calculator](https://toolsmaya.com/?tool=ecommerce-profit-roas-calculator): Calculate true e-commerce net profit per order, break-even ROAS, and monthly profit after COGS, shipping, gateway fees, refunds, and ad spend.
 - [SaaS MRR, Churn & LTV/CAC Calculator](https://toolsmaya.com/?tool=saas-mrr-churn-ltv-calculator): Calculate SaaS MRR, ARR, customer lifetime value (LTV), LTV:CAC ratio, and CAC payback months in 12 global currencies.
 - [Remote Salary & Purchasing Power Parity (PPP) Converter](https://toolsmaya.com/?tool=remote-salary-ppp-converter): Compare remote job offers and salaries across 15 countries using Purchasing Power Parity (PPP) and local currency conversion.
+- [AI System Prompt & JSON Schema Builder](https://toolsmaya.com/?tool=ai-system-prompt-json-schema-builder): Design structured AI system prompts and strict JSON Schema response formats with live token estimates for OpenAI, Gemini, and Anthropic.
 
 ## Guides
 
 - [72+ Trending 9:16 AI Image Prompts Guide | Tools Maya](https://toolsmaya.com/blog/trending-ai-image-prompts-guide): Copy-paste 72+ trending 9:16 AI image prompts for Google Flow, Gemini, and Nano Banana. Keep your real face and body proportions from any reference photo.
+- [AI System Prompt & JSON Schema Builder Guide | Tools Maya](https://toolsmaya.com/blog/ai-system-prompt-json-schema-builder): Guide: Design structured AI system prompts and strict JSON Schema response formats with live token estimates for OpenAI, Gemini, and Anthropic.
 - [Audio Silence & Noise Remover: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/audio-silence-noise-remover): Guide: Automatically detect and remove dead air, long pauses, and low-frequency rumble from podcasts or voiceovers 100% locally in your browser.
 - [Cookie Consent Banner Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/cookie-consent-banner-generator): Guide: Generate a lightweight, GDPR and CCPA-ready cookie consent banner with Accept/Reject buttons and zero monthly fees. Free, private and instant.
 - [E-Commerce Profit Margin & Break-Even ROAS Calculator Guide](https://toolsmaya.com/blog/ecommerce-profit-roas-calculator): Guide: Calculate true e-commerce net profit per order, break-even ROAS, and monthly profit after COGS, shipping, gateway fees, refunds, and ad spend.

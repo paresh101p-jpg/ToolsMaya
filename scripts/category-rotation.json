@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 60,
-  "lastCategory": "HR & Remote Work",
-  "totalRuns": 143,
-  "nextIndex": 61,
+  "lastIndex": 61,
+  "lastCategory": "AI & Prompt Engineering",
+  "totalRuns": 144,
+  "nextIndex": 62,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
