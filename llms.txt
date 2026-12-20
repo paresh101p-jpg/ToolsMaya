@@ -459,6 +459,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Regex Tester & Live Match Inspector](https://toolsmaya.com/?tool=regex-tester-live-tool): Test JavaScript regular expressions (RegExp) with custom flags (g, i, m) and inspect every match and index locally.
 - [Unix Timestamp & ISO 8601 Date Converter](https://toolsmaya.com/?tool=unix-timestamp-iso-converter): Convert Unix epoch timestamps (seconds or milliseconds) into UTC, ISO 8601, and local human-readable dates locally.
 - [JWT Decoder & Expiry Inspector](https://toolsmaya.com/?tool=jwt-decoder-inspector): Decode JSON Web Tokens (JWT) header and payload claims and check token expiration (exp) 100% locally in your browser.
+- [JSON to CSV & CSV to JSON Converter](https://toolsmaya.com/?tool=json-csv-two-way-converter): Convert JSON arrays to CSV spreadsheets or CSV rows back to JSON arrays instantly and privately in your browser.
 
 ## Guides
 
@@ -489,6 +490,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [HMAC-SHA256 & Webhook Signature Generator Guide | Tools Maya](https://toolsmaya.com/blog/hmac-sha256-signature-generator): Guide: Generate HMAC-SHA256, HMAC-SHA512, and HMAC-SHA1 signatures in Hex and Base64 locally in your browser using Web Crypto API. Free, private and instant.
 - [Home Solar Panel Size, Battery & Payback Calculator Guide](https://toolsmaya.com/blog/solar-panel-payback-calculator): Guide: Calculate recommended home solar system size (kW), 400W panel count, net installation cost after tax credits, and payback period in years.
 - [Jet Lag Recovery Planner: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/jet-lag-recovery-planner): Guide: Calculate your time shift and get a day-by-day sleep and light-exposure jet lag plan using browser timezone data. Private and free. Free, private.
+- [JSON to CSV & CSV to JSON Converter Guide | Tools Maya](https://toolsmaya.com/blog/json-csv-two-way-converter): Guide: Convert JSON arrays to CSV spreadsheets or CSV rows back to JSON arrays instantly and privately in your browser. Free, private and instant.
 - [JSON to CSV & Excel Table Converter Guide | Tools Maya](https://toolsmaya.com/blog/json-to-csv-table-converter): Guide: Flatten nested JSON arrays and objects into a live table preview and export Excel-ready UTF-8 CSV or TSV files 100% locally. Free, private and instant.
 - [JSON to TypeScript Interface & Zod Schema Generator Guide](https://toolsmaya.com/blog/json-to-ts-zod-generator): Guide: Convert any JSON payload into clean TypeScript interfaces or Zod validation schemas instantly in your browser. Free, private and instant.
 - [JSON-LD Schema Markup Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/json-ld-schema-generator): Guide: Generate valid Schema.org JSON-LD structured data for Article, SoftwareApplication, and FAQPage rich snippets. Free, private and instant.

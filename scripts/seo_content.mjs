@@ -11885,6 +11885,24 @@ export const TOOL_CONTENT = {
       { q: 'Are my JWT tokens sent to a server?', a: 'No. Decoding happens 100% locally in your browser.' }
     ]
   },
+  'json-csv-two-way-converter': {
+    tagline: 'Convert JSON arrays to CSV or CSV spreadsheets back to JSON arrays locally.',
+    intro: 'Analysts and developers frequently need to move data between JSON APIs and CSV spreadsheets. Our JSON to CSV & CSV to JSON Converter handles two-way conversion right in your browser without uploading sensitive datasets.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Two-way JSON Array to CSV and CSV to JSON conversion',
+      'Properly escapes commas and quotes in CSV output',
+      'One-click copy'
+    ],
+    steps: [
+      'Select JSON Array to CSV or CSV to JSON Array.',
+      'Paste your JSON or CSV data.',
+      'Click Copy Output to use in Excel, Google Sheets, or your code.'
+    ],
+    faqs: [
+      { q: 'Is the JSON & CSV Converter free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it upload my data?', a: 'No. All parsing and conversion run locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
