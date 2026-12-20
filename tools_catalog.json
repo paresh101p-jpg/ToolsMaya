@@ -10768,6 +10768,22 @@
         "Built-in viral hook idea generator with custom topic and one-click Copy",
         "100% client-side with zero sign-up or uploads"
       ]
+    },
+    {
+      "id": 503,
+      "slug": "blog-headline-analyzer",
+      "name": "Blog Headline Analyzer & Score Checker",
+      "category": "Writing & Content",
+      "description": "Score your blog titles and headlines from 0 to 100 with power/emotional word analysis, Google 60-char SERP preview, and actionable CTR improvement tips.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7V4h16v3\"/><path d=\"M9 20h6\"/><path d=\"M12 4v16\"/></svg>",
+      "features": [
+        "Instant 0–100 headline score based on length, numbers, power words, and emotion",
+        "Live Google SERP 60-character truncation preview",
+        "Actionable CTR tips for bloggers, marketers, and YouTube creators",
+        "100% client-side with zero email wall or sign-up"
+      ]
     }
   ]
 }
