@@ -9038,6 +9038,27 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 411,
+      "slug": "book-spine-cover-calculator",
+      "name": "KDP & Print Book Spine & Cover Size Calculator",
+      "category": "General Utilities",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20\"/><path d=\"M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z\"/></svg>",
+      "description": "Calculate exact paperback spine width and full wrap cover dimensions in inches, millimeters, and 300 DPI pixels with 0.125-inch bleed.",
+      "features": [
+        "Standard KDP & print trim sizes",
+        "White, Cream & Color paper calipers",
+        "Exact spine width in inches & mm",
+        "Full wrap cover with 0.125\" bleed",
+        "300 DPI pixel canvas dimensions"
+      ],
+      "searchVolume": 24000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

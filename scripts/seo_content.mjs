@@ -11029,6 +11029,34 @@ export const TOOL_CONTENT = {
       { q: 'Is this free?', a: 'Yes, 100% free.' }
     ]
   },
+  'book-spine-cover-calculator': {
+    tagline: 'Get exact paperback spine width and full wrap cover dimensions in inches, mm, and 300 DPI pixels.',
+    intro: [
+      'Uploading a paperback cover that is even 0.05 inches off triggers an instant print-on-demand rejection. Looking up paper calipers and adding 0.125-inch bleed manually is error-prone.',
+      'Pick your trim size, interior page count, and paper type. You immediately get the exact spine width, full wrap cover size, and 300 DPI pixel canvas for Canva, Photoshop, or Affinity.'
+    ],
+    features: [
+      'Supports 6×9, 5.5×8.5, 8.5×11, and A5 trim sizes',
+      'Accurate calipers for White, Cream, and Premium Color paper',
+      'Includes 0.125-inch bleed on all outer edges',
+      'Outputs inches, millimeters, and 300 DPI pixel dimensions',
+      'One-click copyable cover spec summary'
+    ],
+    steps: [
+      'Select your book Trim Size.',
+      'Enter your total Interior Page Count.',
+      'Choose White, Cream, or Premium Color paper.',
+      'Read your Spine Width and Full Cover dimensions.',
+      'Click Copy Cover Dimensions and set up your design canvas.'
+    ],
+    faqs: [
+      { q: 'Why does Cream paper have a thicker spine than White?', a: 'Cream paper is slightly thicker (0.0025" per page) than standard White paper (0.002252" per page).' },
+      { q: 'Is 0.125-inch bleed included?', a: 'Yes, 0.125" is added to top, bottom, left, and right outer edges.' },
+      { q: 'What DPI should I use for print covers?', a: 'Always export print book covers at 300 DPI.' },
+      { q: 'Does this work for Amazon KDP and IngramSpark?', a: 'Yes, the caliper math matches standard KDP paperback specs.' },
+      { q: 'Is this tool free?', a: 'Yes, 100% free.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
