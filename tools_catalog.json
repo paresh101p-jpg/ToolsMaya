@@ -10832,6 +10832,22 @@
         "Target Margin solver to find your recommended selling price",
         "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)"
       ]
+    },
+    {
+      "id": 507,
+      "slug": "amazon-fba-profit-calculator",
+      "name": "Amazon FBA Profit & Fee Calculator",
+      "category": "Amazon & Marketplace Sellers",
+      "description": "Estimate Amazon FBA net profit per unit, ROI %, net margin %, referral & fulfillment fees, monthly storage, PPC ad spend (TACoS), and break-even price.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"/></svg>",
+      "features": [
+        "Includes Referral Fee %, FBA Fulfillment Fee, Inbound Shipping, Storage, and PPC TACoS %",
+        "Calculates Net Profit/Unit, Net Margin %, ROI %, Total Fees, and Break-Even Price",
+        "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
+        "One-click Copy FBA Summary, 100% client-side"
+      ]
     }
   ]
 }
