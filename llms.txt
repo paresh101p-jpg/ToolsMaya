@@ -447,6 +447,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [SQL Formatter & Query Beautifier](https://toolsmaya.com/?tool=sql-formatter-beautifier): Format, uppercase keywords, indent, or minify raw SQL queries locally in your browser with zero server uploads.
 - [HMAC-SHA256 & Webhook Signature Generator](https://toolsmaya.com/?tool=hmac-sha256-signature-generator): Generate HMAC-SHA256, HMAC-SHA512, and HMAC-SHA1 signatures in Hex and Base64 locally in your browser using Web Crypto API.
 - [YouTube AdSense & Shorts RPM Revenue Calculator](https://toolsmaya.com/?tool=youtube-rpm-revenue-calculator): Estimate daily, monthly, and annual YouTube AdSense earnings from long-form video views and YouTube Shorts views using custom RPM rates.
+- [Base64 Image & Data URI Encoder](https://toolsmaya.com/?tool=base64-image-data-uri-tool): Convert PNG, JPG, WebP, SVG, or GIF images into Base64 Data URIs and CSS background-image snippets locally in your browser.
 
 ## Guides
 
@@ -456,6 +457,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [AI Token & API Cost Estimator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/ai-token-cost-calculator): Guide: Estimate per-request, daily, monthly, and annual LLM API costs for Gemini, GPT-4o, Claude, or custom models with 12 global currencies.
 - [Audio Bitrate & Podcast File Size Calculator Guide | Tools](https://toolsmaya.com/blog/audio-bitrate-filesize-calculator): Guide: Calculate exact MP3, AAC, and WAV audio file sizes in MB and GB from duration and bitrate (kbps) for podcasts and music. Free, private and instant.
 - [Audio Silence & Noise Remover: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/audio-silence-noise-remover): Guide: Automatically detect and remove dead air, long pauses, and low-frequency rumble from podcasts or voiceovers 100% locally in your browser.
+- [Base64 Image & Data URI Encoder: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/base64-image-data-uri-tool): Guide: Convert PNG, JPG, WebP, SVG, or GIF images into Base64 Data URIs and CSS background-image snippets locally in your browser. Free, private and instant.
 - [Body Fat Percentage (US Navy Method) & Lean Mass Calculator](https://toolsmaya.com/blog/navy-body-fat-calculator): Guide: Estimate body fat percentage, fat mass, lean body mass, and fitness category using the official US Navy circumference formula. Free, private.
 - [BPM Tap Tempo & Delay Time Calculator Guide | Tools Maya](https://toolsmaya.com/blog/bpm-tap-delay-ms-calculator): Guide: Tap to find BPM and calculate exact straight, dotted, and triplet delay times in milliseconds plus LFO Hz for music mixing. Free, private and instant.
 - [Camera Depth of Field (DoF) & Hyperfocal Calculator Guide](https://toolsmaya.com/blog/camera-dof-hyperfocal-calculator): Guide: Calculate near focus, far focus, total depth of field, and hyperfocal distance for Full Frame, APS-C, Micro 4/3, and 1-inch sensors. Free, private.

@@ -11669,6 +11669,24 @@ export const TOOL_CONTENT = {
       { q: 'What is the difference between CPM and RPM on YouTube?', a: 'CPM is what advertisers pay per 1,000 ad impressions, while RPM is your actual take-home revenue per 1,000 video views after YouTube revenue share.' }
     ]
   },
+  'base64-image-data-uri-tool': {
+    tagline: 'Convert PNG, JPG, WebP, SVG, and GIF images into Base64 Data URIs and CSS snippets locally.',
+    intro: 'Embedding small icons, logos, or placeholders directly inside HTML or CSS as Base64 Data URIs eliminates extra HTTP requests. Our Base64 Image & Data URI Encoder converts any image file on your device into a ready-to-use Data URI and CSS background-image rule.\n\nEverything runs 100% locally in your browser—your images are never uploaded to any server.',
+    features: [
+      'Instant Base64 Data URI generation for PNG, JPG, WebP, SVG, and GIF',
+      'One-click copy for both raw Data URI and CSS url(...) snippet',
+      'Zero server uploads using browser FileReader'
+    ],
+    steps: [
+      'Select an image file from your device.',
+      'Preview the image and check its file size and Base64 length.',
+      'Click Copy Data URI or Copy CSS url(...) to paste into your code.'
+    ],
+    faqs: [
+      { q: 'Is the Base64 Image Encoder free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it upload my images?', a: 'No. Conversion happens locally in your browser via FileReader.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

@@ -9604,6 +9604,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 439,
+      "slug": "base64-image-data-uri-tool",
+      "name": "Base64 Image & Data URI Encoder",
+      "category": "Image & Media",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><path d=\"M21 15l-5-5L5 21\"/></svg>",
+      "description": "Convert PNG, JPG, WebP, SVG, or GIF images into Base64 Data URIs and CSS background-image snippets locally in your browser.",
+      "features": [
+        "Converts any image file into a Base64 Data URI",
+        "Generates ready-to-paste CSS background-image url(...) snippet",
+        "100% client-side using FileReader — no image uploads"
+      ],
+      "searchVolume": 27500,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }
