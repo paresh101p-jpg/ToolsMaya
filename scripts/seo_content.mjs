@@ -11298,6 +11298,31 @@ export const TOOL_CONTENT = {
       { q: 'Are the currency conversions exact?', a: 'It uses standard reference exchange rates for quick budgeting across 12 global currencies.' }
     ]
   },
+  'saas-ltv-cac-churn-calculator': {
+    tagline: 'Calculate SaaS Customer LTV, LTV:CAC ratio, CAC payback period, and annualized churn in seconds.',
+    intro: 'Healthy SaaS unit economics depend on how much value a customer generates compared to what it costs to acquire them. Our SaaS Churn, LTV & CAC Payback Calculator turns your ARPU, gross margin, monthly churn rate, and CAC into investor-ready metrics.\n\nBuilt for SaaS founders, growth marketers, and finance teams worldwide, it supports 12 global currencies and runs 100% locally in your browser with no sign-up or data tracking.',
+    features: [
+      'Supports 12 global currencies including USD, EUR, GBP, INR, CAD, and AUD',
+      'Calculates Customer Lifetime Value (LTV) adjusted for gross margin',
+      'Computes LTV:CAC ratio and CAC payback period in months',
+      'Converts monthly churn rate into annualized churn and average lifetime',
+      'One-click summary copy for investor decks and board updates'
+    ],
+    steps: [
+      'Select your preferred currency from the 12 supported global options.',
+      'Enter your Monthly ARPU (Average Revenue Per User) and Gross Margin %.',
+      'Set your Monthly Churn Rate %.',
+      'Enter your Customer Acquisition Cost (CAC).',
+      'Review your Customer LTV, LTV:CAC ratio, CAC payback months, and annualized churn.'
+    ],
+    faqs: [
+      { q: 'Is the SaaS LTV & CAC Calculator free?', a: 'Yes, it is 100% free with no account required and no ads.' },
+      { q: 'Does it store my startup metrics?', a: 'No. All calculations happen locally in your browser and nothing is uploaded.' },
+      { q: 'What is a good LTV:CAC ratio for SaaS?', a: 'A healthy SaaS benchmark is 3:1 or higher, meaning a customer generates at least 3x their acquisition cost.' },
+      { q: 'Why does gross margin matter in LTV?', a: 'True LTV measures gross profit over a customer lifetime, not just top-line revenue.' },
+      { q: 'What is a good CAC payback period?', a: 'Most B2B SaaS companies aim for a CAC payback period under 12 months.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

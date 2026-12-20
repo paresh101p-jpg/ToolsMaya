@@ -9248,6 +9248,27 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 421,
+      "slug": "saas-ltv-cac-churn-calculator",
+      "name": "SaaS Churn, LTV & CAC Payback Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 3v18h18\"/><path d=\"M7 14l4-4 4 4 5-6\"/></svg>",
+      "description": "Calculate SaaS Customer Lifetime Value (LTV), LTV:CAC ratio, CAC payback period in months, and annualized churn rate.",
+      "features": [
+        "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, etc.)",
+        "Calculates Customer LTV, LTV:CAC ratio, and CAC payback months",
+        "Converts monthly churn into annualized churn & average lifetime",
+        "Factors in SaaS gross margin percentage",
+        "1-click metrics summary copy, 100% client-side"
+      ],
+      "searchVolume": 16000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }
