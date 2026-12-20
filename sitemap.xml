@@ -3060,6 +3060,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-audio-bitrate-filesize-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/video-bitrate-storage-calculator</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-video-bitrate-storage-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/3d-print-filament-cost-calculator</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -3282,6 +3289,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tdee-bmr-macro-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/video-bitrate-storage-calculator</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-video-bitrate-storage-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/youtube-ctr-title-hook-analyzer</loc>
@@ -8215,6 +8229,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/es/tools/video-bitrate-storage-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/es/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -10386,6 +10405,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/audio-bitrate-filesize-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/video-bitrate-storage-calculator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -12565,6 +12589,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/hi/tools/video-bitrate-storage-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/hi/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -14736,6 +14765,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/audio-bitrate-filesize-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/video-bitrate-storage-calculator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -16915,6 +16949,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/de/tools/video-bitrate-storage-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/de/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -19086,6 +19125,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/audio-bitrate-filesize-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/video-bitrate-storage-calculator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -21265,6 +21309,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ja/tools/video-bitrate-storage-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ja/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -23436,6 +23485,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/audio-bitrate-filesize-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/video-bitrate-storage-calculator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -25615,6 +25669,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/id/tools/video-bitrate-storage-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/id/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -27786,6 +27845,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/audio-bitrate-filesize-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/video-bitrate-storage-calculator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -29965,6 +30029,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ru/tools/video-bitrate-storage-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ru/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -32136,6 +32205,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/audio-bitrate-filesize-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/video-bitrate-storage-calculator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -34315,6 +34389,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/vi/tools/video-bitrate-storage-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/vi/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -36486,6 +36565,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/audio-bitrate-filesize-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/video-bitrate-storage-calculator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -38665,6 +38749,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/pl/tools/video-bitrate-storage-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/pl/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -40836,6 +40925,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/audio-bitrate-filesize-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/video-bitrate-storage-calculator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -43015,6 +43109,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/sv/tools/video-bitrate-storage-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/sv/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -45186,6 +45285,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/audio-bitrate-filesize-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/video-bitrate-storage-calculator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -47365,6 +47469,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/no/tools/video-bitrate-storage-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/no/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -49536,6 +49645,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/audio-bitrate-filesize-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/video-bitrate-storage-calculator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -51715,6 +51829,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/he/tools/video-bitrate-storage-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/he/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -53886,6 +54005,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/audio-bitrate-filesize-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/video-bitrate-storage-calculator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -56065,6 +56189,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/el/tools/video-bitrate-storage-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/el/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -58236,6 +58365,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/audio-bitrate-filesize-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/video-bitrate-storage-calculator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>

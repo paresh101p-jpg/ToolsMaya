@@ -434,6 +434,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [3D Print Filament Cost & Print Time Calculator](https://toolsmaya.com/?tool=3d-print-filament-cost-calculator): Calculate 3D print filament cost, electricity usage cost, total production cost, and suggested selling price with profit markup.
 - [Coffee Brew Ratio, TDS & Extraction Yield Calculator](https://toolsmaya.com/?tool=coffee-brew-ratio-calculator): Calculate exact coffee-to-water brew ratios, bloom water, beverage weight, and extraction yield % for V60, French Press, AeroPress, and Espresso.
 - [Audio Bitrate & Podcast File Size Calculator](https://toolsmaya.com/?tool=audio-bitrate-filesize-calculator): Calculate exact MP3, AAC, and WAV audio file sizes in MB and GB from duration and bitrate (kbps) for podcasts and music.
+- [Video Bitrate & SD Card Storage Calculator](https://toolsmaya.com/?tool=video-bitrate-storage-calculator): Calculate video file size in GB/MB and maximum SD card recording time from video bitrate (Mbps), audio bitrate, and duration.
 
 ## Guides
 
@@ -469,6 +470,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Shipping Box Dimensional Weight & CBM Calculator Guide](https://toolsmaya.com/blog/shipping-dim-weight-cbm-calculator): Guide: Calculate shipping box CBM (cubic meters), dimensional/volumetric weight, and carrier billable weight for Air Express and Sea Freight.
 - [Stream Bitrate & Upload Speed Calculator Guide | Tools Maya](https://toolsmaya.com/blog/stream-bitrate-calculator): Guide: Calculate optimal OBS video bitrate, audio bitrate, and minimum upload speed with 25% headroom for Twitch, YouTube Live, and Kick. Free, private.
 - [TDEE, BMR & Macro Split Calculator Guide | Tools Maya](https://toolsmaya.com/blog/tdee-bmr-macro-calculator): Guide: Calculate your Mifflin-St Jeor BMR, daily TDEE maintenance calories, and protein/carbs/fat macro split for fat loss or lean bulk. Free, private.
+- [Video Bitrate & SD Card Storage Calculator Guide | Tools](https://toolsmaya.com/blog/video-bitrate-storage-calculator): Guide: Calculate video file size in GB/MB and maximum SD card recording time from video bitrate (Mbps), audio bitrate, and duration. Free, private.
 - [YouTube & Reels Title, Hook & CTR Analyzer Guide | Tools](https://toolsmaya.com/blog/youtube-ctr-title-hook-analyzer): Guide: Score YouTube and Reels titles for CTR, check 45-char mobile and 60-char desktop truncation, and preview your 16:9 thumbnail. Free, private.
 - [YouTube & TikTok Sponsorship Rate Card Calculator Guide](https://toolsmaya.com/blog/creator-sponsorship-rate-calculator): Guide: Calculate fair YouTube, TikTok, and Instagram sponsorship rates based on average views, engagement rate, niche CPM, and usage rights.
 - [Audio Vocal Remover & Karaoke Maker Guide | Tools Maya](https://toolsmaya.com/blog/audio-vocal-remover-karaoke-maker): Guide: Remove or reduce center-panned vocals from any stereo audio file to make karaoke/instrumental tracks, or isolate the vocal-center. Works entirely.

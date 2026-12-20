@@ -11418,6 +11418,27 @@ export const TOOL_CONTENT = {
       { q: 'Does it upload any audio files?', a: 'No. Everything is calculated locally in your browser.' }
     ]
   },
+  'video-bitrate-storage-calculator': {
+    tagline: 'Calculate video file size in GB/MB and maximum SD card recording time from bitrate and duration.',
+    intro: 'Running out of SD card space mid-shoot or underestimating cloud storage for 4K footage can ruin a production day. Our Video Bitrate & SD Card Storage Calculator converts your video bitrate (Mbps), audio bitrate (kbps), and recording duration into exact GB/MB sizes and maximum card capacity.\n\nBuilt for filmmakers, YouTubers, and live streamers, it includes presets for H.264, 4K60, and Apple ProRes and runs 100% locally in your browser.',
+    features: [
+      'Presets for 1080p60, 4K30, 4K60, ProRes 422, and Twitch/YouTube Live',
+      'Calculates file size in GB, MB, and GB per hour',
+      'Estimates maximum recording hours on your SD card or SSD',
+      'One-click summary copy'
+    ],
+    steps: [
+      'Select a video codec or quality preset (or enter custom Mbps).',
+      'Enter your recording duration in minutes.',
+      'Adjust audio bitrate (kbps) and your SD card/drive capacity in GB.',
+      'Review total file size, GB/hour, and max recording time.'
+    ],
+    faqs: [
+      { q: 'Is the Video Bitrate & Storage Calculator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'How much storage does 4K video use per hour?', a: 'Standard 4K30 at 45 Mbps uses about 20.3 GB per hour, while 4K ProRes 422 HQ uses over 330 GB per hour.' },
+      { q: 'Does it upload any video files?', a: 'No. Everything is calculated locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
