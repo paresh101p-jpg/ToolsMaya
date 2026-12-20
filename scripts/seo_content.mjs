@@ -11057,6 +11057,34 @@ export const TOOL_CONTENT = {
       { q: 'Is this tool free?', a: 'Yes, 100% free.' }
     ]
   },
+  'nda-confidentiality-agreement-generator': {
+    tagline: 'Draft a clean Mutual or One-Way Non-Disclosure Agreement (NDA) in seconds—with zero legal-template paywalls.',
+    intro: [
+      'Before sharing product specs, client lists, or source code with a contractor or partner, you need a clear NDA. Legal template sites often charge $39+ or force you into a recurring subscription just to download a basic document.',
+      'Fill in both party names, the business purpose, confidentiality term, and governing law. Your Mutual or One-Way NDA updates live in your browser and exports cleanly.'
+    ],
+    features: [
+      'Switch between Mutual (two-way) and One-Way (unilateral) NDA',
+      'Customizable party names, effective date, and business purpose',
+      'Configurable confidentiality duration in years',
+      'Includes standard exclusions and signature blocks',
+      '100% private: confidential deal details never leave your browser'
+    ],
+    steps: [
+      'Choose Mutual NDA or One-Way NDA.',
+      'Enter Disclosing Party and Receiving Party names.',
+      'Set the Effective Date, Term (Years), and Governing Law.',
+      'Describe the Business Purpose.',
+      'Click Copy NDA Text or Download .TXT.'
+    ],
+    faqs: [
+      { q: 'When should I use a Mutual NDA vs One-Way NDA?', a: 'Use a Mutual NDA when both sides share sensitive info; use One-Way when only one party discloses.' },
+      { q: 'Is this a substitute for a lawyer?', a: 'No. It provides a standard baseline template; consult a licensed attorney for high-stakes or regulated deals.' },
+      { q: 'Does this tool store party names or deal details?', a: 'No. Everything runs locally in your browser.' },
+      { q: 'What is a typical NDA term?', a: 'Most commercial NDAs run 2 to 5 years.' },
+      { q: 'Is it free?', a: 'Yes, 100% free.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
