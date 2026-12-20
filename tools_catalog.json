@@ -9738,6 +9738,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 446,
+      "slug": "robots-txt-ai-generator",
+      "name": "Robots.txt Generator & AI Crawler Blocker",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"10\" rx=\"2\"/><circle cx=\"12\" cy=\"5\" r=\"2\"/><path d=\"M12 7v4\"/><line x1=\"8\" y1=\"16\" x2=\"8\" y2=\"16\"/><line x1=\"16\" y1=\"16\" x2=\"16\" y2=\"16\"/></svg>",
+      "description": "Generate a clean robots.txt file with sitemap links, disallowed paths, and optional GPTBot/ClaudeBot AI crawler blocking.",
+      "features": [
+        "Generates standard robots.txt with Sitemap and Disallow rules",
+        "Optional toggle to block AI training bots (GPTBot, ClaudeBot, CCBot)",
+        "1-click copy, 100% client-side"
+      ],
+      "searchVolume": 19000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

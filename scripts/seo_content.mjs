@@ -11795,6 +11795,24 @@ export const TOOL_CONTENT = {
       { q: 'Why does Google recommend JSON-LD?', a: 'JSON-LD is the easiest structured data format to maintain and does not interfere with your HTML markup.' }
     ]
   },
+  'robots-txt-ai-generator': {
+    tagline: 'Generate a clean robots.txt file with sitemap links, disallowed paths, and AI crawler controls.',
+    intro: 'A properly configured robots.txt file tells search engines which pages to crawl, where your XML sitemap lives, and whether AI training bots like GPTBot or ClaudeBot may access your content. Our Robots.txt Generator & AI Crawler Blocker builds a valid robots.txt in seconds.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Generates clean User-agent, Allow, Disallow, and Sitemap directives',
+      'One-click toggle to allow or block AI training crawlers (GPTBot, ClaudeBot, CCBot)',
+      'One-click copy'
+    ],
+    steps: [
+      'Enter your XML Sitemap URL.',
+      'List any private paths to disallow (comma-separated).',
+      'Choose whether to allow or block AI training crawlers, then copy your robots.txt.'
+    ],
+    faqs: [
+      { q: 'Is the Robots.txt Generator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Where do I upload robots.txt?', a: 'Place robots.txt in the root directory of your website (e.g., https://yourdomain.com/robots.txt).' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

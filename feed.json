@@ -735,6 +735,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/robots-txt-ai-generator",
+      "url": "https://toolsmaya.com/blog/robots-txt-ai-generator",
+      "title": "Robots.txt Generator & AI Crawler Blocker Guide | Tools Maya",
+      "summary": "Guide: Generate a clean robots.txt file with sitemap links, disallowed paths, and optional GPTBot/ClaudeBot AI crawler blocking. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-robots-txt-ai-generator.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/saas-ltv-cac-churn-calculator",
       "url": "https://toolsmaya.com/blog/saas-ltv-cac-churn-calculator",
       "title": "SaaS Churn, LTV & CAC Payback Calculator Guide | Tools Maya",

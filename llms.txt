@@ -454,6 +454,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [CSS Grid Layout Code Generator](https://toolsmaya.com/?tool=css-grid-flexbox-generator): Visually configure CSS Grid columns, rows, and gaps with live preview and copyable responsive CSS code.
 - [CSS Gradient Text Generator](https://toolsmaya.com/?tool=css-gradient-text-generator): Create eye-catching CSS gradient headlines with live angle, start/end color controls, and cross-browser background-clip CSS.
 - [JSON-LD Schema Markup Generator (Article, App, FAQ)](https://toolsmaya.com/?tool=json-ld-schema-generator): Generate valid Schema.org JSON-LD structured data for Article, SoftwareApplication, and FAQPage rich snippets.
+- [Robots.txt Generator & AI Crawler Blocker](https://toolsmaya.com/?tool=robots-txt-ai-generator): Generate a clean robots.txt file with sitemap links, disallowed paths, and optional GPTBot/ClaudeBot AI crawler blocking.
 
 ## Guides
 
@@ -497,6 +498,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Reading Time & Speaking Time Calculator Guide | Tools Maya](https://toolsmaya.com/blog/reading-speaking-time-calculator): Guide: Calculate exact silent reading time and spoken presentation or YouTube script duration from any text with custom WPM speeds. Free, private and instant.
 - [Remote Salary & Purchasing Power Parity (PPP) Converter](https://toolsmaya.com/blog/remote-salary-ppp-converter): Guide: Compare remote job offers and salaries across 15 countries using Purchasing Power Parity (PPP) and local currency conversion. Free, private.
 - [Rent vs Buy Home Affordability Calculator Guide | Tools Maya](https://toolsmaya.com/blog/rent-vs-buy-home-calculator): Guide: Compare the 5 to 30 year net wealth of buying a home versus renting and investing the down payment across 12 global currencies. Free, private.
+- [Robots.txt Generator & AI Crawler Blocker Guide | Tools Maya](https://toolsmaya.com/blog/robots-txt-ai-generator): Guide: Generate a clean robots.txt file with sitemap links, disallowed paths, and optional GPTBot/ClaudeBot AI crawler blocking. Free, private and instant.
 - [SaaS Churn, LTV & CAC Payback Calculator Guide | Tools Maya](https://toolsmaya.com/blog/saas-ltv-cac-churn-calculator): Guide: Calculate SaaS Customer Lifetime Value (LTV), LTV:CAC ratio, CAC payback period in months, and annualized churn rate. Free, private and instant.
 - [SaaS MRR, Churn & LTV/CAC Calculator Guide | Tools Maya](https://toolsmaya.com/blog/saas-mrr-churn-ltv-calculator): Guide: Calculate SaaS MRR, ARR, customer lifetime value (LTV), LTV:CAC ratio, and CAC payback months in 12 global currencies. Free, private and instant.
 - [Shipping Box Dimensional Weight & CBM Calculator Guide](https://toolsmaya.com/blog/shipping-dim-weight-cbm-calculator): Guide: Calculate shipping box CBM (cubic meters), dimensional/volumetric weight, and carrier billable weight for Air Express and Sea Freight.
