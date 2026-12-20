@@ -427,6 +427,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Podcast Show Notes & Timestamp Chapter Generator](https://toolsmaya.com/?tool=podcast-show-notes-chapter-generator): Format podcast show notes, key takeaways, and YouTube/Spotify MM:SS timestamp chapters in Markdown with one-click copy or .MD export.
 - [Home Solar Panel Size, Battery & Payback Calculator](https://toolsmaya.com/?tool=solar-panel-payback-calculator): Calculate recommended home solar system size (kW), 400W panel count, net installation cost after tax credits, and payback period in years.
 - [Freelance Hourly Rate & Annual Profit Calculator](https://toolsmaya.com/?tool=freelance-rate-profit-calculator): Calculate your minimum freelance hourly rate, 8-hour day rate, gross revenue needed, and estimated annual taxes from your target take-home income.
+- [YouTube & TikTok Sponsorship Rate Card Calculator](https://toolsmaya.com/?tool=creator-sponsorship-rate-calculator): Calculate fair YouTube, TikTok, and Instagram sponsorship rates based on average views, engagement rate, niche CPM, and usage rights.
 
 ## Guides
 
@@ -457,6 +458,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Stream Bitrate & Upload Speed Calculator Guide | Tools Maya](https://toolsmaya.com/blog/stream-bitrate-calculator): Guide: Calculate optimal OBS video bitrate, audio bitrate, and minimum upload speed with 25% headroom for Twitch, YouTube Live, and Kick. Free, private.
 - [TDEE, BMR & Macro Split Calculator Guide | Tools Maya](https://toolsmaya.com/blog/tdee-bmr-macro-calculator): Guide: Calculate your Mifflin-St Jeor BMR, daily TDEE maintenance calories, and protein/carbs/fat macro split for fat loss or lean bulk. Free, private.
 - [YouTube & Reels Title, Hook & CTR Analyzer Guide | Tools](https://toolsmaya.com/blog/youtube-ctr-title-hook-analyzer): Guide: Score YouTube and Reels titles for CTR, check 45-char mobile and 60-char desktop truncation, and preview your 16:9 thumbnail. Free, private.
+- [YouTube & TikTok Sponsorship Rate Card Calculator Guide](https://toolsmaya.com/blog/creator-sponsorship-rate-calculator): Guide: Calculate fair YouTube, TikTok, and Instagram sponsorship rates based on average views, engagement rate, niche CPM, and usage rights.
 - [Audio Vocal Remover & Karaoke Maker Guide | Tools Maya](https://toolsmaya.com/blog/audio-vocal-remover-karaoke-maker): Guide: Remove or reduce center-panned vocals from any stereo audio file to make karaoke/instrumental tracks, or isolate the vocal-center. Works entirely.
 - [Baby Feeding, Diaper & Sleep Schedule Tracker Guide | Tools](https://toolsmaya.com/blog/baby-feeding-sleep-tracker): Guide: Track baby bottle/breast feeds (ml/oz), diapers, and naps with age-based wake windows, daily goal progress, and pediatrician CSV export.
 - [Bike Gear Ratio & Speed Calculator Guide | Tools Maya](https://toolsmaya.com/blog/bike-gear-calculator): Guide: Calculate bike gear ratio, gear inches, development, and speed at cadence, with multi-cog comparison and skid patch reference. Free, private.

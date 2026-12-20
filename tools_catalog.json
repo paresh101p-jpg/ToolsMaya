@@ -9206,6 +9206,27 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 419,
+      "slug": "creator-sponsorship-rate-calculator",
+      "name": "YouTube & TikTok Sponsorship Rate Card Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M10 9l5 3-5 3V9z\"/></svg>",
+      "description": "Calculate fair YouTube, TikTok, and Instagram sponsorship rates based on average views, engagement rate, niche CPM, and usage rights.",
+      "features": [
+        "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, etc.)",
+        "Supports YouTube Dedicated, 60s Integration, TikTok/Reels & Instagram",
+        "Niche CPM multipliers for Finance, Tech, Education, Lifestyle & Gaming",
+        "Includes usage rights & exclusivity add-on calculation",
+        "1-click rate card summary copy, 100% client-side"
+      ],
+      "searchVolume": 14000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

@@ -11248,6 +11248,31 @@ export const TOOL_CONTENT = {
       { q: 'Can I use this for international consulting?', a: 'Yes, you can switch between 12 major global currencies anytime.' }
     ]
   },
+  'creator-sponsorship-rate-calculator': {
+    tagline: 'Price your YouTube, TikTok, and Instagram brand deals with confidence using views, niche CPM, and usage rights.',
+    intro: 'Knowing what to charge for a brand sponsorship can be tricky—charge too little and you leave money on the table, charge too much without data and you lose the deal. Our YouTube & TikTok Sponsorship Rate Card Calculator estimates your base rate, total package with usage rights, and negotiation range.\n\nBuilt for creators, influencers, and talent managers worldwide, it supports 12 global currencies and runs 100% locally in your browser with no sign-up or data tracking.',
+    features: [
+      'Supports 12 global currencies including USD, EUR, GBP, INR, CAD, and AUD',
+      'Covers YouTube Dedicated, 60s Integration, TikTok/Reels, and Instagram',
+      'Adjusts CPM by content niche (Finance, Tech, Education, Lifestyle, Gaming)',
+      'Calculates usage rights and exclusivity add-on percentages',
+      'One-click rate card summary copy for brand pitch emails'
+    ],
+    steps: [
+      'Select your preferred currency from the 12 supported global options.',
+      'Choose your platform and sponsorship format (e.g., YouTube 60s Integration).',
+      'Select your content niche to apply the industry CPM multiplier.',
+      'Enter your average views per video, engagement rate %, and usage rights %.',
+      'Review your recommended base rate, total package, and negotiation range.'
+    ],
+    faqs: [
+      { q: 'Is the Sponsorship Rate Card Calculator free?', a: 'Yes, it is 100% free with no account required and no ads.' },
+      { q: 'Does it store my channel views or pricing?', a: 'No. All calculations happen locally in your browser.' },
+      { q: 'Why do Finance and Tech niches have higher CPMs?', a: 'Brands in finance, B2B, and SaaS have higher customer lifetime values, so they pay higher sponsorship CPMs than general entertainment.' },
+      { q: 'How much should I charge for usage rights?', a: 'Most creators add 20% to 50% per month if a brand wants to run your sponsored video as a paid ad.' },
+      { q: 'Can I copy the rate card for brand emails?', a: 'Yes, click Copy Rate Card to copy a clean breakdown to your clipboard.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
