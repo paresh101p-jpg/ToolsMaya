@@ -565,6 +565,17 @@
     <media:thumbnail url="https://toolsmaya.com/assets/og/tool-saas-mrr-churn-ltv-calculator.png" width="1200" height="630" />
   </item>
   <item>
+    <title>SHA-256, SHA-512 &amp; SHA-1 Hash Generator Guide | Tools Maya</title>
+    <link>https://toolsmaya.com/blog/sha256-sha512-hash-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/sha256-sha512-hash-generator</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>Developer &amp; Security</category>
+    <description>Guide: Compute SHA-256, SHA-512, and SHA-1 cryptographic hex digests locally in your browser using Web Crypto API. Free, private and instant.</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-sha256-sha512-hash-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-sha256-sha512-hash-generator.png" width="1200" height="630" />
+  </item>
+  <item>
     <title>Shipping Box Dimensional Weight &amp; CBM Calculator Guide</title>
     <link>https://toolsmaya.com/blog/shipping-dim-weight-cbm-calculator</link>
     <guid isPermaLink="true">https://toolsmaya.com/blog/shipping-dim-weight-cbm-calculator</guid>

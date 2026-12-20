@@ -9967,6 +9967,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 458,
+      "slug": "sha256-sha512-hash-generator",
+      "name": "SHA-256, SHA-512 & SHA-1 Hash Generator",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>",
+      "description": "Compute SHA-256, SHA-512, and SHA-1 cryptographic hex digests locally in your browser using Web Crypto API.",
+      "features": [
+        "Simultaneous SHA-256, SHA-512, and SHA-1 hex digests",
+        "Uses native browser Web Crypto API (crypto.subtle.digest)",
+        "100% client-side — sensitive strings never leave your device"
+      ],
+      "searchVolume": 48000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

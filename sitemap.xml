@@ -3284,6 +3284,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-base64-text-encoder-decoder.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/sha256-sha512-hash-generator</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-sha256-sha512-hash-generator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/3d-print-filament-cost-calculator</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -3632,6 +3639,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-saas-mrr-churn-ltv-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/sha256-sha512-hash-generator</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-sha256-sha512-hash-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/shipping-dim-weight-cbm-calculator</loc>
@@ -8823,6 +8837,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/es/tools/sha256-sha512-hash-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/es/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -11154,6 +11173,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/base64-text-encoder-decoder.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/sha256-sha512-hash-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -13493,6 +13517,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/hi/tools/sha256-sha512-hash-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/hi/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -15824,6 +15853,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/base64-text-encoder-decoder.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/sha256-sha512-hash-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -18163,6 +18197,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/de/tools/sha256-sha512-hash-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/de/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -20494,6 +20533,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/base64-text-encoder-decoder.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/sha256-sha512-hash-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -22833,6 +22877,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ja/tools/sha256-sha512-hash-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ja/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -25164,6 +25213,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/base64-text-encoder-decoder.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/sha256-sha512-hash-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -27503,6 +27557,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/id/tools/sha256-sha512-hash-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/id/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -29834,6 +29893,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/base64-text-encoder-decoder.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/sha256-sha512-hash-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -32173,6 +32237,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ru/tools/sha256-sha512-hash-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ru/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -34504,6 +34573,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/base64-text-encoder-decoder.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/sha256-sha512-hash-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -36843,6 +36917,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/vi/tools/sha256-sha512-hash-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/vi/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -39174,6 +39253,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/base64-text-encoder-decoder.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/sha256-sha512-hash-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -41513,6 +41597,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/pl/tools/sha256-sha512-hash-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/pl/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -43844,6 +43933,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/base64-text-encoder-decoder.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/sha256-sha512-hash-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -46183,6 +46277,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/sv/tools/sha256-sha512-hash-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/sv/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -48514,6 +48613,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/base64-text-encoder-decoder.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/sha256-sha512-hash-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -50853,6 +50957,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/no/tools/sha256-sha512-hash-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/no/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -53184,6 +53293,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/base64-text-encoder-decoder.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/sha256-sha512-hash-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -55523,6 +55637,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/he/tools/sha256-sha512-hash-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/he/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -57854,6 +57973,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/base64-text-encoder-decoder.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/sha256-sha512-hash-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -60193,6 +60317,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/el/tools/sha256-sha512-hash-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/el/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -62524,6 +62653,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/base64-text-encoder-decoder.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/sha256-sha512-hash-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>

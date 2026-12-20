@@ -466,6 +466,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [URL Encoder, Decoder & Query String Parser](https://toolsmaya.com/?tool=url-encoder-query-parser): Encode or decode URLs with encodeURIComponent/decodeURIComponent and inspect URL query string parameters as JSON.
 - [HTML Entity Encoder & Decoder](https://toolsmaya.com/?tool=html-entity-encoder-decoder): Encode or decode HTML entities (&lt;, &gt;, &amp;, &quot;, &#39;) safely in your browser to prevent XSS and render code snippets.
 - [Base64 UTF-8 Text Encoder & Decoder](https://toolsmaya.com/?tool=base64-text-encoder-decoder): Encode UTF-8 text (including emojis and Unicode) to Base64 or decode Base64 strings back to text locally in your browser.
+- [SHA-256, SHA-512 & SHA-1 Hash Generator](https://toolsmaya.com/?tool=sha256-sha512-hash-generator): Compute SHA-256, SHA-512, and SHA-1 cryptographic hex digests locally in your browser using Web Crypto API.
 
 ## Guides
 
@@ -519,6 +520,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Robots.txt Generator & AI Crawler Blocker Guide | Tools Maya](https://toolsmaya.com/blog/robots-txt-ai-generator): Guide: Generate a clean robots.txt file with sitemap links, disallowed paths, and optional GPTBot/ClaudeBot AI crawler blocking. Free, private and instant.
 - [SaaS Churn, LTV & CAC Payback Calculator Guide | Tools Maya](https://toolsmaya.com/blog/saas-ltv-cac-churn-calculator): Guide: Calculate SaaS Customer Lifetime Value (LTV), LTV:CAC ratio, CAC payback period in months, and annualized churn rate. Free, private and instant.
 - [SaaS MRR, Churn & LTV/CAC Calculator Guide | Tools Maya](https://toolsmaya.com/blog/saas-mrr-churn-ltv-calculator): Guide: Calculate SaaS MRR, ARR, customer lifetime value (LTV), LTV:CAC ratio, and CAC payback months in 12 global currencies. Free, private and instant.
+- [SHA-256, SHA-512 & SHA-1 Hash Generator Guide | Tools Maya](https://toolsmaya.com/blog/sha256-sha512-hash-generator): Guide: Compute SHA-256, SHA-512, and SHA-1 cryptographic hex digests locally in your browser using Web Crypto API. Free, private and instant.
 - [Shipping Box Dimensional Weight & CBM Calculator Guide](https://toolsmaya.com/blog/shipping-dim-weight-cbm-calculator): Guide: Calculate shipping box CBM (cubic meters), dimensional/volumetric weight, and carrier billable weight for Air Express and Sea Freight.
 - [Solar Battery Backup & Inverter Size Calculator Guide](https://toolsmaya.com/blog/solar-battery-backup-calculator): Guide: Calculate required home solar battery bank capacity in kWh and Amp-hours (Ah) plus minimum inverter wattage for power outage backup. Free, private.
 - [SQL Formatter & Query Beautifier: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/sql-formatter-beautifier): Guide: Format, uppercase keywords, indent, or minify raw SQL queries locally in your browser with zero server uploads. Free, private and instant.

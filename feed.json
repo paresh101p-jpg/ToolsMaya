@@ -915,6 +915,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/sha256-sha512-hash-generator",
+      "url": "https://toolsmaya.com/blog/sha256-sha512-hash-generator",
+      "title": "SHA-256, SHA-512 & SHA-1 Hash Generator Guide | Tools Maya",
+      "summary": "Guide: Compute SHA-256, SHA-512, and SHA-1 cryptographic hex digests locally in your browser using Web Crypto API. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-sha256-sha512-hash-generator.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/shipping-dim-weight-cbm-calculator",
       "url": "https://toolsmaya.com/blog/shipping-dim-weight-cbm-calculator",
       "title": "Shipping Box Dimensional Weight & CBM Calculator Guide",

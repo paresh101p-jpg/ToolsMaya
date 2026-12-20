@@ -12008,6 +12008,23 @@ export const TOOL_CONTENT = {
       { q: 'Does it upload my text or credentials?', a: 'No. Everything runs locally in your browser.' }
     ]
   },
+  'sha256-sha512-hash-generator': {
+    tagline: 'Compute SHA-256, SHA-512, and SHA-1 cryptographic hex hashes locally in your browser.',
+    intro: 'Verifying checksums, API signatures, or integrity hashes should never require sending sensitive text to an external server. Our SHA-256, SHA-512 & SHA-1 Hash Generator computes cryptographic hex digests instantly using window.crypto.subtle.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Generates SHA-256, SHA-512, and SHA-1 hex digests simultaneously',
+      'Uses native Web Crypto API',
+      '100% client-side privacy'
+    ],
+    steps: [
+      'Type or paste any text into the input box.',
+      'Copy the SHA-256, SHA-512, or SHA-1 hex digest.'
+    ],
+    faqs: [
+      { q: 'Is the SHA-256 Hash Generator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it upload my text?', a: 'No. Hashing runs locally in your browser via Web Crypto API.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
