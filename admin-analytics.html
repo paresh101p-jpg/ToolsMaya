@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Tools Maya — Private Analytics Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131927;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f4f6;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 18px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 16px; }
+    .header {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
+    }
+    .title { font-size: 1.2rem; font-weight: 800; }
+    .sub { font-size: 0.82rem; color: var(--muted); }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      padding: 8px 13px; border-radius: 9px; border: 1px solid var(--border);
+      background: transparent; color: var(--text); font-weight: 600; font-size: 0.84rem; cursor: pointer;
+    }
+    .btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    .kpi-lbl { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; }
+    .kpi-delta { font-size: 0.76rem; color: var(--green); margin-top: 4px; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+    .bar-row { display: grid; gap: 6px; margin-bottom: 10px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.84rem; }
+    .bar-track { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.07); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 520px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-size: 0.78rem; }
+    td.num, th.num { text-align: right; }
+    canvas { width: 100%; height: 220px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <div class="title">Tools Maya — Analytics Dashboard</div>
+        <div class="sub">GA4 Property: G-92DVV1X949 (567616685) • 100% Private Local View</div>
+      </div>
+      <div class="controls">
+        <button class="btn active" data-range="daily">Daily</button>
+        <button class="btn" data-range="monthly">Monthly</button>
+        <button class="btn" data-range="yearly">Yearly</button>
+        <label class="btn" style="background:#1e293b;">
+          Import GA4 / GSC CSV
+          <input id="csvInput" type="file" accept=".csv" style="display:none;" />
+        </label>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="card"><div class="kpi-lbl">Total Users</div><div class="kpi-val" id="kUsers">-</div><div class="kpi-delta" id="kUsersD">Sample preview</div></div>
+      <div class="card"><div class="kpi-lbl">Google Search Clicks</div><div class="kpi-val" id="kClicks">-</div><div class="kpi-delta" id="kClicksD">Search Console</div></div>
+      <div class="card"><div class="kpi-lbl">Total Sessions</div><div class="kpi-val" id="kSessions">-</div><div class="kpi-delta">Across all platforms</div></div>
+      <div class="card"><div class="kpi-lbl">Avg. Time on Page</div><div class="kpi-val" id="kTime">-</div><div class="kpi-delta">User engagement</div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:10px;">Traffic Trend</div>
+        <canvas id="trendCanvas" width="600" height="220"></canvas>
+      </div>
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:12px;">Traffic by Platform</div>
+        <div id="sourcesWrap"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div style="font-weight:700;">Top Performing Tools</div>
+        <input id="searchBox" type="text" placeholder="Filter tool name..." style="padding:7px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:0.84rem;" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tool / Page</th><th class="num">Views</th><th class="num">Google Clicks</th><th class="num">Avg. Time</th></tr>
+          </thead>
+          <tbody id="toolsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {
+      daily: {
+        users: '1,420', clicks: '890', sessions: '1,780', time: '2m 34s',
+        trend: [980, 1120, 1050, 1290, 1340, 1210, 1420],
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        sources: [
+          { name: 'Google Search', pct: 64, color: '#6366f1' },
+          { name: 'Direct', pct: 19, color: '#22c55e' },
+          { name: 'YouTube / Social', pct: 11, color: '#f59e0b' },
+          { name: 'Other Referrals', pct: 6, color: '#38bdf8' }
+        ]
+      },
+      monthly: {
+        users: '38,400', clicks: '24,150', sessions: '47,900', time: '2m 48s',
+        trend: [18200, 22400, 26800, 31500, 34900, 38400],
+        labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        sources: [
+          { name: 'Google Search', pct: 68, color: '#6366f1' },
+          { name: 'Direct', pct: 17, color: '#22c55e' },
+          { name: 'YouTube / Social', pct: 10, color: '#f59e0b' },
+          { name: 'Other Referrals', pct: 5, color: '#38bdf8' }
+        ]
+      },
+      yearly: {
+        users: '312,000', clicks: '198,400', sessions: '389,000', time: '2m 41s',
+        trend: [42000, 88000, 145000, 210000, 265000, 312000],
+        labels: ['2021', '2022', '2023', '2024', '2025', '2026'],
+        sources: [
+          { name: 'Google Search', pct: 66, color: '#6366f1' },
+          { name: 'Direct', pct: 18, color: '#22c55e' },
+          { name: 'YouTube / Social', pct: 11, color: '#f59e0b' },
+          { name: 'Other Referrals', pct: 5, color: '#38bdf8' }
+        ]
+      }
+    };
+
+    let topTools = [
+      { name: 'US W-4 Tax Withholding Calculator', views: 6420, clicks: 4180, time: '3m 12s' },
+      { name: 'PDF Watermark & Custom Stamp Tool', views: 5190, clicks: 3420, time: '2m 54s' },
+      { name: 'Profit Margin, Markup & Discount Calculator', views: 4850, clicks: 3110, time: '2m 28s' },
+      { name: 'Amazon FBA Profit & Fee Calculator', views: 4210, clicks: 2890, time: '3m 05s' },
+      { name: 'CPS Click Speed & Reaction Time Test', views: 3980, clicks: 2640, time: '4m 10s' },
+      { name: 'Image Color Palette Extractor', views: 3420, clicks: 2150, time: '2m 19s' },
+      { name: 'Final Grade & Weighted Average Calculator', views: 3110, clicks: 2040, time: '2m 42s' }
+    ];
+
+    let currentRange = 'daily';
+
+    function drawTrend(values, labels) {
+      const c = document.getElementById('trendCanvas');
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+      ctx.clearRect(0, 0, W, H);
+      const max = Math.max(...values, 1);
+      const pad = 28;
+      const stepX = (W - pad * 2) / Math.max(1, values.length - 1);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 4; i++) {
+        const y = pad + ((H - pad * 2) * i) / 3;
+        ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke();
+      }
+
+      ctx.strokeStyle = '#6366f1';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      values.forEach((v, i) => {
+        const x = pad + i * stepX;
+        const y = H - pad - (v / max) * (H - pad * 2);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'center';
+      values.forEach((v, i) => {
+        const x = pad + i * stepX;
+        const y = H - pad - (v / max) * (H - pad * 2);
+        ctx.fillStyle = '#a5b4fc';
+        ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText(labels[i] || '', x, H - 8);
+      });
+    }
+
+    function renderTable() {
+      const q = (document.getElementById('searchBox').value || '').toLowerCase();
+      const body = document.getElementById('toolsBody');
+      body.replaceChildren();
+      topTools.filter(t => t.name.toLowerCase().includes(q)).forEach(t => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${t.name}</td><td class="num">${t.views.toLocaleString()}</td><td class="num">${t.clicks.toLocaleString()}</td><td class="num">${t.time}</td>`;
+        body.appendChild(tr);
+      });
+    }
+
+    function render() {
+      const d = DATA[currentRange];
+      document.getElementById('kUsers').textContent = d.users;
+      document.getElementById('kClicks').textContent = d.clicks;
+      document.getElementById('kSessions').textContent = d.sessions;
+      document.getElementById('kTime').textContent = d.time;
+      drawTrend(d.trend, d.labels);
+
+      const sw = document.getElementById('sourcesWrap');
+      sw.replaceChildren();
+      d.sources.forEach(s => {
+        const row = document.createElement('div');
+        row.className = 'bar-row';
+        row.innerHTML = `<div class="bar-head"><span>${s.name}</span><span>${s.pct}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${s.pct}%;background:${s.color};"></div></div>`;
+        sw.appendChild(row);
+      });
+      renderTable();
+    }
+
+    document.querySelectorAll('[data-range]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-range]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentRange = btn.dataset.range;
+        render();
+      });
+    });
+    document.getElementById('searchBox').addEventListener('input', renderTable);
+
+    document.getElementById('csvInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const lines = String(reader.result || '').split(/\r?\n/).filter(Boolean);
+        if (lines.length > 1) {
+          topTools = lines.slice(1, 21).map((line) => {
+            const cols = line.split(',');
+            return {
+              name: (cols[0] || 'Page').replace(/^"|"$/g, ''),
+              views: Number(cols[1]) || 0,
+              clicks: Number(cols[2]) || 0,
+              time: cols[3] || '2m 10s'
+            };
+          });
+          renderTable();
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    render();
+  </script>
+</body>
+</html>
