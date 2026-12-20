@@ -10945,6 +10945,34 @@ export const TOOL_CONTENT = {
       { q: 'Is there a daily check limit?', a: 'No limits and no signup required.' }
     ]
   },
+  'tdee-bmr-macro-calculator': {
+    tagline: 'Calculate your exact BMR, daily TDEE calories, and protein, carbs, and fat macros in seconds.',
+    intro: [
+      'Generic calorie apps lock macro targets behind $10 to $20 monthly subscriptions and clutter your screen with ads. Before you start a cut or lean bulk, you only need accurate BMR, TDEE, and macro numbers.',
+      'Enter your age, weight, height, activity level, and goal. This calculator uses the Mifflin-St Jeor equation to give you daily calories and exact protein, carb, and fat grams.'
+    ],
+    features: [
+      'Uses the clinically validated Mifflin-St Jeor BMR equation',
+      '5 activity-level multipliers from Sedentary to Athlete',
+      'Automatic calorie adjustment for Fat Loss, Maintenance, or Lean Bulk',
+      'Calculates daily Protein, Carbs, and Fat in grams',
+      '100% private: body metrics stay in your browser'
+    ],
+    steps: [
+      'Select your Sex and enter Age, Weight (kg), and Height (cm).',
+      'Choose your weekly Activity Level.',
+      'Pick your Goal (Fat Loss, Maintain, or Lean Bulk).',
+      'Review your BMR, TDEE, and Daily Target Calories.',
+      'Click Copy Daily Macro Plan to save your numbers.'
+    ],
+    faqs: [
+      { q: 'What is the difference between BMR and TDEE?', a: 'BMR is the calories your body burns at complete rest; TDEE multiplies BMR by your daily movement and exercise.' },
+      { q: 'How is protein calculated here?', a: 'It uses 2.0g of protein per kg of body weight to support muscle retention during fat loss or growth.' },
+      { q: 'Does this tool save my weight or age?', a: 'No. Everything runs locally in your browser.' },
+      { q: 'How often should I recalculate TDEE?', a: 'Recalculate every 4 to 6 weeks or after losing/gaining 3–4 kg.' },
+      { q: 'Is this free?', a: 'Yes, 100% free with no signup.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
