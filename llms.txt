@@ -443,6 +443,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Solar Battery Backup & Inverter Size Calculator](https://toolsmaya.com/?tool=solar-battery-backup-calculator): Calculate required home solar battery bank capacity in kWh and Amp-hours (Ah) plus minimum inverter wattage for power outage backup.
 - [UUID v4, ULID & NanoID Generator](https://toolsmaya.com/?tool=uuid-ulid-nanoid-generator): Generate cryptographically secure UUID v4, lexicographically sortable ULID, and URL-safe NanoID identifiers in bulk locally.
 - [CSS Clamp() Fluid Typography & Spacing Generator](https://toolsmaya.com/?tool=css-clamp-fluid-generator): Generate responsive CSS clamp() values for fluid typography and spacing between mobile and desktop viewports with live preview.
+- [JSON to TypeScript Interface & Zod Schema Generator](https://toolsmaya.com/?tool=json-to-ts-zod-generator): Convert any JSON payload into clean TypeScript interfaces or Zod validation schemas instantly in your browser.
 
 ## Guides
 
@@ -469,6 +470,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Home Solar Panel Size, Battery & Payback Calculator Guide](https://toolsmaya.com/blog/solar-panel-payback-calculator): Guide: Calculate recommended home solar system size (kW), 400W panel count, net installation cost after tax credits, and payback period in years.
 - [Jet Lag Recovery Planner: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/jet-lag-recovery-planner): Guide: Calculate your time shift and get a day-by-day sleep and light-exposure jet lag plan using browser timezone data. Private and free. Free, private.
 - [JSON to CSV & Excel Table Converter Guide | Tools Maya](https://toolsmaya.com/blog/json-to-csv-table-converter): Guide: Flatten nested JSON arrays and objects into a live table preview and export Excel-ready UTF-8 CSV or TSV files 100% locally. Free, private and instant.
+- [JSON to TypeScript Interface & Zod Schema Generator Guide](https://toolsmaya.com/blog/json-to-ts-zod-generator): Guide: Convert any JSON payload into clean TypeScript interfaces or Zod validation schemas instantly in your browser. Free, private and instant.
 - [JWT Decoder, Claims Inspector & Expiry Checker Guide](https://toolsmaya.com/blog/jwt-decoder-expiry-inspector): Guide: Decode JSON Web Tokens (JWT) locally in your browser, inspect header and payload claims, and check token expiration without sending secrets to any.
 - [KDP & Print Book Spine & Cover Size Calculator Guide](https://toolsmaya.com/blog/book-spine-cover-calculator): Guide: Calculate exact paperback spine width and full wrap cover dimensions in inches, millimeters, and 300 DPI pixels with 0.125-inch bleed.
 - [NDA & Mutual Confidentiality Agreement Generator Guide](https://toolsmaya.com/blog/nda-confidentiality-agreement-generator): Guide: Generate a customizable Mutual or One-Way Non-Disclosure Agreement (NDA) with jurisdiction, term, and signature blocks 100% locally. Free, private.

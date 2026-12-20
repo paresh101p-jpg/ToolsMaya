@@ -268,6 +268,17 @@
     <media:thumbnail url="https://toolsmaya.com/assets/og/tool-json-to-csv-table-converter.png" width="1200" height="630" />
   </item>
   <item>
+    <title>JSON to TypeScript Interface &amp; Zod Schema Generator Guide</title>
+    <link>https://toolsmaya.com/blog/json-to-ts-zod-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/json-to-ts-zod-generator</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>Developer &amp; Security</category>
+    <description>Guide: Convert any JSON payload into clean TypeScript interfaces or Zod validation schemas instantly in your browser. Free, private and instant.</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-json-to-ts-zod-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-json-to-ts-zod-generator.png" width="1200" height="630" />
+  </item>
+  <item>
     <title>JWT Decoder, Claims Inspector &amp; Expiry Checker Guide</title>
     <link>https://toolsmaya.com/blog/jwt-decoder-expiry-inspector</link>
     <guid isPermaLink="true">https://toolsmaya.com/blog/jwt-decoder-expiry-inspector</guid>

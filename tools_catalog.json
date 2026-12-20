@@ -9527,6 +9527,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 435,
+      "slug": "json-to-ts-zod-generator",
+      "name": "JSON to TypeScript Interface & Zod Schema Generator",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/></svg>",
+      "description": "Convert any JSON payload into clean TypeScript interfaces or Zod validation schemas instantly in your browser.",
+      "features": [
+        "Generates TypeScript interfaces and Zod z.object schemas",
+        "Handles nested objects, arrays, booleans, numbers, and strings",
+        "1-click code copy, 100% client-side"
+      ],
+      "searchVolume": 23000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

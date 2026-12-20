@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 97,
-  "lastCategory": "CSS & Frontend",
-  "totalRuns": 180,
-  "nextIndex": 98,
+  "lastIndex": 98,
+  "lastCategory": "TypeScript & API",
+  "totalRuns": 181,
+  "nextIndex": 99,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {

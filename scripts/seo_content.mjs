@@ -11595,6 +11595,24 @@ export const TOOL_CONTENT = {
       { q: 'Why use rem + vw inside CSS clamp()?', a: 'Using rem respects user browser zoom and accessibility font-size settings, while vw scales smoothly with viewport width.' }
     ]
   },
+  'json-to-ts-zod-generator': {
+    tagline: 'Convert any JSON payload into clean TypeScript interfaces or Zod validation schemas instantly.',
+    intro: 'Writing TypeScript types and Zod runtime schemas by hand for large API responses is slow and error-prone. Our JSON to TypeScript Interface & Zod Schema Generator parses any JSON object or array and outputs ready-to-paste TypeScript or Zod code.\n\nEverything runs 100% locally in your browser so your private API payloads never leave your machine.',
+    features: [
+      'Generates both TypeScript interfaces and Zod z.object() schemas',
+      'Supports nested objects, arrays, and primitive types',
+      'One-click code copy'
+    ],
+    steps: [
+      'Enter a root Type or Schema name.',
+      'Select TypeScript Interface or Zod Schema.',
+      'Paste your JSON payload and copy the generated code.'
+    ],
+    faqs: [
+      { q: 'Is the JSON to TypeScript & Zod Generator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it upload my JSON data?', a: 'No. JSON parsing and code generation happen 100% locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
