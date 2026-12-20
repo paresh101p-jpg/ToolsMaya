@@ -11705,6 +11705,24 @@ export const TOOL_CONTENT = {
       { q: 'Does it work offline?', a: 'Yes, it runs 100% client-side in your browser.' }
     ]
   },
+  'svg-wave-blob-generator': {
+    tagline: 'Generate clean, responsive SVG wave section dividers for landing pages in one click.',
+    intro: 'Smooth SVG wave dividers give hero sections and footers a modern, custom-designed look without heavy PNG images. Our SVG Wave & Section Divider Generator lets you customize wave peaks, height, and fill color with a live preview.\n\nEverything runs 100% locally in your browser with instant SVG code copy.',
+    features: [
+      'Live responsive 1440x320 SVG wave preview',
+      'Sliders for wave peaks and wave height plus color picker',
+      'One-click SVG code copy'
+    ],
+    steps: [
+      'Pick your wave fill color.',
+      'Adjust Wave Peaks and Wave Height sliders.',
+      'Click Copy SVG Code and paste into your HTML or React component.'
+    ],
+    faqs: [
+      { q: 'Is the SVG Wave Generator free?', a: 'Yes, 100% free with no sign-up and no attribution required.' },
+      { q: 'Are the generated SVGs responsive?', a: 'Yes, they use viewBox="0 0 1440 320" so they scale cleanly on any screen width.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

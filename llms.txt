@@ -449,6 +449,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [YouTube AdSense & Shorts RPM Revenue Calculator](https://toolsmaya.com/?tool=youtube-rpm-revenue-calculator): Estimate daily, monthly, and annual YouTube AdSense earnings from long-form video views and YouTube Shorts views using custom RPM rates.
 - [Base64 Image & Data URI Encoder](https://toolsmaya.com/?tool=base64-image-data-uri-tool): Convert PNG, JPG, WebP, SVG, or GIF images into Base64 Data URIs and CSS background-image snippets locally in your browser.
 - [Pomodoro Focus Timer & Session Tracker](https://toolsmaya.com/?tool=pomodoro-focus-timer): Stay productive with a distraction-free 25/5/15 Pomodoro focus timer and session counter running 100% locally in your browser.
+- [SVG Wave & Section Divider Generator](https://toolsmaya.com/?tool=svg-wave-blob-generator): Generate clean, responsive SVG wave section dividers for landing pages with custom colors, wave peaks, and heights.
 
 ## Guides
 
@@ -494,6 +495,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Solar Battery Backup & Inverter Size Calculator Guide](https://toolsmaya.com/blog/solar-battery-backup-calculator): Guide: Calculate required home solar battery bank capacity in kWh and Amp-hours (Ah) plus minimum inverter wattage for power outage backup. Free, private.
 - [SQL Formatter & Query Beautifier: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/sql-formatter-beautifier): Guide: Format, uppercase keywords, indent, or minify raw SQL queries locally in your browser with zero server uploads. Free, private and instant.
 - [Stream Bitrate & Upload Speed Calculator Guide | Tools Maya](https://toolsmaya.com/blog/stream-bitrate-calculator): Guide: Calculate optimal OBS video bitrate, audio bitrate, and minimum upload speed with 25% headroom for Twitch, YouTube Live, and Kick. Free, private.
+- [SVG Wave & Section Divider Generator Guide | Tools Maya](https://toolsmaya.com/blog/svg-wave-blob-generator): Guide: Generate clean, responsive SVG wave section dividers for landing pages with custom colors, wave peaks, and heights. Free, private and instant.
 - [TDEE, BMR & Macro Split Calculator Guide | Tools Maya](https://toolsmaya.com/blog/tdee-bmr-macro-calculator): Guide: Calculate your Mifflin-St Jeor BMR, daily TDEE maintenance calories, and protein/carbs/fat macro split for fat loss or lean bulk. Free, private.
 - [UUID v4, ULID & NanoID Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/uuid-ulid-nanoid-generator): Guide: Generate cryptographically secure UUID v4, lexicographically sortable ULID, and URL-safe NanoID identifiers in bulk locally. Free, private and instant.
 - [Video Bitrate & SD Card Storage Calculator Guide | Tools](https://toolsmaya.com/blog/video-bitrate-storage-calculator): Guide: Calculate video file size in GB/MB and maximum SD card recording time from video bitrate (Mbps), audio bitrate, and duration. Free, private.
