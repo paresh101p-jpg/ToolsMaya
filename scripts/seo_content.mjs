@@ -11849,6 +11849,24 @@ export const TOOL_CONTENT = {
       { q: 'Does it upload my test strings?', a: 'No. Everything runs locally in your browser.' }
     ]
   },
+  'unix-timestamp-iso-converter': {
+    tagline: 'Convert Unix epoch timestamps (seconds or milliseconds) into UTC, ISO 8601, and local dates.',
+    intro: 'Debugging API logs, JWT exp claims, or database records often means reading 10-digit or 13-digit Unix epoch timestamps. Our Unix Timestamp & ISO 8601 Date Converter auto-detects seconds vs milliseconds and shows UTC, ISO 8601, and your local time instantly.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Auto-detects 10-digit seconds and 13-digit millisecond timestamps',
+      'Displays UTC, ISO 8601, and local browser timezone',
+      'One-click Use Current Time button'
+    ],
+    steps: [
+      'Paste any Unix timestamp in seconds or milliseconds.',
+      'Or click Use Current Time to load the live epoch.',
+      'Copy the UTC, ISO 8601, or local date string.'
+    ],
+    faqs: [
+      { q: 'Is the Unix Timestamp Converter free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'What is a Unix epoch timestamp?', a: 'It is the number of seconds (or milliseconds) elapsed since January 1, 1970 at 00:00:00 UTC.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

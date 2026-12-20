@@ -457,6 +457,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Robots.txt Generator & AI Crawler Blocker](https://toolsmaya.com/?tool=robots-txt-ai-generator): Generate a clean robots.txt file with sitemap links, disallowed paths, and optional GPTBot/ClaudeBot AI crawler blocking.
 - [UTM Campaign URL Builder](https://toolsmaya.com/?tool=utm-campaign-url-builder): Build clean Google Analytics 4 (GA4) UTM tracking URLs with source, medium, campaign, term, and content parameters.
 - [Regex Tester & Live Match Inspector](https://toolsmaya.com/?tool=regex-tester-live-tool): Test JavaScript regular expressions (RegExp) with custom flags (g, i, m) and inspect every match and index locally.
+- [Unix Timestamp & ISO 8601 Date Converter](https://toolsmaya.com/?tool=unix-timestamp-iso-converter): Convert Unix epoch timestamps (seconds or milliseconds) into UTC, ISO 8601, and local human-readable dates locally.
 
 ## Guides
 
@@ -510,6 +511,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Stream Bitrate & Upload Speed Calculator Guide | Tools Maya](https://toolsmaya.com/blog/stream-bitrate-calculator): Guide: Calculate optimal OBS video bitrate, audio bitrate, and minimum upload speed with 25% headroom for Twitch, YouTube Live, and Kick. Free, private.
 - [SVG Wave & Section Divider Generator Guide | Tools Maya](https://toolsmaya.com/blog/svg-wave-blob-generator): Guide: Generate clean, responsive SVG wave section dividers for landing pages with custom colors, wave peaks, and heights. Free, private and instant.
 - [TDEE, BMR & Macro Split Calculator Guide | Tools Maya](https://toolsmaya.com/blog/tdee-bmr-macro-calculator): Guide: Calculate your Mifflin-St Jeor BMR, daily TDEE maintenance calories, and protein/carbs/fat macro split for fat loss or lean bulk. Free, private.
+- [Unix Timestamp & ISO 8601 Date Converter Guide | Tools Maya](https://toolsmaya.com/blog/unix-timestamp-iso-converter): Guide: Convert Unix epoch timestamps (seconds or milliseconds) into UTC, ISO 8601, and local human-readable dates locally. Free, private and instant.
 - [UTM Campaign URL Builder: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/utm-campaign-url-builder): Guide: Build clean Google Analytics 4 (GA4) UTM tracking URLs with source, medium, campaign, term, and content parameters. Free, private and instant.
 - [UUID v4, ULID & NanoID Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/uuid-ulid-nanoid-generator): Guide: Generate cryptographically secure UUID v4, lexicographically sortable ULID, and URL-safe NanoID identifiers in bulk locally. Free, private and instant.
 - [Video Bitrate & SD Card Storage Calculator Guide | Tools](https://toolsmaya.com/blog/video-bitrate-storage-calculator): Guide: Calculate video file size in GB/MB and maximum SD card recording time from video bitrate (Mbps), audio bitrate, and duration. Free, private.

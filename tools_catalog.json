@@ -9796,6 +9796,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 449,
+      "slug": "unix-timestamp-iso-converter",
+      "name": "Unix Timestamp & ISO 8601 Date Converter",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>",
+      "description": "Convert Unix epoch timestamps (seconds or milliseconds) into UTC, ISO 8601, and local human-readable dates locally.",
+      "features": [
+        "Auto-detects seconds vs milliseconds epoch timestamps",
+        "Outputs UTC/GMT, ISO 8601, and local browser time",
+        "One-click Current Time button, 100% client-side"
+      ],
+      "searchVolume": 32000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

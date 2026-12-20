@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 113,
-  "lastCategory": "Developer & Regex",
-  "totalRuns": 196,
-  "nextIndex": 114,
+  "lastIndex": 114,
+  "lastCategory": "Developer & Time",
+  "totalRuns": 197,
+  "nextIndex": 115,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
