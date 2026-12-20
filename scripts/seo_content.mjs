@@ -11649,6 +11649,26 @@ export const TOOL_CONTENT = {
       { q: 'Is it safe to paste my secret key here?', a: 'Yes. All cryptographic signing runs locally in your browser via Web Crypto API and nothing is ever sent to a server.' }
     ]
   },
+  'youtube-rpm-revenue-calculator': {
+    tagline: 'Estimate daily, monthly, and annual YouTube AdSense earnings from long-form and Shorts views.',
+    intro: 'YouTube creators earn very different rates on long-form videos compared to YouTube Shorts. Our YouTube AdSense & Shorts RPM Revenue Calculator lets you combine daily long-form views and Shorts views with their respective RPMs to project daily, monthly, and annual income.\n\nSupports 12 global currencies and runs 100% locally in your browser.',
+    features: [
+      'Supports 12 global currencies including USD, EUR, GBP, INR, CAD, and AUD',
+      'Separate RPM inputs for Long-Form Videos and YouTube Shorts',
+      'Projects daily, 30-day monthly, and 365-day annual earnings',
+      'One-click summary copy'
+    ],
+    steps: [
+      'Select your preferred currency.',
+      'Enter your daily long-form video views and average RPM.',
+      'Enter your daily YouTube Shorts views and Shorts RPM.',
+      'Review your daily, monthly, and annual AdSense revenue.'
+    ],
+    faqs: [
+      { q: 'Is the YouTube RPM Revenue Calculator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'What is the difference between CPM and RPM on YouTube?', a: 'CPM is what advertisers pay per 1,000 ad impressions, while RPM is your actual take-home revenue per 1,000 video views after YouTube revenue share.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

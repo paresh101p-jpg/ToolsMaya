@@ -446,6 +446,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [JSON to TypeScript Interface & Zod Schema Generator](https://toolsmaya.com/?tool=json-to-ts-zod-generator): Convert any JSON payload into clean TypeScript interfaces or Zod validation schemas instantly in your browser.
 - [SQL Formatter & Query Beautifier](https://toolsmaya.com/?tool=sql-formatter-beautifier): Format, uppercase keywords, indent, or minify raw SQL queries locally in your browser with zero server uploads.
 - [HMAC-SHA256 & Webhook Signature Generator](https://toolsmaya.com/?tool=hmac-sha256-signature-generator): Generate HMAC-SHA256, HMAC-SHA512, and HMAC-SHA1 signatures in Hex and Base64 locally in your browser using Web Crypto API.
+- [YouTube AdSense & Shorts RPM Revenue Calculator](https://toolsmaya.com/?tool=youtube-rpm-revenue-calculator): Estimate daily, monthly, and annual YouTube AdSense earnings from long-form video views and YouTube Shorts views using custom RPM rates.
 
 ## Guides
 
@@ -494,6 +495,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Video Bitrate & SD Card Storage Calculator Guide | Tools](https://toolsmaya.com/blog/video-bitrate-storage-calculator): Guide: Calculate video file size in GB/MB and maximum SD card recording time from video bitrate (Mbps), audio bitrate, and duration. Free, private.
 - [YouTube & Reels Title, Hook & CTR Analyzer Guide | Tools](https://toolsmaya.com/blog/youtube-ctr-title-hook-analyzer): Guide: Score YouTube and Reels titles for CTR, check 45-char mobile and 60-char desktop truncation, and preview your 16:9 thumbnail. Free, private.
 - [YouTube & TikTok Sponsorship Rate Card Calculator Guide](https://toolsmaya.com/blog/creator-sponsorship-rate-calculator): Guide: Calculate fair YouTube, TikTok, and Instagram sponsorship rates based on average views, engagement rate, niche CPM, and usage rights.
+- [YouTube AdSense & Shorts RPM Revenue Calculator Guide](https://toolsmaya.com/blog/youtube-rpm-revenue-calculator): Guide: Estimate daily, monthly, and annual YouTube AdSense earnings from long-form video views and YouTube Shorts views using custom RPM rates.
 - [YouTube Shorts, Reels & TikTok Safe Zone Previewer Guide](https://toolsmaya.com/blog/social-safe-zone-guide): Guide: Preview Instagram Reels, TikTok, and YouTube Shorts UI safe zones on your 9:16 video frame or thumbnail locally in your browser. Free, private.
 - [Audio Vocal Remover & Karaoke Maker Guide | Tools Maya](https://toolsmaya.com/blog/audio-vocal-remover-karaoke-maker): Guide: Remove or reduce center-panned vocals from any stereo audio file to make karaoke/instrumental tracks, or isolate the vocal-center. Works entirely.
 - [Baby Feeding, Diaper & Sleep Schedule Tracker Guide | Tools](https://toolsmaya.com/blog/baby-feeding-sleep-tracker): Guide: Track baby bottle/breast feeds (ml/oz), diapers, and naps with age-based wake windows, daily goal progress, and pediatrician CSV export.

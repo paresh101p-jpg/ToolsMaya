@@ -9584,6 +9584,26 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 438,
+      "slug": "youtube-rpm-revenue-calculator",
+      "name": "YouTube AdSense & Shorts RPM Revenue Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M10 9l5 3-5 3V9z\"/></svg>",
+      "description": "Estimate daily, monthly, and annual YouTube AdSense earnings from long-form video views and YouTube Shorts views using custom RPM rates.",
+      "features": [
+        "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, etc.)",
+        "Separates Long-Form Video RPM and YouTube Shorts RPM",
+        "Shows daily, 30-day monthly, and 365-day annual ad revenue",
+        "1-click summary copy, 100% client-side"
+      ],
+      "searchVolume": 25000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }
