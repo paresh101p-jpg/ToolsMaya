@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 90,
-  "lastCategory": "Design & Print",
-  "totalRuns": 173,
-  "nextIndex": 91,
+  "lastIndex": 91,
+  "lastCategory": "Writing & Speaking",
+  "totalRuns": 174,
+  "nextIndex": 92,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {

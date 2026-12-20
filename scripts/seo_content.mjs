@@ -11459,6 +11459,25 @@ export const TOOL_CONTENT = {
       { q: 'Does it upload my images?', a: 'No. You only enter pixel dimensions and everything runs locally in your browser.' }
     ]
   },
+  'reading-speaking-time-calculator': {
+    tagline: 'Calculate silent reading time and spoken script duration for speeches, podcasts, and YouTube videos.',
+    intro: 'Whether you are timing a 5-minute keynote speech, pacing a YouTube voiceover, or adding a reading-time badge to an article, knowing your exact word-to-time ratio keeps your audience engaged. Our Reading Time & Speaking Time Calculator gives instant word counts, silent reading time, and spoken duration.\n\nBuilt for writers, speakers, and video creators, it runs 100% locally in your browser so your unpublished scripts stay completely private.',
+    features: [
+      'Instant word count, character count, reading time, and speaking time',
+      'Customizable reading speed (225 WPM default) and speaking speed (135 WPM default)',
+      'One-click summary copy'
+    ],
+    steps: [
+      'Paste your script, article, or speech into the text box.',
+      'Adjust your reading speed or speaking speed (WPM) if needed.',
+      'Review total words, silent reading time, and spoken duration.'
+    ],
+    faqs: [
+      { q: 'Is the Reading & Speaking Time Calculator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it upload my script or text?', a: 'No. Everything is processed locally in your browser.' },
+      { q: 'What is the average speaking speed in WPM?', a: 'Most conversational speakers and YouTubers speak at 130 to 150 words per minute.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
