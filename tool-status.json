@@ -1,5 +1,27 @@
 {
-  "generatedAt": "2026-12-19T14:40:12.028Z",
-  "count": 0,
-  "tools": {}
+  "generatedAt": "2026-12-20T07:33:12.972Z",
+  "count": 2,
+  "tools": {
+    "shipping-label-packing-slip-generator": {
+      "name": "Shipping Label & Packing Slip Generator",
+      "category": "Printing & Labels",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "HIGH: Interaction error: Shipping Label & Packing Slip Generator"
+      ]
+    },
+    "courier-tracking-number-validator": {
+      "name": "Courier Tracking Number Validator & Identifier",
+      "category": "Logistics & Courier",
+      "status": "live",
+      "beta": true,
+      "reason": "2 open issue(s)",
+      "issues": [
+        "CRITICAL: Live tool \"Courier Tracking Number Validator & Identifier\" has no module",
+        "HIGH: Tool has no mount(): Courier Tracking Number Validator & Identifier"
+      ]
+    }
+  }
 }
