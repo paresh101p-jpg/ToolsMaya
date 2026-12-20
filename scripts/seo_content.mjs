@@ -11741,6 +11741,24 @@ export const TOOL_CONTENT = {
       { q: 'What does frame-ancestors none do?', a: 'It prevents your site from being embedded inside iframes on other domains, blocking clickjacking attacks.' }
     ]
   },
+  'css-grid-flexbox-generator': {
+    tagline: 'Visually configure CSS Grid columns, rows, and gaps with live preview and instant CSS code.',
+    intro: 'Building responsive multi-column layouts with CSS Grid is fast when you can preview columns, rows, and gaps visually. Our CSS Grid Layout Code Generator lets you adjust grid dimensions and copy clean CSS in one click.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Live visual CSS Grid preview',
+      'Customizable columns (1-12), rows (1-12), and gap (px)',
+      'One-click CSS copy'
+    ],
+    steps: [
+      'Set the number of columns and rows.',
+      'Adjust the grid gap in pixels.',
+      'Click Copy CSS Grid and paste into your stylesheet.'
+    ],
+    faqs: [
+      { q: 'Is the CSS Grid Generator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Why use minmax(0, 1fr) in CSS Grid?', a: 'Using minmax(0, 1fr) prevents long text or code blocks from blowing out grid column widths.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

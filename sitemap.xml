@@ -3179,6 +3179,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-csp-header-generator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/css-grid-flexbox-generator</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-css-grid-flexbox-generator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/3d-print-filament-cost-calculator</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -3296,6 +3303,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-css-glassmorphism-generator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/css-grid-flexbox-generator</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-css-grid-flexbox-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/deep-work-time-blocker</loc>
@@ -8538,6 +8552,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/es/tools/css-grid-flexbox-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/es/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -10794,6 +10813,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/csp-header-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/css-grid-flexbox-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -13058,6 +13082,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/hi/tools/css-grid-flexbox-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/hi/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -15314,6 +15343,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/csp-header-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/css-grid-flexbox-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -17578,6 +17612,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/de/tools/css-grid-flexbox-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/de/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -19834,6 +19873,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/csp-header-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/css-grid-flexbox-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -22098,6 +22142,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ja/tools/css-grid-flexbox-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ja/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -24354,6 +24403,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/csp-header-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/css-grid-flexbox-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -26618,6 +26672,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/id/tools/css-grid-flexbox-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/id/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -28874,6 +28933,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/csp-header-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/css-grid-flexbox-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -31138,6 +31202,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ru/tools/css-grid-flexbox-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ru/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -33394,6 +33463,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/csp-header-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/css-grid-flexbox-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -35658,6 +35732,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/vi/tools/css-grid-flexbox-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/vi/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -37914,6 +37993,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/csp-header-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/css-grid-flexbox-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -40178,6 +40262,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/pl/tools/css-grid-flexbox-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/pl/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -42434,6 +42523,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/csp-header-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/css-grid-flexbox-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -44698,6 +44792,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/sv/tools/css-grid-flexbox-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/sv/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -46954,6 +47053,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/csp-header-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/css-grid-flexbox-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -49218,6 +49322,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/no/tools/css-grid-flexbox-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/no/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -51474,6 +51583,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/csp-header-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/css-grid-flexbox-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -53738,6 +53852,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/he/tools/css-grid-flexbox-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/he/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -55994,6 +56113,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/csp-header-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/css-grid-flexbox-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -58258,6 +58382,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/el/tools/css-grid-flexbox-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/el/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -60514,6 +60643,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/csp-header-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/css-grid-flexbox-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>

@@ -9680,6 +9680,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 443,
+      "slug": "css-grid-flexbox-generator",
+      "name": "CSS Grid Layout Code Generator",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"/></svg>",
+      "description": "Visually configure CSS Grid columns, rows, and gaps with live preview and copyable responsive CSS code.",
+      "features": [
+        "Interactive columns, rows, and gap (px) controls",
+        "Live visual CSS Grid preview",
+        "1-click CSS copy, 100% client-side"
+      ],
+      "searchVolume": 24000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

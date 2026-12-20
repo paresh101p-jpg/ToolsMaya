@@ -451,6 +451,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Pomodoro Focus Timer & Session Tracker](https://toolsmaya.com/?tool=pomodoro-focus-timer): Stay productive with a distraction-free 25/5/15 Pomodoro focus timer and session counter running 100% locally in your browser.
 - [SVG Wave & Section Divider Generator](https://toolsmaya.com/?tool=svg-wave-blob-generator): Generate clean, responsive SVG wave section dividers for landing pages with custom colors, wave peaks, and heights.
 - [CSP Header & Content Security Policy Generator](https://toolsmaya.com/?tool=csp-header-generator): Build and customize Content-Security-Policy (CSP) HTTP headers for Nginx, Apache, Cloudflare, and Firebase Hosting.
+- [CSS Grid Layout Code Generator](https://toolsmaya.com/?tool=css-grid-flexbox-generator): Visually configure CSS Grid columns, rows, and gaps with live preview and copyable responsive CSS code.
 
 ## Guides
 
@@ -471,6 +472,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [CSP Header & Content Security Policy Generator Guide](https://toolsmaya.com/blog/csp-header-generator): Guide: Build and customize Content-Security-Policy (CSP) HTTP headers for Nginx, Apache, Cloudflare, and Firebase Hosting. Free, private and instant.
 - [CSS Clamp() Fluid Typography & Spacing Generator Guide](https://toolsmaya.com/blog/css-clamp-fluid-generator): Guide: Generate responsive CSS clamp() values for fluid typography and spacing between mobile and desktop viewports with live preview. Free, private.
 - [CSS Glassmorphism & Backdrop-Filter Generator Guide | Tools](https://toolsmaya.com/blog/css-glassmorphism-generator): Guide: Design frosted-glass UI cards with live blur, opacity, saturation, and border controls and copy cross-browser backdrop-filter CSS. Free, private.
+- [CSS Grid Layout Code Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/css-grid-flexbox-generator): Guide: Visually configure CSS Grid columns, rows, and gaps with live preview and copyable responsive CSS code. Free, private and instant. No sign.
 - [Deep Work Timer & Daily Time Blocker Guide | Tools Maya](https://toolsmaya.com/blog/deep-work-time-blocker): Guide: Run 50/10 deep work focus sprints with live percentage progress and plan your daily time-blocked schedule in one private browser tab.
 - [E-Commerce Profit Margin & Break-Even ROAS Calculator Guide](https://toolsmaya.com/blog/ecommerce-profit-roas-calculator): Guide: Calculate true e-commerce net profit per order, break-even ROAS, and monthly profit after COGS, shipping, gateway fees, refunds, and ad spend.
 - [Email Subject Line Tester & Spam-Trigger Checker Guide](https://toolsmaya.com/blog/email-subject-line-spam-checker): Guide: Score email subject lines for open rate, detect spam-trigger words, and preview mobile inbox truncation 100% locally. Free, private and instant.
