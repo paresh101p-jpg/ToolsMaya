@@ -10816,6 +10816,22 @@
         "Copy clean CSS background-image code in one click",
         "Export 1920x1080 HD PNG wallpaper locally in your browser"
       ]
+    },
+    {
+      "id": 506,
+      "slug": "profit-margin-markup-calculator",
+      "name": "Profit Margin, Markup & Discount Calculator",
+      "category": "Ecommerce & Dropshipping",
+      "description": "Calculate gross margin %, markup %, net profit per unit, discount impact, payment fees, and target-margin selling price across 12 global currencies.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"19\" y1=\"5\" x2=\"5\" y2=\"19\"/><circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\"/></svg>",
+      "features": [
+        "Instant Gross Margin %, Markup %, and Net Profit per unit calculation",
+        "Discount % and payment/marketplace fee deductions built in",
+        "Target Margin solver to find your recommended selling price",
+        "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)"
+      ]
     }
   ]
 }
