@@ -458,6 +458,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [UTM Campaign URL Builder](https://toolsmaya.com/?tool=utm-campaign-url-builder): Build clean Google Analytics 4 (GA4) UTM tracking URLs with source, medium, campaign, term, and content parameters.
 - [Regex Tester & Live Match Inspector](https://toolsmaya.com/?tool=regex-tester-live-tool): Test JavaScript regular expressions (RegExp) with custom flags (g, i, m) and inspect every match and index locally.
 - [Unix Timestamp & ISO 8601 Date Converter](https://toolsmaya.com/?tool=unix-timestamp-iso-converter): Convert Unix epoch timestamps (seconds or milliseconds) into UTC, ISO 8601, and local human-readable dates locally.
+- [JWT Decoder & Expiry Inspector](https://toolsmaya.com/?tool=jwt-decoder-inspector): Decode JSON Web Tokens (JWT) header and payload claims and check token expiration (exp) 100% locally in your browser.
 
 ## Guides
 
@@ -491,6 +492,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [JSON to CSV & Excel Table Converter Guide | Tools Maya](https://toolsmaya.com/blog/json-to-csv-table-converter): Guide: Flatten nested JSON arrays and objects into a live table preview and export Excel-ready UTF-8 CSV or TSV files 100% locally. Free, private and instant.
 - [JSON to TypeScript Interface & Zod Schema Generator Guide](https://toolsmaya.com/blog/json-to-ts-zod-generator): Guide: Convert any JSON payload into clean TypeScript interfaces or Zod validation schemas instantly in your browser. Free, private and instant.
 - [JSON-LD Schema Markup Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/json-ld-schema-generator): Guide: Generate valid Schema.org JSON-LD structured data for Article, SoftwareApplication, and FAQPage rich snippets. Free, private and instant.
+- [JWT Decoder & Expiry Inspector: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/jwt-decoder-inspector): Guide: Decode JSON Web Tokens (JWT) header and payload claims and check token expiration (exp) 100% locally in your browser. Free, private and instant.
 - [JWT Decoder, Claims Inspector & Expiry Checker Guide](https://toolsmaya.com/blog/jwt-decoder-expiry-inspector): Guide: Decode JSON Web Tokens (JWT) locally in your browser, inspect header and payload claims, and check token expiration without sending secrets to any.
 - [KDP & Print Book Spine & Cover Size Calculator Guide](https://toolsmaya.com/blog/book-spine-cover-calculator): Guide: Calculate exact paperback spine width and full wrap cover dimensions in inches, millimeters, and 300 DPI pixels with 0.125-inch bleed.
 - [NDA & Mutual Confidentiality Agreement Generator Guide](https://toolsmaya.com/blog/nda-confidentiality-agreement-generator): Guide: Generate a customizable Mutual or One-Way Non-Disclosure Agreement (NDA) with jurisdiction, term, and signature blocks 100% locally. Free, private.

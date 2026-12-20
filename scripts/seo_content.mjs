@@ -11867,6 +11867,24 @@ export const TOOL_CONTENT = {
       { q: 'What is a Unix epoch timestamp?', a: 'It is the number of seconds (or milliseconds) elapsed since January 1, 1970 at 00:00:00 UTC.' }
     ]
   },
+  'jwt-decoder-inspector': {
+    tagline: 'Decode JSON Web Tokens (JWT) header and payload claims and check expiration locally.',
+    intro: 'Debugging authentication flows often requires inspecting JWT claims without pasting sensitive bearer tokens into third-party servers. Our JWT Decoder & Expiry Inspector decodes Base64URL headers and payloads and checks the exp timestamp right in your browser.\n\nEverything runs 100% locally with zero server calls.',
+    features: [
+      'Instant JWT Header and Payload JSON decoding',
+      'Automatic exp claim expiration check',
+      '100% client-side privacy'
+    ],
+    steps: [
+      'Paste any JWT token into the input box.',
+      'Inspect the decoded Header and Payload JSON.',
+      'Check the expiration status banner at the top.'
+    ],
+    faqs: [
+      { q: 'Is the JWT Decoder free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Are my JWT tokens sent to a server?', a: 'No. Decoding happens 100% locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

@@ -9815,6 +9815,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 450,
+      "slug": "jwt-decoder-inspector",
+      "name": "JWT Decoder & Expiry Inspector",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>",
+      "description": "Decode JSON Web Tokens (JWT) header and payload claims and check token expiration (exp) 100% locally in your browser.",
+      "features": [
+        "Decodes JWT Header and Payload JSON instantly",
+        "Checks exp claim and displays human-readable expiration status",
+        "100% client-side — tokens never leave your browser"
+      ],
+      "searchVolume": 38000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

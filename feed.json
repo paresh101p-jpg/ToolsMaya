@@ -555,6 +555,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/jwt-decoder-inspector",
+      "url": "https://toolsmaya.com/blog/jwt-decoder-inspector",
+      "title": "JWT Decoder & Expiry Inspector: Free Tool, Examples & FAQ",
+      "summary": "Guide: Decode JSON Web Tokens (JWT) header and payload claims and check token expiration (exp) 100% locally in your browser. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-jwt-decoder-inspector.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/jwt-decoder-expiry-inspector",
       "url": "https://toolsmaya.com/blog/jwt-decoder-expiry-inspector",
       "title": "JWT Decoder, Claims Inspector & Expiry Checker Guide",
