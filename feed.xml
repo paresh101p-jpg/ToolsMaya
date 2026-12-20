@@ -103,6 +103,17 @@
     <media:thumbnail url="https://toolsmaya.com/assets/og/tool-freelance-retainer-scope-calculator.png" width="1200" height="630" />
   </item>
   <item>
+    <title>JWT Decoder, Claims Inspector &amp; Expiry Checker Guide</title>
+    <link>https://toolsmaya.com/blog/jwt-decoder-expiry-inspector</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/jwt-decoder-expiry-inspector</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>Developer &amp; Security</category>
+    <description>Guide: Decode JSON Web Tokens (JWT) locally in your browser, inspect header and payload claims, and check token expiration without sending secrets to any.</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-jwt-decoder-expiry-inspector.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-jwt-decoder-expiry-inspector.png" width="1200" height="630" />
+  </item>
+  <item>
     <title>Remote Salary &amp; Purchasing Power Parity (PPP) Converter</title>
     <link>https://toolsmaya.com/blog/remote-salary-ppp-converter</link>
     <guid isPermaLink="true">https://toolsmaya.com/blog/remote-salary-ppp-converter</guid>

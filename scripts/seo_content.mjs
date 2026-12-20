@@ -10833,6 +10833,34 @@ export const TOOL_CONTENT = {
       { q: 'Is any schedule data uploaded?', a: 'No. Everything runs locally in your browser.' }
     ]
   },
+  'jwt-decoder-expiry-inspector': {
+    tagline: 'Decode JWT headers, inspect claims, and check expiration timestamps 100% locally in your browser.',
+    intro: [
+      'Pasting production or staging JWT tokens into random online decoders risks leaking user IDs, roles, and session claims to third-party analytics or server logs.',
+      'This decoder runs 100% client-side using your browser Base64URL and TextDecoder APIs. Paste any JWT to inspect its header, payload claims, and exact local expiration time.'
+    ],
+    features: [
+      'Decodes JWT header and payload JSON in real time',
+      'Automatic exp claim check in your local timezone',
+      'Handles UTF-8 characters cleanly via TextDecoder',
+      'One-click copyable decoded payload JSON',
+      'Zero network requests—tokens never leave your device'
+    ],
+    steps: [
+      'Paste your 3-part JWT string into the input box (or click Load Sample JWT).',
+      'Check the status banner to see if the token is valid or expired.',
+      'Inspect the decoded Header for algorithm (alg) and type.',
+      'Review the Payload JSON for sub, role, iat, and exp claims.',
+      'Click Copy Decoded Payload JSON if needed.'
+    ],
+    faqs: [
+      { q: 'Is it safe to paste my JWT here?', a: 'Yes. Decoding happens 100% in browser memory with zero server calls.' },
+      { q: 'Does this verify the cryptographic signature?', a: 'No. Signature verification requires your secret key or public JWKS, which you should never paste into a browser tool.' },
+      { q: 'How is the exp claim formatted?', a: 'JWT exp is a Unix timestamp in seconds; this tool converts it to your local date and time.' },
+      { q: 'Can I decode JWE encrypted tokens?', a: 'No, only standard 3-part signed JWS/JWT tokens can be Base64URL decoded.' },
+      { q: 'Does it work offline?', a: 'Yes, once loaded it works completely offline.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
