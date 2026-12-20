@@ -26,7 +26,7 @@ export const TOOL_CONTENT = {
     faqs: [
       {
         q: "Is my period and symptom data really 100% private?",
-        a: "Yes. Everything is stored only in your browser's localStorage on your own device. Nothing is ever uploaded to any server."
+        a: "Yes. Everything is stored only in your browser’s localStorage on your own device. Nothing is ever uploaded to any server."
       },
       {
         q: "Can this tracker be used as birth control?",
@@ -80,7 +80,7 @@ export const TOOL_CONTENT = {
   },
   "baby-feeding-sleep-tracker": {
     tagline: "Log baby feeds (ml/oz), diapers, and naps privately in your browser—with age-based wake windows and pediatrician CSV export.",
-    intro: "At 3 a.m., nobody wants to create an account, dismiss an upsell popup, or wonder which side they fed on last. Most baby tracking apps lock multi-day summaries or export features behind $10/month subscriptions. I built this tracker so tired parents can log a bottle, breastfeed, diaper change, or nap in two taps—100% free and completely private.\n\nSelect your baby's age group (0–12 months) to see typical feeding intervals and wake windows right at the top. Your daily feeding goal updates live as you log, everything saves automatically in your browser's local storage, and you can export a clean CSV before your next pediatrician visit.",
+    intro: "At 3 a.m., nobody wants to create an account, dismiss an upsell popup, or wonder which side they fed on last. Most baby tracking apps lock multi-day summaries or export features behind $10/month subscriptions. I built this tracker so tired parents can log a bottle, breastfeed, diaper change, or nap in two taps—100% free and completely private.\n\nSelect your baby's age group (0–12 months) to see typical feeding intervals and wake windows right at the top. Your daily feeding goal updates live as you log, everything saves automatically in your browser’s local storage, and you can export a clean CSV before your next pediatrician visit.",
     features: [
       "Two-tap logging for Bottle Feeds, Breast Feeds, Wet/Dirty Diapers, and Sleep/Naps.",
       "Instant ml and fl oz switching plus age-based feeding & wake-window reference (0–12 months).",
@@ -98,7 +98,7 @@ export const TOOL_CONTENT = {
     faqs: [
       {
         q: "Is my baby's data stored on any server?",
-        a: "No. Everything is saved locally in your browser's localStorage. Nothing is uploaded, shared, or tracked."
+        a: "No. Everything is saved locally in your browser’s localStorage. Nothing is uploaded, shared, or tracked."
       },
       {
         q: "Can I switch between milliliters (ml) and ounces (oz)?",
@@ -138,11 +138,11 @@ export const TOOL_CONTENT = {
       },
       {
         q: "Does this work offline without downloading audio files?",
-        a: "Yes. All tones and bells are generated mathematically in real time by your browser's Web Audio API, so there are no large audio files to stream."
+        a: "Yes. All tones and bells are generated mathematically in real time by your browser’s Web Audio API, so there are no large audio files to stream."
       },
       {
         q: "Is my meditation history private?",
-        a: "Yes. Your completed sessions and total minutes are saved only in your browser's localStorage and never sent anywhere."
+        a: "Yes. Your completed sessions and total minutes are saved only in your browser’s localStorage and never sent anywhere."
       },
       {
         q: "Can I use it as a silent meditation timer?",
@@ -2465,7 +2465,7 @@ export const TOOL_CONTENT = {
     ],
     faqs: [
       { q: "Is this random number generator really free?", a: "Yes. It's completely free on Tools Maya with no sign-up, no paywall, and no usage limit." },
-      { q: "Are the numbers truly random?", a: "For everyday use — giveaways, games, sampling, classroom picks — the browser's random generator is more than fair. If you enter a seed, the result becomes reproducible on purpose, which is useful for testing and demos but not for security or cryptography." },
+      { q: "Are the numbers truly random?", a: "For everyday use — giveaways, games, sampling, classroom picks — the browser’s random generator is more than fair. If you enter a seed, the result becomes reproducible on purpose, which is useful for testing and demos but not for security or cryptography." },
       { q: "Can I generate numbers without repeats?", a: "Yes. Turn on \"Unique only\". The tool will pick each number once. If you ask for more unique numbers than the range allows (for example 20 unique numbers between 1 and 10), it will warn you so you can adjust the range." },
       { q: "How do I pick only even or odd numbers?", a: "Choose \"Even integers only\" or \"Odd integers only\" in the Number type menu and keep decimal places at 0. The tool filters the pool before it picks, so every result matches." },
       { q: "What does the seed do?", a: "A seed makes the result repeatable. The same range, count, and seed will produce the same numbers every time. Leave it empty when you want a fresh, unpredictable draw." },
@@ -2668,7 +2668,7 @@ export const TOOL_CONTENT = {
     tagline: 'Listen to any text in a natural browser voice — with word highlighting, SSML pauses and local audio export.',
     intro: [
       "You have a paragraph you want to hear — a speech to rehearse, an article to proofread, or a note for someone who reads better by listening. Paste it here and press Play. The voice speaks in your browser, word by word, and the current word lights up so you can follow along without losing your place.",
-      "There is no upload, no account, and no subscription. Everything runs through your browser's own speech engine, so your text stays on your device. Long passages are split automatically, favourite voice setups can be saved, and Chrome or Edge can record the result to an audio file right on your machine."
+      "There is no upload, no account, and no subscription. Everything runs through your browser’s own speech engine, so your text stays on your device. Long passages are split automatically, favourite voice setups can be saved, and Chrome or Edge can record the result to an audio file right on your machine."
     ],
     features: [
       ['Hear it as you write', 'Type or paste text and listen instantly with any voice installed on your device. Hindi and Indian voices are offered first, followed by every other system voice.'],
@@ -9945,7 +9945,7 @@ export const TOOL_CONTENT = {
     ],
     faqs: [
       { q: "Is this the same as an invoice?", a: "No. A quote or proposal is sent before the work is approved. Once the client accepts and the work is delivered, you would usually issue an invoice." },
-      { q: "Can I save the quote as a PDF?", a: "Yes. Use the Print / save PDF button. Your browser's print dialog lets you save the preview as a PDF without uploading anything." },
+      { q: "Can I save the quote as a PDF?", a: "Yes. Use the Print / save PDF button. Your browser’s print dialog lets you save the preview as a PDF without uploading anything." },
       { q: "Does it store client data on a server?", a: "No. The quote lives in your browser tab only. Refreshing or closing the page clears it, so copy or export anything you need to keep." },
       { q: "Can I charge tax or add a discount?", a: "Yes. Enter a discount percentage, a tax percentage, or both. The totals update automatically, including the deposit and balance due." },
       { q: "Which currencies are supported?", a: "There are 14 common currencies including USD, EUR, GBP, INR, CAD, AUD, AED and SGD. The currency symbol/format is used for display; no exchange rates are fetched." },
@@ -10524,7 +10524,35 @@ export const TOOL_CONTENT = {
       ['Is the delivery estimate a real USPS quote?', 'No. It is indicative only. Confirm actual rates and delivery times with USPS before shipping.'],
       ['Does it work offline?', 'Yes. Once the page is loaded, the tool works offline in your browser.'] 
     ]
-  }
+  },
+  'audio-silence-noise-remover': {
+    tagline: 'Strip dead air, long pauses, and low-end mic rumble from podcasts and voiceovers right in your browser.',
+    intro: [
+      'Nothing makes listeners hit skip faster than 12 seconds of awkward breathing and room hum between sentences. Most online podcast cleaners charge  to  a month and force you to upload raw recordings to their servers.',
+      'This tool runs 100% locally using your browser’s Web Audio API. Set your silence threshold, trim out dead air while keeping natural breathing room, filter out low-frequency AC or desk rumble, and export a crisp WAV file in seconds.'
+    ],
+    features: [
+      'Adjustable silence threshold (-60 dB to -15 dB) for any mic setup',
+      'Minimum silence duration & padding sliders so cuts never sound robotic',
+      'Built-in high-pass filter (0–160 Hz) to cut AC hum and desk thumps',
+      'Live percentage progress bar with before/after duration stats',
+      'Lossless 16-bit WAV export with zero server uploads'
+    ],
+    steps: [
+      'Click Choose Audio File and pick an MP3, WAV, M4A, or OGG recording.',
+      'Set Silence Threshold (start around -38 dB) and Keep Padding (80 ms works well for speech).',
+      'Optionally set Low-Cut Rumble Filter to 80 Hz to remove background hum.',
+      'Click Clean Audio & Remove Silence and watch the live progress bar.',
+      'Preview the cleaned track in the player, then click Download Cleaned WAV.'
+    ],
+    faqs: [
+      { q: 'Does this upload my podcast or voiceover to a server?', a: 'No. Decoding, filtering, and WAV encoding all happen inside your browser memory.' },
+      { q: 'Why did my speech get clipped at the start of words?', a: 'Increase Keep Padding to 100–150 ms or lower the Silence Threshold to -45 dB.' },
+      { q: 'What audio formats are supported?', a: 'Any format your browser can decode, including MP3, WAV, M4A, AAC, and OGG.' },
+      { q: 'Is there a file length or monthly minute limit?', a: 'No limits and no paywall. Longer files only depend on your device RAM.' },
+      { q: 'Why does it export as WAV?', a: 'WAV is lossless and fast to encode client-side without quality loss before your final edit.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

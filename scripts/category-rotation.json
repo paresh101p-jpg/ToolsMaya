@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 54,
-  "lastCategory": "Logistics & Courier",
-  "totalRuns": 137,
-  "nextIndex": 55,
+  "lastIndex": 55,
+  "lastCategory": "Audio & Podcast",
+  "totalRuns": 138,
+  "nextIndex": 56,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {

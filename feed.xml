@@ -6,7 +6,7 @@
   <description>Step-by-step guides, examples and FAQs for free privacy-first browser tools: PDF redaction, image conversion, US converters, passport photos and mortgage maths.</description>
   <language>en-US</language>
   <copyright>© 2026 Tools Maya</copyright>
-  <lastBuildDate>Sat, 19 Dec 2026 09:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 09:00:00 GMT</lastBuildDate>
   <generator>Tools Maya build_seo.mjs</generator>
   <atom:link href="https://toolsmaya.com/feed.xml" rel="self" type="application/rss+xml" />
   <image>
@@ -18,12 +18,23 @@
     <title>72+ Trending 9:16 AI Image Prompts Guide | Tools Maya</title>
     <link>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</link>
     <guid isPermaLink="true">https://toolsmaya.com/blog/trending-ai-image-prompts-guide</guid>
-    <pubDate>Sat, 19 Dec 2026 09:00:00 GMT</pubDate>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
     <dc:creator>Tools Maya</dc:creator>
     <category>100% Local</category>
     <description>Copy-paste 72+ trending 9:16 AI image prompts for Google Flow, Gemini, and Nano Banana. Keep your real face and body proportions from any reference photo.</description>
     <media:content url="https://toolsmaya.com/assets/og/tool-trending-ai-image-prompts-guide.png" medium="image" type="image/png" width="1200" height="630" />
     <media:thumbnail url="https://toolsmaya.com/assets/og/tool-trending-ai-image-prompts-guide.png" width="1200" height="630" />
+  </item>
+  <item>
+    <title>Audio Silence &amp; Noise Remover: Free Tool, Examples &amp; FAQ</title>
+    <link>https://toolsmaya.com/blog/audio-silence-noise-remover</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/audio-silence-noise-remover</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>Image &amp; Media</category>
+    <description>Guide: Automatically detect and remove dead air, long pauses, and low-frequency rumble from podcasts or voiceovers 100% locally in your browser.</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-audio-silence-noise-remover.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-audio-silence-noise-remover.png" width="1200" height="630" />
   </item>
   <item>
     <title>Audio Vocal Remover &amp; Karaoke Maker Guide | Tools Maya</title>
