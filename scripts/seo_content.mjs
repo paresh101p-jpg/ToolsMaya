@@ -11613,6 +11613,24 @@ export const TOOL_CONTENT = {
       { q: 'Does it upload my JSON data?', a: 'No. JSON parsing and code generation happen 100% locally in your browser.' }
     ]
   },
+  'sql-formatter-beautifier': {
+    tagline: 'Format, uppercase keywords, indent, and minify raw SQL queries locally in your browser.',
+    intro: 'Reading long single-line SQL queries from logs or ORM debug output is exhausting. Our SQL Formatter & Query Beautifier cleanly indents SELECT, FROM, JOIN, WHERE, GROUP BY, and ORDER BY clauses and uppercases SQL keywords instantly.\n\nEverything runs 100% locally in your browser so your database schemas and queries stay completely private.',
+    features: [
+      'Uppercases SQL keywords and formats major clauses onto clean lines',
+      'Includes a one-click SQL Minifier',
+      'One-click copy to clipboard'
+    ],
+    steps: [
+      'Paste your raw SQL query into the input box.',
+      'Click Format SQL (or Minify SQL) to transform the query.',
+      'Copy the formatted SQL to your clipboard.'
+    ],
+    faqs: [
+      { q: 'Is the SQL Formatter free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it upload my SQL queries?', a: 'No. All formatting runs locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

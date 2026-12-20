@@ -9546,6 +9546,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 436,
+      "slug": "sql-formatter-beautifier",
+      "name": "SQL Formatter & Query Beautifier",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M21 12c0 1.66-4 3-9 3s-9-1.34-9-3\"/><path d=\"M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5\"/></svg>",
+      "description": "Format, uppercase keywords, indent, or minify raw SQL queries locally in your browser with zero server uploads.",
+      "features": [
+        "Uppercases SQL keywords and formats SELECT/JOIN/WHERE clauses",
+        "One-click SQL minifier for compact queries",
+        "1-click copy, 100% client-side"
+      ],
+      "searchVolume": 33000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

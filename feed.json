@@ -681,6 +681,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/sql-formatter-beautifier",
+      "url": "https://toolsmaya.com/blog/sql-formatter-beautifier",
+      "title": "SQL Formatter & Query Beautifier: Free Tool, Examples & FAQ",
+      "summary": "Guide: Format, uppercase keywords, indent, or minify raw SQL queries locally in your browser with zero server uploads. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-sql-formatter-beautifier.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/stream-bitrate-calculator",
       "url": "https://toolsmaya.com/blog/stream-bitrate-calculator",
       "title": "Stream Bitrate & Upload Speed Calculator Guide | Tools Maya",
