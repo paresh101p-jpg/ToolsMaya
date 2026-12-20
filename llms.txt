@@ -426,6 +426,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [BPM Tap Tempo & Delay Time (ms) Calculator](https://toolsmaya.com/?tool=bpm-tap-delay-ms-calculator): Tap to find BPM and calculate exact straight, dotted, and triplet delay times in milliseconds plus LFO Hz for music mixing.
 - [Podcast Show Notes & Timestamp Chapter Generator](https://toolsmaya.com/?tool=podcast-show-notes-chapter-generator): Format podcast show notes, key takeaways, and YouTube/Spotify MM:SS timestamp chapters in Markdown with one-click copy or .MD export.
 - [Home Solar Panel Size, Battery & Payback Calculator](https://toolsmaya.com/?tool=solar-panel-payback-calculator): Calculate recommended home solar system size (kW), 400W panel count, net installation cost after tax credits, and payback period in years.
+- [Freelance Hourly Rate & Annual Profit Calculator](https://toolsmaya.com/?tool=freelance-rate-profit-calculator): Calculate your minimum freelance hourly rate, 8-hour day rate, gross revenue needed, and estimated annual taxes from your target take-home income.
 
 ## Guides
 
@@ -440,6 +441,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Deep Work Timer & Daily Time Blocker Guide | Tools Maya](https://toolsmaya.com/blog/deep-work-time-blocker): Guide: Run 50/10 deep work focus sprints with live percentage progress and plan your daily time-blocked schedule in one private browser tab.
 - [E-Commerce Profit Margin & Break-Even ROAS Calculator Guide](https://toolsmaya.com/blog/ecommerce-profit-roas-calculator): Guide: Calculate true e-commerce net profit per order, break-even ROAS, and monthly profit after COGS, shipping, gateway fees, refunds, and ad spend.
 - [Email Subject Line Tester & Spam-Trigger Checker Guide](https://toolsmaya.com/blog/email-subject-line-spam-checker): Guide: Score email subject lines for open rate, detect spam-trigger words, and preview mobile inbox truncation 100% locally. Free, private and instant.
+- [Freelance Hourly Rate & Annual Profit Calculator Guide](https://toolsmaya.com/blog/freelance-rate-profit-calculator): Guide: Calculate your minimum freelance hourly rate, 8-hour day rate, gross revenue needed, and estimated annual taxes from your target take-home income.
 - [Freelance Retainer & Scope Creep Calculator Guide | Tools](https://toolsmaya.com/blog/freelance-retainer-scope-calculator): Guide: Calculate your true effective hourly rate, detect unpaid scope creep hours, and generate a client overage invoice summary in 12 global currencies.
 - [Home Solar Panel Size, Battery & Payback Calculator Guide](https://toolsmaya.com/blog/solar-panel-payback-calculator): Guide: Calculate recommended home solar system size (kW), 400W panel count, net installation cost after tax credits, and payback period in years.
 - [Jet Lag Recovery Planner: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/jet-lag-recovery-planner): Guide: Calculate your time shift and get a day-by-day sleep and light-exposure jet lag plan using browser timezone data. Private and free. Free, private.

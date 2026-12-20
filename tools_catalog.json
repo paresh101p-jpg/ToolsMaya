@@ -9185,6 +9185,27 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 418,
+      "slug": "freelance-rate-profit-calculator",
+      "name": "Freelance Hourly Rate & Annual Profit Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v10M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5M12 17h.01\"/></svg>",
+      "description": "Calculate your minimum freelance hourly rate, 8-hour day rate, gross revenue needed, and estimated annual taxes from your target take-home income.",
+      "features": [
+        "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, etc.)",
+        "Factors in business expenses, tax rate %, and unpaid vacation weeks",
+        "Instant hourly rate, 8-hour day rate, and gross revenue target",
+        "1-click rate summary copy for client proposals",
+        "100% client-side, no sign-up or data tracking"
+      ],
+      "searchVolume": 27000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

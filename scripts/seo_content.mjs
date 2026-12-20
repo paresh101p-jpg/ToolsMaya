@@ -11223,6 +11223,31 @@ export const TOOL_CONTENT = {
       { q: 'Does it include the 30% US federal solar tax credit?', a: 'Yes, the tax credit field defaults to 30% and can be adjusted to match your country or local solar incentive.' }
     ]
   },
+  'freelance-rate-profit-calculator': {
+    tagline: 'Calculate your exact freelance hourly rate, day rate, and gross revenue needed to hit your target take-home income.',
+    intro: 'Pricing your freelance services by guessing what others charge often leaves you underpaid once taxes, software subscriptions, and unpaid time off are counted. Our Freelance Hourly Rate & Annual Profit Calculator works backward from your desired annual take-home pay to give you a sustainable hourly and daily rate.\n\nDesigned for independent contractors, consultants, designers, and developers worldwide, it supports 12 global currencies and runs 100% locally in your browser with zero sign-up or data collection.',
+    features: [
+      'Supports 12 global currencies including USD, EUR, GBP, INR, CAD, and AUD',
+      'Accounts for annual business expenses, overhead, and estimated tax rate',
+      'Adjusts for realistic weekly billable hours and unpaid vacation weeks',
+      'Shows recommended hourly rate, 8-hour day rate, and gross revenue target',
+      'One-click summary copy for proposals and financial planning'
+    ],
+    steps: [
+      'Select your preferred currency from the 12 supported global options.',
+      'Enter your target annual net take-home income and annual business expenses.',
+      'Set your estimated effective tax rate percentage.',
+      'Enter your realistic billable hours per week and unpaid vacation weeks per year.',
+      'Review your recommended hourly rate, day rate, and gross revenue target, then copy the summary.'
+    ],
+    faqs: [
+      { q: 'Is the Freelance Hourly Rate Calculator free?', a: 'Yes, it is 100% free with no account required and no ads.' },
+      { q: 'Does it store my income or tax numbers?', a: 'No. All calculations happen locally in your browser and nothing is ever uploaded.' },
+      { q: 'Why are billable hours lower than 40 hours per week?', a: 'Freelancers spend time on admin, proposals, marketing, and invoicing. Most full-time freelancers bill 25 to 30 hours per week.' },
+      { q: 'How is the gross revenue target calculated?', a: 'Gross revenue equals (Target Net Income + Annual Expenses) divided by (1 - Tax Rate), ensuring you hit your take-home goal after taxes and overhead.' },
+      { q: 'Can I use this for international consulting?', a: 'Yes, you can switch between 12 major global currencies anytime.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
