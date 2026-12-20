@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 64,
-  "lastCategory": "Education & Productivity",
-  "totalRuns": 147,
-  "nextIndex": 65,
+  "lastIndex": 65,
+  "lastCategory": "DevOps & Cloud",
+  "totalRuns": 148,
+  "nextIndex": 66,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {

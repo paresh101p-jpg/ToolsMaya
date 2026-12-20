@@ -87,6 +87,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/cron-expression-builder-explainer",
+      "url": "https://toolsmaya.com/blog/cron-expression-builder-explainer",
+      "title": "Cron Expression Builder & Next 5 Runs Explainer Guide",
+      "summary": "Guide: Build, validate, and translate 5-field cron expressions into plain English with the next 5 exact local run timestamps. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-cron-expression-builder-explainer.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/deep-work-time-blocker",
       "url": "https://toolsmaya.com/blog/deep-work-time-blocker",
       "title": "Deep Work Timer & Daily Time Blocker Guide | Tools Maya",

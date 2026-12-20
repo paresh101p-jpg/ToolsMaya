@@ -412,6 +412,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [YouTube & Reels Title, Hook & CTR Analyzer](https://toolsmaya.com/?tool=youtube-ctr-title-hook-analyzer): Score YouTube and Reels titles for CTR, check 45-char mobile and 60-char desktop truncation, and preview your 16:9 thumbnail.
 - [Rent vs Buy Home Affordability Calculator](https://toolsmaya.com/?tool=rent-vs-buy-home-calculator): Compare the 5 to 30 year net wealth of buying a home versus renting and investing the down payment across 12 global currencies.
 - [Deep Work Timer & Daily Time Blocker](https://toolsmaya.com/?tool=deep-work-time-blocker): Run 50/10 deep work focus sprints with live percentage progress and plan your daily time-blocked schedule in one private browser tab.
+- [Cron Expression Builder & Next 5 Runs Explainer](https://toolsmaya.com/?tool=cron-expression-builder-explainer): Build, validate, and translate 5-field cron expressions into plain English with the next 5 exact local run timestamps.
 
 ## Guides
 
@@ -419,6 +420,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [AI System Prompt & JSON Schema Builder Guide | Tools Maya](https://toolsmaya.com/blog/ai-system-prompt-json-schema-builder): Guide: Design structured AI system prompts and strict JSON Schema response formats with live token estimates for OpenAI, Gemini, and Anthropic.
 - [Audio Silence & Noise Remover: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/audio-silence-noise-remover): Guide: Automatically detect and remove dead air, long pauses, and low-frequency rumble from podcasts or voiceovers 100% locally in your browser.
 - [Cookie Consent Banner Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/cookie-consent-banner-generator): Guide: Generate a lightweight, GDPR and CCPA-ready cookie consent banner with Accept/Reject buttons and zero monthly fees. Free, private and instant.
+- [Cron Expression Builder & Next 5 Runs Explainer Guide](https://toolsmaya.com/blog/cron-expression-builder-explainer): Guide: Build, validate, and translate 5-field cron expressions into plain English with the next 5 exact local run timestamps. Free, private and instant.
 - [Deep Work Timer & Daily Time Blocker Guide | Tools Maya](https://toolsmaya.com/blog/deep-work-time-blocker): Guide: Run 50/10 deep work focus sprints with live percentage progress and plan your daily time-blocked schedule in one private browser tab.
 - [E-Commerce Profit Margin & Break-Even ROAS Calculator Guide](https://toolsmaya.com/blog/ecommerce-profit-roas-calculator): Guide: Calculate true e-commerce net profit per order, break-even ROAS, and monthly profit after COGS, shipping, gateway fees, refunds, and ad spend.
 - [Freelance Retainer & Scope Creep Calculator Guide | Tools](https://toolsmaya.com/blog/freelance-retainer-scope-calculator): Guide: Calculate your true effective hourly rate, detect unpaid scope creep hours, and generate a client overage invoice summary in 12 global currencies.

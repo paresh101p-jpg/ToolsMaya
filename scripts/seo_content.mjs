@@ -10805,6 +10805,34 @@ export const TOOL_CONTENT = {
       { q: 'Is this free for students and teams?', a: 'Yes, completely free with no limits.' }
     ]
   },
+  'cron-expression-builder-explainer': {
+    tagline: 'Translate 5-field cron expressions into plain English and preview the next 5 exact run times.',
+    intro: [
+      'A single misplaced asterisk in a crontab or GitHub Actions schedule can run a billing job every minute instead of once a month. Paid cron monitors charge $20+ a month just to validate and track schedules.',
+      'Type any 5-field cron expression or click a preset. You get an instant plain-English explanation and the next 5 exact timestamps in your local timezone.'
+    ],
+    features: [
+      'One-click presets for common schedules (every 5m, hourly, weekdays, monthly)',
+      'Instant plain-English translation of all 5 cron fields',
+      'Calculates the next 5 exact run times in your local timezone',
+      'Supports steps (*/5), ranges (1-5), and comma-separated lists',
+      '100% client-side with zero server requests'
+    ],
+    steps: [
+      'Click a preset or type your 5-field cron expression.',
+      'Read the green plain-English explanation to verify intent.',
+      'Check the Next 5 Scheduled Runs list to confirm exact dates and times.',
+      'Adjust ranges or steps if needed.',
+      'Click Copy Cron Expression to paste it into crontab or CI/CD.'
+    ],
+    faqs: [
+      { q: 'What are the 5 fields in a standard cron expression?', a: 'From left to right: minute (0-59), hour (0-23), day of month (1-31), month (1-12), and day of week (0-6, Sunday=0).' },
+      { q: 'Does this work for GitHub Actions and Linux crontab?', a: 'Yes, both use the standard 5-field POSIX cron syntax.' },
+      { q: 'What timezone are the next 5 runs shown in?', a: 'Your browser local timezone.' },
+      { q: 'Does it support */15 step syntax?', a: 'Yes, steps, ranges, and comma lists are all supported.' },
+      { q: 'Is any schedule data uploaded?', a: 'No. Everything runs locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

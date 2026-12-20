@@ -8891,6 +8891,27 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 404,
+      "slug": "cron-expression-builder-explainer",
+      "name": "Cron Expression Builder & Next 5 Runs Explainer",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>",
+      "description": "Build, validate, and translate 5-field cron expressions into plain English with the next 5 exact local run timestamps.",
+      "features": [
+        "Quick presets (5m, hourly, weekdays, monthly)",
+        "Plain-English cron explanation",
+        "Next 5 exact local run timestamps",
+        "Supports ranges, steps, and lists",
+        "100% client-side privacy"
+      ],
+      "searchVolume": 35000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }
