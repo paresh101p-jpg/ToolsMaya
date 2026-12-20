@@ -8765,6 +8765,27 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 398,
+      "slug": "saas-mrr-churn-ltv-calculator",
+      "name": "SaaS MRR, Churn & LTV/CAC Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"10\"/><line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"4\"/><line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"14\"/></svg>",
+      "description": "Calculate SaaS MRR, ARR, customer lifetime value (LTV), LTV:CAC ratio, and CAC payback months in 12 global currencies.",
+      "features": [
+        "12 global currencies (USD, EUR, GBP, INR, etc.)",
+        "MRR & ARR run-rate calculation",
+        "Gross-margin adjusted LTV & LTV:CAC ratio",
+        "CAC payback period in months",
+        "One-click investor metrics summary"
+      ],
+      "searchVolume": 22000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

@@ -10637,6 +10637,34 @@ export const TOOL_CONTENT = {
       { q: 'Can I use this for INR or EUR stores?', a: 'Yes, switch between 12 major currencies at the top.' }
     ]
   },
+  'saas-mrr-churn-ltv-calculator': {
+    tagline: 'Model your SaaS MRR, ARR, churn-adjusted LTV, LTV:CAC ratio, and CAC payback period in seconds.',
+    intro: [
+      'Subscription analytics platforms charge $100+ a month just to show you whether your unit economics actually work. Before you raise funding or scale paid ads, you need clear numbers on LTV, churn, and payback.',
+      'Enter your active customers, ARPU, monthly logo churn, gross margin, and CAC. You get an instant health check in 12 global currencies with zero data leaving your browser.'
+    ],
+    features: [
+      'Supports 12 global currencies including USD, EUR, GBP, INR, CAD, AUD, and AED',
+      'Instant MRR and ARR calculation',
+      'Gross-margin adjusted Customer Lifetime Value (LTV)',
+      'LTV:CAC ratio health indicator (3.0x+ benchmark)',
+      'CAC payback period in months with one-click summary copy'
+    ],
+    steps: [
+      'Choose your reporting currency and enter active paying customers.',
+      'Enter your average monthly revenue per user (ARPU).',
+      'Input your monthly logo churn percentage and gross margin.',
+      'Add your blended Customer Acquisition Cost (CAC).',
+      'Review your LTV:CAC ratio and click Copy SaaS Metrics Summary.'
+    ],
+    faqs: [
+      { q: 'What is a good LTV:CAC ratio for SaaS?', a: 'Most investors and operators target 3.0x or higher, meaning a customer generates at least 3x what it cost to acquire them.' },
+      { q: 'Why does gross margin matter in LTV?', a: 'Revenue-only LTV overstates profitability. Multiplying by gross margin accounts for hosting and support costs.' },
+      { q: 'What is an ideal CAC payback period?', a: 'Under 12 months is strong for SMB SaaS; under 6 months is exceptional.' },
+      { q: 'Does this tool store my SaaS metrics?', a: 'No. All calculations run 100% locally in your browser.' },
+      { q: 'Can I use this for non-USD SaaS pricing?', a: 'Yes, 12 major currencies are supported.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
