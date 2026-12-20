@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 62,
-  "lastCategory": "Video & Creator Tools",
-  "totalRuns": 145,
-  "nextIndex": 63,
+  "lastIndex": 63,
+  "lastCategory": "Real Estate & Mortgage",
+  "totalRuns": 146,
+  "nextIndex": 64,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {

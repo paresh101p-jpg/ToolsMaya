@@ -10749,6 +10749,34 @@ export const TOOL_CONTENT = {
       { q: 'Is there any daily limit?', a: 'No limits and no signup required.' }
     ]
   },
+  'rent-vs-buy-home-calculator': {
+    tagline: 'Compare the real long-term net wealth of buying a home versus renting and investing the difference.',
+    intro: [
+      'Comparing a monthly mortgage payment to monthly rent is misleading because part of your mortgage builds equity while renting frees up your down payment to compound in the market. Many calculators are locked behind paywalls or lead-gen forms.',
+      'Enter your home price, down payment, mortgage rate, stay horizon, and alternative rent. You immediately see which option leaves you wealthier after appreciation, maintenance, selling costs, and investment returns.'
+    ],
+    features: [
+      'Supports 12 global currencies including USD, EUR, GBP, INR, CAD, AUD, and AED',
+      'Calculates exact 30-year fixed monthly P&I mortgage payment',
+      'Models home appreciation, 6% selling costs, and property upkeep',
+      'Compares against investing your down payment and monthly savings',
+      '100% private client-side math with zero lender spam'
+    ],
+    steps: [
+      'Select your currency and enter the home purchase price.',
+      'Set your down payment percentage and mortgage interest rate.',
+      'Enter how many years you plan to stay in the home.',
+      'Input the monthly rent for a comparable home.',
+      'Adjust home appreciation and investment return rates to see the verdict.'
+    ],
+    faqs: [
+      { q: 'Why does stay horizon matter so much?', a: 'Buying has high upfront and selling costs (~6%), so staying fewer than 4 to 5 years often favors renting.' },
+      { q: 'Does this include property taxes and maintenance?', a: 'Yes, it factors in an estimated 1.8% annual ownership cost for taxes and upkeep.' },
+      { q: 'Does this tool collect my email or phone number?', a: 'No. Zero signup, zero lead-gen, and 100% browser-based.' },
+      { q: 'Can I use this outside the US?', a: 'Yes, 12 major global currencies are built in.' },
+      { q: 'What investment return should I use?', a: 'Many planners use 6% to 8% for diversified index fund comparisons.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

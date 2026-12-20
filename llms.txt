@@ -410,6 +410,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Remote Salary & Purchasing Power Parity (PPP) Converter](https://toolsmaya.com/?tool=remote-salary-ppp-converter): Compare remote job offers and salaries across 15 countries using Purchasing Power Parity (PPP) and local currency conversion.
 - [AI System Prompt & JSON Schema Builder](https://toolsmaya.com/?tool=ai-system-prompt-json-schema-builder): Design structured AI system prompts and strict JSON Schema response formats with live token estimates for OpenAI, Gemini, and Anthropic.
 - [YouTube & Reels Title, Hook & CTR Analyzer](https://toolsmaya.com/?tool=youtube-ctr-title-hook-analyzer): Score YouTube and Reels titles for CTR, check 45-char mobile and 60-char desktop truncation, and preview your 16:9 thumbnail.
+- [Rent vs Buy Home Affordability Calculator](https://toolsmaya.com/?tool=rent-vs-buy-home-calculator): Compare the 5 to 30 year net wealth of buying a home versus renting and investing the down payment across 12 global currencies.
 
 ## Guides
 
@@ -420,6 +421,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [E-Commerce Profit Margin & Break-Even ROAS Calculator Guide](https://toolsmaya.com/blog/ecommerce-profit-roas-calculator): Guide: Calculate true e-commerce net profit per order, break-even ROAS, and monthly profit after COGS, shipping, gateway fees, refunds, and ad spend.
 - [Freelance Retainer & Scope Creep Calculator Guide | Tools](https://toolsmaya.com/blog/freelance-retainer-scope-calculator): Guide: Calculate your true effective hourly rate, detect unpaid scope creep hours, and generate a client overage invoice summary in 12 global currencies.
 - [Remote Salary & Purchasing Power Parity (PPP) Converter](https://toolsmaya.com/blog/remote-salary-ppp-converter): Guide: Compare remote job offers and salaries across 15 countries using Purchasing Power Parity (PPP) and local currency conversion. Free, private.
+- [Rent vs Buy Home Affordability Calculator Guide | Tools Maya](https://toolsmaya.com/blog/rent-vs-buy-home-calculator): Guide: Compare the 5 to 30 year net wealth of buying a home versus renting and investing the down payment across 12 global currencies. Free, private.
 - [SaaS MRR, Churn & LTV/CAC Calculator Guide | Tools Maya](https://toolsmaya.com/blog/saas-mrr-churn-ltv-calculator): Guide: Calculate SaaS MRR, ARR, customer lifetime value (LTV), LTV:CAC ratio, and CAC payback months in 12 global currencies. Free, private and instant.
 - [YouTube & Reels Title, Hook & CTR Analyzer Guide | Tools](https://toolsmaya.com/blog/youtube-ctr-title-hook-analyzer): Guide: Score YouTube and Reels titles for CTR, check 45-char mobile and 60-char desktop truncation, and preview your 16:9 thumbnail. Free, private.
 - [Audio Vocal Remover & Karaoke Maker Guide | Tools Maya](https://toolsmaya.com/blog/audio-vocal-remover-karaoke-maker): Guide: Remove or reduce center-panned vocals from any stereo audio file to make karaoke/instrumental tracks, or isolate the vocal-center. Works entirely.
