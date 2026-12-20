@@ -10777,6 +10777,34 @@ export const TOOL_CONTENT = {
       { q: 'What investment return should I use?', a: 'Many planners use 6% to 8% for diversified index fund comparisons.' }
     ]
   },
+  'deep-work-time-blocker': {
+    tagline: 'Pair a 50/10 deep work timer with a clean daily time-block planner—no subscription required.',
+    intro: [
+      'Daily time-blocking apps charge $19 to $34 a month just to put a timer next to your task list. Most people only need a focused sprint clock and a simple list of time blocks.',
+      'This tool gives you a 50-minute deep work timer, a 10-minute break toggle, a live percentage progress bar, and an editable daily schedule you can copy in one click.'
+    ],
+    features: [
+      '50-minute focus and 10-minute break timer with live % progress',
+      'Add custom time blocks with start time and duration',
+      'Check off finished blocks or remove distractions',
+      'One-click copyable Markdown checklist for your notes',
+      '100% private: your tasks never leave your browser'
+    ],
+    steps: [
+      'Add your key tasks and durations using the + Block button.',
+      'Click Start on the Deep Work Timer to begin a 50-minute sprint.',
+      'Track your progress on the live percentage bar.',
+      'Switch to Break (10m) when the sprint finishes.',
+      'Click Copy Daily Time-Block Schedule to save your day.'
+    ],
+    faqs: [
+      { q: 'Why 50/10 instead of 25/5 Pomodoro?', a: '50-minute blocks give you enough runway for coding, writing, or studying without constant interruptions.' },
+      { q: 'Does the timer work offline?', a: 'Yes, once loaded it runs 100% locally in your browser.' },
+      { q: 'Are my tasks saved on a server?', a: 'No. Zero accounts and zero server uploads.' },
+      { q: 'Can I export my schedule?', a: 'Yes, click Copy Daily Time-Block Schedule for a clean Markdown checklist.' },
+      { q: 'Is this free for students and teams?', a: 'Yes, completely free with no limits.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

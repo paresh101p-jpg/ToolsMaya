@@ -8870,6 +8870,27 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 403,
+      "slug": "deep-work-time-blocker",
+      "name": "Deep Work Timer & Daily Time Blocker",
+      "category": "General Utilities",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>",
+      "description": "Run 50/10 deep work focus sprints with live percentage progress and plan your daily time-blocked schedule in one private browser tab.",
+      "features": [
+        "50/10 Deep Work & Break timer with live %",
+        "Interactive daily time-block task planner",
+        "Check off completed blocks",
+        "One-click copyable Markdown schedule",
+        "100% client-side privacy"
+      ],
+      "searchVolume": 25000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }
