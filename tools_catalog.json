@@ -10250,6 +10250,24 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 473,
+      "slug": "date-diff-business-days-calculator",
+      "name": "Date Difference & Business Days Calculator",
+      "category": "General Utilities",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/></svg>",
+      "description": "Calculate calendar days, business days (Monday-Friday), and weeks between any two dates locally in your browser.",
+      "features": [
+        "Computes calendar days, business days (Mon-Fri), and weeks",
+        "100% client-side, instant output"
+      ],
+      "searchVolume": 32000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

@@ -481,6 +481,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Loan & Mortgage EMI Calculator](https://toolsmaya.com/?tool=loan-mortgage-emi-calculator): Calculate monthly mortgage or loan EMI payments, total interest paid, and total repayment across 12 global currencies.
 - [Discount, Sales Tax & Final Price Calculator](https://toolsmaya.com/?tool=percentage-discount-margin-calculator): Calculate savings, discounted subtotal, sales tax/VAT amount, and final checkout price in seconds.
 - [Exact Age & Next Birthday Countdown Calculator](https://toolsmaya.com/?tool=exact-age-birthday-calculator): Calculate your exact age in years, months, and days, total days lived, and days remaining until your next birthday.
+- [Date Difference & Business Days Calculator](https://toolsmaya.com/?tool=date-diff-business-days-calculator): Calculate calendar days, business days (Monday-Friday), and weeks between any two dates locally in your browser.
 
 ## Guides
 
@@ -509,6 +510,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [CSS Gradient Text Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/css-gradient-text-generator): Guide: Create eye-catching CSS gradient headlines with live angle, start/end color controls, and cross-browser background-clip CSS. Free, private and instant.
 - [CSS Grid Layout Code Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/css-grid-flexbox-generator): Guide: Visually configure CSS Grid columns, rows, and gaps with live preview and copyable responsive CSS code. Free, private and instant. No sign.
 - [CSS PX to REM, EM, VW & PT Converter Guide | Tools Maya](https://toolsmaya.com/blog/css-px-rem-vw-converter): Guide: Convert CSS pixels (px) into REM, EM, VW, and PT units with customizable root font size and viewport width. Free, private and instant.
+- [Date Difference & Business Days Calculator Guide | Tools](https://toolsmaya.com/blog/date-diff-business-days-calculator): Guide: Calculate calendar days, business days (Monday-Friday), and weeks between any two dates locally in your browser. Free, private and instant.
 - [Deep Work Timer & Daily Time Blocker Guide | Tools Maya](https://toolsmaya.com/blog/deep-work-time-blocker): Guide: Run 50/10 deep work focus sprints with live percentage progress and plan your daily time-blocked schedule in one private browser tab.
 - [Discount, Sales Tax & Final Price Calculator Guide | Tools](https://toolsmaya.com/blog/percentage-discount-margin-calculator): Guide: Calculate savings, discounted subtotal, sales tax/VAT amount, and final checkout price in seconds. Free, private and instant. No sign-up, no uploads.
 - [E-Commerce Profit Margin & Break-Even ROAS Calculator Guide](https://toolsmaya.com/blog/ecommerce-profit-roas-calculator): Guide: Calculate true e-commerce net profit per order, break-even ROAS, and monthly profit after COGS, shipping, gateway fees, refunds, and ad spend.

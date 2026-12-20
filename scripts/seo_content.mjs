@@ -12267,6 +12267,22 @@ export const TOOL_CONTENT = {
       { q: 'Does it store my birth date?', a: 'No. Everything runs locally in your browser.' }
     ]
   },
+  'date-diff-business-days-calculator': {
+    tagline: 'Calculate calendar days, business days (Mon-Fri), and weeks between two dates.',
+    intro: 'Planning project deadlines, SLA timelines, or invoice terms requires knowing exact working days between two dates. Our Date Difference & Business Days Calculator counts calendar days, Monday-to-Friday business days, and weeks instantly.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Counts calendar days, Monday-Friday business days, and weeks',
+      '100% client-side'
+    ],
+    steps: [
+      'Select a Start Date and End Date.',
+      'Review calendar days, business days, and total weeks.'
+    ],
+    faqs: [
+      { q: 'Is the Business Days Calculator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it exclude weekends?', a: 'Yes, Business Days counts Monday through Friday and excludes Saturdays and Sundays.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
