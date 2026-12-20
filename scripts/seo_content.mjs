@@ -10917,6 +10917,34 @@ export const TOOL_CONTENT = {
       { q: 'Does it work offline?', a: 'Yes, 100% browser-based.' }
     ]
   },
+  'email-subject-line-spam-checker': {
+    tagline: 'Check email subject lines for spam triggers, mobile truncation, and open-rate score before you hit send.',
+    intro: [
+      'One spam-trigger phrase or an all-caps word can send an entire campaign straight to the Promotions or Spam folder. Most email suites lock subject-line testing behind paid marketing plans.',
+      'Paste your subject line and preheader text to see an instant 0–100 deliverability score, flagged spam words, and a 35-character mobile inbox preview.'
+    ],
+    features: [
+      'Instant 0–100 open-rate and deliverability score',
+      'Flags common spam-trigger words and phrases',
+      'Live 35-character mobile inbox + preheader preview',
+      'Detects ALL-CAPS words and excessive exclamation marks',
+      '100% private: unpublished campaign copy stays in your browser'
+    ],
+    steps: [
+      'Type or paste your Email Subject Line.',
+      'Add your Preview / Preheader Text.',
+      'Check the Mobile Inbox Preview to make sure the hook fits.',
+      'Remove any flagged spam triggers or ALL-CAPS words.',
+      'Aim for an 85+ score before scheduling your send.'
+    ],
+    faqs: [
+      { q: 'What is the ideal email subject line length?', a: 'Keep your core message under 35–45 characters so it does not get cut off on mobile phones.' },
+      { q: 'Does this tool store my email campaigns?', a: 'No. Everything runs locally in your browser.' },
+      { q: 'Why do spam-trigger words hurt deliverability?', a: 'Filters score aggressive sales words like FREE, URGENT, and RISK-FREE as higher spam risk.' },
+      { q: 'Why test preheader text too?', a: 'The preheader acts as a second headline in Gmail and Apple Mail.' },
+      { q: 'Is there a daily check limit?', a: 'No limits and no signup required.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

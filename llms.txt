@@ -416,6 +416,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [JWT Decoder, Claims Inspector & Expiry Checker](https://toolsmaya.com/?tool=jwt-decoder-expiry-inspector): Decode JSON Web Tokens (JWT) locally in your browser, inspect header and payload claims, and check token expiration without sending secrets to any server.
 - [JSON to CSV & Excel Table Converter](https://toolsmaya.com/?tool=json-to-csv-table-converter): Flatten nested JSON arrays and objects into a live table preview and export Excel-ready UTF-8 CSV or TSV files 100% locally.
 - [CSS Glassmorphism & Backdrop-Filter Generator](https://toolsmaya.com/?tool=css-glassmorphism-generator): Design frosted-glass UI cards with live blur, opacity, saturation, and border controls and copy cross-browser backdrop-filter CSS.
+- [Email Subject Line Tester & Spam-Trigger Checker](https://toolsmaya.com/?tool=email-subject-line-spam-checker): Score email subject lines for open rate, detect spam-trigger words, and preview mobile inbox truncation 100% locally.
 
 ## Guides
 
@@ -427,6 +428,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [CSS Glassmorphism & Backdrop-Filter Generator Guide | Tools](https://toolsmaya.com/blog/css-glassmorphism-generator): Guide: Design frosted-glass UI cards with live blur, opacity, saturation, and border controls and copy cross-browser backdrop-filter CSS. Free, private.
 - [Deep Work Timer & Daily Time Blocker Guide | Tools Maya](https://toolsmaya.com/blog/deep-work-time-blocker): Guide: Run 50/10 deep work focus sprints with live percentage progress and plan your daily time-blocked schedule in one private browser tab.
 - [E-Commerce Profit Margin & Break-Even ROAS Calculator Guide](https://toolsmaya.com/blog/ecommerce-profit-roas-calculator): Guide: Calculate true e-commerce net profit per order, break-even ROAS, and monthly profit after COGS, shipping, gateway fees, refunds, and ad spend.
+- [Email Subject Line Tester & Spam-Trigger Checker Guide](https://toolsmaya.com/blog/email-subject-line-spam-checker): Guide: Score email subject lines for open rate, detect spam-trigger words, and preview mobile inbox truncation 100% locally. Free, private and instant.
 - [Freelance Retainer & Scope Creep Calculator Guide | Tools](https://toolsmaya.com/blog/freelance-retainer-scope-calculator): Guide: Calculate your true effective hourly rate, detect unpaid scope creep hours, and generate a client overage invoice summary in 12 global currencies.
 - [JSON to CSV & Excel Table Converter Guide | Tools Maya](https://toolsmaya.com/blog/json-to-csv-table-converter): Guide: Flatten nested JSON arrays and objects into a live table preview and export Excel-ready UTF-8 CSV or TSV files 100% locally. Free, private and instant.
 - [JWT Decoder, Claims Inspector & Expiry Checker Guide](https://toolsmaya.com/blog/jwt-decoder-expiry-inspector): Guide: Decode JSON Web Tokens (JWT) locally in your browser, inspect header and payload claims, and check token expiration without sending secrets to any.
