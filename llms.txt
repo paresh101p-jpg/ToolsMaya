@@ -418,6 +418,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [CSS Glassmorphism & Backdrop-Filter Generator](https://toolsmaya.com/?tool=css-glassmorphism-generator): Design frosted-glass UI cards with live blur, opacity, saturation, and border controls and copy cross-browser backdrop-filter CSS.
 - [Email Subject Line Tester & Spam-Trigger Checker](https://toolsmaya.com/?tool=email-subject-line-spam-checker): Score email subject lines for open rate, detect spam-trigger words, and preview mobile inbox truncation 100% locally.
 - [TDEE, BMR & Macro Split Calculator](https://toolsmaya.com/?tool=tdee-bmr-macro-calculator): Calculate your Mifflin-St Jeor BMR, daily TDEE maintenance calories, and protein/carbs/fat macro split for fat loss or lean bulk.
+- [Stream Bitrate & Upload Speed Calculator](https://toolsmaya.com/?tool=stream-bitrate-calculator): Calculate optimal OBS video bitrate, audio bitrate, and minimum upload speed with 25% headroom for Twitch, YouTube Live, and Kick.
 
 ## Guides
 
@@ -437,6 +438,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Remote Salary & Purchasing Power Parity (PPP) Converter](https://toolsmaya.com/blog/remote-salary-ppp-converter): Guide: Compare remote job offers and salaries across 15 countries using Purchasing Power Parity (PPP) and local currency conversion. Free, private.
 - [Rent vs Buy Home Affordability Calculator Guide | Tools Maya](https://toolsmaya.com/blog/rent-vs-buy-home-calculator): Guide: Compare the 5 to 30 year net wealth of buying a home versus renting and investing the down payment across 12 global currencies. Free, private.
 - [SaaS MRR, Churn & LTV/CAC Calculator Guide | Tools Maya](https://toolsmaya.com/blog/saas-mrr-churn-ltv-calculator): Guide: Calculate SaaS MRR, ARR, customer lifetime value (LTV), LTV:CAC ratio, and CAC payback months in 12 global currencies. Free, private and instant.
+- [Stream Bitrate & Upload Speed Calculator Guide | Tools Maya](https://toolsmaya.com/blog/stream-bitrate-calculator): Guide: Calculate optimal OBS video bitrate, audio bitrate, and minimum upload speed with 25% headroom for Twitch, YouTube Live, and Kick. Free, private.
 - [TDEE, BMR & Macro Split Calculator Guide | Tools Maya](https://toolsmaya.com/blog/tdee-bmr-macro-calculator): Guide: Calculate your Mifflin-St Jeor BMR, daily TDEE maintenance calories, and protein/carbs/fat macro split for fat loss or lean bulk. Free, private.
 - [YouTube & Reels Title, Hook & CTR Analyzer Guide | Tools](https://toolsmaya.com/blog/youtube-ctr-title-hook-analyzer): Guide: Score YouTube and Reels titles for CTR, check 45-char mobile and 60-char desktop truncation, and preview your 16:9 thumbnail. Free, private.
 - [Audio Vocal Remover & Karaoke Maker Guide | Tools Maya](https://toolsmaya.com/blog/audio-vocal-remover-karaoke-maker): Guide: Remove or reduce center-panned vocals from any stereo audio file to make karaoke/instrumental tracks, or isolate the vocal-center. Works entirely.

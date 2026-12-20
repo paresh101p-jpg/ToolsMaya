@@ -11001,6 +11001,34 @@ export const TOOL_CONTENT = {
       { q: 'Is this free?', a: 'Yes, 100% free.' }
     ]
   },
+  'stream-bitrate-calculator': {
+    tagline: 'Find your ideal OBS video bitrate and minimum upload speed for Twitch, YouTube Live, and Kick.',
+    intro: [
+      'Streaming at 1080p60 on a 6 Mbps upload connection causes instant dropped frames and buffering, while setting bitrate too low makes fast FPS games look blurry.',
+      'Pick your platform, resolution, FPS, game motion level, and internet upload speed. You get exact OBS CBR bitrate settings with a 25% stability buffer.'
+    ],
+    features: [
+      'Respects platform caps (6,000 kbps Twitch, 8,000 kbps Kick, 51,000 kbps YouTube)',
+      'Adjusts bitrate for 30/60 FPS and low/medium/high game motion',
+      'Calculates minimum upload speed with 25% safety headroom',
+      'Warns you before you drop frames live',
+      'One-click copyable OBS settings summary'
+    ],
+    steps: [
+      'Select your streaming platform (Twitch, YouTube, or Kick).',
+      'Choose your target Resolution and Frame Rate.',
+      'Pick your Game Motion complexity.',
+      'Enter your real internet Upload Speed in Mbps.',
+      'Click Copy OBS Bitrate Settings and paste into OBS Studio.'
+    ],
+    faqs: [
+      { q: 'What is the max bitrate for Twitch?', a: 'Twitch officially recommends up to 6,000 kbps for 1080p60.' },
+      { q: 'Why add 25% upload headroom?', a: 'Online games, Discord, and network jitter need extra bandwidth so your stream does not drop frames.' },
+      { q: 'Should I use CBR or VBR for live streaming?', a: 'Always use CBR (Constant Bitrate) for Twitch and YouTube Live.' },
+      { q: 'Does this tool test my internet speed?', a: 'No, enter your upload speed from a speed test to get exact OBS settings locally.' },
+      { q: 'Is this free?', a: 'Yes, 100% free.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

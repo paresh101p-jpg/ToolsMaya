@@ -303,6 +303,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/stream-bitrate-calculator",
+      "url": "https://toolsmaya.com/blog/stream-bitrate-calculator",
+      "title": "Stream Bitrate & Upload Speed Calculator Guide | Tools Maya",
+      "summary": "Guide: Calculate optimal OBS video bitrate, audio bitrate, and minimum upload speed with 25% headroom for Twitch, YouTube Live, and Kick. Free, private.",
+      "image": "https://toolsmaya.com/assets/og/tool-stream-bitrate-calculator.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/tdee-bmr-macro-calculator",
       "url": "https://toolsmaya.com/blog/tdee-bmr-macro-calculator",
       "title": "TDEE, BMR & Macro Split Calculator Guide | Tools Maya",

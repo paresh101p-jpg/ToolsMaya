@@ -9017,6 +9017,27 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 410,
+      "slug": "stream-bitrate-calculator",
+      "name": "Stream Bitrate & Upload Speed Calculator",
+      "category": "Gaming & Fun",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\" ry=\"2\"/><line x1=\"8\" y1=\"21\" x2=\"16\" y2=\"21\"/><line x1=\"12\" y1=\"17\" x2=\"12\" y2=\"21\"/></svg>",
+      "description": "Calculate optimal OBS video bitrate, audio bitrate, and minimum upload speed with 25% headroom for Twitch, YouTube Live, and Kick.",
+      "features": [
+        "Twitch, YouTube Live & Kick bitrate caps",
+        "720p, 1080p, 1440p & 4K presets",
+        "30/60 FPS & game motion scaling",
+        "25% upload headroom stability check",
+        "One-click OBS settings copy"
+      ],
+      "searchVolume": 30000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }
