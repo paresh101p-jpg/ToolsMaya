@@ -10848,6 +10848,22 @@
         "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
         "One-click Copy FBA Summary, 100% client-side"
       ]
+    },
+    {
+      "id": 508,
+      "slug": "freelance-retainer-calculator",
+      "name": "Freelance Retainer & Capacity Calculator",
+      "category": "Freelancers & Agencies",
+      "description": "Calculate monthly retainer pricing, effective hourly rate after discounts, total MRR/ARR across clients, and billable workload capacity in 12 currencies.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/></svg>",
+      "features": [
+        "Monthly retainer pricing calculator with optional retainer discount %",
+        "Shows total MRR, projected annual revenue, and effective hourly rate",
+        "Billable capacity utilization alert (spots overbooking automatically)",
+        "12 global currencies and one-click Copy Proposal Numbers"
+      ]
     }
   ]
 }
