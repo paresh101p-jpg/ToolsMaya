@@ -9122,6 +9122,27 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 415,
+      "slug": "bpm-tap-delay-ms-calculator",
+      "name": "BPM Tap Tempo & Delay Time (ms) Calculator",
+      "category": "Image & Media",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/></svg>",
+      "description": "Tap to find BPM and calculate exact straight, dotted, and triplet delay times in milliseconds plus LFO Hz for music mixing.",
+      "features": [
+        "Live Tap Tempo button",
+        "1/1 to 1/64 note delay times in ms",
+        "Straight, Dotted & Triplet columns",
+        "LFO rate in Hz",
+        "One-click delay sheet copy"
+      ],
+      "searchVolume": 29000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

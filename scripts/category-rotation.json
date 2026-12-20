@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 76,
-  "lastCategory": "Construction & Home Improvement",
-  "totalRuns": 159,
-  "nextIndex": 77,
+  "lastIndex": 77,
+  "lastCategory": "Music & Audio Production",
+  "totalRuns": 160,
+  "nextIndex": 78,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {

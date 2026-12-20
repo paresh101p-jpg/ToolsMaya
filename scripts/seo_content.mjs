@@ -11141,6 +11141,34 @@ export const TOOL_CONTENT = {
       { q: 'Is this free?', a: 'Yes, 100% free.' }
     ]
   },
+  'bpm-tap-delay-ms-calculator': {
+    tagline: 'Tap any beat to find BPM and get exact straight, dotted, and triplet delay times in milliseconds.',
+    intro: [
+      'Dialing in reverb pre-delay or non-synced hardware delays by ear takes guesswork, especially when you need dotted-eighth grooves or tight 1/64th vocal pre-delay.',
+      'Tap the Tap Tempo button or type any BPM. You immediately get a full table of straight, dotted, and triplet millisecond values plus LFO Hz rates.'
+    ],
+    features: [
+      'Responsive Tap Tempo button averaging your last 8 taps',
+      'Covers 1/1 Whole notes down to 1/64 Pre-delay',
+      'Displays Straight, Dotted, and Triplet values in ms',
+      'Includes LFO frequency in Hz for synth modulation',
+      '100% client-side with one-click delay sheet copy'
+    ],
+    steps: [
+      'Click Tap Tempo along with your track or type a known BPM.',
+      'Find your target note division (e.g. 1/8 Dotted for guitar/vocals).',
+      'Use 1/64 or 1/32 ms values for reverb pre-delay.',
+      'Use the LFO (Hz) column to sync tremolo or filter sweeps.',
+      'Click Copy Delay Sheet to save the numbers in your session notes.'
+    ],
+    faqs: [
+      { q: 'How is quarter-note delay in ms calculated?', a: '60,000 divided by BPM gives the exact quarter-note duration in milliseconds.' },
+      { q: 'What is a dotted eighth delay?', a: 'It is 1.5× the length of a straight eighth note, creating a classic rhythmic bounce.' },
+      { q: 'Why use 1/64 or 1/32 for reverb pre-delay?', a: 'A tempo-synced pre-delay of 15–40 ms separates dry vocals from the reverb tail without sounding muddy.' },
+      { q: 'Does it work offline in the studio?', a: 'Yes, 100% browser-based.' },
+      { q: 'Is it free?', a: 'Yes, completely free.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
