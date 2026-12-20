@@ -10889,6 +10889,34 @@ export const TOOL_CONTENT = {
       { q: 'Is there a row limit?', a: 'No artificial limit—only your browser memory.' }
     ]
   },
+  'css-glassmorphism-generator': {
+    tagline: 'Preview frosted-glass UI cards live and copy clean, Safari-compatible backdrop-filter CSS.',
+    intro: [
+      'Dialing in frosted-glass cards by hand takes dozens of browser refreshes to balance blur, background alpha, and border contrast. Many CSS generators inject ads or forget the -webkit-backdrop-filter prefix needed for Safari.',
+      'Drag the sliders to preview your glass card over a vibrant gradient in real time, then copy production-ready CSS in one click.'
+    ],
+    features: [
+      'Live preview over a high-contrast gradient backdrop',
+      'Fine-grained sliders for blur, opacity, saturation, radius, and border',
+      'Includes -webkit-backdrop-filter for Safari and iOS',
+      'Clean, zero-dependency CSS output',
+      '100% client-side with instant updates'
+    ],
+    steps: [
+      'Adjust Blur (12–16px works well for cards).',
+      'Set Opacity and Saturation for frosted contrast.',
+      'Tweak Border Radius and Border Opacity for crisp edges.',
+      'Check readability on the live preview card.',
+      'Click Copy Glassmorphism CSS and paste into your stylesheet.'
+    ],
+    faqs: [
+      { q: 'Does backdrop-filter work in Safari?', a: 'Yes, when you include -webkit-backdrop-filter, which this generator adds automatically.' },
+      { q: 'What opacity works best for readable text?', a: 'Between 0.15 and 0.30 usually balances frosted depth with legible contrast.' },
+      { q: 'Why add saturate() to backdrop-filter?', a: 'Boosting saturation (150%–180%) keeps underlying colors vibrant instead of muddy gray.' },
+      { q: 'Is this free for commercial projects?', a: 'Yes, use the generated CSS anywhere with zero attribution.' },
+      { q: 'Does it work offline?', a: 'Yes, 100% browser-based.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

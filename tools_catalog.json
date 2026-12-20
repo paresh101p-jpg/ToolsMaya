@@ -8954,6 +8954,27 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 407,
+      "slug": "css-glassmorphism-generator",
+      "name": "CSS Glassmorphism & Backdrop-Filter Generator",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"/><path d=\"M3 9h18\"/></svg>",
+      "description": "Design frosted-glass UI cards with live blur, opacity, saturation, and border controls and copy cross-browser backdrop-filter CSS.",
+      "features": [
+        "Live frosted-glass card preview",
+        "Blur, opacity, saturation & radius sliders",
+        "Cross-browser -webkit-backdrop-filter",
+        "One-click CSS copy",
+        "100% client-side privacy"
+      ],
+      "searchVolume": 29000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }
