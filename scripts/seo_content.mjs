@@ -10721,6 +10721,34 @@ export const TOOL_CONTENT = {
       { q: 'Can I add or remove schema fields?', a: 'Yes, click + Add Field or × to customize the schema.' }
     ]
   },
+  'youtube-ctr-title-hook-analyzer': {
+    tagline: 'Test YouTube and Reels titles for mobile truncation, power words, and thumbnail fit before publishing.',
+    intro: [
+      'YouTube hides anything past ~45 characters on mobile feeds, which means a great hook at the end of your title never gets read. Paid creator suites charge $15 to $19 a month just to preview and score titles.',
+      'Paste your video title and optionally upload a 16:9 thumbnail. You immediately see desktop and mobile feed previews, a 0–100 CTR hook score, and specific tweaks to boost clicks.'
+    ],
+    features: [
+      'Side-by-side Desktop (60 chars) and Mobile (45 chars) feed previews',
+      'Instant 16:9 thumbnail upload preview without leaving your browser',
+      '0–100 CTR hook score based on length, numbers, and power words',
+      'Clear mobile truncation warning',
+      '100% private: unpublished video titles stay on your device'
+    ],
+    steps: [
+      'Type or paste your YouTube, Shorts, or Reels video title.',
+      'Optionally click Preview Optional Thumbnail to load your 16:9 image.',
+      'Check the Mobile Feed Preview to ensure the core hook fits before 45 characters.',
+      'Review your CTR Hook Score and Power Words count.',
+      'Apply the suggested tips until your title scores 80+.'
+    ],
+    faqs: [
+      { q: 'What is the ideal YouTube title length?', a: 'Keep your main hook within 45 characters for mobile and the full title under 60 characters for desktop.' },
+      { q: 'Does this upload my unpublished thumbnail?', a: 'No. The thumbnail is previewed locally using a browser Object URL.' },
+      { q: 'Why do numbers and brackets help CTR?', a: 'Specific numbers and parenthetical context stand out visually in crowded feeds.' },
+      { q: 'Can I use this for YouTube Shorts and Instagram Reels?', a: 'Yes, mobile truncation rules apply to Shorts and Reels titles as well.' },
+      { q: 'Is there any daily limit?', a: 'No limits and no signup required.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

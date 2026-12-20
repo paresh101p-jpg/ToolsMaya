@@ -8828,6 +8828,27 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 401,
+      "slug": "youtube-ctr-title-hook-analyzer",
+      "name": "YouTube & Reels Title, Hook & CTR Analyzer",
+      "category": "Image & Media",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polygon points=\"5 3 19 12 5 21 5 3\"/></svg>",
+      "description": "Score YouTube and Reels titles for CTR, check 45-char mobile and 60-char desktop truncation, and preview your 16:9 thumbnail.",
+      "features": [
+        "Desktop (60-char) & Mobile (45-char) live preview",
+        "Optional 16:9 thumbnail image preview",
+        "CTR hook & curiosity power-word score",
+        "Actionable title optimization tips",
+        "100% client-side privacy"
+      ],
+      "searchVolume": 31000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }
