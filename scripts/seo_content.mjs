@@ -12217,6 +12217,23 @@ export const TOOL_CONTENT = {
       { q: 'How is monthly compounding calculated?', a: 'It compounds your initial principal and each monthly contribution at (Annual Rate / 12) per month.' }
     ]
   },
+  'loan-mortgage-emi-calculator': {
+    tagline: 'Calculate monthly mortgage or loan EMI payments, total interest, and total repayment.',
+    intro: 'Before signing a home mortgage, auto loan, or personal loan, knowing your exact monthly payment and lifetime interest cost is essential. Our Loan & Mortgage EMI Calculator computes monthly EMI, total interest, and total repayment across 12 global currencies.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Supports 12 global currencies including USD, EUR, GBP, INR, CAD, and AUD',
+      'Instant Monthly EMI, Total Interest, and Total Repayment',
+      '100% client-side privacy'
+    ],
+    steps: [
+      'Select your currency.',
+      'Enter your loan amount, annual interest rate %, and loan term in years.'
+    ],
+    faqs: [
+      { q: 'Is the Loan & Mortgage EMI Calculator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it store my loan details?', a: 'No. Everything runs locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

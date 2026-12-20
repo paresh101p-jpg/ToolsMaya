@@ -478,6 +478,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Binary, Decimal, Octal & Hex Number Base Converter](https://toolsmaya.com/?tool=number-base-binary-hex-converter): Convert numbers between Binary (Base 2), Octal (Base 8), Decimal (Base 10), and Hexadecimal (Base 16) instantly in your browser.
 - [JSON Formatter, Minifier & Syntax Validator](https://toolsmaya.com/?tool=json-pretty-minify-validator): Format (pretty-print), minify, and validate JSON syntax with instant error line reporting locally in your browser.
 - [Compound Interest & Monthly SIP Calculator](https://toolsmaya.com/?tool=compound-interest-sip-calculator): Calculate future wealth, total invested principal, and compound interest earned from monthly SIP contributions across 12 global currencies.
+- [Loan & Mortgage EMI Calculator](https://toolsmaya.com/?tool=loan-mortgage-emi-calculator): Calculate monthly mortgage or loan EMI payments, total interest paid, and total repayment across 12 global currencies.
 
 ## Guides
 
@@ -527,6 +528,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [JWT Decoder & Expiry Inspector: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/jwt-decoder-inspector): Guide: Decode JSON Web Tokens (JWT) header and payload claims and check token expiration (exp) 100% locally in your browser. Free, private and instant.
 - [JWT Decoder, Claims Inspector & Expiry Checker Guide](https://toolsmaya.com/blog/jwt-decoder-expiry-inspector): Guide: Decode JSON Web Tokens (JWT) locally in your browser, inspect header and payload claims, and check token expiration without sending secrets to any.
 - [KDP & Print Book Spine & Cover Size Calculator Guide](https://toolsmaya.com/blog/book-spine-cover-calculator): Guide: Calculate exact paperback spine width and full wrap cover dimensions in inches, millimeters, and 300 DPI pixels with 0.125-inch bleed.
+- [Loan & Mortgage EMI Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/loan-mortgage-emi-calculator): Guide: Calculate monthly mortgage or loan EMI payments, total interest paid, and total repayment across 12 global currencies. Free, private and instant.
 - [NDA & Mutual Confidentiality Agreement Generator Guide](https://toolsmaya.com/blog/nda-confidentiality-agreement-generator): Guide: Generate a customizable Mutual or One-Way Non-Disclosure Agreement (NDA) with jurisdiction, term, and signature blocks 100% locally. Free, private.
 - [Paint, Primer & Wall Coverage Calculator Guide | Tools Maya](https://toolsmaya.com/blog/paint-wall-coverage-calculator): Guide: Calculate exact paintable wall area minus doors and windows, gallons and liters needed for 1–3 coats, and total paint cost in 12 currencies.
 - [Password Strength & Entropy Analyzer Guide | Tools Maya](https://toolsmaya.com/blog/password-entropy-analyzer): Guide: Check password entropy in bits, character pool size, and estimated brute-force crack time 100% locally in your browser. Free, private and instant.
