@@ -10576,6 +10576,22 @@
         "3 Web Audio sound presets: Crisp Click, Woodblock, and Studio Beep",
         "Built-in Tempo Trainer to automatically increase BPM every N bars"
       ]
+    },
+    {
+      "id": 491,
+      "slug": "linux-chmod-permissions-calculator",
+      "name": "Linux Chmod Permissions Calculator",
+      "category": "Developer & Security",
+      "description": "Convert Linux/Unix file permissions between interactive checkboxes, octal numbers (755, 644, 4755), symbolic notation (-rwxr-xr-x), and ready-to-copy chmod commands.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><polyline points=\"7 10 10 13 7 16\"/><line x1=\"12\" y1=\"16\" x2=\"17\" y2=\"16\"/></svg>",
+      "features": [
+        "Interactive Owner, Group, and Public Read/Write/Execute checkbox matrix",
+        "Special bits support: Setuid (4), Setgid (2), and Sticky Bit (1)",
+        "Instant octal (755) ↔ symbolic (-rwxr-xr-x) conversion with -R recursive flag",
+        "One-click common presets (755, 644, 700, 600, 400, 775, 777) and Copy Command button"
+      ]
     }
   ]
 }
