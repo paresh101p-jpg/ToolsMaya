@@ -10656,6 +10656,22 @@
         "Accepts newline or comma-separated participant names",
         "One-click Copy All Groups and CSV download with zero uploads"
       ]
+    },
+    {
+      "id": 496,
+      "slug": "cover-letter-generator",
+      "name": "Cover Letter Generator",
+      "category": "Jobs & Interview",
+      "description": "Write tailored, ATS-friendly cover letters in seconds with 4 tone templates (Professional, Confident, Entry-Level, Career Switch), live word count, copy, TXT download, and print to PDF.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z\"/><polyline points=\"22,6 12,13 2,6\"/></svg>",
+      "features": [
+        "4 tone templates: Professional, Confident & Impact-Driven, Entry-Level, and Career Switch",
+        "Live editable cover letter preview with real-time word counter",
+        "Includes key skills, years of experience, and quantified achievement fields",
+        "One-click Copy, Download .TXT, and Print / Save as PDF with zero sign-up"
+      ]
     }
   ]
 }
