@@ -11777,6 +11777,24 @@ export const TOOL_CONTENT = {
       { q: 'Does background-clip: text work in all browsers?', a: 'Yes, including -webkit-background-clip: text ensures full support across Chrome, Safari, Firefox, and Edge.' }
     ]
   },
+  'json-ld-schema-generator': {
+    tagline: 'Generate valid Schema.org JSON-LD structured data for Article, SoftwareApplication, and FAQPage.',
+    intro: 'Structured data helps Google understand your pages and display rich snippets in search results. Our JSON-LD Schema Markup Generator creates valid Schema.org scripts for Articles, SoftwareApplications, and FAQPages in seconds.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Supports Article, SoftwareApplication, and FAQPage schemas',
+      'Outputs ready-to-paste JSON-LD script tags',
+      'One-click copy'
+    ],
+    steps: [
+      'Select your Schema.org type (Article, SoftwareApplication, or FAQPage).',
+      'Fill in the title, canonical URL, and author/answer.',
+      'Click Copy JSON-LD Script and paste into your HTML head.'
+    ],
+    faqs: [
+      { q: 'Is the JSON-LD Schema Generator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Why does Google recommend JSON-LD?', a: 'JSON-LD is the easiest structured data format to maintain and does not interfere with your HTML markup.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

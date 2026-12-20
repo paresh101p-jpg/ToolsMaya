@@ -453,6 +453,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [CSP Header & Content Security Policy Generator](https://toolsmaya.com/?tool=csp-header-generator): Build and customize Content-Security-Policy (CSP) HTTP headers for Nginx, Apache, Cloudflare, and Firebase Hosting.
 - [CSS Grid Layout Code Generator](https://toolsmaya.com/?tool=css-grid-flexbox-generator): Visually configure CSS Grid columns, rows, and gaps with live preview and copyable responsive CSS code.
 - [CSS Gradient Text Generator](https://toolsmaya.com/?tool=css-gradient-text-generator): Create eye-catching CSS gradient headlines with live angle, start/end color controls, and cross-browser background-clip CSS.
+- [JSON-LD Schema Markup Generator (Article, App, FAQ)](https://toolsmaya.com/?tool=json-ld-schema-generator): Generate valid Schema.org JSON-LD structured data for Article, SoftwareApplication, and FAQPage rich snippets.
 
 ## Guides
 
@@ -485,6 +486,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Jet Lag Recovery Planner: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/jet-lag-recovery-planner): Guide: Calculate your time shift and get a day-by-day sleep and light-exposure jet lag plan using browser timezone data. Private and free. Free, private.
 - [JSON to CSV & Excel Table Converter Guide | Tools Maya](https://toolsmaya.com/blog/json-to-csv-table-converter): Guide: Flatten nested JSON arrays and objects into a live table preview and export Excel-ready UTF-8 CSV or TSV files 100% locally. Free, private and instant.
 - [JSON to TypeScript Interface & Zod Schema Generator Guide](https://toolsmaya.com/blog/json-to-ts-zod-generator): Guide: Convert any JSON payload into clean TypeScript interfaces or Zod validation schemas instantly in your browser. Free, private and instant.
+- [JSON-LD Schema Markup Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/json-ld-schema-generator): Guide: Generate valid Schema.org JSON-LD structured data for Article, SoftwareApplication, and FAQPage rich snippets. Free, private and instant.
 - [JWT Decoder, Claims Inspector & Expiry Checker Guide](https://toolsmaya.com/blog/jwt-decoder-expiry-inspector): Guide: Decode JSON Web Tokens (JWT) locally in your browser, inspect header and payload claims, and check token expiration without sending secrets to any.
 - [KDP & Print Book Spine & Cover Size Calculator Guide](https://toolsmaya.com/blog/book-spine-cover-calculator): Guide: Calculate exact paperback spine width and full wrap cover dimensions in inches, millimeters, and 300 DPI pixels with 0.125-inch bleed.
 - [NDA & Mutual Confidentiality Agreement Generator Guide](https://toolsmaya.com/blog/nda-confidentiality-agreement-generator): Guide: Generate a customizable Mutual or One-Way Non-Disclosure Agreement (NDA) with jurisdiction, term, and signature blocks 100% locally. Free, private.

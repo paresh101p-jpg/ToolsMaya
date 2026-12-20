@@ -9719,6 +9719,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 445,
+      "slug": "json-ld-schema-generator",
+      "name": "JSON-LD Schema Markup Generator (Article, App, FAQ)",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/></svg>",
+      "description": "Generate valid Schema.org JSON-LD structured data for Article, SoftwareApplication, and FAQPage rich snippets.",
+      "features": [
+        "Generates Schema.org JSON-LD for Article, SoftwareApplication & FAQPage",
+        "Outputs ready-to-paste <script type=\"application/ld+json\"> tag",
+        "1-click copy, 100% client-side"
+      ],
+      "searchVolume": 21500,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }
