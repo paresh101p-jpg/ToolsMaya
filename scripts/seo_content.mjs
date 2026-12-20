@@ -11197,6 +11197,32 @@ export const TOOL_CONTENT = {
       { q: 'Can I add unlimited chapters?', a: 'Yes, click + Add Chapter as many times as needed.' }
     ]
   },
+  'solar-panel-payback-calculator': {
+    tagline: 'Size your home solar system, estimate 400W panel count, and calculate net payback period after tax credits.',
+    intro: 'Switching to rooftop solar starts with knowing how many kilowatts your home actually needs and how long the system takes to pay for itself. Our Home Solar Panel Size & Payback Calculator converts your monthly electricity bill, local utility rate, and daily peak sun hours into a practical system size in kW and an exact 400W panel count.\n\nWhether you are comparing quotes in the US with the 30% federal solar tax credit or evaluating rooftop solar in Europe, India, Australia, or Canada, this tool supports 12 global currencies and runs 100% locally in your browser without any sign-up or lead-gen spam.',
+    features: [
+      'Supports 12 global currencies including USD, EUR, GBP, INR, CAD, and AUD',
+      'Calculates recommended solar array size in kW and 400W panel count',
+      'Factors in regional peak sun hours and system efficiency losses',
+      'Applies federal or local solar tax credits to show net out-of-pocket cost',
+      'Estimates annual electricity bill savings and exact payback period in years',
+      'One-click summary copy for comparing installer quotes'
+    ],
+    steps: [
+      'Select your preferred currency from the 12 supported global options.',
+      'Enter your average monthly electricity bill and local electricity rate per kWh.',
+      'Adjust your location peak sun hours per day (typically 3.5 to 6.0 hours).',
+      'Enter the estimated installation cost per kW and your applicable tax credit percentage.',
+      'Review your recommended kW size, 400W panel count, net cost, and payback years, then copy the summary.'
+    ],
+    faqs: [
+      { q: 'Is the Home Solar Panel Size & Payback Calculator free?', a: 'Yes, it is 100% free to use with no sign-up, no email gate, and no installer spam.' },
+      { q: 'Does this tool send my electricity bill data to a server?', a: 'No. Every calculation runs locally in your browser, so your utility bill and location estimates stay completely private.' },
+      { q: 'How are peak sun hours used in the calculation?', a: 'Peak sun hours represent the equivalent hours per day of full 1,000 W/m2 sunlight. Higher sun hours mean fewer panels are needed to offset the same monthly kWh usage.' },
+      { q: 'What panel wattage does the calculator assume?', a: 'It uses standard modern 400W residential solar panels to give you a realistic roof panel count.' },
+      { q: 'Does it include the 30% US federal solar tax credit?', a: 'Yes, the tax credit field defaults to 30% and can be adjusted to match your country or local solar incentive.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
