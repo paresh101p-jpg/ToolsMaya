@@ -10213,6 +10213,24 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 471,
+      "slug": "percentage-discount-margin-calculator",
+      "name": "Discount, Sales Tax & Final Price Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"19\" y1=\"5\" x2=\"5\" y2=\"19\"/><circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\"/></svg>",
+      "description": "Calculate savings, discounted subtotal, sales tax/VAT amount, and final checkout price in seconds.",
+      "features": [
+        "Instant savings, discounted price, tax amount, and final total",
+        "100% client-side, no sign-up or ads"
+      ],
+      "searchVolume": 48000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

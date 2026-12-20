@@ -12234,6 +12234,22 @@ export const TOOL_CONTENT = {
       { q: 'Does it store my loan details?', a: 'No. Everything runs locally in your browser.' }
     ]
   },
+  'percentage-discount-margin-calculator': {
+    tagline: 'Calculate discount savings, sales tax/VAT, and final checkout price in seconds.',
+    intro: 'Shopping sales or quoting client discounts with tax can be confusing when percentages stack. Our Discount, Sales Tax & Final Price Calculator shows your exact savings, discounted subtotal, tax amount, and final total.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Instant savings, subtotal, tax, and final total breakdown',
+      '100% client-side'
+    ],
+    steps: [
+      'Enter the original price, discount %, and sales tax/VAT %.',
+      'Review your savings and final total.'
+    ],
+    faqs: [
+      { q: 'Is the Discount & Tax Calculator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Is tax applied before or after the discount?', a: 'Standard retail checkout applies sales tax/VAT after the discount is subtracted.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

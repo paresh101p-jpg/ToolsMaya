@@ -479,6 +479,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [JSON Formatter, Minifier & Syntax Validator](https://toolsmaya.com/?tool=json-pretty-minify-validator): Format (pretty-print), minify, and validate JSON syntax with instant error line reporting locally in your browser.
 - [Compound Interest & Monthly SIP Calculator](https://toolsmaya.com/?tool=compound-interest-sip-calculator): Calculate future wealth, total invested principal, and compound interest earned from monthly SIP contributions across 12 global currencies.
 - [Loan & Mortgage EMI Calculator](https://toolsmaya.com/?tool=loan-mortgage-emi-calculator): Calculate monthly mortgage or loan EMI payments, total interest paid, and total repayment across 12 global currencies.
+- [Discount, Sales Tax & Final Price Calculator](https://toolsmaya.com/?tool=percentage-discount-margin-calculator): Calculate savings, discounted subtotal, sales tax/VAT amount, and final checkout price in seconds.
 
 ## Guides
 
@@ -508,6 +509,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [CSS Grid Layout Code Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/css-grid-flexbox-generator): Guide: Visually configure CSS Grid columns, rows, and gaps with live preview and copyable responsive CSS code. Free, private and instant. No sign.
 - [CSS PX to REM, EM, VW & PT Converter Guide | Tools Maya](https://toolsmaya.com/blog/css-px-rem-vw-converter): Guide: Convert CSS pixels (px) into REM, EM, VW, and PT units with customizable root font size and viewport width. Free, private and instant.
 - [Deep Work Timer & Daily Time Blocker Guide | Tools Maya](https://toolsmaya.com/blog/deep-work-time-blocker): Guide: Run 50/10 deep work focus sprints with live percentage progress and plan your daily time-blocked schedule in one private browser tab.
+- [Discount, Sales Tax & Final Price Calculator Guide | Tools](https://toolsmaya.com/blog/percentage-discount-margin-calculator): Guide: Calculate savings, discounted subtotal, sales tax/VAT amount, and final checkout price in seconds. Free, private and instant. No sign-up, no uploads.
 - [E-Commerce Profit Margin & Break-Even ROAS Calculator Guide](https://toolsmaya.com/blog/ecommerce-profit-roas-calculator): Guide: Calculate true e-commerce net profit per order, break-even ROAS, and monthly profit after COGS, shipping, gateway fees, refunds, and ad spend.
 - [Email Subject Line Tester & Spam-Trigger Checker Guide](https://toolsmaya.com/blog/email-subject-line-spam-checker): Guide: Score email subject lines for open rate, detect spam-trigger words, and preview mobile inbox truncation 100% locally. Free, private and instant.
 - [Freelance Hourly Rate & Annual Profit Calculator Guide](https://toolsmaya.com/blog/freelance-rate-profit-calculator): Guide: Calculate your minimum freelance hourly rate, 8-hour day rate, gross revenue needed, and estimated annual taxes from your target take-home income.
