@@ -10024,6 +10024,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 461,
+      "slug": "ipv4-subnet-cidr-calculator",
+      "name": "IPv4 Subnet Mask & CIDR Calculator",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"8\" rx=\"2\"/><rect x=\"2\" y=\"14\" width=\"20\" height=\"8\" rx=\"2\"/><line x1=\"6\" y1=\"6\" x2=\"6.01\" y2=\"6\"/><line x1=\"6\" y1=\"18\" x2=\"6.01\" y2=\"18\"/></svg>",
+      "description": "Calculate IPv4 network address, broadcast address, subnet mask, and usable host count from any IP and CIDR prefix (/0 to /32).",
+      "features": [
+        "Computes Network Address, Broadcast Address, Subnet Mask, and Usable Hosts",
+        "Supports CIDR prefixes from /0 to /32",
+        "100% client-side, works offline"
+      ],
+      "searchVolume": 31000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

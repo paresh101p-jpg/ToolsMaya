@@ -469,6 +469,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [SHA-256, SHA-512 & SHA-1 Hash Generator](https://toolsmaya.com/?tool=sha256-sha512-hash-generator): Compute SHA-256, SHA-512, and SHA-1 cryptographic hex digests locally in your browser using Web Crypto API.
 - [Password Strength & Entropy Analyzer](https://toolsmaya.com/?tool=password-entropy-analyzer): Check password entropy in bits, character pool size, and estimated brute-force crack time 100% locally in your browser.
 - [Secure Random Password Generator](https://toolsmaya.com/?tool=secure-password-passphrase-gen): Generate cryptographically strong random passwords (8-128 chars) locally using browser Web Crypto API.
+- [IPv4 Subnet Mask & CIDR Calculator](https://toolsmaya.com/?tool=ipv4-subnet-cidr-calculator): Calculate IPv4 network address, broadcast address, subnet mask, and usable host count from any IP and CIDR prefix (/0 to /32).
 
 ## Guides
 
@@ -502,6 +503,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Home Solar Panel Size, Battery & Payback Calculator Guide](https://toolsmaya.com/blog/solar-panel-payback-calculator): Guide: Calculate recommended home solar system size (kW), 400W panel count, net installation cost after tax credits, and payback period in years.
 - [HTML Entity Encoder & Decoder: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/html-entity-encoder-decoder): Guide: Encode or decode HTML entities (andlt;, andgt;, andamp;, andquot;, and#39;) safely in your browser to prevent XSS and render code snippets.
 - [HTTP Status Code Lookup Reference: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/http-status-code-reference): Guide: Searchable HTTP status code reference (200, 301, 401, 403, 404, 429, 500, 502, 503, 504) for API and web debugging. Free, private and instant.
+- [IPv4 Subnet Mask & CIDR Calculator Guide | Tools Maya](https://toolsmaya.com/blog/ipv4-subnet-cidr-calculator): Guide: Calculate IPv4 network address, broadcast address, subnet mask, and usable host count from any IP and CIDR prefix (/0 to /32). Free, private.
 - [Jet Lag Recovery Planner: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/jet-lag-recovery-planner): Guide: Calculate your time shift and get a day-by-day sleep and light-exposure jet lag plan using browser timezone data. Private and free. Free, private.
 - [JSON to CSV & CSV to JSON Converter Guide | Tools Maya](https://toolsmaya.com/blog/json-csv-two-way-converter): Guide: Convert JSON arrays to CSV spreadsheets or CSV rows back to JSON arrays instantly and privately in your browser. Free, private and instant.
 - [JSON to CSV & Excel Table Converter Guide | Tools Maya](https://toolsmaya.com/blog/json-to-csv-table-converter): Guide: Flatten nested JSON arrays and objects into a live table preview and export Excel-ready UTF-8 CSV or TSV files 100% locally. Free, private and instant.

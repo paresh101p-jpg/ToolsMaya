@@ -12060,6 +12060,24 @@ export const TOOL_CONTENT = {
       { q: 'Are generated passwords stored anywhere?', a: 'No. Everything is generated in memory inside your browser.' }
     ]
   },
+  'ipv4-subnet-cidr-calculator': {
+    tagline: 'Calculate IPv4 network address, broadcast address, subnet mask, and usable hosts from CIDR.',
+    intro: 'Configuring VPCs, firewall rules, and Kubernetes pod CIDRs requires exact IPv4 subnet math. Our IPv4 Subnet Mask & CIDR Calculator computes network address, broadcast address, subnet mask, and usable host count for any /0 to /32 prefix.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Instant Network, Broadcast, Subnet Mask, and Usable Host calculation',
+      'Supports full /0 to /32 CIDR range',
+      '100% client-side'
+    ],
+    steps: [
+      'Enter an IPv4 address (e.g., 192.168.1.10).',
+      'Enter the CIDR prefix length (e.g., 24).',
+      'Review the Network Address, Broadcast Address, Subnet Mask, and Usable Hosts.'
+    ],
+    faqs: [
+      { q: 'Is the IPv4 Subnet Calculator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'How many usable hosts are in a /24 subnet?', a: 'A /24 subnet has 256 total addresses and 254 usable host addresses.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 126,
-  "lastCategory": "Cybersecurity",
-  "totalRuns": 209,
-  "nextIndex": 127,
+  "lastIndex": 127,
+  "lastCategory": "Networking & DevOps",
+  "totalRuns": 210,
+  "nextIndex": 128,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
