@@ -10688,6 +10688,22 @@
         "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
         "One-click Copy Summary and CSV download, 100% client-side"
       ]
+    },
+    {
+      "id": 498,
+      "slug": "hreflang-tag-generator",
+      "name": "Hreflang Tag Generator & Validator",
+      "category": "Marketing & SEO",
+      "description": "Generate multi-language and regional hreflang tags in HTML <link>, XML Sitemap <xhtml:link>, or HTTP Link header format with x-default fallback and 16 global locales.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"/><path d=\"M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z\"/></svg>",
+      "features": [
+        "Dynamic URL and language/region row builder with x-default fallback",
+        "Supports 16 major global locales including en, hi-IN, es, pt-BR, de, ja, ar, ru, id, tr, vi, zh-CN",
+        "Output in HTML <link>, XML Sitemap <xhtml:link>, or HTTP Link header format",
+        "One-click Copy Code and Download File, 100% client-side"
+      ]
     }
   ]
 }
