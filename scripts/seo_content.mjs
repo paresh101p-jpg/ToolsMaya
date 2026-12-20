@@ -12129,6 +12129,24 @@ export const TOOL_CONTENT = {
       { q: 'Are the rolls truly random?', a: 'Yes, it uses crypto.getRandomValues() rather than basic Math.random().' }
     ]
   },
+  'aspect-ratio-resolution-scaler': {
+    tagline: 'Calculate simplified aspect ratios and scale image or video resolutions proportionally.',
+    intro: 'Resizing video or images without locking the aspect ratio causes stretching and distortion. Our Aspect Ratio & Resolution Scaler finds the exact simplified ratio (like 16:9 or 4:3) and computes the matching height for any new target width.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Instant GCD-based simplified aspect ratio',
+      'Proportional width-to-height resolution scaling',
+      '100% client-side'
+    ],
+    steps: [
+      'Enter your original width and height in pixels.',
+      'Enter your new target width.',
+      'Read the simplified aspect ratio and exact scaled dimensions.'
+    ],
+    faqs: [
+      { q: 'Is the Aspect Ratio Scaler free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'What is the aspect ratio of 1920x1080?', a: '1920x1080 simplifies to 16:9, the standard widescreen HD/4K ratio.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

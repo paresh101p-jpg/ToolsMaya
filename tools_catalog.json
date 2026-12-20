@@ -10100,6 +10100,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 465,
+      "slug": "aspect-ratio-resolution-scaler",
+      "name": "Aspect Ratio & Resolution Scaler",
+      "category": "Image & Media",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M16 9h2v2M8 15H6v-2\"/></svg>",
+      "description": "Calculate simplified aspect ratios (16:9, 4:3, 9:16) and scale image or video dimensions proportionally without distortion.",
+      "features": [
+        "Computes exact simplified aspect ratio via GCD",
+        "Calculates proportional scaled height for any target width",
+        "100% client-side, instant calculation"
+      ],
+      "searchVolume": 29000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }
