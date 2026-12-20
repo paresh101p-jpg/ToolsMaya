@@ -14,7 +14,7 @@ import path from 'path';
 import { buildContent, landingTitle, metaFor } from './tool_content.mjs';
 
 const SITE = 'https://toolsmaya.com';
-const GA_ID = 'G-92DVV1X949';
+const GA_ID = 'G-LGFWSSTLJ3';
 
 const catalog = JSON.parse(fs.readFileSync('tools_catalog.json', 'utf8'));
 const liveTools = catalog.tools.filter((t) => t.status === 'live');
