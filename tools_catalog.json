@@ -10527,6 +10527,22 @@
         "Export watermarked HD PNG, transparent SVG stamp overlay, or Print / Save as PDF",
         "Live 0% to 100% progress indicator, 100% client-side with zero uploads"
       ]
+    },
+    {
+      "id": 488,
+      "slug": "image-color-palette-extractor",
+      "name": "Image Color Palette Extractor",
+      "category": "Image & Media",
+      "description": "Extract dominant color palettes from any image locally in your browser with eyedropper pixel picking, HEX/RGB/HSL values, CSS variables, JSON, and PNG palette export.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"9\" cy=\"10\" r=\"1.5\"/><circle cx=\"15\" cy=\"10\" r=\"1.5\"/><circle cx=\"12\" cy=\"15\" r=\"1.5\"/></svg>",
+      "features": [
+        "Extract 4 to 12 dominant colors from any uploaded image with percentage share",
+        "Click-to-pick eyedropper directly on the image canvas with auto-copy HEX",
+        "One-click export to CSS :root variables, JSON palette, or PNG swatch card",
+        "Live 0% to 100% progress indicator, 100% client-side with zero uploads"
+      ]
     }
   ]
 }
