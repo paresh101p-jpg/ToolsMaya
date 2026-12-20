@@ -11759,6 +11759,24 @@ export const TOOL_CONTENT = {
       { q: 'Why use minmax(0, 1fr) in CSS Grid?', a: 'Using minmax(0, 1fr) prevents long text or code blocks from blowing out grid column widths.' }
     ]
   },
+  'css-gradient-text-generator': {
+    tagline: 'Create eye-catching CSS gradient headlines with live preview and cross-browser background-clip CSS.',
+    intro: 'Gradient hero headlines are a staple of modern SaaS landing pages. Our CSS Gradient Text Generator lets you pick start and end colors, adjust the gradient angle, and copy cross-browser background-clip CSS in one click.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Live gradient text preview',
+      'Start/end color pickers and 0-360 degree angle slider',
+      'One-click cross-browser CSS copy'
+    ],
+    steps: [
+      'Type your preview headline text.',
+      'Pick your start color, end color, and gradient angle.',
+      'Click Copy Gradient Text CSS and paste into your stylesheet.'
+    ],
+    faqs: [
+      { q: 'Is the CSS Gradient Text Generator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does background-clip: text work in all browsers?', a: 'Yes, including -webkit-background-clip: text ensures full support across Chrome, Safari, Firefox, and Edge.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

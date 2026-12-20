@@ -9699,6 +9699,26 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 444,
+      "slug": "css-gradient-text-generator",
+      "name": "CSS Gradient Text Generator",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 7 4 4 20 4 20 7\"/><line x1=\"9\" y1=\"20\" x2=\"15\" y2=\"20\"/><line x1=\"12\" y1=\"4\" x2=\"12\" y2=\"20\"/></svg>",
+      "description": "Create eye-catching CSS gradient headlines with live angle, start/end color controls, and cross-browser background-clip CSS.",
+      "features": [
+        "Live gradient headline preview",
+        "Customizable start color, end color, and gradient angle",
+        "Generates cross-browser -webkit-background-clip: text CSS",
+        "1-click CSS copy, 100% client-side"
+      ],
+      "searchVolume": 15500,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }
