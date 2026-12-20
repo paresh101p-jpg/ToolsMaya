@@ -11558,6 +11558,25 @@ export const TOOL_CONTENT = {
       { q: 'Does it upload my home energy data?', a: 'No. Everything runs locally in your browser.' }
     ]
   },
+  'uuid-ulid-nanoid-generator': {
+    tagline: 'Generate cryptographically secure UUID v4, sortable ULID, and URL-safe NanoID identifiers in bulk.',
+    intro: 'Modern databases, APIs, and distributed systems rely on unique identifiers like UUID v4, ULID, and NanoID. Our UUID v4, ULID & NanoID Generator uses your browser Web Crypto API to generate up to 100 collision-resistant IDs in one click.\n\nEverything runs 100% locally in your browser with zero server calls.',
+    features: [
+      'Supports UUID v4 (36-char), ULID (26-char sortable), and NanoID (21-char URL-safe)',
+      'Bulk generation from 1 to 100 IDs using crypto.getRandomValues',
+      'One-click Copy All IDs'
+    ],
+    steps: [
+      'Select your preferred ID format (UUID v4, ULID, or NanoID).',
+      'Choose how many IDs to generate (1 to 100).',
+      'Click Generate IDs and copy them to your clipboard.'
+    ],
+    faqs: [
+      { q: 'Is the UUID, ULID & NanoID Generator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'What is the difference between UUID v4 and ULID?', a: 'UUID v4 is completely random, whereas ULID embeds a 48-bit timestamp so IDs sort chronologically in databases.' },
+      { q: 'Are these IDs generated securely?', a: 'Yes, they use the browser Web Crypto API (crypto.randomUUID / crypto.getRandomValues).' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

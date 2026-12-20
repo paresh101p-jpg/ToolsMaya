@@ -9489,6 +9489,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 433,
+      "slug": "uuid-ulid-nanoid-generator",
+      "name": "UUID v4, ULID & NanoID Generator",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/></svg>",
+      "description": "Generate cryptographically secure UUID v4, lexicographically sortable ULID, and URL-safe NanoID identifiers in bulk locally.",
+      "features": [
+        "Generates UUID v4, sortable ULID, and URL-safe NanoID",
+        "Bulk generation (1 to 100 IDs at once) using Web Crypto API",
+        "1-click Copy All IDs, 100% client-side"
+      ],
+      "searchVolume": 31000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

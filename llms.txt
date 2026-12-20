@@ -441,6 +441,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [YouTube Shorts, Reels & TikTok Safe Zone Previewer](https://toolsmaya.com/?tool=social-safe-zone-guide): Preview Instagram Reels, TikTok, and YouTube Shorts UI safe zones on your 9:16 video frame or thumbnail locally in your browser.
 - [Cron Expression Builder & Human-Readable Explainer](https://toolsmaya.com/?tool=cron-expression-builder): Build, validate, and decode 5-field Linux/Unix cron expressions into plain English schedules with instant presets.
 - [Solar Battery Backup & Inverter Size Calculator](https://toolsmaya.com/?tool=solar-battery-backup-calculator): Calculate required home solar battery bank capacity in kWh and Amp-hours (Ah) plus minimum inverter wattage for power outage backup.
+- [UUID v4, ULID & NanoID Generator](https://toolsmaya.com/?tool=uuid-ulid-nanoid-generator): Generate cryptographically secure UUID v4, lexicographically sortable ULID, and URL-safe NanoID identifiers in bulk locally.
 
 ## Guides
 
@@ -481,6 +482,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Solar Battery Backup & Inverter Size Calculator Guide](https://toolsmaya.com/blog/solar-battery-backup-calculator): Guide: Calculate required home solar battery bank capacity in kWh and Amp-hours (Ah) plus minimum inverter wattage for power outage backup. Free, private.
 - [Stream Bitrate & Upload Speed Calculator Guide | Tools Maya](https://toolsmaya.com/blog/stream-bitrate-calculator): Guide: Calculate optimal OBS video bitrate, audio bitrate, and minimum upload speed with 25% headroom for Twitch, YouTube Live, and Kick. Free, private.
 - [TDEE, BMR & Macro Split Calculator Guide | Tools Maya](https://toolsmaya.com/blog/tdee-bmr-macro-calculator): Guide: Calculate your Mifflin-St Jeor BMR, daily TDEE maintenance calories, and protein/carbs/fat macro split for fat loss or lean bulk. Free, private.
+- [UUID v4, ULID & NanoID Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/uuid-ulid-nanoid-generator): Guide: Generate cryptographically secure UUID v4, lexicographically sortable ULID, and URL-safe NanoID identifiers in bulk locally. Free, private and instant.
 - [Video Bitrate & SD Card Storage Calculator Guide | Tools](https://toolsmaya.com/blog/video-bitrate-storage-calculator): Guide: Calculate video file size in GB/MB and maximum SD card recording time from video bitrate (Mbps), audio bitrate, and duration. Free, private.
 - [YouTube & Reels Title, Hook & CTR Analyzer Guide | Tools](https://toolsmaya.com/blog/youtube-ctr-title-hook-analyzer): Guide: Score YouTube and Reels titles for CTR, check 45-char mobile and 60-char desktop truncation, and preview your 16:9 thumbnail. Free, private.
 - [YouTube & TikTok Sponsorship Rate Card Calculator Guide](https://toolsmaya.com/blog/creator-sponsorship-rate-calculator): Guide: Calculate fair YouTube, TikTok, and Instagram sponsorship rates based on average views, engagement rate, niche CPM, and usage rights.

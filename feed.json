@@ -681,6 +681,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/uuid-ulid-nanoid-generator",
+      "url": "https://toolsmaya.com/blog/uuid-ulid-nanoid-generator",
+      "title": "UUID v4, ULID & NanoID Generator: Free Tool, Examples & FAQ",
+      "summary": "Guide: Generate cryptographically secure UUID v4, lexicographically sortable ULID, and URL-safe NanoID identifiers in bulk locally. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-uuid-ulid-nanoid-generator.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/video-bitrate-storage-calculator",
       "url": "https://toolsmaya.com/blog/video-bitrate-storage-calculator",
       "title": "Video Bitrate & SD Card Storage Calculator Guide | Tools",
