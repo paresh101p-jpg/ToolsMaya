@@ -10672,6 +10672,22 @@
         "Includes key skills, years of experience, and quantified achievement fields",
         "One-click Copy, Download .TXT, and Print / Save as PDF with zero sign-up"
       ]
+    },
+    {
+      "id": 497,
+      "slug": "startup-valuation-calculator",
+      "name": "Startup Valuation Calculator (Pre/Post-Money & SaaS)",
+      "category": "Business & Startup",
+      "description": "Estimate startup pre-money and post-money valuation using ARR multiples, planned funding round size, investor ownership %, dilution, and estimated share price.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"23 6 13.5 15.5 8.5 10.5 1 18\"/><polyline points=\"17 6 23 6 23 12\"/></svg>",
+      "features": [
+        "Stage presets for Pre-Seed, Seed SaaS, Series A, High-Growth AI, and Marketplace",
+        "Calculates ARR, Pre-Money, Post-Money, Investor Ownership %, and Share Price",
+        "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
+        "One-click Copy Summary and CSV download, 100% client-side"
+      ]
     }
   ]
 }
