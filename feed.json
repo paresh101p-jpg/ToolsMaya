@@ -303,6 +303,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/cps-click-speed-reaction-test",
+      "url": "https://toolsmaya.com/blog/cps-click-speed-reaction-test",
+      "title": "CPS Click Speed & Reaction Time Test Guide | Tools Maya",
+      "summary": "Guide: Measure your clicks per second (1s to 60s) and millisecond reaction time locally in your browser with rank badges and saved high scores.",
+      "image": "https://toolsmaya.com/assets/og/tool-cps-click-speed-reaction-test.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/cron-expression-builder",
       "url": "https://toolsmaya.com/blog/cron-expression-builder",
       "title": "Cron Expression Builder & Human-Readable Explainer Guide",
@@ -591,6 +609,42 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/exam-countdown-study-planner",
+      "url": "https://toolsmaya.com/blog/exam-countdown-study-planner",
+      "title": "Exam Countdown & Study Hours Planner Guide | Tools Maya",
+      "summary": "Guide: Track upcoming exams with live days-left countdowns, auto-calculated daily study hours per subject, urgency color badges, and browser localStorage.",
+      "image": "https://toolsmaya.com/assets/og/tool-exam-countdown-study-planner.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Study & Exam Prep"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/final-grade-calculator",
+      "url": "https://toolsmaya.com/blog/final-grade-calculator",
+      "title": "Final Grade & Weighted Average Calculator Guide | Tools Maya",
+      "summary": "Guide: Calculate the exact score you need on your final exam to hit your target grade, plus a dynamic weighted average class grade calculator with letter.",
+      "image": "https://toolsmaya.com/assets/og/tool-final-grade-calculator.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Students & Education"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/freelance-rate-profit-calculator",
       "url": "https://toolsmaya.com/blog/freelance-rate-profit-calculator",
       "title": "Freelance Hourly Rate & Annual Profit Calculator Guide",
@@ -744,6 +798,24 @@
       "date_modified": "2026-12-20T09:00:00Z",
       "tags": [
         "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/image-color-palette-extractor",
+      "url": "https://toolsmaya.com/blog/image-color-palette-extractor",
+      "title": "Image Color Palette Extractor: Free Tool, Examples & FAQ",
+      "summary": "Guide: Extract dominant color palettes from any image locally in your browser with eyedropper pixel picking, HEX/RGB/HSL values, CSS variables, JSON.",
+      "image": "https://toolsmaya.com/assets/og/tool-image-color-palette-extractor.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Image & Media"
       ],
       "authors": [
         {
@@ -951,6 +1023,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/linux-chmod-permissions-calculator",
+      "url": "https://toolsmaya.com/blog/linux-chmod-permissions-calculator",
+      "title": "Linux Chmod Permissions Calculator Guide | Tools Maya",
+      "summary": "Guide: Convert Linux/Unix file permissions between interactive checkboxes, octal numbers (755, 644, 4755), symbolic notation (-rwxr-xr-x), and ready-to-copy.",
+      "image": "https://toolsmaya.com/assets/og/tool-linux-chmod-permissions-calculator.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/loan-mortgage-emi-calculator",
       "url": "https://toolsmaya.com/blog/loan-mortgage-emi-calculator",
       "title": "Loan & Mortgage EMI Calculator: Free Tool, Examples & FAQ",
@@ -1023,6 +1113,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/online-metronome-tempo-trainer",
+      "url": "https://toolsmaya.com/blog/online-metronome-tempo-trainer",
+      "title": "Online Metronome & Tempo Trainer: Free Tool, Examples & FAQ",
+      "summary": "Guide: Precision Web Audio metronome (30 to 260 BPM) with tap tempo, time signatures, beat accents, sound presets, visual beat dots, and auto-ramping tempo.",
+      "image": "https://toolsmaya.com/assets/og/tool-online-metronome-tempo-trainer.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/paint-wall-coverage-calculator",
       "url": "https://toolsmaya.com/blog/paint-wall-coverage-calculator",
       "title": "Paint, Primer & Wall Coverage Calculator Guide | Tools Maya",
@@ -1050,6 +1158,24 @@
       "date_modified": "2026-12-20T09:00:00Z",
       "tags": [
         "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/pdf-watermark-stamp-tool",
+      "url": "https://toolsmaya.com/blog/pdf-watermark-stamp-tool",
+      "title": "PDF Watermark & Custom Stamp Tool: Free Tool, Examples & FAQ",
+      "summary": "Guide: Add customizable text watermarks, tiled diagonal stamps, opacity, rotation, color, and date stamps to PDFs and images locally in your browser with HD.",
+      "image": "https://toolsmaya.com/assets/og/tool-pdf-watermark-stamp-tool.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Privacy & PDF"
       ],
       "authors": [
         {
@@ -1104,6 +1230,24 @@
       "date_modified": "2026-12-20T09:00:00Z",
       "tags": [
         "Image & Media"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/classroom-random-group-generator",
+      "url": "https://toolsmaya.com/blog/classroom-random-group-generator",
+      "title": "Random Group & Team Generator: Free Tool, Examples & FAQ",
+      "summary": "Guide: Fairly shuffle and split student or team names into balanced random groups using Fisher-Yates randomization, with one-click copy and CSV export.",
+      "image": "https://toolsmaya.com/assets/og/tool-classroom-random-group-generator.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Teachers & Classroom"
       ],
       "authors": [
         {
@@ -1568,6 +1712,42 @@
       "title": "US 1099 Self-Employment Tax & Quarterly Estimator Guide",
       "summary": "Guide: Estimate US 1099 self-employment tax (15.3% on 92.35% net profit), federal income tax, and IRS quarterly estimated payments. Free, private and instant.",
       "image": "https://toolsmaya.com/assets/og/tool-1099-self-employment-tax-estimator.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/cooking-measurement-converter",
+      "url": "https://toolsmaya.com/blog/cooking-measurement-converter",
+      "title": "US Cooking & Baking Measurement Converter Guide | Tools Maya",
+      "summary": "Guide: Convert US cups, tablespoons, teaspoons, fl oz, ml, grams, and ounces with real ingredient density plus oven temperature (°F, °C, Gas Mark).",
+      "image": "https://toolsmaya.com/assets/og/tool-cooking-measurement-converter.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "US Converters"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/us-w4-withholding-calculator",
+      "url": "https://toolsmaya.com/blog/us-w4-withholding-calculator",
+      "title": "US W-4 Tax Withholding Calculator: Free Tool, Examples & FAQ",
+      "summary": "Guide: Estimate federal paycheck tax withholding, Form W-4 Step 3 dependent credits, Step 4 adjustments, marginal bracket, and net take-home pay locally.",
+      "image": "https://toolsmaya.com/assets/og/tool-us-w4-withholding-calculator.png",
       "date_published": "2026-12-20T09:00:00Z",
       "date_modified": "2026-12-20T09:00:00Z",
       "tags": [

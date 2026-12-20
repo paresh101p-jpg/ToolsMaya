@@ -3480,6 +3480,76 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-1099-self-employment-tax-estimator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/us-w4-withholding-calculator</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-us-w4-withholding-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/pdf-watermark-stamp-tool</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pdf-watermark-stamp-tool.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/image-color-palette-extractor</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-image-color-palette-extractor.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/cooking-measurement-converter</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cooking-measurement-converter.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/online-metronome-tempo-trainer</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-online-metronome-tempo-trainer.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/linux-chmod-permissions-calculator</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-linux-chmod-permissions-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/cps-click-speed-reaction-test</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cps-click-speed-reaction-test.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/final-grade-calculator</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-final-grade-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/exam-countdown-study-planner</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-exam-countdown-study-planner.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tools/classroom-random-group-generator</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-classroom-random-group-generator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/3d-print-filament-cost-calculator</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -3590,6 +3660,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cookie-consent-banner-generator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/cps-click-speed-reaction-test</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cps-click-speed-reaction-test.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/cron-expression-builder</loc>
@@ -3704,6 +3781,20 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-exact-age-birthday-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/exam-countdown-study-planner</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-exam-countdown-study-planner.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/final-grade-calculator</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-final-grade-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/freelance-rate-profit-calculator</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -3765,6 +3856,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-http-status-code-reference.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/image-color-palette-extractor</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-image-color-palette-extractor.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/ipv4-subnet-cidr-calculator</loc>
@@ -3844,6 +3942,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-book-spine-cover-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/linux-chmod-permissions-calculator</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-linux-chmod-permissions-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/loan-mortgage-emi-calculator</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -3872,6 +3977,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-nda-confidentiality-agreement-generator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/online-metronome-tempo-trainer</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-online-metronome-tempo-trainer.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/paint-wall-coverage-calculator</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -3884,6 +3996,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-password-entropy-analyzer.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/pdf-watermark-stamp-tool</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pdf-watermark-stamp-tool.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/podcast-show-notes-chapter-generator</loc>
@@ -3905,6 +4024,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-print-dpi-size-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/classroom-random-group-generator</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-classroom-random-group-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/random-number-dice-coin-tool</loc>
@@ -4087,6 +4213,20 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-1099-self-employment-tax-estimator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/cooking-measurement-converter</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-cooking-measurement-converter.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/us-w4-withholding-calculator</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-us-w4-withholding-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/utm-campaign-url-builder</loc>
@@ -9355,6 +9495,56 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/es/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/classroom-random-group-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/es/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -11826,6 +12016,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/1099-self-employment-tax-estimator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/classroom-random-group-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -14305,6 +14545,56 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/hi/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/classroom-random-group-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/hi/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -16776,6 +17066,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/1099-self-employment-tax-estimator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/classroom-random-group-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -19255,6 +19595,56 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/de/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/classroom-random-group-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/de/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -21726,6 +22116,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/1099-self-employment-tax-estimator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/classroom-random-group-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -24205,6 +24645,56 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ja/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/classroom-random-group-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ja/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -26676,6 +27166,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/1099-self-employment-tax-estimator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/classroom-random-group-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -29155,6 +29695,56 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/id/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/classroom-random-group-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/id/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -31626,6 +32216,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/1099-self-employment-tax-estimator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/classroom-random-group-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -34105,6 +34745,56 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ru/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/classroom-random-group-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ru/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -36576,6 +37266,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/1099-self-employment-tax-estimator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/classroom-random-group-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -39055,6 +39795,56 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/vi/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/classroom-random-group-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/vi/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -41526,6 +42316,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/1099-self-employment-tax-estimator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/classroom-random-group-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -44005,6 +44845,56 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/pl/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/classroom-random-group-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/pl/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -46476,6 +47366,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/1099-self-employment-tax-estimator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/classroom-random-group-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -48955,6 +49895,56 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/sv/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/classroom-random-group-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/sv/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -51426,6 +52416,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/1099-self-employment-tax-estimator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/classroom-random-group-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -53905,6 +54945,56 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/no/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/classroom-random-group-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/no/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -56376,6 +57466,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/1099-self-employment-tax-estimator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/classroom-random-group-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -58855,6 +59995,56 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/he/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/classroom-random-group-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/he/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -61326,6 +62516,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/1099-self-employment-tax-estimator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/classroom-random-group-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
@@ -63805,6 +65045,56 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/el/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/classroom-random-group-generator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/el/about.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -66276,6 +67566,56 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/1099-self-employment-tax-estimator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/us-w4-withholding-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/pdf-watermark-stamp-tool.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/image-color-palette-extractor.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/cooking-measurement-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/online-metronome-tempo-trainer.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/linux-chmod-permissions-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/cps-click-speed-reaction-test.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/final-grade-calculator.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/exam-countdown-study-planner.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/classroom-random-group-generator.html</loc>
     <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
