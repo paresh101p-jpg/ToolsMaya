@@ -10784,6 +10784,22 @@
         "Actionable CTR tips for bloggers, marketers, and YouTube creators",
         "100% client-side with zero email wall or sign-up"
       ]
+    },
+    {
+      "id": 504,
+      "slug": "llm-token-api-cost-calculator",
+      "name": "LLM Token & API Cost Calculator",
+      "category": "AI Writing & Prompts",
+      "description": "Estimate prompt token counts and compare per-request and monthly API costs side by side across Gemini 2.5 Flash/Pro, GPT-4o, GPT-4o mini, and Claude 3.5 models.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><line x1=\"8\" y1=\"21\" x2=\"16\" y2=\"21\"/><line x1=\"12\" y1=\"17\" x2=\"12\" y2=\"21\"/></svg>",
+      "features": [
+        "Instant character, word, and estimated input token counter (~1 token per 4 chars)",
+        "Side-by-side API pricing table for Gemini 2.5 Flash/Pro, GPT-4o, and Claude 3.5",
+        "Calculates both cost per request and 30-day monthly API spend",
+        "100% client-side with zero uploads or API keys required"
+      ]
     }
   ]
 }
