@@ -10973,6 +10973,34 @@ export const TOOL_CONTENT = {
       { q: 'Is this free?', a: 'Yes, 100% free with no signup.' }
     ]
   },
+  'jet-lag-recovery-planner': {
+    tagline: 'Generate a personalized light-exposure and sleep shift plan to recover from jet lag faster.',
+    intro: [
+      'Flying across 6 to 10 timezones can wreck your first three days of a trip if you get sunlight at the wrong hour. Paid jet-lag apps charge annual subscriptions just to tell you when to seek or avoid bright light.',
+      'Pick your departure city, arrival city, and usual wake-up time. You immediately get an eastward or westward circadian shift schedule you can copy to your notes.'
+    ],
+    features: [
+      '10 major global hub presets (New York, London, Dubai, Mumbai, Tokyo, Sydney)',
+      'Automatically detects eastward vs westward clock shift',
+      '2-day pre-flight and arrival-day light-exposure windows',
+      'Estimated natural recovery duration in days',
+      '100% client-side with one-click plan copy'
+    ],
+    steps: [
+      'Select your Departure City and Arrival City.',
+      'Enter your usual home wake-up time.',
+      'Check whether your trip is an Eastward advance or Westward delay.',
+      'Follow the light-seeking and light-avoidance windows.',
+      'Click Copy Jet Lag Recovery Plan to save it for your flight.'
+    ],
+    faqs: [
+      { q: 'Why is flying east harder than flying west?', a: 'Advancing your internal clock (eastward) is harder for most humans than delaying it (westward).' },
+      { q: 'Why does light timing matter for jet lag?', a: 'Morning light advances your circadian rhythm, while late-afternoon light delays it.' },
+      { q: 'Does this tool save my travel itinerary?', a: 'No. Everything runs locally in your browser.' },
+      { q: 'How many days does jet lag usually take?', a: 'Roughly 1 day per 1.5 timezones crossed without light-timing strategy.' },
+      { q: 'Is this free?', a: 'Yes, 100% free.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
