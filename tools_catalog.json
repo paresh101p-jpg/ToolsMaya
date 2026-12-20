@@ -10944,6 +10944,22 @@
         "Outputs required BTU/hr, AC Tonnage, kW capacity, and recommended split AC size",
         "100% client-side with zero uploads"
       ]
+    },
+    {
+      "id": 514,
+      "slug": "brick-block-mortar-calculator",
+      "name": "Brick, Block & Mortar Calculator",
+      "category": "Construction & Renovation",
+      "description": "Estimate the exact number of bricks or CMU concrete blocks, mortar bags, wastage allowance, and material cost in feet or meters across 12 global currencies.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"8\" height=\"5\"/><rect x=\"13\" y=\"3\" width=\"8\" height=\"5\"/><rect x=\"3\" y=\"10\" width=\"12\" height=\"5\"/><rect x=\"17\" y=\"10\" width=\"4\" height=\"5\"/><rect x=\"3\" y=\"17\" width=\"8\" height=\"4\"/><rect x=\"13\" y=\"17\" width=\"8\" height=\"4\"/></svg>",
+      "features": [
+        "Presets for US Modular Brick, UK Standard Brick, India Standard Brick, and CMU Concrete Block",
+        "Supports Feet and Meters wall dimensions with custom wastage %",
+        "Estimates total bricks/blocks, 80-lb mortar bags, and material cost",
+        "12 global currencies, 100% client-side"
+      ]
     }
   ]
 }
