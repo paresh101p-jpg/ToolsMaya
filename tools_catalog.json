@@ -10559,6 +10559,23 @@
         "Recipe multiplier (0.5x to 4x) and instant unit swap button",
         "Built-in oven temperature converter (°F, °C, and UK Gas Mark)"
       ]
+    },
+    {
+      "id": 490,
+      "slug": "online-metronome-tempo-trainer",
+      "name": "Online Metronome & Tempo Trainer",
+      "category": "General Utilities",
+      "description": "Precision Web Audio metronome (30 to 260 BPM) with tap tempo, time signatures, beat accents, sound presets, visual beat dots, and auto-ramping tempo trainer.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M6 21h12l-4-18h-4L6 21z\"/><line x1=\"12\" y1=\"16\" x2=\"17\" y2=\"8\"/></svg>",
+      "features": [
+        "30 to 260 BPM range with classical tempo markings (Grave to Prestissimo)",
+        "Tap Tempo button, +5 / -5 quick step controls, and visual pulsing beat dots",
+        "Time signatures: 2/4, 3/4, 4/4, 5/4, 6/8, and 7/8 with Beat 1 accent toggle",
+        "3 Web Audio sound presets: Crisp Click, Woodblock, and Studio Beep",
+        "Built-in Tempo Trainer to automatically increase BPM every N bars"
+      ]
     }
   ]
 }
