@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 102,
-  "lastCategory": "Image & Media",
-  "totalRuns": 185,
-  "nextIndex": 103,
+  "lastIndex": 103,
+  "lastCategory": "CSS & UI Design",
+  "totalRuns": 186,
+  "nextIndex": 104,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {

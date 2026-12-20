@@ -1,101 +1,140 @@
 export function mount(container) {
-  const root = document.createElement('div');
-  root.style.cssText = 'display:flex;flex-direction:column;gap:16px;';
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'max-width:760px;margin:0 auto;display:grid;gap:16px;font-family:inherit;';
 
-  const stage = document.createElement('div');
-  stage.style.cssText = 'padding:36px 20px;border-radius:14px;background:linear-gradient(135deg,#6366f1 0%,#ec4899 50%,#f59e0b 100%);display:flex;align-items:center;justify-content:center;';
+  const cardStyle = 'background:var(--surface,#141824);border:1px solid var(--border,rgba(255,255,255,0.1));border-radius:14px;padding:18px;';
+  const labelStyle = 'display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;color:var(--text-muted,#9aa4b2);';
+  const inputStyle = 'width:100%;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:1px solid var(--border,rgba(255,255,255,0.14));background:var(--bg,#0d1117);color:var(--text,#f3f4f6);font-size:0.95rem;';
 
-  const glassCard = document.createElement('div');
-  glassCard.style.cssText = 'width:100%;max-width:340px;padding:24px;color:#fff;';
-  const gTitle = document.createElement('div');
-  gTitle.style.cssText = 'font-size:18px;font-weight:700;margin-bottom:6px;';
-  gTitle.textContent = 'Glassmorphism Card';
-  const gSub = document.createElement('div');
-  gSub.style.cssText = 'font-size:13px;opacity:.9;line-height:1.45;';
-  gSub.textContent = 'Adjust blur, transparency, saturation, and border radius below to preview live.';
-  glassCard.append(gTitle, gSub);
-  stage.appendChild(glassCard);
+  const ctrlCard = document.createElement('div');
+  ctrlCard.style.cssText = cardStyle + 'display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;';
 
-  const grid = document.createElement('div');
-  grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;';
+  function makeField(labelText, el) {
+    const box = document.createElement('div');
+    const lbl = document.createElement('label');
+    lbl.textContent = labelText;
+    lbl.style.cssText = labelStyle;
+    box.appendChild(lbl);
+    box.appendChild(el);
+    return box;
+  }
 
-  const makeSlider = (label, min, max, step, val, unit) => {
-    const wrap = document.createElement('label');
-    wrap.style.cssText = 'display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;';
-    const top = document.createElement('span');
-    const vSpan = document.createElement('span');
-    vSpan.textContent = `${val}${unit}`;
-    top.textContent = `${label}: `;
-    top.appendChild(vSpan);
+  function makeRange(val, min, max, step) {
     const inp = document.createElement('input');
     inp.type = 'range';
+    inp.value = String(val);
     inp.min = String(min);
     inp.max = String(max);
     inp.step = String(step);
-    inp.value = String(val);
-    inp.oninput = () => { vSpan.textContent = `${inp.value}${unit}`; update(); };
-    wrap.append(top, inp);
-    return { wrap, inp };
-  };
+    inp.style.cssText = 'width:100%;accent-color:var(--accent,#6366f1);';
+    return inp;
+  }
 
-  const blurC = makeSlider('Blur', 0, 32, 1, 14, 'px');
-  const opC = makeSlider('Opacity', 0.05, 0.65, 0.01, 0.20, '');
-  const satC = makeSlider('Saturation', 100, 220, 5, 160, '%');
-  const radC = makeSlider('Border Radius', 0, 32, 1, 16, 'px');
-  const brdC = makeSlider('Border Opacity', 0, 0.6, 0.02, 0.28, '');
-  grid.append(blurC.wrap, opC.wrap, satC.wrap, radC.wrap, brdC.wrap);
+  const blurInp = makeRange(14, 0, 40, 1);
+  const alphaInp = makeRange(0.22, 0, 0.9, 0.02);
+  const satInp = makeRange(160, 100, 250, 5);
+  const radiusInp = makeRange(16, 0, 40, 1);
+  const colorInp = document.createElement('input');
+  colorInp.type = 'color';
+  colorInp.value = '#ffffff';
+  colorInp.style.cssText = inputStyle + 'height:40px;padding:2px;';
 
-  const cssOut = document.createElement('textarea');
-  cssOut.readOnly = true;
-  cssOut.rows = 6;
-  cssOut.style.cssText = 'width:100%;font-family:monospace;font-size:12px;padding:12px;border-radius:10px;border:1px solid var(--border,#cbd5e1);background:#0f172a;color:#e2e8f0;';
+  ctrlCard.appendChild(makeField('Blur (px)', blurInp));
+  ctrlCard.appendChild(makeField('Transparency (Alpha)', alphaInp));
+  ctrlCard.appendChild(makeField('Saturation (%)', satInp));
+  ctrlCard.appendChild(makeField('Border Radius (px)', radiusInp));
+  ctrlCard.appendChild(makeField('Tint Color', colorInp));
+
+  const previewStage = document.createElement('div');
+  previewStage.style.cssText = 'border-radius:14px;padding:36px 20px;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#6366f1 0%,#ec4899 50%,#f59e0b 100%);';
+
+  const glassBox = document.createElement('div');
+  glassBox.style.cssText = 'width:100%;max-width:380px;padding:28px;color:#fff;text-align:center;font-weight:700;font-size:1.1rem;';
+  glassBox.textContent = 'Glassmorphism Live Preview';
+
+  previewStage.appendChild(glassBox);
+
+  const outCard = document.createElement('div');
+  outCard.style.cssText = cardStyle + 'display:grid;gap:12px;';
+
+  const codeBox = document.createElement('pre');
+  codeBox.style.cssText = 'margin:0;padding:14px;border-radius:10px;background:var(--bg,#0d1117);border:1px solid var(--border,rgba(255,255,255,0.08));font-family:monospace;font-size:0.88rem;overflow-x:auto;color:#86efac;';
+
+  const actions = document.createElement('div');
+  actions.style.cssText = 'display:flex;gap:10px;align-items:center;';
 
   const copyBtn = document.createElement('button');
   copyBtn.type = 'button';
-  copyBtn.className = 'btn btn-primary';
   copyBtn.textContent = 'Copy Glassmorphism CSS';
-  copyBtn.style.alignSelf = 'flex-start';
+  copyBtn.style.cssText = 'padding:10px 16px;border-radius:10px;border:none;background:var(--accent,#6366f1);color:#fff;font-weight:600;cursor:pointer;';
 
-  root.append(stage, grid, cssOut, copyBtn);
-  container.appendChild(root);
+  const statusMsg = document.createElement('span');
+  statusMsg.style.cssText = 'font-size:0.85rem;color:var(--text-muted,#9aa4b2);';
 
-  const update = () => {
-    const blur = blurC.inp.value;
-    const op = opC.inp.value;
-    const sat = satC.inp.value;
-    const rad = radC.inp.value;
-    const brd = brdC.inp.value;
+  actions.appendChild(copyBtn);
+  actions.appendChild(statusMsg);
 
-    const bg = `rgba(255, 255, 255, ${op})`;
-    const bd = `blur(${blur}px) saturate(${sat}%)`;
-    const border = `1px solid rgba(255, 255, 255, ${brd})`;
+  outCard.appendChild(codeBox);
+  outCard.appendChild(actions);
 
-    glassCard.style.background = bg;
-    glassCard.style.backdropFilter = bd;
-    glassCard.style.webkitBackdropFilter = bd;
-    glassCard.style.borderRadius = `${rad}px`;
-    glassCard.style.border = border;
-    glassCard.style.boxShadow = '0 8px 32px rgba(15, 23, 42, 0.2)';
+  wrap.appendChild(ctrlCard);
+  wrap.appendChild(previewStage);
+  wrap.appendChild(outCard);
+  container.replaceChildren(wrap);
 
-    cssOut.value = `.glass-card {
-  background: ${bg};
-  backdrop-filter: ${bd};
-  -webkit-backdrop-filter: ${bd};
-  border-radius: ${rad}px;
-  border: ${border};
-  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.2);
-}`;
-  };
+  let lastCss = '';
 
-  copyBtn.onclick = async () => {
+  function hexToRgb(hex) {
+    const h = hex.replace('#', '');
+    return {
+      r: parseInt(h.slice(0, 2), 16) || 255,
+      g: parseInt(h.slice(2, 4), 16) || 255,
+      b: parseInt(h.slice(4, 6), 16) || 255,
+    };
+  }
+
+  function update() {
+    const blur = Number(blurInp.value);
+    const alpha = Number(alphaInp.value);
+    const sat = Number(satInp.value);
+    const rad = Number(radiusInp.value);
+    const { r, g, b } = hexToRgb(colorInp.value);
+
+    const bg = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    const filter = `blur(${blur}px) saturate(${sat}%)`;
+    const border = `1px solid rgba(255, 255, 255, 0.25)`;
+
+    glassBox.style.background = bg;
+    glassBox.style.backdropFilter = filter;
+    glassBox.style.webkitBackdropFilter = filter;
+    glassBox.style.borderRadius = `${rad}px`;
+    glassBox.style.border = border;
+
+    lastCss = [
+      `background: ${bg};`,
+      `backdrop-filter: ${filter};`,
+      `-webkit-backdrop-filter: ${filter};`,
+      `border-radius: ${rad}px;`,
+      `border: ${border};`,
+    ].join('\n');
+
+    codeBox.textContent = lastCss;
+  }
+
+  [blurInp, alphaInp, satInp, radiusInp, colorInp].forEach((el) => {
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+
+  copyBtn.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(cssOut.value);
-      copyBtn.textContent = 'Copied!';
-      setTimeout(() => { copyBtn.textContent = 'Copy Glassmorphism CSS'; }, 1500);
+      await navigator.clipboard.writeText(lastCss);
+      statusMsg.textContent = 'Copied to clipboard!';
+      setTimeout(() => { statusMsg.textContent = ''; }, 2000);
     } catch {
-      copyBtn.textContent = 'Copy Failed';
+      statusMsg.textContent = 'Copy failed — please copy manually.';
     }
-  };
+  });
 
   update();
 }
