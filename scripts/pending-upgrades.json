@@ -119,10 +119,24 @@
         "Multi-item cart calculation: ability to add multiple line items with different tax exemptions to calculate a single cumulative total."
       ],
       "discoveredAt": "2026-12-20T06:15:42.658Z"
+    },
+    {
+      "slug": "credit-card-payoff-calculator",
+      "name": "US Credit Card Payoff Calculator",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Balance Transfer Savings Analysis: Compare current high-APR cards against 0% APR introductory balance transfer offers including transfer fees and promo periods.",
+        "Minimum Payment Warning Alert: Highlights negative amortization risks when minimum payments only cover accruing interest and principal barely moves.",
+        "Dynamic Multi-Card Input Table: Add, remove, and edit multiple credit cards simultaneously with individual APR, balance, and minimum payment controls.",
+        "Visual Payoff Amortization Chart: Interactive timeline graphs showing the declining balance curve over months for both avalanche and snowball methods."
+      ],
+      "discoveredAt": "2026-12-20T12:19:06.459Z"
     }
   ],
   "checkedToday": {
     "bulk-webp-avif-converter": "2026-12-20",
-    "us-sales-tax-calculator": "2026-12-20"
+    "us-sales-tax-calculator": "2026-12-20",
+    "credit-card-payoff-calculator": "2026-12-20"
   }
 }
