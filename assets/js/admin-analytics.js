@@ -22,8 +22,26 @@ const SAMPLE = {
   ]
 };
 
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbz7O3p9Yn8DTLVhBGNjVYXobmgcY3nU1DTKHW2PnNJNtxg5U5agNWJ61SNQB0nWxdRI/exec';
+
 let currentRange = 'daily';
 let liveData = null;
+
+function normalizeLiveData(data) {
+  const out = { ...data };
+  out.keywords = (data.keywords || []).map(k => Array.isArray(k) ? k : [k.k, k.p ?? '-', k.i ?? '-', k.c ?? '-']);
+  out.countries = (data.countries || []).map(c => Array.isArray(c) ? c : [c.name, c.value]);
+  const rawPlatforms = data.platforms || [];
+  const colors = ['#6366f1', '#22c55e', '#f59e0b', '#38bdf8', '#ec4899', '#a855f7'];
+  const total = rawPlatforms.reduce((s, p) => s + (Number(Array.isArray(p) ? p[1] : p.value) || 0), 0) || 1;
+  out.platforms = rawPlatforms.map((p, i) => {
+    if (Array.isArray(p)) return p;
+    const val = Number(p.value) || 0;
+    return { name: p.name || 'Unknown', pct: Math.round((val / total) * 100), color: colors[i % colors.length] };
+  });
+  out.tools = data.tools || (data.topPages || []).map(p => Array.isArray(p) ? p : [p.path || '/', p.views ?? p.users ?? 0, p.time || '-']);
+  return out;
+}
 
 function drawTrend(values, labels) {
   const c = document.getElementById('trendCanvas');
@@ -84,7 +102,7 @@ function render() {
   document.getElementById('kImpr').textContent = d.impr ?? '-';
   document.getElementById('kTime').textContent = d.time ?? '-';
   const note = document.getElementById('rangeNote');
-  if (note) note.textContent = currentRange === 'daily' ? 'Last 7 days' : currentRange === 'monthly' ? 'Last 28 days' : 'Last 12 months';
+  if (note) note.textContent = currentRange === 'daily' ? 'Last 7 days' : currentRange === 'monthly' ? 'Last 30 days' : 'Last 12 months';
   drawTrend(d.trend || [], d.labels || []);
 
   const pw = document.getElementById('platformsWrap');
@@ -137,9 +155,11 @@ function unlock() {
     sessionStorage.setItem('tm_admin_ok', '1');
     document.getElementById('lockScreen').style.display = 'none';
     document.getElementById('app').style.display = 'grid';
-    const NEW_URL = 'https://script.google.com/macros/s/AKfycby1qbuA45CKgsX_gVWQ9mQpj8aJPmF48u3_bq-JKxm0bZcvWQaUOrpjNzNR8jsXScm6/exec';
-    let savedUrl = localStorage.getItem('tm_gas_url') || NEW_URL;
-    if (savedUrl.includes('AKfycbzRJRkT6wj')) { savedUrl = NEW_URL; localStorage.setItem('tm_gas_url', NEW_URL); }
+    let savedUrl = localStorage.getItem('tm_gas_url') || GAS_URL;
+    if (!savedUrl.includes('AKfycbz7O3p9Yn8DTLVhBGNjVYXobmgcY3nU1DTKHW2PnNJNtxg5U5agNWJ61SNQB0nWxdRI')) {
+      savedUrl = GAS_URL;
+      localStorage.setItem('tm_gas_url', GAS_URL);
+    }
     document.getElementById('gasUrl').value = savedUrl;
     render();
     document.getElementById('fetchLiveBtn').click();
@@ -176,7 +196,7 @@ document.getElementById('fetchLiveBtn').addEventListener('click', async () => {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     if (data && data.error) throw new Error(data.error);
-    liveData = { ...data, fetchedAt: new Date().toISOString() };
+    liveData = { ...normalizeLiveData(data), fetchedAt: new Date().toISOString() };
     const gscNote = data && data.gscError ? ' (GSC keywords/impressions unavailable: ' + String(data.gscError).slice(0,120) + ')' : '';
     status.textContent = 'Live data loaded successfully.' + gscNote;
     status.style.color = data && data.gscError ? '#f59e0b' : 'var(--green)';
@@ -190,9 +210,11 @@ document.getElementById('fetchLiveBtn').addEventListener('click', async () => {
 if (sessionStorage.getItem('tm_admin_ok') === '1') {
   document.getElementById('lockScreen').style.display = 'none';
   document.getElementById('app').style.display = 'grid';
-  const NEW_URL = 'https://script.google.com/macros/s/AKfycby1qbuA45CKgsX_gVWQ9mQpj8aJPmF48u3_bq-JKxm0bZcvWQaUOrpjNzNR8jsXScm6/exec';
-  let savedUrl = localStorage.getItem('tm_gas_url') || NEW_URL;
-  if (savedUrl.includes('AKfycbzRJRkT6wj')) { savedUrl = NEW_URL; localStorage.setItem('tm_gas_url', NEW_URL); }
+  let savedUrl = localStorage.getItem('tm_gas_url') || GAS_URL;
+  if (!savedUrl.includes('AKfycbz7O3p9Yn8DTLVhBGNjVYXobmgcY3nU1DTKHW2PnNJNtxg5U5agNWJ61SNQB0nWxdRI')) {
+    savedUrl = GAS_URL;
+    localStorage.setItem('tm_gas_url', GAS_URL);
+  }
   document.getElementById('gasUrl').value = savedUrl;
   render();
   document.getElementById('fetchLiveBtn').click();
