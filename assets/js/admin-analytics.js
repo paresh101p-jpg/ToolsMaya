@@ -177,8 +177,9 @@ document.getElementById('fetchLiveBtn').addEventListener('click', async () => {
     const data = await res.json();
     if (data && data.error) throw new Error(data.error);
     liveData = { ...data, fetchedAt: new Date().toISOString() };
-    status.textContent = 'Live data loaded successfully.';
-    status.style.color = 'var(--green)';
+    const gscNote = data && data.gscError ? ' (GSC keywords/impressions unavailable: ' + String(data.gscError).slice(0,120) + ')' : '';
+    status.textContent = 'Live data loaded successfully.' + gscNote;
+    status.style.color = data && data.gscError ? '#f59e0b' : 'var(--green)';
     render();
   } catch (err) {
     status.textContent = 'Live data fetch nahi ho paya: ' + err.message + '. (Apps Script URL / access check karein)';
