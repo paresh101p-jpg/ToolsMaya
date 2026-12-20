@@ -11498,6 +11498,25 @@ export const TOOL_CONTENT = {
       { q: 'Does it store my body measurements?', a: 'No. All calculations happen locally in your browser.' }
     ]
   },
+  'social-safe-zone-guide': {
+    tagline: 'Preview Instagram Reels, TikTok, and YouTube Shorts UI safe zones on your 9:16 frame locally.',
+    intro: 'Nothing ruins a vertical video faster than captions, titles, or faces getting covered by the TikTok like button, Reels caption bar, or YouTube Shorts UI. Our YouTube Shorts, Reels & TikTok Safe Zone Previewer lets you test your 9:16 frame against exact platform UI margins.\n\nEverything runs 100% locally in your browser—your unreleased video frames and thumbnails never leave your device.',
+    features: [
+      'Safe-zone overlays for Instagram Reels, TikTok, and YouTube Shorts (1080x1920)',
+      'Instant local image preview with zero server uploads',
+      'Displays exact pixel margins to avoid UI overlap'
+    ],
+    steps: [
+      'Select your target vertical video platform (Reels, TikTok, or YouTube Shorts).',
+      'Optionally upload a 9:16 screenshot or thumbnail from your device.',
+      'Check that your text and key subjects stay inside the green dashed Safe Zone.'
+    ],
+    faqs: [
+      { q: 'Is the Safe Zone Previewer free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it upload my image or video frame?', a: 'No. Your image is previewed locally in your browser using an object URL.' },
+      { q: 'What resolution are Reels, TikTok, and Shorts?', a: 'All three platforms use a standard 9:16 vertical resolution of 1080 x 1920 pixels.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

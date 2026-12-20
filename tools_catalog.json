@@ -9430,6 +9430,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 430,
+      "slug": "social-safe-zone-guide",
+      "name": "YouTube Shorts, Reels & TikTok Safe Zone Previewer",
+      "category": "Image & Media",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\"/><rect x=\"8\" y=\"5\" width=\"8\" height=\"12\" stroke-dasharray=\"2 2\"/></svg>",
+      "description": "Preview Instagram Reels, TikTok, and YouTube Shorts UI safe zones on your 9:16 video frame or thumbnail locally in your browser.",
+      "features": [
+        "Overlays safe-zone guides for Instagram Reels, TikTok, and YouTube Shorts",
+        "Upload any 9:16 frame or thumbnail locally — zero server upload",
+        "Shows exact pixel margins to avoid UI buttons, captions, and icons"
+      ],
+      "searchVolume": 14500,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

@@ -438,6 +438,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Print DPI, Megapixels & Poster Size Calculator](https://toolsmaya.com/?tool=print-dpi-size-calculator): Convert image pixel dimensions and target print DPI (300/150/72) into maximum print size in inches and centimeters, megapixels, and aspect ratio.
 - [Reading Time & Speaking Time Calculator](https://toolsmaya.com/?tool=reading-speaking-time-calculator): Calculate exact silent reading time and spoken presentation or YouTube script duration from any text with custom WPM speeds.
 - [Body Fat Percentage (US Navy Method) & Lean Mass Calculator](https://toolsmaya.com/?tool=navy-body-fat-calculator): Estimate body fat percentage, fat mass, lean body mass, and fitness category using the official US Navy circumference formula.
+- [YouTube Shorts, Reels & TikTok Safe Zone Previewer](https://toolsmaya.com/?tool=social-safe-zone-guide): Preview Instagram Reels, TikTok, and YouTube Shorts UI safe zones on your 9:16 video frame or thumbnail locally in your browser.
 
 ## Guides
 
@@ -479,6 +480,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Video Bitrate & SD Card Storage Calculator Guide | Tools](https://toolsmaya.com/blog/video-bitrate-storage-calculator): Guide: Calculate video file size in GB/MB and maximum SD card recording time from video bitrate (Mbps), audio bitrate, and duration. Free, private.
 - [YouTube & Reels Title, Hook & CTR Analyzer Guide | Tools](https://toolsmaya.com/blog/youtube-ctr-title-hook-analyzer): Guide: Score YouTube and Reels titles for CTR, check 45-char mobile and 60-char desktop truncation, and preview your 16:9 thumbnail. Free, private.
 - [YouTube & TikTok Sponsorship Rate Card Calculator Guide](https://toolsmaya.com/blog/creator-sponsorship-rate-calculator): Guide: Calculate fair YouTube, TikTok, and Instagram sponsorship rates based on average views, engagement rate, niche CPM, and usage rights.
+- [YouTube Shorts, Reels & TikTok Safe Zone Previewer Guide](https://toolsmaya.com/blog/social-safe-zone-guide): Guide: Preview Instagram Reels, TikTok, and YouTube Shorts UI safe zones on your 9:16 video frame or thumbnail locally in your browser. Free, private.
 - [Audio Vocal Remover & Karaoke Maker Guide | Tools Maya](https://toolsmaya.com/blog/audio-vocal-remover-karaoke-maker): Guide: Remove or reduce center-panned vocals from any stereo audio file to make karaoke/instrumental tracks, or isolate the vocal-center. Works entirely.
 - [Baby Feeding, Diaper & Sleep Schedule Tracker Guide | Tools](https://toolsmaya.com/blog/baby-feeding-sleep-tracker): Guide: Track baby bottle/breast feeds (ml/oz), diapers, and naps with age-based wake windows, daily goal progress, and pediatrician CSV export.
 - [Bike Gear Ratio & Speed Calculator Guide | Tools Maya](https://toolsmaya.com/blog/bike-gear-calculator): Guide: Calculate bike gear ratio, gear inches, development, and speed at cadence, with multi-cog comparison and skid patch reference. Free, private.
