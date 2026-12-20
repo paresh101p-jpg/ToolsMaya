@@ -9449,6 +9449,26 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 431,
+      "slug": "cron-expression-builder",
+      "name": "Cron Expression Builder & Human-Readable Explainer",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>",
+      "description": "Build, validate, and decode 5-field Linux/Unix cron expressions into plain English schedules with instant presets.",
+      "features": [
+        "Quick presets for every 5 min, hourly, daily, weekdays, and monthly",
+        "Breaks down all 5 cron fields (minute, hour, day, month, weekday)",
+        "Validates syntax and explains schedules in plain English",
+        "1-click copy, 100% client-side"
+      ],
+      "searchVolume": 29000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

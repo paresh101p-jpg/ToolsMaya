@@ -11517,6 +11517,26 @@ export const TOOL_CONTENT = {
       { q: 'What resolution are Reels, TikTok, and Shorts?', a: 'All three platforms use a standard 9:16 vertical resolution of 1080 x 1920 pixels.' }
     ]
   },
+  'cron-expression-builder': {
+    tagline: 'Build, validate, and decode 5-field cron expressions into plain English schedules.',
+    intro: 'Cron syntax is powerful for scheduling automated jobs, backups, and GitHub Actions, but a single misplaced asterisk can run a script at the wrong time. Our Cron Expression Builder & Explainer validates 5-field cron expressions and breaks down each field into plain English.\n\nBuilt for developers, DevOps engineers, and sysadmins, it runs 100% locally in your browser with zero sign-up or ads.',
+    features: [
+      'Quick presets for common schedules (every 5 minutes, hourly, daily, weekdays)',
+      'Field-by-field breakdown for minute, hour, day, month, and weekday',
+      'Instant validation and plain-English schedule explanation',
+      'One-click cron expression copy'
+    ],
+    steps: [
+      'Select a quick cron preset or type your own 5-field cron expression.',
+      'Check the field-by-field breakdown and plain-English schedule.',
+      'Click Copy Cron Expression to paste into crontab or GitHub Actions.'
+    ],
+    faqs: [
+      { q: 'Is the Cron Expression Builder free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'What are the 5 fields in a standard cron expression?', a: 'Minute (0-59), Hour (0-23), Day of Month (1-31), Month (1-12), and Day of Week (0-6).' },
+      { q: 'Does it send my cron schedules to a server?', a: 'No. Everything runs locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

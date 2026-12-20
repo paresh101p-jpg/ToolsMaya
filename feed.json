@@ -213,6 +213,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/cron-expression-builder",
+      "url": "https://toolsmaya.com/blog/cron-expression-builder",
+      "title": "Cron Expression Builder & Human-Readable Explainer Guide",
+      "summary": "Guide: Build, validate, and decode 5-field Linux/Unix cron expressions into plain English schedules with instant presets. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-cron-expression-builder.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/cron-expression-builder-explainer",
       "url": "https://toolsmaya.com/blog/cron-expression-builder-explainer",
       "title": "Cron Expression Builder & Next 5 Runs Explainer Guide",

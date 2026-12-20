@@ -439,6 +439,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Reading Time & Speaking Time Calculator](https://toolsmaya.com/?tool=reading-speaking-time-calculator): Calculate exact silent reading time and spoken presentation or YouTube script duration from any text with custom WPM speeds.
 - [Body Fat Percentage (US Navy Method) & Lean Mass Calculator](https://toolsmaya.com/?tool=navy-body-fat-calculator): Estimate body fat percentage, fat mass, lean body mass, and fitness category using the official US Navy circumference formula.
 - [YouTube Shorts, Reels & TikTok Safe Zone Previewer](https://toolsmaya.com/?tool=social-safe-zone-guide): Preview Instagram Reels, TikTok, and YouTube Shorts UI safe zones on your 9:16 video frame or thumbnail locally in your browser.
+- [Cron Expression Builder & Human-Readable Explainer](https://toolsmaya.com/?tool=cron-expression-builder): Build, validate, and decode 5-field Linux/Unix cron expressions into plain English schedules with instant presets.
 
 ## Guides
 
@@ -453,6 +454,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Camera Depth of Field (DoF) & Hyperfocal Calculator Guide](https://toolsmaya.com/blog/camera-dof-hyperfocal-calculator): Guide: Calculate near focus, far focus, total depth of field, and hyperfocal distance for Full Frame, APS-C, Micro 4/3, and 1-inch sensors. Free, private.
 - [Coffee Brew Ratio, TDS & Extraction Yield Calculator Guide](https://toolsmaya.com/blog/coffee-brew-ratio-calculator): Guide: Calculate exact coffee-to-water brew ratios, bloom water, beverage weight, and extraction yield % for V60, French Press, AeroPress, and Espresso.
 - [Cookie Consent Banner Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/cookie-consent-banner-generator): Guide: Generate a lightweight, GDPR and CCPA-ready cookie consent banner with Accept/Reject buttons and zero monthly fees. Free, private and instant.
+- [Cron Expression Builder & Human-Readable Explainer Guide](https://toolsmaya.com/blog/cron-expression-builder): Guide: Build, validate, and decode 5-field Linux/Unix cron expressions into plain English schedules with instant presets. Free, private and instant.
 - [Cron Expression Builder & Next 5 Runs Explainer Guide](https://toolsmaya.com/blog/cron-expression-builder-explainer): Guide: Build, validate, and translate 5-field cron expressions into plain English with the next 5 exact local run timestamps. Free, private and instant.
 - [CSS Glassmorphism & Backdrop-Filter Generator Guide | Tools](https://toolsmaya.com/blog/css-glassmorphism-generator): Guide: Design frosted-glass UI cards with live blur, opacity, saturation, and border controls and copy cross-browser backdrop-filter CSS. Free, private.
 - [Deep Work Timer & Daily Time Blocker Guide | Tools Maya](https://toolsmaya.com/blog/deep-work-time-blocker): Guide: Run 50/10 deep work focus sprints with live percentage progress and plan your daily time-blocked schedule in one private browser tab.

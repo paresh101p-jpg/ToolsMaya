@@ -136,6 +136,17 @@
     <media:thumbnail url="https://toolsmaya.com/assets/og/tool-cookie-consent-banner-generator.png" width="1200" height="630" />
   </item>
   <item>
+    <title>Cron Expression Builder &amp; Human-Readable Explainer Guide</title>
+    <link>https://toolsmaya.com/blog/cron-expression-builder</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/cron-expression-builder</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>Developer &amp; Security</category>
+    <description>Guide: Build, validate, and decode 5-field Linux/Unix cron expressions into plain English schedules with instant presets. Free, private and instant.</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-cron-expression-builder.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-cron-expression-builder.png" width="1200" height="630" />
+  </item>
+  <item>
     <title>Cron Expression Builder &amp; Next 5 Runs Explainer Guide</title>
     <link>https://toolsmaya.com/blog/cron-expression-builder-explainer</link>
     <guid isPermaLink="true">https://toolsmaya.com/blog/cron-expression-builder-explainer</guid>
