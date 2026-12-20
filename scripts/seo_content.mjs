@@ -12199,6 +12199,24 @@ export const TOOL_CONTENT = {
       { q: 'Does it upload my JSON?', a: 'No. Everything runs locally in your browser.' }
     ]
   },
+  'compound-interest-sip-calculator': {
+    tagline: 'Calculate future wealth, total invested amount, and compound interest from monthly SIPs.',
+    intro: 'Consistent monthly investing compounds dramatically over 10 to 30 years. Our Compound Interest & Monthly SIP Calculator combines your initial lump sum, monthly contribution, expected annual return, and time horizon across 12 global currencies.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Supports 12 global currencies including USD, EUR, GBP, INR, CAD, and AUD',
+      'Combines initial investment and monthly SIP contributions',
+      '100% client-side privacy'
+    ],
+    steps: [
+      'Select your currency.',
+      'Enter your initial investment and monthly contribution.',
+      'Set expected annual return % and investment years.'
+    ],
+    faqs: [
+      { q: 'Is the Compound Interest & SIP Calculator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'How is monthly compounding calculated?', a: 'It compounds your initial principal and each monthly contribution at (Annual Rate / 12) per month.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

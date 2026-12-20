@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 134,
-  "lastCategory": "JSON & APIs",
-  "totalRuns": 217,
-  "nextIndex": 135,
+  "lastIndex": 135,
+  "lastCategory": "Investing & Wealth",
+  "totalRuns": 218,
+  "nextIndex": 136,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
