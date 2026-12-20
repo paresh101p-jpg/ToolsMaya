@@ -8786,6 +8786,27 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 399,
+      "slug": "remote-salary-ppp-converter",
+      "name": "Remote Salary & Purchasing Power Parity (PPP) Converter",
+      "category": "US Finance & Tax",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"/><path d=\"M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z\"/></svg>",
+      "description": "Compare remote job offers and salaries across 15 countries using Purchasing Power Parity (PPP) and local currency conversion.",
+      "features": [
+        "15 global remote-hiring countries",
+        "PPP-equivalent annual & monthly salary",
+        "Nominal FX conversion comparison",
+        "Cost-of-living ratio indicator",
+        "One-click offer summary copy"
+      ],
+      "searchVolume": 26000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

@@ -10665,6 +10665,34 @@ export const TOOL_CONTENT = {
       { q: 'Can I use this for non-USD SaaS pricing?', a: 'Yes, 12 major currencies are supported.' }
     ]
   },
+  'remote-salary-ppp-converter': {
+    tagline: 'Compare remote job offers across 15 countries using real Purchasing Power Parity (PPP) instead of raw exchange rates.',
+    intro: [
+      'A $100,000 salary in San Francisco does not buy the same lifestyle as $100,000 converted to INR, BRL, or EUR. Raw currency converters miss the biggest factor in remote compensation: local cost of living.',
+      'Pick your source country, target country, and annual salary. You immediately see the PPP-equivalent annual and monthly pay alongside the nominal exchange rate across 15 major remote-hiring markets.'
+    ],
+    features: [
+      'Covers 15 countries including US, India, UK, Germany, UAE, Singapore, Japan, and Brazil',
+      'Shows both PPP-equivalent salary and nominal FX conversion',
+      'Displays monthly take-home equivalent and cost-of-living ratio',
+      '100% client-side with zero salary data uploaded',
+      'One-click copyable comparison for offer negotiations'
+    ],
+    steps: [
+      'Select the Source Country where the salary is benchmarked.',
+      'Select the Target Country where you live or plan to relocate.',
+      'Enter the annual salary in the source currency.',
+      'Compare the PPP-Equivalent Salary against Nominal FX Conversion.',
+      'Click Copy PPP Comparison to use the numbers in your negotiation.'
+    ],
+    faqs: [
+      { q: 'What is Purchasing Power Parity (PPP) in remote salaries?', a: 'PPP adjusts currency conversion for local price levels so you can compare what a salary actually buys in two different countries.' },
+      { q: 'Why is PPP different from the Google exchange rate?', a: 'Exchange rates only reflect currency trading, whereas PPP reflects local housing, food, and service costs.' },
+      { q: 'Does this tool save my salary or offer details?', a: 'No. Everything runs locally in your browser.' },
+      { q: 'Which countries are included?', a: '15 major markets: US, India, UK, Germany, Canada, Australia, UAE, Singapore, Japan, Brazil, Indonesia, Turkey, Vietnam, France, and Switzerland.' },
+      { q: 'Can HR teams use this for global compensation bands?', a: 'Yes, it gives a fast baseline for location-adjusted remote pay.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

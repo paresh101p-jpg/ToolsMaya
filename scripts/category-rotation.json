@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 59,
-  "lastCategory": "SaaS & Subscription Metrics",
-  "totalRuns": 142,
-  "nextIndex": 60,
+  "lastIndex": 60,
+  "lastCategory": "HR & Remote Work",
+  "totalRuns": 143,
+  "nextIndex": 61,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
