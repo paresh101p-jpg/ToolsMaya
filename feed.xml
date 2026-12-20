@@ -422,6 +422,17 @@
     <media:thumbnail url="https://toolsmaya.com/assets/og/tool-json-diff-comparator.png" width="1200" height="630" />
   </item>
   <item>
+    <title>JSON Formatter, Minifier &amp; Syntax Validator Guide | Tools</title>
+    <link>https://toolsmaya.com/blog/json-pretty-minify-validator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/json-pretty-minify-validator</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>Developer &amp; Security</category>
+    <description>Guide: Format (pretty-print), minify, and validate JSON syntax with instant error line reporting locally in your browser. Free, private and instant.</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-json-pretty-minify-validator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-json-pretty-minify-validator.png" width="1200" height="630" />
+  </item>
+  <item>
     <title>JSON to CSV &amp; CSV to JSON Converter Guide | Tools Maya</title>
     <link>https://toolsmaya.com/blog/json-csv-two-way-converter</link>
     <guid isPermaLink="true">https://toolsmaya.com/blog/json-csv-two-way-converter</guid>

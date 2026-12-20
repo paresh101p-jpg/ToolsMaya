@@ -476,6 +476,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Aspect Ratio & Resolution Scaler](https://toolsmaya.com/?tool=aspect-ratio-resolution-scaler): Calculate simplified aspect ratios (16:9, 4:3, 9:16) and scale image or video dimensions proportionally without distortion.
 - [CSS PX to REM, EM, VW & PT Converter](https://toolsmaya.com/?tool=css-px-rem-vw-converter): Convert CSS pixels (px) into REM, EM, VW, and PT units with customizable root font size and viewport width.
 - [Binary, Decimal, Octal & Hex Number Base Converter](https://toolsmaya.com/?tool=number-base-binary-hex-converter): Convert numbers between Binary (Base 2), Octal (Base 8), Decimal (Base 10), and Hexadecimal (Base 16) instantly in your browser.
+- [JSON Formatter, Minifier & Syntax Validator](https://toolsmaya.com/?tool=json-pretty-minify-validator): Format (pretty-print), minify, and validate JSON syntax with instant error line reporting locally in your browser.
 
 ## Guides
 
@@ -516,6 +517,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [IPv4 Subnet Mask & CIDR Calculator Guide | Tools Maya](https://toolsmaya.com/blog/ipv4-subnet-cidr-calculator): Guide: Calculate IPv4 network address, broadcast address, subnet mask, and usable host count from any IP and CIDR prefix (/0 to /32). Free, private.
 - [Jet Lag Recovery Planner: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/jet-lag-recovery-planner): Guide: Calculate your time shift and get a day-by-day sleep and light-exposure jet lag plan using browser timezone data. Private and free. Free, private.
 - [JSON Diff & Key Comparator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/json-diff-comparator): Guide: Compare two JSON objects side-by-side and highlight added, removed, and changed keys recursively in your browser. Free, private and instant.
+- [JSON Formatter, Minifier & Syntax Validator Guide | Tools](https://toolsmaya.com/blog/json-pretty-minify-validator): Guide: Format (pretty-print), minify, and validate JSON syntax with instant error line reporting locally in your browser. Free, private and instant.
 - [JSON to CSV & CSV to JSON Converter Guide | Tools Maya](https://toolsmaya.com/blog/json-csv-two-way-converter): Guide: Convert JSON arrays to CSV spreadsheets or CSV rows back to JSON arrays instantly and privately in your browser. Free, private and instant.
 - [JSON to CSV & Excel Table Converter Guide | Tools Maya](https://toolsmaya.com/blog/json-to-csv-table-converter): Guide: Flatten nested JSON arrays and objects into a live table preview and export Excel-ready UTF-8 CSV or TSV files 100% locally. Free, private and instant.
 - [JSON to TypeScript Interface & Zod Schema Generator Guide](https://toolsmaya.com/blog/json-to-ts-zod-generator): Guide: Convert any JSON payload into clean TypeScript interfaces or Zod validation schemas instantly in your browser. Free, private and instant.

@@ -12181,6 +12181,24 @@ export const TOOL_CONTENT = {
       { q: 'What is 255 in Binary and Hex?', a: 'Decimal 255 equals Binary 11111111 and Hexadecimal FF.' }
     ]
   },
+  'json-pretty-minify-validator': {
+    tagline: 'Format, minify, and validate JSON syntax with instant error reporting locally.',
+    intro: 'Debugging minified API responses or broken config files is effortless with a fast, ad-free JSON formatter. Our JSON Formatter, Minifier & Syntax Validator pretty-prints, minifies, and validates JSON right in your browser.\n\nEverything runs 100% locally so your private API data never leaves your device.',
+    features: [
+      'Pretty-print JSON with 2-space indentation',
+      'One-click JSON minification',
+      'Instant syntax validation with error messages'
+    ],
+    steps: [
+      'Paste your raw JSON into the input box.',
+      'Click Format (2-Space) or Minify JSON.',
+      'Copy the validated output.'
+    ],
+    faqs: [
+      { q: 'Is the JSON Formatter & Validator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it upload my JSON?', a: 'No. Everything runs locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

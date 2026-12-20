@@ -681,6 +681,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/json-pretty-minify-validator",
+      "url": "https://toolsmaya.com/blog/json-pretty-minify-validator",
+      "title": "JSON Formatter, Minifier & Syntax Validator Guide | Tools",
+      "summary": "Guide: Format (pretty-print), minify, and validate JSON syntax with instant error line reporting locally in your browser. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-json-pretty-minify-validator.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/json-csv-two-way-converter",
       "url": "https://toolsmaya.com/blog/json-csv-two-way-converter",
       "title": "JSON to CSV & CSV to JSON Converter Guide | Tools Maya",
