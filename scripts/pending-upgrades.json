@@ -146,12 +146,27 @@
         "Export & Share: download your age report or milestone countdown as an image or ICS calendar file"
       ],
       "discoveredAt": "2026-12-20T17:43:26.681Z"
+    },
+    {
+      "slug": "tip-calculator",
+      "name": "US Tip Calculator & Bill Splitter",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Tax Rate Adjustment: Input local sales tax percentage to automatically separate pre-tax and post-tax calculations.",
+        "Itemized Bill Splitter: Assign specific menu items to individual diners before calculating tax and tip per person.",
+        "Currency & Region Adaptation: Support for different currency symbols ($, €, £) and international tipping conventions.",
+        "Export Options: Download the bill breakdown as a text file or shareable image.",
+        "Dark Mode Toggle: Switch between light and dark themes for comfortable viewing in dim restaurant settings."
+      ],
+      "discoveredAt": "2026-12-20T21:31:42.019Z"
     }
   ],
   "checkedToday": {
     "bulk-webp-avif-converter": "2026-12-20",
     "us-sales-tax-calculator": "2026-12-20",
     "credit-card-payoff-calculator": "2026-12-20",
-    "age-calculator": "2026-12-20"
+    "age-calculator": "2026-12-20",
+    "tip-calculator": "2026-12-20"
   }
 }
