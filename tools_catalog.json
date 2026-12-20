@@ -9661,6 +9661,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 442,
+      "slug": "csp-header-generator",
+      "name": "CSP Header & Content Security Policy Generator",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/></svg>",
+      "description": "Build and customize Content-Security-Policy (CSP) HTTP headers for Nginx, Apache, Cloudflare, and Firebase Hosting.",
+      "features": [
+        "Interactive inputs for default-src, script-src, style-src, img-src, connect-src, and frame-ancestors",
+        "Generates clean Content-Security-Policy header string",
+        "1-click copy, 100% client-side"
+      ],
+      "searchVolume": 17500,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

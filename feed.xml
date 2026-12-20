@@ -169,6 +169,17 @@
     <media:thumbnail url="https://toolsmaya.com/assets/og/tool-cron-expression-builder-explainer.png" width="1200" height="630" />
   </item>
   <item>
+    <title>CSP Header &amp; Content Security Policy Generator Guide</title>
+    <link>https://toolsmaya.com/blog/csp-header-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/csp-header-generator</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>Developer &amp; Security</category>
+    <description>Guide: Build and customize Content-Security-Policy (CSP) HTTP headers for Nginx, Apache, Cloudflare, and Firebase Hosting. Free, private and instant.</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-csp-header-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-csp-header-generator.png" width="1200" height="630" />
+  </item>
+  <item>
     <title>CSS Clamp() Fluid Typography &amp; Spacing Generator Guide</title>
     <link>https://toolsmaya.com/blog/css-clamp-fluid-generator</link>
     <guid isPermaLink="true">https://toolsmaya.com/blog/css-clamp-fluid-generator</guid>

@@ -267,6 +267,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/csp-header-generator",
+      "url": "https://toolsmaya.com/blog/csp-header-generator",
+      "title": "CSP Header & Content Security Policy Generator Guide",
+      "summary": "Guide: Build and customize Content-Security-Policy (CSP) HTTP headers for Nginx, Apache, Cloudflare, and Firebase Hosting. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-csp-header-generator.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/css-clamp-fluid-generator",
       "url": "https://toolsmaya.com/blog/css-clamp-fluid-generator",
       "title": "CSS Clamp() Fluid Typography & Spacing Generator Guide",

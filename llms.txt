@@ -450,6 +450,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Base64 Image & Data URI Encoder](https://toolsmaya.com/?tool=base64-image-data-uri-tool): Convert PNG, JPG, WebP, SVG, or GIF images into Base64 Data URIs and CSS background-image snippets locally in your browser.
 - [Pomodoro Focus Timer & Session Tracker](https://toolsmaya.com/?tool=pomodoro-focus-timer): Stay productive with a distraction-free 25/5/15 Pomodoro focus timer and session counter running 100% locally in your browser.
 - [SVG Wave & Section Divider Generator](https://toolsmaya.com/?tool=svg-wave-blob-generator): Generate clean, responsive SVG wave section dividers for landing pages with custom colors, wave peaks, and heights.
+- [CSP Header & Content Security Policy Generator](https://toolsmaya.com/?tool=csp-header-generator): Build and customize Content-Security-Policy (CSP) HTTP headers for Nginx, Apache, Cloudflare, and Firebase Hosting.
 
 ## Guides
 
@@ -467,6 +468,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Cookie Consent Banner Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/cookie-consent-banner-generator): Guide: Generate a lightweight, GDPR and CCPA-ready cookie consent banner with Accept/Reject buttons and zero monthly fees. Free, private and instant.
 - [Cron Expression Builder & Human-Readable Explainer Guide](https://toolsmaya.com/blog/cron-expression-builder): Guide: Build, validate, and decode 5-field Linux/Unix cron expressions into plain English schedules with instant presets. Free, private and instant.
 - [Cron Expression Builder & Next 5 Runs Explainer Guide](https://toolsmaya.com/blog/cron-expression-builder-explainer): Guide: Build, validate, and translate 5-field cron expressions into plain English with the next 5 exact local run timestamps. Free, private and instant.
+- [CSP Header & Content Security Policy Generator Guide](https://toolsmaya.com/blog/csp-header-generator): Guide: Build and customize Content-Security-Policy (CSP) HTTP headers for Nginx, Apache, Cloudflare, and Firebase Hosting. Free, private and instant.
 - [CSS Clamp() Fluid Typography & Spacing Generator Guide](https://toolsmaya.com/blog/css-clamp-fluid-generator): Guide: Generate responsive CSS clamp() values for fluid typography and spacing between mobile and desktop viewports with live preview. Free, private.
 - [CSS Glassmorphism & Backdrop-Filter Generator Guide | Tools](https://toolsmaya.com/blog/css-glassmorphism-generator): Guide: Design frosted-glass UI cards with live blur, opacity, saturation, and border controls and copy cross-browser backdrop-filter CSS. Free, private.
 - [Deep Work Timer & Daily Time Blocker Guide | Tools Maya](https://toolsmaya.com/blog/deep-work-time-blocker): Guide: Run 50/10 deep work focus sprints with live percentage progress and plan your daily time-blocked schedule in one private browser tab.

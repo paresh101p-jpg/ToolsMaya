@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 105,
-  "lastCategory": "SVG & Web Design",
-  "totalRuns": 188,
-  "nextIndex": 106,
+  "lastIndex": 106,
+  "lastCategory": "Web Security",
+  "totalRuns": 189,
+  "nextIndex": 107,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {

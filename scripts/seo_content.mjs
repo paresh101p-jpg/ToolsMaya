@@ -11723,6 +11723,24 @@ export const TOOL_CONTENT = {
       { q: 'Are the generated SVGs responsive?', a: 'Yes, they use viewBox="0 0 1440 320" so they scale cleanly on any screen width.' }
     ]
   },
+  'csp-header-generator': {
+    tagline: 'Build and customize Content-Security-Policy (CSP) HTTP headers to protect your website from XSS.',
+    intro: 'A strong Content-Security-Policy (CSP) header is one of the best defenses against Cross-Site Scripting (XSS) and clickjacking. Our CSP Header Generator lets you configure default-src, script-src, style-src, img-src, connect-src, and frame-ancestors directives and outputs a ready-to-paste HTTP header.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Covers core CSP directives including script-src, style-src, img-src, and frame-ancestors',
+      'Instant Content-Security-Policy header generation',
+      'One-click copy for Nginx, Apache, or Firebase Hosting'
+    ],
+    steps: [
+      'Edit the allowed sources for each CSP directive.',
+      'Review the generated Content-Security-Policy header string.',
+      'Click Copy CSP Header and add it to your web server config.'
+    ],
+    faqs: [
+      { q: 'Is the CSP Header Generator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'What does frame-ancestors none do?', a: 'It prevents your site from being embedded inside iframes on other domains, blocking clickjacking attacks.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
