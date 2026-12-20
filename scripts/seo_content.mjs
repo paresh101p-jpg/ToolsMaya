@@ -12147,6 +12147,24 @@ export const TOOL_CONTENT = {
       { q: 'What is the aspect ratio of 1920x1080?', a: '1920x1080 simplifies to 16:9, the standard widescreen HD/4K ratio.' }
     ]
   },
+  'css-px-rem-vw-converter': {
+    tagline: 'Convert CSS pixels (px) into REM, EM, VW, and PT units with custom root size.',
+    intro: 'Accessible, responsive CSS relies on relative units like rem and vw instead of hardcoded px values. Our CSS PX to REM, EM, VW & PT Converter translates any pixel value into REM, EM, VW, and print PT simultaneously.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Instant PX to REM, EM, VW, and PT conversion',
+      'Customizable root font size and viewport width',
+      '100% client-side'
+    ],
+    steps: [
+      'Enter your pixel (px) value.',
+      'Adjust Root Font Size (16px default) or Viewport Width if needed.',
+      'Copy the converted REM, EM, VW, or PT value.'
+    ],
+    faqs: [
+      { q: 'Is the CSS PX to REM Converter free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'What is 24px in REM?', a: 'With the standard 16px root font size, 24px equals 1.5rem.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

@@ -1,0 +1,79 @@
+export function mount(container) {
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'max-width:760px;margin:0 auto;display:grid;gap:16px;font-family:inherit;';
+
+  const cardStyle = 'background:var(--surface,#141824);border:1px solid var(--border,rgba(255,255,255,0.1));border-radius:14px;padding:18px;';
+  const labelStyle = 'display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;color:var(--text-muted,#9aa4b2);';
+  const inputStyle = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(255,255,255,0.14));background:var(--bg,#0d1117);color:var(--text,#f3f4f6);font-size:0.95rem;';
+
+  const inCard = document.createElement('div');
+  inCard.style.cssText = cardStyle + 'display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;';
+
+  function makeField(labelText, el) {
+    const box = document.createElement('div');
+    const lbl = document.createElement('label');
+    lbl.textContent = labelText;
+    lbl.style.cssText = labelStyle;
+    box.appendChild(lbl);
+    box.appendChild(el);
+    return box;
+  }
+
+  function makeNum(val) {
+    const inp = document.createElement('input');
+    inp.type = 'number';
+    inp.value = String(val);
+    inp.step = 'any';
+    inp.style.cssText = inputStyle;
+    return inp;
+  }
+
+  const pxInp = makeNum(24);
+  const rootInp = makeNum(16);
+  const vpWInp = makeNum(1440);
+
+  inCard.appendChild(makeField('Pixels (px)', pxInp));
+  inCard.appendChild(makeField('Root Font Size (px)', rootInp));
+  inCard.appendChild(makeField('Viewport Width (px)', vpWInp));
+
+  const outCard = document.createElement('div');
+  outCard.style.cssText = cardStyle + 'display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;';
+
+  function makeStat(title) {
+    const box = document.createElement('div');
+    box.style.cssText = 'padding:12px;border-radius:10px;background:var(--bg,#0d1117);border:1px solid var(--border,rgba(255,255,255,0.08));';
+    const t = document.createElement('div');
+    t.textContent = title;
+    t.style.cssText = 'font-size:0.78rem;color:var(--text-muted,#9aa4b2);margin-bottom:4px;';
+    const v = document.createElement('div');
+    v.style.cssText = 'font-size:1.2rem;font-weight:700;font-family:monospace;color:#86efac;';
+    box.appendChild(t);
+    box.appendChild(v);
+    return { box, valEl: v };
+  }
+
+  const remStat = makeStat('REM');
+  const emStat = makeStat('EM');
+  const vwStat = makeStat('VW');
+  const ptStat = makeStat('PT');
+
+  [remStat, emStat, vwStat, ptStat].forEach((s) => outCard.appendChild(s.box));
+
+  wrap.appendChild(inCard);
+  wrap.appendChild(outCard);
+  container.replaceChildren(wrap);
+
+  function update() {
+    const px = Number(pxInp.value) || 0;
+    const root = Math.max(1, Number(rootInp.value) || 16);
+    const vpW = Math.max(1, Number(vpWInp.value) || 1440);
+
+    remStat.valEl.textContent = `${(px / root).toFixed(4).replace(/\.?0+$/, '')}rem`;
+    emStat.valEl.textContent = `${(px / root).toFixed(4).replace(/\.?0+$/, '')}em`;
+    vwStat.valEl.textContent = `${((px / vpW) * 100).toFixed(3).replace(/\.?0+$/, '')}vw`;
+    ptStat.valEl.textContent = `${(px * 0.75).toFixed(2).replace(/\.?0+$/, '')}pt`;
+  }
+
+  [pxInp, rootInp, vpWInp].forEach((el) => el.addEventListener('input', update));
+  update();
+}

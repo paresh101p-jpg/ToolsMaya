@@ -474,6 +474,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [CSS Border-Radius & Organic Shape Generator](https://toolsmaya.com/?tool=css-border-radius-generator): Design custom CSS border-radius shapes and organic blobs with 4-corner percentage sliders and instant CSS copy.
 - [Random Number, Dice & Coin Flip Simulator](https://toolsmaya.com/?tool=random-number-dice-coin-tool): Generate cryptographically fair random numbers, roll D6 or D20 dice, and flip a virtual coin locally in your browser.
 - [Aspect Ratio & Resolution Scaler](https://toolsmaya.com/?tool=aspect-ratio-resolution-scaler): Calculate simplified aspect ratios (16:9, 4:3, 9:16) and scale image or video dimensions proportionally without distortion.
+- [CSS PX to REM, EM, VW & PT Converter](https://toolsmaya.com/?tool=css-px-rem-vw-converter): Convert CSS pixels (px) into REM, EM, VW, and PT units with customizable root font size and viewport width.
 
 ## Guides
 
@@ -499,6 +500,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [CSS Glassmorphism & Backdrop-Filter Generator Guide | Tools](https://toolsmaya.com/blog/css-glassmorphism-generator): Guide: Design frosted-glass UI cards with live blur, opacity, saturation, and border controls and copy cross-browser backdrop-filter CSS. Free, private.
 - [CSS Gradient Text Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/css-gradient-text-generator): Guide: Create eye-catching CSS gradient headlines with live angle, start/end color controls, and cross-browser background-clip CSS. Free, private and instant.
 - [CSS Grid Layout Code Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/css-grid-flexbox-generator): Guide: Visually configure CSS Grid columns, rows, and gaps with live preview and copyable responsive CSS code. Free, private and instant. No sign.
+- [CSS PX to REM, EM, VW & PT Converter Guide | Tools Maya](https://toolsmaya.com/blog/css-px-rem-vw-converter): Guide: Convert CSS pixels (px) into REM, EM, VW, and PT units with customizable root font size and viewport width. Free, private and instant.
 - [Deep Work Timer & Daily Time Blocker Guide | Tools Maya](https://toolsmaya.com/blog/deep-work-time-blocker): Guide: Run 50/10 deep work focus sprints with live percentage progress and plan your daily time-blocked schedule in one private browser tab.
 - [E-Commerce Profit Margin & Break-Even ROAS Calculator Guide](https://toolsmaya.com/blog/ecommerce-profit-roas-calculator): Guide: Calculate true e-commerce net profit per order, break-even ROAS, and monthly profit after COGS, shipping, gateway fees, refunds, and ad spend.
 - [Email Subject Line Tester & Spam-Trigger Checker Guide](https://toolsmaya.com/blog/email-subject-line-spam-checker): Guide: Score email subject lines for open rate, detect spam-trigger words, and preview mobile inbox truncation 100% locally. Free, private and instant.
