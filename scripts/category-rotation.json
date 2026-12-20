@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "lastIndex": 152,
-  "lastCategory": "US Tax & 1099",
-  "totalRuns": 235,
-  "nextIndex": 153,
+  "lastIndex": 1,
+  "lastCategory": "US Finance & Tax",
+  "totalRuns": 236,
+  "nextIndex": 2,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
       "index": 1,
-      "toolsAdded": 42,
-      "lastPicked": null,
-      "lastResult": "seeded-existing",
-      "lastSlug": null
+      "toolsAdded": 43,
+      "lastPicked": "2026-12-20",
+      "lastResult": "built",
+      "lastSlug": "us-w4-withholding-calculator"
     },
     "Privacy & PDF": {
       "index": 2,

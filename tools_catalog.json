@@ -10492,6 +10492,24 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 486,
+      "slug": "us-w4-withholding-calculator",
+      "name": "US W-4 Tax Withholding Calculator",
+      "category": "US Finance & Tax",
+      "description": "Estimate federal paycheck tax withholding, Form W-4 Step 3 dependent credits, Step 4 adjustments, marginal bracket, and net take-home pay locally in your browser.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"2\"/><line x1=\"8\" y1=\"6\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"10\" x2=\"16\" y2=\"10\"/><line x1=\"8\" y1=\"14\" x2=\"12\" y2=\"14\"/></svg>",
+      "features": [
+        "Supports Single, Married Filing Jointly, and Head of Household federal brackets",
+        "Form W-4 Step 3 dependent credits and Step 4(a)/4(b)/4(c) withholding adjustments",
+        "Calculates per-paycheck federal tax, FICA estimate, marginal bracket, and net take-home pay",
+        "YTD withholding check for projected refund or shortfall estimate",
+        "Global currency selector (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
+        "Instant copyable W-4 summary and CSV report download with live progress indicator"
+      ]
     }
   ]
 }
