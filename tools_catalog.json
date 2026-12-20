@@ -10624,6 +10624,22 @@
         "Automatic US letter grade conversion (A to F) and total weight tracker",
         "One-click Copy Result, 100% client-side with zero uploads"
       ]
+    },
+    {
+      "id": 494,
+      "slug": "exam-countdown-study-planner",
+      "name": "Exam Countdown & Study Hours Planner",
+      "category": "Study & Exam Prep",
+      "description": "Track upcoming exams with live days-left countdowns, auto-calculated daily study hours per subject, urgency color badges, and browser localStorage persistence.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/></svg>",
+      "features": [
+        "Add multiple exams with date, topics remaining, and estimated hours per topic",
+        "Live days-left countdown with green, amber, and red urgency badges",
+        "Auto-calculated daily study hours target across all upcoming exams",
+        "Saved automatically in browser localStorage with zero sign-up"
+      ]
     }
   ]
 }
