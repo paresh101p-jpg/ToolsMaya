@@ -6,74 +6,262 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="canonical" href="https://toolsmaya.com/stories/">
   <style>
-    body { font-family: system-ui, sans-serif; background: #090d1a; color: #f8fafc; margin: 0; padding: 24px; }
-    h1 { text-align: center; margin-bottom: 24px; }
-    .grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
-    .card { display: grid; gap: 6px; padding: 16px; border-radius: 14px; background: #141824; border: 1px solid rgba(255,255,255,0.1); color: #f8fafc; text-decoration: none; }
-    .card span { font-size: 0.8rem; color: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #070b14; color: #f8fafc; margin: 0; padding: 24px 16px; }
+    h1 { text-align: center; margin: 0 0 8px; font-size: 1.8rem; }
+    .sub { text-align: center; color: #94a3b8; margin: 0 0 24px; font-size: 0.95rem; }
+    .grid { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 16px; }
+    .card { position: relative; aspect-ratio: 9 / 14; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; color: #fff; border: 1px solid rgba(255,255,255,0.18); overflow: hidden; box-shadow: 0 12px 28px rgba(0,0,0,0.4); transition: transform 0.2s; }
+    .card:hover { transform: translateY(-4px); }
+    .ico { width: 44px; height: 44px; border-radius: 12px; background: rgba(15,23,42,0.55); display: flex; align-items: center; justify-content: center; }
+    .ico svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+    .meta { display: grid; gap: 8px; background: rgba(10,15,30,0.68); backdrop-filter: blur(8px); padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); }
+    .pill { display: inline-block; width: fit-content; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,0.16); color: #e2e8f0; }
+    .meta strong { font-size: 0.92rem; line-height: 1.3; }
   </style>
 </head>
 <body>
   <h1>Tools Maya Web Stories (480)</h1>
-  <div class="grid"><a class="card" href="/stories/strong-password-generator.html"><strong>Strong Password, Passphrase &amp; PIN Generator</strong><span>Developer &amp; Security</span></a>
-<a class="card" href="/stories/fraction-to-decimal.html"><strong>Fraction to Decimal &amp; Inch to MM Converter</strong><span>US Converters</span></a>
-<a class="card" href="/stories/us-passport-photo-maker.html"><strong>Passport &amp; Visa Photo Maker</strong><span>Image &amp; Media</span></a>
-<a class="card" href="/stories/local-pdf-redactor.html"><strong>Local PDF Redactor (Zero Upload)</strong><span>Privacy &amp; PDF</span></a>
-<a class="card" href="/stories/exif-metadata-remover.html"><strong>Image EXIF &amp; GPS Metadata Stripper</strong><span>Privacy &amp; PDF</span></a>
-<a class="card" href="/stories/us-freelance-invoice-generator.html"><strong>US 1099 Freelance Invoice PDF Maker</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/mortgage-hoa-simulator.html"><strong>Mortgage &amp; HOA Payment Simulator</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/roth-ira-401k-visualizer.html"><strong>401(k) &amp; Roth IRA Retirement Visualizer</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/hourly-to-salary-overtime.html"><strong>US Hourly to Salary &amp; Overtime Calculator</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/bulk-webp-avif-converter.html"><strong>Bulk Image Compressor &amp; WebP/AVIF Converter</strong><span>Image &amp; Media</span></a>
-<a class="card" href="/stories/qr-code-generator.html"><strong>QR Code Generator (Logo, No Expiry)</strong><span>Image &amp; Media</span></a>
-<a class="card" href="/stories/us-sales-tax-calculator.html"><strong>US Sales Tax Calculator</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/mortgage-calculator.html"><strong>Mortgage Calculator</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/car-insurance-calculator.html"><strong>Car Insurance Calculator</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/refinance-calculator.html"><strong>Refinance Calculator</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/personal-loan-calculator.html"><strong>Personal Loan Calculator</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/debt-consolidation-calculator.html"><strong>Debt Consolidation Calculator</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/credit-card-payoff-calculator.html"><strong>US Credit Card Payoff Calculator</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/age-calculator.html"><strong>Age Calculator &amp; Date Difference</strong><span>General Utilities</span></a>
-<a class="card" href="/stories/tip-calculator.html"><strong>US Tip Calculator &amp; Bill Splitter</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/us-federal-income-tax-calculator.html"><strong>US Federal Income Tax Calculator 2026-27</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/ev-charging-cost-calculator.html"><strong>EV Charging Cost Calculator</strong><span>General Utilities</span></a>
-<a class="card" href="/stories/emi-calculator.html"><strong>Loan EMI Calculator</strong><span>General Utilities</span></a>
-<a class="card" href="/stories/jwt-decoder.html"><strong>JWT Decoder &amp; Inspector</strong><span>Developer &amp; Security</span></a>
-<a class="card" href="/stories/json-formatter.html"><strong>JSON Formatter &amp; Validator</strong><span>Developer &amp; Security</span></a>
-<a class="card" href="/stories/unixtimestamp.html"><strong>Unix Timestamp Converter</strong><span>Developer &amp; Security</span></a>
-<a class="card" href="/stories/case-converter.html"><strong>Case Converter</strong><span>Developer &amp; Security</span></a>
-<a class="card" href="/stories/url-encoder.html"><strong>URL Encoder &amp; Decoder</strong><span>Developer &amp; Security</span></a>
-<a class="card" href="/stories/base64.html"><strong>Base64 Encode &amp; Decode</strong><span>Developer &amp; Security</span></a>
-<a class="card" href="/stories/color-contrast.html"><strong>Color Contrast Checker</strong><span>Developer &amp; Security</span></a>
-<a class="card" href="/stories/meta-tags.html"><strong>Meta Tag Generator</strong><span>Developer &amp; Security</span></a>
-<a class="card" href="/stories/robots-txt.html"><strong>Robots.txt Generator</strong><span>Developer &amp; Security</span></a>
-<a class="card" href="/stories/uuid.html"><strong>UUID Generator</strong><span>Developer &amp; Security</span></a>
-<a class="card" href="/stories/http-request-tester.html"><strong>HTTP Request Tester</strong><span>Developer &amp; Security</span></a>
-<a class="card" href="/stories/emergency-fund-calculator.html"><strong>Emergency Fund Calculator</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/net-worth-calculator.html"><strong>Net Worth Calculator</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/savings-goal-calculator.html"><strong>Savings Goal Calculator</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/us-capital-gains-tax-calculator.html"><strong>US Capital Gains Tax Calculator 2026-27</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/us-self-employment-tax-calculator.html"><strong>US Self-Employment Tax Calculator 2026</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/us-rent-vs-buy-calculator.html"><strong>US Rent vs Buy Calculator</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/us-student-loan-payoff-calculator.html"><strong>US Student Loan Payoff Calculator</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/tdee-calorie-calculator.html"><strong>TDEE &amp; Calorie Macro Calculator</strong><span>Health &amp; Fitness</span></a>
-<a class="card" href="/stories/compound-interest-calculator.html"><strong>Compound Interest Calculator</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/us-rmd-calculator.html"><strong>US Required Minimum Distribution (RMD) Calculator</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/us-hsa-fsa-calculator.html"><strong>US HSA &amp; FSA Savings Calculator</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/auto-loan-calculator.html"><strong>Auto Loan Calculator</strong><span>US Finance &amp; Tax</span></a>
-<a class="card" href="/stories/ai-text-summarizer.html"><strong>AI Text Summarizer &amp; Rewriter (BYOK Gemini)</strong><span>General Utilities</span></a>
-<a class="card" href="/stories/pdf-merger.html"><strong>PDF Merger (Local, Zero Upload)</strong><span>Privacy &amp; PDF</span></a>
-<a class="card" href="/stories/bmi-calculator.html"><strong>BMI Calculator (Metric &amp; Imperial)</strong><span>Health &amp; Fitness</span></a>
-<a class="card" href="/stories/word-counter.html"><strong>Word Counter &amp; Text Analyzer</strong><span>General Utilities</span></a>
-<a class="card" href="/stories/unit-converter.html"><strong>Unit Converter — 70+ Length, Weight, Temp &amp; Engineering Units</strong><span>General Utilities</span></a>
-<a class="card" href="/stories/random-number-generator.html"><strong>Random Number Generator — Free, Fast &amp; Private</strong><span>General Utilities</span></a>
-<a class="card" href="/stories/color-picker.html"><strong>Color Picker</strong><span>Developer &amp; Security</span></a>
-<a class="card" href="/stories/image-resizer.html"><strong>Image Resizer</strong><span>Image &amp; Media</span></a>
-<a class="card" href="/stories/screenshot-beautifier.html"><strong>Screenshot Beautifier &amp; Mockup Generator</strong><span>Image &amp; Media</span></a>
-<a class="card" href="/stories/image-compressor.html"><strong>Image Compressor</strong><span>Image &amp; Media</span></a>
-<a class="card" href="/stories/image-to-pdf.html"><strong>Image to PDF Converter (JPG &amp; PNG)</strong><span>Image &amp; Media</span></a>
-<a class="card" href="/stories/discount-calculator.html"><strong>Discount Calculator</strong><span>General Utilities</span></a>
-<a class="card" href="/stories/text-to-speech.html"><strong>Text to Speech</strong><span>General Utilities</span></a>
-<a class="card" href="/stories/password-strength-checker.html"><strong>Password Strength Checker</strong><span>Developer &amp; Security</span></a></div>
+  <p class="sub">Tap any story card for an interactive 8-slide visual guide</p>
+  <div class="grid"><a class="card" href="/stories/strong-password-generator.html" style="background:linear-gradient(160deg,#0284c7 0%,#2563eb 55%,#071220 100%);">
+        <div class="ico" style="color:#7dd3fc"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div class="meta"><span class="pill">Developer &amp; Security</span><strong>Strong Password, Passphrase &amp; PIN Generator</strong></div>
+      </a>
+<a class="card" href="/stories/fraction-to-decimal.html" style="background:linear-gradient(160deg,#7c3aed 0%,#db2777 55%,#12081c 100%);">
+        <div class="ico" style="color:#c084fc"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div class="meta"><span class="pill">US Converters</span><strong>Fraction to Decimal &amp; Inch to MM Converter</strong></div>
+      </a>
+<a class="card" href="/stories/us-passport-photo-maker.html" style="background:linear-gradient(160deg,#d97706 0%,#dc2626 55%,#160d05 100%);">
+        <div class="ico" style="color:#fbbf24"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <div class="meta"><span class="pill">Image &amp; Media</span><strong>Passport &amp; Visa Photo Maker</strong></div>
+      </a>
+<a class="card" href="/stories/local-pdf-redactor.html" style="background:linear-gradient(160deg,#0284c7 0%,#2563eb 55%,#071220 100%);">
+        <div class="ico" style="color:#7dd3fc"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div class="meta"><span class="pill">Privacy &amp; PDF</span><strong>Local PDF Redactor (Zero Upload)</strong></div>
+      </a>
+<a class="card" href="/stories/exif-metadata-remover.html" style="background:linear-gradient(160deg,#4f46e5 0%,#0ea5e9 55%,#090d1a 100%);">
+        <div class="ico" style="color:#38bdf8"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg></div>
+        <div class="meta"><span class="pill">Privacy &amp; PDF</span><strong>Image EXIF &amp; GPS Metadata Stripper</strong></div>
+      </a>
+<a class="card" href="/stories/us-freelance-invoice-generator.html" style="background:linear-gradient(160deg,#7c3aed 0%,#db2777 55%,#12081c 100%);">
+        <div class="ico" style="color:#c084fc"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>US 1099 Freelance Invoice PDF Maker</strong></div>
+      </a>
+<a class="card" href="/stories/mortgage-hoa-simulator.html" style="background:linear-gradient(160deg,#e11d48 0%,#9333ea 55%,#160710 100%);">
+        <div class="ico" style="color:#fb7185"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>Mortgage &amp; HOA Payment Simulator</strong></div>
+      </a>
+<a class="card" href="/stories/roth-ira-401k-visualizer.html" style="background:linear-gradient(160deg,#059669 0%,#0d9488 55%,#051410 100%);">
+        <div class="ico" style="color:#34d399"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>401(k) &amp; Roth IRA Retirement Visualizer</strong></div>
+      </a>
+<a class="card" href="/stories/hourly-to-salary-overtime.html" style="background:linear-gradient(160deg,#e11d48 0%,#9333ea 55%,#160710 100%);">
+        <div class="ico" style="color:#fb7185"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>US Hourly to Salary &amp; Overtime Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/bulk-webp-avif-converter.html" style="background:linear-gradient(160deg,#4f46e5 0%,#0ea5e9 55%,#090d1a 100%);">
+        <div class="ico" style="color:#38bdf8"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg></div>
+        <div class="meta"><span class="pill">Image &amp; Media</span><strong>Bulk Image Compressor &amp; WebP/AVIF Converter</strong></div>
+      </a>
+<a class="card" href="/stories/qr-code-generator.html" style="background:linear-gradient(160deg,#d97706 0%,#dc2626 55%,#160d05 100%);">
+        <div class="ico" style="color:#fbbf24"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <div class="meta"><span class="pill">Image &amp; Media</span><strong>QR Code Generator (Logo, No Expiry)</strong></div>
+      </a>
+<a class="card" href="/stories/us-sales-tax-calculator.html" style="background:linear-gradient(160deg,#e11d48 0%,#9333ea 55%,#160710 100%);">
+        <div class="ico" style="color:#fb7185"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>US Sales Tax Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/mortgage-calculator.html" style="background:linear-gradient(160deg,#0284c7 0%,#2563eb 55%,#071220 100%);">
+        <div class="ico" style="color:#7dd3fc"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>Mortgage Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/car-insurance-calculator.html" style="background:linear-gradient(160deg,#7c3aed 0%,#db2777 55%,#12081c 100%);">
+        <div class="ico" style="color:#c084fc"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>Car Insurance Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/refinance-calculator.html" style="background:linear-gradient(160deg,#e11d48 0%,#9333ea 55%,#160710 100%);">
+        <div class="ico" style="color:#fb7185"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>Refinance Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/personal-loan-calculator.html" style="background:linear-gradient(160deg,#7c3aed 0%,#db2777 55%,#12081c 100%);">
+        <div class="ico" style="color:#c084fc"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>Personal Loan Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/debt-consolidation-calculator.html" style="background:linear-gradient(160deg,#d97706 0%,#dc2626 55%,#160d05 100%);">
+        <div class="ico" style="color:#fbbf24"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>Debt Consolidation Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/credit-card-payoff-calculator.html" style="background:linear-gradient(160deg,#0284c7 0%,#2563eb 55%,#071220 100%);">
+        <div class="ico" style="color:#7dd3fc"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>US Credit Card Payoff Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/age-calculator.html" style="background:linear-gradient(160deg,#059669 0%,#0d9488 55%,#051410 100%);">
+        <div class="ico" style="color:#34d399"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="meta"><span class="pill">General Utilities</span><strong>Age Calculator &amp; Date Difference</strong></div>
+      </a>
+<a class="card" href="/stories/tip-calculator.html" style="background:linear-gradient(160deg,#059669 0%,#0d9488 55%,#051410 100%);">
+        <div class="ico" style="color:#34d399"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>US Tip Calculator &amp; Bill Splitter</strong></div>
+      </a>
+<a class="card" href="/stories/us-federal-income-tax-calculator.html" style="background:linear-gradient(160deg,#4f46e5 0%,#0ea5e9 55%,#090d1a 100%);">
+        <div class="ico" style="color:#38bdf8"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>US Federal Income Tax Calculator 2026-27</strong></div>
+      </a>
+<a class="card" href="/stories/ev-charging-cost-calculator.html" style="background:linear-gradient(160deg,#059669 0%,#0d9488 55%,#051410 100%);">
+        <div class="ico" style="color:#34d399"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="meta"><span class="pill">General Utilities</span><strong>EV Charging Cost Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/emi-calculator.html" style="background:linear-gradient(160deg,#059669 0%,#0d9488 55%,#051410 100%);">
+        <div class="ico" style="color:#34d399"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="meta"><span class="pill">General Utilities</span><strong>Loan EMI Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/jwt-decoder.html" style="background:linear-gradient(160deg,#e11d48 0%,#9333ea 55%,#160710 100%);">
+        <div class="ico" style="color:#fb7185"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="meta"><span class="pill">Developer &amp; Security</span><strong>JWT Decoder &amp; Inspector</strong></div>
+      </a>
+<a class="card" href="/stories/json-formatter.html" style="background:linear-gradient(160deg,#4f46e5 0%,#0ea5e9 55%,#090d1a 100%);">
+        <div class="ico" style="color:#38bdf8"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg></div>
+        <div class="meta"><span class="pill">Developer &amp; Security</span><strong>JSON Formatter &amp; Validator</strong></div>
+      </a>
+<a class="card" href="/stories/unixtimestamp.html" style="background:linear-gradient(160deg,#e11d48 0%,#9333ea 55%,#160710 100%);">
+        <div class="ico" style="color:#fb7185"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="meta"><span class="pill">Developer &amp; Security</span><strong>Unix Timestamp Converter</strong></div>
+      </a>
+<a class="card" href="/stories/case-converter.html" style="background:linear-gradient(160deg,#4f46e5 0%,#0ea5e9 55%,#090d1a 100%);">
+        <div class="ico" style="color:#38bdf8"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg></div>
+        <div class="meta"><span class="pill">Developer &amp; Security</span><strong>Case Converter</strong></div>
+      </a>
+<a class="card" href="/stories/url-encoder.html" style="background:linear-gradient(160deg,#e11d48 0%,#9333ea 55%,#160710 100%);">
+        <div class="ico" style="color:#fb7185"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="meta"><span class="pill">Developer &amp; Security</span><strong>URL Encoder &amp; Decoder</strong></div>
+      </a>
+<a class="card" href="/stories/base64.html" style="background:linear-gradient(160deg,#d97706 0%,#dc2626 55%,#160d05 100%);">
+        <div class="ico" style="color:#fbbf24"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <div class="meta"><span class="pill">Developer &amp; Security</span><strong>Base64 Encode &amp; Decode</strong></div>
+      </a>
+<a class="card" href="/stories/color-contrast.html" style="background:linear-gradient(160deg,#059669 0%,#0d9488 55%,#051410 100%);">
+        <div class="ico" style="color:#34d399"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="meta"><span class="pill">Developer &amp; Security</span><strong>Color Contrast Checker</strong></div>
+      </a>
+<a class="card" href="/stories/meta-tags.html" style="background:linear-gradient(160deg,#4f46e5 0%,#0ea5e9 55%,#090d1a 100%);">
+        <div class="ico" style="color:#38bdf8"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg></div>
+        <div class="meta"><span class="pill">Developer &amp; Security</span><strong>Meta Tag Generator</strong></div>
+      </a>
+<a class="card" href="/stories/robots-txt.html" style="background:linear-gradient(160deg,#7c3aed 0%,#db2777 55%,#12081c 100%);">
+        <div class="ico" style="color:#c084fc"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div class="meta"><span class="pill">Developer &amp; Security</span><strong>Robots.txt Generator</strong></div>
+      </a>
+<a class="card" href="/stories/uuid.html" style="background:linear-gradient(160deg,#d97706 0%,#dc2626 55%,#160d05 100%);">
+        <div class="ico" style="color:#fbbf24"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <div class="meta"><span class="pill">Developer &amp; Security</span><strong>UUID Generator</strong></div>
+      </a>
+<a class="card" href="/stories/http-request-tester.html" style="background:linear-gradient(160deg,#059669 0%,#0d9488 55%,#051410 100%);">
+        <div class="ico" style="color:#34d399"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="meta"><span class="pill">Developer &amp; Security</span><strong>HTTP Request Tester</strong></div>
+      </a>
+<a class="card" href="/stories/emergency-fund-calculator.html" style="background:linear-gradient(160deg,#7c3aed 0%,#db2777 55%,#12081c 100%);">
+        <div class="ico" style="color:#c084fc"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>Emergency Fund Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/net-worth-calculator.html" style="background:linear-gradient(160deg,#4f46e5 0%,#0ea5e9 55%,#090d1a 100%);">
+        <div class="ico" style="color:#38bdf8"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>Net Worth Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/savings-goal-calculator.html" style="background:linear-gradient(160deg,#e11d48 0%,#9333ea 55%,#160710 100%);">
+        <div class="ico" style="color:#fb7185"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>Savings Goal Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/us-capital-gains-tax-calculator.html" style="background:linear-gradient(160deg,#0284c7 0%,#2563eb 55%,#071220 100%);">
+        <div class="ico" style="color:#7dd3fc"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>US Capital Gains Tax Calculator 2026-27</strong></div>
+      </a>
+<a class="card" href="/stories/us-self-employment-tax-calculator.html" style="background:linear-gradient(160deg,#d97706 0%,#dc2626 55%,#160d05 100%);">
+        <div class="ico" style="color:#fbbf24"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>US Self-Employment Tax Calculator 2026</strong></div>
+      </a>
+<a class="card" href="/stories/us-rent-vs-buy-calculator.html" style="background:linear-gradient(160deg,#7c3aed 0%,#db2777 55%,#12081c 100%);">
+        <div class="ico" style="color:#c084fc"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>US Rent vs Buy Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/us-student-loan-payoff-calculator.html" style="background:linear-gradient(160deg,#7c3aed 0%,#db2777 55%,#12081c 100%);">
+        <div class="ico" style="color:#c084fc"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>US Student Loan Payoff Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/tdee-calorie-calculator.html" style="background:linear-gradient(160deg,#d97706 0%,#dc2626 55%,#160d05 100%);">
+        <div class="ico" style="color:#fbbf24"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <div class="meta"><span class="pill">Health &amp; Fitness</span><strong>TDEE &amp; Calorie Macro Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/compound-interest-calculator.html" style="background:linear-gradient(160deg,#d97706 0%,#dc2626 55%,#160d05 100%);">
+        <div class="ico" style="color:#fbbf24"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>Compound Interest Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/us-rmd-calculator.html" style="background:linear-gradient(160deg,#0284c7 0%,#2563eb 55%,#071220 100%);">
+        <div class="ico" style="color:#7dd3fc"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>US Required Minimum Distribution (RMD) Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/us-hsa-fsa-calculator.html" style="background:linear-gradient(160deg,#0284c7 0%,#2563eb 55%,#071220 100%);">
+        <div class="ico" style="color:#7dd3fc"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>US HSA &amp; FSA Savings Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/auto-loan-calculator.html" style="background:linear-gradient(160deg,#4f46e5 0%,#0ea5e9 55%,#090d1a 100%);">
+        <div class="ico" style="color:#38bdf8"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg></div>
+        <div class="meta"><span class="pill">US Finance &amp; Tax</span><strong>Auto Loan Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/ai-text-summarizer.html" style="background:linear-gradient(160deg,#059669 0%,#0d9488 55%,#051410 100%);">
+        <div class="ico" style="color:#34d399"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="meta"><span class="pill">General Utilities</span><strong>AI Text Summarizer &amp; Rewriter (BYOK Gemini)</strong></div>
+      </a>
+<a class="card" href="/stories/pdf-merger.html" style="background:linear-gradient(160deg,#d97706 0%,#dc2626 55%,#160d05 100%);">
+        <div class="ico" style="color:#fbbf24"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <div class="meta"><span class="pill">Privacy &amp; PDF</span><strong>PDF Merger (Local, Zero Upload)</strong></div>
+      </a>
+<a class="card" href="/stories/bmi-calculator.html" style="background:linear-gradient(160deg,#d97706 0%,#dc2626 55%,#160d05 100%);">
+        <div class="ico" style="color:#fbbf24"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <div class="meta"><span class="pill">Health &amp; Fitness</span><strong>BMI Calculator (Metric &amp; Imperial)</strong></div>
+      </a>
+<a class="card" href="/stories/word-counter.html" style="background:linear-gradient(160deg,#d97706 0%,#dc2626 55%,#160d05 100%);">
+        <div class="ico" style="color:#fbbf24"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <div class="meta"><span class="pill">General Utilities</span><strong>Word Counter &amp; Text Analyzer</strong></div>
+      </a>
+<a class="card" href="/stories/unit-converter.html" style="background:linear-gradient(160deg,#0284c7 0%,#2563eb 55%,#071220 100%);">
+        <div class="ico" style="color:#7dd3fc"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div class="meta"><span class="pill">General Utilities</span><strong>Unit Converter — 70+ Length, Weight, Temp &amp; Engineering Units</strong></div>
+      </a>
+<a class="card" href="/stories/random-number-generator.html" style="background:linear-gradient(160deg,#0284c7 0%,#2563eb 55%,#071220 100%);">
+        <div class="ico" style="color:#7dd3fc"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div class="meta"><span class="pill">General Utilities</span><strong>Random Number Generator — Free, Fast &amp; Private</strong></div>
+      </a>
+<a class="card" href="/stories/color-picker.html" style="background:linear-gradient(160deg,#e11d48 0%,#9333ea 55%,#160710 100%);">
+        <div class="ico" style="color:#fb7185"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="meta"><span class="pill">Developer &amp; Security</span><strong>Color Picker</strong></div>
+      </a>
+<a class="card" href="/stories/image-resizer.html" style="background:linear-gradient(160deg,#059669 0%,#0d9488 55%,#051410 100%);">
+        <div class="ico" style="color:#34d399"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="meta"><span class="pill">Image &amp; Media</span><strong>Image Resizer</strong></div>
+      </a>
+<a class="card" href="/stories/screenshot-beautifier.html" style="background:linear-gradient(160deg,#d97706 0%,#dc2626 55%,#160d05 100%);">
+        <div class="ico" style="color:#fbbf24"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <div class="meta"><span class="pill">Image &amp; Media</span><strong>Screenshot Beautifier &amp; Mockup Generator</strong></div>
+      </a>
+<a class="card" href="/stories/image-compressor.html" style="background:linear-gradient(160deg,#0284c7 0%,#2563eb 55%,#071220 100%);">
+        <div class="ico" style="color:#7dd3fc"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div class="meta"><span class="pill">Image &amp; Media</span><strong>Image Compressor</strong></div>
+      </a>
+<a class="card" href="/stories/image-to-pdf.html" style="background:linear-gradient(160deg,#7c3aed 0%,#db2777 55%,#12081c 100%);">
+        <div class="ico" style="color:#c084fc"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div class="meta"><span class="pill">Image &amp; Media</span><strong>Image to PDF Converter (JPG &amp; PNG)</strong></div>
+      </a>
+<a class="card" href="/stories/discount-calculator.html" style="background:linear-gradient(160deg,#7c3aed 0%,#db2777 55%,#12081c 100%);">
+        <div class="ico" style="color:#c084fc"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div class="meta"><span class="pill">General Utilities</span><strong>Discount Calculator</strong></div>
+      </a>
+<a class="card" href="/stories/text-to-speech.html" style="background:linear-gradient(160deg,#059669 0%,#0d9488 55%,#051410 100%);">
+        <div class="ico" style="color:#34d399"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="meta"><span class="pill">General Utilities</span><strong>Text to Speech</strong></div>
+      </a>
+<a class="card" href="/stories/password-strength-checker.html" style="background:linear-gradient(160deg,#4f46e5 0%,#0ea5e9 55%,#090d1a 100%);">
+        <div class="ico" style="color:#38bdf8"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg></div>
+        <div class="meta"><span class="pill">Developer &amp; Security</span><strong>Password Strength Checker</strong></div>
+      </a></div>
 </body>
 </html>

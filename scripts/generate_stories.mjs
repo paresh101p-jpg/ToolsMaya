@@ -157,7 +157,15 @@ function main() {
 
   const indexCards = tools
     .slice(0, 60)
-    .map((t) => `<a class="card" href="/stories/${esc(t.slug)}.html"><strong>${esc(t.name)}</strong><span>${esc(t.category)}</span></a>`)
+    .map((t) => {
+      const h = hashStr(t.slug);
+      const th = THEMES[h % THEMES.length];
+      const ic = ICONS[h % ICONS.length];
+      return `<a class="card" href="/stories/${esc(t.slug)}.html" style="background:linear-gradient(160deg,${th.c1} 0%,${th.c2} 55%,${th.bg} 100%);">
+        <div class="ico" style="color:${th.accent}">${ic}</div>
+        <div class="meta"><span class="pill">${esc(t.category)}</span><strong>${esc(t.name)}</strong></div>
+      </a>`;
+    })
     .join('\n');
 
   const indexHtml = `<!doctype html>
@@ -168,15 +176,23 @@ function main() {
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="canonical" href="https://toolsmaya.com/stories/">
   <style>
-    body { font-family: system-ui, sans-serif; background: #090d1a; color: #f8fafc; margin: 0; padding: 24px; }
-    h1 { text-align: center; margin-bottom: 24px; }
-    .grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
-    .card { display: grid; gap: 6px; padding: 16px; border-radius: 14px; background: #141824; border: 1px solid rgba(255,255,255,0.1); color: #f8fafc; text-decoration: none; }
-    .card span { font-size: 0.8rem; color: #93c5fd; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #070b14; color: #f8fafc; margin: 0; padding: 24px 16px; }
+    h1 { text-align: center; margin: 0 0 8px; font-size: 1.8rem; }
+    .sub { text-align: center; color: #94a3b8; margin: 0 0 24px; font-size: 0.95rem; }
+    .grid { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 16px; }
+    .card { position: relative; aspect-ratio: 9 / 14; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; color: #fff; border: 1px solid rgba(255,255,255,0.18); overflow: hidden; box-shadow: 0 12px 28px rgba(0,0,0,0.4); transition: transform 0.2s; }
+    .card:hover { transform: translateY(-4px); }
+    .ico { width: 44px; height: 44px; border-radius: 12px; background: rgba(15,23,42,0.55); display: flex; align-items: center; justify-content: center; }
+    .ico svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+    .meta { display: grid; gap: 8px; background: rgba(10,15,30,0.68); backdrop-filter: blur(8px); padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); }
+    .pill { display: inline-block; width: fit-content; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,0.16); color: #e2e8f0; }
+    .meta strong { font-size: 0.92rem; line-height: 1.3; }
   </style>
 </head>
 <body>
   <h1>Tools Maya Web Stories (${tools.length})</h1>
+  <p class="sub">Tap any story card for an interactive 8-slide visual guide</p>
   <div class="grid">${indexCards}</div>
 </body>
 </html>`;
