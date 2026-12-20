@@ -11687,6 +11687,24 @@ export const TOOL_CONTENT = {
       { q: 'Does it upload my images?', a: 'No. Conversion happens locally in your browser via FileReader.' }
     ]
   },
+  'pomodoro-focus-timer': {
+    tagline: 'Stay focused with a distraction-free 25/5/15 Pomodoro timer and session tracker.',
+    intro: 'Deep work requires structured focus blocks without social media or ad distractions. Our Pomodoro Focus Timer & Session Tracker gives you classic 25-minute focus sprints, 5-minute short breaks, and 15-minute long breaks right in your browser.\n\nEverything runs 100% locally with zero ads, zero sign-up, and zero tracking.',
+    features: [
+      'Classic 25m Focus, 5m Short Break, and 15m Long Break presets',
+      'Automatic completed focus session counter',
+      'Clean, distraction-free interface'
+    ],
+    steps: [
+      'Select Focus (25m), Short Break (5m), or Long Break (15m).',
+      'Click Start to begin your timed session.',
+      'Pause or Reset anytime, and track your completed sessions.'
+    ],
+    faqs: [
+      { q: 'Is the Pomodoro Focus Timer free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it work offline?', a: 'Yes, it runs 100% client-side in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

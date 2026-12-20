@@ -448,6 +448,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [HMAC-SHA256 & Webhook Signature Generator](https://toolsmaya.com/?tool=hmac-sha256-signature-generator): Generate HMAC-SHA256, HMAC-SHA512, and HMAC-SHA1 signatures in Hex and Base64 locally in your browser using Web Crypto API.
 - [YouTube AdSense & Shorts RPM Revenue Calculator](https://toolsmaya.com/?tool=youtube-rpm-revenue-calculator): Estimate daily, monthly, and annual YouTube AdSense earnings from long-form video views and YouTube Shorts views using custom RPM rates.
 - [Base64 Image & Data URI Encoder](https://toolsmaya.com/?tool=base64-image-data-uri-tool): Convert PNG, JPG, WebP, SVG, or GIF images into Base64 Data URIs and CSS background-image snippets locally in your browser.
+- [Pomodoro Focus Timer & Session Tracker](https://toolsmaya.com/?tool=pomodoro-focus-timer): Stay productive with a distraction-free 25/5/15 Pomodoro focus timer and session counter running 100% locally in your browser.
 
 ## Guides
 
@@ -482,6 +483,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [NDA & Mutual Confidentiality Agreement Generator Guide](https://toolsmaya.com/blog/nda-confidentiality-agreement-generator): Guide: Generate a customizable Mutual or One-Way Non-Disclosure Agreement (NDA) with jurisdiction, term, and signature blocks 100% locally. Free, private.
 - [Paint, Primer & Wall Coverage Calculator Guide | Tools Maya](https://toolsmaya.com/blog/paint-wall-coverage-calculator): Guide: Calculate exact paintable wall area minus doors and windows, gallons and liters needed for 1–3 coats, and total paint cost in 12 currencies.
 - [Podcast Show Notes & Timestamp Chapter Generator Guide](https://toolsmaya.com/blog/podcast-show-notes-chapter-generator): Guide: Format podcast show notes, key takeaways, and YouTube/Spotify MM:SS timestamp chapters in Markdown with one-click copy or .MD export.
+- [Pomodoro Focus Timer & Session Tracker Guide | Tools Maya](https://toolsmaya.com/blog/pomodoro-focus-timer): Guide: Stay productive with a distraction-free 25/5/15 Pomodoro focus timer and session counter running 100% locally in your browser. Free, private.
 - [Print DPI, Megapixels & Poster Size Calculator Guide](https://toolsmaya.com/blog/print-dpi-size-calculator): Guide: Convert image pixel dimensions and target print DPI (300/150/72) into maximum print size in inches and centimeters, megapixels, and aspect ratio.
 - [Reading Time & Speaking Time Calculator Guide | Tools Maya](https://toolsmaya.com/blog/reading-speaking-time-calculator): Guide: Calculate exact silent reading time and spoken presentation or YouTube script duration from any text with custom WPM speeds. Free, private and instant.
 - [Remote Salary & Purchasing Power Parity (PPP) Converter](https://toolsmaya.com/blog/remote-salary-ppp-converter): Guide: Compare remote job offers and salaries across 15 countries using Purchasing Power Parity (PPP) and local currency conversion. Free, private.

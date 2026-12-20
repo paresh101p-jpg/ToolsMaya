@@ -9623,6 +9623,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 440,
+      "slug": "pomodoro-focus-timer",
+      "name": "Pomodoro Focus Timer & Session Tracker",
+      "category": "General Utilities",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>",
+      "description": "Stay productive with a distraction-free 25/5/15 Pomodoro focus timer and session counter running 100% locally in your browser.",
+      "features": [
+        "25-minute Focus, 5-minute Short Break, and 15-minute Long Break modes",
+        "Tracks completed focus sessions automatically",
+        "100% client-side, ad-free, and distraction-free"
+      ],
+      "searchVolume": 34000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

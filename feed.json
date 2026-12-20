@@ -573,6 +573,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/pomodoro-focus-timer",
+      "url": "https://toolsmaya.com/blog/pomodoro-focus-timer",
+      "title": "Pomodoro Focus Timer & Session Tracker Guide | Tools Maya",
+      "summary": "Guide: Stay productive with a distraction-free 25/5/15 Pomodoro focus timer and session counter running 100% locally in your browser. Free, private.",
+      "image": "https://toolsmaya.com/assets/og/tool-pomodoro-focus-timer.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/print-dpi-size-calculator",
       "url": "https://toolsmaya.com/blog/print-dpi-size-calculator",
       "title": "Print DPI, Megapixels & Poster Size Calculator Guide",
