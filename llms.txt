@@ -523,6 +523,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Rental Property Cap Rate & Cash Flow Calculator](https://toolsmaya.com/?tool=rental-property-cap-rate-calculator): Analyze rental property investments with annual NOI, Cap Rate %, monthly mortgage (P&I), vacancy loss, net cash flow, and Cash-on-Cash return in 12 global currencies.
 - [AC Size & BTU Room Cooling Calculator](https://toolsmaya.com/?tool=ac-btu-size-calculator): Calculate the exact air conditioner BTU/hr, tonnage (1 Ton, 1.5 Ton, 2 Ton), and kW cooling capacity needed for any room in feet or meters.
 - [Brick, Block & Mortar Calculator](https://toolsmaya.com/?tool=brick-block-mortar-calculator): Estimate the exact number of bricks or CMU concrete blocks, mortar bags, wastage allowance, and material cost in feet or meters across 12 global currencies.
+- [Golden Ratio & Scale Proportion Calculator](https://toolsmaya.com/?tool=golden-ratio-scale-calculator): Solve Golden Ratio (phi = 1.618) proportions from total, longer, or shorter length with a live visual bar and architectural drawing scale table (1:10 to 1:200).
 
 ## Guides
 
@@ -572,6 +573,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Freelance Invoice & GST/VAT PDF Generator Guide | Tools Maya](https://toolsmaya.com/blog/freelance-invoice-pdf-maker): Guide: Create clean freelance invoices with automatic GST/VAT/Sales Tax calculation and 1-click PDF print export in 12 global currencies. Free, private.
 - [Freelance Retainer & Capacity Calculator Guide | Tools Maya](https://toolsmaya.com/blog/freelance-retainer-calculator): Guide: Calculate monthly retainer pricing, effective hourly rate after discounts, total MRR/ARR across clients, and billable workload capacity in 12.
 - [Freelance Retainer & Scope Creep Calculator Guide | Tools](https://toolsmaya.com/blog/freelance-retainer-scope-calculator): Guide: Calculate your true effective hourly rate, detect unpaid scope creep hours, and generate a client overage invoice summary in 12 global currencies.
+- [Golden Ratio & Scale Proportion Calculator Guide | Tools](https://toolsmaya.com/blog/golden-ratio-scale-calculator): Guide: Solve Golden Ratio (phi = 1.618) proportions from total, longer, or shorter length with a live visual bar and architectural drawing scale table (1:10.
 - [HEX, RGB & HSL Color Code Converter Guide | Tools Maya](https://toolsmaya.com/blog/color-hex-rgb-hsl-converter): Guide: Convert HEX color codes into RGB, HSL, and CSS custom properties with a live interactive color picker. Free, private and instant. No sign.
 - [HMAC-SHA256 & Webhook Signature Generator Guide | Tools Maya](https://toolsmaya.com/blog/hmac-sha256-signature-generator): Guide: Generate HMAC-SHA256, HMAC-SHA512, and HMAC-SHA1 signatures in Hex and Base64 locally in your browser using Web Crypto API. Free, private and instant.
 - [Home Solar Panel Size, Battery & Payback Calculator Guide](https://toolsmaya.com/blog/solar-panel-payback-calculator): Guide: Calculate recommended home solar system size (kW), 400W panel count, net installation cost after tax credits, and payback period in years.
