@@ -735,6 +735,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/password-entropy-analyzer",
+      "url": "https://toolsmaya.com/blog/password-entropy-analyzer",
+      "title": "Password Strength & Entropy Analyzer Guide | Tools Maya",
+      "summary": "Guide: Check password entropy in bits, character pool size, and estimated brute-force crack time 100% locally in your browser. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-password-entropy-analyzer.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/podcast-show-notes-chapter-generator",
       "url": "https://toolsmaya.com/blog/podcast-show-notes-chapter-generator",
       "title": "Podcast Show Notes & Timestamp Chapter Generator Guide",

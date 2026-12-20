@@ -9986,6 +9986,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 459,
+      "slug": "password-entropy-analyzer",
+      "name": "Password Strength & Entropy Analyzer",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>",
+      "description": "Check password entropy in bits, character pool size, and estimated brute-force crack time 100% locally in your browser.",
+      "features": [
+        "Calculates Shannon/pool password entropy in bits",
+        "Estimates brute-force crack time at 10B guesses/sec",
+        "100% client-side — passwords never leave your device"
+      ],
+      "searchVolume": 39000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

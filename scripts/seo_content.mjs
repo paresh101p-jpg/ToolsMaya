@@ -12025,6 +12025,23 @@ export const TOOL_CONTENT = {
       { q: 'Does it upload my text?', a: 'No. Hashing runs locally in your browser via Web Crypto API.' }
     ]
   },
+  'password-entropy-analyzer': {
+    tagline: 'Check password entropy in bits and estimated brute-force crack time 100% locally.',
+    intro: 'Testing your password strength on a random website can expose it to logs. Our Password Strength & Entropy Analyzer computes character pool entropy in bits and estimates GPU brute-force crack time right in your browser.\n\nEverything runs 100% locally with zero network requests.',
+    features: [
+      'Calculates exact bit entropy from lowercase, uppercase, digits, and symbols',
+      'Estimates brute-force crack time',
+      '100% client-side privacy'
+    ],
+    steps: [
+      'Type or paste a password into the analyzer.',
+      'Review its length, entropy in bits, strength rating, and estimated crack time.'
+    ],
+    faqs: [
+      { q: 'Is the Password Entropy Analyzer safe to use?', a: 'Yes. It runs 100% locally in your browser and never sends your password over the network.' },
+      { q: 'How many bits of entropy is a strong password?', a: '60+ bits is strong for most accounts, and 80+ bits is very strong.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
