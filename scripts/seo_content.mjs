@@ -11348,6 +11348,31 @@ export const TOOL_CONTENT = {
       { q: 'Which divisor should I use for DHL, FedEx, or UPS?', a: 'Express air shipments typically use 5000 for cm/kg or 139 for in/lb.' }
     ]
   },
+  '3d-print-filament-cost-calculator': {
+    tagline: 'Calculate 3D print filament cost, electricity cost, total production cost, and selling price with markup.',
+    intro: 'Pricing 3D printed parts accurately requires counting both filament weight and electricity consumed during long prints. Our 3D Print Filament Cost & Print Time Calculator converts your spool price, part grams, print hours, and printer wattage into an instant production cost and selling quote.\n\nBuilt for makers, Etsy sellers, and 3D printing services worldwide, it supports 12 global currencies and runs 100% locally in your browser.',
+    features: [
+      'Supports 12 global currencies including USD, EUR, GBP, INR, CAD, and AUD',
+      'Calculates filament cost from spool price, spool weight, and part grams',
+      'Includes printer power (Watts), print duration, and local kWh electricity rate',
+      'Adds configurable profit markup % for client quotes',
+      'One-click quote summary copy'
+    ],
+    steps: [
+      'Select your preferred currency.',
+      'Enter your filament spool price and spool weight (usually 1000g).',
+      'Enter the part filament used in grams from your slicer.',
+      'Enter print time in hours, printer wattage, and electricity rate per kWh.',
+      'Set your profit markup % and copy the suggested selling price.'
+    ],
+    faqs: [
+      { q: 'Is the 3D Print Filament Cost Calculator free?', a: 'Yes, it is 100% free with no sign-up and no ads.' },
+      { q: 'Does it upload my 3D model or slicer data?', a: 'No. All calculations run locally in your browser.' },
+      { q: 'How much electricity does a 3D printer use?', a: 'Most desktop FDM printers average 100W to 200W during printing, depending on bed temperature.' },
+      { q: 'What markup % should I use for selling 3D prints?', a: 'Makers typically add 30% to 100% markup to cover failed prints, nozzle wear, and post-processing.' },
+      { q: 'Can I use this for resin 3D printing?', a: 'Yes, enter your resin bottle price and ml/grams used.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

@@ -9290,6 +9290,27 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 423,
+      "slug": "3d-print-filament-cost-calculator",
+      "name": "3D Print Filament Cost & Print Time Calculator",
+      "category": "General Utilities",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2L2 7l10 5 10-5-10-5z\"/><path d=\"M2 17l10 5 10-5\"/><path d=\"M2 12l10 5 10-5\"/></svg>",
+      "description": "Calculate 3D print filament cost, electricity usage cost, total production cost, and suggested selling price with profit markup.",
+      "features": [
+        "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, etc.)",
+        "Calculates exact filament cost from spool weight and part grams",
+        "Factors in printer wattage, print hours, and electricity rate",
+        "Includes profit markup % for Etsy/client 3D print quotes",
+        "1-click quote copy, 100% client-side"
+      ],
+      "searchVolume": 15000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }
