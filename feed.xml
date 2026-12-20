@@ -92,6 +92,17 @@
     <media:thumbnail url="https://toolsmaya.com/assets/og/tool-base64-image-data-uri-tool.png" width="1200" height="630" />
   </item>
   <item>
+    <title>Base64 UTF-8 Text Encoder &amp; Decoder Guide | Tools Maya</title>
+    <link>https://toolsmaya.com/blog/base64-text-encoder-decoder</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/base64-text-encoder-decoder</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>Developer &amp; Security</category>
+    <description>Guide: Encode UTF-8 text (including emojis and Unicode) to Base64 or decode Base64 strings back to text locally in your browser. Free, private and instant.</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-base64-text-encoder-decoder.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-base64-text-encoder-decoder.png" width="1200" height="630" />
+  </item>
+  <item>
     <title>Body Fat Percentage (US Navy Method) &amp; Lean Mass Calculator</title>
     <link>https://toolsmaya.com/blog/navy-body-fat-calculator</link>
     <guid isPermaLink="true">https://toolsmaya.com/blog/navy-body-fat-calculator</guid>

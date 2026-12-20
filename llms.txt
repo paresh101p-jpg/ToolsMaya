@@ -465,6 +465,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [HTTP Status Code Lookup Reference](https://toolsmaya.com/?tool=http-status-code-reference): Searchable HTTP status code reference (200, 301, 401, 403, 404, 429, 500, 502, 503, 504) for API and web debugging.
 - [URL Encoder, Decoder & Query String Parser](https://toolsmaya.com/?tool=url-encoder-query-parser): Encode or decode URLs with encodeURIComponent/decodeURIComponent and inspect URL query string parameters as JSON.
 - [HTML Entity Encoder & Decoder](https://toolsmaya.com/?tool=html-entity-encoder-decoder): Encode or decode HTML entities (&lt;, &gt;, &amp;, &quot;, &#39;) safely in your browser to prevent XSS and render code snippets.
+- [Base64 UTF-8 Text Encoder & Decoder](https://toolsmaya.com/?tool=base64-text-encoder-decoder): Encode UTF-8 text (including emojis and Unicode) to Base64 or decode Base64 strings back to text locally in your browser.
 
 ## Guides
 
@@ -475,6 +476,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Audio Bitrate & Podcast File Size Calculator Guide | Tools](https://toolsmaya.com/blog/audio-bitrate-filesize-calculator): Guide: Calculate exact MP3, AAC, and WAV audio file sizes in MB and GB from duration and bitrate (kbps) for podcasts and music. Free, private and instant.
 - [Audio Silence & Noise Remover: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/audio-silence-noise-remover): Guide: Automatically detect and remove dead air, long pauses, and low-frequency rumble from podcasts or voiceovers 100% locally in your browser.
 - [Base64 Image & Data URI Encoder: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/base64-image-data-uri-tool): Guide: Convert PNG, JPG, WebP, SVG, or GIF images into Base64 Data URIs and CSS background-image snippets locally in your browser. Free, private and instant.
+- [Base64 UTF-8 Text Encoder & Decoder Guide | Tools Maya](https://toolsmaya.com/blog/base64-text-encoder-decoder): Guide: Encode UTF-8 text (including emojis and Unicode) to Base64 or decode Base64 strings back to text locally in your browser. Free, private and instant.
 - [Body Fat Percentage (US Navy Method) & Lean Mass Calculator](https://toolsmaya.com/blog/navy-body-fat-calculator): Guide: Estimate body fat percentage, fat mass, lean body mass, and fitness category using the official US Navy circumference formula. Free, private.
 - [BPM Tap Tempo & Delay Time Calculator Guide | Tools Maya](https://toolsmaya.com/blog/bpm-tap-delay-ms-calculator): Guide: Tap to find BPM and calculate exact straight, dotted, and triplet delay times in milliseconds plus LFO Hz for music mixing. Free, private and instant.
 - [Camera Depth of Field (DoF) & Hyperfocal Calculator Guide](https://toolsmaya.com/blog/camera-dof-hyperfocal-calculator): Guide: Calculate near focus, far focus, total depth of field, and hyperfocal distance for Full Frame, APS-C, Micro 4/3, and 1-inch sensors. Free, private.

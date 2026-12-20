@@ -11990,6 +11990,24 @@ export const TOOL_CONTENT = {
       { q: 'Does it upload my HTML?', a: 'No. Everything runs locally in your browser.' }
     ]
   },
+  'base64-text-encoder-decoder': {
+    tagline: 'Encode UTF-8 text to Base64 or decode Base64 strings back to readable text locally.',
+    intro: 'Base64 encoding is used everywhere from HTTP Basic Auth headers to API payloads. Unlike older btoa() tools that crash on Unicode characters, our Base64 UTF-8 Text Encoder & Decoder handles full UTF-8 text, emojis, and multi-byte characters cleanly.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Full UTF-8 and Unicode support via TextEncoder/TextDecoder',
+      'Instant Base64 encoding and decoding',
+      'One-click copy'
+    ],
+    steps: [
+      'Paste your UTF-8 text or Base64 string.',
+      'Click Encode to Base64 or Decode from Base64.',
+      'Copy the output.'
+    ],
+    faqs: [
+      { q: 'Is the Base64 Text Encoder free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it upload my text or credentials?', a: 'No. Everything runs locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
