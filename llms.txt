@@ -440,6 +440,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Body Fat Percentage (US Navy Method) & Lean Mass Calculator](https://toolsmaya.com/?tool=navy-body-fat-calculator): Estimate body fat percentage, fat mass, lean body mass, and fitness category using the official US Navy circumference formula.
 - [YouTube Shorts, Reels & TikTok Safe Zone Previewer](https://toolsmaya.com/?tool=social-safe-zone-guide): Preview Instagram Reels, TikTok, and YouTube Shorts UI safe zones on your 9:16 video frame or thumbnail locally in your browser.
 - [Cron Expression Builder & Human-Readable Explainer](https://toolsmaya.com/?tool=cron-expression-builder): Build, validate, and decode 5-field Linux/Unix cron expressions into plain English schedules with instant presets.
+- [Solar Battery Backup & Inverter Size Calculator](https://toolsmaya.com/?tool=solar-battery-backup-calculator): Calculate required home solar battery bank capacity in kWh and Amp-hours (Ah) plus minimum inverter wattage for power outage backup.
 
 ## Guides
 
@@ -477,6 +478,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [SaaS Churn, LTV & CAC Payback Calculator Guide | Tools Maya](https://toolsmaya.com/blog/saas-ltv-cac-churn-calculator): Guide: Calculate SaaS Customer Lifetime Value (LTV), LTV:CAC ratio, CAC payback period in months, and annualized churn rate. Free, private and instant.
 - [SaaS MRR, Churn & LTV/CAC Calculator Guide | Tools Maya](https://toolsmaya.com/blog/saas-mrr-churn-ltv-calculator): Guide: Calculate SaaS MRR, ARR, customer lifetime value (LTV), LTV:CAC ratio, and CAC payback months in 12 global currencies. Free, private and instant.
 - [Shipping Box Dimensional Weight & CBM Calculator Guide](https://toolsmaya.com/blog/shipping-dim-weight-cbm-calculator): Guide: Calculate shipping box CBM (cubic meters), dimensional/volumetric weight, and carrier billable weight for Air Express and Sea Freight.
+- [Solar Battery Backup & Inverter Size Calculator Guide](https://toolsmaya.com/blog/solar-battery-backup-calculator): Guide: Calculate required home solar battery bank capacity in kWh and Amp-hours (Ah) plus minimum inverter wattage for power outage backup. Free, private.
 - [Stream Bitrate & Upload Speed Calculator Guide | Tools Maya](https://toolsmaya.com/blog/stream-bitrate-calculator): Guide: Calculate optimal OBS video bitrate, audio bitrate, and minimum upload speed with 25% headroom for Twitch, YouTube Live, and Kick. Free, private.
 - [TDEE, BMR & Macro Split Calculator Guide | Tools Maya](https://toolsmaya.com/blog/tdee-bmr-macro-calculator): Guide: Calculate your Mifflin-St Jeor BMR, daily TDEE maintenance calories, and protein/carbs/fat macro split for fat loss or lean bulk. Free, private.
 - [Video Bitrate & SD Card Storage Calculator Guide | Tools](https://toolsmaya.com/blog/video-bitrate-storage-calculator): Guide: Calculate video file size in GB/MB and maximum SD card recording time from video bitrate (Mbps), audio bitrate, and duration. Free, private.

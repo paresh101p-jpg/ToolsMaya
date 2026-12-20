@@ -9469,6 +9469,26 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 432,
+      "slug": "solar-battery-backup-calculator",
+      "name": "Solar Battery Backup & Inverter Size Calculator",
+      "category": "US Converters",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"7\" width=\"16\" height=\"10\" rx=\"2\"/><line x1=\"22\" y1=\"11\" x2=\"22\" y2=\"13\"/><path d=\"M9 10l-2 3h4l-2 3\"/></svg>",
+      "description": "Calculate required home solar battery bank capacity in kWh and Amp-hours (Ah) plus minimum inverter wattage for power outage backup.",
+      "features": [
+        "Calculates required battery capacity in kWh and Ah (12V/24V/48V)",
+        "Factors in Depth of Discharge (DoD) and inverter efficiency",
+        "Recommends minimum inverter wattage with 25% surge headroom",
+        "1-click summary copy, 100% client-side"
+      ],
+      "searchVolume": 16500,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

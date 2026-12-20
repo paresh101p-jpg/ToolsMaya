@@ -11537,6 +11537,27 @@ export const TOOL_CONTENT = {
       { q: 'Does it send my cron schedules to a server?', a: 'No. Everything runs locally in your browser.' }
     ]
   },
+  'solar-battery-backup-calculator': {
+    tagline: 'Calculate required solar battery bank capacity in kWh and Ah plus minimum inverter wattage.',
+    intro: 'Sizing a home battery backup system without accounting for Depth of Discharge (DoD) and inverter losses can leave you without power halfway through an outage. Our Solar Battery Backup & Inverter Size Calculator converts your backup load in Watts and hours needed into exact kWh, Amp-hours (Ah), and recommended inverter size.\n\nEverything runs 100% locally in your browser with zero sign-up or ads.',
+    features: [
+      'Calculates required battery capacity in kWh and Amp-hours (12V, 24V, 48V)',
+      'Accounts for battery Depth of Discharge (DoD %) and inverter efficiency',
+      'Recommends minimum inverter wattage with 25% safety headroom',
+      'One-click summary copy'
+    ],
+    steps: [
+      'Enter your continuous backup load in Watts (e.g., fridge + Wi-Fi + lights).',
+      'Set the number of backup hours needed.',
+      'Adjust Depth of Discharge (80% for LiFePO4, 50% for Lead-Acid) and inverter efficiency.',
+      'Review required kWh, Ah, and minimum inverter wattage.'
+    ],
+    faqs: [
+      { q: 'Is the Solar Battery Backup Calculator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'What Depth of Discharge should I use for LiFePO4 batteries?', a: 'Lithium Iron Phosphate (LiFePO4) batteries safely support 80% to 90% Depth of Discharge, while Lead-Acid batteries should stay around 50%.' },
+      { q: 'Does it upload my home energy data?', a: 'No. Everything runs locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
