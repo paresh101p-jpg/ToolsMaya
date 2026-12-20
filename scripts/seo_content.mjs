@@ -12250,6 +12250,23 @@ export const TOOL_CONTENT = {
       { q: 'Is tax applied before or after the discount?', a: 'Standard retail checkout applies sales tax/VAT after the discount is subtracted.' }
     ]
   },
+  'exact-age-birthday-calculator': {
+    tagline: 'Calculate your exact age in years, months, and days plus your next birthday countdown.',
+    intro: 'Need to know your exact age down to the day, total days lived, or how many days remain until your next birthday? Our Exact Age & Next Birthday Countdown Calculator computes all three locally in your browser.\n\nEverything runs 100% locally with zero data collection.',
+    features: [
+      'Exact age in years, months, and days',
+      'Total days lived and next birthday countdown',
+      '100% client-side'
+    ],
+    steps: [
+      'Select your Date of Birth.',
+      'Read your exact age, total days lived, and next birthday countdown.'
+    ],
+    faqs: [
+      { q: 'Is the Exact Age Calculator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it store my birth date?', a: 'No. Everything runs locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
