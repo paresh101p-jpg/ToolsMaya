@@ -10752,6 +10752,22 @@
         "Built-in Unicode Font Styler (Bold Serif, Bold Sans, Italic Sans, Monospace)",
         "One-click Copy Bio and Copy Font buttons, 100% client-side"
       ]
+    },
+    {
+      "id": 502,
+      "slug": "short-video-script-hook-timer",
+      "name": "TikTok & Shorts Script Hook Timer",
+      "category": "TikTok & Shorts Tools",
+      "description": "Estimate speaking duration for TikTok, Instagram Reels, and YouTube Shorts scripts with 0–3s hook preview, target length check, and viral hook templates.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>",
+      "features": [
+        "4 speaking pace presets (130 to 205 WPM) and target length checker (15s to 90s)",
+        "Automatic 0–3 second hook word preview to maximize viewer retention",
+        "Built-in viral hook idea generator with custom topic and one-click Copy",
+        "100% client-side with zero sign-up or uploads"
+      ]
     }
   ]
 }
