@@ -9101,6 +9101,27 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 414,
+      "slug": "paint-wall-coverage-calculator",
+      "name": "Paint, Primer & Wall Coverage Calculator",
+      "category": "US Converters",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M19 11H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2z\"/><line x1=\"12\" y1=\"11\" x2=\"12\" y2=\"21\"/></svg>",
+      "description": "Calculate exact paintable wall area minus doors and windows, gallons and liters needed for 1\u20133 coats, and total paint cost in 12 currencies.",
+      "features": [
+        "12 global currencies (USD, EUR, GBP, INR, etc.)",
+        "Subtracts doors & windows automatically",
+        "Gallons & Liters output for 1\u20133 coats",
+        "Estimated paint cost & can count",
+        "One-click shopping list copy"
+      ],
+      "searchVolume": 34000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

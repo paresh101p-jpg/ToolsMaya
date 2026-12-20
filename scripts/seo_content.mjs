@@ -11113,6 +11113,34 @@ export const TOOL_CONTENT = {
       { q: 'Is it free?', a: 'Yes, 100% free.' }
     ]
   },
+  'paint-wall-coverage-calculator': {
+    tagline: 'Calculate exact gallons and liters of paint needed for any room—minus doors and windows—in seconds.',
+    intro: [
+      'Guessing how much paint to buy usually leaves you either two gallons short mid-project or stuck with expensive leftover cans. Store calculators often require email signups or push brand-specific upsells.',
+      'Enter your room dimensions, doors, windows, coats, and paint price. You immediately get net paintable area in sq ft and m², exact gallons and liters, and total cost in 12 global currencies.'
+    ],
+    features: [
+      'Supports 12 global currencies including USD, EUR, GBP, INR, CAD, AUD, and AED',
+      'Automatically subtracts standard door (21 sq ft) and window (15 sq ft) areas',
+      'Shows both Gallons and Liters based on 350 sq ft/gal coverage',
+      'Rounds up to whole cans to buy and estimates total cost',
+      '100% client-side with one-click shopping list copy'
+    ],
+    steps: [
+      'Select your currency and enter Room Length, Width, and Wall Height.',
+      'Enter the number of Doors and Windows.',
+      'Choose the Number of Coats (2 is standard).',
+      'Enter your Paint Price per Gallon.',
+      'Click Copy Paint Shopping List before heading to the store.'
+    ],
+    faqs: [
+      { q: 'How many square feet does 1 gallon of paint cover?', a: 'Standard interior latex paint covers roughly 350 square feet per gallon per coat.' },
+      { q: 'Should I buy 2 coats for a color change?', a: 'Yes, 2 coats are recommended for even coverage, especially when painting over darker colors.' },
+      { q: 'Does this include ceiling area?', a: 'No, this calculates the four walls minus doors and windows.' },
+      { q: 'Can I see liters instead of gallons?', a: 'Yes, both Gallons and Liters are displayed side by side.' },
+      { q: 'Is this free?', a: 'Yes, 100% free.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
