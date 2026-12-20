@@ -1,7 +1,7 @@
 const SAMPLE = {
-  daily: { users: '1,420', clicks: '890', pages: '2.4', time: '2m 34s', trend: [980,1120,1050,1290,1340,1210,1420], labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] },
-  monthly: { users: '38,400', clicks: '24,150', pages: '2.7', time: '2m 48s', trend: [18200,22400,26800,31500,34900,38400], labels: ['Jul','Aug','Sep','Oct','Nov','Dec'] },
-  yearly: { users: '312,000', clicks: '198,400', pages: '2.6', time: '2m 41s', trend: [42000,88000,145000,210000,265000,312000], labels: ['2021','2022','2023','2024','2025','2026'] },
+  daily: { users: '1,420', clicks: '890', impr: '12,400', pages: '2.4', time: '2m 34s', trend: [980,1120,1050,1290,1340,1210,1420], labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] },
+  monthly: { users: '38,400', clicks: '24,150', impr: '210,000', pages: '2.7', time: '2m 48s', trend: [18200,22400,26800,31500,34900,38400], labels: ['Jul','Aug','Sep','Oct','Nov','Dec'] },
+  yearly: { users: '312,000', clicks: '198,400', impr: '1.8M', pages: '2.6', time: '2m 41s', trend: [42000,88000,145000,210000,265000,312000], labels: ['2021','2022','2023','2024','2025','2026'] },
   platforms: [
     { name: 'Google Search', pct: 64, color: '#6366f1' },
     { name: 'Direct', pct: 19, color: '#22c55e' },
@@ -28,59 +28,107 @@ let liveData = null;
 function drawTrend(values, labels) {
   const c = document.getElementById('trendCanvas');
   const ctx = c.getContext('2d');
-  const W = c.width, H = c.height, pad = 28;
+  const W = c.width, H = c.height, pad = 30;
   ctx.clearRect(0, 0, W, H);
-  const max = Math.max(...values, 1);
-  const stepX = (W - pad * 2) / Math.max(1, values.length - 1);
+  const safe = (values && values.length) ? values : [0];
+  const labs = (labels && labels.length) ? labels : safe.map((_,i)=>String(i+1));
+  const max = Math.max(...safe, 1);
+  const stepX = (W - pad * 2) / Math.max(1, safe.length - 1);
+  // grid
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1;
+  for (let g=0; g<=3; g++) {
+    const gy = pad + (g/3)*(H - pad*2);
+    ctx.beginPath(); ctx.moveTo(pad, gy); ctx.lineTo(W-pad, gy); ctx.stroke();
+  }
+  // area
+  ctx.beginPath();
+  safe.forEach((v, i) => {
+    const x = pad + i * stepX, y = H - pad - (v / max) * (H - pad * 2);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.lineTo(pad + (safe.length-1)*stepX, H-pad);
+  ctx.lineTo(pad, H-pad); ctx.closePath();
+  ctx.fillStyle = 'rgba(99,102,241,0.15)'; ctx.fill();
+  // line
   ctx.strokeStyle = '#6366f1'; ctx.lineWidth = 3; ctx.beginPath();
-  values.forEach((v, i) => {
+  safe.forEach((v, i) => {
     const x = pad + i * stepX, y = H - pad - (v / max) * (H - pad * 2);
     if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
   });
   ctx.stroke();
-  ctx.fillStyle = '#94a3b8'; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
-  values.forEach((v, i) => {
-    ctx.fillText(labels[i] || '', pad + i * stepX, H - 8);
+  // points + labels
+  ctx.fillStyle = '#94a3b8'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+  const step = Math.ceil(labs.length / 8);
+  safe.forEach((v, i) => {
+    const x = pad + i * stepX, y = H - pad - (v / max) * (H - pad * 2);
+    ctx.fillStyle = '#6366f1'; ctx.beginPath(); ctx.arc(x,y,3,0,Math.PI*2); ctx.fill();
+    if (i % step === 0 || i === labs.length-1) {
+      ctx.fillStyle = '#94a3b8';
+      const lbl = String(labs[i]||'').slice(-4);
+      ctx.fillText(lbl, x, H - 8);
+    }
   });
+}
+
+function fmtNum(v) {
+  if (v === undefined || v === null || v === '') return '-';
+  const n = Number(String(v).replace(/,/g,''));
+  return Number.isFinite(n) ? n.toLocaleString() : String(v);
 }
 
 function render() {
   const src = liveData || SAMPLE;
-  const d = src[currentRange] || SAMPLE[currentRange];
-  document.getElementById('kUsers').textContent = d.users;
-  document.getElementById('kClicks').textContent = d.clicks;
-  document.getElementById('kPages').textContent = d.pages || '-';
-  document.getElementById('kTime').textContent = d.time;
-  drawTrend(d.trend, d.labels);
+  const d = src[currentRange] || SAMPLE[currentRange] || {};
+  document.getElementById('kUsers').textContent = d.users ?? '-';
+  document.getElementById('kClicks').textContent = d.clicks ?? '-';
+  document.getElementById('kImpr').textContent = d.impr ?? '-';
+  document.getElementById('kTime').textContent = d.time ?? '-';
+  const note = document.getElementById('rangeNote');
+  if (note) note.textContent = currentRange === 'daily' ? 'Last 7 days' : currentRange === 'monthly' ? 'Last 28 days' : 'Last 12 months';
+  drawTrend(d.trend || [], d.labels || []);
 
   const pw = document.getElementById('platformsWrap');
   pw.replaceChildren();
-  (src.platforms || SAMPLE.platforms).forEach(p => {
+  const platforms = (src.platforms && src.platforms.length) ? src.platforms : (SAMPLE.platforms || []);
+  if (!platforms.length) { pw.innerHTML = '<div style="color:var(--muted);font-size:0.84rem;">No platform data yet.</div>'; }
+  platforms.forEach(p => {
     const row = document.createElement('div'); row.className = 'bar-row';
-    row.innerHTML = `<div class="bar-head"><span>${p.name}</span><span>${p.pct}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${p.pct}%;background:${p.color};"></div></div>`;
+    const pct = Math.max(0, Math.min(100, Number(p.pct)||0));
+    const name = String(p.name||'Unknown');
+    const color = p.color || '#6366f1';
+    row.innerHTML = `<div class="bar-head"><span>${name}</span><span>${pct}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color};"></div></div>`;
     pw.appendChild(row);
   });
 
   const cb = document.getElementById('countriesBody'); cb.replaceChildren();
-  (src.countries || SAMPLE.countries).forEach(([c, u]) => {
+  const countries = (src.countries && src.countries.length) ? src.countries : (SAMPLE.countries || []);
+  if (!countries.length) { cb.innerHTML = '<tr><td colspan="2" style="color:var(--muted);">No country data yet.</td></tr>'; }
+  countries.forEach(([c, u]) => {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${c}</td><td class="num">${Number(u).toLocaleString()}</td>`;
+    tr.innerHTML = `<td>${c}</td><td class="num">${fmtNum(u)}</td>`;
     cb.appendChild(tr);
   });
 
   const kb = document.getElementById('keywordsBody'); kb.replaceChildren();
-  (src.keywords || SAMPLE.keywords).forEach(([k, pos, im, cl]) => {
+  const keywords = (src.keywords && src.keywords.length) ? src.keywords : [];
+  if (!keywords.length) { kb.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">No Search Console keyword data yet. (GSC access needed in Apps Script)</td></tr>'; }
+  keywords.forEach(([k, pos, im, cl]) => {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${k}</td><td class="num">${pos}</td><td class="num">${Number(im).toLocaleString()}</td><td class="num">${Number(cl).toLocaleString()}</td>`;
+    tr.innerHTML = `<td>${k}</td><td class="num">${pos ?? '-'}</td><td class="num">${fmtNum(im)}</td><td class="num">${fmtNum(cl)}</td>`;
     kb.appendChild(tr);
   });
 
   const tb = document.getElementById('toolsBody'); tb.replaceChildren();
-  (src.tools || SAMPLE.tools).forEach(([n, v, t]) => {
+  const tools = (src.tools && src.tools.length) ? src.tools : (SAMPLE.tools || []);
+  if (!tools.length) { tb.innerHTML = '<tr><td colspan="3" style="color:var(--muted);">No page data yet.</td></tr>'; }
+  tools.forEach(([n, v, t]) => {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${n}</td><td class="num">${Number(v).toLocaleString()}</td><td class="num">${t}</td>`;
+    tr.innerHTML = `<td>${n}</td><td class="num">${fmtNum(v)}</td><td class="num">${t ?? '-'}</td>`;
     tb.appendChild(tr);
   });
+
+  const ts = document.getElementById('lastUpdated');
+  if (ts) ts.textContent = src.fetchedAt ? ('Last updated: ' + new Date(src.fetchedAt).toLocaleString()) : (liveData ? 'Live data loaded.' : 'Sample preview (connect Apps Script for live data).');
 }
 
 function unlock() {
@@ -120,14 +168,21 @@ document.getElementById('fetchLiveBtn').addEventListener('click', async () => {
   const url = document.getElementById('gasUrl').value.trim();
   if (!url) return;
   localStorage.setItem('tm_gas_url', url);
-  document.getElementById('liveStatus').textContent = 'Fetching live GA4 data...';
+  const status = document.getElementById('liveStatus');
+  status.textContent = 'Live GA4 data fetch ho raha hai...';
+  status.style.color = 'var(--muted)';
   try {
-    const res = await fetch(url);
-    liveData = await res.json();
-    document.getElementById('liveStatus').textContent = 'Live data loaded!';
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (data && data.error) throw new Error(data.error);
+    liveData = { ...data, fetchedAt: new Date().toISOString() };
+    status.textContent = 'Live data loaded successfully.';
+    status.style.color = 'var(--green)';
     render();
   } catch (err) {
-    document.getElementById('liveStatus').textContent = 'Error fetching live data: ' + err.message;
+    status.textContent = 'Live data fetch nahi ho paya: ' + err.message + '. (Apps Script URL / access check karein)';
+    status.style.color = 'var(--red)';
   }
 });
 

@@ -75,15 +75,18 @@
     </div>
 
     <div class="kpis">
-      <div class="card"><div class="kpi-lbl">Total Users (This Month)</div><div class="kpi-val" id="kUsers">-</div></div>
-      <div class="card"><div class="kpi-lbl">Google Clicks</div><div class="kpi-val" id="kClicks">-</div></div>
-      <div class="card"><div class="kpi-lbl">Avg. Time / User</div><div class="kpi-val" id="kTime">-</div></div>
-      <div class="card"><div class="kpi-lbl">Avg. Pages / User</div><div class="kpi-val" id="kPages">-</div></div>
+      <div class="card"><div class="kpi-lbl">Total Users</div><div class="kpi-val" id="kUsers">-</div><div style="font-size:0.72rem;color:var(--muted);margin-top:4px;" id="rangeNote">Last 7 days</div></div>
+      <div class="card"><div class="kpi-lbl">Google Clicks (GSC)</div><div class="kpi-val" id="kClicks">-</div></div>
+      <div class="card"><div class="kpi-lbl">Google Impressions (GSC)</div><div class="kpi-val" id="kImpr">-</div></div>
+      <div class="card"><div class="kpi-lbl">Avg. Engagement Time / User</div><div class="kpi-val" id="kTime">-</div></div>
     </div>
 
     <div class="grid2">
       <div class="card">
-        <div style="font-weight:700;margin-bottom:10px;">Traffic Trend</div>
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;">
+          <div style="font-weight:700;">Traffic Trend</div>
+          <div id="lastUpdated" style="font-size:0.72rem;color:var(--muted);">Sample preview (connect Apps Script for live data).</div>
+        </div>
         <canvas id="trendCanvas" width="600" height="210"></canvas>
       </div>
       <div class="card">
