@@ -12459,6 +12459,24 @@ export const TOOL_CONTENT = {
       { q: 'Does it preserve transparency?', a: 'Yes, both PNG and WebP exports preserve transparent backgrounds.' }
     ]
   },
+  'hourly-salary-overtime-calculator': {
+    tagline: 'Convert hourly wages and 1.5x overtime hours into annual salary, monthly, and bi-weekly pay.',
+    intro: 'Comparing an hourly job offer against an annual salary requires factoring in weekly hours, paid weeks per year, and 1.5x overtime pay. Our Hourly to Annual Salary & Overtime Calculator computes your annual gross, monthly gross, bi-weekly paycheck, and annual overtime earnings.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Supports 12 global currencies including USD, EUR, GBP, INR, CAD, and AUD',
+      'Calculates 1.5x overtime pay, annual, monthly, and bi-weekly pay',
+      '100% client-side privacy'
+    ],
+    steps: [
+      'Select your currency and enter your hourly wage.',
+      'Set regular hours/week, overtime hours/week, and paid weeks/year.',
+      'Review your annual salary, monthly, and bi-weekly paychecks.'
+    ],
+    faqs: [
+      { q: 'Is the Hourly to Salary Calculator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'How much is $28/hour annually?', a: 'At 40 hours/week for 52 weeks (2,080 hours), $28/hour equals $58,240/year before overtime.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

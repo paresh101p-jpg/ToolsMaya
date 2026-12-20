@@ -10437,6 +10437,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 483,
+      "slug": "hourly-salary-overtime-calculator",
+      "name": "Hourly to Annual Salary & Overtime Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"23\"/><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>",
+      "description": "Convert hourly wages and 1.5x overtime hours into annual gross salary, monthly pay, and bi-weekly paychecks across 12 currencies.",
+      "features": [
+        "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, etc.)",
+        "Calculates 1.5x overtime pay, annual salary, monthly & bi-weekly paychecks",
+        "100% client-side, no sign-up or ads"
+      ],
+      "searchVolume": 31000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }
