@@ -9411,6 +9411,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 429,
+      "slug": "navy-body-fat-calculator",
+      "name": "Body Fat Percentage (US Navy Method) & Lean Mass Calculator",
+      "category": "General Utilities",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z\"/></svg>",
+      "description": "Estimate body fat percentage, fat mass, lean body mass, and fitness category using the official US Navy circumference formula.",
+      "features": [
+        "Uses the official US Navy circumference formula for men and women",
+        "Calculates Body Fat %, Fat Mass (kg), Lean Body Mass (kg), and Fitness Category",
+        "100% private & client-side — no health data ever leaves your browser"
+      ],
+      "searchVolume": 28000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

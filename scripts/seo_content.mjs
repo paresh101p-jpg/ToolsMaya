@@ -11478,6 +11478,26 @@ export const TOOL_CONTENT = {
       { q: 'What is the average speaking speed in WPM?', a: 'Most conversational speakers and YouTubers speak at 130 to 150 words per minute.' }
     ]
   },
+  'navy-body-fat-calculator': {
+    tagline: 'Estimate body fat percentage, fat mass, and lean body mass using the US Navy circumference method.',
+    intro: 'A standard bathroom scale only shows total weight, not how much is muscle versus fat. Our Body Fat Percentage (US Navy Method) & Lean Mass Calculator uses simple tape-measure circumferences—neck, waist, and hip—to estimate your body fat %, lean mass, and fitness category.\n\nEverything runs 100% locally in your browser so your personal health measurements stay completely private.',
+    features: [
+      'Official US Navy circumference formula for both men and women',
+      'Calculates Body Fat %, Fat Mass (kg), Lean Body Mass (kg), and ACE Fitness Category',
+      'One-click summary copy'
+    ],
+    steps: [
+      'Select Male or Female.',
+      'Enter your height (cm) and weight (kg).',
+      'Measure and enter your neck, waist (at navel), and hip (for women) circumferences in cm.',
+      'Review your Body Fat %, Fat Mass, Lean Mass, and Fitness Category.'
+    ],
+    faqs: [
+      { q: 'Is the US Navy Body Fat Calculator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'How accurate is the US Navy body fat method?', a: 'It is typically within 3-4% of DEXA scans when tape measurements are taken consistently.' },
+      { q: 'Does it store my body measurements?', a: 'No. All calculations happen locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

@@ -437,6 +437,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Video Bitrate & SD Card Storage Calculator](https://toolsmaya.com/?tool=video-bitrate-storage-calculator): Calculate video file size in GB/MB and maximum SD card recording time from video bitrate (Mbps), audio bitrate, and duration.
 - [Print DPI, Megapixels & Poster Size Calculator](https://toolsmaya.com/?tool=print-dpi-size-calculator): Convert image pixel dimensions and target print DPI (300/150/72) into maximum print size in inches and centimeters, megapixels, and aspect ratio.
 - [Reading Time & Speaking Time Calculator](https://toolsmaya.com/?tool=reading-speaking-time-calculator): Calculate exact silent reading time and spoken presentation or YouTube script duration from any text with custom WPM speeds.
+- [Body Fat Percentage (US Navy Method) & Lean Mass Calculator](https://toolsmaya.com/?tool=navy-body-fat-calculator): Estimate body fat percentage, fat mass, lean body mass, and fitness category using the official US Navy circumference formula.
 
 ## Guides
 
@@ -446,6 +447,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [AI Token & API Cost Estimator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/ai-token-cost-calculator): Guide: Estimate per-request, daily, monthly, and annual LLM API costs for Gemini, GPT-4o, Claude, or custom models with 12 global currencies.
 - [Audio Bitrate & Podcast File Size Calculator Guide | Tools](https://toolsmaya.com/blog/audio-bitrate-filesize-calculator): Guide: Calculate exact MP3, AAC, and WAV audio file sizes in MB and GB from duration and bitrate (kbps) for podcasts and music. Free, private and instant.
 - [Audio Silence & Noise Remover: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/audio-silence-noise-remover): Guide: Automatically detect and remove dead air, long pauses, and low-frequency rumble from podcasts or voiceovers 100% locally in your browser.
+- [Body Fat Percentage (US Navy Method) & Lean Mass Calculator](https://toolsmaya.com/blog/navy-body-fat-calculator): Guide: Estimate body fat percentage, fat mass, lean body mass, and fitness category using the official US Navy circumference formula. Free, private.
 - [BPM Tap Tempo & Delay Time Calculator Guide | Tools Maya](https://toolsmaya.com/blog/bpm-tap-delay-ms-calculator): Guide: Tap to find BPM and calculate exact straight, dotted, and triplet delay times in milliseconds plus LFO Hz for music mixing. Free, private and instant.
 - [Camera Depth of Field (DoF) & Hyperfocal Calculator Guide](https://toolsmaya.com/blog/camera-dof-hyperfocal-calculator): Guide: Calculate near focus, far focus, total depth of field, and hyperfocal distance for Full Frame, APS-C, Micro 4/3, and 1-inch sensors. Free, private.
 - [Coffee Brew Ratio, TDS & Extraction Yield Calculator Guide](https://toolsmaya.com/blog/coffee-brew-ratio-calculator): Guide: Calculate exact coffee-to-water brew ratios, bloom water, beverage weight, and extraction yield % for V60, French Press, AeroPress, and Espresso.
