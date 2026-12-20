@@ -10608,6 +10608,22 @@
         "Average of last 5 reaction attempts and personal best saved in localStorage",
         "Mobile tap-friendly pad, 100% client-side with zero ads"
       ]
+    },
+    {
+      "id": 493,
+      "slug": "final-grade-calculator",
+      "name": "Final Grade & Weighted Average Calculator",
+      "category": "Students & Education",
+      "description": "Calculate the exact score you need on your final exam to hit your target grade, plus a dynamic weighted average class grade calculator with letter grades.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M22 10v6M2 10l10-5 10 5-10 5z\"/><path d=\"M6 12v5c3 3 9 3 12 0v-5\"/></svg>",
+      "features": [
+        "Instant final exam score needed based on current grade, target grade, and exam weight",
+        "Dynamic weighted average class grade builder with Add/Remove assignment rows",
+        "Automatic US letter grade conversion (A to F) and total weight tracker",
+        "One-click Copy Result, 100% client-side with zero uploads"
+      ]
     }
   ]
 }
