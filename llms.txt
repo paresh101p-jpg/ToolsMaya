@@ -445,6 +445,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [CSS Clamp() Fluid Typography & Spacing Generator](https://toolsmaya.com/?tool=css-clamp-fluid-generator): Generate responsive CSS clamp() values for fluid typography and spacing between mobile and desktop viewports with live preview.
 - [JSON to TypeScript Interface & Zod Schema Generator](https://toolsmaya.com/?tool=json-to-ts-zod-generator): Convert any JSON payload into clean TypeScript interfaces or Zod validation schemas instantly in your browser.
 - [SQL Formatter & Query Beautifier](https://toolsmaya.com/?tool=sql-formatter-beautifier): Format, uppercase keywords, indent, or minify raw SQL queries locally in your browser with zero server uploads.
+- [HMAC-SHA256 & Webhook Signature Generator](https://toolsmaya.com/?tool=hmac-sha256-signature-generator): Generate HMAC-SHA256, HMAC-SHA512, and HMAC-SHA1 signatures in Hex and Base64 locally in your browser using Web Crypto API.
 
 ## Guides
 
@@ -468,6 +469,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Email Subject Line Tester & Spam-Trigger Checker Guide](https://toolsmaya.com/blog/email-subject-line-spam-checker): Guide: Score email subject lines for open rate, detect spam-trigger words, and preview mobile inbox truncation 100% locally. Free, private and instant.
 - [Freelance Hourly Rate & Annual Profit Calculator Guide](https://toolsmaya.com/blog/freelance-rate-profit-calculator): Guide: Calculate your minimum freelance hourly rate, 8-hour day rate, gross revenue needed, and estimated annual taxes from your target take-home income.
 - [Freelance Retainer & Scope Creep Calculator Guide | Tools](https://toolsmaya.com/blog/freelance-retainer-scope-calculator): Guide: Calculate your true effective hourly rate, detect unpaid scope creep hours, and generate a client overage invoice summary in 12 global currencies.
+- [HMAC-SHA256 & Webhook Signature Generator Guide | Tools Maya](https://toolsmaya.com/blog/hmac-sha256-signature-generator): Guide: Generate HMAC-SHA256, HMAC-SHA512, and HMAC-SHA1 signatures in Hex and Base64 locally in your browser using Web Crypto API. Free, private and instant.
 - [Home Solar Panel Size, Battery & Payback Calculator Guide](https://toolsmaya.com/blog/solar-panel-payback-calculator): Guide: Calculate recommended home solar system size (kW), 400W panel count, net installation cost after tax credits, and payback period in years.
 - [Jet Lag Recovery Planner: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/jet-lag-recovery-planner): Guide: Calculate your time shift and get a day-by-day sleep and light-exposure jet lag plan using browser timezone data. Private and free. Free, private.
 - [JSON to CSV & Excel Table Converter Guide | Tools Maya](https://toolsmaya.com/blog/json-to-csv-table-converter): Guide: Flatten nested JSON arrays and objects into a live table preview and export Excel-ready UTF-8 CSV or TSV files 100% locally. Free, private and instant.

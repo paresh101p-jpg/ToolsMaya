@@ -235,6 +235,17 @@
     <media:thumbnail url="https://toolsmaya.com/assets/og/tool-freelance-retainer-scope-calculator.png" width="1200" height="630" />
   </item>
   <item>
+    <title>HMAC-SHA256 &amp; Webhook Signature Generator Guide | Tools Maya</title>
+    <link>https://toolsmaya.com/blog/hmac-sha256-signature-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/hmac-sha256-signature-generator</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>Developer &amp; Security</category>
+    <description>Guide: Generate HMAC-SHA256, HMAC-SHA512, and HMAC-SHA1 signatures in Hex and Base64 locally in your browser using Web Crypto API. Free, private and instant.</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-hmac-sha256-signature-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-hmac-sha256-signature-generator.png" width="1200" height="630" />
+  </item>
+  <item>
     <title>Home Solar Panel Size, Battery &amp; Payback Calculator Guide</title>
     <link>https://toolsmaya.com/blog/solar-panel-payback-calculator</link>
     <guid isPermaLink="true">https://toolsmaya.com/blog/solar-panel-payback-calculator</guid>

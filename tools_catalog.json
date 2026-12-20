@@ -9565,6 +9565,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 437,
+      "slug": "hmac-sha256-signature-generator",
+      "name": "HMAC-SHA256 & Webhook Signature Generator",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>",
+      "description": "Generate HMAC-SHA256, HMAC-SHA512, and HMAC-SHA1 signatures in Hex and Base64 locally in your browser using Web Crypto API.",
+      "features": [
+        "Supports HMAC-SHA256, HMAC-SHA512, and HMAC-SHA1",
+        "Outputs both Hex and Base64 signatures instantly",
+        "Uses browser Web Crypto API — secret keys never leave your device"
+      ],
+      "searchVolume": 19500,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

@@ -11631,6 +11631,24 @@ export const TOOL_CONTENT = {
       { q: 'Does it upload my SQL queries?', a: 'No. All formatting runs locally in your browser.' }
     ]
   },
+  'hmac-sha256-signature-generator': {
+    tagline: 'Generate HMAC-SHA256, SHA-512, and SHA-1 webhook signatures in Hex and Base64 locally.',
+    intro: 'Debugging Stripe, GitHub, or Shopify webhooks requires verifying HMAC signatures without exposing your secret keys to third-party websites. Our HMAC-SHA256 & Webhook Signature Generator computes Hex and Base64 HMAC digests using your browser native Web Crypto API.\n\nEverything runs 100% locally in your browser—your secret keys and payloads never leave your machine.',
+    features: [
+      'Supports HMAC-SHA256, HMAC-SHA512, and HMAC-SHA1',
+      'Instant Hex and Base64 signature output',
+      'Zero server calls using window.crypto.subtle'
+    ],
+    steps: [
+      'Select your HMAC algorithm (SHA-256, SHA-512, or SHA-1).',
+      'Enter your webhook secret key.',
+      'Paste the raw request payload and copy the Hex or Base64 signature.'
+    ],
+    faqs: [
+      { q: 'Is the HMAC-SHA256 Generator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Is it safe to paste my secret key here?', a: 'Yes. All cryptographic signing runs locally in your browser via Web Crypto API and nothing is ever sent to a server.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

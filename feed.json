@@ -375,6 +375,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/hmac-sha256-signature-generator",
+      "url": "https://toolsmaya.com/blog/hmac-sha256-signature-generator",
+      "title": "HMAC-SHA256 & Webhook Signature Generator Guide | Tools Maya",
+      "summary": "Guide: Generate HMAC-SHA256, HMAC-SHA512, and HMAC-SHA1 signatures in Hex and Base64 locally in your browser using Web Crypto API. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-hmac-sha256-signature-generator.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/solar-panel-payback-calculator",
       "url": "https://toolsmaya.com/blog/solar-panel-payback-calculator",
       "title": "Home Solar Panel Size, Battery & Payback Calculator Guide",
