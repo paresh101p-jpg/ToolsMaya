@@ -10861,6 +10861,34 @@ export const TOOL_CONTENT = {
       { q: 'Does it work offline?', a: 'Yes, once loaded it works completely offline.' }
     ]
   },
+  'json-to-csv-table-converter': {
+    tagline: 'Flatten nested JSON into a clean table preview and download Excel-ready CSV in one click.',
+    intro: [
+      'Exporting API responses to spreadsheets usually breaks on nested objects or mangles UTF-8 characters when opened in Excel. Many online converters cap file rows or log your JSON on their servers.',
+      'Paste any JSON array or object to flatten nested keys automatically, preview the table in your browser, and download a UTF-8 BOM CSV or TSV file.'
+    ],
+    features: [
+      'Automatically flattens nested JSON keys (e.g. metrics.mrr)',
+      'Live responsive table preview of your parsed rows',
+      'Supports Comma, Semicolon (EU Excel), and Tab (TSV) delimiters',
+      'Includes UTF-8 BOM so Excel opens special characters cleanly',
+      '100% client-side with zero data uploaded'
+    ],
+    steps: [
+      'Paste your JSON array or object into the editor.',
+      'Choose Comma, Semicolon, or Tab delimiter.',
+      'Verify columns and rows in the live table preview.',
+      'Click Download CSV (Excel-Ready) or Copy CSV.',
+      'Open the downloaded file directly in Excel or Google Sheets.'
+    ],
+    faqs: [
+      { q: 'How are nested JSON objects handled?', a: 'Nested objects are flattened into dot-notation columns like user.name and metrics.mrr.' },
+      { q: 'Why does Excel sometimes show garbled text for CSVs?', a: 'Excel needs a UTF-8 BOM header, which this tool adds automatically on download.' },
+      { q: 'Is my API JSON sent to a server?', a: 'No. Parsing and CSV generation happen 100% in your browser.' },
+      { q: 'Can I export semicolon-delimited CSV for European Excel?', a: 'Yes, select Semicolon (;) from the delimiter dropdown.' },
+      { q: 'Is there a row limit?', a: 'No artificial limit—only your browser memory.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

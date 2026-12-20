@@ -103,6 +103,17 @@
     <media:thumbnail url="https://toolsmaya.com/assets/og/tool-freelance-retainer-scope-calculator.png" width="1200" height="630" />
   </item>
   <item>
+    <title>JSON to CSV &amp; Excel Table Converter Guide | Tools Maya</title>
+    <link>https://toolsmaya.com/blog/json-to-csv-table-converter</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/json-to-csv-table-converter</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>Developer &amp; Security</category>
+    <description>Guide: Flatten nested JSON arrays and objects into a live table preview and export Excel-ready UTF-8 CSV or TSV files 100% locally. Free, private and instant.</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-json-to-csv-table-converter.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-json-to-csv-table-converter.png" width="1200" height="630" />
+  </item>
+  <item>
     <title>JWT Decoder, Claims Inspector &amp; Expiry Checker Guide</title>
     <link>https://toolsmaya.com/blog/jwt-decoder-expiry-inspector</link>
     <guid isPermaLink="true">https://toolsmaya.com/blog/jwt-decoder-expiry-inspector</guid>
