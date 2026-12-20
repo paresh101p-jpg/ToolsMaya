@@ -464,6 +464,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Text Case Converter & URL Slug Generator](https://toolsmaya.com/?tool=text-case-slug-converter): Convert any text or headline into URL slugs (kebab-case), camelCase, snake_case, Title Case, and UPPERCASE locally.
 - [HTTP Status Code Lookup Reference](https://toolsmaya.com/?tool=http-status-code-reference): Searchable HTTP status code reference (200, 301, 401, 403, 404, 429, 500, 502, 503, 504) for API and web debugging.
 - [URL Encoder, Decoder & Query String Parser](https://toolsmaya.com/?tool=url-encoder-query-parser): Encode or decode URLs with encodeURIComponent/decodeURIComponent and inspect URL query string parameters as JSON.
+- [HTML Entity Encoder & Decoder](https://toolsmaya.com/?tool=html-entity-encoder-decoder): Encode or decode HTML entities (&lt;, &gt;, &amp;, &quot;, &#39;) safely in your browser to prevent XSS and render code snippets.
 
 ## Guides
 
@@ -494,6 +495,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [HEX, RGB & HSL Color Code Converter Guide | Tools Maya](https://toolsmaya.com/blog/color-hex-rgb-hsl-converter): Guide: Convert HEX color codes into RGB, HSL, and CSS custom properties with a live interactive color picker. Free, private and instant. No sign.
 - [HMAC-SHA256 & Webhook Signature Generator Guide | Tools Maya](https://toolsmaya.com/blog/hmac-sha256-signature-generator): Guide: Generate HMAC-SHA256, HMAC-SHA512, and HMAC-SHA1 signatures in Hex and Base64 locally in your browser using Web Crypto API. Free, private and instant.
 - [Home Solar Panel Size, Battery & Payback Calculator Guide](https://toolsmaya.com/blog/solar-panel-payback-calculator): Guide: Calculate recommended home solar system size (kW), 400W panel count, net installation cost after tax credits, and payback period in years.
+- [HTML Entity Encoder & Decoder: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/html-entity-encoder-decoder): Guide: Encode or decode HTML entities (andlt;, andgt;, andamp;, andquot;, and#39;) safely in your browser to prevent XSS and render code snippets.
 - [HTTP Status Code Lookup Reference: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/http-status-code-reference): Guide: Searchable HTTP status code reference (200, 301, 401, 403, 404, 429, 500, 502, 503, 504) for API and web debugging. Free, private and instant.
 - [Jet Lag Recovery Planner: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/jet-lag-recovery-planner): Guide: Calculate your time shift and get a day-by-day sleep and light-exposure jet lag plan using browser timezone data. Private and free. Free, private.
 - [JSON to CSV & CSV to JSON Converter Guide | Tools Maya](https://toolsmaya.com/blog/json-csv-two-way-converter): Guide: Convert JSON arrays to CSV spreadsheets or CSV rows back to JSON arrays instantly and privately in your browser. Free, private and instant.

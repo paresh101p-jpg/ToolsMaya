@@ -9929,6 +9929,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 456,
+      "slug": "html-entity-encoder-decoder",
+      "name": "HTML Entity Encoder & Decoder",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/></svg>",
+      "description": "Encode or decode HTML entities (&lt;, &gt;, &amp;, &quot;, &#39;) safely in your browser to prevent XSS and render code snippets.",
+      "features": [
+        "Encodes &, <, >, quotes, and apostrophes into safe HTML entities",
+        "Decodes HTML entities back to readable characters",
+        "100% client-side, instant output"
+      ],
+      "searchVolume": 21000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

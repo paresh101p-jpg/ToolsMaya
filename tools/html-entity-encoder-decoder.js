@@ -1,0 +1,84 @@
+export function mount(container) {
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'max-width:760px;margin:0 auto;display:grid;gap:16px;font-family:inherit;';
+
+  const cardStyle = 'background:var(--surface,#141824);border:1px solid var(--border,rgba(255,255,255,0.1));border-radius:14px;padding:18px;';
+  const labelStyle = 'display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;color:var(--text-muted,#9aa4b2);';
+  const inputStyle = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(255,255,255,0.14));background:var(--bg,#0d1117);color:var(--text,#f3f4f6);font-size:0.9rem;font-family:monospace;';
+
+  const inCard = document.createElement('div');
+  inCard.style.cssText = cardStyle + 'display:grid;gap:12px;';
+
+  const lbl = document.createElement('label');
+  lbl.textContent = 'Enter HTML or Encoded Entities';
+  lbl.style.cssText = labelStyle;
+
+  const inArea = document.createElement('textarea');
+  inArea.rows = 5;
+  inArea.value = '<div class="card">Hello & "Welcome" to Tools Maya!</div>';
+  inArea.style.cssText = inputStyle + 'resize:vertical;';
+
+  const btnRow = document.createElement('div');
+  btnRow.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;';
+
+  const encBtn = document.createElement('button');
+  encBtn.type = 'button';
+  encBtn.textContent = 'Encode Entities';
+  encBtn.style.cssText = 'padding:10px 14px;border-radius:10px;border:none;background:var(--accent,#6366f1);color:#fff;font-weight:600;cursor:pointer;';
+
+  const decBtn = document.createElement('button');
+  decBtn.type = 'button';
+  decBtn.textContent = 'Decode Entities';
+  decBtn.style.cssText = 'padding:10px 14px;border-radius:10px;border:1px solid var(--border,rgba(255,255,255,0.2));background:transparent;color:var(--text,#f3f4f6);font-weight:600;cursor:pointer;';
+
+  btnRow.appendChild(encBtn);
+  btnRow.appendChild(decBtn);
+
+  inCard.appendChild(lbl);
+  inCard.appendChild(inArea);
+  inCard.appendChild(btnRow);
+
+  const outCard = document.createElement('div');
+  outCard.style.cssText = cardStyle + 'display:grid;gap:10px;';
+
+  const outArea = document.createElement('textarea');
+  outArea.rows = 5;
+  outArea.readOnly = true;
+  outArea.style.cssText = inputStyle + 'resize:vertical;color:#86efac;';
+
+  const copyBtn = document.createElement('button');
+  copyBtn.type = 'button';
+  copyBtn.textContent = 'Copy Result';
+  copyBtn.style.cssText = 'padding:10px 16px;border-radius:10px;border:1px solid var(--border,rgba(255,255,255,0.2));background:transparent;color:var(--text,#f3f4f6);font-weight:600;cursor:pointer;justify-self:start;';
+
+  outCard.appendChild(outArea);
+  outCard.appendChild(copyBtn);
+
+  wrap.appendChild(inCard);
+  wrap.appendChild(outCard);
+  container.replaceChildren(wrap);
+
+  function encodeEntities(str) {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function decodeEntities(str) {
+    return str
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&amp;/g, '&');
+  }
+
+  encBtn.addEventListener('click', () => { outArea.value = encodeEntities(inArea.value); });
+  decBtn.addEventListener('click', () => { outArea.value = decodeEntities(inArea.value); });
+  copyBtn.addEventListener('click', () => navigator.clipboard.writeText(outArea.value).catch(() => {}));
+
+  outArea.value = encodeEntities(inArea.value);
+}

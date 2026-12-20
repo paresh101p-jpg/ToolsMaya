@@ -501,6 +501,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/html-entity-encoder-decoder",
+      "url": "https://toolsmaya.com/blog/html-entity-encoder-decoder",
+      "title": "HTML Entity Encoder & Decoder: Free Tool, Examples & FAQ",
+      "summary": "Guide: Encode or decode HTML entities (andlt;, andgt;, andamp;, andquot;, and#39;) safely in your browser to prevent XSS and render code snippets.",
+      "image": "https://toolsmaya.com/assets/og/tool-html-entity-encoder-decoder.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/http-status-code-reference",
       "url": "https://toolsmaya.com/blog/http-status-code-reference",
       "title": "HTTP Status Code Lookup Reference: Free Tool, Examples & FAQ",

@@ -11972,6 +11972,24 @@ export const TOOL_CONTENT = {
       { q: 'Does it upload my URLs or tokens?', a: 'No. Everything runs locally in your browser.' }
     ]
   },
+  'html-entity-encoder-decoder': {
+    tagline: 'Encode or decode HTML entities safely in your browser to prevent XSS and display code snippets.',
+    intro: 'Displaying raw HTML snippets inside web pages or emails requires escaping special characters like <, >, &, and quotes. Our HTML Entity Encoder & Decoder converts raw HTML into safe entities and decodes them back in one click.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Encodes &, <, >, double quotes, and single quotes',
+      'Decodes HTML entities back to plain characters',
+      'One-click copy'
+    ],
+    steps: [
+      'Paste your HTML or encoded text.',
+      'Click Encode Entities or Decode Entities.',
+      'Copy the result.'
+    ],
+    faqs: [
+      { q: 'Is the HTML Entity Encoder free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it upload my HTML?', a: 'No. Everything runs locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
