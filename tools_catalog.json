@@ -9776,6 +9776,26 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 448,
+      "slug": "regex-tester-live-tool",
+      "name": "Regex Tester & Live Match Inspector",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg>",
+      "description": "Test JavaScript regular expressions (RegExp) with custom flags (g, i, m) and inspect every match and index locally.",
+      "features": [
+        "Real-time JavaScript RegExp evaluation",
+        "Supports g, i, m, s, u flags",
+        "Lists every match with its exact character index",
+        "100% client-side, no server uploads"
+      ],
+      "searchVolume": 35000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

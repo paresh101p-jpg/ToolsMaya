@@ -456,6 +456,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [JSON-LD Schema Markup Generator (Article, App, FAQ)](https://toolsmaya.com/?tool=json-ld-schema-generator): Generate valid Schema.org JSON-LD structured data for Article, SoftwareApplication, and FAQPage rich snippets.
 - [Robots.txt Generator & AI Crawler Blocker](https://toolsmaya.com/?tool=robots-txt-ai-generator): Generate a clean robots.txt file with sitemap links, disallowed paths, and optional GPTBot/ClaudeBot AI crawler blocking.
 - [UTM Campaign URL Builder](https://toolsmaya.com/?tool=utm-campaign-url-builder): Build clean Google Analytics 4 (GA4) UTM tracking URLs with source, medium, campaign, term, and content parameters.
+- [Regex Tester & Live Match Inspector](https://toolsmaya.com/?tool=regex-tester-live-tool): Test JavaScript regular expressions (RegExp) with custom flags (g, i, m) and inspect every match and index locally.
 
 ## Guides
 
@@ -497,6 +498,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Pomodoro Focus Timer & Session Tracker Guide | Tools Maya](https://toolsmaya.com/blog/pomodoro-focus-timer): Guide: Stay productive with a distraction-free 25/5/15 Pomodoro focus timer and session counter running 100% locally in your browser. Free, private.
 - [Print DPI, Megapixels & Poster Size Calculator Guide](https://toolsmaya.com/blog/print-dpi-size-calculator): Guide: Convert image pixel dimensions and target print DPI (300/150/72) into maximum print size in inches and centimeters, megapixels, and aspect ratio.
 - [Reading Time & Speaking Time Calculator Guide | Tools Maya](https://toolsmaya.com/blog/reading-speaking-time-calculator): Guide: Calculate exact silent reading time and spoken presentation or YouTube script duration from any text with custom WPM speeds. Free, private and instant.
+- [Regex Tester & Live Match Inspector Guide | Tools Maya](https://toolsmaya.com/blog/regex-tester-live-tool): Guide: Test JavaScript regular expressions (RegExp) with custom flags (g, i, m) and inspect every match and index locally. Free, private and instant.
 - [Remote Salary & Purchasing Power Parity (PPP) Converter](https://toolsmaya.com/blog/remote-salary-ppp-converter): Guide: Compare remote job offers and salaries across 15 countries using Purchasing Power Parity (PPP) and local currency conversion. Free, private.
 - [Rent vs Buy Home Affordability Calculator Guide | Tools Maya](https://toolsmaya.com/blog/rent-vs-buy-home-calculator): Guide: Compare the 5 to 30 year net wealth of buying a home versus renting and investing the down payment across 12 global currencies. Free, private.
 - [Robots.txt Generator & AI Crawler Blocker Guide | Tools Maya](https://toolsmaya.com/blog/robots-txt-ai-generator): Guide: Generate a clean robots.txt file with sitemap links, disallowed paths, and optional GPTBot/ClaudeBot AI crawler blocking. Free, private and instant.

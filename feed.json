@@ -699,6 +699,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/regex-tester-live-tool",
+      "url": "https://toolsmaya.com/blog/regex-tester-live-tool",
+      "title": "Regex Tester & Live Match Inspector Guide | Tools Maya",
+      "summary": "Guide: Test JavaScript regular expressions (RegExp) with custom flags (g, i, m) and inspect every match and index locally. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-regex-tester-live-tool.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/remote-salary-ppp-converter",
       "url": "https://toolsmaya.com/blog/remote-salary-ppp-converter",
       "title": "Remote Salary & Purchasing Power Parity (PPP) Converter",

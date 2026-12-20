@@ -11831,6 +11831,24 @@ export const TOOL_CONTENT = {
       { q: 'Does it work with Google Analytics 4 (GA4)?', a: 'Yes, GA4 automatically reads standard utm_source, utm_medium, and utm_campaign parameters.' }
     ]
   },
+  'regex-tester-live-tool': {
+    tagline: 'Test JavaScript regular expressions with custom flags and inspect every match and index locally.',
+    intro: 'Writing regular expressions for email validation, log parsing, or URL routing is much faster with instant visual feedback. Our Regex Tester & Live Match Inspector evaluates your JavaScript RegExp pattern in real time and lists every match with its exact index.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Real-time JavaScript RegExp matching',
+      'Supports g, i, m, s, u flags',
+      'Displays match count and exact character index for every match'
+    ],
+    steps: [
+      'Enter your Regular Expression pattern.',
+      'Set your RegExp flags (e.g., g for global, i for case-insensitive).',
+      'Paste your test text and inspect the matched results.'
+    ],
+    faqs: [
+      { q: 'Is the Regex Tester free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it upload my test strings?', a: 'No. Everything runs locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
