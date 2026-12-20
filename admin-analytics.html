@@ -214,9 +214,10 @@
         sessionStorage.setItem('tm_admin_ok', '1');
         document.getElementById('lockScreen').style.display = 'none';
         document.getElementById('app').style.display = 'grid';
-        const savedUrl = localStorage.getItem('tm_gas_url') || '';
+        const savedUrl = localStorage.getItem('tm_gas_url') || 'https://script.google.com/macros/s/AKfycbzRJRkT6wj-ZuuA4kNzur7irY84_VDmMy9uI3grDOtMRwXanHAJoHPuBB7BaKbOqQUh/exec';
         document.getElementById('gasUrl').value = savedUrl;
         render();
+        document.getElementById('fetchLiveBtn').click();
       } else {
         document.getElementById('lockErr').textContent = 'Wrong passkey. Access denied.';
       }
