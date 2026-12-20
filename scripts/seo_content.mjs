@@ -11085,6 +11085,34 @@ export const TOOL_CONTENT = {
       { q: 'Is it free?', a: 'Yes, 100% free.' }
     ]
   },
+  'camera-dof-hyperfocal-calculator': {
+    tagline: 'Calculate exact Depth of Field, Near/Far focus limits, and Hyperfocal Distance for any camera sensor.',
+    intro: [
+      'Shooting landscapes or portraits without knowing your exact hyperfocal distance or depth of field leads to soft backgrounds or missed eyes. Paid photography apps charge $10+ just for basic optical math.',
+      'Pick your sensor size, focal length, aperture, and subject distance. You immediately see near focus, far focus, total DoF, and hyperfocal distance in meters.'
+    ],
+    features: [
+      'Presets for Full Frame, Sony/Nikon APS-C, Canon APS-C, Micro 4/3, and 1-inch',
+      'Calculates Near Focus Limit, Far Focus Limit, and Total DoF',
+      'Exact Hyperfocal Distance for front-to-back sharp landscapes',
+      'One-click copyable field notes',
+      'Works offline in any mobile or desktop browser'
+    ],
+    steps: [
+      'Select your Camera Sensor (CoC).',
+      'Enter your lens Focal Length in mm.',
+      'Set your Aperture (f-stop) and Subject Distance in meters.',
+      'Read your Near/Far Focus Limits and Hyperfocal Distance.',
+      'Click Copy DoF Field Notes to save for your shoot.'
+    ],
+    faqs: [
+      { q: 'What is Hyperfocal Distance?', a: 'It is the closest focusing distance at which everything from half that distance to infinity stays acceptably sharp.' },
+      { q: 'Why does sensor size change Depth of Field?', a: 'Smaller sensors use a smaller Circle of Confusion (CoC) and require shorter focal lengths for the same framing.' },
+      { q: 'Does this work offline on location?', a: 'Yes, once loaded it runs 100% locally.' },
+      { q: 'What aperture is best for hyperfocal landscapes?', a: 'f/8 to f/11 usually balances deep DoF with peak lens sharpness.' },
+      { q: 'Is it free?', a: 'Yes, 100% free.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
