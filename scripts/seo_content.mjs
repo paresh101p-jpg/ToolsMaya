@@ -11920,6 +11920,23 @@ export const TOOL_CONTENT = {
       { q: 'Why use HSL in CSS?', a: 'HSL makes it easy to create lighter or darker hover states by adjusting only the lightness percentage.' }
     ]
   },
+  'text-case-slug-converter': {
+    tagline: 'Convert any text into SEO URL slugs, camelCase, snake_case, Title Case, and UPPERCASE.',
+    intro: 'Formatting variable names, database columns, and SEO-friendly URL slugs by hand wastes time. Our Text Case Converter & URL Slug Generator transforms any title into kebab-case slugs, camelCase, snake_case, Title Case, and UPPERCASE in real time.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Instant URL slug (kebab-case), camelCase, snake_case, Title Case, and UPPERCASE',
+      'Cleanly strips punctuation for SEO URLs',
+      '100% client-side'
+    ],
+    steps: [
+      'Type or paste any headline or phrase.',
+      'Copy the URL slug, camelCase, snake_case, or Title Case output.'
+    ],
+    faqs: [
+      { q: 'Is the Text Case & Slug Converter free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it upload my text?', a: 'No. Everything runs locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

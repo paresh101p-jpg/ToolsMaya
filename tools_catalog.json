@@ -9872,6 +9872,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 453,
+      "slug": "text-case-slug-converter",
+      "name": "Text Case Converter & URL Slug Generator",
+      "category": "General Utilities",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 7 4 4 20 4 20 7\"/><line x1=\"9\" y1=\"20\" x2=\"15\" y2=\"20\"/><line x1=\"12\" y1=\"4\" x2=\"12\" y2=\"20\"/></svg>",
+      "description": "Convert any text or headline into URL slugs (kebab-case), camelCase, snake_case, Title Case, and UPPERCASE locally.",
+      "features": [
+        "Generates URL slug, camelCase, snake_case, Title Case & UPPERCASE",
+        "Strips special characters cleanly for SEO URLs",
+        "100% client-side, instant output"
+      ],
+      "searchVolume": 27000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

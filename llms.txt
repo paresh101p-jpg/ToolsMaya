@@ -461,6 +461,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [JWT Decoder & Expiry Inspector](https://toolsmaya.com/?tool=jwt-decoder-inspector): Decode JSON Web Tokens (JWT) header and payload claims and check token expiration (exp) 100% locally in your browser.
 - [JSON to CSV & CSV to JSON Converter](https://toolsmaya.com/?tool=json-csv-two-way-converter): Convert JSON arrays to CSV spreadsheets or CSV rows back to JSON arrays instantly and privately in your browser.
 - [HEX, RGB & HSL Color Code Converter](https://toolsmaya.com/?tool=color-hex-rgb-hsl-converter): Convert HEX color codes into RGB, HSL, and CSS custom properties with a live interactive color picker.
+- [Text Case Converter & URL Slug Generator](https://toolsmaya.com/?tool=text-case-slug-converter): Convert any text or headline into URL slugs (kebab-case), camelCase, snake_case, Title Case, and UPPERCASE locally.
 
 ## Guides
 
@@ -517,6 +518,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Stream Bitrate & Upload Speed Calculator Guide | Tools Maya](https://toolsmaya.com/blog/stream-bitrate-calculator): Guide: Calculate optimal OBS video bitrate, audio bitrate, and minimum upload speed with 25% headroom for Twitch, YouTube Live, and Kick. Free, private.
 - [SVG Wave & Section Divider Generator Guide | Tools Maya](https://toolsmaya.com/blog/svg-wave-blob-generator): Guide: Generate clean, responsive SVG wave section dividers for landing pages with custom colors, wave peaks, and heights. Free, private and instant.
 - [TDEE, BMR & Macro Split Calculator Guide | Tools Maya](https://toolsmaya.com/blog/tdee-bmr-macro-calculator): Guide: Calculate your Mifflin-St Jeor BMR, daily TDEE maintenance calories, and protein/carbs/fat macro split for fat loss or lean bulk. Free, private.
+- [Text Case Converter & URL Slug Generator Guide | Tools Maya](https://toolsmaya.com/blog/text-case-slug-converter): Guide: Convert any text or headline into URL slugs (kebab-case), camelCase, snake_case, Title Case, and UPPERCASE locally. Free, private and instant.
 - [Unix Timestamp & ISO 8601 Date Converter Guide | Tools Maya](https://toolsmaya.com/blog/unix-timestamp-iso-converter): Guide: Convert Unix epoch timestamps (seconds or milliseconds) into UTC, ISO 8601, and local human-readable dates locally. Free, private and instant.
 - [UTM Campaign URL Builder: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/utm-campaign-url-builder): Guide: Build clean Google Analytics 4 (GA4) UTM tracking URLs with source, medium, campaign, term, and content parameters. Free, private and instant.
 - [UUID v4, ULID & NanoID Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/uuid-ulid-nanoid-generator): Guide: Generate cryptographically secure UUID v4, lexicographically sortable ULID, and URL-safe NanoID identifiers in bulk locally. Free, private and instant.
