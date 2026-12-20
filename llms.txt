@@ -493,6 +493,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [SVG to PNG & WebP Converter](https://toolsmaya.com/?tool=svg-to-png-webp-converter): Convert SVG code or .svg files into high-resolution transparent PNG or lightweight WebP images locally in your browser.
 - [Hourly to Annual Salary & Overtime Calculator](https://toolsmaya.com/?tool=hourly-salary-overtime-calculator): Convert hourly wages and 1.5x overtime hours into annual gross salary, monthly pay, and bi-weekly paychecks across 12 currencies.
 - [Text Diff & Line-by-Line Comparator](https://toolsmaya.com/?tool=text-diff-line-comparator): Compare two text blocks or code snippets line by line and spot added (+) and removed (-) lines locally in your browser.
+- [US 1099 Self-Employment Tax & Quarterly Estimator](https://toolsmaya.com/?tool=1099-self-employment-tax-estimator): Estimate US 1099 self-employment tax (15.3% on 92.35% net profit), federal income tax, and IRS quarterly estimated payments.
 
 ## Guides
 
@@ -582,6 +583,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Tip & Restaurant Bill Split Calculator Guide | Tools Maya](https://toolsmaya.com/blog/tip-bill-split-calculator): Guide: Calculate restaurant tip amount, total bill with tip, and exact per-person split in seconds. Free, private and instant. No sign-up, no uploads.
 - [Unix Timestamp & ISO 8601 Date Converter Guide | Tools Maya](https://toolsmaya.com/blog/unix-timestamp-iso-converter): Guide: Convert Unix epoch timestamps (seconds or milliseconds) into UTC, ISO 8601, and local human-readable dates locally. Free, private and instant.
 - [URL Encoder, Decoder & Query String Parser Guide | Tools](https://toolsmaya.com/blog/url-encoder-query-parser): Guide: Encode or decode URLs with encodeURIComponent/decodeURIComponent and inspect URL query string parameters as JSON. Free, private and instant.
+- [US 1099 Self-Employment Tax & Quarterly Estimator Guide](https://toolsmaya.com/blog/1099-self-employment-tax-estimator): Guide: Estimate US 1099 self-employment tax (15.3% on 92.35% net profit), federal income tax, and IRS quarterly estimated payments. Free, private and instant.
 - [UTM Campaign URL Builder: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/utm-campaign-url-builder): Guide: Build clean Google Analytics 4 (GA4) UTM tracking URLs with source, medium, campaign, term, and content parameters. Free, private and instant.
 - [UUID v4, ULID & NanoID Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/uuid-ulid-nanoid-generator): Guide: Generate cryptographically secure UUID v4, lexicographically sortable ULID, and URL-safe NanoID identifiers in bulk locally. Free, private and instant.
 - [Video Bitrate & SD Card Storage Calculator Guide | Tools](https://toolsmaya.com/blog/video-bitrate-storage-calculator): Guide: Calculate video file size in GB/MB and maximum SD card recording time from video bitrate (Mbps), audio bitrate, and duration. Free, private.

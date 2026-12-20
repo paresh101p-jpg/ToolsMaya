@@ -12494,6 +12494,23 @@ export const TOOL_CONTENT = {
       { q: 'Does it upload my text or code?', a: 'No. Everything runs locally in your browser.' }
     ]
   },
+  '1099-self-employment-tax-estimator': {
+    tagline: 'Estimate US 1099 self-employment tax (15.3%) and IRS quarterly estimated payments.',
+    intro: 'US freelancers, gig workers, and 1099 contractors must pay both the 15.3% Self-Employment tax and federal income tax. Our US 1099 Self-Employment Tax & Quarterly Estimator calculates your net profit, SE tax on 92.35% of net earnings, and quarterly IRS payment.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Instant Net Profit, 15.3% SE Tax, and Quarterly Payment breakdown',
+      '100% client-side privacy'
+    ],
+    steps: [
+      'Enter your Gross 1099 Income and Business Deductions.',
+      'Set your estimated effective federal tax rate %.',
+      'Review your Self-Employment Tax and Quarterly IRS Payment.'
+    ],
+    faqs: [
+      { q: 'Is the 1099 Self-Employment Tax Estimator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'How is US Self-Employment tax calculated?', a: 'SE tax is 15.3% (12.4% Social Security + 2.9% Medicare) applied to 92.35% of your net self-employment profit.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

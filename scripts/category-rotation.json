@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 151,
-  "lastCategory": "Developer & Diff",
-  "totalRuns": 234,
-  "nextIndex": 152,
+  "lastIndex": 152,
+  "lastCategory": "US Tax & 1099",
+  "totalRuns": 235,
+  "nextIndex": 153,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
