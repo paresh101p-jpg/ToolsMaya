@@ -93,14 +93,23 @@
         "Annual vs. Hourly Reverse Lookup: Ability to input a target annual salary to instantly calculate the required hourly rate and overtime needed to reach it."
       ],
       "discoveredAt": "2026-12-19T22:05:00.228Z"
+    },
+    {
+      "slug": "bulk-webp-avif-converter",
+      "name": "Bulk Image Compressor & WebP/AVIF Converter",
+      "category": "Image & Media",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Dynamic Image Cropping & Rotation: Crop, rotate, or flip images in bulk before conversion.",
+        "Custom Watermarking: Apply text or image watermarks across multiple images simultaneously.",
+        "Multi-Format Split Output: Convert a single batch of source images into multiple target formats (e.g., both WebP and AVIF) simultaneously.",
+        "Bulk Padding & Canvas Resize: Add padding, change aspect ratio, or fit images to exact dimensions in bulk.",
+        "Animated WebP/GIF Support: Optimize, resize, and convert animated WebP and GIF files."
+      ],
+      "discoveredAt": "2026-12-20T00:54:39.970Z"
     }
   ],
   "checkedToday": {
-    "concrete-calculator": "2026-12-19",
-    "paycheck-calculator": "2026-12-19",
-    "us-freelance-invoice-generator": "2026-12-19",
-    "mortgage-hoa-simulator": "2026-12-19",
-    "roth-ira-401k-visualizer": "2026-12-19",
-    "hourly-to-salary-overtime": "2026-12-19"
+    "bulk-webp-avif-converter": "2026-12-20"
   }
 }
