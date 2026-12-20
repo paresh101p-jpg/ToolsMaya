@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-20T11:18:48.168Z",
-  "count": 2,
+  "generatedAt": "2026-12-20T11:32:18.137Z",
+  "count": 3,
   "tools": {
     "shipping-label-packing-slip-generator": {
       "name": "Shipping Label & Packing Slip Generator",
@@ -21,6 +21,16 @@
       "issues": [
         "CRITICAL: Live tool \"Courier Tracking Number Validator & Identifier\" has no module",
         "HIGH: Tool has no mount(): Courier Tracking Number Validator & Identifier"
+      ]
+    },
+    "base64-text-encoder-decoder": {
+      "name": "Base64 UTF-8 Text Encoder & Decoder",
+      "category": "Developer & Security",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Base64 UTF-8 Text Encoder & Decoder"
       ]
     }
   }
