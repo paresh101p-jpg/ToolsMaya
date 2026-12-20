@@ -12335,6 +12335,22 @@ export const TOOL_CONTENT = {
       { q: 'What is a standard restaurant tip?', a: 'In the US, 15% to 20% is standard for dine-in table service.' }
     ]
   },
+  'roman-numeral-converter-tool': {
+    tagline: 'Convert numbers between integers (1-3999) and Roman numerals instantly.',
+    intro: 'Reading copyright years, Super Bowl numbers, or chapter headings in Roman numerals is effortless with a two-way converter. Our Roman Numeral & Integer Converter translates any number from 1 to 3999 into Roman numerals and back in real time.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Two-way Integer to Roman and Roman to Integer conversion',
+      '100% client-side'
+    ],
+    steps: [
+      'Type an integer (1-3999) or a Roman numeral (e.g., MMXXVI).',
+      'Read the converted value immediately.'
+    ],
+    faqs: [
+      { q: 'Is the Roman Numeral Converter free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'What is 2026 in Roman numerals?', a: '2026 in Roman numerals is MMXXVI.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

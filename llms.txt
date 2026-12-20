@@ -484,6 +484,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Date Difference & Business Days Calculator](https://toolsmaya.com/?tool=date-diff-business-days-calculator): Calculate calendar days, business days (Monday-Friday), and weeks between any two dates locally in your browser.
 - [Sleep Cycle & Best Bedtime Calculator](https://toolsmaya.com/?tool=sleep-cycle-wakeup-calculator): Find the best bedtime to wake up refreshed between 90-minute REM sleep cycles based on your target wake-up time.
 - [Tip & Restaurant Bill Split Calculator](https://toolsmaya.com/?tool=tip-bill-split-calculator): Calculate restaurant tip amount, total bill with tip, and exact per-person split in seconds.
+- [Roman Numeral & Integer Converter](https://toolsmaya.com/?tool=roman-numeral-converter-tool): Convert numbers between standard integers (1-3999) and Roman numerals (I, V, X, L, C, D, M) instantly in your browser.
 
 ## Guides
 
@@ -549,6 +550,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Remote Salary & Purchasing Power Parity (PPP) Converter](https://toolsmaya.com/blog/remote-salary-ppp-converter): Guide: Compare remote job offers and salaries across 15 countries using Purchasing Power Parity (PPP) and local currency conversion. Free, private.
 - [Rent vs Buy Home Affordability Calculator Guide | Tools Maya](https://toolsmaya.com/blog/rent-vs-buy-home-calculator): Guide: Compare the 5 to 30 year net wealth of buying a home versus renting and investing the down payment across 12 global currencies. Free, private.
 - [Robots.txt Generator & AI Crawler Blocker Guide | Tools Maya](https://toolsmaya.com/blog/robots-txt-ai-generator): Guide: Generate a clean robots.txt file with sitemap links, disallowed paths, and optional GPTBot/ClaudeBot AI crawler blocking. Free, private and instant.
+- [Roman Numeral & Integer Converter: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/roman-numeral-converter-tool): Guide: Convert numbers between standard integers (1-3999) and Roman numerals (I, V, X, L, C, D, M) instantly in your browser. Free, private and instant.
 - [SaaS Churn, LTV & CAC Payback Calculator Guide | Tools Maya](https://toolsmaya.com/blog/saas-ltv-cac-churn-calculator): Guide: Calculate SaaS Customer Lifetime Value (LTV), LTV:CAC ratio, CAC payback period in months, and annualized churn rate. Free, private and instant.
 - [SaaS MRR, Churn & LTV/CAC Calculator Guide | Tools Maya](https://toolsmaya.com/blog/saas-mrr-churn-ltv-calculator): Guide: Calculate SaaS MRR, ARR, customer lifetime value (LTV), LTV:CAC ratio, and CAC payback months in 12 global currencies. Free, private and instant.
 - [Secure Random Password Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/secure-password-passphrase-gen): Guide: Generate cryptographically strong random passwords (8-128 chars) locally using browser Web Crypto API. Free, private and instant. No sign.
