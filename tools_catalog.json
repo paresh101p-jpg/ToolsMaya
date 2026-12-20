@@ -10268,6 +10268,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 474,
+      "slug": "sleep-cycle-wakeup-calculator",
+      "name": "Sleep Cycle & Best Bedtime Calculator",
+      "category": "General Utilities",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/></svg>",
+      "description": "Find the best bedtime to wake up refreshed between 90-minute REM sleep cycles based on your target wake-up time.",
+      "features": [
+        "Calculates optimal bedtimes for 4, 5, and 6 90-minute sleep cycles",
+        "Accounts for customizable fall-asleep latency (default 15 mins)",
+        "100% client-side, no ads"
+      ],
+      "searchVolume": 39000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

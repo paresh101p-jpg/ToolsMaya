@@ -12283,6 +12283,24 @@ export const TOOL_CONTENT = {
       { q: 'Does it exclude weekends?', a: 'Yes, Business Days counts Monday through Friday and excludes Saturdays and Sundays.' }
     ]
   },
+  'sleep-cycle-wakeup-calculator': {
+    tagline: 'Find the best bedtime to wake up refreshed between 90-minute REM sleep cycles.',
+    intro: 'Waking up in the middle of deep sleep leaves you groggy, even after 7 hours in bed. Our Sleep Cycle & Best Bedtime Calculator works backward from your alarm time using 90-minute sleep cycles and your fall-asleep time.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Calculates optimal bedtimes for 4, 5, and 6 full 90-minute cycles',
+      'Customizable minutes to fall asleep',
+      '100% client-side'
+    ],
+    steps: [
+      'Set your target wake-up time.',
+      'Adjust how many minutes it usually takes you to fall asleep.',
+      'Pick one of the recommended bedtimes (5 or 6 cycles is ideal).'
+    ],
+    faqs: [
+      { q: 'Is the Sleep Cycle Calculator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'How long is one sleep cycle?', a: 'A typical human sleep cycle lasts about 90 minutes, and most adults feel best after 5 cycles (7.5 hours) or 6 cycles (9 hours).' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

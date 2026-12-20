@@ -482,6 +482,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Discount, Sales Tax & Final Price Calculator](https://toolsmaya.com/?tool=percentage-discount-margin-calculator): Calculate savings, discounted subtotal, sales tax/VAT amount, and final checkout price in seconds.
 - [Exact Age & Next Birthday Countdown Calculator](https://toolsmaya.com/?tool=exact-age-birthday-calculator): Calculate your exact age in years, months, and days, total days lived, and days remaining until your next birthday.
 - [Date Difference & Business Days Calculator](https://toolsmaya.com/?tool=date-diff-business-days-calculator): Calculate calendar days, business days (Monday-Friday), and weeks between any two dates locally in your browser.
+- [Sleep Cycle & Best Bedtime Calculator](https://toolsmaya.com/?tool=sleep-cycle-wakeup-calculator): Find the best bedtime to wake up refreshed between 90-minute REM sleep cycles based on your target wake-up time.
 
 ## Guides
 
@@ -552,6 +553,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Secure Random Password Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/secure-password-passphrase-gen): Guide: Generate cryptographically strong random passwords (8-128 chars) locally using browser Web Crypto API. Free, private and instant. No sign.
 - [SHA-256, SHA-512 & SHA-1 Hash Generator Guide | Tools Maya](https://toolsmaya.com/blog/sha256-sha512-hash-generator): Guide: Compute SHA-256, SHA-512, and SHA-1 cryptographic hex digests locally in your browser using Web Crypto API. Free, private and instant.
 - [Shipping Box Dimensional Weight & CBM Calculator Guide](https://toolsmaya.com/blog/shipping-dim-weight-cbm-calculator): Guide: Calculate shipping box CBM (cubic meters), dimensional/volumetric weight, and carrier billable weight for Air Express and Sea Freight.
+- [Sleep Cycle & Best Bedtime Calculator Guide | Tools Maya](https://toolsmaya.com/blog/sleep-cycle-wakeup-calculator): Guide: Find the best bedtime to wake up refreshed between 90-minute REM sleep cycles based on your target wake-up time. Free, private and instant.
 - [Solar Battery Backup & Inverter Size Calculator Guide](https://toolsmaya.com/blog/solar-battery-backup-calculator): Guide: Calculate required home solar battery bank capacity in kWh and Amp-hours (Ah) plus minimum inverter wattage for power outage backup. Free, private.
 - [SQL Formatter & Query Beautifier: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/sql-formatter-beautifier): Guide: Format, uppercase keywords, indent, or minify raw SQL queries locally in your browser with zero server uploads. Free, private and instant.
 - [Stream Bitrate & Upload Speed Calculator Guide | Tools Maya](https://toolsmaya.com/blog/stream-bitrate-calculator): Guide: Calculate optimal OBS video bitrate, audio bitrate, and minimum upload speed with 25% headroom for Twitch, YouTube Live, and Kick. Free, private.
