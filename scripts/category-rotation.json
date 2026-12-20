@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 80,
-  "lastCategory": "Freelance & Business",
-  "totalRuns": 163,
-  "nextIndex": 81,
+  "lastIndex": 81,
+  "lastCategory": "EV & Mobility",
+  "totalRuns": 164,
+  "nextIndex": 82,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
