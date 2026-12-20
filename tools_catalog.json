@@ -10543,6 +10543,22 @@
         "One-click export to CSS :root variables, JSON palette, or PNG swatch card",
         "Live 0% to 100% progress indicator, 100% client-side with zero uploads"
       ]
+    },
+    {
+      "id": 489,
+      "slug": "cooking-measurement-converter",
+      "name": "US Cooking & Baking Measurement Converter",
+      "category": "US Converters",
+      "description": "Convert US cups, tablespoons, teaspoons, fl oz, ml, grams, and ounces with real ingredient density plus oven temperature (°F, °C, Gas Mark) and recipe scaling.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M6 2h12l-1 14H7L6 2z\"/><line x1=\"8\" y1=\"19\" x2=\"16\" y2=\"19\"/></svg>",
+      "features": [
+        "Convert between cups, tbsp, tsp, fl oz, pints, quarts, gallons, mL, L, g, kg, oz, and lb",
+        "12 common baking ingredient densities for accurate volume-to-weight conversion",
+        "Recipe multiplier (0.5x to 4x) and instant unit swap button",
+        "Built-in oven temperature converter (°F, °C, and UK Gas Mark)"
+      ]
     }
   ]
 }
