@@ -9331,6 +9331,26 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 425,
+      "slug": "audio-bitrate-filesize-calculator",
+      "name": "Audio Bitrate & Podcast File Size Calculator",
+      "category": "Image & Media",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/></svg>",
+      "description": "Calculate exact MP3, AAC, and WAV audio file sizes in MB and GB from duration and bitrate (kbps) for podcasts and music.",
+      "features": [
+        "Presets for MP3 (128/192/320 kbps), AAC (256 kbps), and WAV (16/24-bit)",
+        "Calculates exact file size in MB, GB, and MB per minute",
+        "Supports custom bitrates and minute/second durations",
+        "1-click summary copy, 100% client-side"
+      ],
+      "searchVolume": 13500,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

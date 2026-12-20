@@ -433,6 +433,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Shipping Box Dimensional Weight & CBM Calculator](https://toolsmaya.com/?tool=shipping-dim-weight-cbm-calculator): Calculate shipping box CBM (cubic meters), dimensional/volumetric weight, and carrier billable weight for Air Express and Sea Freight.
 - [3D Print Filament Cost & Print Time Calculator](https://toolsmaya.com/?tool=3d-print-filament-cost-calculator): Calculate 3D print filament cost, electricity usage cost, total production cost, and suggested selling price with profit markup.
 - [Coffee Brew Ratio, TDS & Extraction Yield Calculator](https://toolsmaya.com/?tool=coffee-brew-ratio-calculator): Calculate exact coffee-to-water brew ratios, bloom water, beverage weight, and extraction yield % for V60, French Press, AeroPress, and Espresso.
+- [Audio Bitrate & Podcast File Size Calculator](https://toolsmaya.com/?tool=audio-bitrate-filesize-calculator): Calculate exact MP3, AAC, and WAV audio file sizes in MB and GB from duration and bitrate (kbps) for podcasts and music.
 
 ## Guides
 
@@ -440,6 +441,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [72+ Trending 9:16 AI Image Prompts Guide | Tools Maya](https://toolsmaya.com/blog/trending-ai-image-prompts-guide): Copy-paste 72+ trending 9:16 AI image prompts for Google Flow, Gemini, and Nano Banana. Keep your real face and body proportions from any reference photo.
 - [AI System Prompt & JSON Schema Builder Guide | Tools Maya](https://toolsmaya.com/blog/ai-system-prompt-json-schema-builder): Guide: Design structured AI system prompts and strict JSON Schema response formats with live token estimates for OpenAI, Gemini, and Anthropic.
 - [AI Token & API Cost Estimator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/ai-token-cost-calculator): Guide: Estimate per-request, daily, monthly, and annual LLM API costs for Gemini, GPT-4o, Claude, or custom models with 12 global currencies.
+- [Audio Bitrate & Podcast File Size Calculator Guide | Tools](https://toolsmaya.com/blog/audio-bitrate-filesize-calculator): Guide: Calculate exact MP3, AAC, and WAV audio file sizes in MB and GB from duration and bitrate (kbps) for podcasts and music. Free, private and instant.
 - [Audio Silence & Noise Remover: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/audio-silence-noise-remover): Guide: Automatically detect and remove dead air, long pauses, and low-frequency rumble from podcasts or voiceovers 100% locally in your browser.
 - [BPM Tap Tempo & Delay Time Calculator Guide | Tools Maya](https://toolsmaya.com/blog/bpm-tap-delay-ms-calculator): Guide: Tap to find BPM and calculate exact straight, dotted, and triplet delay times in milliseconds plus LFO Hz for music mixing. Free, private and instant.
 - [Camera Depth of Field (DoF) & Hyperfocal Calculator Guide](https://toolsmaya.com/blog/camera-dof-hyperfocal-calculator): Guide: Calculate near focus, far focus, total depth of field, and hyperfocal distance for Full Frame, APS-C, Micro 4/3, and 1-inch sensors. Free, private.

@@ -11396,6 +11396,28 @@ export const TOOL_CONTENT = {
       { q: 'How much water should I use for the bloom?', a: 'A standard bloom uses 2x the coffee dose in grams of water for 30-45 seconds.' }
     ]
   },
+  'audio-bitrate-filesize-calculator': {
+    tagline: 'Calculate exact MP3, AAC, and WAV audio file sizes in MB and GB from duration and bitrate.',
+    intro: 'Whether you are exporting a podcast episode, mastering an album, or uploading audio to a hosting platform with file size limits, knowing the exact output size saves time. Our Audio Bitrate & Podcast File Size Calculator converts duration and bitrate (kbps) into precise MB and GB estimates.\n\nBuilt for podcasters, musicians, and audio engineers, it runs 100% locally in your browser with zero sign-up or ads.',
+    features: [
+      'Built-in presets for MP3 (128, 192, 320 kbps), AAC (256 kbps), and WAV (16/24-bit)',
+      'Calculates file size in MB, GB, and data rate in MB per minute',
+      'Supports custom bitrates and exact minute/second durations',
+      'One-click summary copy'
+    ],
+    steps: [
+      'Select an audio format preset (or enter a custom bitrate in kbps).',
+      'Enter the audio duration in minutes and seconds.',
+      'Review the estimated file size in MB, GB, and MB/minute.',
+      'Click Copy Audio Estimate to save the details.'
+    ],
+    faqs: [
+      { q: 'Is the Audio Bitrate & File Size Calculator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'What bitrate is best for podcasts?', a: 'Most spoken-word podcasts use 128 kbps stereo or 64-96 kbps mono MP3 for a great balance of clarity and small file size.' },
+      { q: 'Why are WAV files so much larger than MP3?', a: 'WAV is uncompressed PCM audio (1,411 kbps for CD quality), whereas MP3 compresses audio to 128-320 kbps.' },
+      { q: 'Does it upload any audio files?', a: 'No. Everything is calculated locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
