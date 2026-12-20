@@ -10928,6 +10928,22 @@
         "Includes vacancy rate % and monthly operating expense deductions",
         "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)"
       ]
+    },
+    {
+      "id": 513,
+      "slug": "ac-btu-size-calculator",
+      "name": "AC Size & BTU Room Cooling Calculator",
+      "category": "Home & Interior",
+      "description": "Calculate the exact air conditioner BTU/hr, tonnage (1 Ton, 1.5 Ton, 2 Ton), and kW cooling capacity needed for any room in feet or meters.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"12\" y1=\"2\" x2=\"12\" y2=\"22\"/><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"/><path d=\"M20 16l-4-4 4-4\"/><path d=\"M4 8l4 4-4 4\"/></svg>",
+      "features": [
+        "Supports both Feet (sq ft) and Meters (sq m) room dimensions",
+        "Adjusts for ceiling height, sun exposure, occupants, and kitchen heat load",
+        "Outputs required BTU/hr, AC Tonnage, kW capacity, and recommended split AC size",
+        "100% client-side with zero uploads"
+      ]
     }
   ]
 }
