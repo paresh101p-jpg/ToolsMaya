@@ -107,9 +107,22 @@
         "Animated WebP/GIF Support: Optimize, resize, and convert animated WebP and GIF files."
       ],
       "discoveredAt": "2026-12-20T00:54:39.970Z"
+    },
+    {
+      "slug": "us-sales-tax-calculator",
+      "name": "US Sales Tax Calculator",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "State-by-state reference guide: quick-lookup table showing base state sales tax rates and average local rates for all 50 states.",
+        "Destination-sourcing vs. origin-sourcing toggle: advanced calculation mode for e-commerce sellers based on state shipping rules.",
+        "Multi-item cart calculation: ability to add multiple line items with different tax exemptions to calculate a single cumulative total."
+      ],
+      "discoveredAt": "2026-12-20T06:15:42.658Z"
     }
   ],
   "checkedToday": {
-    "bulk-webp-avif-converter": "2026-12-20"
+    "bulk-webp-avif-converter": "2026-12-20",
+    "us-sales-tax-calculator": "2026-12-20"
   }
 }
