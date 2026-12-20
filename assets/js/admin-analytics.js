@@ -24,7 +24,7 @@ const SAMPLE = {
 
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbz7O3p9Yn8DTLVhBGNjVYXobmgcY3nU1DTKHW2PnNJNtxg5U5agNWJ61SNQB0nWxdRI/exec';
 
-let currentRange = 'daily';
+let currentRange = 'monthly';
 let liveData = null;
 
 function normalizeLiveData(data) {
