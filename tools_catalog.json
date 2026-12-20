@@ -10361,6 +10361,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 479,
+      "slug": "social-image-resizer-cropper",
+      "name": "Social Media Image Resizer & Auto-Cropper",
+      "category": "Image & Media",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><path d=\"M21 15l-5-5L5 21\"/></svg>",
+      "description": "Resize and center-crop images for Instagram, YouTube Thumbnails, Reels, TikTok, and OG Banners locally in your browser.",
+      "features": [
+        "Presets for Instagram (1080x1080, 1080x1350), Reels/TikTok (1080x1920), YouTube (1280x720) & OG (1200x630)",
+        "100% client-side HTML5 Canvas resizing — zero image uploads",
+        "1-click PNG download"
+      ],
+      "searchVolume": 29000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

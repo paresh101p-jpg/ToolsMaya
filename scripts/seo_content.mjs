@@ -12387,6 +12387,24 @@ export const TOOL_CONTENT = {
       { q: 'Does it store my client or invoice data?', a: 'No. Everything runs locally in your browser.' }
     ]
   },
+  'social-image-resizer-cropper': {
+    tagline: 'Resize and center-crop images for Instagram, YouTube, Reels, TikTok, and OG banners locally.',
+    intro: 'Every social platform requires a different aspect ratio, and uploading photos to random online resizers compromises privacy. Our Social Media Image Resizer & Auto-Cropper resizes and center-crops your image using HTML5 Canvas right in your browser.\n\nEverything runs 100% locally with zero server uploads.',
+    features: [
+      'Presets for Instagram, Reels/TikTok, YouTube Thumbnails, and OG Banners',
+      'Instant HTML5 Canvas center-crop and resize',
+      'One-click PNG download'
+    ],
+    steps: [
+      'Select your target social media format.',
+      'Upload an image from your device.',
+      'Click Download Resized PNG.'
+    ],
+    faqs: [
+      { q: 'Is the Social Media Image Resizer free?', a: 'Yes, 100% free with no watermarks and no ads.' },
+      { q: 'Are my photos uploaded to a server?', a: 'No. All resizing happens locally in your browser via HTML5 Canvas.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

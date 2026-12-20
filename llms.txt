@@ -487,6 +487,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Roman Numeral & Integer Converter](https://toolsmaya.com/?tool=roman-numeral-converter-tool): Convert numbers between standard integers (1-3999) and Roman numerals (I, V, X, L, C, D, M) instantly in your browser.
 - [Morse Code Translator (Text ↔ Morse)](https://toolsmaya.com/?tool=morse-code-translator-tool): Translate English text to International Morse Code (dots and dashes) and decode Morse Code back to text locally.
 - [Freelance Invoice & GST/VAT PDF Generator](https://toolsmaya.com/?tool=freelance-invoice-pdf-maker): Create clean freelance invoices with automatic GST/VAT/Sales Tax calculation and 1-click PDF print export in 12 global currencies.
+- [Social Media Image Resizer & Auto-Cropper](https://toolsmaya.com/?tool=social-image-resizer-cropper): Resize and center-crop images for Instagram, YouTube Thumbnails, Reels, TikTok, and OG Banners locally in your browser.
 
 ## Guides
 
@@ -561,6 +562,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [SHA-256, SHA-512 & SHA-1 Hash Generator Guide | Tools Maya](https://toolsmaya.com/blog/sha256-sha512-hash-generator): Guide: Compute SHA-256, SHA-512, and SHA-1 cryptographic hex digests locally in your browser using Web Crypto API. Free, private and instant.
 - [Shipping Box Dimensional Weight & CBM Calculator Guide](https://toolsmaya.com/blog/shipping-dim-weight-cbm-calculator): Guide: Calculate shipping box CBM (cubic meters), dimensional/volumetric weight, and carrier billable weight for Air Express and Sea Freight.
 - [Sleep Cycle & Best Bedtime Calculator Guide | Tools Maya](https://toolsmaya.com/blog/sleep-cycle-wakeup-calculator): Guide: Find the best bedtime to wake up refreshed between 90-minute REM sleep cycles based on your target wake-up time. Free, private and instant.
+- [Social Media Image Resizer & Auto-Cropper Guide | Tools Maya](https://toolsmaya.com/blog/social-image-resizer-cropper): Guide: Resize and center-crop images for Instagram, YouTube Thumbnails, Reels, TikTok, and OG Banners locally in your browser. Free, private and instant.
 - [Solar Battery Backup & Inverter Size Calculator Guide](https://toolsmaya.com/blog/solar-battery-backup-calculator): Guide: Calculate required home solar battery bank capacity in kWh and Amp-hours (Ah) plus minimum inverter wattage for power outage backup. Free, private.
 - [SQL Formatter & Query Beautifier: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/sql-formatter-beautifier): Guide: Format, uppercase keywords, indent, or minify raw SQL queries locally in your browser with zero server uploads. Free, private and instant.
 - [Stream Bitrate & Upload Speed Calculator Guide | Tools Maya](https://toolsmaya.com/blog/stream-bitrate-calculator): Guide: Calculate optimal OBS video bitrate, audio bitrate, and minimum upload speed with 25% headroom for Twitch, YouTube Live, and Kick. Free, private.
