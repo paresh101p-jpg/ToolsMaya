@@ -462,6 +462,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [JSON to CSV & CSV to JSON Converter](https://toolsmaya.com/?tool=json-csv-two-way-converter): Convert JSON arrays to CSV spreadsheets or CSV rows back to JSON arrays instantly and privately in your browser.
 - [HEX, RGB & HSL Color Code Converter](https://toolsmaya.com/?tool=color-hex-rgb-hsl-converter): Convert HEX color codes into RGB, HSL, and CSS custom properties with a live interactive color picker.
 - [Text Case Converter & URL Slug Generator](https://toolsmaya.com/?tool=text-case-slug-converter): Convert any text or headline into URL slugs (kebab-case), camelCase, snake_case, Title Case, and UPPERCASE locally.
+- [HTTP Status Code Lookup Reference](https://toolsmaya.com/?tool=http-status-code-reference): Searchable HTTP status code reference (200, 301, 401, 403, 404, 429, 500, 502, 503, 504) for API and web debugging.
 
 ## Guides
 
@@ -492,6 +493,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [HEX, RGB & HSL Color Code Converter Guide | Tools Maya](https://toolsmaya.com/blog/color-hex-rgb-hsl-converter): Guide: Convert HEX color codes into RGB, HSL, and CSS custom properties with a live interactive color picker. Free, private and instant. No sign.
 - [HMAC-SHA256 & Webhook Signature Generator Guide | Tools Maya](https://toolsmaya.com/blog/hmac-sha256-signature-generator): Guide: Generate HMAC-SHA256, HMAC-SHA512, and HMAC-SHA1 signatures in Hex and Base64 locally in your browser using Web Crypto API. Free, private and instant.
 - [Home Solar Panel Size, Battery & Payback Calculator Guide](https://toolsmaya.com/blog/solar-panel-payback-calculator): Guide: Calculate recommended home solar system size (kW), 400W panel count, net installation cost after tax credits, and payback period in years.
+- [HTTP Status Code Lookup Reference: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/http-status-code-reference): Guide: Searchable HTTP status code reference (200, 301, 401, 403, 404, 429, 500, 502, 503, 504) for API and web debugging. Free, private and instant.
 - [Jet Lag Recovery Planner: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/jet-lag-recovery-planner): Guide: Calculate your time shift and get a day-by-day sleep and light-exposure jet lag plan using browser timezone data. Private and free. Free, private.
 - [JSON to CSV & CSV to JSON Converter Guide | Tools Maya](https://toolsmaya.com/blog/json-csv-two-way-converter): Guide: Convert JSON arrays to CSV spreadsheets or CSV rows back to JSON arrays instantly and privately in your browser. Free, private and instant.
 - [JSON to CSV & Excel Table Converter Guide | Tools Maya](https://toolsmaya.com/blog/json-to-csv-table-converter): Guide: Flatten nested JSON arrays and objects into a live table preview and export Excel-ready UTF-8 CSV or TSV files 100% locally. Free, private and instant.

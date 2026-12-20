@@ -11937,6 +11937,23 @@ export const TOOL_CONTENT = {
       { q: 'Does it upload my text?', a: 'No. Everything runs locally in your browser.' }
     ]
   },
+  'http-status-code-reference': {
+    tagline: 'Searchable HTTP status code reference (2xx, 3xx, 4xx, 5xx) for fast API and web debugging.',
+    intro: 'When an API returns 422, 429, or 502, looking up the exact meaning shouldn\'t require digging through cluttered docs. Our HTTP Status Code Lookup Reference lets you filter common 2xx, 3xx, 4xx, and 5xx status codes instantly.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Instant search by status code or keyword',
+      'Clear explanations for 2xx, 3xx, 4xx, and 5xx codes',
+      '100% client-side and offline-ready'
+    ],
+    steps: [
+      'Type a status code (e.g., 429) or keyword (e.g., timeout) in the search box.',
+      'Read the status name and meaning.'
+    ],
+    faqs: [
+      { q: 'Is the HTTP Status Code Reference free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'What is the difference between 401 and 403?', a: '401 Unauthorized means missing or invalid authentication, while 403 Forbidden means you are authenticated but lack permission.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

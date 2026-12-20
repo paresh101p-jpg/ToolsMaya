@@ -9891,6 +9891,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 454,
+      "slug": "http-status-code-reference",
+      "name": "HTTP Status Code Lookup Reference",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg>",
+      "description": "Searchable HTTP status code reference (200, 301, 401, 403, 404, 429, 500, 502, 503, 504) for API and web debugging.",
+      "features": [
+        "Instant search by status code number or keyword",
+        "Covers 2xx, 3xx, 4xx, and 5xx HTTP response codes",
+        "100% client-side, works offline"
+      ],
+      "searchVolume": 33000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

@@ -501,6 +501,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/http-status-code-reference",
+      "url": "https://toolsmaya.com/blog/http-status-code-reference",
+      "title": "HTTP Status Code Lookup Reference: Free Tool, Examples & FAQ",
+      "summary": "Guide: Searchable HTTP status code reference (200, 301, 401, 403, 404, 429, 500, 502, 503, 504) for API and web debugging. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-http-status-code-reference.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/jet-lag-recovery-planner",
       "url": "https://toolsmaya.com/blog/jet-lag-recovery-planner",
       "title": "Jet Lag Recovery Planner: Free Tool, Examples, Tips & FAQ",
