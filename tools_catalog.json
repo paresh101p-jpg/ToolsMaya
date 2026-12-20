@@ -10380,6 +10380,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 480,
+      "slug": "qr-code-logo-customizer",
+      "name": "Custom Color QR Code Generator",
+      "category": "Image & Media",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"/><path d=\"M14 14h3v3h-3zM17 17h4v4h-4z\"/></svg>",
+      "description": "Generate custom-colored QR code graphics with adjustable foreground, background, and pixel dimensions 100% locally.",
+      "features": [
+        "Custom foreground and background color pickers",
+        "Adjustable PNG output size (120px to 1000px)",
+        "100% client-side, instant PNG download"
+      ],
+      "searchVolume": 42000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

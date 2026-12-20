@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 146,
-  "lastCategory": "Image & Social",
-  "totalRuns": 229,
-  "nextIndex": 147,
+  "lastIndex": 147,
+  "lastCategory": "QR & Utilities",
+  "totalRuns": 230,
+  "nextIndex": 148,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {

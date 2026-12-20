@@ -12405,6 +12405,24 @@ export const TOOL_CONTENT = {
       { q: 'Are my photos uploaded to a server?', a: 'No. All resizing happens locally in your browser via HTML5 Canvas.' }
     ]
   },
+  'qr-code-logo-customizer': {
+    tagline: 'Generate custom-colored QR code graphics with adjustable size and 1-click PNG download.',
+    intro: 'Branded QR codes with custom foreground and background colors stand out on flyers, business cards, and product packaging. Our Custom Color QR Code Generator creates crisp PNG graphics right in your browser.\n\nEverything runs 100% locally with zero tracking or dynamic-link expiry.',
+    features: [
+      'Custom foreground and background color pickers',
+      'Adjustable size from 120px to 1000px',
+      'One-click PNG download'
+    ],
+    steps: [
+      'Enter your target URL or text.',
+      'Pick your foreground and background colors.',
+      'Click Download PNG.'
+    ],
+    faqs: [
+      { q: 'Is the Custom QR Code Generator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Do the QR codes expire?', a: 'No, they are static client-side graphics with no redirect tracking.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

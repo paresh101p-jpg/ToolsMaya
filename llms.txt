@@ -488,6 +488,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Morse Code Translator (Text ↔ Morse)](https://toolsmaya.com/?tool=morse-code-translator-tool): Translate English text to International Morse Code (dots and dashes) and decode Morse Code back to text locally.
 - [Freelance Invoice & GST/VAT PDF Generator](https://toolsmaya.com/?tool=freelance-invoice-pdf-maker): Create clean freelance invoices with automatic GST/VAT/Sales Tax calculation and 1-click PDF print export in 12 global currencies.
 - [Social Media Image Resizer & Auto-Cropper](https://toolsmaya.com/?tool=social-image-resizer-cropper): Resize and center-crop images for Instagram, YouTube Thumbnails, Reels, TikTok, and OG Banners locally in your browser.
+- [Custom Color QR Code Generator](https://toolsmaya.com/?tool=qr-code-logo-customizer): Generate custom-colored QR code graphics with adjustable foreground, background, and pixel dimensions 100% locally.
 
 ## Guides
 
@@ -516,6 +517,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [CSS Gradient Text Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/css-gradient-text-generator): Guide: Create eye-catching CSS gradient headlines with live angle, start/end color controls, and cross-browser background-clip CSS. Free, private and instant.
 - [CSS Grid Layout Code Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/css-grid-flexbox-generator): Guide: Visually configure CSS Grid columns, rows, and gaps with live preview and copyable responsive CSS code. Free, private and instant. No sign.
 - [CSS PX to REM, EM, VW & PT Converter Guide | Tools Maya](https://toolsmaya.com/blog/css-px-rem-vw-converter): Guide: Convert CSS pixels (px) into REM, EM, VW, and PT units with customizable root font size and viewport width. Free, private and instant.
+- [Custom Color QR Code Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/qr-code-logo-customizer): Guide: Generate custom-colored QR code graphics with adjustable foreground, background, and pixel dimensions 100% locally. Free, private and instant.
 - [Date Difference & Business Days Calculator Guide | Tools](https://toolsmaya.com/blog/date-diff-business-days-calculator): Guide: Calculate calendar days, business days (Monday-Friday), and weeks between any two dates locally in your browser. Free, private and instant.
 - [Deep Work Timer & Daily Time Blocker Guide | Tools Maya](https://toolsmaya.com/blog/deep-work-time-blocker): Guide: Run 50/10 deep work focus sprints with live percentage progress and plan your daily time-blocked schedule in one private browser tab.
 - [Discount, Sales Tax & Final Price Calculator Guide | Tools](https://toolsmaya.com/blog/percentage-discount-margin-calculator): Guide: Calculate savings, discounted subtotal, sales tax/VAT amount, and final checkout price in seconds. Free, private and instant. No sign-up, no uploads.
