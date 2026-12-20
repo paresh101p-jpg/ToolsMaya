@@ -10640,6 +10640,22 @@
         "Auto-calculated daily study hours target across all upcoming exams",
         "Saved automatically in browser localStorage with zero sign-up"
       ]
+    },
+    {
+      "id": 495,
+      "slug": "classroom-random-group-generator",
+      "name": "Random Group & Team Generator",
+      "category": "Teachers & Classroom",
+      "description": "Fairly shuffle and split student or team names into balanced random groups using Fisher-Yates randomization, with one-click copy and CSV export.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M23 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/></svg>",
+      "features": [
+        "Split by total number of groups or max people per group",
+        "Fair client-side Fisher-Yates shuffle with customizable group prefix",
+        "Accepts newline or comma-separated participant names",
+        "One-click Copy All Groups and CSV download with zero uploads"
+      ]
     }
   ]
 }
