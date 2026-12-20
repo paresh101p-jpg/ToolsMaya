@@ -468,6 +468,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Base64 UTF-8 Text Encoder & Decoder](https://toolsmaya.com/?tool=base64-text-encoder-decoder): Encode UTF-8 text (including emojis and Unicode) to Base64 or decode Base64 strings back to text locally in your browser.
 - [SHA-256, SHA-512 & SHA-1 Hash Generator](https://toolsmaya.com/?tool=sha256-sha512-hash-generator): Compute SHA-256, SHA-512, and SHA-1 cryptographic hex digests locally in your browser using Web Crypto API.
 - [Password Strength & Entropy Analyzer](https://toolsmaya.com/?tool=password-entropy-analyzer): Check password entropy in bits, character pool size, and estimated brute-force crack time 100% locally in your browser.
+- [Secure Random Password Generator](https://toolsmaya.com/?tool=secure-password-passphrase-gen): Generate cryptographically strong random passwords (8-128 chars) locally using browser Web Crypto API.
 
 ## Guides
 
@@ -522,6 +523,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Robots.txt Generator & AI Crawler Blocker Guide | Tools Maya](https://toolsmaya.com/blog/robots-txt-ai-generator): Guide: Generate a clean robots.txt file with sitemap links, disallowed paths, and optional GPTBot/ClaudeBot AI crawler blocking. Free, private and instant.
 - [SaaS Churn, LTV & CAC Payback Calculator Guide | Tools Maya](https://toolsmaya.com/blog/saas-ltv-cac-churn-calculator): Guide: Calculate SaaS Customer Lifetime Value (LTV), LTV:CAC ratio, CAC payback period in months, and annualized churn rate. Free, private and instant.
 - [SaaS MRR, Churn & LTV/CAC Calculator Guide | Tools Maya](https://toolsmaya.com/blog/saas-mrr-churn-ltv-calculator): Guide: Calculate SaaS MRR, ARR, customer lifetime value (LTV), LTV:CAC ratio, and CAC payback months in 12 global currencies. Free, private and instant.
+- [Secure Random Password Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/secure-password-passphrase-gen): Guide: Generate cryptographically strong random passwords (8-128 chars) locally using browser Web Crypto API. Free, private and instant. No sign.
 - [SHA-256, SHA-512 & SHA-1 Hash Generator Guide | Tools Maya](https://toolsmaya.com/blog/sha256-sha512-hash-generator): Guide: Compute SHA-256, SHA-512, and SHA-1 cryptographic hex digests locally in your browser using Web Crypto API. Free, private and instant.
 - [Shipping Box Dimensional Weight & CBM Calculator Guide](https://toolsmaya.com/blog/shipping-dim-weight-cbm-calculator): Guide: Calculate shipping box CBM (cubic meters), dimensional/volumetric weight, and carrier billable weight for Air Express and Sea Freight.
 - [Solar Battery Backup & Inverter Size Calculator Guide](https://toolsmaya.com/blog/solar-battery-backup-calculator): Guide: Calculate required home solar battery bank capacity in kWh and Amp-hours (Ah) plus minimum inverter wattage for power outage backup. Free, private.

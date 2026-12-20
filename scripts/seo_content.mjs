@@ -12042,6 +12042,24 @@ export const TOOL_CONTENT = {
       { q: 'How many bits of entropy is a strong password?', a: '60+ bits is strong for most accounts, and 80+ bits is very strong.' }
     ]
   },
+  'secure-password-passphrase-gen': {
+    tagline: 'Generate cryptographically strong random passwords (8-128 chars) locally via Web Crypto API.',
+    intro: 'Weak or reused passwords are the #1 cause of account takeovers. Our Secure Random Password Generator uses window.crypto.getRandomValues() to create high-entropy passwords from 8 to 128 characters right in your browser.\n\nEverything runs 100% locally with zero network requests.',
+    features: [
+      'True cryptographic randomness via Web Crypto API',
+      'Customizable length (8-128 chars) and symbol toggle',
+      'One-click copy'
+    ],
+    steps: [
+      'Choose your desired password length (16+ recommended).',
+      'Select Letters + Numbers + Symbols or Alphanumeric.',
+      'Click Generate Password and copy it.'
+    ],
+    faqs: [
+      { q: 'Is the Secure Password Generator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Are generated passwords stored anywhere?', a: 'No. Everything is generated in memory inside your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
