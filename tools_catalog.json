@@ -10704,6 +10704,22 @@
         "Output in HTML <link>, XML Sitemap <xhtml:link>, or HTTP Link header format",
         "One-click Copy Code and Download File, 100% client-side"
       ]
+    },
+    {
+      "id": 499,
+      "slug": "social-engagement-rate-calculator",
+      "name": "Social Media Engagement Rate Calculator",
+      "category": "Social Media & Creators",
+      "description": "Calculate engagement rate by followers and by reach/views for Instagram, TikTok, YouTube, X, and LinkedIn with instant benchmark ratings.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z\"/></svg>",
+      "features": [
+        "Platform benchmarks for Instagram, TikTok, YouTube, X (Twitter), and LinkedIn",
+        "Calculates both ER by Followers and ER by Reach / Views",
+        "Counts likes, comments, shares/reposts, and saves/bookmarks",
+        "One-click Copy Engagement Report, 100% client-side with zero logins"
+      ]
     }
   ]
 }
