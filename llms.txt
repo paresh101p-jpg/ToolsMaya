@@ -483,6 +483,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Exact Age & Next Birthday Countdown Calculator](https://toolsmaya.com/?tool=exact-age-birthday-calculator): Calculate your exact age in years, months, and days, total days lived, and days remaining until your next birthday.
 - [Date Difference & Business Days Calculator](https://toolsmaya.com/?tool=date-diff-business-days-calculator): Calculate calendar days, business days (Monday-Friday), and weeks between any two dates locally in your browser.
 - [Sleep Cycle & Best Bedtime Calculator](https://toolsmaya.com/?tool=sleep-cycle-wakeup-calculator): Find the best bedtime to wake up refreshed between 90-minute REM sleep cycles based on your target wake-up time.
+- [Tip & Restaurant Bill Split Calculator](https://toolsmaya.com/?tool=tip-bill-split-calculator): Calculate restaurant tip amount, total bill with tip, and exact per-person split in seconds.
 
 ## Guides
 
@@ -560,6 +561,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [SVG Wave & Section Divider Generator Guide | Tools Maya](https://toolsmaya.com/blog/svg-wave-blob-generator): Guide: Generate clean, responsive SVG wave section dividers for landing pages with custom colors, wave peaks, and heights. Free, private and instant.
 - [TDEE, BMR & Macro Split Calculator Guide | Tools Maya](https://toolsmaya.com/blog/tdee-bmr-macro-calculator): Guide: Calculate your Mifflin-St Jeor BMR, daily TDEE maintenance calories, and protein/carbs/fat macro split for fat loss or lean bulk. Free, private.
 - [Text Case Converter & URL Slug Generator Guide | Tools Maya](https://toolsmaya.com/blog/text-case-slug-converter): Guide: Convert any text or headline into URL slugs (kebab-case), camelCase, snake_case, Title Case, and UPPERCASE locally. Free, private and instant.
+- [Tip & Restaurant Bill Split Calculator Guide | Tools Maya](https://toolsmaya.com/blog/tip-bill-split-calculator): Guide: Calculate restaurant tip amount, total bill with tip, and exact per-person split in seconds. Free, private and instant. No sign-up, no uploads.
 - [Unix Timestamp & ISO 8601 Date Converter Guide | Tools Maya](https://toolsmaya.com/blog/unix-timestamp-iso-converter): Guide: Convert Unix epoch timestamps (seconds or milliseconds) into UTC, ISO 8601, and local human-readable dates locally. Free, private and instant.
 - [URL Encoder, Decoder & Query String Parser Guide | Tools](https://toolsmaya.com/blog/url-encoder-query-parser): Guide: Encode or decode URLs with encodeURIComponent/decodeURIComponent and inspect URL query string parameters as JSON. Free, private and instant.
 - [UTM Campaign URL Builder: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/utm-campaign-url-builder): Guide: Build clean Google Analytics 4 (GA4) UTM tracking URLs with source, medium, campaign, term, and content parameters. Free, private and instant.

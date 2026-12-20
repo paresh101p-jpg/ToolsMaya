@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 141,
-  "lastCategory": "Health & Fitness",
-  "totalRuns": 224,
-  "nextIndex": 142,
+  "lastIndex": 142,
+  "lastCategory": "Everyday Math",
+  "totalRuns": 225,
+  "nextIndex": 143,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {

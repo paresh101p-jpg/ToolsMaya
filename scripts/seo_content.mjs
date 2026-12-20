@@ -12301,6 +12301,40 @@ export const TOOL_CONTENT = {
       { q: 'How long is one sleep cycle?', a: 'A typical human sleep cycle lasts about 90 minutes, and most adults feel best after 5 cycles (7.5 hours) or 6 cycles (9 hours).' }
     ]
   },
+  'daily-water-intake-calculator': {
+    tagline: 'Calculate your recommended daily water intake in liters, ounces, and glasses.',
+    intro: 'Staying properly hydrated boosts energy, focus, and recovery, but daily water needs vary by body weight and activity level. Our Daily Water Intake & Hydration Calculator estimates your target intake in liters, fluid ounces, and 250 ml glasses.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Calculates daily water in Liters, fl oz, and 250 ml glasses',
+      'Adjusts for daily exercise minutes',
+      '100% client-side'
+    ],
+    steps: [
+      'Enter your body weight in kilograms.',
+      'Enter your daily exercise duration in minutes.',
+      'Review your recommended daily hydration target.'
+    ],
+    faqs: [
+      { q: 'Is the Daily Water Intake Calculator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'How much extra water should I drink when exercising?', a: 'Adding roughly 350 ml (12 oz) per 30 minutes of moderate exercise helps replace sweat loss.' }
+    ]
+  },
+  'tip-bill-split-calculator': {
+    tagline: 'Calculate restaurant tip amount, total bill with tip, and exact per-person split.',
+    intro: 'Splitting a dinner bill with friends shouldn\'t require mental math at the table. Our Tip & Restaurant Bill Split Calculator computes total tip, total bill, and each person\'s exact share in real time.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Instant tip, total bill, and per-person share',
+      '100% client-side'
+    ],
+    steps: [
+      'Enter the bill amount, tip percentage, and number of people.',
+      'Read the per-person total immediately.'
+    ],
+    faqs: [
+      { q: 'Is the Tip & Bill Split Calculator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'What is a standard restaurant tip?', a: 'In the US, 15% to 20% is standard for dine-in table service.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
