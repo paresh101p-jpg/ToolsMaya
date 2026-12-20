@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 20,
-  "lastCategory": "AI Writing & Prompts",
-  "totalRuns": 255,
-  "nextIndex": 21,
+  "lastIndex": 21,
+  "lastCategory": "AI Image & Design",
+  "totalRuns": 256,
+  "nextIndex": 22,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
@@ -151,10 +151,10 @@
     },
     "AI Image & Design": {
       "index": 21,
-      "toolsAdded": 1,
-      "lastPicked": "2026-12-18",
+      "toolsAdded": 2,
+      "lastPicked": "2026-12-20",
       "lastResult": "built",
-      "lastSlug": "color-palette-wcag-contrast-checker"
+      "lastSlug": "css-mesh-gradient-generator"
     },
     "Ecommerce & Dropshipping": {
       "index": 22,
