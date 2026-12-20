@@ -10720,6 +10720,22 @@
         "Counts likes, comments, shares/reposts, and saves/bookmarks",
         "One-click Copy Engagement Report, 100% client-side with zero logins"
       ]
+    },
+    {
+      "id": 500,
+      "slug": "youtube-channel-name-generator",
+      "name": "YouTube Channel Name & Handle Generator",
+      "category": "YouTube Tools",
+      "description": "Brainstorm catchy, brandable YouTube channel names and matching @handles across Tech, Gaming, Finance, Cooking, Spiritual, and Vlog niches.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"4\"/><polygon points=\"10 9 15 12 10 15 10 9\"/></svg>",
+      "features": [
+        "6 popular YouTube niches: Tech & AI, Gaming, Finance, Cooking, Spiritual, and Vlogs",
+        "Optional custom keyword blending with instant matching @handle formatting",
+        "Generate 8, 12, 16, or 24 unique ideas per click with individual or bulk copy",
+        "100% client-side with zero sign-up or API keys"
+      ]
     }
   ]
 }
