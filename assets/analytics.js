@@ -18,4 +18,18 @@
   window.gtag = window.gtag || gtag;
   gtag('js', new Date());
   IDS.forEach(function(id){ gtag('config', id, { anonymize_ip: true }); });
+
+  // Free GA4 event tracking for live click log. No PII or form values are sent.
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('a,button,[role="button"]') : null;
+    if (!el) return;
+    var label = (el.getAttribute('aria-label') || el.textContent || el.getAttribute('value') || el.getAttribute('href') || '')
+      .replace(/\s+/g, ' ').trim().slice(0, 80) || '(unnamed)';
+    var payload = {
+      event_category: 'engagement',
+      event_label: label,
+      page_path: location.pathname
+    };
+    IDS.forEach(function(id){ gtag('event', 'tm_click', payload); });
+  }, true);
 })();

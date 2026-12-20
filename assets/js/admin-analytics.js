@@ -40,6 +40,7 @@ function normalizeLiveData(data) {
     return { name: p.name || 'Unknown', pct: Math.round((val / total) * 100), color: colors[i % colors.length] };
   });
   out.tools = data.tools || (data.topPages || []).map(p => Array.isArray(p) ? p : [p.path || '/', p.views ?? p.users ?? 0, p.time || '-']);
+  out.live = (data.live || []).map(x => Array.isArray(x) ? x : [x.event, x.title || x.page || '-', x.country || '-', x.device || '-', x.count || 0]);
   return out;
 }
 
@@ -145,6 +146,26 @@ function render() {
     tb.appendChild(tr);
   });
 
+  const lb = document.getElementById('liveBody');
+  if (lb) {
+    lb.replaceChildren();
+    const live = src.live || [];
+    if (!live.length) {
+      lb.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">No live events in the last 30 minutes.</td></tr>';
+    } else {
+      live.forEach(([ev, title, country, device, count]) => {
+        const tr = document.createElement('tr');
+        [ev || '-', title || '-', country || '-', device || '-', fmtNum(count)].forEach((v, i) => {
+          const td = document.createElement('td');
+          if (i === 4) td.className = 'num';
+          td.textContent = v;
+          tr.appendChild(td);
+        });
+        lb.appendChild(tr);
+      });
+    }
+  }
+
   const ts = document.getElementById('lastUpdated');
   if (ts) ts.textContent = src.fetchedAt ? ('Last updated: ' + new Date(src.fetchedAt).toLocaleString()) : (liveData ? 'Live data loaded.' : 'Sample preview (connect Apps Script for live data).');
 }
@@ -219,3 +240,10 @@ if (sessionStorage.getItem('tm_admin_ok') === '1') {
   render();
   document.getElementById('fetchLiveBtn').click();
 }
+
+// Keep the live event/click log fresh while the dashboard is unlocked.
+setInterval(() => {
+  if (sessionStorage.getItem('tm_admin_ok') === '1') {
+    document.getElementById('fetchLiveBtn').click();
+  }
+}, 30000);
