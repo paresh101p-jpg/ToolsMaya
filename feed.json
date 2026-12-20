@@ -249,6 +249,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/css-clamp-fluid-generator",
+      "url": "https://toolsmaya.com/blog/css-clamp-fluid-generator",
+      "title": "CSS Clamp() Fluid Typography & Spacing Generator Guide",
+      "summary": "Guide: Generate responsive CSS clamp() values for fluid typography and spacing between mobile and desktop viewports with live preview. Free, private.",
+      "image": "https://toolsmaya.com/assets/og/tool-css-clamp-fluid-generator.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/css-glassmorphism-generator",
       "url": "https://toolsmaya.com/blog/css-glassmorphism-generator",
       "title": "CSS Glassmorphism & Backdrop-Filter Generator Guide | Tools",

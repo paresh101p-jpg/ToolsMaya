@@ -11577,6 +11577,24 @@ export const TOOL_CONTENT = {
       { q: 'Are these IDs generated securely?', a: 'Yes, they use the browser Web Crypto API (crypto.randomUUID / crypto.getRandomValues).' }
     ]
   },
+  'css-clamp-fluid-generator': {
+    tagline: 'Generate responsive CSS clamp() values for fluid typography and spacing without media queries.',
+    intro: 'Modern responsive web design uses CSS clamp() to scale headings, body text, and padding smoothly between mobile and desktop screens without dozens of media queries. Our CSS Clamp() Fluid Typography Generator calculates the exact rem + vw linear slope for any min/max pixel range.\n\nBuilt for frontend developers and UI designers, it runs 100% locally in your browser with a live preview.',
+    features: [
+      'Calculates exact rem + vw CSS clamp() formula',
+      'Customizable min/max size, viewport widths, and root font size',
+      'Live responsive text preview and one-click CSS copy'
+    ],
+    steps: [
+      'Enter your minimum font size (mobile) and maximum font size (desktop) in px.',
+      'Set your minimum and maximum viewport widths (e.g., 375px to 1440px).',
+      'Copy the generated CSS clamp() rule into your stylesheet.'
+    ],
+    faqs: [
+      { q: 'Is the CSS Clamp() Generator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Why use rem + vw inside CSS clamp()?', a: 'Using rem respects user browser zoom and accessibility font-size settings, while vw scales smoothly with viewport width.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

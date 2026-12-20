@@ -442,6 +442,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Cron Expression Builder & Human-Readable Explainer](https://toolsmaya.com/?tool=cron-expression-builder): Build, validate, and decode 5-field Linux/Unix cron expressions into plain English schedules with instant presets.
 - [Solar Battery Backup & Inverter Size Calculator](https://toolsmaya.com/?tool=solar-battery-backup-calculator): Calculate required home solar battery bank capacity in kWh and Amp-hours (Ah) plus minimum inverter wattage for power outage backup.
 - [UUID v4, ULID & NanoID Generator](https://toolsmaya.com/?tool=uuid-ulid-nanoid-generator): Generate cryptographically secure UUID v4, lexicographically sortable ULID, and URL-safe NanoID identifiers in bulk locally.
+- [CSS Clamp() Fluid Typography & Spacing Generator](https://toolsmaya.com/?tool=css-clamp-fluid-generator): Generate responsive CSS clamp() values for fluid typography and spacing between mobile and desktop viewports with live preview.
 
 ## Guides
 
@@ -458,6 +459,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Cookie Consent Banner Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/cookie-consent-banner-generator): Guide: Generate a lightweight, GDPR and CCPA-ready cookie consent banner with Accept/Reject buttons and zero monthly fees. Free, private and instant.
 - [Cron Expression Builder & Human-Readable Explainer Guide](https://toolsmaya.com/blog/cron-expression-builder): Guide: Build, validate, and decode 5-field Linux/Unix cron expressions into plain English schedules with instant presets. Free, private and instant.
 - [Cron Expression Builder & Next 5 Runs Explainer Guide](https://toolsmaya.com/blog/cron-expression-builder-explainer): Guide: Build, validate, and translate 5-field cron expressions into plain English with the next 5 exact local run timestamps. Free, private and instant.
+- [CSS Clamp() Fluid Typography & Spacing Generator Guide](https://toolsmaya.com/blog/css-clamp-fluid-generator): Guide: Generate responsive CSS clamp() values for fluid typography and spacing between mobile and desktop viewports with live preview. Free, private.
 - [CSS Glassmorphism & Backdrop-Filter Generator Guide | Tools](https://toolsmaya.com/blog/css-glassmorphism-generator): Guide: Design frosted-glass UI cards with live blur, opacity, saturation, and border controls and copy cross-browser backdrop-filter CSS. Free, private.
 - [Deep Work Timer & Daily Time Blocker Guide | Tools Maya](https://toolsmaya.com/blog/deep-work-time-blocker): Guide: Run 50/10 deep work focus sprints with live percentage progress and plan your daily time-blocked schedule in one private browser tab.
 - [E-Commerce Profit Margin & Break-Even ROAS Calculator Guide](https://toolsmaya.com/blog/ecommerce-profit-roas-calculator): Guide: Calculate true e-commerce net profit per order, break-even ROAS, and monthly profit after COGS, shipping, gateway fees, refunds, and ad spend.
