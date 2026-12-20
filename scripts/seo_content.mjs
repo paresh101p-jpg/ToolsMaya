@@ -11813,6 +11813,24 @@ export const TOOL_CONTENT = {
       { q: 'Where do I upload robots.txt?', a: 'Place robots.txt in the root directory of your website (e.g., https://yourdomain.com/robots.txt).' }
     ]
   },
+  'utm-campaign-url-builder': {
+    tagline: 'Build clean Google Analytics 4 (GA4) UTM tracking URLs for ads, emails, and social campaigns.',
+    intro: 'Tracking which newsletter, YouTube video, or ad drives conversions requires properly formatted UTM parameters. Our UTM Campaign URL Builder encodes utm_source, utm_medium, utm_campaign, utm_term, and utm_content into a valid tracking link instantly.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Full support for all 5 standard GA4 UTM parameters',
+      'Automatic URL encoding via native URLSearchParams',
+      'One-click campaign URL copy'
+    ],
+    steps: [
+      'Enter your destination Website URL.',
+      'Fill in utm_source, utm_medium, and utm_campaign.',
+      'Optionally add utm_term and utm_content, then copy your tracking URL.'
+    ],
+    faqs: [
+      { q: 'Is the UTM Campaign URL Builder free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it work with Google Analytics 4 (GA4)?', a: 'Yes, GA4 automatically reads standard utm_source, utm_medium, and utm_campaign parameters.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

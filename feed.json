@@ -897,6 +897,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/utm-campaign-url-builder",
+      "url": "https://toolsmaya.com/blog/utm-campaign-url-builder",
+      "title": "UTM Campaign URL Builder: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Build clean Google Analytics 4 (GA4) UTM tracking URLs with source, medium, campaign, term, and content parameters. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-utm-campaign-url-builder.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/uuid-ulid-nanoid-generator",
       "url": "https://toolsmaya.com/blog/uuid-ulid-nanoid-generator",
       "title": "UUID v4, ULID & NanoID Generator: Free Tool, Examples & FAQ",
