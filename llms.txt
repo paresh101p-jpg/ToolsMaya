@@ -489,6 +489,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Freelance Invoice & GST/VAT PDF Generator](https://toolsmaya.com/?tool=freelance-invoice-pdf-maker): Create clean freelance invoices with automatic GST/VAT/Sales Tax calculation and 1-click PDF print export in 12 global currencies.
 - [Social Media Image Resizer & Auto-Cropper](https://toolsmaya.com/?tool=social-image-resizer-cropper): Resize and center-crop images for Instagram, YouTube Thumbnails, Reels, TikTok, and OG Banners locally in your browser.
 - [Custom Color QR Code Generator](https://toolsmaya.com/?tool=qr-code-logo-customizer): Generate custom-colored QR code graphics with adjustable foreground, background, and pixel dimensions 100% locally.
+- [Markdown Table Generator & CSV Converter](https://toolsmaya.com/?tool=markdown-table-generator): Convert CSV rows into clean GitHub-Flavored Markdown tables with Left, Center, or Right column alignment locally.
 
 ## Guides
 
@@ -544,6 +545,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [JWT Decoder, Claims Inspector & Expiry Checker Guide](https://toolsmaya.com/blog/jwt-decoder-expiry-inspector): Guide: Decode JSON Web Tokens (JWT) locally in your browser, inspect header and payload claims, and check token expiration without sending secrets to any.
 - [KDP & Print Book Spine & Cover Size Calculator Guide](https://toolsmaya.com/blog/book-spine-cover-calculator): Guide: Calculate exact paperback spine width and full wrap cover dimensions in inches, millimeters, and 300 DPI pixels with 0.125-inch bleed.
 - [Loan & Mortgage EMI Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/loan-mortgage-emi-calculator): Guide: Calculate monthly mortgage or loan EMI payments, total interest paid, and total repayment across 12 global currencies. Free, private and instant.
+- [Markdown Table Generator & CSV Converter Guide | Tools Maya](https://toolsmaya.com/blog/markdown-table-generator): Guide: Convert CSV rows into clean GitHub-Flavored Markdown tables with Left, Center, or Right column alignment locally. Free, private and instant.
 - [Morse Code Translator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/morse-code-translator-tool): Guide: Translate English text to International Morse Code (dots and dashes) and decode Morse Code back to text locally. Free, private and instant.
 - [NDA & Mutual Confidentiality Agreement Generator Guide](https://toolsmaya.com/blog/nda-confidentiality-agreement-generator): Guide: Generate a customizable Mutual or One-Way Non-Disclosure Agreement (NDA) with jurisdiction, term, and signature blocks 100% locally. Free, private.
 - [Paint, Primer & Wall Coverage Calculator Guide | Tools Maya](https://toolsmaya.com/blog/paint-wall-coverage-calculator): Guide: Calculate exact paintable wall area minus doors and windows, gallons and liters needed for 1–3 coats, and total paint cost in 12 currencies.

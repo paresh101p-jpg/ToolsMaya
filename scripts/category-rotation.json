@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 147,
-  "lastCategory": "QR & Utilities",
-  "totalRuns": 230,
-  "nextIndex": 148,
+  "lastIndex": 148,
+  "lastCategory": "Markdown & Docs",
+  "totalRuns": 231,
+  "nextIndex": 149,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {

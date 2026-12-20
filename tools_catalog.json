@@ -10399,6 +10399,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 481,
+      "slug": "markdown-table-generator",
+      "name": "Markdown Table Generator & CSV Converter",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"3\" y1=\"9\" x2=\"21\" y2=\"9\"/><line x1=\"3\" y1=\"15\" x2=\"21\" y2=\"15\"/><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"21\"/></svg>",
+      "description": "Convert CSV rows into clean GitHub-Flavored Markdown tables with Left, Center, or Right column alignment locally.",
+      "features": [
+        "Converts CSV rows into GitHub-Flavored Markdown tables",
+        "Supports Left (:---), Center (:---:), and Right (---:) alignment",
+        "1-click Markdown copy, 100% client-side"
+      ],
+      "searchVolume": 21000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

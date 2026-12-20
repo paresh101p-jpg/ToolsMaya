@@ -12423,6 +12423,24 @@ export const TOOL_CONTENT = {
       { q: 'Do the QR codes expire?', a: 'No, they are static client-side graphics with no redirect tracking.' }
     ]
   },
+  'markdown-table-generator': {
+    tagline: 'Convert CSV rows into clean GitHub-Flavored Markdown tables with custom alignment.',
+    intro: 'Writing Markdown tables by hand with pipes and dashes is tedious. Our Markdown Table Generator & CSV Converter turns comma-separated rows into clean GitHub-Flavored Markdown tables with Left, Center, or Right alignment in one click.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Instant CSV to GitHub-Flavored Markdown table conversion',
+      'Left, Center, and Right column alignment options',
+      'One-click copy'
+    ],
+    steps: [
+      'Select your preferred column alignment.',
+      'Paste your CSV or comma-separated rows.',
+      'Click Copy Markdown Table and paste into GitHub or Notion.'
+    ],
+    faqs: [
+      { q: 'Is the Markdown Table Generator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it work with GitHub READMEs?', a: 'Yes, it outputs standard GitHub-Flavored Markdown (GFM) table syntax.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
