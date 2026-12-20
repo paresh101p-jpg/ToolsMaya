@@ -12165,6 +12165,22 @@ export const TOOL_CONTENT = {
       { q: 'What is 24px in REM?', a: 'With the standard 16px root font size, 24px equals 1.5rem.' }
     ]
   },
+  'number-base-binary-hex-converter': {
+    tagline: 'Convert numbers between Binary, Octal, Decimal, and Hexadecimal bases instantly.',
+    intro: 'Programmers, embedded engineers, and CS students regularly convert between Binary (Base 2), Octal (Base 8), Decimal (Base 10), and Hexadecimal (Base 16). Our Number Base Converter translates any base into all four representations simultaneously.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Instant Binary, Octal, Decimal, and Hexadecimal conversion',
+      '100% client-side'
+    ],
+    steps: [
+      'Select your input base (Decimal, Binary, Hex, or Octal).',
+      'Type your number and read all four base conversions.'
+    ],
+    faqs: [
+      { q: 'Is the Number Base Converter free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'What is 255 in Binary and Hex?', a: 'Decimal 255 equals Binary 11111111 and Hexadecimal FF.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 132,
-  "lastCategory": "CSS & Units",
-  "totalRuns": 215,
-  "nextIndex": 133,
+  "lastIndex": 133,
+  "lastCategory": "Computer Science",
+  "totalRuns": 216,
+  "nextIndex": 134,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {

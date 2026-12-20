@@ -475,6 +475,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Random Number, Dice & Coin Flip Simulator](https://toolsmaya.com/?tool=random-number-dice-coin-tool): Generate cryptographically fair random numbers, roll D6 or D20 dice, and flip a virtual coin locally in your browser.
 - [Aspect Ratio & Resolution Scaler](https://toolsmaya.com/?tool=aspect-ratio-resolution-scaler): Calculate simplified aspect ratios (16:9, 4:3, 9:16) and scale image or video dimensions proportionally without distortion.
 - [CSS PX to REM, EM, VW & PT Converter](https://toolsmaya.com/?tool=css-px-rem-vw-converter): Convert CSS pixels (px) into REM, EM, VW, and PT units with customizable root font size and viewport width.
+- [Binary, Decimal, Octal & Hex Number Base Converter](https://toolsmaya.com/?tool=number-base-binary-hex-converter): Convert numbers between Binary (Base 2), Octal (Base 8), Decimal (Base 10), and Hexadecimal (Base 16) instantly in your browser.
 
 ## Guides
 
@@ -487,6 +488,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Audio Silence & Noise Remover: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/audio-silence-noise-remover): Guide: Automatically detect and remove dead air, long pauses, and low-frequency rumble from podcasts or voiceovers 100% locally in your browser.
 - [Base64 Image & Data URI Encoder: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/base64-image-data-uri-tool): Guide: Convert PNG, JPG, WebP, SVG, or GIF images into Base64 Data URIs and CSS background-image snippets locally in your browser. Free, private and instant.
 - [Base64 UTF-8 Text Encoder & Decoder Guide | Tools Maya](https://toolsmaya.com/blog/base64-text-encoder-decoder): Guide: Encode UTF-8 text (including emojis and Unicode) to Base64 or decode Base64 strings back to text locally in your browser. Free, private and instant.
+- [Binary, Decimal, Octal & Hex Number Base Converter Guide](https://toolsmaya.com/blog/number-base-binary-hex-converter): Guide: Convert numbers between Binary (Base 2), Octal (Base 8), Decimal (Base 10), and Hexadecimal (Base 16) instantly in your browser. Free, private.
 - [Body Fat Percentage (US Navy Method) & Lean Mass Calculator](https://toolsmaya.com/blog/navy-body-fat-calculator): Guide: Estimate body fat percentage, fat mass, lean body mass, and fitness category using the official US Navy circumference formula. Free, private.
 - [BPM Tap Tempo & Delay Time Calculator Guide | Tools Maya](https://toolsmaya.com/blog/bpm-tap-delay-ms-calculator): Guide: Tap to find BPM and calculate exact straight, dotted, and triplet delay times in milliseconds plus LFO Hz for music mixing. Free, private and instant.
 - [Camera Depth of Field (DoF) & Hyperfocal Calculator Guide](https://toolsmaya.com/blog/camera-dof-hyperfocal-calculator): Guide: Calculate near focus, far focus, total depth of field, and hyperfocal distance for Full Frame, APS-C, Micro 4/3, and 1-inch sensors. Free, private.
