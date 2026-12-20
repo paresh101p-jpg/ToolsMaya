@@ -492,6 +492,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Markdown Table Generator & CSV Converter](https://toolsmaya.com/?tool=markdown-table-generator): Convert CSV rows into clean GitHub-Flavored Markdown tables with Left, Center, or Right column alignment locally.
 - [SVG to PNG & WebP Converter](https://toolsmaya.com/?tool=svg-to-png-webp-converter): Convert SVG code or .svg files into high-resolution transparent PNG or lightweight WebP images locally in your browser.
 - [Hourly to Annual Salary & Overtime Calculator](https://toolsmaya.com/?tool=hourly-salary-overtime-calculator): Convert hourly wages and 1.5x overtime hours into annual gross salary, monthly pay, and bi-weekly paychecks across 12 currencies.
+- [Text Diff & Line-by-Line Comparator](https://toolsmaya.com/?tool=text-diff-line-comparator): Compare two text blocks or code snippets line by line and spot added (+) and removed (-) lines locally in your browser.
 
 ## Guides
 
@@ -577,6 +578,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [SVG Wave & Section Divider Generator Guide | Tools Maya](https://toolsmaya.com/blog/svg-wave-blob-generator): Guide: Generate clean, responsive SVG wave section dividers for landing pages with custom colors, wave peaks, and heights. Free, private and instant.
 - [TDEE, BMR & Macro Split Calculator Guide | Tools Maya](https://toolsmaya.com/blog/tdee-bmr-macro-calculator): Guide: Calculate your Mifflin-St Jeor BMR, daily TDEE maintenance calories, and protein/carbs/fat macro split for fat loss or lean bulk. Free, private.
 - [Text Case Converter & URL Slug Generator Guide | Tools Maya](https://toolsmaya.com/blog/text-case-slug-converter): Guide: Convert any text or headline into URL slugs (kebab-case), camelCase, snake_case, Title Case, and UPPERCASE locally. Free, private and instant.
+- [Text Diff & Line-by-Line Comparator Guide | Tools Maya](https://toolsmaya.com/blog/text-diff-line-comparator): Guide: Compare two text blocks or code snippets line by line and spot added (+) and removed (-) lines locally in your browser. Free, private and instant.
 - [Tip & Restaurant Bill Split Calculator Guide | Tools Maya](https://toolsmaya.com/blog/tip-bill-split-calculator): Guide: Calculate restaurant tip amount, total bill with tip, and exact per-person split in seconds. Free, private and instant. No sign-up, no uploads.
 - [Unix Timestamp & ISO 8601 Date Converter Guide | Tools Maya](https://toolsmaya.com/blog/unix-timestamp-iso-converter): Guide: Convert Unix epoch timestamps (seconds or milliseconds) into UTC, ISO 8601, and local human-readable dates locally. Free, private and instant.
 - [URL Encoder, Decoder & Query String Parser Guide | Tools](https://toolsmaya.com/blog/url-encoder-query-parser): Guide: Encode or decode URLs with encodeURIComponent/decodeURIComponent and inspect URL query string parameters as JSON. Free, private and instant.

@@ -12477,6 +12477,23 @@ export const TOOL_CONTENT = {
       { q: 'How much is $28/hour annually?', a: 'At 40 hours/week for 52 weeks (2,080 hours), $28/hour equals $58,240/year before overtime.' }
     ]
   },
+  'text-diff-line-comparator': {
+    tagline: 'Compare two text blocks or code snippets line by line locally in your browser.',
+    intro: 'Reviewing edits in contracts, config files, or code snippets is much faster when differences are highlighted line by line. Our Text Diff & Line-by-Line Comparator compares Original Text (A) and Modified Text (B) and shows added (+) and removed (-) lines instantly.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Instant line-by-line diff with + added and - removed counts',
+      '100% client-side privacy'
+    ],
+    steps: [
+      'Paste Original Text (A) on the left.',
+      'Paste Modified Text (B) on the right.',
+      'Inspect the line-by-line diff below.'
+    ],
+    faqs: [
+      { q: 'Is the Text Diff Comparator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it upload my text or code?', a: 'No. Everything runs locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
