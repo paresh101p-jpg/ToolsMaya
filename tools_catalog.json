@@ -10896,6 +10896,22 @@
         "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
         "One-click Print / Save PDF and Copy Receipt Text, 100% client-side with zero watermark"
       ]
+    },
+    {
+      "id": 511,
+      "slug": "weekly-time-card-calculator",
+      "name": "Weekly Time Card & Overtime Calculator",
+      "category": "HR & Payroll",
+      "description": "Track Monday to Sunday work hours, lunch breaks, automatic overtime pay (1.5x after 40 hrs), total gross pay in 12 global currencies, and export CSV timesheets.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>",
+      "features": [
+        "Monday to Sunday start/end time and break minute deductions with overnight shift support",
+        "Automatic regular vs. overtime hours split (custom threshold & multiplier)",
+        "Total gross pay in 12 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
+        "One-click CSV Timesheet Download and Copy Summary, 100% client-side"
+      ]
     }
   ]
 }
