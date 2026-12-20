@@ -12351,6 +12351,24 @@ export const TOOL_CONTENT = {
       { q: 'What is 2026 in Roman numerals?', a: '2026 in Roman numerals is MMXXVI.' }
     ]
   },
+  'morse-code-translator-tool': {
+    tagline: 'Translate English text to International Morse Code and decode Morse back to text.',
+    intro: 'Whether you are learning amateur radio, solving puzzles, or encoding secret messages, our Morse Code Translator converts letters and numbers into International Morse Code (dots and dashes) and decodes them back instantly.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Two-way Text to Morse and Morse to Text translation',
+      'Supports A-Z and 0-9 International Morse Code',
+      'One-click copy'
+    ],
+    steps: [
+      'Enter plain text or Morse code (. - /).',
+      'Click Text to Morse or Morse to Text.',
+      'Copy the translated output.'
+    ],
+    faqs: [
+      { q: 'Is the Morse Code Translator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'What does SOS look like in Morse code?', a: 'SOS in Morse code is ... --- ...' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

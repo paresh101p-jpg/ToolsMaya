@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 143,
-  "lastCategory": "Math & Converters",
-  "totalRuns": 226,
-  "nextIndex": 144,
+  "lastIndex": 144,
+  "lastCategory": "Text & Encoding",
+  "totalRuns": 227,
+  "nextIndex": 145,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
