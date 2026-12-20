@@ -9853,6 +9853,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 452,
+      "slug": "color-hex-rgb-hsl-converter",
+      "name": "HEX, RGB & HSL Color Code Converter",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a10 10 0 0 1 10 10h-10z\"/></svg>",
+      "description": "Convert HEX color codes into RGB, HSL, and CSS custom properties with a live interactive color picker.",
+      "features": [
+        "Live color picker and HEX input",
+        "Instant RGB, HSL, and CSS variable output",
+        "100% client-side, no ads"
+      ],
+      "searchVolume": 41000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

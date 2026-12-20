@@ -11903,6 +11903,23 @@ export const TOOL_CONTENT = {
       { q: 'Does it upload my data?', a: 'No. All parsing and conversion run locally in your browser.' }
     ]
   },
+  'color-hex-rgb-hsl-converter': {
+    tagline: 'Convert HEX color codes into RGB, HSL, and CSS custom properties with a live color picker.',
+    intro: 'Switching between HEX, RGB, and HSL color formats is an everyday task for web designers and frontend engineers. Our HEX, RGB & HSL Color Code Converter translates any 6-digit HEX code or picked color into RGB, HSL, and a ready-to-paste CSS variable.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Interactive native color picker + HEX input',
+      'Instant RGB, HSL, and CSS custom property output',
+      '100% client-side'
+    ],
+    steps: [
+      'Pick a color or type a 6-digit HEX code (e.g., #6366f1).',
+      'Copy the generated RGB, HSL, or CSS variable.'
+    ],
+    faqs: [
+      { q: 'Is the Color Converter free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Why use HSL in CSS?', a: 'HSL makes it easy to create lighter or darker hover states by adjusting only the lightness percentage.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

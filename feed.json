@@ -447,6 +447,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/color-hex-rgb-hsl-converter",
+      "url": "https://toolsmaya.com/blog/color-hex-rgb-hsl-converter",
+      "title": "HEX, RGB & HSL Color Code Converter Guide | Tools Maya",
+      "summary": "Guide: Convert HEX color codes into RGB, HSL, and CSS custom properties with a live interactive color picker. Free, private and instant. No sign.",
+      "image": "https://toolsmaya.com/assets/og/tool-color-hex-rgb-hsl-converter.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/hmac-sha256-signature-generator",
       "url": "https://toolsmaya.com/blog/hmac-sha256-signature-generator",
       "title": "HMAC-SHA256 & Webhook Signature Generator Guide | Tools Maya",
