@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 86,
-  "lastCategory": "3D Printing & Maker",
-  "totalRuns": 169,
-  "nextIndex": 87,
+  "lastIndex": 87,
+  "lastCategory": "Food & Lifestyle",
+  "totalRuns": 170,
+  "nextIndex": 88,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {

@@ -432,6 +432,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [SaaS Churn, LTV & CAC Payback Calculator](https://toolsmaya.com/?tool=saas-ltv-cac-churn-calculator): Calculate SaaS Customer Lifetime Value (LTV), LTV:CAC ratio, CAC payback period in months, and annualized churn rate.
 - [Shipping Box Dimensional Weight & CBM Calculator](https://toolsmaya.com/?tool=shipping-dim-weight-cbm-calculator): Calculate shipping box CBM (cubic meters), dimensional/volumetric weight, and carrier billable weight for Air Express and Sea Freight.
 - [3D Print Filament Cost & Print Time Calculator](https://toolsmaya.com/?tool=3d-print-filament-cost-calculator): Calculate 3D print filament cost, electricity usage cost, total production cost, and suggested selling price with profit markup.
+- [Coffee Brew Ratio, TDS & Extraction Yield Calculator](https://toolsmaya.com/?tool=coffee-brew-ratio-calculator): Calculate exact coffee-to-water brew ratios, bloom water, beverage weight, and extraction yield % for V60, French Press, AeroPress, and Espresso.
 
 ## Guides
 
@@ -442,6 +443,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Audio Silence & Noise Remover: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/audio-silence-noise-remover): Guide: Automatically detect and remove dead air, long pauses, and low-frequency rumble from podcasts or voiceovers 100% locally in your browser.
 - [BPM Tap Tempo & Delay Time Calculator Guide | Tools Maya](https://toolsmaya.com/blog/bpm-tap-delay-ms-calculator): Guide: Tap to find BPM and calculate exact straight, dotted, and triplet delay times in milliseconds plus LFO Hz for music mixing. Free, private and instant.
 - [Camera Depth of Field (DoF) & Hyperfocal Calculator Guide](https://toolsmaya.com/blog/camera-dof-hyperfocal-calculator): Guide: Calculate near focus, far focus, total depth of field, and hyperfocal distance for Full Frame, APS-C, Micro 4/3, and 1-inch sensors. Free, private.
+- [Coffee Brew Ratio, TDS & Extraction Yield Calculator Guide](https://toolsmaya.com/blog/coffee-brew-ratio-calculator): Guide: Calculate exact coffee-to-water brew ratios, bloom water, beverage weight, and extraction yield % for V60, French Press, AeroPress, and Espresso.
 - [Cookie Consent Banner Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/cookie-consent-banner-generator): Guide: Generate a lightweight, GDPR and CCPA-ready cookie consent banner with Accept/Reject buttons and zero monthly fees. Free, private and instant.
 - [Cron Expression Builder & Next 5 Runs Explainer Guide](https://toolsmaya.com/blog/cron-expression-builder-explainer): Guide: Build, validate, and translate 5-field cron expressions into plain English with the next 5 exact local run timestamps. Free, private and instant.
 - [CSS Glassmorphism & Backdrop-Filter Generator Guide | Tools](https://toolsmaya.com/blog/css-glassmorphism-generator): Guide: Design frosted-glass UI cards with live blur, opacity, saturation, and border controls and copy cross-browser backdrop-filter CSS. Free, private.

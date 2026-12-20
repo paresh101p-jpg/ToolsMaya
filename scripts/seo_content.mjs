@@ -11373,6 +11373,29 @@ export const TOOL_CONTENT = {
       { q: 'Can I use this for resin 3D printing?', a: 'Yes, enter your resin bottle price and ml/grams used.' }
     ]
   },
+  'coffee-brew-ratio-calculator': {
+    tagline: 'Dial in your coffee-to-water ratio, bloom water, and extraction yield % for pour-over, French press, and espresso.',
+    intro: 'Great specialty coffee comes down to repeatable ratios. Our Coffee Brew Ratio, TDS & Extraction Yield Calculator converts your coffee dose in grams and brew method into exact water weight, bloom water, and extraction yield percentage.\n\nBuilt for home baristas and coffee enthusiasts, it runs 100% locally in your browser with zero sign-up or ads.',
+    features: [
+      'Built-in presets for V60 Pour-Over, French Press, AeroPress, Espresso, and Cold Brew',
+      'Calculates total water needed and 2x bloom water weight',
+      'Estimates final beverage weight and extraction yield % from TDS',
+      'One-click brew recipe copy'
+    ],
+    steps: [
+      'Select your brew method preset (or customize the ratio).',
+      'Enter your coffee dose in grams.',
+      'Adjust the water-to-coffee ratio (e.g., 1:16 for pour-over).',
+      'Enter your target TDS % to check extraction yield.',
+      'Review your water weight, bloom water, and copy the recipe.'
+    ],
+    faqs: [
+      { q: 'Is the Coffee Brew Ratio Calculator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'What is the golden ratio for pour-over coffee?', a: 'Most baristas start with 1:15 to 1:16 (15g to 16g of water per 1g of coffee).' },
+      { q: 'What is a good extraction yield for coffee?', a: 'Specialty coffee typically tastes most balanced between 18% and 22% extraction yield.' },
+      { q: 'How much water should I use for the bloom?', a: 'A standard bloom uses 2x the coffee dose in grams of water for 30-45 seconds.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

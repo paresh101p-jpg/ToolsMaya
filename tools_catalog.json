@@ -9311,6 +9311,26 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 424,
+      "slug": "coffee-brew-ratio-calculator",
+      "name": "Coffee Brew Ratio, TDS & Extraction Yield Calculator",
+      "category": "General Utilities",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M18 8h1a4 4 0 0 1 0 8h-1\"/><path d=\"M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z\"/><line x1=\"6\" y1=\"1\" x2=\"6\" y2=\"4\"/><line x1=\"10\" y1=\"1\" x2=\"10\" y2=\"4\"/><line x1=\"14\" y1=\"1\" x2=\"14\" y2=\"4\"/></svg>",
+      "description": "Calculate exact coffee-to-water brew ratios, bloom water, beverage weight, and extraction yield % for V60, French Press, AeroPress, and Espresso.",
+      "features": [
+        "Presets for V60/Pour-Over, French Press, AeroPress, Espresso & Cold Brew",
+        "Calculates total water, 2x bloom water, and estimated beverage weight",
+        "Computes coffee extraction yield % from TDS",
+        "1-click brew recipe copy, 100% client-side"
+      ],
+      "searchVolume": 12000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }
