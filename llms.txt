@@ -430,6 +430,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [YouTube & TikTok Sponsorship Rate Card Calculator](https://toolsmaya.com/?tool=creator-sponsorship-rate-calculator): Calculate fair YouTube, TikTok, and Instagram sponsorship rates based on average views, engagement rate, niche CPM, and usage rights.
 - [AI Token & API Cost Estimator (LLM Pricing Calculator)](https://toolsmaya.com/?tool=ai-token-cost-calculator): Estimate per-request, daily, monthly, and annual LLM API costs for Gemini, GPT-4o, Claude, or custom models with 12 global currencies.
 - [SaaS Churn, LTV & CAC Payback Calculator](https://toolsmaya.com/?tool=saas-ltv-cac-churn-calculator): Calculate SaaS Customer Lifetime Value (LTV), LTV:CAC ratio, CAC payback period in months, and annualized churn rate.
+- [Shipping Box Dimensional Weight & CBM Calculator](https://toolsmaya.com/?tool=shipping-dim-weight-cbm-calculator): Calculate shipping box CBM (cubic meters), dimensional/volumetric weight, and carrier billable weight for Air Express and Sea Freight.
 
 ## Guides
 
@@ -459,6 +460,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Rent vs Buy Home Affordability Calculator Guide | Tools Maya](https://toolsmaya.com/blog/rent-vs-buy-home-calculator): Guide: Compare the 5 to 30 year net wealth of buying a home versus renting and investing the down payment across 12 global currencies. Free, private.
 - [SaaS Churn, LTV & CAC Payback Calculator Guide | Tools Maya](https://toolsmaya.com/blog/saas-ltv-cac-churn-calculator): Guide: Calculate SaaS Customer Lifetime Value (LTV), LTV:CAC ratio, CAC payback period in months, and annualized churn rate. Free, private and instant.
 - [SaaS MRR, Churn & LTV/CAC Calculator Guide | Tools Maya](https://toolsmaya.com/blog/saas-mrr-churn-ltv-calculator): Guide: Calculate SaaS MRR, ARR, customer lifetime value (LTV), LTV:CAC ratio, and CAC payback months in 12 global currencies. Free, private and instant.
+- [Shipping Box Dimensional Weight & CBM Calculator Guide](https://toolsmaya.com/blog/shipping-dim-weight-cbm-calculator): Guide: Calculate shipping box CBM (cubic meters), dimensional/volumetric weight, and carrier billable weight for Air Express and Sea Freight.
 - [Stream Bitrate & Upload Speed Calculator Guide | Tools Maya](https://toolsmaya.com/blog/stream-bitrate-calculator): Guide: Calculate optimal OBS video bitrate, audio bitrate, and minimum upload speed with 25% headroom for Twitch, YouTube Live, and Kick. Free, private.
 - [TDEE, BMR & Macro Split Calculator Guide | Tools Maya](https://toolsmaya.com/blog/tdee-bmr-macro-calculator): Guide: Calculate your Mifflin-St Jeor BMR, daily TDEE maintenance calories, and protein/carbs/fat macro split for fat loss or lean bulk. Free, private.
 - [YouTube & Reels Title, Hook & CTR Analyzer Guide | Tools](https://toolsmaya.com/blog/youtube-ctr-title-hook-analyzer): Guide: Score YouTube and Reels titles for CTR, check 45-char mobile and 60-char desktop truncation, and preview your 16:9 thumbnail. Free, private.

@@ -11323,6 +11323,31 @@ export const TOOL_CONTENT = {
       { q: 'What is a good CAC payback period?', a: 'Most B2B SaaS companies aim for a CAC payback period under 12 months.' }
     ]
   },
+  'shipping-dim-weight-cbm-calculator': {
+    tagline: 'Calculate shipping CBM, dimensional weight, and carrier billable weight for Air Express and Sea Freight.',
+    intro: 'Carriers like DHL, FedEx, UPS, and ocean freight forwarders charge by whichever is higher: actual weight or dimensional (volumetric) weight. Our Shipping Box Dimensional Weight & CBM Calculator gives you exact cubic meters (CBM), volumetric weight, and billable weight across multiple boxes in seconds.\n\nBuilt for e-commerce sellers, Amazon FBA shippers, and logistics teams worldwide, it supports both Metric (cm/kg) and Imperial (in/lb) units and runs 100% locally in your browser.',
+    features: [
+      'Supports Metric (cm / kg) and Imperial (in / lb) unit systems',
+      'Built-in carrier divisors for Express Air (5000 / 139) and Standard/Sea (6000 / 166)',
+      'Calculates total CBM (m3), dimensional weight, and actual weight',
+      'Highlights the final billable weight for multi-box shipments',
+      'One-click shipping summary copy for freight quotes'
+    ],
+    steps: [
+      'Choose Metric (cm/kg) or Imperial (in/lb) units.',
+      'Select your carrier divisor (Express Air or Standard/Sea).',
+      'Enter box Length, Width, Height, and actual weight per box.',
+      'Enter the total number of boxes in your shipment.',
+      'Review your total CBM, dimensional weight, and final billable weight.'
+    ],
+    faqs: [
+      { q: 'Is the Shipping CBM & Dimensional Weight Calculator free?', a: 'Yes, it is 100% free with no sign-up and no ads.' },
+      { q: 'Does it upload my shipment dimensions?', a: 'No. Everything is calculated locally in your browser.' },
+      { q: 'What is CBM in shipping?', a: 'CBM stands for Cubic Meters, which measures the total volume of your cargo for sea and air freight quotes.' },
+      { q: 'How do carriers calculate billable weight?', a: 'Carriers compare actual weight against dimensional weight (L x W x H / divisor) and bill you for whichever is greater.' },
+      { q: 'Which divisor should I use for DHL, FedEx, or UPS?', a: 'Express air shipments typically use 5000 for cm/kg or 139 for in/lb.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

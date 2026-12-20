@@ -9269,6 +9269,27 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 422,
+      "slug": "shipping-dim-weight-cbm-calculator",
+      "name": "Shipping Box Dimensional Weight & CBM Calculator",
+      "category": "US Converters",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"/><path d=\"M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12\"/></svg>",
+      "description": "Calculate shipping box CBM (cubic meters), dimensional/volumetric weight, and carrier billable weight for Air Express and Sea Freight.",
+      "features": [
+        "Supports both Metric (cm/kg) and Imperial (in/lb) units",
+        "Carrier divisors for Express Air (5000/139) and Standard/Sea (6000/166)",
+        "Calculates total CBM, dimensional weight, and billable weight",
+        "Multi-box shipment support with 1-click summary copy",
+        "100% client-side, no sign-up or data tracking"
+      ],
+      "searchVolume": 19000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

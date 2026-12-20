@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 84,
-  "lastCategory": "SaaS & Startups",
-  "totalRuns": 167,
-  "nextIndex": 85,
+  "lastIndex": 85,
+  "lastCategory": "Logistics & E-commerce",
+  "totalRuns": 168,
+  "nextIndex": 86,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
