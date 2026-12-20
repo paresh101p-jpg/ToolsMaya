@@ -591,6 +591,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/json-diff-comparator",
+      "url": "https://toolsmaya.com/blog/json-diff-comparator",
+      "title": "JSON Diff & Key Comparator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Compare two JSON objects side-by-side and highlight added, removed, and changed keys recursively in your browser. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-json-diff-comparator.png",
+      "date_published": "2026-12-20T09:00:00Z",
+      "date_modified": "2026-12-20T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/json-csv-two-way-converter",
       "url": "https://toolsmaya.com/blog/json-csv-two-way-converter",
       "title": "JSON to CSV & CSV to JSON Converter Guide | Tools Maya",

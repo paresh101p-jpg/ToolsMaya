@@ -10043,6 +10043,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 462,
+      "slug": "json-diff-comparator",
+      "name": "JSON Diff & Key Comparator",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/></svg>",
+      "description": "Compare two JSON objects side-by-side and highlight added, removed, and changed keys recursively in your browser.",
+      "features": [
+        "Recursive key-by-key comparison of nested JSON objects",
+        "Highlights + ADDED, - REMOVED, and ~ CHANGED keys",
+        "100% client-side — private API payloads never leave your browser"
+      ],
+      "searchVolume": 28000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

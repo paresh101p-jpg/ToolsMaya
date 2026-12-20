@@ -12078,6 +12078,24 @@ export const TOOL_CONTENT = {
       { q: 'How many usable hosts are in a /24 subnet?', a: 'A /24 subnet has 256 total addresses and 254 usable host addresses.' }
     ]
   },
+  'json-diff-comparator': {
+    tagline: 'Compare two JSON objects side-by-side and spot added, removed, and changed keys.',
+    intro: 'Comparing two API responses or config files manually is error-prone. Our JSON Diff & Key Comparator recursively inspects two JSON objects and lists every added, removed, or modified key.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Recursive nested JSON key comparison',
+      'Clear + ADDED, - REMOVED, and ~ CHANGED diff output',
+      '100% client-side privacy'
+    ],
+    steps: [
+      'Paste JSON A (Original) on the left.',
+      'Paste JSON B (Updated) on the right.',
+      'Inspect the key-by-key diff output below.'
+    ],
+    faqs: [
+      { q: 'Is the JSON Diff Comparator free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it upload my JSON payloads?', a: 'No. Everything runs locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

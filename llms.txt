@@ -470,6 +470,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Password Strength & Entropy Analyzer](https://toolsmaya.com/?tool=password-entropy-analyzer): Check password entropy in bits, character pool size, and estimated brute-force crack time 100% locally in your browser.
 - [Secure Random Password Generator](https://toolsmaya.com/?tool=secure-password-passphrase-gen): Generate cryptographically strong random passwords (8-128 chars) locally using browser Web Crypto API.
 - [IPv4 Subnet Mask & CIDR Calculator](https://toolsmaya.com/?tool=ipv4-subnet-cidr-calculator): Calculate IPv4 network address, broadcast address, subnet mask, and usable host count from any IP and CIDR prefix (/0 to /32).
+- [JSON Diff & Key Comparator](https://toolsmaya.com/?tool=json-diff-comparator): Compare two JSON objects side-by-side and highlight added, removed, and changed keys recursively in your browser.
 
 ## Guides
 
@@ -505,6 +506,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [HTTP Status Code Lookup Reference: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/http-status-code-reference): Guide: Searchable HTTP status code reference (200, 301, 401, 403, 404, 429, 500, 502, 503, 504) for API and web debugging. Free, private and instant.
 - [IPv4 Subnet Mask & CIDR Calculator Guide | Tools Maya](https://toolsmaya.com/blog/ipv4-subnet-cidr-calculator): Guide: Calculate IPv4 network address, broadcast address, subnet mask, and usable host count from any IP and CIDR prefix (/0 to /32). Free, private.
 - [Jet Lag Recovery Planner: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/jet-lag-recovery-planner): Guide: Calculate your time shift and get a day-by-day sleep and light-exposure jet lag plan using browser timezone data. Private and free. Free, private.
+- [JSON Diff & Key Comparator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/json-diff-comparator): Guide: Compare two JSON objects side-by-side and highlight added, removed, and changed keys recursively in your browser. Free, private and instant.
 - [JSON to CSV & CSV to JSON Converter Guide | Tools Maya](https://toolsmaya.com/blog/json-csv-two-way-converter): Guide: Convert JSON arrays to CSV spreadsheets or CSV rows back to JSON arrays instantly and privately in your browser. Free, private and instant.
 - [JSON to CSV & Excel Table Converter Guide | Tools Maya](https://toolsmaya.com/blog/json-to-csv-table-converter): Guide: Flatten nested JSON arrays and objects into a live table preview and export Excel-ready UTF-8 CSV or TSV files 100% locally. Free, private and instant.
 - [JSON to TypeScript Interface & Zod Schema Generator Guide](https://toolsmaya.com/blog/json-to-ts-zod-generator): Guide: Convert any JSON payload into clean TypeScript interfaces or Zod validation schemas instantly in your browser. Free, private and instant.
