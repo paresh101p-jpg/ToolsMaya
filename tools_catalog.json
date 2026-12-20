@@ -10880,6 +10880,22 @@
         "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
         "One-click Copy P&L Summary and CSV Download, 100% client-side"
       ]
+    },
+    {
+      "id": 510,
+      "slug": "receipt-cash-memo-generator",
+      "name": "Receipt & Cash Memo Generator",
+      "category": "Invoice & Billing",
+      "description": "Create clean, printable payment receipts and cash memos with itemized totals, optional tax, payment method, 12 global currencies, copy text, and Print to PDF.",
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z\"/></svg>",
+      "features": [
+        "Dynamic itemized receipt builder with Add/Remove line items and optional tax %",
+        "Clean printable cash-memo preview with business name, receipt #, date, and payment method",
+        "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
+        "One-click Print / Save PDF and Copy Receipt Text, 100% client-side with zero watermark"
+      ]
     }
   ]
 }
