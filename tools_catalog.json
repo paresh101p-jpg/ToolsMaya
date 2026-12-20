@@ -10418,6 +10418,25 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 482,
+      "slug": "svg-to-png-webp-converter",
+      "name": "SVG to PNG & WebP Converter",
+      "category": "Image & Media",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><path d=\"M21 15l-5-5L5 21\"/></svg>",
+      "description": "Convert SVG code or .svg files into high-resolution transparent PNG or lightweight WebP images locally in your browser.",
+      "features": [
+        "Supports both pasted SVG code and .svg file upload",
+        "Outputs transparent PNG or compressed WebP up to 4096px",
+        "100% client-side HTML5 Canvas conversion"
+      ],
+      "searchVolume": 26000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

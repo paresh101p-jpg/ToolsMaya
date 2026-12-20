@@ -12441,6 +12441,24 @@ export const TOOL_CONTENT = {
       { q: 'Does it work with GitHub READMEs?', a: 'Yes, it outputs standard GitHub-Flavored Markdown (GFM) table syntax.' }
     ]
   },
+  'svg-to-png-webp-converter': {
+    tagline: 'Convert SVG code or .svg files into transparent PNG or lightweight WebP images locally.',
+    intro: 'Developers and designers often need raster PNG or WebP versions of SVG icons and logos for social media, email, or app stores. Our SVG to PNG & WebP Converter renders any SVG onto an HTML5 Canvas at your chosen resolution up to 4096px.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Paste raw SVG code or upload a .svg file',
+      'Export transparent PNG or WebP up to 4096px wide',
+      '100% client-side privacy'
+    ],
+    steps: [
+      'Select PNG or WebP output format and target width.',
+      'Paste SVG code or upload a .svg file.',
+      'Click Download Converted Image.'
+    ],
+    faqs: [
+      { q: 'Is the SVG to PNG & WebP Converter free?', a: 'Yes, 100% free with no sign-up and no ads.' },
+      { q: 'Does it preserve transparency?', a: 'Yes, both PNG and WebP exports preserve transparent backgrounds.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

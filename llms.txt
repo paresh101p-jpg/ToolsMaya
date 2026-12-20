@@ -490,6 +490,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Social Media Image Resizer & Auto-Cropper](https://toolsmaya.com/?tool=social-image-resizer-cropper): Resize and center-crop images for Instagram, YouTube Thumbnails, Reels, TikTok, and OG Banners locally in your browser.
 - [Custom Color QR Code Generator](https://toolsmaya.com/?tool=qr-code-logo-customizer): Generate custom-colored QR code graphics with adjustable foreground, background, and pixel dimensions 100% locally.
 - [Markdown Table Generator & CSV Converter](https://toolsmaya.com/?tool=markdown-table-generator): Convert CSV rows into clean GitHub-Flavored Markdown tables with Left, Center, or Right column alignment locally.
+- [SVG to PNG & WebP Converter](https://toolsmaya.com/?tool=svg-to-png-webp-converter): Convert SVG code or .svg files into high-resolution transparent PNG or lightweight WebP images locally in your browser.
 
 ## Guides
 
@@ -570,6 +571,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Solar Battery Backup & Inverter Size Calculator Guide](https://toolsmaya.com/blog/solar-battery-backup-calculator): Guide: Calculate required home solar battery bank capacity in kWh and Amp-hours (Ah) plus minimum inverter wattage for power outage backup. Free, private.
 - [SQL Formatter & Query Beautifier: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/sql-formatter-beautifier): Guide: Format, uppercase keywords, indent, or minify raw SQL queries locally in your browser with zero server uploads. Free, private and instant.
 - [Stream Bitrate & Upload Speed Calculator Guide | Tools Maya](https://toolsmaya.com/blog/stream-bitrate-calculator): Guide: Calculate optimal OBS video bitrate, audio bitrate, and minimum upload speed with 25% headroom for Twitch, YouTube Live, and Kick. Free, private.
+- [SVG to PNG & WebP Converter: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/svg-to-png-webp-converter): Guide: Convert SVG code or .svg files into high-resolution transparent PNG or lightweight WebP images locally in your browser. Free, private and instant.
 - [SVG Wave & Section Divider Generator Guide | Tools Maya](https://toolsmaya.com/blog/svg-wave-blob-generator): Guide: Generate clean, responsive SVG wave section dividers for landing pages with custom colors, wave peaks, and heights. Free, private and instant.
 - [TDEE, BMR & Macro Split Calculator Guide | Tools Maya](https://toolsmaya.com/blog/tdee-bmr-macro-calculator): Guide: Calculate your Mifflin-St Jeor BMR, daily TDEE maintenance calories, and protein/carbs/fat macro split for fat loss or lean bulk. Free, private.
 - [Text Case Converter & URL Slug Generator Guide | Tools Maya](https://toolsmaya.com/blog/text-case-slug-converter): Guide: Convert any text or headline into URL slugs (kebab-case), camelCase, snake_case, Title Case, and UPPERCASE locally. Free, private and instant.

@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 148,
-  "lastCategory": "Markdown & Docs",
-  "totalRuns": 231,
-  "nextIndex": 149,
+  "lastIndex": 149,
+  "lastCategory": "SVG & Image",
+  "totalRuns": 232,
+  "nextIndex": 150,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
