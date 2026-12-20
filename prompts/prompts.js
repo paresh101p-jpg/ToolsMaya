@@ -72,41 +72,75 @@
   const globalSearchWrap = document.getElementById('pr-global-search-wrap');
   const globalSearch = document.getElementById('pr-global-search');
 
+  let activeObserver = null;
+
   function renderPromptCards(list) {
+    if (activeObserver) {
+      activeObserver.disconnect();
+      activeObserver = null;
+    }
     grid.innerHTML = '';
-    list.forEach(it => {
-      const card = document.createElement('article');
-      card.className = 'pr-card';
-      const longAlt = `${it.section} 9:16 AI Image Prompt for ${it.category} — ${it.prompt}`;
-      card.innerHTML = `
-        <div class="pr-img-wrap">
-          <img src="${it.catboxUrl}" alt="${longAlt.replace(/"/g, '&quot;')}" loading="lazy" />
-          <span class="pr-badge">${it.section}</span>
-        </div>
-        <div class="pr-body">
-          <h2 class="pr-cat">${it.category}</h2>
-          <p class="pr-snippet">${it.prompt}</p>
-          <div class="pr-actions">
-            <button type="button" class="pr-copy">📋 Copy Prompt</button>
-            <button type="button" class="pr-view">View</button>
+    const PAGE_SIZE = 24;
+    let offset = 0;
+
+    const appendBatch = () => {
+      const slice = list.slice(offset, offset + PAGE_SIZE);
+      if (!slice.length) return;
+      const frag = document.createDocumentFragment();
+      slice.forEach((it, idx) => {
+        const isTop = offset === 0 && idx < 6;
+        const card = document.createElement('article');
+        card.className = 'pr-card';
+        const longAlt = `${it.section} 9:16 AI Image Prompt for ${it.category} — ${it.prompt}`;
+        card.innerHTML = `
+          <div class="pr-img-wrap">
+            <img src="${it.catboxUrl}" alt="${longAlt.replace(/"/g, '&quot;')}" loading="${isTop ? 'eager' : 'lazy'}" decoding="async"${isTop ? ' fetchpriority="high"' : ''} />
+            <span class="pr-badge">${it.section}</span>
           </div>
-        </div>
-      `;
-      const openModal = () => {
-        pmImg.src = it.catboxUrl;
-        pmImg.alt = it.category;
-        pmSec.textContent = it.section + ' · 9:16 Reel Prompt';
-        pmCat.textContent = it.category;
-        pmPrompt.textContent = it.prompt;
-        pmCopy.onclick = () => copyText(it.prompt, pmCopy);
-        modalBg.classList.add('open');
-      };
-      card.querySelector('.pr-img-wrap').onclick = openModal;
-      card.querySelector('.pr-view').onclick = openModal;
-      const copyBtn = card.querySelector('.pr-copy');
-      copyBtn.onclick = () => copyText(it.prompt, copyBtn);
-      grid.appendChild(card);
-    });
+          <div class="pr-body">
+            <h2 class="pr-cat">${it.category}</h2>
+            <p class="pr-snippet">${it.prompt}</p>
+            <div class="pr-actions">
+              <button type="button" class="pr-copy">📋 Copy Prompt</button>
+              <button type="button" class="pr-view">View</button>
+            </div>
+          </div>
+        `;
+        const openModal = () => {
+          pmImg.src = it.catboxUrl;
+          pmImg.alt = it.category;
+          pmSec.textContent = it.section + ' · 9:16 Reel Prompt';
+          pmCat.textContent = it.category;
+          pmPrompt.textContent = it.prompt;
+          pmCopy.onclick = () => copyText(it.prompt, pmCopy);
+          modalBg.classList.add('open');
+        };
+        card.querySelector('.pr-img-wrap').onclick = openModal;
+        card.querySelector('.pr-view').onclick = openModal;
+        const copyBtn = card.querySelector('.pr-copy');
+        copyBtn.onclick = () => copyText(it.prompt, copyBtn);
+        frag.appendChild(card);
+      });
+      grid.appendChild(frag);
+      offset += slice.length;
+    };
+
+    appendBatch();
+
+    if (offset < list.length) {
+      const sentinel = document.createElement('div');
+      sentinel.style.cssText = 'grid-column:1/-1;height:1px;';
+      grid.appendChild(sentinel);
+      activeObserver = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          sentinel.remove();
+          appendBatch();
+          if (offset < list.length) grid.appendChild(sentinel);
+          else { activeObserver.disconnect(); activeObserver = null; }
+        }
+      }, { rootMargin: '600px' });
+      activeObserver.observe(sentinel);
+    }
   }
 
   if (!activeCat) {
