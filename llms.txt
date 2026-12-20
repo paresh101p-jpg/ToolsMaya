@@ -486,6 +486,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Tip & Restaurant Bill Split Calculator](https://toolsmaya.com/?tool=tip-bill-split-calculator): Calculate restaurant tip amount, total bill with tip, and exact per-person split in seconds.
 - [Roman Numeral & Integer Converter](https://toolsmaya.com/?tool=roman-numeral-converter-tool): Convert numbers between standard integers (1-3999) and Roman numerals (I, V, X, L, C, D, M) instantly in your browser.
 - [Morse Code Translator (Text ↔ Morse)](https://toolsmaya.com/?tool=morse-code-translator-tool): Translate English text to International Morse Code (dots and dashes) and decode Morse Code back to text locally.
+- [Freelance Invoice & GST/VAT PDF Generator](https://toolsmaya.com/?tool=freelance-invoice-pdf-maker): Create clean freelance invoices with automatic GST/VAT/Sales Tax calculation and 1-click PDF print export in 12 global currencies.
 
 ## Guides
 
@@ -521,6 +522,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Email Subject Line Tester & Spam-Trigger Checker Guide](https://toolsmaya.com/blog/email-subject-line-spam-checker): Guide: Score email subject lines for open rate, detect spam-trigger words, and preview mobile inbox truncation 100% locally. Free, private and instant.
 - [Exact Age & Next Birthday Countdown Calculator Guide](https://toolsmaya.com/blog/exact-age-birthday-calculator): Guide: Calculate your exact age in years, months, and days, total days lived, and days remaining until your next birthday. Free, private and instant.
 - [Freelance Hourly Rate & Annual Profit Calculator Guide](https://toolsmaya.com/blog/freelance-rate-profit-calculator): Guide: Calculate your minimum freelance hourly rate, 8-hour day rate, gross revenue needed, and estimated annual taxes from your target take-home income.
+- [Freelance Invoice & GST/VAT PDF Generator Guide | Tools Maya](https://toolsmaya.com/blog/freelance-invoice-pdf-maker): Guide: Create clean freelance invoices with automatic GST/VAT/Sales Tax calculation and 1-click PDF print export in 12 global currencies. Free, private.
 - [Freelance Retainer & Scope Creep Calculator Guide | Tools](https://toolsmaya.com/blog/freelance-retainer-scope-calculator): Guide: Calculate your true effective hourly rate, detect unpaid scope creep hours, and generate a client overage invoice summary in 12 global currencies.
 - [HEX, RGB & HSL Color Code Converter Guide | Tools Maya](https://toolsmaya.com/blog/color-hex-rgb-hsl-converter): Guide: Convert HEX color codes into RGB, HSL, and CSS custom properties with a live interactive color picker. Free, private and instant. No sign.
 - [HMAC-SHA256 & Webhook Signature Generator Guide | Tools Maya](https://toolsmaya.com/blog/hmac-sha256-signature-generator): Guide: Generate HMAC-SHA256, HMAC-SHA512, and HMAC-SHA1 signatures in Hex and Base64 locally in your browser using Web Crypto API. Free, private and instant.

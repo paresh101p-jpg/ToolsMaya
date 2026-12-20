@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 144,
-  "lastCategory": "Text & Encoding",
-  "totalRuns": 227,
-  "nextIndex": 145,
+  "lastIndex": 145,
+  "lastCategory": "Freelance & Invoicing",
+  "totalRuns": 228,
+  "nextIndex": 146,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {

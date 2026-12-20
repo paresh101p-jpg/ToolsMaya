@@ -12369,6 +12369,24 @@ export const TOOL_CONTENT = {
       { q: 'What does SOS look like in Morse code?', a: 'SOS in Morse code is ... --- ...' }
     ]
   },
+  'freelance-invoice-pdf-maker': {
+    tagline: 'Create clean freelance invoices with automatic GST/VAT calculation and 1-click PDF export.',
+    intro: 'Freelancers and agencies need fast, professional invoices without paying monthly SaaS fees or uploading client details to third-party servers. Our Freelance Invoice & GST/VAT PDF Generator calculates subtotal, tax, and total due across 12 global currencies.\n\nEverything runs 100% locally in your browser.',
+    features: [
+      'Supports 12 global currencies including USD, EUR, GBP, INR, CAD, and AUD',
+      'Automatic Subtotal, GST/VAT/Tax, and Total Due',
+      'One-click Print / Save PDF and summary copy'
+    ],
+    steps: [
+      'Select your currency and enter your Business Name, Client Name, and Invoice #.',
+      'Enter the service description, quantity/hours, unit price, and tax %.',
+      'Click Print / Save PDF or Copy Invoice Summary.'
+    ],
+    faqs: [
+      { q: 'Is the Freelance Invoice PDF Generator free?', a: 'Yes, 100% free with no sign-up and no watermarks.' },
+      { q: 'Does it store my client or invoice data?', a: 'No. Everything runs locally in your browser.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
