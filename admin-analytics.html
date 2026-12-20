@@ -75,10 +75,10 @@
     </div>
 
     <div class="kpis">
-      <div class="card"><div class="kpi-lbl">Total Users</div><div class="kpi-val" id="kUsers">-</div></div>
+      <div class="card"><div class="kpi-lbl">Total Users (This Month)</div><div class="kpi-val" id="kUsers">-</div></div>
       <div class="card"><div class="kpi-lbl">Google Clicks</div><div class="kpi-val" id="kClicks">-</div></div>
-      <div class="card"><div class="kpi-lbl">Google Impressions</div><div class="kpi-val" id="kImpr">-</div></div>
-      <div class="card"><div class="kpi-lbl">Avg. Time on Page</div><div class="kpi-val" id="kTime">-</div></div>
+      <div class="card"><div class="kpi-lbl">Avg. Time / User</div><div class="kpi-val" id="kTime">-</div></div>
+      <div class="card"><div class="kpi-lbl">Avg. Pages / User</div><div class="kpi-val" id="kPages">-</div></div>
     </div>
 
     <div class="grid2">
@@ -98,8 +98,8 @@
         <div class="table-wrap"><table><thead><tr><th>Country</th><th class="num">Users</th></tr></thead><tbody id="countriesBody"></tbody></table></div>
       </div>
       <div class="card">
-        <div style="font-weight:700;margin-bottom:10px;">Top Google Keywords</div>
-        <div class="table-wrap"><table><thead><tr><th>Keyword</th><th class="num">Clicks</th><th class="num">Impr.</th></tr></thead><tbody id="keywordsBody"></tbody></table></div>
+        <div style="font-weight:700;margin-bottom:10px;">Top Google Keywords (Position, Impressions & Clicks)</div>
+        <div class="table-wrap"><table><thead><tr><th>Keyword</th><th class="num">Pos.</th><th class="num">Impr.</th><th class="num">Clicks</th></tr></thead><tbody id="keywordsBody"></tbody></table></div>
       </div>
     </div>
 
@@ -123,20 +123,20 @@
     }
 
     const SAMPLE = {
-      daily: { users: '1,420', clicks: '890', impr: '14,200', time: '2m 34s', trend: [980,1120,1050,1290,1340,1210,1420], labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] },
-      monthly: { users: '38,400', clicks: '24,150', impr: '412,000', time: '2m 48s', trend: [18200,22400,26800,31500,34900,38400], labels: ['Jul','Aug','Sep','Oct','Nov','Dec'] },
-      yearly: { users: '312,000', clicks: '198,400', impr: '3,450,000', time: '2m 41s', trend: [42000,88000,145000,210000,265000,312000], labels: ['2021','2022','2023','2024','2025','2026'] },
+      daily: { users: '1,420', clicks: '890', pages: '2.4', time: '2m 34s', trend: [980,1120,1050,1290,1340,1210,1420], labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] },
+      monthly: { users: '38,400', clicks: '24,150', pages: '2.7', time: '2m 48s', trend: [18200,22400,26800,31500,34900,38400], labels: ['Jul','Aug','Sep','Oct','Nov','Dec'] },
+      yearly: { users: '312,000', clicks: '198,400', pages: '2.6', time: '2m 41s', trend: [42000,88000,145000,210000,265000,312000], labels: ['2021','2022','2023','2024','2025','2026'] },
       platforms: [
         { name: 'Google Search', pct: 64, color: '#6366f1' },
         { name: 'Direct', pct: 19, color: '#22c55e' },
-        { name: 'YouTube / Social', pct: 11, color: '#f59e0b' },
-        { name: 'Other Referrals', pct: 6, color: '#38bdf8' }
+        { name: 'WhatsApp / Pinterest / IG', pct: 11, color: '#f59e0b' },
+        { name: 'YouTube / Other', pct: 6, color: '#38bdf8' }
       ],
       countries: [
         ['United States', 14200], ['India', 9800], ['United Kingdom', 3400], ['Canada', 2600], ['Germany', 2100]
       ],
       keywords: [
-        ['w4 withholding calculator', 1420, 18500], ['pdf watermark tool', 980, 12400], ['cps test', 860, 15200], ['amazon fba calculator', 740, 9800]
+        ['w4 withholding calculator', 4.2, 18500, 1420], ['pdf watermark tool', 6.1, 12400, 980], ['cps test', 8.4, 15200, 860], ['amazon fba calculator', 5.7, 9800, 740]
       ],
       tools: [
         ['US W-4 Tax Withholding Calculator', 6420, '3m 12s'],
@@ -174,7 +174,7 @@
       const d = src[currentRange] || SAMPLE[currentRange];
       document.getElementById('kUsers').textContent = d.users;
       document.getElementById('kClicks').textContent = d.clicks;
-      document.getElementById('kImpr').textContent = d.impr;
+      document.getElementById('kPages').textContent = d.pages || '-';
       document.getElementById('kTime').textContent = d.time;
       drawTrend(d.trend, d.labels);
 
@@ -194,9 +194,9 @@
       });
 
       const kb = document.getElementById('keywordsBody'); kb.replaceChildren();
-      (src.keywords || SAMPLE.keywords).forEach(([k, cl, im]) => {
+      (src.keywords || SAMPLE.keywords).forEach(([k, pos, im, cl]) => {
         const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${k}</td><td class="num">${Number(cl).toLocaleString()}</td><td class="num">${Number(im).toLocaleString()}</td>`;
+        tr.innerHTML = `<td>${k}</td><td class="num">${pos}</td><td class="num">${Number(im).toLocaleString()}</td><td class="num">${Number(cl).toLocaleString()}</td>`;
         kb.appendChild(tr);
       });
 
