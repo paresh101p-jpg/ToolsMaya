@@ -9227,6 +9227,27 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 420,
+      "slug": "ai-token-cost-calculator",
+      "name": "AI Token & API Cost Estimator (LLM Pricing Calculator)",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>",
+      "description": "Estimate per-request, daily, monthly, and annual LLM API costs for Gemini, GPT-4o, Claude, or custom models with 12 global currencies.",
+      "features": [
+        "Presets for Gemini 2.5 Flash/Pro, GPT-4o/mini, Claude 3.7 Sonnet & Custom",
+        "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, etc.)",
+        "Supports cached input discount % and custom token counts",
+        "Instant per-request, daily, monthly, and annual API cost breakdown",
+        "1-click summary copy, 100% client-side"
+      ],
+      "searchVolume": 24000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

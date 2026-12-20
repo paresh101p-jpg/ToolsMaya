@@ -11273,6 +11273,31 @@ export const TOOL_CONTENT = {
       { q: 'Can I copy the rate card for brand emails?', a: 'Yes, click Copy Rate Card to copy a clean breakdown to your clipboard.' }
     ]
   },
+  'ai-token-cost-calculator': {
+    tagline: 'Estimate per-request, daily, monthly, and annual LLM API costs for Gemini, GPT-4o, Claude, and custom models.',
+    intro: 'Building AI-powered apps means keeping a close eye on token usage so your API bill does not surprise you at the end of the month. Our AI Token & API Cost Estimator turns your average input/output tokens, daily request volume, and prompt caching discount into an instant cost forecast.\n\nDesigned for developers, AI engineers, and SaaS founders worldwide, it includes presets for Gemini 2.5 Flash, Gemini 2.5 Pro, GPT-4o, Claude 3.7 Sonnet, and custom models across 12 global currencies—100% client-side.',
+    features: [
+      'Built-in presets for Gemini 2.5 Flash/Pro, GPT-4o, GPT-4o mini, and Claude 3.7 Sonnet',
+      'Supports custom input/output pricing per 1 million tokens',
+      'Includes cached input token discount percentage',
+      'Displays cost per request, daily, 30-day monthly, and annual API spend',
+      'Supports 12 global currencies with one-click summary copy'
+    ],
+    steps: [
+      'Select your preferred currency and choose an LLM model preset (or Custom).',
+      'Adjust input and output token prices per 1M tokens if needed.',
+      'Enter your average input tokens and output tokens per API request.',
+      'Set your expected requests per day and any cached input discount percentage.',
+      'Review your per-request, daily, monthly, and annual API cost, then copy the estimate.'
+    ],
+    faqs: [
+      { q: 'Is the AI Token & API Cost Estimator free?', a: 'Yes, it is 100% free with no sign-up and no ads.' },
+      { q: 'Does it connect to any external AI API?', a: 'No. Everything runs locally in your browser with zero API keys or server calls.' },
+      { q: 'How does prompt caching affect the cost?', a: 'Prompt caching reduces the cost of repeated input tokens. Entering your cache hit discount % lowers your effective input token price.' },
+      { q: 'Can I use custom pricing for open-source or self-hosted models?', a: 'Yes, select Custom Model Pricing and enter any input/output cost per 1M tokens.' },
+      { q: 'Are the currency conversions exact?', a: 'It uses standard reference exchange rates for quick budgeting across 12 global currencies.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
