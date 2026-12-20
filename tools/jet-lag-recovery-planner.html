@@ -27,7 +27,7 @@
   <link rel="alternate" type="application/rss+xml" title="Tools Maya Blog RSS" href="https://toolsmaya.com/feed.xml" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Jet Lag Recovery Planner","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","description":"Calculate your time shift and get a day-by-day sleep and light-exposure jet lag plan using browser timezone data. Private and free.","url":"https://toolsmaya.com/tools/jet-lag-recovery-planner","image":"https://toolsmaya.com/assets/og/tool-jet-lag-recovery-planner.webp","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"featureList":["17 IANA timezone presets","Automatic east/west time shift calculation","Day-by-day pre- and post-travel schedule","Personalized morning or evening light guidance","Live 0-100% progress indicator","100% client-side with no API or sign-up"],"publisher":{"@type":"Organization","name":"Tools Maya","url":"https://toolsmaya.com/","logo":{"@type":"ImageObject","url":"https://toolsmaya.com/assets/og/logo.webp","width":600,"height":600}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolsmaya.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://toolsmaya.com/tools/"},{"@type":"ListItem","position":3,"name":"Jet Lag Recovery Planner","item":"https://toolsmaya.com/tools/jet-lag-recovery-planner"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the time shift calculated?","acceptedAnswer":{"@type":"Answer","text":"The tool reads the UTC offset of both selected timezones on your travel date using your browser's built-in timezone database, then finds the shortest difference between them."}},{"@type":"Question","name":"Do I need an API key or internet connection?","acceptedAnswer":{"@type":"Answer","text":"No. Timezone data comes from the browser itself, so the whole planner works offline once the page is loaded."}},{"@type":"Question","name":"How many days does it take to recover from jet lag?","acceptedAnswer":{"@type":"Answer","text":"A common rule is about one day per hour of time shift. This planner uses a slightly gentler estimate and spreads the adjustment across the days before and after travel."}},{"@type":"Question","name":"Should I seek morning or evening light?","acceptedAnswer":{"@type":"Answer","text":"Generally seek morning light after flying east and evening light after flying west. The plan shows the right window for each day."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is flying east harder than flying west?","acceptedAnswer":{"@type":"Answer","text":"Advancing your internal clock (eastward) is harder for most humans than delaying it (westward)."}},{"@type":"Question","name":"Why does light timing matter for jet lag?","acceptedAnswer":{"@type":"Answer","text":"Morning light advances your circadian rhythm, while late-afternoon light delays it."}},{"@type":"Question","name":"Does this tool save my travel itinerary?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs locally in your browser."}},{"@type":"Question","name":"How many days does jet lag usually take?","acceptedAnswer":{"@type":"Answer","text":"Roughly 1 day per 1.5 timezones crossed without light-timing strategy."}}]}</script>
   <script src="/assets/analytics.js" defer></script>
 </head>
 <body>
@@ -54,7 +54,7 @@
     </div>
 
     <h1 style="margin:6px 0 8px;font-size:1.9rem;line-height:1.2;">Jet Lag Recovery Planner</h1>
-    <p style="color:var(--muted);font-size:1rem;margin:0 0 16px;">Calculate your time shift and get a day-by-day sleep and light-exposure jet lag plan, entirely in your browser.</p>
+    <p style="color:var(--muted);font-size:1rem;margin:0 0 16px;">Generate a personalized light-exposure and sleep shift plan to recover from jet lag faster.</p>
 
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
       <a href="/?tool=jet-lag-recovery-planner" class="btn-primary" style="text-decoration:none;">Open Jet Lag Recovery Planner &rarr;</a>
@@ -67,8 +67,8 @@
 
     <section>
       <h2 style="font-size:1.2rem;margin-bottom:8px;">What Jet Lag Recovery Planner does</h2>
-      <p style="margin:0 0 10px;">Crossing several time zones leaves your body clock out of sync with the local clock. This planner reads the timezone data already built into your browser, works out the exact hour difference between your departure and arrival cities, and tells you whether you are flying east or west. From there it builds a practical adjustment plan with suggested bedtimes, wake times and light-exposure windows for the days before and after your flight.</p>
-      <p style="margin:0 0 10px;">The guidance follows a simple principle: eastward travel calls for earlier sleep and morning daylight, while westward travel calls for later sleep and evening daylight. The plan is a general wellness guide, not medical advice, and it never sends your route or dates to a server. Pick your timezones, choose a travel date and build your plan in seconds.</p>
+      <p style="margin:0 0 10px;">Flying across 6 to 10 timezones can wreck your first three days of a trip if you get sunlight at the wrong hour. Paid jet-lag apps charge annual subscriptions just to tell you when to seek or avoid bright light.</p>
+      <p style="margin:0 0 10px;">Pick your departure city, arrival city, and usual wake-up time. You immediately get an eastward or westward circadian shift schedule you can copy to your notes.</p>
     </section>
 
     <section style="margin-top:24px;">
@@ -76,23 +76,19 @@
       <div style="display:grid;gap:10px;">
         <div class="tool-workspace" style="padding:14px 16px;">
           <strong style="display:block;margin-bottom:4px;">1</strong>
-          <span style="color:var(--muted);font-size:0.9rem;">7</span>
+          <span style="color:var(--muted);font-size:0.9rem;">0</span>
         </div>
         <div class="tool-workspace" style="padding:14px 16px;">
           <strong style="display:block;margin-bottom:4px;">A</strong>
           <span style="color:var(--muted);font-size:0.9rem;">u</span>
         </div>
         <div class="tool-workspace" style="padding:14px 16px;">
-          <strong style="display:block;margin-bottom:4px;">D</strong>
-          <span style="color:var(--muted);font-size:0.9rem;">a</span>
+          <strong style="display:block;margin-bottom:4px;">2</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">-</span>
         </div>
         <div class="tool-workspace" style="padding:14px 16px;">
-          <strong style="display:block;margin-bottom:4px;">M</strong>
-          <span style="color:var(--muted);font-size:0.9rem;">o</span>
-        </div>
-        <div class="tool-workspace" style="padding:14px 16px;">
-          <strong style="display:block;margin-bottom:4px;">L</strong>
-          <span style="color:var(--muted);font-size:0.9rem;">i</span>
+          <strong style="display:block;margin-bottom:4px;">E</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">s</span>
         </div>
         <div class="tool-workspace" style="padding:14px 16px;">
           <strong style="display:block;margin-bottom:4px;">1</strong>
@@ -104,10 +100,10 @@
     <section style="margin-top:24px;">
       <h2 style="font-size:1.2rem;margin-bottom:8px;">How to use it</h2>
       <ol style="margin:0 0 0 20px;display:grid;gap:8px;">
-          <li><strong>Step 1</strong> — Choose the timezone you are departing from and the one you are travelling to.</li>
-          <li><strong>Step 2</strong> — Select your travel date so daylight-saving differences are handled correctly.</li>
-          <li><strong>Step 3</strong> — Click Build My Jet Lag Plan and watch the live progress reach 100%.</li>
-          <li><strong>Step 4</strong> — Read the time shift, adjustment days and personalized quick advice.</li>
+          <li><strong>Step 1</strong> — Select your Departure City and Arrival City.</li>
+          <li><strong>Step 2</strong> — Enter your usual home wake-up time.</li>
+          <li><strong>Step 3</strong> — Check whether your trip is an Eastward advance or Westward delay.</li>
+          <li><strong>Step 4</strong> — Follow the light-seeking and light-avoidance windows.</li>
       </ol>
     </section>
 
@@ -141,20 +137,20 @@
       <h2 style="font-size:1.2rem;margin-bottom:8px;">Frequently asked questions</h2>
       <div style="display:grid;gap:12px;">
           <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
-            <strong>How is the time shift calculated?</strong>
-            <p style="color:var(--muted);margin-top:4px;">The tool reads the UTC offset of both selected timezones on your travel date using your browser's built-in timezone database, then finds the shortest difference between them.</p>
+            <strong>Why is flying east harder than flying west?</strong>
+            <p style="color:var(--muted);margin-top:4px;">Advancing your internal clock (eastward) is harder for most humans than delaying it (westward).</p>
           </div>
           <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
-            <strong>Do I need an API key or internet connection?</strong>
-            <p style="color:var(--muted);margin-top:4px;">No. Timezone data comes from the browser itself, so the whole planner works offline once the page is loaded.</p>
+            <strong>Why does light timing matter for jet lag?</strong>
+            <p style="color:var(--muted);margin-top:4px;">Morning light advances your circadian rhythm, while late-afternoon light delays it.</p>
           </div>
           <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
-            <strong>How many days does it take to recover from jet lag?</strong>
-            <p style="color:var(--muted);margin-top:4px;">A common rule is about one day per hour of time shift. This planner uses a slightly gentler estimate and spreads the adjustment across the days before and after travel.</p>
+            <strong>Does this tool save my travel itinerary?</strong>
+            <p style="color:var(--muted);margin-top:4px;">No. Everything runs locally in your browser.</p>
           </div>
           <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
-            <strong>Should I seek morning or evening light?</strong>
-            <p style="color:var(--muted);margin-top:4px;">Generally seek morning light after flying east and evening light after flying west. The plan shows the right window for each day.</p>
+            <strong>How many days does jet lag usually take?</strong>
+            <p style="color:var(--muted);margin-top:4px;">Roughly 1 day per 1.5 timezones crossed without light-timing strategy.</p>
           </div>
       </div>
       <p style="margin-top:12px;"><a href="/blog/jet-lag-recovery-planner">Read the complete Jet Lag Recovery Planner guide, with worked examples and tips &rarr;</a></p>
