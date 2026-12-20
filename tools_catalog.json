@@ -8744,6 +8744,27 @@
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
       "needsFix": false
+    },
+    {
+      "id": 397,
+      "slug": "ecommerce-profit-roas-calculator",
+      "name": "E-Commerce Profit Margin & Break-Even ROAS Calculator",
+      "category": "US Finance & Tax",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z\"/><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"/><path d=\"M16 10a4 4 0 0 1-8 0\"/></svg>",
+      "description": "Calculate true e-commerce net profit per order, break-even ROAS, and monthly profit after COGS, shipping, gateway fees, refunds, and ad spend.",
+      "features": [
+        "12 global currencies (USD, EUR, GBP, INR, etc.)",
+        "Break-even ROAS & current ROAS",
+        "Includes COGS, shipping, gateway & refund %",
+        "Monthly net profit projection",
+        "One-click unit economics summary copy"
+      ],
+      "searchVolume": 24000,
+      "status": "live",
+      "updatedAt": "2026-12-20",
+      "createdAt": "2026-12-20",
+      "rankDate": "2026-12-20",
+      "needsFix": false
     }
   ]
 }

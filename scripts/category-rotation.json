@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 57,
-  "lastCategory": "Legal & Compliance",
-  "totalRuns": 140,
-  "nextIndex": 58,
+  "lastIndex": 58,
+  "lastCategory": "E-Commerce & Dropshipping",
+  "totalRuns": 141,
+  "nextIndex": 59,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {

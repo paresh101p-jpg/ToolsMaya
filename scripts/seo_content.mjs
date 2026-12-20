@@ -10609,6 +10609,34 @@ export const TOOL_CONTENT = {
       { q: 'Does this tool collect any data about my site?', a: 'No. Everything is generated 100% locally in your browser.' }
     ]
   },
+  'ecommerce-profit-roas-calculator': {
+    tagline: 'Know your exact net profit per order and break-even ROAS before scaling your ad spend.',
+    intro: [
+      'A store can hit a 2.5x ROAS in Meta or Google Ads and still lose money once product cost, shipping, payment gateway fees, and refunds are counted. Paid profit dashboards charge $25 to $129 a month just to run this math.',
+      'This free calculator models your real unit economics in 12 global currencies. Plug in your selling price, COGS, shipping, gateway fee, return rate, and ad CPA to see your break-even ROAS and monthly net profit instantly.'
+    ],
+    features: [
+      'Supports 12 global currencies including USD, EUR, GBP, INR, CAD, AUD, and AED',
+      'Factors in COGS, shipping, payment gateway fees, and return/refund rate',
+      'Instant Break-Even ROAS vs Current ROAS comparison',
+      'Monthly net profit projection based on order volume',
+      '100% private client-side math with one-click summary copy'
+    ],
+    steps: [
+      'Select your store currency and enter your product selling price.',
+      'Add your landed COGS, shipping cost, and payment gateway fee percentage.',
+      'Enter your average ad cost per order (CPA) and expected return rate.',
+      'Set your monthly order volume to project total net profit.',
+      'Check your Break-Even ROAS and copy the unit economics summary.'
+    ],
+    faqs: [
+      { q: 'What is Break-Even ROAS?', a: 'Break-Even ROAS is the minimum return on ad spend needed so your profit after COGS, shipping, fees, and refunds equals zero.' },
+      { q: 'Does this tool connect to my Shopify or ad account?', a: 'No. Everything runs locally in your browser so your margins and supplier costs stay private.' },
+      { q: 'Why include return rate in unit economics?', a: 'Even a 5% to 8% refund rate can wipe out net margin on low-ticket items if ignored.' },
+      { q: 'What is a healthy net profit margin for e-commerce?', a: 'Most profitable DTC brands aim for 15% to 25% net margin after ad spend.' },
+      { q: 'Can I use this for INR or EUR stores?', a: 'Yes, switch between 12 major currencies at the top.' }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
