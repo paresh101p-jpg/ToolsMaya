@@ -142,12 +142,13 @@ function renderBlogHtml({ slug, title, metaDesc, category, date, imageUrl, intro
       acceptedAnswer: { '@type': 'Answer', text: f.a }
     }))
   };
+  const fullImageUrl = imageUrl.startsWith('http') ? imageUrl : `${SITE}${imageUrl}`;
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: title,
     description: metaDesc,
-    image: `${SITE}/${imageUrl}`,
+    image: fullImageUrl,
     datePublished: date,
     dateModified: date,
     author: { '@type': 'Person', name: 'Maya', url: SITE },
@@ -192,7 +193,7 @@ function renderBlogHtml({ slug, title, metaDesc, category, date, imageUrl, intro
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(metaDesc)}" />
   <meta property="og:url" content="${esc(canonical)}" />
-  <meta property="og:image" content="${SITE}/${esc(imageUrl)}" />
+  <meta property="og:image" content="${esc(fullImageUrl)}" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -230,7 +231,7 @@ function renderBlogHtml({ slug, title, metaDesc, category, date, imageUrl, intro
         <span class="badge-local">${esc(category)}</span>
         <h1 style="margin:12px 0 6px;font-size:1.8rem;">${esc(title)}</h1>
         <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">By Maya &middot; Published ${esc(date)} &middot; 100% local-first browser utilities</p>
-        <img src="/${esc(imageUrl)}" alt="${esc(title)}" width="1200" height="630" style="width:100%;height:auto;border-radius:12px;margin:8px 0;" />
+        <img src="${esc(imageUrl)}" alt="${esc(title)}" width="1200" height="630" style="width:100%;height:auto;border-radius:12px;margin:8px 0;" />
       </div>
       <p style="font-size:1.05rem;line-height:1.75;">${intro}</p>
       <aside style="background:var(--surface, #f8fafc);border:1px solid var(--border-outer, #e2e8f0);border-radius:12px;padding:16px 20px;">
@@ -248,6 +249,22 @@ function renderBlogHtml({ slug, title, metaDesc, category, date, imageUrl, intro
   </main>
 </body>
 </html>`;
+}
+
+async function uploadToCatbox(filePath) {
+  try {
+    const form = new FormData();
+    form.append('reqtype', 'fileupload');
+    const blob = new Blob([fs.readFileSync(filePath)], { type: 'image/png' });
+    form.append('fileToUpload', blob, path.basename(filePath));
+    const res = await fetch('https://catbox.moe/user/api.php', { method: 'POST', body: form });
+    if (!res.ok) return null;
+    const url = (await res.text()).trim();
+    if (url.startsWith('https://files.catbox.moe/')) return url;
+    return null;
+  } catch {
+    return null;
+  }
 }
 
 function generateOgImage(slug, title, category) {
@@ -314,7 +331,7 @@ TASK:
    - An EVERGREEN high-demand topic (prioritize evergreen if it's a top match so the blog stays useful long-term), OR
    - An upcoming/rising trend (3-5 days ahead of peak) that directly matches our tools.
 2. Pick EXACTLY 3 matching tools from the live tools list above.
-3. Write a 100% human-sounding, practical, conversational article as Maya (NO AI clichés like "In today's fast-paced world", "delve into", "unlock the power", "game-changer").
+3. Write a 2000+ word, 100% human-sounding, practical, conversational article as Maya (NO AI clichés like "In today's fast-paced world", "delve into", "unlock the power", "game-changer"). Include 6-8 detailed sections with real-world examples, actionable steps, and deep insights so the total word count is at least 2000 words.
 4. Naturally link all 3 tools inside the article paragraphs using HTML <a href="https://toolsmaya.com/?tool=SLUG">Tool Name</a>.
 5. Include 5-7 helpful FAQs.
 
@@ -341,7 +358,15 @@ Return strict JSON:
   const raw = await callGemini(prompt, 'application/json');
   const article = JSON.parse(raw);
   const today = new Date().toISOString().split('T')[0];
-  const imageUrl = generateOgImage(article.slug, article.title, article.category);
+  const localImage = generateOgImage(article.slug, article.title, article.category);
+  const catboxUrl = await uploadToCatbox(localImage);
+  const imageUrl = catboxUrl || `/${localImage}`;
+  if (catboxUrl) {
+    fs.unlinkSync(localImage);
+    console.log(`Uploaded OG image to Catbox: ${catboxUrl}`);
+  } else {
+    console.log(`Catbox upload failed, using Firebase local image: ${imageUrl}`);
+  }
 
   // 1. Write English blog
   fs.mkdirSync('blog', { recursive: true });
