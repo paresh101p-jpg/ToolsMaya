@@ -13252,6 +13252,59 @@ export const TOOL_CONTENT = {
       }
     ]
   },
+  'reading-glasses-strength-calculator': {
+    tagline: 'Estimate reading glasses strength (diopters) by age and distance \u2014 a quick presbyopia guide in your browser.',
+    intro: [
+      "Finding the right reading glasses strength can feel like guesswork. This free reading glasses strength calculator gives you a sensible starting point based on your age and how far you hold a book or screen. Enter your age, pick a reading distance, and see a suggested diopter range right away.",
+      "Nothing is uploaded. No sign-up, no paywall, no ads \u2014 and it works after the page loads, even offline. It is a helpful guide for presbyopia (age-related near-vision blur). It is not an eye exam; see an optometrist or ophthalmologist for an accurate prescription, especially if you have headaches, eye strain, or any eye condition."
+    ],
+    features: [
+      'Enter your age to get a suggested reading-strength range in diopters',
+      'Choose reading distance (30 cm, 35 cm, 40 cm, 50 cm)',
+      'Optionally add your current ADD to refine the suggestion',
+      'Shows suggested strength and typical age range (e.g. +1.50 to +2.00 D)',
+      'Plain-English note explaining presbyopia and next steps',
+      'Live results that update as you type',
+      'Copy result to clipboard or download as a text file',
+      'Educational disclaimer \u2014 not a substitute for an eye exam',
+      '100% client-side, no upload, no sign-up, works offline',
+      'Mobile-friendly layout'
+    ],
+    steps: [
+      'Enter your age in years.',
+      'Pick how far you usually hold reading material (e.g. 40 cm).',
+      'Optionally enter your current ADD if you already wear reading glasses.',
+      'Click Calculate strength to see the suggested diopter and range.',
+      'Use Copy result or Download result to save the numbers.',
+      'Visit an eye doctor for a proper eye exam and prescription.'
+    ],
+    faqs: [
+      {
+        q: 'Is this reading glasses strength calculator free?',
+        a: 'Yes. It is completely free, with no sign-up, no subscription and no usage limits.'
+      },
+      {
+        q: 'Does it upload my data anywhere?',
+        a: 'No. Everything is calculated in your own browser. Nothing is sent to a server or stored.'
+      },
+      {
+        q: 'Can I use it offline?',
+        a: 'Yes. Once the page has loaded, the calculator works without an internet connection.'
+      },
+      {
+        q: 'What diopter strength do I need at age 45?',
+        a: 'Many people around age 40–45 start around +1.00 to +1.25 D for normal reading distance. This tool gives a personalised estimate based on your age and distance.'
+      },
+      {
+        q: 'Is this a substitute for an eye exam?',
+        a: 'No. It is an educational guide only. An optometrist or ophthalmologist can give you an accurate prescription and check eye health.'
+      },
+      {
+        q: 'Does it work on mobile phones?',
+        a: 'Yes. The layout is responsive and works well on small screens.'
+      }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

@@ -11521,6 +11521,32 @@
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
       "needsFix": false
+    },
+    {
+      "id": 539,
+      "slug": "reading-glasses-strength-calculator",
+      "name": "Reading Glasses Strength Calculator by Age",
+      "category": "Dental & Eye Care",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"1\"/><path d=\"M9 12l3 3 4-4\"/><path d=\"M3 3h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M17 17h.01\"/></svg>",
+      "description": "Estimate the right reading glasses strength (diopters) for presbyopia based on age and near-vision distance. Free, private, and 100% client-side in your browser — no sign-up, no upload.",
+      "features": [
+        "Enter your age to get a recommended reading-strength range (diopters)",
+        "Choose near-vision distance (30 cm, 40 cm, 50 cm)",
+        "Adjust for current prescription if you already wear glasses",
+        "Shows suggested diopter steps (+0.75, +1.00, +1.25, etc.)",
+        "Explains presbyopia and when to see an eye doctor",
+        "Live results that update as you type",
+        "Copy result or download as a text file",
+        "Educational disclaimer — not a substitute for an eye exam",
+        "100% client-side, no upload, no sign-up, works offline",
+        "Mobile-friendly layout"
+      ],
+      "searchVolume": 22000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }
