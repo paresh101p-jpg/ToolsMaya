@@ -118,7 +118,10 @@ export function mount(container) {
     return bytesToUtf8(bytes);
   }
 
-  encBtn.addEventListener('click', () => { outArea.value = encodeB64(inArea.value); });
+  encBtn.addEventListener('click', () => {
+    try { outArea.value = encodeB64(inArea.value); }
+    catch (e) { outArea.value = 'Encode error: ' + (e && e.message ? e.message : String(e)); }
+  });
   decBtn.addEventListener('click', () => {
     try {
       outArea.value = decodeB64(inArea.value);
@@ -131,13 +134,14 @@ export function mount(container) {
       await navigator.clipboard.writeText(outArea.value);
       copyBtn.textContent = 'Copied!';
       setTimeout(() => { copyBtn.textContent = 'Copy Result'; }, 1200);
-    } catch {
+    } catch (e) {
       outArea.select();
-      document.execCommand('copy');
+      try { document.execCommand('copy'); } catch {}
       copyBtn.textContent = 'Copied!';
       setTimeout(() => { copyBtn.textContent = 'Copy Result'; }, 1200);
     }
   });
 
-  outArea.value = encodeB64(inArea.value);
+  try { outArea.value = encodeB64(inArea.value); }
+  catch (e) { outArea.value = 'Encode error: ' + (e && e.message ? e.message : String(e)); }
 }
