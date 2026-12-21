@@ -23,9 +23,15 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 W, H = 1200, 630
 FONT_DIR = Path("/system/fonts")
-BOLD = FONT_DIR / "SourceSansPro-Bold.ttf"
-SEMI = FONT_DIR / "SourceSansPro-SemiBold.ttf"
-REG = FONT_DIR / "SourceSansPro-Regular.ttf"
+if FONT_DIR.exists():
+    BOLD = FONT_DIR / "SourceSansPro-Bold.ttf"
+    SEMI = FONT_DIR / "SourceSansPro-SemiBold.ttf"
+    REG = FONT_DIR / "SourceSansPro-Regular.ttf"
+else:
+    WIN_FONTS = Path(r"C:\Windows\Fonts")
+    BOLD = WIN_FONTS / "segoeuib.ttf"
+    SEMI = WIN_FONTS / "seguisb.ttf"
+    REG = WIN_FONTS / "segoeui.ttf"
 
 ACCENTS = {
     "Developer & Security": "#34d399",
