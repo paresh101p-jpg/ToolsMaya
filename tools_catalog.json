@@ -11665,6 +11665,28 @@
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
       "needsFix": false
+    },
+    {
+      "id": 545,
+      "slug": "household-carbon-footprint-calculator",
+      "name": "Household Carbon Footprint Calculator",
+      "category": "Sustainability & Carbon",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5\"/></svg>",
+      "description": "Estimate your household's annual CO2e emissions from home energy, transport, food, and waste. Compare against national and global averages, and get practical reduction tips.",
+      "features": [
+        "Annual CO2e footprint by category",
+        "Home energy, transport, diet & waste inputs",
+        "Country vs global average comparison",
+        "Carbon footprint reduction suggestions",
+        "Download/share plain-text report",
+        "100% client-side, no sign-up, no data upload"
+      ],
+      "searchVolume": 15000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }

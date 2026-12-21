@@ -13516,6 +13516,35 @@ export const TOOL_CONTENT = {
       { q: 'Does this tool work offline?', a: 'Yes. All meteorological formulas run directly in your browser with zero server calls.' },
       { q: 'Can I switch between Celsius and Fahrenheit?', a: 'Yes, use the unit dropdown at the top to convert your inputs and all outputs between °F/mph and °C/km/h.' }
     ]
+  },
+  'household-carbon-footprint-calculator': {
+    tagline: 'Estimate your household annual CO2e footprint from home energy, transport, food, and waste—compare against national and global averages, 100% privately in your browser.',
+    intro: [
+      'Most carbon calculators ask you to create an account, upload your utility bills, or pay a monthly subscription just to see a rough estimate. This calculator keeps everything in your browser—no sign-up, no data upload, no ads—so you can get an immediate, private picture of your household carbon footprint.',
+      'Enter your monthly electricity, natural gas, heating oil, car mileage, yearly flight hours, and weekly meat servings. The tool instantly breaks down your annual CO2e emissions by category (home energy, travel & transport, food & diet) and compares your total against global and country-specific averages, with practical reduction suggestions you can act on today.'
+    ],
+    features: [
+      'Annual CO2e footprint broken down by home energy, travel, food, and waste',
+      'Inputs for electricity (kWh/mo), natural gas (therms/mo), heating oil (gal/mo), car mileage (mi/mo), flight hours (hr/yr), and meat servings (wk)',
+      'Compare your total against global, US, India, Brazil, and Russia household averages',
+      'Plain-language reduction suggestions for each high-impact category',
+      'One-click copy and downloadable TXT report for your records',
+      '100% client-side, no sign-up, no data upload, no ads, works offline'
+    ],
+    steps: [
+      'Enter your monthly electricity, natural gas, heating oil, and car mileage.',
+      'Add your yearly flight hours and weekly meat servings.',
+      'Click Calculate footprint to see your annual CO2e total by category.',
+      'Review the comparison line showing how you stack up against national and global averages.',
+      'Copy the summary or download the TXT report to track progress over time.'
+    ],
+    faqs: [
+      { q: 'Is my household energy data really private?', a: 'Yes. Everything runs 100% in your browser using local inputs. Nothing is uploaded, stored, or synced to any server.' },
+      { q: 'What emission factors does this use?', a: 'Standard average factors (grid electricity, natural gas, heating oil, passenger car mileage, flight hours, and meat servings). Results are estimates, not a certified carbon audit.' },
+      { q: 'Can I use this outside the US?', a: 'Yes. The comparison includes global, US, India, Brazil, and Russia averages, and the calculator works with any units you enter.' },
+      { q: 'Does it work offline?', a: 'Yes. All calculations are performed locally in your browser with zero network calls.' },
+      { q: 'Is this a certified carbon footprint report?', a: 'No. It is an educational estimate for personal awareness. For verified reporting, use a professional carbon accounting service.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
