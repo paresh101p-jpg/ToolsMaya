@@ -7785,6 +7785,20 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/voltage-drop-wire-size-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-voltage-drop-wire-size-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/stories/voltage-drop-wire-size-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -8014,6 +8028,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-tam-sam-som-market-size-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/voltage-drop-wire-size-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-voltage-drop-wire-size-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/yoga-sequence-builder</loc>

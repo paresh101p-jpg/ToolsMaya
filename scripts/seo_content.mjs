@@ -13634,6 +13634,36 @@ export const TOOL_CONTENT = {
       { q: 'Does this include fittings and valves?', a: 'No. It models straight pipe friction only. Elbows, tees, valves, and elevation changes add extra loss that a full hydraulic design should include.' },
       { q: 'Is any data uploaded?', a: 'No. All inputs and calculations stay entirely in your browser.' }
     ]
+  },
+  'voltage-drop-wire-size-calculator': {
+    tagline: 'Calculate voltage drop and the minimum wire size for DC, single-phase, or three-phase circuits—copper or aluminium, AWG or mm², 100% in your browser.',
+    intro: [
+      'A wire that looks fine on paper can still cause dim lights, hot cables, and motors that struggle to start—especially on a long run. The culprit is voltage drop: the further power travels and the thinner the wire, the more voltage is lost as heat. This calculator gives you the number before you buy the cable.',
+      'Enter the source voltage, load current, one-way cable length, wire size, and conductor material. Choose DC, single-phase AC, or three-phase AC, set your allowed drop (2%, 3%, or 5%), and the tool shows the voltage drop in volts and percent, the voltage arriving at the load, power lost as heat, and the smallest wire size that stays within your limit.'
+    ],
+    features: [
+      'Voltage drop in volts and percent, plus voltage at the load',
+      'DC, AC single-phase, and AC three-phase circuit calculations',
+      'Copper and aluminium conductors with AWG and mm² wire tables',
+      'Minimum recommended wire size for 2%, 3%, or 5% drop limits',
+      'Power lost as heat and real power using power factor',
+      'Imperial and Metric units, copy/download report, 100% client-side'
+    ],
+    steps: [
+      'Choose Imperial (ft, AWG) or Metric (m, mm²) units.',
+      'Enter the source voltage, load current, and one-way wire length.',
+      'Pick the wire size under test, conductor material, and circuit type.',
+      'Set the maximum allowed drop (3% for branch circuits is common) and power factor for AC.',
+      'Click Calculate drop, then compare the result with the minimum recommended size.'
+    ],
+    faqs: [
+      { q: 'What causes voltage drop in a wire?', a: 'Every conductor has resistance. As current flows, some electrical energy is lost as heat, so the voltage arriving at the load is lower than at the source. Longer runs, higher current, and thinner wires make the drop larger.' },
+      { q: 'What is an acceptable voltage drop?', a: 'Many codes use 3% for branch circuits and 5% total for feeders and branch circuits combined. Sensitive electronics may need 2% or less. Always follow your local electrical code.' },
+      { q: 'Should I use one-way or round-trip cable length?', a: 'Use the one-way length (source to load). The formula already accounts for the return path with its two-conductor or three-phase factor.' },
+      { q: 'Copper or aluminium—which needs a bigger wire?', a: 'Aluminium has higher resistance than copper for the same size, so it needs a larger cross-section to carry the same current with the same drop. The calculator switches resistivity when you change material.' },
+      { q: 'Does this replace an electrical code calculation?', a: 'No. It is a resistance-based planning estimate at operating temperature. Long AC runs also have reactance, and final designs must follow local codes and be approved by a qualified electrician.' },
+      { q: 'Is my circuit data uploaded anywhere?', a: 'No. Everything is calculated in your browser. Nothing is sent to a server or stored online.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
