@@ -27,11 +27,13 @@ jobs:
       - run: pip install pillow
       - run: npm ci
 
-      - name: Generate Daily Trending Blog (25 Languages + OG Image)
+      - name: Generate Daily Trending Blog & i18n
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: node scripts/daily_trending_blog.mjs
+        run: |
+          node scripts/daily_trending_blog.mjs
+          node scripts/generate_i18n.mjs
 
       - name: Commit & Push New Blog
         run: |

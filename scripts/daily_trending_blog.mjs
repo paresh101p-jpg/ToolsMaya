@@ -347,36 +347,12 @@ Return strict JSON:
   const enHtml = renderBlogHtml({ ...article, date: today, imageUrl, langCode: 'en' });
   fs.writeFileSync(`blog/${article.slug}.html`, enHtml);
 
-  // 2. Translate & write all 24 other languages (total 25 languages)
-  for (const lang of LANGUAGES) {
-    const transPrompt = `Translate the following blog article JSON into ${lang.name} (${lang.code}). Keep HTML <a href="..."> tags and tool URLs intact. Return valid JSON with the exact same keys (title, metaDesc, category, intro, tools, sections, faqs).
-${JSON.stringify({
-  title: article.title,
-  metaDesc: article.metaDesc,
-  category: article.category,
-  intro: article.intro,
-  tools: article.tools,
-  sections: article.sections,
-  faqs: article.faqs
-})}`;
-    try {
-      const tRaw = await callGemini(transPrompt, 'application/json');
-      const tData = JSON.parse(tRaw);
-      const langDir = path.join(lang.code, 'blog');
-      fs.mkdirSync(langDir, { recursive: true });
-      const langHtml = renderBlogHtml({ ...tData, slug: article.slug, date: today, imageUrl, langCode: lang.code });
-      fs.writeFileSync(path.join(langDir, `${article.slug}.html`), langHtml);
-    } catch (err) {
-      console.warn(`Translation failed for ${lang.code}: ${err.message}`);
-    }
-  }
-
-  // 3. Update state
+  // 2. Update state
   state.publishedSlugs.push(article.slug);
   state.lastRun = today;
   fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2));
 
-  console.log(`Published trending blog: ${article.slug} across 25 languages.`);
+  console.log(`Published trending blog: ${article.slug}`);
 }
 
 main().catch((err) => {
