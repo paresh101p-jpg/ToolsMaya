@@ -11395,6 +11395,29 @@
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
       "needsFix": false
+    },
+    {
+      "id": 534,
+      "slug": "tam-sam-som-market-size-calculator",
+      "name": "TAM SAM SOM Market Size Calculator",
+      "category": "Business & Startup",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/></svg>",
+      "description": "Calculate TAM, SAM and SOM market size with top-down shares, bottom-up customers, CAGR projections, and a copyable summary. Free.",
+      "features": [
+        "Calculates TAM, SAM, and SOM from market population, shares, and annual price",
+        "Cross-checks top-down SOM with a bottom-up customers × ARPU estimate",
+        "Projects each market layer forward using CAGR and a year count",
+        "Shows share of TAM and a plain-language meaning for every layer",
+        "Highlights how close the two SOM estimates are",
+        "Supports USD, INR, EUR, GBP, or no currency symbol",
+        "100% client-side with no sign-up and no data upload"
+      ],
+      "searchVolume": 70000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }

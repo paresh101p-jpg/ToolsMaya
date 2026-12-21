@@ -8387,6 +8387,36 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'tam-sam-som-market-size-calculator': {
+    tagline: 'Size your market the way investors expect to see it.',
+    intro: "A pitch deck without a market-size slide leaves one obvious question unanswered: how big is this opportunity? TAM, SAM, and SOM answer it in three layers. TAM is every customer who could ever buy, SAM is the part you can realistically serve, and SOM is the slice you expect to win first. Getting those numbers onto a page takes more than guesswork, but it should not require a spreadsheet full of formulas.\n\nThis calculator builds the model for you. Enter your potential customer count, the serviceable and obtainable shares, and your annual price. It sizes each layer, projects growth by CAGR, and then compares the result against a bottom-up estimate based on real customer targets and average revenue. You will see how far apart the two methods are, which is exactly the kind of detail that makes a market slide credible. Everything runs privately in your browser.",
+    features: [
+      "Calculates TAM, SAM, and SOM from a top-down market model",
+      "Cross-checks the result with bottom-up customers and ARPU",
+      "Projects every layer forward with a CAGR and year count",
+      "Shows each layer’s share of the total market and a plain-language meaning",
+      "Reports how close the top-down and bottom-up estimates are",
+      "Supports USD, INR, EUR, GBP, or no currency symbol",
+      "Free, private, and client-side with a copyable summary"
+    ],
+    steps: [
+      "Choose the currency you want to show in the results.",
+      "Enter the total potential customers and the annual price per customer.",
+      "Set the serviceable share and the obtainable share of that serviceable market.",
+      "Add an expected CAGR and the number of years to project.",
+      "Enter a realistic customer count and ARPU for the bottom-up check.",
+      "Click Calculate Market Size, review the layers and gap, then copy the summary."
+    ],
+    faqs: [
+      ['Is this market size calculator free?', 'Yes. It is free, with no sign-up, no ads, and no data upload.'],
+      ['What are TAM, SAM, and SOM?', 'TAM is the total addressable market, SAM is the serviceable market you can reach, and SOM is the share you can realistically win first.'],
+      ['How is TAM calculated here?', 'Potential customers multiplied by the annual price per customer.'],
+      ['What is the bottom-up check?', 'It multiplies the number of customers you expect to win by your average revenue per customer and compares that with the top-down SOM.'],
+      ['Can I project future market size?', 'Yes. Enter a CAGR and the number of years, and every layer is projected forward.'],
+      ['Which currency can I use?', 'USD, INR, EUR, GBP, or no symbol at all if you prefer a plain number.'],
+      ['Is my data uploaded?', 'No. Everything runs in your browser and nothing is sent to a server.']
+    ]
+  },
   'job-application-tracker': {
     tagline: 'Every application, interview, and follow-up on one clean board.',
     intro: "Applying for jobs is a pipeline, not a single task. Once you have sent out a handful of applications, remembering who you contacted, when you applied, and who owes you a reply becomes surprisingly difficult. A spreadsheet works, but it is slow to update and easy to forget.\n\nThis tracker gives you a compact board for the whole process. Add a company, role, applied date, and stage, then optionally set an interview date. The tool shows how many days have passed, when a follow-up is due, and how far away an interview is. A summary counts active applications, interviews, and offers, while the progress bar shows how much of your pipeline has moved beyond the Applied stage. Adjust the follow-up window once and every row updates. Everything stays in this browser tab.",
