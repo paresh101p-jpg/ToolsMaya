@@ -247,8 +247,9 @@ document.getElementById('fetchLiveBtn').addEventListener('click', async () => {
     const data = await res.json();
     if (data && data.error) throw new Error(data.error);
     liveData = { ...normalizeLiveData(data), fetchedAt: new Date().toISOString() };
+    const recTime = new Date(data.generatedAt || liveData.fetchedAt).toLocaleString();
     const gscNote = data && data.gscError ? ' (GSC keywords/impressions unavailable: ' + String(data.gscError).slice(0,120) + ')' : '';
-    status.textContent = 'Live data loaded successfully.' + gscNote;
+    status.textContent = `Live data loaded successfully • Last data received: ${recTime}${gscNote}`;
     status.style.color = data && data.gscError ? '#f59e0b' : 'var(--green)';
     render();
   } catch (err) {

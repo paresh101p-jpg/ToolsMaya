@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,45 +8,180 @@
   <title>Tools Maya — Private Admin Analytics</title>
   <style>
     :root {
-      --bg: #0b0f19; --surface: #131927; --border: rgba(255,255,255,0.1);
-      --text: #f3f4f6; --muted: #94a3b8; --accent: #6366f1; --green: #22c55e; --red: #ef4444;
+      --bg: #0b0f19;
+      --surface: #131927;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f4f6;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --green: #22c55e;
+      --red: #ef4444;
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 18px; }
-    .wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 16px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-    .lock-box { max-width: 440px; margin: 60px auto; display: grid; gap: 12px; text-align: center; }
-    input, select {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); font-size: 0.92rem;
+
+    * {
+      box-sizing: border-box;
     }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 18px;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .lock-box {
+      max-width: 440px;
+      margin: 60px auto;
+      display: grid;
+      gap: 12px;
+      text-align: center;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
     .btn {
-      padding: 9px 14px; border-radius: 9px; border: 1px solid var(--border);
-      background: transparent; color: var(--text); font-weight: 600; font-size: 0.85rem; cursor: pointer;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
-    .kpi-lbl { font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; }
-    .kpi-val { font-size: 1.5rem; font-weight: 800; }
-    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-    .bar-row { display: grid; gap: 5px; margin-bottom: 10px; }
-    .bar-head { display: flex; justify-content: space-between; font-size: 0.84rem; }
-    .bar-track { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 460px; }
-    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--muted); font-size: 0.78rem; }
-    td.num, th.num { text-align: right; }
-    canvas { width: 100%; height: 210px; display: block; }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .kpi-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .bar-row {
+      display: grid;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+    }
+
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 460px;
+    }
+
+    th,
+    td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    td.num,
+    th.num {
+      text-align: right;
+    }
+
+    canvas {
+      width: 100%;
+      height: 210px;
+      display: block;
+    }
   </style>
 </head>
+
 <body>
   <div id="lockScreen" class="card lock-box">
     <div style="font-size:1.25rem;font-weight:800;">🔒 Tools Maya Admin Only</div>
-    <div style="font-size:0.84rem;color:var(--muted);">Authorized owner: <strong>paresh10p@gmail.com</strong> (admin: paresh101p@gmail.com)</div>
+    <div style="font-size:0.84rem;color:var(--muted);">Authorized owner: <strong>paresh10p@gmail.com</strong> (admin:
+      paresh101p@gmail.com)</div>
     <input id="pinInput" type="password" placeholder="Enter Admin Passkey" />
     <button id="unlockBtn" class="btn primary" type="button">Unlock Dashboard</button>
     <div id="lockErr" style="font-size:0.82rem;color:var(--red);min-height:18px;"></div>
@@ -55,7 +191,8 @@
     <div class="card header">
       <div>
         <div style="font-size:1.15rem;font-weight:800;">Tools Maya — Live Admin Analytics</div>
-        <div style="font-size:0.8rem;color:var(--muted);">GA4: G-LGFWSSTLJ3 (568287714, paresh10p@gmail.com) • Search Console: toolsmaya.com</div>
+        <div style="font-size:0.8rem;color:var(--muted);">GA4: G-LGFWSSTLJ3 (568287714, paresh10p@gmail.com) • Search
+          Console: toolsmaya.com</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
         <button class="btn" data-range="daily">Daily</button>
@@ -68,18 +205,37 @@
     <div class="card" style="display:grid;gap:10px;">
       <div style="font-size:0.88rem;font-weight:700;">Live Data Source (Google Apps Script Web App URL)</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <input id="gasUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:220px;" />
+        <input id="gasUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+          style="flex:1;min-width:220px;" />
         <button id="fetchLiveBtn" class="btn primary" type="button">Fetch Live Data</button>
       </div>
-      <div id="liveStatus" style="font-size:0.78rem;color:var(--muted);">Showing sample preview until you connect your Apps Script URL.</div>
+      <div id="liveStatus" style="font-size:0.78rem;color:var(--muted);">Showing sample preview until you connect your
+        Apps Script URL.</div>
     </div>
 
     <div class="kpis">
-      <div class="card"><div class="kpi-lbl">Total Users</div><div class="kpi-val" id="kUsers">-</div><div style="font-size:0.72rem;color:var(--muted);margin-top:4px;" id="rangeNote">Last 7 days</div></div>
-      <div class="card"><div class="kpi-lbl">Total Page Views</div><div class="kpi-val" id="kViews">-</div><div style="font-size:0.72rem;color:var(--muted);margin-top:4px;" id="viewsRangeNote">Last 30 days</div></div>
-      <div class="card"><div class="kpi-lbl">Google Clicks (GSC)</div><div class="kpi-val" id="kClicks">-</div></div>
-      <div class="card"><div class="kpi-lbl">Google Impressions (GSC)</div><div class="kpi-val" id="kImpr">-</div></div>
-      <div class="card"><div class="kpi-lbl">Avg. Engagement Time / User</div><div class="kpi-val" id="kTime">-</div></div>
+      <div class="card">
+        <div class="kpi-lbl">Total Users</div>
+        <div class="kpi-val" id="kUsers">-</div>
+        <div style="font-size:0.72rem;color:var(--muted);margin-top:4px;" id="rangeNote">Last 7 days</div>
+      </div>
+      <div class="card">
+        <div class="kpi-lbl">Total Page Views</div>
+        <div class="kpi-val" id="kViews">-</div>
+        <div style="font-size:0.72rem;color:var(--muted);margin-top:4px;" id="viewsRangeNote">Last 30 days</div>
+      </div>
+      <div class="card">
+        <div class="kpi-lbl">Google Clicks (GSC)</div>
+        <div class="kpi-val" id="kClicks">-</div>
+      </div>
+      <div class="card">
+        <div class="kpi-lbl">Google Impressions (GSC)</div>
+        <div class="kpi-val" id="kImpr">-</div>
+      </div>
+      <div class="card">
+        <div class="kpi-lbl">Avg. Engagement Time / User</div>
+        <div class="kpi-val" id="kTime">-</div>
+      </div>
     </div>
 
     <div class="card">
@@ -89,7 +245,15 @@
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Event</th><th>Page title</th><th>Country</th><th>Device</th><th class="num">Events</th></tr></thead>
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Page title</th>
+              <th>Country</th>
+              <th>Device</th>
+              <th class="num">Events</th>
+            </tr>
+          </thead>
           <tbody id="liveBody"></tbody>
         </table>
       </div>
@@ -99,7 +263,8 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;">
           <div style="font-weight:700;">Traffic Trend</div>
-          <div id="lastUpdated" style="font-size:0.72rem;color:var(--muted);">Sample preview (connect Apps Script for live data).</div>
+          <div id="lastUpdated" style="font-size:0.72rem;color:var(--muted);">Sample preview (connect Apps Script for
+            live data).</div>
         </div>
         <canvas id="trendCanvas" width="600" height="210"></canvas>
       </div>
@@ -115,33 +280,73 @@
           <div style="font-weight:700;">Top Countries — All Traffic (GA4)</div>
           <div style="font-size:0.72rem;color:var(--muted);">Direct + Search + Testing</div>
         </div>
-        <div class="table-wrap"><table><thead><tr><th>Country</th><th class="num">Users</th></tr></thead><tbody id="countriesBody"></tbody></table></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Country</th>
+                <th class="num">Users</th>
+              </tr>
+            </thead>
+            <tbody id="countriesBody"></tbody>
+          </table>
+        </div>
       </div>
       <div class="card">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;">
           <div style="font-weight:700;">Top Google Search Countries (GSC)</div>
           <div style="font-size:0.72rem;color:var(--muted);">Organic Search Only</div>
         </div>
-        <div class="table-wrap"><table><thead><tr><th>Country</th><th class="num">Impr.</th><th class="num">Clicks</th></tr></thead><tbody id="gscCountriesBody"></tbody></table></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Country</th>
+                <th class="num">Impr.</th>
+                <th class="num">Clicks</th>
+              </tr>
+            </thead>
+            <tbody id="gscCountriesBody"></tbody>
+          </table>
+        </div>
       </div>
     </div>
 
     <div class="card">
       <div style="font-weight:700;margin-bottom:10px;">Top Google Keywords (Position, Impressions & Clicks)</div>
-      <div class="table-wrap"><table><thead><tr><th>Keyword</th><th class="num">Pos.</th><th class="num">Impr.</th><th class="num">Clicks</th></tr></thead><tbody id="keywordsBody"></tbody></table></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Keyword</th>
+              <th class="num">Pos.</th>
+              <th class="num">Impr.</th>
+              <th class="num">Clicks</th>
+            </tr>
+          </thead>
+          <tbody id="keywordsBody"></tbody>
+        </table>
+      </div>
     </div>
 
     <div class="card">
       <div style="font-weight:700;margin-bottom:10px;">Top Performing Tools</div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Tool / Page</th><th class="num">Views</th><th class="num">Avg. Time</th></tr></thead>
+          <thead>
+            <tr>
+              <th>Tool / Page</th>
+              <th class="num">Views</th>
+              <th class="num">Avg. Time</th>
+            </tr>
+          </thead>
           <tbody id="toolsBody"></tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <script src="/assets/js/admin-analytics.js?v=20261221d"></script>
+  <script src="/assets/js/admin-analytics.js?v=20261221e"></script>
 </body>
+
 </html>
