@@ -146,36 +146,58 @@ function renderBlogHtml({ slug, title, metaDesc, category, date, imageUrl, intro
   <meta property="og:url" content="${esc(canonical)}" />
   <meta property="og:image" content="${SITE}/${esc(imageUrl)}" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/styles.css" />
   <script type="application/ld+json">${JSON.stringify(articleSchema)}</script>
   <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
+  <style>
+    @media (max-width: 768px) {
+      article, .tool-workspace, main.container {
+        overflow-x: hidden !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      img, svg, video, iframe {
+        max-width: 100% !important;
+        height: auto !important;
+      }
+    }
+  </style>
 </head>
-<body style="font-family:system-ui,-apple-system,sans-serif;max-width:820px;margin:0 auto;padding:24px 18px;color:#111827;">
-  <nav style="margin-bottom:20px;font-size:0.95rem;">
-    <a href="/" style="color:#2563eb;text-decoration:none;font-weight:600;">Tools Maya</a> &rsaquo;
-    <a href="/blog/" style="color:#2563eb;text-decoration:none;">Blog</a> &rsaquo;
-    <span>${esc(category)}</span>
-  </nav>
-  <article>
-    <header>
-      <span style="display:inline-block;background:#eff6ff;color:#1d4ed8;padding:4px 10px;border-radius:999px;font-size:0.82rem;font-weight:600;">${esc(category)}</span>
-      <h1 style="font-size:2rem;line-height:1.25;margin:12px 0;">${esc(title)}</h1>
-      <p style="color:#6b7280;font-size:0.9rem;">By Maya &bull; Published ${esc(date)}</p>
-      <img src="/${esc(imageUrl)}" alt="${esc(title)}" width="1200" height="630" style="width:100%;height:auto;border-radius:12px;margin:18px 0;" />
-    </header>
-    <p style="font-size:1.1rem;line-height:1.75;color:#1f2937;">${intro}</p>
-    <aside style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px 20px;margin:24px 0;">
-      <strong style="display:block;margin-bottom:8px;">Free Tools Mentioned in This Guide:</strong>
-      <ul style="margin:0;padding-left:20px;line-height:1.7;">
-        ${toolsHtml}
-      </ul>
-    </aside>
-    ${sectionsHtml}
-    <section style="margin-top:34px;">
-      <h2 style="font-size:1.45rem;margin-bottom:12px;">Frequently Asked Questions</h2>
-      ${faqsHtml}
-    </section>
-  </article>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand"><img src="/Logo/logo.png" alt="Logo" class="brand-logo" /><span class="brand-name">Tools Maya</span></a>
+      <div class="topbar-actions">
+        <a href="/" class="btn-ghost" style="text-decoration:none;">All Tools</a>
+        <a href="/blog/" class="btn-ghost" style="text-decoration:none;">Guides</a>
+        <a href="/about.html" class="btn-ghost" style="text-decoration:none;">About</a>
+      </div>
+    </div>
+  </header>
+  <main class="container" style="padding:24px 16px;">
+    <article class="tool-workspace" style="display:grid;gap:18px;">
+      <div>
+        <span class="badge-local">${esc(category)}</span>
+        <h1 style="margin:12px 0 6px;font-size:1.8rem;">${esc(title)}</h1>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">By Maya &middot; Published ${esc(date)} &middot; 100% local-first browser utilities</p>
+        <img src="/${esc(imageUrl)}" alt="${esc(title)}" width="1200" height="630" style="width:100%;height:auto;border-radius:12px;margin:8px 0;" />
+      </div>
+      <p style="font-size:1.05rem;line-height:1.75;">${intro}</p>
+      <aside style="background:var(--surface, #f8fafc);border:1px solid var(--border-outer, #e2e8f0);border-radius:12px;padding:16px 20px;">
+        <strong style="display:block;margin-bottom:8px;">Free Tools Mentioned in This Guide:</strong>
+        <ul style="margin:0;padding-left:20px;line-height:1.7;">
+          ${toolsHtml}
+        </ul>
+      </aside>
+      ${sectionsHtml}
+      <section style="margin-top:16px;">
+        <h2 style="font-size:1.45rem;margin-bottom:12px;">Frequently Asked Questions</h2>
+        ${faqsHtml}
+      </section>
+    </article>
+  </main>
 </body>
 </html>`;
 }
