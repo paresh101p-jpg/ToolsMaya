@@ -8387,6 +8387,36 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'resume-bullet-point-builder': {
+    tagline: 'Turn duties into achievements that hiring managers notice.',
+    intro: "Most resumes lose their reader in the bullet points. Lines such as \"Helped with marketing\" or \"Responsible for reports\" say almost nothing about what you actually achieved. Recruiters look for evidence: what you did, how big it was, and what changed because of it. This builder gives you a simple structure for writing that kind of bullet every time.\n\nChoose a strong verb from eight groups, describe the task, add a number or scale, and name the result. The tool assembles a clean sentence and scores it from 0 to 100 based on verb strength, quantification, outcome, specificity, and length. You will see exactly which signals are missing and how to fix them. Build as many bullets as you need, check the average impact, and copy the whole list into your resume. Everything runs privately in your browser.",
+    features: [
+      "Builds achievement bullets from a verb, task, metric, result, and timeframe",
+      "Eight verb groups with 40 strong action verbs and weak-verb warnings",
+      "Scores every bullet from 0 to 100 across five writing signals",
+      "Shows a detailed breakdown and specific rewrite hints",
+      "Tracks average impact and the number of strong bullets",
+      "Lets you remove or copy all bullets instantly",
+      "Free, private, and client-side with no sign-up"
+    ],
+    steps: [
+      "Optionally enter the target role to label your bullet list.",
+      "Choose an action verb from one of the eight groups.",
+      "Describe what you did, add a metric, and write the result or outcome.",
+      "Add a timeframe if it makes the achievement clearer, then click Add Bullet.",
+      "Check the impact score and rewrite hints for that bullet.",
+      "Repeat for more bullets, then click Copy All Bullets when you are done."
+    ],
+    faqs: [
+      ['Is this resume bullet builder free?', 'Yes. It is free, with no sign-up, no ads, and no data upload.'],
+      ['What makes a bullet score well?', 'A strong action verb, a number, a clear outcome, specific detail, and concise wording each add points.'],
+      ['Why are Helped and Worked on marked weak?', 'They describe participation rather than ownership. Stronger verbs such as Led, Built, or Grew show your contribution more clearly.'],
+      ['Can I use this for a current role?', 'Yes. Use present-tense verbs like Lead or Manage for current work and past tense for previous roles.'],
+      ['Does a high score guarantee a job?', 'No. The score is writing guidance. Your bullets must stay truthful and you should be ready to discuss the numbers in an interview.'],
+      ['Can I copy all my bullets at once?', 'Yes. Copy All Bullets puts the full list on your clipboard as plain text.'],
+      ['Is my resume data uploaded?', 'No. Everything runs in your browser and nothing is sent to a server.']
+    ]
+  },
   'assessment-rubric-generator': {
     tagline: 'A fair, ready-to-print grading rubric in a couple of minutes.',
     intro: "Handing back work is much faster when students already know exactly what earns each grade. A good rubric lists the criteria you are assessing, describes what strong and weak work looks like, and shows the points for every level. Building one in a spreadsheet means repeated formulas, messy cells, and a lot of fiddly formatting.\n\nThis generator keeps it simple. Name your levels, set each one as a percentage of the criterion’s points, and add as many criteria and descriptors as you need. The tool calculates every cell of the grade matrix, shows the maximum score at each level, and checks whether your criteria add up to a clean 100-point scale. Print the rubric for your class or copy it as text into your lesson plan. It all happens privately in your browser.",
