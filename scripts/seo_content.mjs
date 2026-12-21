@@ -8387,6 +8387,36 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'gacha-pity-wish-calculator': {
+    tagline: 'Turn your gem stash into a realistic banner plan.',
+    intro: "Gacha banners are built on pity systems, but reading the rates and working out what your saved gems actually mean is tedious. This calculator turns your current pity and wish budget into a clear plan: how many wishes you can make, how many five-stars to expect, how many of them are likely to be featured, and how close you are to a hard-pity guarantee.\n\nPick a preset for Genshin Impact, Honkai Star Rail, Wuthering Waves, or Zenless Zone Zero, or edit the rules yourself. Enter your five-star and four-star pity, whether the featured character is guaranteed, and your gems and tickets. The tool models soft pity, hard pity, and the 50-50 rule, then shows expected results with a budget projection table. It is an unofficial fan tool, not affiliated with any publisher, and everything runs privately in your browser.",
+    features: [
+      "Presets for Genshin Impact, Honkai Star Rail, Wuthering Waves, and Zenless Zone Zero",
+      "Editable base rate, soft pity, hard pity, featured chance, and gems per wish",
+      "Current five-star and four-star pity with lost 50-50 guarantee handling",
+      "Expected five-star, featured, and four-star results from a gem and ticket budget",
+      "Gems needed to reach hard pity and expected pulls to the next five-star",
+      "Budget projection table and live 0% to 100% progress",
+      "Copyable wish plan with an unofficial-tool and budgeting disclaimer"
+    ],
+    steps: [
+      "Choose a game preset or use Custom rules and edit the banner rates yourself.",
+      "Enter your current five-star and four-star pity counts.",
+      "Set the featured guarantee, then add your gems and wish tickets.",
+      "Click \"Calculate Wishes\" to see expected five-stars, featured pulls, and your chance of at least one five-star.",
+      "Check the projection table and gems-to-hard-pity figure before deciding whether to keep saving.",
+      "Copy the wish plan if you want to keep it with your notes."
+    ],
+    faqs: [
+      ['Is this gacha calculator free?', 'Yes. It is free, with no sign-up, no ads, and no data upload.'],
+      ['Is this affiliated with any game?', 'No. It is an unofficial fan-made estimate and is not connected to any game publisher.'],
+      ['What is soft pity and hard pity?', 'Soft pity is the point where the five-star rate starts rising sharply. Hard pity is the pull where a five-star is guaranteed. Both are editable in the tool.'],
+      ['How does the 50-50 guarantee work?', 'If you lose the featured-character chance, the next five-star is guaranteed to be featured. Choose Yes in the guarantee field to model that.'],
+      ['How accurate are the results?', 'Rates are community estimates and can differ by banner and game. Results are averages from a seeded simulation, not promises of what you will pull.'],
+      ['Can I use it for any game?', 'Yes. Choose Custom rules and enter your own base rate, soft pity, hard pity, featured chance, and gems per wish.'],
+      ['Is my data uploaded?', 'No. Everything runs in your browser and nothing is sent to a server.']
+    ]
+  },
   'baby-wake-window-nap-schedule-calculator': {
     tagline: 'A gentle sample day built around your baby’s wake windows.',
     intro: "Every parent has asked the same question at some point: is my baby ready for a nap, or is it still too early? Wake windows are a useful guide, but turning them into a whole day can feel like a puzzle. This calculator takes your baby's age and usual wake-up time and lays out a simple feed, play, sleep rhythm you can adapt.\n\nChoose weeks or months, set a wake-up time, and pick a gentle, standard, or active daily pace. The tool shows the typical wake window for that age, how many naps most babies take, daytime and nighttime sleep ranges, and a sample timeline of feeds, wake windows, and naps. It is a starting point, not a rulebook — your baby's cues always come first. General guidance only, and everything runs privately in your browser.",
