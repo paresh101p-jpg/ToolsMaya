@@ -13487,6 +13487,35 @@ export const TOOL_CONTENT = {
       { q: 'Can I use this for mulch top-ups too?', a: 'Yes. Switch the mix preset to Mulch Top-Up Only and set your depth to 2 or 3 inches (5–8 cm) to calculate exact mulch bags needed.' },
       { q: 'Is my garden plan saved or uploaded anywhere?', a: 'No. Everything runs locally in your browser. You can copy or download your plan as a TXT file anytime.' }
     ]
+  },
+  'heat-index-wind-chill-dew-point-calculator': {
+    tagline: 'Calculate NOAA Heat Index, Wind Chill, Dew Point, and Wet-Bulb temperature in one dashboard.',
+    intro: [
+      'A thermometer reading of 88°F feels completely different at 20% humidity versus 85% humidity. This calculator uses official NOAA and National Weather Service equations to show your true Feels-Like temperature, Heat Index, Wind Chill, Dew Point, and Wet-Bulb temperature side by side.',
+      'Whether you are planning an outdoor run, checking heat-stress risk for a work crew, or deciding if you need a windproof jacket, you can switch between Imperial (°F, mph) and Metric (°C, km/h) anytime and get an instant outdoor safety advisory.'
+    ],
+    features: [
+      'Official NOAA Rothfusz Heat Index and NWS Wind Chill formulas',
+      'Magnus Dew Point and Stull Wet-Bulb temperature calculations',
+      'Instant Imperial (°F, mph) and Metric (°C, km/h) unit conversion',
+      'Color-coded Outdoor Safety Advisory for heat stress and frostbite risk',
+      'One-click presets for Heatwave, Humid Monsoon, Winter Blizzard, and Crisp Spring',
+      '100% client-side with copyable and downloadable TXT weather reports'
+    ],
+    steps: [
+      'Select Imperial (°F, mph) or Metric (°C, km/h) at the top.',
+      'Enter the air temperature, relative humidity percentage, and wind speed.',
+      'Or click a quick preset like Summer Heatwave or Winter Blizzard to test common conditions.',
+      'Review Feels-Like, Heat Index, Wind Chill, Dew Point comfort, and the Outdoor Safety Advisory.',
+      'Copy the summary or download the TXT report for your records.'
+    ],
+    faqs: [
+      { q: 'What is the difference between Heat Index and Dew Point?', a: 'Heat Index combines air temperature and humidity to estimate how hot it feels in the shade. Dew Point is the temperature at which air becomes saturated with moisture, making it a more reliable measure of mugginess.' },
+      { q: 'When does Wind Chill apply?', a: 'The National Weather Service Wind Chill formula applies when air temperature is 50°F (10°C) or lower and wind speed is at least 3 mph (4.8 km/h).' },
+      { q: 'Why does Wet-Bulb temperature matter?', a: 'Wet-Bulb temperature reflects the lowest temperature achievable by evaporative cooling (sweating). High wet-bulb readings mean the human body struggles to cool down.' },
+      { q: 'Does this tool work offline?', a: 'Yes. All meteorological formulas run directly in your browser with zero server calls.' },
+      { q: 'Can I switch between Celsius and Fahrenheit?', a: 'Yes, use the unit dropdown at the top to convert your inputs and all outputs between °F/mph and °C/km/h.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [

@@ -11644,6 +11644,27 @@
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
       "needsFix": false
+    },
+    {
+      "id": 544,
+      "slug": "heat-index-wind-chill-dew-point-calculator",
+      "name": "Heat Index, Wind Chill & Dew Point Calculator",
+      "category": "Weather & Environment",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z\"/></svg>",
+      "description": "Calculate NOAA Heat Index, Wind Chill, Feels-Like temperature, Dew Point, Wet-Bulb temperature, and outdoor safety advisories.",
+      "features": [
+        "NOAA Heat Index & Wind Chill",
+        "Dew Point & Wet-Bulb Temp",
+        "Imperial (°F/mph) & Metric (°C/km/h)",
+        "Outdoor safety advisory",
+        "Quick weather presets"
+      ],
+      "searchVolume": 28000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }
