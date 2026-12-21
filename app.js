@@ -214,7 +214,7 @@ function trCat(cat) {
 async function init() {
   const pathLangMatch = typeof window !== 'undefined' && window.location && /^\/(es|pt|hi|fr|de|ar|ja|zh|id|ko|ru|tr|vi|it|pl|nl|sv|da|no|fi|he|cs|el|th)(\/|$)/.exec(window.location.pathname);
   const docLang = typeof document !== 'undefined' && document.documentElement && document.documentElement.lang;
-  const lang = (pathLangMatch && pathLangMatch[1]) || (docLang && docLang !== 'en' ? docLang : '');
+  const lang = (pathLangMatch && pathLangMatch[1]) || (docLang && !docLang.toLowerCase().startsWith('en') ? docLang : '');
   const [res, , i18nRes] = await Promise.all([
     fetch('tools_catalog_lite.json'),
     loadToolStatus(),
@@ -679,7 +679,7 @@ function renderHomeLatestBlogs() {
     card.style.cssText = `text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};padding:0;overflow:hidden;display:flex;flex-direction:column;`;
     card.innerHTML = `
       <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
-        <img src="assets/og/tool-${t.slug}.webp" alt="${t.name}" width="1200" height="630" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" data-hide-on-error />
+        <img src="assets/og/${t.slug}.webp" alt="${t.name}" width="1200" height="630" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" data-hide-on-error />
       </div>
       <div style="padding:14px;display:flex;flex-direction:column;gap:6px;flex:1;">
         <div>
