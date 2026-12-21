@@ -111,6 +111,16 @@
       font-weight: 800;
     }
 
+    .kpi-delta {
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-top: 5px;
+      min-height: 16px;
+    }
+    .kpi-delta.up { color: var(--green); }
+    .kpi-delta.down { color: var(--red); }
+    .kpi-delta.flat { color: var(--muted); }
+
     .grid2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -217,24 +227,29 @@
       <div class="card">
         <div class="kpi-lbl">Total Users</div>
         <div class="kpi-val" id="kUsers">-</div>
-        <div style="font-size:0.72rem;color:var(--muted);margin-top:4px;" id="rangeNote">Last 7 days</div>
+        <div class="kpi-delta" id="kUsersDelta"></div>
+        <div style="font-size:0.72rem;color:var(--muted);margin-top:2px;" id="rangeNote">Last 7 days</div>
       </div>
       <div class="card">
         <div class="kpi-lbl">Total Page Views</div>
         <div class="kpi-val" id="kViews">-</div>
-        <div style="font-size:0.72rem;color:var(--muted);margin-top:4px;" id="viewsRangeNote">Last 30 days</div>
+        <div class="kpi-delta" id="kViewsDelta"></div>
+        <div style="font-size:0.72rem;color:var(--muted);margin-top:2px;" id="viewsRangeNote">Last 30 days</div>
       </div>
       <div class="card">
         <div class="kpi-lbl">Google Clicks (GSC)</div>
         <div class="kpi-val" id="kClicks">-</div>
+        <div class="kpi-delta" id="kClicksDelta"></div>
       </div>
       <div class="card">
         <div class="kpi-lbl">Google Impressions (GSC)</div>
         <div class="kpi-val" id="kImpr">-</div>
+        <div class="kpi-delta" id="kImprDelta"></div>
       </div>
       <div class="card">
         <div class="kpi-lbl">Avg. Engagement Time / User</div>
         <div class="kpi-val" id="kTime">-</div>
+        <div class="kpi-delta" id="kTimeDelta"></div>
       </div>
     </div>
 
@@ -369,7 +384,7 @@
     </div>
   </div>
 
-  <script src="/assets/js/admin-analytics.js?v=20261221f"></script>
+  <script src="/assets/js/admin-analytics.js?v=20261221g"></script>
 </body>
 
 </html>

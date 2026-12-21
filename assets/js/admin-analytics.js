@@ -96,23 +96,88 @@ function fmtNum(v) {
   return Number.isFinite(n) ? n.toLocaleString() : String(v);
 }
 
+function parseNumVal(v) {
+  if (v === undefined || v === null || v === '') return null;
+  const s = String(v).trim().replace(/,/g, '');
+  if (s.endsWith('M')) return Number(s.slice(0, -1)) * 1000000;
+  if (s.endsWith('K')) return Number(s.slice(0, -1)) * 1000;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+
+function parseTimeSec(t) {
+  if (!t || typeof t !== 'string') return null;
+  const m = /(\d+)m\s*(\d+)s/i.exec(t);
+  return m ? (Number(m[1]) * 60 + Number(m[2])) : null;
+}
+
+function setDelta(elId, cur, prev, suffixLabel, isTime) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  if (cur === null || prev === null || !Number.isFinite(cur) || !Number.isFinite(prev)) {
+    el.className = 'kpi-delta flat';
+    el.textContent = '';
+    return;
+  }
+  const diff = cur - prev;
+  const pct = prev > 0 ? ((diff / prev) * 100) : (cur > 0 ? 100 : 0);
+  const sign = diff > 0 ? '+' : '';
+  const numText = isTime ? `${sign}${Math.round(diff)}s` : `${sign}${Math.round(diff).toLocaleString()}`;
+  const pctText = `${sign}${pct.toFixed(1)}%`;
+  if (diff > 0) {
+    el.className = 'kpi-delta up';
+    el.textContent = `▲ ${numText} (${pctText}) ${suffixLabel}`;
+  } else if (diff < 0) {
+    el.className = 'kpi-delta down';
+    el.textContent = `▼ ${numText} (${pctText}) ${suffixLabel}`;
+  } else {
+    el.className = 'kpi-delta flat';
+    el.textContent = `• 0 (0.0%) ${suffixLabel}`;
+  }
+}
+
 function render() {
   const src = liveData || SAMPLE;
   const d = src[currentRange] || SAMPLE[currentRange] || {};
   document.getElementById('kUsers').textContent = d.users ?? '-';
   const viewsEl = document.getElementById('kViews');
+  let vTotal = null;
+  if (Array.isArray(d.views)) {
+    vTotal = d.views.reduce((s, n) => s + (Number(n) || 0), 0);
+  } else if (d.views !== undefined && d.views !== null && d.views !== '') {
+    vTotal = Number(d.views);
+  }
   if (viewsEl) {
-    let vTotal = null;
-    if (Array.isArray(d.views)) {
-      vTotal = d.views.reduce((s, n) => s + (Number(n) || 0), 0);
-    } else if (d.views !== undefined && d.views !== null && d.views !== '') {
-      vTotal = Number(d.views);
-    }
     viewsEl.textContent = (vTotal !== null && Number.isFinite(vTotal)) ? fmtNum(vTotal) : '-';
   }
   document.getElementById('kClicks').textContent = d.clicks ?? '-';
   document.getElementById('kImpr').textContent = d.impr ?? '-';
   document.getElementById('kTime').textContent = d.time ?? '-';
+
+  const prevLabel = currentRange === 'daily' ? 'vs prev 7d' : currentRange === 'monthly' ? 'vs prev 30d' : 'vs prev 12m';
+  const curUsers = parseNumVal(d.users);
+  const prevUsers = parseNumVal(d.prevUsers);
+  if (prevUsers !== null) {
+    setDelta('kUsersDelta', curUsers, prevUsers, prevLabel, false);
+  } else if (Array.isArray(d.trend) && d.trend.length >= 2) {
+    setDelta('kUsersDelta', Number(d.trend[d.trend.length - 1]), Number(d.trend[d.trend.length - 2]), 'latest vs prev', false);
+  } else {
+    setDelta('kUsersDelta', null, null, '', false);
+  }
+
+  const prevViews = parseNumVal(d.prevViews);
+  if (prevViews !== null) {
+    setDelta('kViewsDelta', vTotal, prevViews, prevLabel, false);
+  } else if (Array.isArray(d.views) && d.views.length >= 2) {
+    setDelta('kViewsDelta', Number(d.views[d.views.length - 1]), Number(d.views[d.views.length - 2]), 'latest vs prev', false);
+  } else {
+    setDelta('kViewsDelta', null, null, '', false);
+  }
+
+  setDelta('kClicksDelta', parseNumVal(d.clicks), parseNumVal(d.prevClicks), prevLabel, false);
+  setDelta('kImprDelta', parseNumVal(d.impr), parseNumVal(d.prevImpr), prevLabel, false);
+  setDelta('kTimeDelta', parseTimeSec(d.time), parseNumVal(d.prevTimeSec), prevLabel, true);
+
   const rangeText = currentRange === 'daily' ? 'Last 7 days' : currentRange === 'monthly' ? 'Last 30 days' : 'Last 12 months';
   const note = document.getElementById('rangeNote');
   if (note) note.textContent = rangeText;
