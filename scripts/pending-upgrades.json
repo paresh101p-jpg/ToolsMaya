@@ -174,9 +174,22 @@
         "Self-Employment Tax Estimator: Calculate SE tax (Schedule SE) for freelancers, independent contractors, and sole proprietors."
       ],
       "discoveredAt": "2026-12-21T01:14:15.731Z"
+    },
+    {
+      "slug": "ev-charging-cost-calculator",
+      "name": "EV Charging Cost Calculator",
+      "category": "General Utilities",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Battery Degradation & Efficiency Loss: factor in temperature, battery health, and charging loss (efficiency percentage)",
+        "Carbon Footprint & Emissions Offset: compare CO2 emissions saved versus a standard gasoline vehicle",
+        "Trip Cost Planner: calculate charging stops, time, and cost for custom road trip distances"
+      ],
+      "discoveredAt": "2026-12-21T07:16:03.514Z"
     }
   ],
   "checkedToday": {
-    "us-federal-income-tax-calculator": "2026-12-21"
+    "us-federal-income-tax-calculator": "2026-12-21",
+    "ev-charging-cost-calculator": "2026-12-21"
   }
 }
