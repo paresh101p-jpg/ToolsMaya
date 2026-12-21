@@ -160,13 +160,23 @@
         "Dark Mode Toggle: Switch between light and dark themes for comfortable viewing in dim restaurant settings."
       ],
       "discoveredAt": "2026-12-20T21:31:42.019Z"
+    },
+    {
+      "slug": "us-federal-income-tax-calculator",
+      "name": "US Federal Income Tax Calculator 2026-27",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "State-Specific Local Taxes: Estimate local, county, or city income taxes alongside state taxes.",
+        "Paycheck/Per-Pay-Period Breakdown: Convert annual tax estimates down to bi-weekly, monthly, or semi-monthly paycheck impacts.",
+        "Alternative Minimum Tax (AMT) Estimator: Calculate potential exposure to the AMT for higher-income filers.",
+        "Retirement Contribution Impact: Simulate how pre-tax contributions to 401(k), traditional IRA, or HSA reduce taxable income.",
+        "Self-Employment Tax Estimator: Calculate SE tax (Schedule SE) for freelancers, independent contractors, and sole proprietors."
+      ],
+      "discoveredAt": "2026-12-21T01:14:15.731Z"
     }
   ],
   "checkedToday": {
-    "bulk-webp-avif-converter": "2026-12-20",
-    "us-sales-tax-calculator": "2026-12-20",
-    "credit-card-payoff-calculator": "2026-12-20",
-    "age-calculator": "2026-12-20",
-    "tip-calculator": "2026-12-20"
+    "us-federal-income-tax-calculator": "2026-12-21"
   }
 }
