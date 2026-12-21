@@ -527,8 +527,8 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 
 ## Guides
 
-- [3D Print Filament Cost & Print Time Calculator Guide](https://toolsmaya.com/blog/3d-print-filament-cost-calculator): Guide: Calculate 3D print filament cost, electricity usage cost, total production cost, and suggested selling price with profit markup. Free, private.
 - [72+ Trending 9:16 AI Image Prompts Guide | Tools Maya](https://toolsmaya.com/blog/trending-ai-image-prompts-guide): Copy-paste 72+ trending 9:16 AI image prompts for Google Flow, Gemini, and Nano Banana. Keep your real face and body proportions from any reference photo.
+- [3D Print Filament Cost & Print Time Calculator Guide](https://toolsmaya.com/blog/3d-print-filament-cost-calculator): Guide: Calculate 3D print filament cost, electricity usage cost, total production cost, and suggested selling price with profit markup. Free, private.
 - [AC Size & BTU Room Cooling Calculator Guide | Tools Maya](https://toolsmaya.com/blog/ac-btu-size-calculator): Guide: Calculate the exact air conditioner BTU/hr, tonnage (1 Ton, 1.5 Ton, 2 Ton), and kW cooling capacity needed for any room in feet or meters.
 - [AI System Prompt & JSON Schema Builder Guide | Tools Maya](https://toolsmaya.com/blog/ai-system-prompt-json-schema-builder): Guide: Design structured AI system prompts and strict JSON Schema response formats with live token estimates for OpenAI, Gemini, and Anthropic.
 - [AI Token & API Cost Estimator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/ai-token-cost-calculator): Guide: Estimate per-request, daily, monthly, and annual LLM API costs for Gemini, GPT-4o, Claude, or custom models with 12 global currencies.
