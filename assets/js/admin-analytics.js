@@ -100,11 +100,24 @@ function render() {
   const src = liveData || SAMPLE;
   const d = src[currentRange] || SAMPLE[currentRange] || {};
   document.getElementById('kUsers').textContent = d.users ?? '-';
+  const viewsEl = document.getElementById('kViews');
+  if (viewsEl) {
+    let vTotal = null;
+    if (Array.isArray(d.views)) {
+      vTotal = d.views.reduce((s, n) => s + (Number(n) || 0), 0);
+    } else if (d.views !== undefined && d.views !== null && d.views !== '') {
+      vTotal = Number(d.views);
+    }
+    viewsEl.textContent = (vTotal !== null && Number.isFinite(vTotal)) ? fmtNum(vTotal) : '-';
+  }
   document.getElementById('kClicks').textContent = d.clicks ?? '-';
   document.getElementById('kImpr').textContent = d.impr ?? '-';
   document.getElementById('kTime').textContent = d.time ?? '-';
+  const rangeText = currentRange === 'daily' ? 'Last 7 days' : currentRange === 'monthly' ? 'Last 30 days' : 'Last 12 months';
   const note = document.getElementById('rangeNote');
-  if (note) note.textContent = currentRange === 'daily' ? 'Last 7 days' : currentRange === 'monthly' ? 'Last 30 days' : 'Last 12 months';
+  if (note) note.textContent = rangeText;
+  const vNote = document.getElementById('viewsRangeNote');
+  if (vNote) vNote.textContent = rangeText;
   drawTrend(d.trend || [], d.labels || []);
 
   const pw = document.getElementById('platformsWrap');
