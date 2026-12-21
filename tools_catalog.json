@@ -11096,6 +11096,29 @@
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
       "needsFix": false
+    },
+    {
+      "id": 521,
+      "slug": "air-fryer-oven-conversion-calculator",
+      "name": "Air Fryer Oven Conversion Calculator",
+      "category": "Food & Cooking",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"7\" width=\"16\" height=\"13\" rx=\"2\"/><path d=\"M4 11h16M8 7V4M16 7V4M8 15h.01M12 15h.01M16 15h.01\"/></svg>",
+      "description": "Convert oven recipes to air-fryer temperature and time with food presets, basket-load adjustments, doneness tweaks, °F/°C support for every model, and a safe-temperature reference. Free, private, and client-side.",
+      "features": [
+        "Converts oven °F or °C and minutes to air-fryer settings",
+        "Nine food presets including chicken, wings, fries, vegetables, fish, baked goods, steak, and leftovers",
+        "Basket-load and doneness fine-tuning for full or crowded baskets",
+        "Shows temperature drop and percentage time change from the original recipe",
+        "Safe internal temperature reference table for common foods",
+        "Live 0-100% progress and practical air-fryer tips",
+        "Copy a complete cooking card to your notes"
+      ],
+      "searchVolume": 40000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }

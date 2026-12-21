@@ -8387,6 +8387,36 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'air-fryer-oven-conversion-calculator': {
+    tagline: 'Turn any oven recipe into air-fryer settings in seconds.',
+    intro: "An air fryer is basically a small, fast convection oven, but you cannot simply copy the numbers from a conventional recipe. The smaller space moves heat around faster, so most oven recipes need a lower temperature and a shorter cook time. Getting that wrong is how you end up with dry chicken or burnt fries.\n\nThis calculator gives you a sensible starting point. Enter the oven temperature and time from your recipe, pick the food type, and adjust for how full your basket is. You will see the suggested air-fryer temperature, cook time, and a quick note on what changed. A safe internal-temperature table sits right beside the result so you can check food properly. Presets are practical examples, not brand-specific promises — always test and adjust for your own air fryer.",
+    features: [
+      "Converts oven temperature and time to air-fryer settings in °F or °C",
+      "Nine food presets for chicken, wings, fries, vegetables, fish, baked goods, steak, leftovers, and mixed dishes",
+      "Basket-load settings for single-layer, two-batch, or crowded cooking",
+      "Doneness control for gentle, standard, or extra-crisp results",
+      "Shows the exact temperature drop and percentage time change",
+      "Built-in safe internal-temperature reference for common foods",
+      "Live 0% to 100% progress and a copyable cooking card"
+    ],
+    steps: [
+      "Enter the oven temperature and cooking time exactly as they appear in your recipe.",
+      "Choose your temperature unit (°F or °C) so the result matches your air fryer display.",
+      "Pick the food type that is closest to what you are cooking.",
+      "Set the basket load and doneness — a crowded basket or extra-crisp preference needs more time.",
+      "Click \"Convert to Air Fryer\" to see the suggested temperature, time, and change summary.",
+      "Preheat, cook in a single layer, shake halfway, and check the internal temperature before serving."
+    ],
+    faqs: [
+      ['Is this air-fryer converter free?', 'Yes. It is free, with no sign-up, no ads, and no data upload.'],
+      ['What is the basic oven-to-air-fryer rule?', 'Most recipes work with the oven temperature reduced by about 25°F / 14°C and the time cut by roughly 25%. This tool refines that using food type and basket load.'],
+      ['Why does my food type matter?', 'Thin vegetables and fish cook much faster than bone-in chicken or baked goods. The presets apply different time factors so you get a closer first attempt.'],
+      ['Do I need to preheat the air fryer?', 'Usually yes — 3 to 5 minutes helps most models. Check your manual, especially for baked goods.'],
+      ['Can I use this for frozen food?', 'Yes. Pick the frozen fries or general preset, do not thaw, and shake the basket during cooking.'],
+      ['Are the safe internal temperatures exact?', 'They are common food-safety guidelines. Use a food thermometer and follow official guidance for your country and the food you are cooking.'],
+      ['Does my recipe data leave my device?', 'No. The calculator runs entirely in your browser and nothing is uploaded.']
+    ]
+  },
   'hotel-elite-night-credit-status-calculator': {
     tagline: 'See how close you are to hotel elite status before the year ends.',
     intro: "Hotel status is easy to lose track of. You change programs, forget the credit-card nights you already earned, and suddenly discover you were four nights short of the tier you wanted. This calculator puts everything in one place so you can plan the rest of your travel with a clear number instead of a guess.\n\nPick your loyalty program, add qualifying nights, credit-card elite credits, rollover nights, and any double-night promotion. The tool shows your current tier, how many nights separate you from your target, what happens after your planned stays, and a progress bar for every tier. Presets cover Marriott Bonvoy, Hilton Honors, IHG One Rewards, World of Hyatt, and Choice Privileges, and every threshold is editable because program rules change over time. Everything runs privately in your browser.",

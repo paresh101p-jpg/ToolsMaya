@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 36,
-  "lastCategory": "Hotel & Booking",
-  "totalRuns": 271,
-  "nextIndex": 37,
+  "lastIndex": 37,
+  "lastCategory": "Food & Cooking",
+  "totalRuns": 272,
+  "nextIndex": 38,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
@@ -263,10 +263,10 @@
     },
     "Food & Cooking": {
       "index": 37,
-      "toolsAdded": 3,
-      "lastPicked": "2026-12-19",
+      "toolsAdded": 4,
+      "lastPicked": "2026-12-21",
       "lastResult": "built",
-      "lastSlug": "recipe-nutrition-label-calculator"
+      "lastSlug": "air-fryer-oven-conversion-calculator"
     },
     "Recipe & Nutrition": {
       "index": 38,
