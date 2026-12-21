@@ -8387,6 +8387,36 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'step-count-calories-distance-calculator': {
+    tagline: 'Turn today’s steps into distance, time, and calories.',
+    intro: "Step goals are easy to count, but the number alone does not tell you much. How far did you actually walk? How long were you active? Roughly how much energy did that burn? This calculator answers those questions from the steps on your phone or watch, using your height, weight, and pace.\n\nUse metric or imperial units, choose a walking or running intensity, and optionally enter a measured stride length. The tool estimates distance in kilometres and miles, active time, calories burned with the standard MET formula, and a weekly projection based on how many days you repeat the walk. It is a planning aid, not medical advice, and everything runs privately in your browser.",
+    features: [
+      "Converts steps to kilometres and miles with height-based or custom stride length",
+      "Estimates active time from slow walk, moderate walk, brisk walk, jog, or run pace",
+      "Calculates calories burned with the standard MET formula and your body weight",
+      "Metric and imperial units with automatic input conversion",
+      "Weekly distance and calorie projection from your chosen number of active days",
+      "Live 0% to 100% progress and practical accuracy tips",
+      "Copy the full step summary for your fitness notes"
+    ],
+    steps: [
+      "Choose metric or imperial units to match how you track height and weight.",
+      "Enter your step count for the day, walk, or run.",
+      "Add your height and weight. Enter a measured stride length if you know it, or leave it at 0 to estimate from height.",
+      "Select the intensity that best matches your pace and set how many days a week you repeat it.",
+      "Click \"Calculate Steps\" to see distance, active time, calories, and your weekly projection.",
+      "Copy the summary if you want to log it or compare it with another day."
+    ],
+    faqs: [
+      ['Is this step calculator free?', 'Yes. It is free, with no sign-up, no ads, and no data upload.'],
+      ['How is distance calculated?', 'Steps are multiplied by your stride length. If you do not enter a stride, the tool estimates one from your height and selected activity.'],
+      ['How are calories estimated?', 'The tool uses the standard MET formula: MET × body weight in kg × 0.0175 × active minutes. It is an estimate, not a medical measurement.'],
+      ['Can I use pounds and inches?', 'Yes. Switch to imperial units and enter weight in pounds and height in inches. A height of 5 ft 6 in is 66 inches.'],
+      ['Why does my phone show a different distance?', 'Pedometers, GPS, stride length, terrain, and how you carry the device all change the result. Measuring your own stride over 20 steps usually improves accuracy.'],
+      ['Does it work for running as well as walking?', 'Yes. Choose jog or run to apply a longer stride, faster pace, and higher MET value.'],
+      ['Is my data uploaded?', 'No. Everything runs in your browser and nothing is sent to a server.']
+    ]
+  },
   'recipe-ingredient-substitution-calculator': {
     tagline: 'Find the right swap and the exact amount before you start cooking.',
     intro: "Almost every home cook has hit the same problem: the recipe is ready, and one ingredient is missing. Instead of abandoning dinner or making a stale online guess, this calculator gives you a clear substitute and the exact amount to use. It covers everyday ingredients such as eggs, butter, milk, flour, sugar, cream, buttermilk, oil, stock, and yogurt.\n\nChoose what you need to replace, enter the amount and unit from your recipe, and the tool shows several practical options with their ratios, best uses, and adjustment notes. It converts cups, spoons, millilitres, grams, ounces, and pieces, and it scales everything for a larger batch. Baking notes warn you when a swap changes liquid, sweetness, browning, or texture. Every calculation stays in your browser.",
