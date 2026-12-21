@@ -74,6 +74,19 @@
       <div id="liveStatus" style="font-size:0.78rem;color:var(--muted);">Showing sample preview until you connect your Apps Script URL.</div>
     </div>
 
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;">
+        <div style="font-weight:700;">Live Event / Click Log</div>
+        <div style="font-size:0.72rem;color:var(--muted);">GA4 Realtime • auto-refresh 30s</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Event</th><th>Page title</th><th>Country</th><th>Device</th><th class="num">Events</th></tr></thead>
+          <tbody id="liveBody"></tbody>
+        </table>
+      </div>
+    </div>
+
     <div class="kpis">
       <div class="card"><div class="kpi-lbl">Total Users</div><div class="kpi-val" id="kUsers">-</div><div style="font-size:0.72rem;color:var(--muted);margin-top:4px;" id="rangeNote">Last 7 days</div></div>
       <div class="card"><div class="kpi-lbl">Google Clicks (GSC)</div><div class="kpi-val" id="kClicks">-</div></div>
@@ -123,19 +136,6 @@
         <table>
           <thead><tr><th>Tool / Page</th><th class="num">Views</th><th class="num">Avg. Time</th></tr></thead>
           <tbody id="toolsBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;">
-        <div style="font-weight:700;">Live Event / Click Log</div>
-        <div style="font-size:0.72rem;color:var(--muted);">GA4 Realtime • auto-refresh 30s</div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Event</th><th>Page title</th><th>Country</th><th>Device</th><th class="num">Events</th></tr></thead>
-          <tbody id="liveBody"></tbody>
         </table>
       </div>
     </div>
