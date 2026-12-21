@@ -8387,6 +8387,36 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'yoga-sequence-builder': {
+    tagline: 'Build a balanced yoga practice for the time you actually have.',
+    intro: "A good home practice does not need a perfect studio or a long free hour. It needs a sensible order: warm up the body, build heat and strength, open the hips and spine, then slow everything down. This builder puts those pieces together for you based on how much time you have and how you want to feel.\n\nChoose a duration, experience level, style, and intention such as stress relief, flexibility, strength, balance, sleep, or energy. The tool assembles a complete sequence with suggested hold times and a short reason for each pose. Longer practices get longer holds, and every plan ends with a proper wind-down. It is a general wellness aid, not medical advice, and everything runs privately in your browser.",
+    features: [
+      "Builds a four-phase sequence: warm-up, standing, seated, and wind-down",
+      "Duration presets from 10 to 60 minutes with hold times that scale up",
+      "Beginner, intermediate, and advanced pose options",
+      "Hatha, Vinyasa, Yin, and Restorative style presets",
+      "Focus modes for stress, flexibility, strength, balance, sleep, and energy",
+      "Live 0% to 100% progress and a copyable practice card",
+      "Pose-by-pose purpose notes and a clear safety disclaimer"
+    ],
+    steps: [
+      "Choose how many minutes you have for your practice.",
+      "Select your experience level and preferred yoga style.",
+      "Pick the focus that matches how you want to feel afterwards.",
+      "Click \"Build My Sequence\" to generate the pose list.",
+      "Follow the order at your own pace, adjusting any hold time to how you feel.",
+      "Copy the practice card if you want to save it or share it with a class."
+    ],
+    faqs: [
+      ['Is this yoga sequence builder free?', 'Yes. It is free, with no sign-up, no ads, and no data upload.'],
+      ['Can beginners use it?', 'Yes. Choose Beginner level; the pose pool uses accessible options. Skip anything that hurts and use props or a wall for support.'],
+      ['What styles are included?', 'Hatha, Vinyasa, Yin, and Restorative. The style changes which poses are offered and how long the holds feel.'],
+      ['Will the sequence take exactly the time I choose?', 'Hold times are scaled to your duration, but they are suggestions. Your actual time will vary with transitions and your own pace.'],
+      ['Can I use it for stress or sleep?', 'Yes. Pick Stress relief or Better sleep as the focus for gentler standing work and longer calming holds.'],
+      ['Is it safe during pregnancy or with injuries?', 'This is general wellness content, not medical advice. Consult a qualified teacher or clinician first, and skip any pose that causes discomfort.'],
+      ['Does the tool save my practice?', 'No. Nothing is uploaded. You can copy the practice card to your own notes if you want to keep it.']
+    ]
+  },
   'step-count-calories-distance-calculator': {
     tagline: 'Turn today’s steps into distance, time, and calories.',
     intro: "Step goals are easy to count, but the number alone does not tell you much. How far did you actually walk? How long were you active? Roughly how much energy did that burn? This calculator answers those questions from the steps on your phone or watch, using your height, weight, and pace.\n\nUse metric or imperial units, choose a walking or running intensity, and optionally enter a measured stride length. The tool estimates distance in kilometres and miles, active time, calories burned with the standard MET formula, and a weekly projection based on how many days you repeat the walk. It is a planning aid, not medical advice, and everything runs privately in your browser.",

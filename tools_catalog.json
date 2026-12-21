@@ -11165,6 +11165,29 @@
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
       "needsFix": false
+    },
+    {
+      "id": 524,
+      "slug": "yoga-sequence-builder",
+      "name": "Yoga Sequence Builder",
+      "category": "Yoga & Meditation",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"5\" r=\"2\"/><path d=\"M12 7v6M12 13l-5 6M12 13l5 6M7 9l5 2 5-2\"/></svg>",
+      "description": "Build a balanced yoga practice from your time, level, style, and focus. Get a warm-up to wind-down sequence with hold times, practice notes, and a copyable card, privately in your browser.",
+      "features": [
+        "Creates warm-up, standing, seated, and wind-down phases automatically",
+        "Choose 10 to 60 minutes, beginner to advanced level, and Hatha/Vinyasa/Yin/Restorative style",
+        "Focus presets for stress, flexibility, strength, balance, sleep, and energy",
+        "Suggested hold times scaled to your chosen practice length",
+        "Deterministic, repeatable sequences with pose-by-pose purpose notes",
+        "Live 0-100% progress and a copyable practice card",
+        "100% client-side with no sign-up and no data upload"
+      ],
+      "searchVolume": 30000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }
