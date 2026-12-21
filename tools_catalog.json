@@ -11494,6 +11494,33 @@
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
       "needsFix": false
+    },
+    {
+      "id": 538,
+      "slug": "pediatric-dosage-calculator",
+      "name": "Pediatric Weight-Based Dosage Calculator",
+      "category": "Pharmacy & Dosage",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2\"/><path d=\"M12 2v20M2 12h20\"/><path d=\"M9 12l3 3 4-4\"/><circle cx=\"12\" cy=\"12\" r=\"1\" fill=\"currentColor\"/></svg>",
+      "description": "Calculate pediatric medication dosage by a child's weight. Enter weight (kg or lbs), the recommended dose (mg/kg), and optional medicine concentration to get total dose (mg) and volume (ml). Includes common pediatric medicine presets and a max-dose cap. Free, private, and 100% client-side.",
+      "features": [
+        "Enter child's weight in kg or lbs (auto-converts)",
+        "Enter recommended dose in mg/kg",
+        "Calculates total dose in mg",
+        "Optional concentration (mg/ml) to get volume in ml",
+        "Common pediatric medicine presets (acetaminophen, ibuprofen, amoxicillin, etc.)",
+        "Optional maximum dose cap to avoid overdosing",
+        "Live instant results as you type",
+        "Copy result or download as a text file",
+        "Educational disclaimer — verify with a clinician before dosing a child",
+        "100% client-side, no upload, no sign-up, works offline",
+        "Mobile-friendly layout"
+      ],
+      "searchVolume": 18000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }

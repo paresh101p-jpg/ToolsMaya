@@ -13198,6 +13198,60 @@ export const TOOL_CONTENT = {
       }
     ]
   },
+  'pediatric-dosage-calculator': {
+    tagline: 'Calculate pediatric medication dosage by a child\u2019s weight \u2014 mg/kg, total dose (mg) and volume (ml) \u2014 in your browser.',
+    intro: [
+      "Need to work out a child\u2019s medicine dose quickly without opening a paid reference app or creating an account? This free pediatric weight-based dosage calculator runs entirely in your browser. Enter the child\u2019s weight (kg or lbs), the dose per kg, and get the total dose in mg right away \u2014 plus volume in ml if you add the concentration.",
+      "Nothing is uploaded. No sign-up, no paywall, no ads \u2014 and it keeps working after the page loads, even offline. It is handy for students, parents, and caregivers learning pediatric dosing. Remember it is an educational reference only; always verify the dose, concentration, and maximum dose with a pharmacist or clinician before giving any medicine to a child."
+    ],
+    features: [
+      'Enter child\u2019s weight in kg or lbs (auto-converts between units)',
+      'Enter recommended dose in mg/kg',
+      'Calculates total dose in milligrams (mg)',
+      'Optional concentration (mg/ml) to get volume in millilitres (ml)',
+      'Common pediatric medicine presets: acetaminophen, ibuprofen, amoxicillin, diphenhydramine',
+      'Optional maximum dose cap to avoid exceeding a safe limit',
+      'Live results that update as you type',
+      'Copy result to clipboard or download as a text file',
+      'Educational disclaimer about clinical verification',
+      '100% client-side, no upload, no sign-up, works offline',
+      'Mobile-friendly layout with no squishing fields'
+    ],
+    steps: [
+      'Enter the child\u2019s weight and pick kg or lbs.',
+      'Enter the recommended dose in mg/kg, or choose a common medicine preset.',
+      'Optionally enter the medicine concentration (mg/ml) and a max dose cap (mg).',
+      'Click Calculate dose to see the total dose and volume.',
+      'Use Copy result or Download result to save the numbers.',
+      'Verify every dose and concentration with a clinician or pharmacist before giving medicine to a child.'
+    ],
+    faqs: [
+      {
+        q: 'Is this pediatric dosage calculator free?',
+        a: 'Yes. It is completely free, with no sign-up, no subscription and no usage limits.'
+      },
+      {
+        q: 'Does it upload my data anywhere?',
+        a: 'No. Everything is calculated in your own browser. Nothing is sent to a server or stored.'
+      },
+      {
+        q: 'Can I use it offline?',
+        a: 'Yes. Once the page has loaded, the calculator works without an internet connection.'
+      },
+      {
+        q: 'Which units does it support?',
+        a: 'Weight in kilograms (kg) or pounds (lb); dose in mg/kg; concentration in mg/ml.'
+      },
+      {
+        q: 'Is this safe for real patient care?',
+        a: 'It is an educational reference only. Always verify the dose, concentration, and max dose with a pharmacist or clinician before dosing a child.'
+      },
+      {
+        q: 'Does it work on mobile phones?',
+        a: 'Yes. The layout is responsive and input fields do not squish on small screens.'
+      }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
