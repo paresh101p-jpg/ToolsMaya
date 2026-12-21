@@ -90,43 +90,43 @@ function buildStoryHtml(tool) {
     publisher-logo-src="https://toolsmaya.com/assets/icon-192.png"
     poster-portrait-src="https://toolsmaya.com/assets/og-default.png">
 
-    <amp-story-page id="s1" class="layer-bg">
+    <amp-story-page id="s1" class="layer-bg" auto-advance-after="5s">
       <amp-story-grid-layer template="vertical" style="align-content:end;padding:22px;">
         <div class="card"><div class="ico">${ico1}</div><span class="tag">${esc(tool.category)}</span><h1>${esc(tool.name)}</h1><p>${esc(tool.description)}</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
 
-    <amp-story-page id="s2" class="layer-bg">
+    <amp-story-page id="s2" class="layer-bg" auto-advance-after="5s">
       <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;text-align:center;">
         <div class="card"><span class="tag">100% Private</span><div class="big">0 KB</div><h2>Uploaded to Servers</h2><p>Everything runs locally inside your browser for maximum speed and privacy.</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
 
-    <amp-story-page id="s3" class="layer-bg">
+    <amp-story-page id="s3" class="layer-bg" auto-advance-after="5s">
       <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;">
         <div class="card-accent"><div class="ico">${ico2}</div><span class="tag">Feature 1</span><h2>Built for Speed</h2><p>${esc(features[0])}</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
 
-    <amp-story-page id="s4" class="layer-bg">
+    <amp-story-page id="s4" class="layer-bg" auto-advance-after="5s">
       <amp-story-grid-layer template="vertical" style="align-content:start;padding:42px 22px;">
         <div class="card"><span class="tag">Feature 2</span><h2>No Sign-Up Needed</h2><p>${esc(features[1] || 'Instant browser-based calculation with zero ads.')}</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
 
-    <amp-story-page id="s5" class="layer-bg">
+    <amp-story-page id="s5" class="layer-bg" auto-advance-after="5s">
       <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;">
         <div class="card"><div class="ico">${ico3}</div><span class="tag">Feature 3</span><h2>Mobile &amp; Desktop Ready</h2><p>${esc(features[2] || 'Works smoothly on any phone, tablet, or desktop.')}</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
 
-    <amp-story-page id="s6" class="layer-bg">
+    <amp-story-page id="s6" class="layer-bg" auto-advance-after="5s">
       <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;">
         <div class="card-accent"><span class="tag">Why Tools Maya?</span><h2>Clean &amp; Ad-Free</h2><p>Skip bloated websites and popups. Get instant, accurate results in one tap.</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
 
-    <amp-story-page id="s7" class="layer-bg">
+    <amp-story-page id="s7" class="layer-bg" auto-advance-after="5s">
       <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;">
         <div class="card"><span class="tag">Pro Tip</span><h2>Bookmark &amp; Share</h2><p>Install Tools Maya as a PWA to use your favorite calculators even offline.</p></div>
       </amp-story-grid-layer>
