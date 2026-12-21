@@ -123,6 +123,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/css-specificity-calculator",
+      "url": "https://toolsmaya.com/blog/css-specificity-calculator",
+      "title": "CSS Specificity Calculator & Comparator Guide | Tools Maya",
+      "summary": "Guide: Calculate CSS selector specificity with a, b, c scores, sort rules, compare selectors, and handle not, is, has, where, and inline styles. Free tool.",
+      "image": "https://toolsmaya.com/assets/og/tool-css-specificity-calculator.png",
+      "date_published": "2026-12-21T09:00:00Z",
+      "date_modified": "2026-12-21T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/ebike-range-charge-time-calculator",
       "url": "https://toolsmaya.com/blog/ebike-range-charge-time-calculator",
       "title": "E-Bike Range & Charge Time Calculator Guide | Tools Maya",

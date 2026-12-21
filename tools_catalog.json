@@ -11257,6 +11257,29 @@
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
       "needsFix": false
+    },
+    {
+      "id": 528,
+      "slug": "css-specificity-calculator",
+      "name": "CSS Specificity Calculator & Comparator",
+      "category": "Developer & Security",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 4h8l-1 4H9L8 4z\"/><path d=\"M9 8v3m6-3v3M7 11h10v9H7z\"/></svg>",
+      "description": "Calculate CSS selector specificity with a, b, c scores, sort rules, compare selectors, and handle not, is, has, where, and inline styles. Free tool.",
+      "features": [
+        "Calculates (a, b, c) specificity for IDs, classes, attributes, and elements",
+        "Handles pseudo-classes, pseudo-elements, and combinators",
+        "Correctly scores :not(), :is(), :has(), and zero-specificity :where()",
+        "Sorts multiple selectors from highest to lowest specificity",
+        "Compares the top two rules and explains which one wins",
+        "Shows a plain-language breakdown and copyable summary",
+        "100% client-side with no sign-up and no data upload"
+      ],
+      "searchVolume": 40000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }

@@ -8387,6 +8387,36 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'css-specificity-calculator': {
+    tagline: 'Find out which CSS rule actually wins, in seconds.',
+    intro: "Two rules target the same element and only one takes effect. Working out why can be surprisingly fiddly once selectors include pseudo-classes, attribute matches, and functional helpers like :not() or :where(). This calculator turns any selector into its (a, b, c) specificity score and shows exactly which parts earned each point.\n\nPaste several selectors, one per line, and the tool sorts them from highest to lowest specificity. It compares the top two and explains the deciding column, so you can see whether an ID, a class, or an element count made the difference. It handles :not(), :is(), and :has() using the most specific argument, treats :where() as zero, and accounts for inline styles. Everything runs privately in your browser.",
+    features: [
+      "Calculates a, b, and c specificity for IDs, classes, attributes, elements, and pseudo-classes",
+      "Handles pseudo-elements and common combinators",
+      "Scores :not(), :is(), and :has() by their most specific argument",
+      "Treats :where() and the universal selector as zero specificity",
+      "Sorts multiple selectors from most to least specific",
+      "Compares the top two rules and explains which one wins and why",
+      "Shows a plain-language breakdown with a copyable table"
+    ],
+    steps: [
+      "Paste your CSS selectors into the box, one per line.",
+      "Turn on inline style if the first line represents an inline declaration.",
+      "Click \"Calculate Specificity\" to score and sort the selectors.",
+      "Read the a, b, and c columns and the plain-language breakdown for each one.",
+      "Check the comparison note to see which rule wins a conflict and why.",
+      "Copy the table if you want to keep it with your project notes."
+    ],
+    faqs: [
+      ['Is this CSS specificity calculator free?', 'Yes. It is free, with no sign-up, no ads, and no data upload.'],
+      ['What do a, b, and c mean?', 'a counts IDs, b counts classes, attributes, and pseudo-classes, and c counts element types and pseudo-elements. They are compared left to right.'],
+      ['How are :not(), :is(), and :has() scored?', 'They take the specificity of their most specific argument. For example, :not(#id) contributes one ID.'],
+      ['Why does :where() have zero specificity?', 'It was designed for low-specificity defaults and resets, so it contributes nothing to the score.'],
+      ['Can this tell me exactly which CSS rule applies?', 'It compares specificity, but source order and !important also matter. When specificity ties, the rule that appears later wins.'],
+      ['Does it handle inline styles?', 'Yes. Enable the inline style option to score the first line as an inline declaration, which beats any selector.'],
+      ['Is my CSS uploaded?', 'No. Everything runs in your browser and nothing is sent to a server.']
+    ]
+  },
   'number-to-words-currency-converter': {
     tagline: 'Write any amount exactly the way a cheque or contract needs it.',
     intro: "Typing an amount in words sounds simple until you reach a number like 12,34,56,789.45. Is that twelve million or twelve crore? Should it say and 45/100 Only? This converter handles the tricky parts for you, producing clean English words for cheques, invoices, contracts, and forms in seconds.\n\nChoose Indian lakh and crore grouping or the international thousand, million, and billion system. Add currency words for rupees, dollars, euros, pounds, dirhams, and more, switch on cheque format for the /100 fraction, and pick your letter case. You can also reverse the process and convert written words back into a number. Every conversion happens privately in your browser.",

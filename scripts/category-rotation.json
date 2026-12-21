@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 43,
-  "lastCategory": "General Utilities",
-  "totalRuns": 278,
-  "nextIndex": 44,
+  "lastIndex": 44,
+  "lastCategory": "Developer & Security",
+  "totalRuns": 279,
+  "nextIndex": 45,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
@@ -43,10 +43,10 @@
     },
     "Developer & Security": {
       "index": 6,
-      "toolsAdded": 31,
-      "lastPicked": "2026-12-20",
+      "toolsAdded": 32,
+      "lastPicked": "2026-12-21",
       "lastResult": "built",
-      "lastSlug": "linux-chmod-permissions-calculator"
+      "lastSlug": "css-specificity-calculator"
     },
     "Gaming & Fun": {
       "index": 7,
