@@ -11731,6 +11731,28 @@
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
       "needsFix": false
+    },
+    {
+      "id": 548,
+      "slug": "pipe-flow-pressure-drop-calculator",
+      "name": "Pipe Flow & Pressure Drop Calculator",
+      "category": "Plumbing & Water",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 8h7a4 4 0 0 1 4 4v0a4 4 0 0 0 4 4h3M3 16h4a4 4 0 0 0 4-4v0a4 4 0 0 1 4-4h6\"/></svg>",
+      "description": "Calculate water flow velocity, Reynolds number, friction factor, head loss, and pressure drop in pipes using Darcy-Weisbach and Hazen-Williams methods, in Imperial or Metric.",
+      "features": [
+        "Flow velocity and Reynolds number with flow regime",
+        "Darcy friction factor (laminar, transitional, turbulent)",
+        "Darcy-Weisbach and Hazen-Williams head loss comparison",
+        "Pressure drop in psi, bar, and kPa",
+        "Pipe material C-factor and water temperature input",
+        "100% client-side, no sign-up, no data upload"
+      ],
+      "searchVolume": 18000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }

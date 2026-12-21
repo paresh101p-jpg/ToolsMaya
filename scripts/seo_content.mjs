@@ -13604,6 +13604,36 @@ export const TOOL_CONTENT = {
       { q: 'Does the cost estimate use my electricity rate?', a: 'Yes. Enter your local rate per kWh and choose from 13 currencies. The tool multiplies estimated consumption by your rate for a monthly figure.' },
       { q: 'Is my data uploaded anywhere?', a: 'No. All inputs and calculations stay in your browser. Nothing is stored on a server.' }
     ]
+  },
+  'pipe-flow-pressure-drop-calculator': {
+    tagline: 'Estimate water velocity, flow regime, head loss, and pressure drop in any pipe with Darcy-Weisbach and Hazen-Williams—Imperial or Metric, 100% in your browser.',
+    intro: [
+      'Why does the far tap run weak while the near one is fine? Pressure drops along a pipe as water rubs against the walls, and the loss grows with flow rate, length, small diameters, rough materials, and fittings. This calculator turns those variables into real numbers you can use to size a run or diagnose a weak flow.',
+      'Enter the pipe inner diameter, run length, flow rate, material, and water temperature. You will get flow velocity, the Reynolds number and flow regime, a Darcy friction factor, head loss from both Darcy–Weisbach and Hazen–Williams, and the resulting pressure drop in psi, bar, or kPa. Switch between Imperial and Metric any time.'
+    ],
+    features: [
+      'Flow velocity and Reynolds number with laminar / transitional / turbulent regime',
+      'Darcy friction factor computed from the flow regime',
+      'Head loss from both Darcy–Weisbach and Hazen–Williams methods',
+      'Pressure drop shown in psi, bar, and kilopascals',
+      'Pipe material C-factor and water temperature adjustments',
+      'Imperial and Metric units, copy/download report, 100% client-side'
+    ],
+    steps: [
+      'Choose Imperial (in, ft, GPM) or Metric (mm, m, LPM) units.',
+      'Enter the pipe inner diameter, total run length, and flow rate.',
+      'Pick the pipe material (sets the Hazen–Williams C-factor) and water temperature.',
+      'Click Calculate pressure drop to see velocity, Reynolds number, head loss, and pressure loss.',
+      'Compare the two head-loss methods in the note, then copy or download the report.'
+    ],
+    faqs: [
+      { q: 'What is pressure drop in a pipe?', a: 'It is the loss of water pressure along a pipe caused by friction between the flowing water and the pipe wall. It rises sharply as flow rate increases or diameter shrinks.' },
+      { q: 'Which method is better: Darcy–Weisbach or Hazen–Williams?', a: 'Darcy–Weisbach is more general and works for many fluids and temperatures. Hazen–Williams is a simpler empirical formula widely used for water at ordinary temperatures. Showing both helps you sanity-check the result.' },
+      { q: 'What does the Reynolds number tell me?', a: 'It indicates the flow regime. Below about 2000 flow is laminar (smooth, low loss), above about 4000 it is turbulent (higher loss), and between them it is transitional.' },
+      { q: 'Why does pipe material matter?', a: 'Rougher or older pipes create more friction. The calculator uses a Hazen–Williams C-factor: higher C (like new PVC at 150) means smoother pipe and less loss.' },
+      { q: 'Does this include fittings and valves?', a: 'No. It models straight pipe friction only. Elbows, tees, valves, and elevation changes add extra loss that a full hydraulic design should include.' },
+      { q: 'Is any data uploaded?', a: 'No. All inputs and calculations stay entirely in your browser.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
