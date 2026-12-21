@@ -274,6 +274,29 @@
       </div>
     </div>
 
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">
+        <div style="font-weight:700;">Web Stories Analytics (Last 30 Days)</div>
+        <div style="font-size:0.72rem;color:var(--muted);">/stories/ • GSC Impressions/Clicks + GA4 Platforms</div>
+      </div>
+      <div class="kpis" style="margin-bottom:14px;">
+        <div class="card"><div class="kpi-lbl">Stories Impressions (GSC)</div><div class="kpi-val" id="wsImpr">0</div></div>
+        <div class="card"><div class="kpi-lbl">Stories Clicks (GSC)</div><div class="kpi-val" id="wsClicks">0</div></div>
+        <div class="card"><div class="kpi-lbl">Stories Views (GA4)</div><div class="kpi-val" id="wsViews">0</div></div>
+        <div class="card"><div class="kpi-lbl">Stories Users (GA4)</div><div class="kpi-val" id="wsUsers">0</div></div>
+      </div>
+      <div class="grid2">
+        <div>
+          <div style="font-weight:600;font-size:0.9rem;margin-bottom:8px;">Web Stories by Platform / Source</div>
+          <div class="table-wrap"><table><thead><tr><th>Platform / Source</th><th class="num">Users</th><th class="num">Views</th></tr></thead><tbody id="wsPlatformsBody"></tbody></table></div>
+        </div>
+        <div>
+          <div style="font-weight:600;font-size:0.9rem;margin-bottom:8px;">Web Stories by Country (GSC)</div>
+          <div class="table-wrap"><table><thead><tr><th>Country</th><th class="num">Impr.</th><th class="num">Clicks</th></tr></thead><tbody id="wsCountriesBody"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
     <div class="grid2">
       <div class="card">
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;">
@@ -342,29 +365,6 @@
           </thead>
           <tbody id="toolsBody"></tbody>
         </table>
-      </div>
-    </div>
-
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">
-        <div style="font-weight:700;">Web Stories Analytics (Last 30 Days)</div>
-        <div style="font-size:0.72rem;color:var(--muted);">/stories/ • GSC Impressions/Clicks + GA4 Platforms</div>
-      </div>
-      <div class="kpis" style="margin-bottom:14px;">
-        <div class="card"><div class="kpi-lbl">Stories Impressions (GSC)</div><div class="kpi-val" id="wsImpr">0</div></div>
-        <div class="card"><div class="kpi-lbl">Stories Clicks (GSC)</div><div class="kpi-val" id="wsClicks">0</div></div>
-        <div class="card"><div class="kpi-lbl">Stories Views (GA4)</div><div class="kpi-val" id="wsViews">0</div></div>
-        <div class="card"><div class="kpi-lbl">Stories Users (GA4)</div><div class="kpi-val" id="wsUsers">0</div></div>
-      </div>
-      <div class="grid2">
-        <div>
-          <div style="font-weight:600;font-size:0.9rem;margin-bottom:8px;">Web Stories by Platform / Source</div>
-          <div class="table-wrap"><table><thead><tr><th>Platform / Source</th><th class="num">Users</th><th class="num">Views</th></tr></thead><tbody id="wsPlatformsBody"></tbody></table></div>
-        </div>
-        <div>
-          <div style="font-weight:600;font-size:0.9rem;margin-bottom:8px;">Web Stories by Country (GSC)</div>
-          <div class="table-wrap"><table><thead><tr><th>Country</th><th class="num">Impr.</th><th class="num">Clicks</th></tr></thead><tbody id="wsCountriesBody"></tbody></table></div>
-        </div>
       </div>
     </div>
   </div>
