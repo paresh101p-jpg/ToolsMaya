@@ -11574,6 +11574,33 @@
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
       "needsFix": false
+    },
+    {
+      "id": 541,
+      "slug": "fertilizer-npk-calculator",
+      "name": "Fertilizer NPK Application Rate Calculator",
+      "category": "Agriculture & Farming",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 3h1a4 4 0 0 1 4 4v11a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V7a4 4 0 0 1 4-4h1\"/><path d=\"M22 4v1a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V3a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z\"/><path d=\"M10 12h4\"/><path d=\"M12 10v4\"/></svg>",
+      "description": "Work out how much fertilizer to apply for a target N-P-K nutrient rate per area. Enter your target pounds (or kg) of nitrogen, phosphorus and potassium per acre/hectare, the fertilizer analysis (e.g. 10-10-10), and the area size. Free, private, and 100% client-side.",
+      "features": [
+        "Enter target N, P and K rate per acre or hectare",
+        "Pick area unit: acres or hectares",
+        "Enter fertilizer analysis (three numbers like 10-10-10 or 46-0-0)",
+        "Calculates total fertilizer needed for the whole area",
+        "Splits result into per-acre / per-hectare amounts",
+        "Supports single-nutrient fertilizers (e.g. urea 46-0-0)",
+        "Live results that update as you type",
+        "Copy result or download as a text file",
+        "Educational reference — follow local agronomy guidance",
+        "100% client-side, no upload, no sign-up, works offline",
+        "Mobile-friendly layout"
+      ],
+      "searchVolume": 11000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }

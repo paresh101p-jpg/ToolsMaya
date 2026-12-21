@@ -13358,10 +13358,64 @@ export const TOOL_CONTENT = {
         a: 'Yes. The layout is responsive and works well on small screens.'
       }
     ]
+  },
+  'fertilizer-npk-calculator': {
+    tagline: 'Work out fertilizer application rates for a target N-P-K nutrient rate per acre or hectare \\u2014 a quick farm-safety guide in your browser.',
+    intro: [
+      "Applying the right amount of fertilizer protects crops, saves money, and keeps nutrients out of waterways. This free fertilizer NPK calculator estimates how much fertilizer to spread based on your target nitrogen, phosphorus and potassium rate per acre or hectare, the fertilizer analysis (e.g. 10-10-10 or 46-0-0), and your field size \\u2014 right in your browser.",
+      "Nothing is uploaded. No sign-up, no paywall, no ads \\u2014 and it keeps working after the page loads, even offline. It is a handy reference for farmers, gardeners, and students. Always follow local agronomy guidance, soil test recommendations, and the fertilizer label before applying."
+    ],
+    features: [
+      'Enter target N, P and K rate per acre or hectare',
+      'Pick area unit: acres or hectares',
+      'Enter fertilizer analysis (three numbers like 10-10-10 or 46-0-0)',
+      'Calculates total fertilizer needed for the whole area',
+      'Splits result into per-acre / per-hectare amounts',
+      'Supports single-nutrient fertilizers (e.g. urea 46-0-0)',
+      'Live results that update as you type',
+      'Copy result to clipboard or download as a text file',
+      'Educational reference \\u2014 follow local agronomy guidance',
+      '100% client-side, no upload, no sign-up, works offline',
+      'Mobile-friendly layout'
+    ],
+    steps: [
+      'Enter your target N, P and K rates per acre or hectare.',
+      'Pick acres or hectares as the area unit.',
+      'Enter the field size.',
+      'Enter the fertilizer analysis (e.g. 10-10-10).',
+      'Click Calculate fertilizer to see the application rate and total amount.',
+      'Use Copy result or Download result to save the numbers.',
+      'Verify with a soil test and local extension advice before applying.'
+    ],
+    faqs: [
+      {
+        q: 'Is this fertilizer NPK calculator free?',
+        a: 'Yes. It is completely free, with no sign-up, no subscription and no usage limits.'
+      },
+      {
+        q: 'Does it upload my data anywhere?',
+        a: 'No. Everything is calculated in your own browser. Nothing is sent to a server or stored.'
+      },
+      {
+        q: 'Can I use it offline?',
+        a: 'Yes. Once the page has loaded, the calculator works without an internet connection.'
+      },
+      {
+        q: 'What does 10-10-10 fertilizer mean?',
+        a: 'It means 10% nitrogen (N), 10% phosphorus (P as P2O5), and 10% potassium (K as K2O) by weight. The calculator uses these percentages to work out how much product you need.'
+      },
+      {
+        q: 'Is this a substitute for a soil test?',
+        a: 'No. It is an educational reference. A soil test and local extension advice give the most accurate fertilizer recommendations for your field.'
+      },
+      {
+        q: 'Does it work on mobile phones?',
+        a: 'Yes. The layout is responsive and works well on small screens.'
+      }
+    ]
   }
 };
-/* Core pages that get the same head/OG treatment but are not tools. */
-export const CORE_PAGES = [
+/* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
   { file: 'index.html', url: 'https://toolsmaya.com/', image: 'home.webp', title: 'Free PDF, Image & Finance Tools — No Uploads | Tools Maya', desc: 'Convert PDFs and images, calculate US taxes and loans, format code and more — free browser tools that never upload your files. No sign-up, no limits.' },
   { file: 'blog/index.html', url: 'https://toolsmaya.com/blog/', image: 'blog.webp', title: 'Tools Maya Blog — Guides for Every Free Browser Tool', desc: 'In-depth guides and tutorials for every Tools Maya browser utility, from PDF redaction and image conversion to mortgage maths and passport photos.' },
   { file: 'about.html', url: 'https://toolsmaya.com/about', image: 'home.webp', title: 'About Tools Maya — 100% Local, Private Browser Tools', desc: 'Tools Maya is a fast, privacy-first collection of free browser utilities. Every calculator, converter and PDF tool runs 100% locally — no uploads, no signup.' },
