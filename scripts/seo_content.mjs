@@ -8387,6 +8387,36 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'cgpa-to-percentage-converter': {
+    tagline: 'Turn your CGPA into the exact percentage your university expects.',
+    intro: "Every student eventually meets the same confusing question: how much is 8.5 CGPA in percentage? The answer depends on which formula your board or university uses. CBSE commonly multiplies by 9.5, Anna University by 10, Mumbai University uses 7.1 times CGPA plus 11, and some engineering institutions use 7.5 or 10 minus 7.5. Guessing can cost you a scholarship or an admission cutoff.\n\nThis converter lets you pick the right formula from a list, or enter your own multiplier and offset. It shows the percentage, the matching 10-point grade label, a proportional 4.0 GPA equivalent, and every step of the calculation. You can also reverse the direction and convert a percentage back into CGPA. Everything works privately in your browser, with no sign-up and no data upload.",
+    features: [
+      "Converts CGPA to percentage with CBSE, Anna, Mumbai, UPTU, VTU, and generic formulas",
+      "Reverses a percentage back into CGPA in one click",
+      "Accepts a custom multiplier and offset for any institutional rule",
+      "Shows a proportional 4.0 GPA equivalent and the 10-point grade label",
+      "Includes a nine-row grade reference table with the current grade highlighted",
+      "Displays the exact formula, inputs, result, and a progress bar",
+      "Free, private, and client-side with a copyable result"
+    ],
+    steps: [
+      "Choose whether you are converting CGPA to percentage or the other way around.",
+      "Enter your CGPA on a 10-point scale, or enter the percentage you want to reverse.",
+      "Pick the formula used by your board or university from the dropdown.",
+      "Choose Custom formula if your institution uses a different multiplier and offset.",
+      "Click \"Convert Now\" to see the result, 4.0 GPA equivalent, and grade label.",
+      "Copy the result for your notes, then verify the rule against your official document."
+    ],
+    faqs: [
+      ['Is this CGPA converter free?', 'Yes. It is free, with no sign-up, no ads, and no data upload.'],
+      ['How do I convert CGPA to percentage?', 'Choose your university formula. For example, CBSE uses CGPA × 9.5, so 8.5 CGPA becomes 80.75 percent.'],
+      ['Can I convert percentage back to CGPA?', 'Yes. Switch Direction to Percentage to CGPA and enter the percentage. The selected formula is reversed.'],
+      ['What if my university has a different formula?', 'Select Custom formula and enter the multiplier and offset printed in your institution’s rule.'],
+      ['Is the 4.0 GPA value exact?', 'It is a proportional estimate based on a 10-point scale. Official 4.0 conversions may map grades differently.'],
+      ['Which grade does 8.5 CGPA get?', 'On the common 10-point reference used here, 8.5 and above is B+. Individual universities may label grades differently.'],
+      ['Is my data uploaded?', 'No. Everything runs in your browser and nothing is sent to a server.']
+    ]
+  },
   'attendance-percentage-bunk-calculator': {
     tagline: 'Know exactly how many classes you can miss and still stay eligible.',
     intro: "Attendance rules can turn into a quiet source of stress. You know roughly how many classes you have attended, but working out whether you are safe, how many more you can miss, or how many you need to attend to recover takes real arithmetic. This calculator does it instantly for one subject or a full semester of subjects.\n\nEnter attended and total classes, set the required cutoff such as 75 percent, and see your current percentage, status, a visual progress bar, and the exact number of classes you must attend to reach the mark. You can also see how many absences you can still afford, project future attendance after attending or missing a stretch of classes, and add a personal target. Everything runs privately in your browser.",

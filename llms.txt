@@ -538,6 +538,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Number to Words & Currency Amount Converter](https://toolsmaya.com/?tool=number-to-words-currency-converter): Convert numbers to English words with Indian lakh/crore or international grouping, currency words, cheque format, and a words-to-number decoder. Free.
 - [CSS Specificity Calculator & Comparator](https://toolsmaya.com/?tool=css-specificity-calculator): Calculate CSS selector specificity with a, b, c scores, sort rules, compare selectors, and handle not, is, has, where, and inline styles. Free tool.
 - [Attendance Percentage & Bunk Calculator](https://toolsmaya.com/?tool=attendance-percentage-bunk-calculator): Calculate attendance percentage, classes needed to reach the cutoff, classes you can miss, and track multiple subjects with future projections. Free.
+- [CGPA to Percentage & GPA Converter (India)](https://toolsmaya.com/?tool=cgpa-to-percentage-converter): Convert CGPA to percentage using CBSE, Mumbai, Anna, UPTU, VTU or custom formulas, reverse percentages, and see 4.0 GPA and grade. Free.
 
 ## Guides
 
@@ -548,6 +549,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Baggage Allowance & Overweight Fee Calculator Guide | Tools](https://toolsmaya.com/blog/baggage-allowance-overweight-fee-calculator): Guide: Check baggage allowance, overweight/oversize status, and estimated extra fees before you fly. Add checked and carry-on bags with weight.
 - [Canada Express Entry CRS Score Calculator Guide | Tools Maya](https://toolsmaya.com/blog/canada-express-entry-crs-calculator): Guide: Estimate your Canada Express Entry CRS score with the updated IRCC grid (November 3, 2026). Includes age, education, language CLB, the new Labour.
 - [Car Depreciation & Resale Value Calculator Guide | Tools](https://toolsmaya.com/blog/car-depreciation-resale-value-calculator): Guide: Estimate your car's resale value and depreciation over time. Enter price, vehicle type, mileage, age, and condition to see a year-by-year value.
+- [CGPA to Percentage & GPA Converter Guide | Tools Maya](https://toolsmaya.com/blog/cgpa-to-percentage-converter): Guide: Convert CGPA to percentage using CBSE, Mumbai, Anna, UPTU, VTU or custom formulas, reverse percentages, and see 4.0 GPA and grade. Free.
 - [CSS Specificity Calculator & Comparator Guide | Tools Maya](https://toolsmaya.com/blog/css-specificity-calculator): Guide: Calculate CSS selector specificity with a, b, c scores, sort rules, compare selectors, and handle not, is, has, where, and inline styles. Free tool.
 - [E-Bike Range & Charge Time Calculator Guide | Tools Maya](https://toolsmaya.com/blog/ebike-range-charge-time-calculator): Guide: Estimate your e-bike range, battery consumption (Wh/km), charge time, and cost per charge. Compare Eco/Tour/Sport/Turbo assist modes with your.
 - [Gacha Pity & Wish Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/gacha-pity-wish-calculator): Guide: Plan gacha pulls with current pity, soft and hard pity, 50-50 guarantee, gem budget, and expected 5-star and featured results. Free and private.

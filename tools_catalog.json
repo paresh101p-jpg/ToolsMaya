@@ -11303,6 +11303,29 @@
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
       "needsFix": false
+    },
+    {
+      "id": 530,
+      "slug": "cgpa-to-percentage-converter",
+      "name": "CGPA to Percentage & GPA Converter (India)",
+      "category": "Study & Exam Prep",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19h16M6 19V9m6 10V5m6 14v-7\"/><path d=\"M4 7l5 3 5-6 6 4\"/></svg>",
+      "description": "Convert CGPA to percentage using CBSE, Mumbai, Anna, UPTU, VTU or custom formulas, reverse percentages, and see 4.0 GPA and grade. Free.",
+      "features": [
+        "CGPA to percentage using CBSE, Anna, Mumbai, UPTU, VTU, and generic formulas",
+        "Reverse conversion from percentage back into CGPA",
+        "Custom multiplier and offset for any institution-specific rule",
+        "Proportional 4.0 GPA equivalent and 10-point grade label",
+        "Nine-row grade reference table with the current grade highlighted",
+        "Percentage progress bar and step-by-step calculation breakdown",
+        "100% client-side with no sign-up and no data upload"
+      ],
+      "searchVolume": 150000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }
