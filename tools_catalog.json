@@ -11072,6 +11072,30 @@
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
       "needsFix": false
+    },
+    {
+      "id": 520,
+      "slug": "hotel-elite-night-credit-status-calculator",
+      "name": "Hotel Elite Night Credit & Status Calculator",
+      "category": "Hotel & Booking",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/><path d=\"M15 21V9h4a2 2 0 0 1 2 2v10\"/><path d=\"M2 21h20\"/><path d=\"M7 7h2M7 11h2M7 15h2\"/></svg>",
+      "description": "Plan hotel elite status across Marriott Bonvoy, Hilton Honors, IHG One Rewards, World of Hyatt, and Choice Privileges. Add qualifying nights, credit-card credits, rollover nights, and promo bonuses to see tier progress and nights still needed. Free and client-side.",
+      "features": [
+        "Presets for Marriott, Hilton, IHG, Hyatt, and Choice elite tiers",
+        "Editable tier thresholds so you can match current program rules",
+        "Adds base nights, night multipliers, credit-card credits, rollover, and promo bonuses",
+        "Shows current tier, target tier, nights needed, and projected tier",
+        "Progress bars for every tier with remaining nights",
+        "Planning field for future nights already on your calendar",
+        "Live 0-100% progress and practical status-boost tips",
+        "Copy the full status summary to clipboard"
+      ],
+      "searchVolume": 25000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }

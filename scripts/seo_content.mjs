@@ -8387,6 +8387,36 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'hotel-elite-night-credit-status-calculator': {
+    tagline: 'See how close you are to hotel elite status before the year ends.',
+    intro: "Hotel status is easy to lose track of. You change programs, forget the credit-card nights you already earned, and suddenly discover you were four nights short of the tier you wanted. This calculator puts everything in one place so you can plan the rest of your travel with a clear number instead of a guess.\n\nPick your loyalty program, add qualifying nights, credit-card elite credits, rollover nights, and any double-night promotion. The tool shows your current tier, how many nights separate you from your target, what happens after your planned stays, and a progress bar for every tier. Presets cover Marriott Bonvoy, Hilton Honors, IHG One Rewards, World of Hyatt, and Choice Privileges, and every threshold is editable because program rules change over time. Everything runs privately in your browser.",
+    features: [
+      "Presets for Marriott Bonvoy, Hilton Honors, IHG One Rewards, World of Hyatt, and Choice Privileges",
+      "Editable tier thresholds so the tool matches the rules for your year",
+      "Counts base nights, stay multipliers, credit-card credits, rollover nights, and promo bonus nights",
+      "Shows current tier, target tier, nights still needed, and projected tier after planned stays",
+      "Progress bar for every tier with the exact remaining-night count",
+      "Live 0% to 100% progress and practical tips to close the gap",
+      "Copy a complete status summary for your travel notes"
+    ],
+    steps: [
+      "Choose your hotel loyalty program and the target tier you want to reach.",
+      "Enter the qualifying nights you have already stayed and the number of nights you still plan to book.",
+      "Add credit-card elite night credits, rollover nights if your program allows them, and any promotion bonus nights.",
+      "If a double-night offer applies, set the stay night multiplier to 2x or 3x.",
+      "Open 'Edit tier thresholds' if your program rules differ from the preset, then adjust the numbers.",
+      "Click \"Calculate Status\" to see your tier progress, remaining nights, and projected status."
+    ],
+    faqs: [
+      ['Is this hotel status calculator free?', 'Yes. It is free, with no sign-up, no ads, and no data upload.'],
+      ['Which hotel programs are included?', 'Marriott Bonvoy, Hilton Honors, IHG One Rewards, World of Hyatt, and Choice Privileges. You can edit every threshold if your program changes.'],
+      ['Does it include credit-card elite nights?', 'Yes. Add the annual elite night credits from your eligible card. Check your card terms because the number varies by card and country.'],
+      ['What are rollover nights?', 'Some programs, especially Marriott Bonvoy, let unused elite nights carry into the next year. Add those nights in the rollover field; the field is disabled for programs that do not use them.'],
+      ['Can I model a double-night promotion?', 'Yes. Set the stay night multiplier to 2x or 3x. The multiplier applies only to nights you stayed, not to fixed bonus credits.'],
+      ['Does this guarantee I will get the status?', 'No. Programs may also require stays, qualifying points, or spend, and they can change rules at any time. This is a planning estimate; confirm with your loyalty account.'],
+      ['Is my travel information uploaded?', 'No. Everything runs in your browser. Your nights and program details are never sent to a server.']
+    ]
+  },
   'canada-express-entry-crs-calculator': {
     tagline: 'Know your Express Entry CRS score before you submit your profile.',
     intro: "Express Entry can feel like a black box. You enter your details, wait for a draw, and hope the number is high enough. The good news is that the CRS score is a formula, not a mystery. Once you see which boxes earn points, you can make calm, practical decisions about language tests, education assessments, and provincial streams.\n\nThis calculator follows the IRCC CRS grid updated November 3, 2026, including the new Labour Market Integration factor. You enter your age, education, language CLB levels, work experience, spouse details, and extra points such as French skills or a provincial nomination. The tool shows a clear section-by-section breakdown and suggests the highest-value improvements for your profile. Your answers stay in your browser — nothing is uploaded.",
