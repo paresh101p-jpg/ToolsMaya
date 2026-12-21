@@ -307,7 +307,8 @@ function render() {
   }
 
   const ts = document.getElementById('lastUpdated');
-  if (ts) ts.textContent = src.fetchedAt ? ('Last updated: ' + new Date(src.fetchedAt).toLocaleString()) : (liveData ? 'Live data loaded.' : 'Sample preview (connect Apps Script for live data).');
+  const fmtTime12 = (iso) => new Date(iso).toLocaleString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+  if (ts) ts.textContent = src.fetchedAt ? ('Last updated: ' + fmtTime12(src.fetchedAt)) : (liveData ? 'Live data loaded.' : 'Sample preview (connect Apps Script for live data).');
 }
 
 function unlock() {
@@ -358,7 +359,7 @@ document.getElementById('fetchLiveBtn').addEventListener('click', async () => {
     const data = await res.json();
     if (data && data.error) throw new Error(data.error);
     liveData = { ...normalizeLiveData(data), fetchedAt: new Date().toISOString() };
-    const recTime = new Date(data.generatedAt || liveData.fetchedAt).toLocaleString();
+    const recTime = new Date(data.generatedAt || liveData.fetchedAt).toLocaleString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
     const gscNote = data && data.gscError ? ' (GSC keywords/impressions unavailable: ' + String(data.gscError).slice(0,120) + ')' : '';
     status.textContent = `Live data loaded successfully • Last data received: ${recTime}${gscNote}`;
     status.style.color = data && data.gscError ? '#f59e0b' : 'var(--green)';
