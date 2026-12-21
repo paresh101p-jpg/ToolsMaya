@@ -446,6 +446,7 @@ function writeSitemap(blogs) {
   }
 
   urls.push({ loc: `${SITE}/tools/`, lastmod: TODAY, changefreq: 'weekly', priority: '0.8', image: `${SITE}/${OG_DIR}/home.webp` });
+  urls.push({ loc: `${SITE}/stories/`, lastmod: TODAY, changefreq: 'weekly', priority: '0.8', image: `${SITE}/assets/og-default.png` });
 
   for (const tool of liveTools) {
     const toolImage = tool.imageUrl ? tool.imageUrl : `${SITE}/${OG_DIR}/tool-${tool.slug}.webp`;
@@ -454,6 +455,13 @@ function writeSitemap(blogs) {
       changefreq: 'monthly',
       priority: '0.8',
       image: toolImage
+    });
+    urls.push({
+      loc: `${SITE}/stories/${tool.slug}`,
+      lastmod: tool.updatedAt || TODAY,
+      changefreq: 'monthly',
+      priority: '0.6',
+      image: `${SITE}/assets/og-default.png`
     });
   }
 

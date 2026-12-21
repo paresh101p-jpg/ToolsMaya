@@ -235,7 +235,11 @@ body {
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 14px;
   margin-bottom: 28px;
-  min-height: 980px;
+  align-content: start;
+}
+
+#tools-grid:empty {
+  min-height: 540px;
 }
 
 .tc-views {
