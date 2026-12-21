@@ -5,10 +5,11 @@ import { LANGUAGES } from './i18n.mjs';
 
 const SITE = 'https://toolsmaya.com';
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+const GROQ_API_KEY = process.env.GROQ_API_KEY;
 const STATE_FILE = path.resolve('scripts/trending-blogs-state.json');
 
-if (!GEMINI_API_KEY) {
-  console.error('Missing GEMINI_API_KEY environment variable.');
+if (!GEMINI_API_KEY && !GROQ_API_KEY) {
+  console.error('Missing GEMINI_API_KEY and GROQ_API_KEY environment variables.');
   process.exit(1);
 }
 
@@ -62,35 +63,59 @@ async function gatherTrendSignals() {
 }
 
 async function callGemini(prompt, responseMimeType = 'application/json') {
-  const models = ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
-  for (const model of models) {
-    for (let attempt = 1; attempt <= 3; attempt++) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0.7,
-            responseMimeType
-          }
-        })
-      });
-      if (res.ok) {
-        const data = await res.json();
-        return data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+  if (GEMINI_API_KEY) {
+    const models = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+    for (const model of models) {
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              temperature: 0.7,
+              responseMimeType
+            }
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          return data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        }
+        if (res.status === 503 || res.status === 429) {
+          await new Promise((r) => setTimeout(r, attempt * 2000));
+          continue;
+        }
+        if (res.status === 404) break;
       }
-      if (res.status === 503 || res.status === 429) {
-        await new Promise((r) => setTimeout(r, attempt * 3000));
-        continue;
-      }
-      if (res.status === 404) break;
-      const errText = await res.text();
-      throw new Error(`Gemini API error ${res.status}: ${errText}`);
     }
   }
-  throw new Error('All Gemini models failed or were unavailable (503/429).');
+
+  if (GROQ_API_KEY) {
+    console.log('Falling back to Groq (llama-3.3-70b-versatile)...');
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${GROQ_API_KEY}`
+      },
+      body: JSON.stringify({
+        model: 'llama-3.3-70b-versatile',
+        messages: [{ role: 'user', content: prompt }],
+        temperature: 0.7,
+        response_format: { type: 'json_object' }
+      })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      return data?.choices?.[0]?.message?.content || '';
+    }
+    const errText = await res.text();
+    throw new Error(`Groq API error ${res.status}: ${errText}`);
+  }
+
+  throw new Error('All Gemini models and Groq fallback failed.');
 }
 
 function renderBlogHtml({ slug, title, metaDesc, category, date, imageUrl, intro, sections, tools, faqs, langCode = 'en' }) {
