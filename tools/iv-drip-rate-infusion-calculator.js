@@ -65,6 +65,7 @@ export function mount(container) {
   dflbl.textContent = 'Drop factor';
   dflbl.style.cssText = labelStyle;
   const dfSel = document.createElement('select');
+  dfSel.id = 'dfSel';
   dfSel.style.cssText = inputStyle;
   [10, 15, 20, 60].forEach((v) => {
     const o = document.createElement('option');
