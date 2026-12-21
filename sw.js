@@ -8,7 +8,7 @@
  * links keep working when offline.
  */
 
-const CACHE_NAME = 'toolsmaya-v65';
+const CACHE_NAME = 'toolsmaya-v66';
 const TOOLS_CACHE = 'toolsmaya-tools-v58';
 
 // App shell: everything needed to show the directory + install prompt.
@@ -113,7 +113,7 @@ self.addEventListener('fetch', (e) => {
   }
 
   // Catalog JSON: always fetch fresh from network (never serve stale cache).
-  if (url === '/tools_catalog.json') {
+  if (url === '/tools_catalog.json' || url === '/tools_catalog_lite.json') {
     e.respondWith(
       (async () => {
         try {

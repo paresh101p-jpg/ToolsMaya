@@ -216,7 +216,7 @@ async function init() {
   const docLang = typeof document !== 'undefined' && document.documentElement && document.documentElement.lang;
   const lang = (pathLangMatch && pathLangMatch[1]) || (docLang && docLang !== 'en' ? docLang : '');
   const [res, , i18nRes] = await Promise.all([
-    fetch('tools_catalog.json', { cache: 'no-store' }),
+    fetch('tools_catalog_lite.json'),
     loadToolStatus(),
     lang ? fetch(`/i18n/${encodeURIComponent(lang)}.json`, { cache: 'no-store' }).catch(() => null) : Promise.resolve(null)
   ]);
@@ -1549,9 +1549,12 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
   async function renderSidebar() {
     if (!cachedCats) {
       try {
-        const res = await fetch('tools_catalog.json');
-        const data = await res.json();
-        const list = Array.isArray(data) ? data : (data.tools || []);
+        let list = (typeof catalog !== 'undefined' && catalog && Array.isArray(catalog.tools) && catalog.tools.length) ? catalog.tools : null;
+        if (!list) {
+          const res = await fetch('tools_catalog_lite.json');
+          const data = await res.json();
+          list = Array.isArray(data) ? data : (data.tools || []);
+        }
         cachedCounts = {};
         list.forEach((t) => {
           if (t.category) cachedCounts[t.category] = (cachedCounts[t.category] || 0) + 1;
