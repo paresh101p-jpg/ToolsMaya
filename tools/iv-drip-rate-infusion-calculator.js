@@ -1,5 +1,5 @@
 export function mount(container) {
-  container.replaceChildren(null);
+  container.replaceChildren();
 
   const wrap = document.createElement('div');
   wrap.style.cssText = 'max-width:760px;margin:0 auto;display:grid;gap:14px;font-family:inherit;';
