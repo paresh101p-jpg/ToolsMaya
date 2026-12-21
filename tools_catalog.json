@@ -11468,6 +11468,32 @@
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
       "needsFix": false
+    },
+    {
+      "id": 537,
+      "slug": "iv-drip-rate-infusion-calculator",
+      "name": "IV Drip Rate & Infusion Time Calculator",
+      "category": "Medical & Clinic",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2\"/><path d=\"M12 2v20M2 12h20\"/><path d=\"M8 12h8\"/><path d=\"M12 8v8\"/></svg>",
+      "description": "Calculate IV drip rate (drops per minute), flow rate (ml/hr), infusion time, and total volume for IV therapy — with drop factor selection (10, 15, 20, 60 gtt/ml). Free, private, and 100% client-side in your browser.",
+      "features": [
+        "Calculate drip rate in gtt/min from volume, time, and drop factor",
+        "Calculate flow rate in ml/hr from volume and infusion time",
+        "Calculate infusion time from volume and flow rate",
+        "Calculate total volume from flow rate and time",
+        "Drop factor presets: 10, 15, 20, 60 gtt/ml (micro/macro drip)",
+        "Live instant results as you type",
+        "Clear results and copy output",
+        "100% client-side, no upload, no sign-up, works offline",
+        "Mobile-friendly responsive layout",
+        "Educational reference only — not a substitute for clinical verification"
+      ],
+      "searchVolume": 15000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }

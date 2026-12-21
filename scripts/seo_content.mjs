@@ -13145,6 +13145,59 @@ export const TOOL_CONTENT = {
       { q: 'How is US Self-Employment tax calculated?', a: 'SE tax is 15.3% (12.4% Social Security + 2.9% Medicare) applied to 92.35% of your net self-employment profit.' }
     ]
   },
+  'iv-drip-rate-infusion-calculator': {
+    tagline: 'Calculate IV drip rate (gtt/min), flow rate (ml/hr), infusion time and total volume in your browser.',
+    intro: [
+      "Need to work out an IV drip rate quickly without opening a paid nursing app or creating an account? This free IV drip rate and infusion time calculator runs entirely in your browser. Enter volume, time and drop factor, and get the drip rate in gtt/min, the flow rate in ml/hr, and the infusion time right away.",
+      "Nothing is uploaded. No sign-up, no paywall, no ads — and it keeps working after the page loads, even offline. It is useful for nursing students, EMTs, and anyone learning IV therapy math. Remember it is an educational reference only; always verify rates against hospital protocol before any patient care."
+    ],
+    features: [
+      'Calculate drip rate in drops per minute (gtt/min) from volume, time and drop factor',
+      'Calculate flow rate in millilitres per hour (ml/hr)',
+      'Calculate infusion time from volume and flow rate',
+      'Calculate total volume from flow rate and time',
+      'Drop factor presets: 10, 15, 20 and 60 gtt/ml (macro and micro drip)',
+      'Live results that update as you type',
+      'Copy result to clipboard or download as a text file',
+      'Educational disclaimer about clinical verification',
+      '100% client-side, no upload, no sign-up, works offline',
+      'Mobile-friendly layout with no squishing tables'
+    ],
+    steps: [
+      'Enter the IV volume in millilitres (ml).',
+      'Enter the infusion time in hours and minutes.',
+      'Pick the drop factor (10, 15, 20 or 60 gtt/ml) from the dropdown.',
+      'Click Calculate drip rate to see gtt/min, ml/hr and infusion time.',
+      'Use Copy result or Download result to save the numbers.',
+      'Double-check every rate against clinical protocol before patient care.'
+    ],
+    faqs: [
+      {
+        q: 'Is this IV drip rate calculator free?',
+        a: 'Yes. It is completely free, with no sign-up, no subscription and no usage limits.'
+      },
+      {
+        q: 'Does it upload my data anywhere?',
+        a: 'No. Everything is calculated in your own browser. Nothing is sent to a server or stored.'
+      },
+      {
+        q: 'Can I use it offline?',
+        a: 'Yes. Once the page has loaded, the calculator works without an internet connection.'
+      },
+      {
+        q: 'What drop factors are supported?',
+        a: '10, 15, 20 and 60 gtt/ml, covering common macro-drip and micro-drip IV sets.'
+      },
+      {
+        q: 'Is this safe for real patient care?',
+        a: 'It is an educational reference only. Always verify drip rates and doses against hospital protocol and a clinician before any patient care.'
+      },
+      {
+        q: 'Does it work on mobile phones?',
+        a: 'Yes. The layout is responsive and tables do not squish on small screens.'
+      }
+    ]
+  },
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [

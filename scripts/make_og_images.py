@@ -252,8 +252,7 @@ def try_upload_catbox(path):
         cdn_map = json.loads(map_file.read_text(encoding="utf-8")) if map_file.exists() else {}
         cdn_map[rel] = url
         map_file.write_text(json.dumps(cdn_map, indent=2), encoding="utf-8")
-        path.unlink(missing_ok=True)
-        print(f"uploaded to Catbox: {rel} -> {url}")
+        print(f"uploaded to Catbox: {rel} -> {url} (kept local copy)")
     except Exception as e:
         _catbox_down = True
         print(f"Catbox upload failed ({e}); keeping local {rel} for Firebase (skipping Catbox for rest of run)")
