@@ -11024,6 +11024,30 @@
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
       "needsFix": false
+    },
+    {
+      "id": 518,
+      "slug": "baggage-allowance-overweight-fee-calculator",
+      "name": "Baggage Allowance & Overweight Fee Calculator",
+      "category": "Travel & Trip Planning",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"7\" width=\"10\" height=\"13\" rx=\"2\"/><path d=\"M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\"/><path d=\"M10 12h4\"/><path d=\"M12 10v4\"/></svg>",
+      "description": "Check baggage allowance, overweight/oversize status, and estimated extra fees before you fly. Add checked and carry-on bags with weight and dimensions, use editable presets, and get a bag-by-bag fee estimate. Free, 100% client-side.",
+      "features": [
+        "Bag-by-bag checked and carry-on allowance check",
+        "Overweight and oversize detection with extra weight/size amount",
+        "Estimated extra fees (overweight, oversize, extra bag) in top currencies",
+        "Editable presets for common economy/premium/carry-on rules",
+        "Metric and imperial units (kg/lb, cm/in)",
+        "Live 0-100% progress while calculating",
+        "Copy results to clipboard",
+        "No signup, no upload, 100% client-side and private"
+      ],
+      "searchVolume": 25000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }

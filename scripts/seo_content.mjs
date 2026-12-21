@@ -8387,6 +8387,35 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'baggage-allowance-overweight-fee-calculator': {
+    tagline: 'Know your baggage fees before the airport scale does.',
+    intro: "That sinking feeling at the check-in counter usually starts with a number on a scale. One souvenir too many, a bag that is two centimeters over, or a second suitcase you forgot to budget for can turn a cheap flight into an expensive one. The annoying part is that most of this stress is avoidable if you check the numbers before you leave home.\n\nThis calculator helps you do that in a calm, practical way. Add your checked bags and carry-ons, enter their weight and dimensions, and set the allowance and fee rules from your ticket. The tool shows which bags are overweight or oversize, how much extra you are carrying, and an estimated fee in your currency. The presets are only common examples, so you can edit every limit to match your airline and route.",
+    features: [
+      'Check checked bags and carry-ons in one list with weight and dimensions',
+      'Flags overweight and oversize bags and shows the exact extra amount',
+      'Estimates extra fees for overweight, oversize, and extra checked bags',
+      'Editable presets for common economy, premium, and carry-on allowances',
+      'Metric and imperial units (kg/lb, cm/in) with top world currencies',
+      'Live 0% to 100% progress indicator while calculating',
+      'Copy the full bag-by-bag result for your trip notes'
+    ],
+    steps: [
+      'Choose your units and currency, then pick a preset or enter your ticket\'s allowance and fee rules.',
+      'Set how many checked bags are included, the weight/size limits, and any overweight, oversize, or extra-bag fees.',
+      'Add each bag as checked or carry-on and enter its weight and dimensions (length, width, height).',
+      'Click "Check Bags & Fees" to see the summary and a bag-by-bag result.',
+      'Adjust bag weights or move items around until the extra fees drop, then copy the results if you need them.'
+    ],
+    faqs: [
+      ['Is this baggage fee calculator free?', 'Yes. It is free to use with no sign-up and no limits.'],
+      ['Does it use live airline rules?', 'No. Airline rules change by route, fare type, cabin class, and loyalty status. This tool uses the limits and fees you enter (with editable common presets) so you stay in control and your data stays private.'],
+      ['Is my bag information uploaded anywhere?', 'No. Everything runs in your browser. Your trip details are not sent to any server.'],
+      ['Can I calculate both checked baggage and carry-on?', 'Yes. You can add multiple checked bags and carry-ons in the same list and check them together.'],
+      ['How is oversize calculated?', 'The tool uses linear size (length + width + height). If the total is above your limit, it marks the bag as oversize and applies the oversize fee you set.'],
+      ['Can I use pounds and inches?', 'Yes. Switch to Imperial units to enter lb and inches, or use Metric for kg and cm.'],
+      ['Will this guarantee the fee I pay at the airport?', 'No. It is a planning estimate. Always confirm the final allowance and charges with your airline before you travel.']
+    ]
+  },
   'ebike-range-charge-time-calculator': {
     tagline: 'Know how far your e-bike will really go before the battery says goodbye.',
     intro: "E-bike range numbers on a box are optimistic. A 672 Wh battery can feel endless on flat city streets in Eco mode, then shrink fast on a windy hill in Turbo with a loaded backpack. If you have ever watched the battery bars drop faster than expected, you already know why a realistic estimate matters.\n\nThis calculator lets you plan a ride with numbers that match how you actually ride. Enter your battery (volts and amp-hours, or watt-hours), rider and bike weight, speed, terrain, temperature, tire type, and assist level. You will get an estimated range, watt-hours per km or mile, charge time, and the cost of a full charge. It also compares Eco, Tour, Sport, and Turbo side by side so you can decide whether to save battery or enjoy the push.",
