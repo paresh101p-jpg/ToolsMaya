@@ -9,15 +9,27 @@
   if (host !== 'toolsmaya.com' && host !== 'www.toolsmaya.com') return;
   if (window.__tmGaLoaded) return;
   window.__tmGaLoaded = true;
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(IDS[0]);
-  document.head.appendChild(s);
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = window.gtag || gtag;
   gtag('js', new Date());
   IDS.forEach(function(id){ gtag('config', id, { anonymize_ip: true }); });
+
+  var injected = false;
+  function injectGtag() {
+    if (injected) return;
+    injected = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(IDS[0]);
+    document.head.appendChild(s);
+  }
+  ['pointerdown', 'keydown', 'scroll'].forEach(function (ev) {
+    window.addEventListener(ev, injectGtag, { once: true, passive: true });
+  });
+  window.addEventListener('load', function () {
+    setTimeout(injectGtag, 3000);
+  });
 
   // Free GA4 event tracking for live click log. No PII or form values are sent.
   document.addEventListener('click', function (e) {
