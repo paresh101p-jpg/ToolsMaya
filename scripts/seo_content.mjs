@@ -8387,6 +8387,35 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'ebike-range-charge-time-calculator': {
+    tagline: 'Know how far your e-bike will really go before the battery says goodbye.',
+    intro: "E-bike range numbers on a box are optimistic. A 672 Wh battery can feel endless on flat city streets in Eco mode, then shrink fast on a windy hill in Turbo with a loaded backpack. If you have ever watched the battery bars drop faster than expected, you already know why a realistic estimate matters.\n\nThis calculator lets you plan a ride with numbers that match how you actually ride. Enter your battery (volts and amp-hours, or watt-hours), rider and bike weight, speed, terrain, temperature, tire type, and assist level. You will get an estimated range, watt-hours per km or mile, charge time, and the cost of a full charge. It also compares Eco, Tour, Sport, and Turbo side by side so you can decide whether to save battery or enjoy the push.",
+    features: [
+      'Range estimate for Eco, Tour, Sport, Turbo, and a custom assist percentage',
+      'Battery energy auto-calculated from voltage (V) and capacity (Ah), with manual Wh override',
+      'Real-world adjustments for total weight, speed, hills, temperature, and tire type',
+      'Charge time for 0–100% and a practical 20–80% top-up estimate',
+      'Cost per full charge and cost per km/mile in top world currencies',
+      'Metric/imperial units and a live 0% to 100% progress indicator',
+      'Copy the full comparison to your clipboard for ride planning'
+    ],
+    steps: [
+      'Choose Metric or Imperial units, then enter your battery voltage and amp-hours (the tool calculates Wh automatically).',
+      'Add rider, e-bike, and cargo weight, plus your average riding speed.',
+      'Pick the terrain, temperature, tire type, and assist mode you plan to use.',
+      'Set your charger wattage and electricity cost if you want charge time and cost estimates.',
+      'Click "Calculate Range" to see the selected-mode summary, the assist-mode chart, and the full comparison table. Copy the results if you want to save them.'
+    ],
+    faqs: [
+      ['Is this e-bike range calculator free?', 'Yes. It is free, with no sign-up and no limits.'],
+      ['How accurate is the range estimate?', 'It is a practical estimate based on common e-bike consumption factors like weight, speed, assist level, terrain, temperature, and tires. Real range still changes with wind, stop-and-go traffic, tire pressure, rider pedaling effort, battery age, and controller settings.'],
+      ['Is my data uploaded anywhere?', 'No. Every calculation runs in your browser. Your battery and ride details stay on your device.'],
+      ['Why does Turbo mode show a much shorter range?', 'Higher assist means the motor draws more watt-hours per kilometer. Turbo feels great on hills, but it uses the battery faster than Eco or Tour.'],
+      ['Can I use watt-hours instead of volts and amp-hours?', 'Yes. Enter Wh directly, or enter volts and Ah and the tool will calculate Wh for you.'],
+      ['Does cold weather really reduce e-bike range?', 'Yes. Lithium batteries deliver less usable energy in cold conditions, and the calculator applies a cold-weather penalty so your winter plan is not overly optimistic.'],
+      ['Does it work on phones?', 'Yes. The layout is mobile-friendly and works in any modern browser.']
+    ]
+  },
   'car-depreciation-resale-value-calculator': {
     tagline: 'See what your car will really be worth, year by year, before you buy or sell.',
     intro: "A car is one of the few big purchases that loses value the moment you drive it away. But not every car loses value at the same speed. A pickup truck, a luxury sedan, and an electric SUV can all start at the same price and be worth wildly different amounts five years later. This calculator gives you a clear, year-by-year picture of that drop so you can plan a purchase, time a sale, or set a realistic trade-in expectation.\n\nYou enter the price, the vehicle type, how old the car is, how much you drive each year, and its condition. The tool applies realistic depreciation curves for each vehicle type, adjusts for mileage and condition, and shows the estimated resale value, yearly loss, total depreciation, and the percentage of value you still keep. Everything runs in your browser, so your numbers stay private.",
