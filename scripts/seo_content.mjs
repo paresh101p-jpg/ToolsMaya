@@ -13545,6 +13545,35 @@ export const TOOL_CONTENT = {
       { q: 'Does it work offline?', a: 'Yes. All calculations are performed locally in your browser with zero network calls.' },
       { q: 'Is this a certified carbon footprint report?', a: 'No. It is an educational estimate for personal awareness. For verified reporting, use a professional carbon accounting service.' }
     ]
+  },
+  'solar-panel-tilt-angle-calculator': {
+    tagline: 'Find the best solar panel tilt and azimuth angle for your latitude and month—get year-round, summer, and winter recommendations in seconds.',
+    intro: [
+      'A solar panel can be expensive and still underperform if the angle is wrong. Many installers give a one-size answer, and many online calculators hide the useful numbers behind lead forms. This tool gives you a clear starting point: enter your latitude, pick a month or season, and see the tilt angle that fits your goal.',
+      'You will get a recommended tilt for the selected month, a practical year-round fixed angle, summer and winter adjustments, and the right azimuth direction for your hemisphere. It is meant for planning and quick checks—not a replacement for a site survey that accounts for shade, roof structure, and local codes.'
+    ],
+    features: [
+      'Optimal tilt angle based on latitude and selected month or season',
+      'Year-round fixed angle plus summer and winter recommendations',
+      'Correct azimuth direction for Northern (true south) and Southern (true north) hemispheres',
+      'Monthly tilt table with plain-language tips for each month',
+      'Copy and download a plain-text report for installers or your own notes',
+      '100% client-side, no sign-up, no data upload, works on mobile'
+    ],
+    steps: [
+      'Enter your latitude in degrees (use a negative value for south of the equator, or just the number if you know your hemisphere).',
+      'Choose a month, or pick Year-round fixed, Summer max, or Winter max depending on your goal.',
+      'Select your mount type (flat roof, pitched roof, or ground mount).',
+      'Click Calculate angle to see the recommended tilt, azimuth, and monthly table.',
+      'Copy or download the result to share with your installer or keep for planning.'
+    ],
+    faqs: [
+      { q: 'What is the best solar panel tilt angle?', a: 'A common year-round starting point is close to your latitude (often slightly lower, around latitude × 0.87). The best angle changes by season: steeper in winter, flatter in summer.' },
+      { q: 'Which direction should solar panels face?', a: 'In the Northern Hemisphere panels usually face true south (about 180° azimuth). In the Southern Hemisphere they usually face true north (about 0° azimuth). Local shading and roof layout can change the practical choice.' },
+      { q: 'Should I change my panel angle every month?', a: 'Monthly adjustment gives a small gain, but most homes use a fixed angle. If you have an adjustable ground or flat-roof mount, adjusting 2–4 times a year (seasonally) is a good balance.' },
+      { q: 'Is this calculator accurate for my roof?', a: 'It gives solid general guidance based on latitude and season. It does not account for shade, roof pitch limits, snow load, wind, or local regulations—check those before installation.' },
+      { q: 'Does this tool store my location?', a: 'No. Everything runs in your browser. The latitude you type is not uploaded or saved on any server.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
