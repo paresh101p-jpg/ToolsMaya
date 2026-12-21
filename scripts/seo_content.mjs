@@ -13305,6 +13305,60 @@ export const TOOL_CONTENT = {
       }
     ]
   },
+  'dog-chocolate-toxicity-calculator': {
+    tagline: 'Estimate chocolate toxicity risk for dogs by weight, chocolate type, and amount eaten \\u2014 a quick pet-safety guide in your browser.',
+    intro: [
+      "Dogs and chocolate don't mix, but knowing how much is dangerous can save a life. This free dog chocolate toxicity calculator estimates theobromine dose (mg/kg) based on your dog's weight, the type of chocolate, and the amount eaten \\u2014 right in your browser.",
+      "Nothing is uploaded. No sign-up, no paywall, no ads \\u2014 and it keeps working after the page loads, even offline. It is a helpful pet-safety reference for dog owners and sitters. It is not a substitute for a vet; if your dog ate chocolate, contact a veterinarian or animal poison control immediately."
+    ],
+    features: [
+      "Enter your dog's weight in kg or lbs (auto-converts between units)",
+      'Pick chocolate type: milk, dark, semi-sweet, baking, cocoa powder, white chocolate',
+      'Enter amount eaten in grams or ounces',
+      'Calculates theobromine dose in mg per kg of body weight',
+      'Shows risk level: None, Mild, Moderate, Severe, or Dangerous',
+      'Gives a suggested next step (monitor, call vet, or emergency clinic)',
+      'Live results that update as you type',
+      'Copy result to clipboard or download as a text file',
+      'Educational disclaimer \\u2014 not a substitute for veterinary care',
+      '100% client-side, no upload, no sign-up, works offline',
+      'Mobile-friendly layout'
+    ],
+    steps: [
+      "Enter your dog's weight and pick kg or lbs.",
+      'Choose the type of chocolate your dog ate.',
+      'Enter the amount eaten and pick grams or ounces.',
+      'Click Check toxicity to see the theobromine dose and risk level.',
+      'Use Copy result or Download result to save the numbers.',
+      'If your dog ate chocolate, contact a vet or animal poison control right away.'
+    ],
+    faqs: [
+      {
+        q: 'Is this dog chocolate toxicity calculator free?',
+        a: 'Yes. It is completely free, with no sign-up, no subscription and no usage limits.'
+      },
+      {
+        q: 'Does it upload my data anywhere?',
+        a: 'No. Everything is calculated in your own browser. Nothing is sent to a server or stored.'
+      },
+      {
+        q: 'Can I use it offline?',
+        a: 'Yes. Once the page has loaded, the calculator works without an internet connection.'
+      },
+      {
+        q: 'Which chocolate is most toxic to dogs?',
+        a: 'Baking chocolate and cocoa powder contain the most theobromine per gram. Milk chocolate has the least, but can still be harmful in large amounts relative to your dog\'s weight.'
+      },
+      {
+        q: 'Is this a substitute for a vet?',
+        a: 'No. It is an educational reference only. If your dog ate chocolate, contact a veterinarian or animal poison control immediately.'
+      },
+      {
+        q: 'Does it work on mobile phones?',
+        a: 'Yes. The layout is responsive and works well on small screens.'
+      }
+    ]
+  }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */
 export const CORE_PAGES = [
