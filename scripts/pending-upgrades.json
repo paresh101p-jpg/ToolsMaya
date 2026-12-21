@@ -186,10 +186,25 @@
         "Trip Cost Planner: calculate charging stops, time, and cost for custom road trip distances"
       ],
       "discoveredAt": "2026-12-21T07:16:03.514Z"
+    },
+    {
+      "slug": "emi-calculator",
+      "name": "Loan EMI Calculator",
+      "category": "General Utilities",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Tax Benefit Calculator: Estimate income tax savings under Section 24 and 80C for home loans.",
+        "Inflation-Adjusted Real Cost: Calculate the actual purchasing power impact of total loan payments over time.",
+        "Loan Eligibility Checker: Determine maximum loan amount based on monthly income and existing liabilities.",
+        "Balance Transfer Savings: Compare existing loan against a new lower interest rate to calculate net savings after processing fees.",
+        "Currency Converter & Multi-Currency Support: Real-time or manual conversion for international property buyers."
+      ],
+      "discoveredAt": "2026-12-21T16:53:32.620Z"
     }
   ],
   "checkedToday": {
     "us-federal-income-tax-calculator": "2026-12-21",
-    "ev-charging-cost-calculator": "2026-12-21"
+    "ev-charging-cost-calculator": "2026-12-21",
+    "emi-calculator": "2026-12-21"
   }
 }
