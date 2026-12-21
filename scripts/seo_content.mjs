@@ -8387,6 +8387,36 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'job-application-tracker': {
+    tagline: 'Every application, interview, and follow-up on one clean board.',
+    intro: "Applying for jobs is a pipeline, not a single task. Once you have sent out a handful of applications, remembering who you contacted, when you applied, and who owes you a reply becomes surprisingly difficult. A spreadsheet works, but it is slow to update and easy to forget.\n\nThis tracker gives you a compact board for the whole process. Add a company, role, applied date, and stage, then optionally set an interview date. The tool shows how many days have passed, when a follow-up is due, and how far away an interview is. A summary counts active applications, interviews, and offers, while the progress bar shows how much of your pipeline has moved beyond the Applied stage. Adjust the follow-up window once and every row updates. Everything stays in this browser tab.",
+    features: [
+      "Tracks company, role, applied date, status, and interview date",
+      "Shows days since applying and a follow-up date for every application",
+      "Highlights overdue follow-ups and counts down to interviews",
+      "Summarises active applications, interviews, and offers",
+      "Lets you edit status and interview dates directly in the table",
+      "Copies the full pipeline as a plain-text report",
+      "Free, private, and client-side with no sign-up"
+    ],
+    steps: [
+      "Set the number of days after which a follow-up is due.",
+      "Enter a company, role, applied date, and status, then add an optional interview date.",
+      "Click Add Application to place it on the board.",
+      "Check the days-ago, follow-up, and countdown columns at a glance.",
+      "Change a status or interview date directly in the row as things progress.",
+      "Copy the report when you want a record of your pipeline."
+    ],
+    faqs: [
+      ['Is this job application tracker free?', 'Yes. It is free, with no sign-up, no ads, and no data upload.'],
+      ['How is the follow-up date calculated?', 'It is the applied date plus the number of days you set above. Every row uses the same window.'],
+      ['Can I track interviews?', 'Yes. Add an interview date and the table shows a live countdown in days.'],
+      ['What do the status options mean?', 'Applied, Screening, Interview, Offer, and Rejected. Change them any time from the row dropdown.'],
+      ['Does the tracker save my data?', 'No. It lives only in the current browser tab. Refreshing the page clears the board.'],
+      ['Can I copy my pipeline?', 'Yes. Copy Report gives you a plain-text table with all applications and dates.'],
+      ['Is anything uploaded?', 'No. Everything runs in your browser and nothing is sent to a server.']
+    ]
+  },
   'resume-bullet-point-builder': {
     tagline: 'Turn duties into achievements that hiring managers notice.',
     intro: "Most resumes lose their reader in the bullet points. Lines such as \"Helped with marketing\" or \"Responsible for reports\" say almost nothing about what you actually achieved. Recruiters look for evidence: what you did, how big it was, and what changed because of it. This builder gives you a simple structure for writing that kind of bullet every time.\n\nChoose a strong verb from eight groups, describe the task, add a number or scale, and name the result. The tool assembles a clean sentence and scores it from 0 to 100 based on verb strength, quantification, outcome, specificity, and length. You will see exactly which signals are missing and how to fix them. Build as many bullets as you need, check the average impact, and copy the whole list into your resume. Everything runs privately in your browser.",

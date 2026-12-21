@@ -11372,6 +11372,29 @@
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
       "needsFix": false
+    },
+    {
+      "id": 533,
+      "slug": "job-application-tracker",
+      "name": "Job Application Tracker & Interview Timeline",
+      "category": "Jobs & Interview",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v14H4zM8 5V3h8v2M8 10h8M8 14h8M8 18h5\"/></svg>",
+      "description": "Track job applications with status stages, follow-up dates, days since applied, interview countdown, and pipeline summary. Free tool.",
+      "features": [
+        "Tracks company, role, applied date, status, and interview date",
+        "Shows days since applying and a follow-up due date",
+        "Live interview countdown with overdue follow-up warnings",
+        "Pipeline summary with active, interview, and offer counts",
+        "Editable status and interview date on every row",
+        "Copy a plain-text report of the whole pipeline",
+        "100% client-side with no sign-up and no data upload"
+      ],
+      "searchVolume": 90000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }

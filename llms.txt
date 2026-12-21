@@ -541,6 +541,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [CGPA to Percentage & GPA Converter (India)](https://toolsmaya.com/?tool=cgpa-to-percentage-converter): Convert CGPA to percentage using CBSE, Mumbai, Anna, UPTU, VTU or custom formulas, reverse percentages, and see 4.0 GPA and grade. Free.
 - [Assessment Rubric Generator & Grade Matrix](https://toolsmaya.com/?tool=assessment-rubric-generator): Build a classroom-ready grading rubric with criteria, level weights, point values, descriptors, print and copy. Free browser tool.
 - [Resume Bullet Point Builder & Impact Scorer](https://toolsmaya.com/?tool=resume-bullet-point-builder): Build achievement bullet points with action verbs, metrics and outcomes, score resume impact, get rewrite hints, and copy all. Free.
+- [Job Application Tracker & Interview Timeline](https://toolsmaya.com/?tool=job-application-tracker): Track job applications with status stages, follow-up dates, days since applied, interview countdown, and pipeline summary. Free tool.
 
 ## Guides
 
@@ -557,6 +558,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [E-Bike Range & Charge Time Calculator Guide | Tools Maya](https://toolsmaya.com/blog/ebike-range-charge-time-calculator): Guide: Estimate your e-bike range, battery consumption (Wh/km), charge time, and cost per charge. Compare Eco/Tour/Sport/Turbo assist modes with your.
 - [Gacha Pity & Wish Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/gacha-pity-wish-calculator): Guide: Plan gacha pulls with current pity, soft and hard pity, 50-50 guarantee, gem budget, and expected 5-star and featured results. Free and private.
 - [Hotel Elite Night Credit & Status Calculator Guide | Tools](https://toolsmaya.com/blog/hotel-elite-night-credit-status-calculator): Guide: Plan hotel elite status across Marriott Bonvoy, Hilton Honors, IHG One Rewards, World of Hyatt, and Choice Privileges. Add qualifying nights.
+- [Job Application Tracker & Interview Timeline Guide | Tools](https://toolsmaya.com/blog/job-application-tracker): Guide: Track job applications with status stages, follow-up dates, days since applied, interview countdown, and pipeline summary. Free tool.
 - [Number to Words & Currency Amount Converter Guide | Tools](https://toolsmaya.com/blog/number-to-words-currency-converter): Guide: Convert numbers to English words with Indian lakh/crore or international grouping, currency words, cheque format, and a words-to-number decoder. Free.
 - [Recipe Ingredient Substitution Calculator Guide | Tools Maya](https://toolsmaya.com/blog/recipe-ingredient-substitution-calculator): Guide: Find practical cooking and baking swaps for eggs, butter, milk, flour, sugar, cream, broth, yogurt, and more with exact amounts, unit conversion.
 - [Resume Bullet Point Builder & Impact Scorer Guide | Tools](https://toolsmaya.com/blog/resume-bullet-point-builder): Guide: Build achievement bullet points with action verbs, metrics and outcomes, score resume impact, get rewrite hints, and copy all. Free. Free, private.
