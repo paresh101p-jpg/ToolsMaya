@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-21T15:15:17.142Z",
-  "count": 3,
+  "generatedAt": "2026-12-21T15:59:23.436Z",
+  "count": 2,
   "tools": {
     "shipping-label-packing-slip-generator": {
       "name": "Shipping Label & Packing Slip Generator",
@@ -20,18 +20,6 @@
       "reason": "1 open issue(s)",
       "issues": [
         "HIGH: Interaction error: Online Metronome & Tempo Trainer"
-      ]
-    },
-    "fertilizer-npk-calculator": {
-      "name": "Fertilizer NPK Application Rate Calculator",
-      "category": "Agriculture & Farming",
-      "status": "live",
-      "beta": true,
-      "reason": "8 open issue(s)",
-      "issues": [
-        "HIGH: Interaction error: Fertilizer NPK Application Rate Calculator",
-        "HIGH: Interaction error: Fertilizer NPK Application Rate Calculator",
-        "HIGH: Interaction error: Fertilizer NPK Application Rate Calculator"
       ]
     }
   }
