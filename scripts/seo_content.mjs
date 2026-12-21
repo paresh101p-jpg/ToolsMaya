@@ -13574,6 +13574,36 @@ export const TOOL_CONTENT = {
       { q: 'Is this calculator accurate for my roof?', a: 'It gives solid general guidance based on latitude and season. It does not account for shade, roof pitch limits, snow load, wind, or local regulations—check those before installation.' },
       { q: 'Does this tool store my location?', a: 'No. Everything runs in your browser. The latitude you type is not uploaded or saved on any server.' }
     ]
+  },
+  'ac-size-cooling-load-calculator': {
+    tagline: 'Find the right air conditioner size in BTU and tons from your room size, sun, insulation, and usage—plus energy and cost estimates, 100% in your browser.',
+    intro: [
+      'Buying an AC that is too small means it runs all day and never cools properly. Buy one that is too big and it short-cycles, wastes electricity, and leaves the room humid. Nobody wants either. This calculator gives you a quick, honest starting estimate so you can walk into a shop with a number in mind.',
+      'Enter your room length and width, ceiling height, how much sun it gets, insulation quality, windows, people, and heat-generating devices. The tool estimates the cooling load in BTU per hour, recommends a standard AC tonnage, and even projects monthly energy use and cost in your own currency.'
+    ],
+    features: [
+      'Cooling load in BTU/hr computed from room area and ceiling height',
+      'Adjustments for sun exposure, insulation, climate, windows, people, and devices',
+      'Recommended AC size in tons with a list of common standard capacities',
+      'Monthly energy (kWh) and cost estimate in 13 global currencies',
+      'Copy and download a plain-text summary for your installer or records',
+      '100% client-side, no sign-up, no data upload, works on mobile'
+    ],
+    steps: [
+      'Enter the room length and width in feet, plus the ceiling height.',
+      'Set sun exposure, insulation quality, climate, windows, people, and devices.',
+      'Add your daily run hours, currency, and local electricity rate.',
+      'Click Calculate AC size to see the BTU load, recommended tonnage, energy, and cost.',
+      'Copy or download the result to compare models or discuss with an installer.'
+    ],
+    faqs: [
+      { q: 'How do I calculate the AC size for a room?', a: 'A common rule of thumb is about 20 BTU per square foot, then adjust for ceiling height, sun, insulation, windows, people, and devices. This tool does that math for you and suggests a standard tonnage.' },
+      { q: 'What ton AC do I need for a 15x12 room?', a: 'A 15×12 ft room is 180 sq ft. With average sun and insulation and a few occupants, the load is roughly 5,000–7,000 BTU/hr, so a 0.75 to 1 ton unit is usually suitable. This tool refines it with your exact details.' },
+      { q: 'Is a bigger AC always better?', a: 'No. An oversized unit cools the air fast and shuts off before it removes humidity, so the room feels clammy and power use rises. Correct sizing is more comfortable and efficient.' },
+      { q: 'Is this a Manual J load calculation?', a: 'No. This is a simplified planning estimate. A proper Manual J calculation from an HVAC professional accounts for wall construction, window orientation, ducts, and local design temperatures.' },
+      { q: 'Does the cost estimate use my electricity rate?', a: 'Yes. Enter your local rate per kWh and choose from 13 currencies. The tool multiplies estimated consumption by your rate for a monthly figure.' },
+      { q: 'Is my data uploaded anywhere?', a: 'No. All inputs and calculations stay in your browser. Nothing is stored on a server.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
