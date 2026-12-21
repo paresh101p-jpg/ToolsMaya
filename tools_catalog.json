@@ -11188,6 +11188,29 @@
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
       "needsFix": false
+    },
+    {
+      "id": 525,
+      "slug": "baby-wake-window-nap-schedule-calculator",
+      "name": "Baby Wake Window & Nap Schedule Calculator",
+      "category": "Pregnancy & Parenting",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"11\" r=\"7\"/><path d=\"M12 7v4l3 2M9 2h6\"/></svg>",
+      "description": "Estimate age-based wake windows, nap counts, total sleep, and a sample feed-play-sleep routine for your baby. Gentle guidance only, fully private and client-side.",
+      "features": [
+        "Age-based wake windows from newborn through 24 months",
+        "Typical naps per day plus daytime and nighttime sleep ranges",
+        "Sample feed-play-sleep timeline from your usual wake-up time",
+        "Gentle, standard, and active daily rhythm presets",
+        "Weeks or months input with automatic conversion",
+        "Live 0-100% progress and a copyable sample schedule",
+        "Clear paediatric disclaimer and 100% client-side privacy"
+      ],
+      "searchVolume": 55000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }

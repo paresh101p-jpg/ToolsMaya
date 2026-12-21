@@ -8387,6 +8387,36 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'baby-wake-window-nap-schedule-calculator': {
+    tagline: 'A gentle sample day built around your baby’s wake windows.',
+    intro: "Every parent has asked the same question at some point: is my baby ready for a nap, or is it still too early? Wake windows are a useful guide, but turning them into a whole day can feel like a puzzle. This calculator takes your baby's age and usual wake-up time and lays out a simple feed, play, sleep rhythm you can adapt.\n\nChoose weeks or months, set a wake-up time, and pick a gentle, standard, or active daily pace. The tool shows the typical wake window for that age, how many naps most babies take, daytime and nighttime sleep ranges, and a sample timeline of feeds, wake windows, and naps. It is a starting point, not a rulebook — your baby's cues always come first. General guidance only, and everything runs privately in your browser.",
+    features: [
+      "Wake windows for newborns through 24 months, grouped into clear age bands",
+      "Typical naps per day plus daytime and nighttime sleep ranges",
+      "Sample feed-play-sleep timeline built from your usual wake-up time",
+      "Gentle, standard, and active rhythm presets for different temperaments",
+      "Weeks or months input with automatic conversion",
+      "Live 0% to 100% progress and a copyable sample schedule",
+      "Clear paediatric disclaimer with 100% private, client-side calculations"
+    ],
+    steps: [
+      "Choose whether to enter your baby's age in weeks or months.",
+      "Enter the age and set the usual wake-up time.",
+      "Pick a daily rhythm that best matches your baby's temperament.",
+      "Click \"Build Schedule\" to see wake windows, naps, and a sample timeline.",
+      "Watch your baby's sleep cues and adjust the sample to real life.",
+      "Copy the schedule if you want to keep it or share it with a caregiver."
+    ],
+    faqs: [
+      ['Is this nap schedule calculator free?', 'Yes. It is free, with no sign-up, no ads, and no data upload.'],
+      ['What is a wake window?', 'It is the stretch of time your baby is awake between sleeps. The tool uses common age-based ranges as a starting guide.'],
+      ['Can I enter age in weeks or months?', 'Yes. Switch between weeks and months; the tool converts using 4.345 weeks per month.'],
+      ['Will this make my baby sleep through the night?', 'No tool can promise that. Sleep varies widely, and this is a planning aid, not a sleep-training program or medical advice.'],
+      ['How many naps will the schedule show?', 'It follows typical ranges: about five naps for newborns down to one nap for toddlers near two years.'],
+      ['Is it safe to follow exactly?', "Watch your baby's cues first and keep every sleep on the back in a safe space. Ask a paediatrician about any concerns or poor weight gain."],
+      ['Is my data uploaded?', 'No. Everything runs in your browser and nothing is sent to a server.']
+    ]
+  },
   'yoga-sequence-builder': {
     tagline: 'Build a balanced yoga practice for the time you actually have.',
     intro: "A good home practice does not need a perfect studio or a long free hour. It needs a sensible order: warm up the body, build heat and strength, open the hips and spine, then slow everything down. This builder puts those pieces together for you based on how much time you have and how you want to feel.\n\nChoose a duration, experience level, style, and intention such as stress relief, flexibility, strength, balance, sleep, or energy. The tool assembles a complete sequence with suggested hold times and a short reason for each pose. Longer practices get longer holds, and every plan ends with a proper wind-down. It is a general wellness aid, not medical advice, and everything runs privately in your browser.",
