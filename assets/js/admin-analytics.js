@@ -195,6 +195,52 @@ function render() {
     }
   }
 
+  const ws = src.webStories || {};
+  const wsImprEl = document.getElementById('wsImpr');
+  if (wsImprEl) wsImprEl.textContent = fmtNum(ws.impressions ?? 0);
+  const wsClicksEl = document.getElementById('wsClicks');
+  if (wsClicksEl) wsClicksEl.textContent = fmtNum(ws.clicks ?? 0);
+  const wsViewsEl = document.getElementById('wsViews');
+  if (wsViewsEl) wsViewsEl.textContent = fmtNum(ws.views ?? 0);
+  const wsUsersEl = document.getElementById('wsUsers');
+  if (wsUsersEl) wsUsersEl.textContent = fmtNum(ws.users ?? 0);
+
+  const wsp = document.getElementById('wsPlatformsBody');
+  if (wsp) {
+    wsp.replaceChildren();
+    const list = ws.platforms || [];
+    if (!list.length) {
+      wsp.innerHTML = '<tr><td colspan="3" style="color:var(--muted);">No Web Stories platform data yet.</td></tr>';
+    } else {
+      list.forEach(p => {
+        const name = Array.isArray(p) ? p[0] : (p.source || p.name || '-');
+        const u = Array.isArray(p) ? p[1] : (p.users ?? 0);
+        const v = Array.isArray(p) ? p[2] : (p.views ?? 0);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${name}</td><td class="num">${fmtNum(u)}</td><td class="num">${fmtNum(v)}</td>`;
+        wsp.appendChild(tr);
+      });
+    }
+  }
+
+  const wsc = document.getElementById('wsCountriesBody');
+  if (wsc) {
+    wsc.replaceChildren();
+    const list = ws.countries || [];
+    if (!list.length) {
+      wsc.innerHTML = '<tr><td colspan="3" style="color:var(--muted);">No Web Stories country data yet.</td></tr>';
+    } else {
+      list.forEach(c => {
+        const name = Array.isArray(c) ? c[0] : (c.country || c.name || '-');
+        const im = Array.isArray(c) ? c[1] : (c.impressions ?? 0);
+        const cl = Array.isArray(c) ? c[2] : (c.clicks ?? 0);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${name}</td><td class="num">${fmtNum(im)}</td><td class="num">${fmtNum(cl)}</td>`;
+        wsc.appendChild(tr);
+      });
+    }
+  }
+
   const ts = document.getElementById('lastUpdated');
   if (ts) ts.textContent = src.fetchedAt ? ('Last updated: ' + new Date(src.fetchedAt).toLocaleString()) : (liveData ? 'Live data loaded.' : 'Sample preview (connect Apps Script for live data).');
 }
