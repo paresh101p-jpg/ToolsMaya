@@ -11441,6 +11441,33 @@
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
       "needsFix": false
+    },
+    {
+      "id": 536,
+      "slug": "dna-sequence-analyzer",
+      "name": "DNA Sequence Analyzer",
+      "category": "Biology & Medical Study",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2\"/><path d=\"M12 2v20M2 12h20\"/><circle cx=\"12\" cy=\"12\" r=\"2\" stroke=\"none\" fill=\"currentColor\"/></svg>",
+      "description": "Analyze DNA sequences — GC content, reverse complement, transcription (DNA to mRNA), translation (mRNA to protein), base counts, sequence length, molecular weight estimate, and codon frequency — free and private in your browser.",
+      "features": [
+        "Paste or type a DNA sequence (A, T, G, C)",
+        "Live GC content percentage and AT content",
+        "Reverse complement of the sequence",
+        "Transcribe DNA to mRNA (T → U)",
+        "Translate mRNA to protein using the standard codon table",
+        "Base counts for A, T, G, C and total sequence length",
+        "Estimated molecular weight of the sequence",
+        "Codon frequency table with amino acid mapping",
+        "FASTA header paste support",
+        "Copy result and download as text file",
+        "100% client-side, no upload, no sign-up, works offline"
+      ],
+      "searchVolume": 25000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }

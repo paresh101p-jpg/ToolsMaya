@@ -11088,6 +11088,42 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'dna-sequence-analyzer': {
+    tagline: 'Read a DNA sequence — GC content, reverse complement, transcription and translation — in your browser.',
+    intro: [
+      "Staring at a string of A, T, G and C and wondering what it actually means? You don't need a lab subscription or a desktop install to get the basics. This free DNA sequence analyzer runs entirely in your browser: paste a sequence, get GC content, the reverse complement, an mRNA transcript, and the translated protein right away.",
+      "Nothing leaves your computer. No account, no upload, no paywall — and it works once the page has loaded, even offline. It is handy for a quick sanity check on a primer, a classroom example, or a personal project. Keep in mind it is a basic educational tool, not a replacement for professional bioinformatics software or a clinical test."
+    ],
+    features: [
+      'Paste or type a DNA sequence using A, T, G and C bases',
+      'Live GC content and AT content percentages',
+      'Reverse complement of the sequence',
+      'Transcribe DNA to mRNA (T becomes U)',
+      'Translate mRNA to protein using the standard codon table',
+      'Base counts and total sequence length',
+      'Estimated molecular weight of the sequence',
+      'Codon frequency table with amino acid mapping',
+      'FASTA header lines starting with ">" are stripped automatically',
+      'Copy the result or download it as a text file',
+      '100% client-side, no upload, no sign-up, works offline'
+    ],
+    steps: [
+      'Paste or type your DNA sequence into the box. A FASTA header starting with ">" is fine.',
+      'Click Analyse Sequence.',
+      'Read GC content, AT content, length, base counts and estimated molecular weight in the quick stats.',
+      'Scroll to the results for the reverse complement, mRNA transcript, translated protein and codon frequency table.',
+      'Copy the output or download it as a text file when you are done.'
+    ],
+    faqs: [
+      ['Is this DNA sequence analyzer free?', 'Yes. It is free with no ads, no sign-up and no paywall.'],
+      ['Do I need to install anything?', 'No. It runs in your browser. Open the page and start pasting.'],
+      ['Is my sequence uploaded anywhere?', 'No. Everything is calculated locally in your browser. Nothing is sent to a server.'],
+      ['Can I use it for real research or clinical work?', 'It is a basic educational and sanity-check tool. For publications, clinical diagnostics or anything that affects real decisions, use validated bioinformatics software and consult a professional.'],
+      ['What file formats does it accept?', 'Plain text DNA sequences and FASTA (header lines starting with ">" are ignored).'],
+      ['Does it work offline?', 'Yes. Once the page is loaded, the tool keeps working offline in your browser.']
+    ]
+  },
+
   'shipping-zone-calculator': {
     tagline: 'Find the USPS shipping zone (1-9) between any two US ZIP codes — free, private, offline.',
     intro: [
