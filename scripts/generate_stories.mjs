@@ -160,7 +160,6 @@ function main() {
   }
 
   const indexCards = tools
-    .slice(0, 60)
     .map((t) => {
       const h = hashStr(t.slug);
       const th = THEMES[h % THEMES.length];
