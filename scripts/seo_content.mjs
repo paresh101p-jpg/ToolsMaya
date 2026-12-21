@@ -8387,6 +8387,35 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'car-depreciation-resale-value-calculator': {
+    tagline: 'See what your car will really be worth, year by year, before you buy or sell.',
+    intro: "A car is one of the few big purchases that loses value the moment you drive it away. But not every car loses value at the same speed. A pickup truck, a luxury sedan, and an electric SUV can all start at the same price and be worth wildly different amounts five years later. This calculator gives you a clear, year-by-year picture of that drop so you can plan a purchase, time a sale, or set a realistic trade-in expectation.\n\nYou enter the price, the vehicle type, how old the car is, how much you drive each year, and its condition. The tool applies realistic depreciation curves for each vehicle type, adjusts for mileage and condition, and shows the estimated resale value, yearly loss, total depreciation, and the percentage of value you still keep. Everything runs in your browser, so your numbers stay private.",
+    features: [
+      'Year-by-year resale value table with yearly loss and total depreciation',
+      'Vehicle-type curves for sedan, SUV/crossover, pickup truck, luxury, EV, hybrid, and sports cars',
+      'Mileage and condition adjustments so the estimate matches how you actually drive',
+      'Visual value-over-time bar chart for quick comparison',
+      'Live 0% to 100% progress indicator while the projection calculates',
+      'Copy the full results to your clipboard in one click',
+      'Works with top world currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED and more)'
+    ],
+    steps: [
+      'Pick your currency and enter the purchase price or the car\'s current value.',
+      'Choose the vehicle type that best matches your car (sedan, SUV, truck, luxury, EV, hybrid, or sports).',
+      'Enter the car\'s current age in years, your average annual mileage, and how many years ahead you want to project.',
+      'Select the vehicle condition (excellent, good, fair, or poor).',
+      'Click "Calculate Depreciation" to see the summary, value chart, and the year-by-year breakdown. Copy the results if you need to save or share them.'
+    ],
+    faqs: [
+      ['Is this car depreciation calculator free?', 'Yes. It is completely free to use with no sign-up, no ads, and no limits.'],
+      ['How accurate is the resale value estimate?', 'It is a realistic estimate based on typical depreciation curves by vehicle type, mileage, and condition. Real resale value also depends on brand, trim, accidents, maintenance history, local demand, and market swings, so use it for planning rather than as a guaranteed price.'],
+      ['Is my car price or data uploaded anywhere?', 'No. All calculations run locally in your browser. Nothing you enter is sent to any server.'],
+      ['Can I use it for a used car I already own?', 'Yes. Enter the car\'s current value as the price, set its current age, and project forward to see how much more value it may lose over the next few years.'],
+      ['Which vehicle type loses value the fastest?', 'Luxury cars and many EVs often depreciate faster in the early years, while pickup trucks and some hybrids tend to hold value better. The calculator lets you compare types with the same price.'],
+      ['Does mileage really change depreciation?', 'Yes. Driving more than average (about 12,000 miles per year) usually lowers resale value faster, while lower mileage can help a car hold value.'],
+      ['Does it work on my phone?', 'Yes. The tool is mobile-friendly and works in any modern browser.']
+    ]
+  },
   'courier-tracking-number-validator': {
     tagline: 'Validate and identify any courier tracking number — detect carrier, check format, get a direct tracking link — free and private.',
     intro: [

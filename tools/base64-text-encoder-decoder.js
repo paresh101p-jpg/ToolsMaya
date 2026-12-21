@@ -79,7 +79,18 @@ export function mount(container) {
       outArea.value = `Invalid Base64: ${e.message}`;
     }
   });
-  copyBtn.addEventListener('click', () => navigator.clipboard.writeText(outArea.value).catch(() => {}));
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(outArea.value);
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => { copyBtn.textContent = 'Copy Result'; }, 1200);
+    } catch {
+      outArea.select();
+      document.execCommand('copy');
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => { copyBtn.textContent = 'Copy Result'; }, 1200);
+    }
+  });
 
   outArea.value = encodeB64(inArea.value);
 }

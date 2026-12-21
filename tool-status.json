@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-21T04:56:37.309Z",
-  "count": 4,
+  "count": 2,
   "tools": {
     "shipping-label-packing-slip-generator": {
       "name": "Shipping Label & Packing Slip Generator",
@@ -10,27 +10,6 @@
       "reason": "1 open issue(s)",
       "issues": [
         "HIGH: Interaction error: Shipping Label & Packing Slip Generator"
-      ]
-    },
-    "courier-tracking-number-validator": {
-      "name": "Courier Tracking Number Validator & Identifier",
-      "category": "Logistics & Courier",
-      "status": "live",
-      "beta": true,
-      "reason": "2 open issue(s)",
-      "issues": [
-        "CRITICAL: Live tool \"Courier Tracking Number Validator & Identifier\" has no module",
-        "HIGH: Tool has no mount(): Courier Tracking Number Validator & Identifier"
-      ]
-    },
-    "base64-text-encoder-decoder": {
-      "name": "Base64 UTF-8 Text Encoder & Decoder",
-      "category": "Developer & Security",
-      "status": "live",
-      "beta": true,
-      "reason": "1 open issue(s)",
-      "issues": [
-        "CRITICAL: Tool mount threw: Base64 UTF-8 Text Encoder & Decoder"
       ]
     },
     "online-metronome-tempo-trainer": {

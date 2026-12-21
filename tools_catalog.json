@@ -10976,6 +10976,30 @@
         "Architectural scale drawing equivalents table (1:10, 1:20, 1:25, 1:50, 1:100, 1:200)",
         "One-click Copy Proportions, 100% client-side"
       ]
+    },
+    {
+      "id": 516,
+      "slug": "car-depreciation-resale-value-calculator",
+      "name": "Car Depreciation & Resale Value Calculator",
+      "category": "Automotive & Car",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 17l4-8h10l4 8\"/><path d=\"M5 17h14v2H5z\"/><circle cx=\"7.5\" cy=\"19\" r=\"1.5\"/><circle cx=\"16.5\" cy=\"19\" r=\"1.5\"/><path d=\"M7 6l3 3 7-7\"/></svg>",
+      "description": "Estimate your car's resale value and depreciation over time. Enter price, vehicle type, mileage, age, and condition to see a year-by-year value chart, total depreciation, and value retained. Free, 100% client-side.",
+      "features": [
+        "Year-by-year resale value and depreciation table",
+        "Vehicle type curves: sedan, SUV, truck, luxury, EV, hybrid, sports",
+        "Adjusts for mileage, age, and condition",
+        "Total depreciation, % retained, and average yearly loss",
+        "Live 0-100% progress while calculating",
+        "Copy results to clipboard",
+        "Top world currencies supported",
+        "No signup, no upload, 100% client-side and private"
+      ],
+      "searchVolume": 40000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }
