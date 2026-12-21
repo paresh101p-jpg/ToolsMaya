@@ -31,6 +31,7 @@ function normalizeLiveData(data) {
   const out = { ...data };
   out.keywords = (data.keywords || []).map(k => Array.isArray(k) ? k : [k.k, k.p ?? '-', k.i ?? '-', k.c ?? '-']);
   out.countries = (data.countries || []).map(c => Array.isArray(c) ? c : [c.name, c.value]);
+  out.gscCountries = (data.gscCountries || []).map(c => Array.isArray(c) ? c : [c.country || c.name || '-', c.impressions ?? c.i ?? 0, c.clicks ?? c.c ?? 0]);
   const rawPlatforms = data.platforms || [];
   const colors = ['#6366f1', '#22c55e', '#f59e0b', '#38bdf8', '#ec4899', '#a855f7'];
   const total = rawPlatforms.reduce((s, p) => s + (Number(Array.isArray(p) ? p[1] : p.value) || 0), 0) || 1;
@@ -127,6 +128,21 @@ function render() {
     tr.innerHTML = `<td>${c}</td><td class="num">${fmtNum(u)}</td>`;
     cb.appendChild(tr);
   });
+
+  const gcb = document.getElementById('gscCountriesBody');
+  if (gcb) {
+    gcb.replaceChildren();
+    const gscCountries = (src.gscCountries && src.gscCountries.length) ? src.gscCountries : [];
+    if (!gscCountries.length) {
+      gcb.innerHTML = '<tr><td colspan="3" style="color:var(--muted);">Apps Script me gscCountries add karne par yahan GSC countries (Impr. & Clicks) dikhengi.</td></tr>';
+    } else {
+      gscCountries.forEach(([c, im, cl]) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${c}</td><td class="num">${fmtNum(im)}</td><td class="num">${fmtNum(cl)}</td>`;
+        gcb.appendChild(tr);
+      });
+    }
+  }
 
   const kb = document.getElementById('keywordsBody'); kb.replaceChildren();
   const keywords = (src.keywords && src.keywords.length) ? src.keywords : [];

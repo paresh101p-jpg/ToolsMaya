@@ -97,13 +97,24 @@
 
     <div class="grid2">
       <div class="card">
-        <div style="font-weight:700;margin-bottom:10px;">Top Countries</div>
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;">
+          <div style="font-weight:700;">Top Countries — All Traffic (GA4)</div>
+          <div style="font-size:0.72rem;color:var(--muted);">Direct + Search + Testing</div>
+        </div>
         <div class="table-wrap"><table><thead><tr><th>Country</th><th class="num">Users</th></tr></thead><tbody id="countriesBody"></tbody></table></div>
       </div>
       <div class="card">
-        <div style="font-weight:700;margin-bottom:10px;">Top Google Keywords (Position, Impressions & Clicks)</div>
-        <div class="table-wrap"><table><thead><tr><th>Keyword</th><th class="num">Pos.</th><th class="num">Impr.</th><th class="num">Clicks</th></tr></thead><tbody id="keywordsBody"></tbody></table></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;">
+          <div style="font-weight:700;">Top Google Search Countries (GSC)</div>
+          <div style="font-size:0.72rem;color:var(--muted);">Organic Search Only</div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Country</th><th class="num">Impr.</th><th class="num">Clicks</th></tr></thead><tbody id="gscCountriesBody"></tbody></table></div>
       </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:10px;">Top Google Keywords (Position, Impressions & Clicks)</div>
+      <div class="table-wrap"><table><thead><tr><th>Keyword</th><th class="num">Pos.</th><th class="num">Impr.</th><th class="num">Clicks</th></tr></thead><tbody id="keywordsBody"></tbody></table></div>
     </div>
 
     <div class="card">
@@ -130,6 +141,6 @@
     </div>
   </div>
 
-  <script src="/assets/js/admin-analytics.js?v=20261221b"></script>
+  <script src="/assets/js/admin-analytics.js?v=20261221c"></script>
 </body>
 </html>
