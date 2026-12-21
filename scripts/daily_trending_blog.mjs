@@ -1,0 +1,315 @@
+import fs from 'fs';
+import path from 'path';
+import { execSync } from 'child_process';
+import { LANGUAGES } from './i18n.mjs';
+
+const SITE = 'https://toolsmaya.com';
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+const STATE_FILE = path.resolve('scripts/trending-blogs-state.json');
+
+if (!GEMINI_API_KEY) {
+  console.error('Missing GEMINI_API_KEY environment variable.');
+  process.exit(1);
+}
+
+const esc = (v = '') =>
+  String(v)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+async function fetchText(url, timeoutMs = 10000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: { 'User-Agent': 'ToolsMaya-TrendBot/1.0 (+https://toolsmaya.com)' }
+    });
+    if (!res.ok) return '';
+    return await res.text();
+  } catch {
+    return '';
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function extractRssTitles(xml) {
+  const items = [];
+  const regex = /<item>[\s\S]*?<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?<\/title>[\s\S]*?<\/item>/gi;
+  let match;
+  while ((match = regex.exec(xml)) !== null) {
+    const title = match[1].replace(/<[^>]+>/g, '').trim();
+    if (title && !title.toLowerCase().includes('google trends')) {
+      items.push(title);
+    }
+  }
+  return items.slice(0, 20);
+}
+
+async function gatherTrendSignals() {
+  const sources = [
+    'https://trends.google.com/trending/rss?geo=US',
+    'https://trends.google.com/trending/rss?geo=GB',
+    'https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGRqTVhZU0FtVnVHZ0pWVXlnQVAB?hl=en-US&gl=US&ceid=US:en',
+    'https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx6TVdZU0FtVnVHZ0pWVXlnQVAB?hl=en-US&gl=US&ceid=US:en'
+  ];
+  const results = await Promise.all(sources.map((u) => fetchText(u)));
+  const signals = results.flatMap(extractRssTitles);
+  return [...new Set(signals)].slice(0, 50);
+}
+
+async function callGemini(prompt, responseMimeType = 'application/json') {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        temperature: 0.7,
+        responseMimeType
+      }
+    })
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Gemini API error ${res.status}: ${errText}`);
+  }
+  const data = await res.json();
+  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+  return text;
+}
+
+function renderBlogHtml({ slug, title, metaDesc, category, date, imageUrl, intro, sections, tools, faqs, langCode = 'en' }) {
+  const canonical = langCode === 'en' ? `${SITE}/blog/${slug}` : `${SITE}/${langCode}/blog/${slug}`;
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a }
+    }))
+  };
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description: metaDesc,
+    image: `${SITE}/${imageUrl}`,
+    datePublished: date,
+    dateModified: date,
+    author: { '@type': 'Person', name: 'Maya', url: SITE },
+    publisher: { '@type': 'Organization', name: 'Tools Maya', url: SITE }
+  };
+
+  const toolsHtml = tools
+    .map(
+      (t) => `<li><a href="${SITE}/?tool=${esc(t.slug)}" style="color:#2563eb;font-weight:600;">${esc(t.name)}</a> — ${esc(t.reason)}</li>`
+    )
+    .join('\n');
+
+  const sectionsHtml = sections
+    .map(
+      (s) => `
+      <section style="margin-top:28px;">
+        <h2 style="font-size:1.45rem;margin-bottom:10px;">${esc(s.heading)}</h2>
+        ${s.paragraphs.map((p) => `<p style="line-height:1.75;margin-bottom:14px;">${p}</p>`).join('\n')}
+      </section>`
+    )
+    .join('\n');
+
+  const faqsHtml = faqs
+    .map(
+      (f) => `
+      <div style="border-bottom:1px solid #e5e7eb;padding:14px 0;">
+        <h3 style="font-size:1.08rem;margin-bottom:6px;">${esc(f.q)}</h3>
+        <p style="line-height:1.65;color:#374151;margin:0;">${esc(f.a)}</p>
+      </div>`
+    )
+    .join('\n');
+
+  return `<!DOCTYPE html>
+<html lang="${esc(langCode)}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(title)} | Tools Maya</title>
+  <meta name="description" content="${esc(metaDesc)}" />
+  <link rel="canonical" href="${esc(canonical)}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(metaDesc)}" />
+  <meta property="og:url" content="${esc(canonical)}" />
+  <meta property="og:image" content="${SITE}/${esc(imageUrl)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">${JSON.stringify(articleSchema)}</script>
+  <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
+</head>
+<body style="font-family:system-ui,-apple-system,sans-serif;max-width:820px;margin:0 auto;padding:24px 18px;color:#111827;">
+  <nav style="margin-bottom:20px;font-size:0.95rem;">
+    <a href="/" style="color:#2563eb;text-decoration:none;font-weight:600;">Tools Maya</a> &rsaquo;
+    <a href="/blog/" style="color:#2563eb;text-decoration:none;">Blog</a> &rsaquo;
+    <span>${esc(category)}</span>
+  </nav>
+  <article>
+    <header>
+      <span style="display:inline-block;background:#eff6ff;color:#1d4ed8;padding:4px 10px;border-radius:999px;font-size:0.82rem;font-weight:600;">${esc(category)}</span>
+      <h1 style="font-size:2rem;line-height:1.25;margin:12px 0;">${esc(title)}</h1>
+      <p style="color:#6b7280;font-size:0.9rem;">By Maya &bull; Published ${esc(date)}</p>
+      <img src="/${esc(imageUrl)}" alt="${esc(title)}" width="1200" height="630" style="width:100%;height:auto;border-radius:12px;margin:18px 0;" />
+    </header>
+    <p style="font-size:1.1rem;line-height:1.75;color:#1f2937;">${intro}</p>
+    <aside style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px 20px;margin:24px 0;">
+      <strong style="display:block;margin-bottom:8px;">Free Tools Mentioned in This Guide:</strong>
+      <ul style="margin:0;padding-left:20px;line-height:1.7;">
+        ${toolsHtml}
+      </ul>
+    </aside>
+    ${sectionsHtml}
+    <section style="margin-top:34px;">
+      <h2 style="font-size:1.45rem;margin-bottom:12px;">Frequently Asked Questions</h2>
+      ${faqsHtml}
+    </section>
+  </article>
+</body>
+</html>`;
+}
+
+function generateOgImage(slug, title, category) {
+  const outPath = `assets/og/blog-${slug}.png`;
+  fs.mkdirSync('assets/og', { recursive: true });
+  const pyScript = `
+from PIL import Image, ImageDraw, ImageFont
+import textwrap, sys
+
+img = Image.new("RGB", (1200, 630), (15, 23, 42))
+draw = ImageDraw.Draw(img)
+draw.rectangle([0, 0, 1200, 12], fill=(37, 99, 235))
+draw.rounded_rectangle([60, 60, 1140, 570], radius=24, fill=(30, 41, 59), outline=(59, 130, 246), width=2)
+
+try:
+    font_cat = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 26)
+    font_title = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 48)
+    font_foot = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 24)
+except Exception:
+    font_cat = ImageFont.load_default()
+    font_title = ImageFont.load_default()
+    font_foot = ImageFont.load_default()
+
+draw.text((100, 105), sys.argv[1].upper(), fill=(96, 165, 250), font=font_cat)
+wrapped = textwrap.wrap(sys.argv[2], width=34)[:4]
+y = 175
+for line in wrapped:
+    draw.text((100, y), line, fill=(248, 250, 252), font=font_title)
+    y += 64
+
+draw.text((100, 500), "toolsmaya.com  •  Free, Private & Browser-Based", fill=(148, 163, 184), font=font_foot)
+img.save(sys.argv[3], "PNG")
+`;
+  const tmpPy = path.join(process.env.TMPDIR || '/tmp', `og_${Date.now()}.py`);
+  fs.writeFileSync(tmpPy, pyScript);
+  execSync(`python3 "${tmpPy}" ${JSON.stringify(category)} ${JSON.stringify(title)} ${JSON.stringify(outPath)}`);
+  fs.unlinkSync(tmpPy);
+  return outPath;
+}
+
+async function main() {
+  const catalog = JSON.parse(fs.readFileSync('tools_catalog.json', 'utf8'));
+  const liveTools = catalog.tools.filter((t) => t.status === 'live');
+  const state = fs.existsSync(STATE_FILE)
+    ? JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'))
+    : { publishedSlugs: [] };
+
+  const signals = await gatherTrendSignals();
+  const toolSummary = liveTools.map((t) => `${t.slug} (${t.category}): ${t.name}`).join('\n');
+
+  const prompt = `You are Maya, the human founder of Tools Maya (toolsmaya.com), a 100% free, privacy-first browser tools website.
+Target audience: Global/World first, then US.
+Here are today's rising/upcoming trend signals:
+${signals.join('\n')}
+
+Here are our live tools:
+${toolSummary}
+
+Already published trending blog slugs (DO NOT repeat): ${state.publishedSlugs.join(', ')}
+
+TASK:
+1. Pick ONE topic that is either:
+   - An EVERGREEN high-demand topic (prioritize evergreen if it's a top match so the blog stays useful long-term), OR
+   - An upcoming/rising trend (3-5 days ahead of peak) that directly matches our tools.
+2. Pick EXACTLY 3 matching tools from the live tools list above.
+3. Write a 100% human-sounding, practical, conversational article as Maya (NO AI clichés like "In today's fast-paced world", "delve into", "unlock the power", "game-changer").
+4. Naturally link all 3 tools inside the article paragraphs using HTML <a href="https://toolsmaya.com/?tool=SLUG">Tool Name</a>.
+5. Include 5-7 helpful FAQs.
+
+Return strict JSON:
+{
+  "slug": "url-friendly-slug",
+  "title": "50-60 char catchy human title",
+  "metaDesc": "140-160 char meta description",
+  "category": "Matching Category",
+  "intro": "2-3 sentence human intro",
+  "tools": [
+    { "slug": "tool-slug-1", "name": "Tool Name 1", "reason": "1-sentence why it helps" },
+    { "slug": "tool-slug-2", "name": "Tool Name 2", "reason": "1-sentence why it helps" },
+    { "slug": "tool-slug-3", "name": "Tool Name 3", "reason": "1-sentence why it helps" }
+  ],
+  "sections": [
+    { "heading": "Section Heading", "paragraphs": ["Paragraph 1...", "Paragraph 2..."] }
+  ],
+  "faqs": [
+    { "q": "Question?", "a": "Clear human answer." }
+  ]
+}`;
+
+  const raw = await callGemini(prompt, 'application/json');
+  const article = JSON.parse(raw);
+  const today = new Date().toISOString().split('T')[0];
+  const imageUrl = generateOgImage(article.slug, article.title, article.category);
+
+  // 1. Write English blog
+  fs.mkdirSync('blog', { recursive: true });
+  const enHtml = renderBlogHtml({ ...article, date: today, imageUrl, langCode: 'en' });
+  fs.writeFileSync(`blog/${article.slug}.html`, enHtml);
+
+  // 2. Translate & write all 24 other languages (total 25 languages)
+  for (const lang of LANGUAGES) {
+    const transPrompt = `Translate the following blog article JSON into ${lang.name} (${lang.code}). Keep HTML <a href="..."> tags and tool URLs intact. Return valid JSON with the exact same keys (title, metaDesc, category, intro, tools, sections, faqs).
+${JSON.stringify({
+  title: article.title,
+  metaDesc: article.metaDesc,
+  category: article.category,
+  intro: article.intro,
+  tools: article.tools,
+  sections: article.sections,
+  faqs: article.faqs
+})}`;
+    try {
+      const tRaw = await callGemini(transPrompt, 'application/json');
+      const tData = JSON.parse(tRaw);
+      const langDir = path.join(lang.code, 'blog');
+      fs.mkdirSync(langDir, { recursive: true });
+      const langHtml = renderBlogHtml({ ...tData, slug: article.slug, date: today, imageUrl, langCode: lang.code });
+      fs.writeFileSync(path.join(langDir, `${article.slug}.html`), langHtml);
+    } catch (err) {
+      console.warn(`Translation failed for ${lang.code}: ${err.message}`);
+    }
+  }
+
+  // 3. Update state
+  state.publishedSlugs.push(article.slug);
+  state.lastRun = today;
+  fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2));
+
+  console.log(`Published trending blog: ${article.slug} across 25 languages.`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

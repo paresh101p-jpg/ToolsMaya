@@ -1,0 +1,57 @@
+name: Daily Trending Blog (6:03 AM US EST)
+
+on:
+  schedule:
+    # 6:03 AM US Eastern (EST = UTC-5 -> 11:03 UTC)
+    - cron: '3 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  trending-blog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: npm ci
+
+      - name: Generate Daily Trending Blog (25 Languages + OG Image)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/daily_trending_blog.mjs
+
+      - name: Commit & Push New Blog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add blog/ assets/og/ es/ pt/ hi/ fr/ de/ ar/ ja/ zh/ id/ ko/ ru/ tr/ vi/ it/ pl/ nl/ sv/ da/ no/ fi/ he/ cs/ el/ th/ scripts/trending-blogs-state.json
+          git diff --cached --quiet || git commit -m "Auto-publish daily trending blog (25 languages)"
+          git pull --rebase --autostash origin master
+          git push
+
+      - name: Deploy to Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_KRISHNA_VIBEZ }}
+          channelId: live
+          projectId: toolsmaya-web-46cb8
+
+      - name: Instant Indexing (IndexNow & Google Indexing API)
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          node scripts/ping_indexnow.mjs
+          node scripts/submit_google_indexing.mjs
