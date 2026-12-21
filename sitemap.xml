@@ -7701,6 +7701,20 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/raised-bed-soil-plant-spacing-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/stories/raised-bed-soil-plant-spacing-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -7846,6 +7860,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-pediatric-dosage-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/raised-bed-soil-plant-spacing-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/reading-glasses-strength-calculator</loc>
@@ -14260,6 +14281,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/es/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/es/about.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -17018,6 +17044,11 @@
     <loc>https://toolsmaya.com/pt/tools/birth-year-generation-calculator.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/about.html</loc>
@@ -19780,6 +19811,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/hi/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/hi/about.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -22538,6 +22574,11 @@
     <loc>https://toolsmaya.com/fr/tools/birth-year-generation-calculator.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/about.html</loc>
@@ -25300,6 +25341,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/de/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/de/about.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -28058,6 +28104,11 @@
     <loc>https://toolsmaya.com/ar/tools/birth-year-generation-calculator.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/about.html</loc>
@@ -30820,6 +30871,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ja/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ja/about.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -33578,6 +33634,11 @@
     <loc>https://toolsmaya.com/zh/tools/birth-year-generation-calculator.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/about.html</loc>
@@ -36340,6 +36401,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/id/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/id/about.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -39098,6 +39164,11 @@
     <loc>https://toolsmaya.com/ko/tools/birth-year-generation-calculator.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/about.html</loc>
@@ -41860,6 +41931,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ru/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ru/about.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -44618,6 +44694,11 @@
     <loc>https://toolsmaya.com/tr/tools/birth-year-generation-calculator.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/about.html</loc>
@@ -47380,6 +47461,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/vi/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/vi/about.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -50138,6 +50224,11 @@
     <loc>https://toolsmaya.com/it/tools/birth-year-generation-calculator.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/about.html</loc>
@@ -52900,6 +52991,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/pl/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/pl/about.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -55658,6 +55754,11 @@
     <loc>https://toolsmaya.com/nl/tools/birth-year-generation-calculator.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/about.html</loc>
@@ -58420,6 +58521,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/sv/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/sv/about.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -61178,6 +61284,11 @@
     <loc>https://toolsmaya.com/da/tools/birth-year-generation-calculator.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/about.html</loc>
@@ -63940,6 +64051,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/no/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/no/about.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -66698,6 +66814,11 @@
     <loc>https://toolsmaya.com/fi/tools/birth-year-generation-calculator.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/about.html</loc>
@@ -69460,6 +69581,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/he/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/he/about.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -72218,6 +72344,11 @@
     <loc>https://toolsmaya.com/cs/tools/birth-year-generation-calculator.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/about.html</loc>
@@ -74980,6 +75111,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/el/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/el/about.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -77738,6 +77874,11 @@
     <loc>https://toolsmaya.com/th/tools/birth-year-generation-calculator.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-birth-year-generation-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/raised-bed-soil-plant-spacing-calculator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raised-bed-soil-plant-spacing-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/about.html</loc>

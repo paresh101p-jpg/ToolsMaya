@@ -13458,6 +13458,35 @@ export const TOOL_CONTENT = {
         a: 'No. Everything runs in your browser and nothing is sent to a server.'
       }
     ]
+  },
+  'raised-bed-soil-plant-spacing-calculator': {
+    tagline: 'Calculate exact raised bed soil volume, bag counts, global cost, and plant spacing in seconds.',
+    intro: [
+      'Nothing stalls a weekend garden project faster than hauling ten bags of soil home only to realize your raised bed is still half empty. This calculator takes your bed length, width, and depth in either feet or meters and gives you exact cubic feet, cubic yards, liters, and bag counts before you ever visit the nursery.',
+      'Beyond soil math, you can pick a crop like tomatoes, lettuce, carrots, or basil to see how many plants fit in your bed using a square or triangular offset grid. It also flags good companion plants and neighbors to avoid, so you get healthier yields without paying for a subscription garden planner.'
+    ],
+    features: [
+      'Instant volume in cubic feet, cubic yards, liters, and cubic meters across multiple beds',
+      'Built-in Mel\'s Mix (1/3 compost, 1/3 coco coir/peat, 1/3 vermiculite), Standard, Herb, and Mulch presets',
+      'Bag count estimator for 1, 1.5, 2 cu ft, and 50L bags with 12+ global currencies',
+      'Visual plant spacing grid supporting both Square and Triangular/Offset (+15%) layouts',
+      'Companion planting checker showing good neighbors and crops to keep apart',
+      '100% browser-based with one-click copy and TXT plan download'
+    ],
+    steps: [
+      'Choose Imperial (ft/in) or Metric (m/cm) and enter your raised bed length, width, depth, and number of beds.',
+      'Select your soil or mulch mix preset to see the exact ingredient breakdown.',
+      'Pick your preferred bag size and local currency to estimate total bags and cost.',
+      'Select a crop and grid pattern (Square or Triangular) to preview plant count and companion tips.',
+      'Copy the summary or download the TXT plan to take with you to the garden center.'
+    ],
+    faqs: [
+      { q: 'How many bags of soil do I need for a 4x8 raised bed?', a: 'A standard 4x8 ft raised bed that is 12 inches deep holds 32 cubic feet of soil. Using 2 cu ft bags, you will need 16 bags (or about 1.19 cubic yards if ordering bulk).' },
+      { q: 'What is Mel\'s Mix for raised beds?', a: 'Mel\'s Mix is a popular square-foot gardening blend made of equal parts (1/3 each) compost, peat moss or coco coir, and coarse vermiculite for drainage and moisture retention.' },
+      { q: 'Does triangular spacing really fit more plants?', a: 'Yes. Staggering rows in a triangular (hexagonal) offset pattern typically fits about 15% more plants in the same bed while keeping the same minimum distance between stems.' },
+      { q: 'Can I use this for mulch top-ups too?', a: 'Yes. Switch the mix preset to Mulch Top-Up Only and set your depth to 2 or 3 inches (5–8 cm) to calculate exact mulch bags needed.' },
+      { q: 'Is my garden plan saved or uploaded anywhere?', a: 'No. Everything runs locally in your browser. You can copy or download your plan as a TXT file anytime.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
