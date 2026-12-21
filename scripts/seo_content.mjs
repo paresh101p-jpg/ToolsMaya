@@ -8387,6 +8387,36 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'seo-traffic-revenue-forecast-calculator': {
+    tagline: 'See what a higher ranking could actually be worth.',
+    intro: "Ranking higher feels like a win on its own, but the question that matters in a business meeting is simpler: how much traffic and revenue would that change bring? Search volume alone cannot answer it. You need a realistic CTR for the current position, a target CTR for the position you can reach, and your own conversion rate and order value.\n\nThis forecast tool puts those pieces together. Add keywords with their monthly volume, current ranking, and target ranking. It applies an average CTR curve, calculates the extra clicks per month, and converts them into an estimated revenue gain. A relative opportunity score shows which keyword deserves attention first, and the summary adds everything up across your list. It is a planning model, not a ranking promise, and it runs privately in your browser.",
+    features: [
+      "Estimates CTR from current and target search positions",
+      "Calculates extra monthly clicks from volume and CTR change",
+      "Converts clicks into revenue with conversion rate and order value",
+      "Tracks multiple keywords in one comparison table",
+      "Scores each keyword against your best revenue opportunity",
+      "Supports USD, INR, EUR, GBP, or no currency symbol",
+      "Free, private, and client-side with a copyable report"
+    ],
+    steps: [
+      "Choose the currency for the revenue figures.",
+      "Enter a keyword, its monthly search volume, current position, and target position.",
+      "Add your conversion rate and the value of an order or lead.",
+      "Click Add Keyword to include it in the forecast table.",
+      "Review extra clicks, revenue gain, and the opportunity score for each keyword.",
+      "Copy the report when you have finished comparing the list."
+    ],
+    faqs: [
+      ['Is this SEO forecast tool free?', 'Yes. It is free, with no sign-up, no ads, and no data upload.'],
+      ['What CTR curve does it use?', 'Broad industry averages: about 28% at position 1, 11% at position 3, and 2% at position 10, with lower estimates further down.'],
+      ['How is revenue gain calculated?', 'Extra clicks are multiplied by the conversion rate and the order or lead value.'],
+      ['What does the opportunity score mean?', 'It compares each keyword’s estimated revenue with the best keyword in your list, so 100% is your top opportunity.'],
+      ['Can I use it for leads instead of sales?', 'Yes. Enter your lead conversion rate and average lead value instead of an order value.'],
+      ['Will these rankings actually happen?', 'No guarantee. This is a planning estimate based on your assumptions. Validate with Search Console and your analytics.'],
+      ['Is my keyword data uploaded?', 'No. Everything runs in your browser and nothing is sent to a server.']
+    ]
+  },
   'tam-sam-som-market-size-calculator': {
     tagline: 'Size your market the way investors expect to see it.',
     intro: "A pitch deck without a market-size slide leaves one obvious question unanswered: how big is this opportunity? TAM, SAM, and SOM answer it in three layers. TAM is every customer who could ever buy, SAM is the part you can realistically serve, and SOM is the slice you expect to win first. Getting those numbers onto a page takes more than guesswork, but it should not require a spreadsheet full of formulas.\n\nThis calculator builds the model for you. Enter your potential customer count, the serviceable and obtainable shares, and your annual price. It sizes each layer, projects growth by CAGR, and then compares the result against a bottom-up estimate based on real customer targets and average revenue. You will see how far apart the two methods are, which is exactly the kind of detail that makes a market slide credible. Everything runs privately in your browser.",

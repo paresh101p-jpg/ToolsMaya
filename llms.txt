@@ -543,6 +543,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Resume Bullet Point Builder & Impact Scorer](https://toolsmaya.com/?tool=resume-bullet-point-builder): Build achievement bullet points with action verbs, metrics and outcomes, score resume impact, get rewrite hints, and copy all. Free.
 - [Job Application Tracker & Interview Timeline](https://toolsmaya.com/?tool=job-application-tracker): Track job applications with status stages, follow-up dates, days since applied, interview countdown, and pipeline summary. Free tool.
 - [TAM SAM SOM Market Size Calculator](https://toolsmaya.com/?tool=tam-sam-som-market-size-calculator): Calculate TAM, SAM and SOM market size with top-down shares, bottom-up customers, CAGR projections, and a copyable summary. Free.
+- [SEO Traffic & Revenue Forecast Calculator](https://toolsmaya.com/?tool=seo-traffic-revenue-forecast-calculator): Forecast SEO traffic and revenue from keyword position changes using CTR curves, conversion rates, and order value. Free tool.
 
 ## Guides
 
@@ -563,6 +564,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Number to Words & Currency Amount Converter Guide | Tools](https://toolsmaya.com/blog/number-to-words-currency-converter): Guide: Convert numbers to English words with Indian lakh/crore or international grouping, currency words, cheque format, and a words-to-number decoder. Free.
 - [Recipe Ingredient Substitution Calculator Guide | Tools Maya](https://toolsmaya.com/blog/recipe-ingredient-substitution-calculator): Guide: Find practical cooking and baking swaps for eggs, butter, milk, flour, sugar, cream, broth, yogurt, and more with exact amounts, unit conversion.
 - [Resume Bullet Point Builder & Impact Scorer Guide | Tools](https://toolsmaya.com/blog/resume-bullet-point-builder): Guide: Build achievement bullet points with action verbs, metrics and outcomes, score resume impact, get rewrite hints, and copy all. Free. Free, private.
+- [SEO Traffic & Revenue Forecast Calculator Guide | Tools Maya](https://toolsmaya.com/blog/seo-traffic-revenue-forecast-calculator): Guide: Forecast SEO traffic and revenue from keyword position changes using CTR curves, conversion rates, and order value. Free tool. Free, private.
 - [Step Count to Calories & Distance Calculator Guide | Tools](https://toolsmaya.com/blog/step-count-calories-distance-calculator): Guide: Convert steps into distance, active time, and calorie burn using your height, weight, pace, and stride. Supports metric and imperial units plus.
 - [TAM SAM SOM Market Size Calculator Guide | Tools Maya](https://toolsmaya.com/blog/tam-sam-som-market-size-calculator): Guide: Calculate TAM, SAM and SOM market size with top-down shares, bottom-up customers, CAGR projections, and a copyable summary. Free. Free, private.
 - [Yoga Sequence Builder: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/yoga-sequence-builder): Guide: Build a balanced yoga practice from your time, level, style, and focus. Get a warm-up to wind-down sequence with hold times, practice notes.
