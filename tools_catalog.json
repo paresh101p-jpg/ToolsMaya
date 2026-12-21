@@ -11048,6 +11048,30 @@
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
       "needsFix": false
+    },
+    {
+      "id": 519,
+      "slug": "canada-express-entry-crs-calculator",
+      "name": "Canada Express Entry CRS Score Calculator",
+      "category": "Visa & Immigration",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z\"/><path d=\"M9 12l2 2 4-4\"/></svg>",
+      "description": "Estimate your Canada Express Entry CRS score with the updated IRCC grid (November 3, 2026). Includes age, education, language CLB, the new Labour Market Integration factor, spouse points, skill transferability, and additional points. Free, 100% client-side.",
+      "features": [
+        "Full CRS estimate based on the IRCC grid updated November 3, 2026",
+        "New Labour Market Integration factor: Canadian work or high-wage job offer",
+        "Age, education, first/second official language CLB scoring",
+        "Spouse/common-law partner factors (max 40)",
+        "Skill transferability combinations capped at 100",
+        "Additional points: sibling, French, Canadian study, provincial nomination",
+        "Live 0-100% progress and practical improvement tips",
+        "Copy full score breakdown to clipboard"
+      ],
+      "searchVolume": 60000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }

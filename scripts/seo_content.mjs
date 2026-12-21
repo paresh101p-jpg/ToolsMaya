@@ -8387,6 +8387,37 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'canada-express-entry-crs-calculator': {
+    tagline: 'Know your Express Entry CRS score before you submit your profile.',
+    intro: "Express Entry can feel like a black box. You enter your details, wait for a draw, and hope the number is high enough. The good news is that the CRS score is a formula, not a mystery. Once you see which boxes earn points, you can make calm, practical decisions about language tests, education assessments, and provincial streams.\n\nThis calculator follows the IRCC CRS grid updated November 3, 2026, including the new Labour Market Integration factor. You enter your age, education, language CLB levels, work experience, spouse details, and extra points such as French skills or a provincial nomination. The tool shows a clear section-by-section breakdown and suggests the highest-value improvements for your profile. Your answers stay in your browser — nothing is uploaded.",
+    features: [
+      "Based on the official IRCC CRS grid updated November 3, 2026",
+      "Calculates the new Labour Market Integration factor from Canadian work or a high-wage job offer",
+      "Scores age, education, first and second official language CLB levels",
+      "Adds spouse/common-law partner points when applicable (max 40)",
+      "Computes skill transferability combinations with the 100-point cap",
+      "Includes sibling, French, Canadian study, and 600-point provincial nomination bonuses",
+      "Shows a live 0% to 100% progress indicator and personal improvement tips",
+      "Copies the full breakdown so you can compare scenarios offline"
+    ],
+    steps: [
+      "Start with your age, highest education, and whether a spouse or common-law partner will be scored with your profile.",
+      "Enter your CLB level for reading, writing, speaking, and listening in your first official language, plus a second language if you have one.",
+      "Under Labour Market Integration, choose either Canadian work experience or a high-wage job offer, then enter the years and wage tier.",
+      "If applicable, add your spouse's education, language, and Canadian work details.",
+      "Add foreign work experience, a trade certificate, and any additional points such as French, Canadian study, a sibling in Canada, or a nomination.",
+      "Click \"Calculate CRS Score\" to see your estimated total, section breakdown, and next steps."
+    ],
+    faqs: [
+      ['Is this CRS calculator free?', 'Yes. It is free, with no sign-up, no ads, and no data upload.'],
+      ['Is it based on current Express Entry rules?', 'Yes. It follows the IRCC CRS criteria grid dated November 3, 2026, which introduced the Labour Market Integration factor and changed job-offer scoring. IRCC can update rules again, so always cross-check your final profile.'],
+      ['What is the Labour Market Integration factor?', 'It is the updated section that awards points for either qualifying Canadian work experience (work length plus high-wage occupation points) or a high-wage job offer — not both together.'],
+      ['Does a provincial nomination really add 600 points?', 'Yes. A valid provincial or territorial nomination adds 600 points under Additional Points, which usually guarantees an invitation in a general draw.'],
+      ['My spouse is a Canadian citizen. Should I select "with spouse"?', 'No. IRCC says you are scored as if you have no spouse or partner if they are not coming with you to Canada, or if they are already a Canadian citizen or permanent resident.'],
+      ['Is my score a guarantee of an invitation?', 'No. Invitation cut-offs change at every draw and vary by program or category. This tool estimates your CRS score so you can plan improvements; IRCC makes the final decision.'],
+      ['Does it work on mobile?', 'Yes. The calculator is responsive, easy to use on a phone, and runs entirely in your browser.']
+    ]
+  },
   'baggage-allowance-overweight-fee-calculator': {
     tagline: 'Know your baggage fees before the airport scale does.',
     intro: "That sinking feeling at the check-in counter usually starts with a number on a scale. One souvenir too many, a bag that is two centimeters over, or a second suitcase you forgot to budget for can turn a cheap flight into an expensive one. The annoying part is that most of this stress is avoidable if you check the numbers before you leave home.\n\nThis calculator helps you do that in a calm, practical way. Add your checked bags and carry-ons, enter their weight and dimensions, and set the allowance and fee rules from your ticket. The tool shows which bags are overweight or oversize, how much extra you are carrying, and an estimated fee in your currency. The presets are only common examples, so you can edit every limit to match your airline and route.",
