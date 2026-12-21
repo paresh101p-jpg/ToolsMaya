@@ -172,6 +172,7 @@ export function mount(container) {
     }
   };
 
+  const setResult = (id, val) => { const el = gEl(id); if (el) el.textContent = val; };
   const clearResults = () => { ['resFertPerAcre','resFertTotal','resBags'].forEach(id=>setResult(id,'\\u2014')); gEl('resNote').textContent='Enter target N-P-K rates, area size, and fertilizer analysis to calculate application rate.'; };
 
   const showProgress = (pct) => { progCard.style.display=''; progFill.style.width=pct+'%'; progPct.textContent=pct+'%'; };

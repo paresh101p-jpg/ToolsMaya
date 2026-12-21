@@ -1,0 +1,96 @@
+{
+  "runId": "2026-12-21T15-32-27-628Z",
+  "mode": "retry-failed",
+  "commitSha": "9e4382d5e",
+  "totalDiscovered": 557,
+  "eligibleTested": 128,
+  "unchangedSkipped": 429,
+  "pass": 96,
+  "fail": 32,
+  "blocked": 0,
+  "needsManualReview": 0,
+  "dryRun": false,
+  "noDeploy": false,
+  "failures": [
+    {
+      "slug": "screenshot-beautifier",
+      "error": "ctx.createLinearGradient is not a function"
+    },
+    {
+      "slug": "random-wheel-spinner",
+      "error": "ctx.setLineDash is not a function"
+    },
+    {
+      "slug": "gta-6-license-plate-maker",
+      "error": "Runtime error(s): XMLSerializer is not defined"
+    },
+    {
+      "slug": "favicon-generator",
+      "error": "ctx.quadraticCurveTo is not a function"
+    },
+    {
+      "slug": "svg-wave-generator",
+      "error": "Runtime error(s): Image is not defined"
+    },
+    {
+      "slug": "signature-maker",
+      "error": "ctx.setLineDash is not a function"
+    },
+    {
+      "slug": "code-screenshot-generator",
+      "error": "ctx.createLinearGradient is not a function"
+    },
+    {
+      "slug": "svg-to-png-converter",
+      "error": "Runtime error(s): Image is not defined"
+    },
+    {
+      "slug": "fortnite-name-generator",
+      "error": "result.scrollIntoView is not a function"
+    },
+    {
+      "slug": "social-media-safe-zone-previewer",
+      "error": "c.setLineDash is not a function"
+    },
+    {
+      "slug": "room-area-square-footage-calculator",
+      "error": "Node is not defined"
+    },
+    {
+      "slug": "blueprint-scale-converter-floor-plan",
+      "error": "Node is not defined"
+    },
+    {
+      "slug": "breathing-exercise-timer",
+      "error": "Runtime error(s): requestAnimationFrame is not defined"
+    },
+    {
+      "slug": "ovulation-calculator-fertile-window",
+      "error": "Runtime error(s): history is not defined"
+    },
+    {
+      "slug": "football-formation-lineup-builder",
+      "error": "ctx.createLinearGradient is not a function"
+    },
+    {
+      "slug": "spin-the-wheel-random-picker",
+      "error": "Runtime error(s): requestAnimationFrame is not defined"
+    },
+    {
+      "slug": "meme-generator",
+      "error": "Runtime error(s): requestAnimationFrame is not defined; ctx.createLinearGradient is not a function; ctx.createLinearGradient is not a function; ctx.createLinearGradient is not a function; ctx.createLinearGradient is not a function; ctx.createLinearGradient is not a function"
+    },
+    {
+      "slug": "christmas-card-photo-maker",
+      "error": "ctx.createLinearGradient is not a function"
+    },
+    {
+      "slug": "happy-new-year-card-wishes-maker",
+      "error": "ctx.createLinearGradient is not a function"
+    },
+    {
+      "slug": "startup-equity-dilution-calculator",
+      "error": "requestAnimationFrame is not defined"
+    }
+  ]
+}

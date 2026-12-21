@@ -1,0 +1,64 @@
+{
+  "runId": "2026-12-21T15-33-33-677Z",
+  "mode": "retry-failed",
+  "commitSha": "9e4382d5e",
+  "totalDiscovered": 557,
+  "eligibleTested": 32,
+  "unchangedSkipped": 525,
+  "pass": 20,
+  "fail": 12,
+  "blocked": 0,
+  "needsManualReview": 0,
+  "dryRun": false,
+  "noDeploy": false,
+  "failures": [
+    {
+      "slug": "screenshot-beautifier",
+      "error": "ctx.arcTo is not a function"
+    },
+    {
+      "slug": "favicon-generator",
+      "error": "ctx.clip is not a function"
+    },
+    {
+      "slug": "code-screenshot-generator",
+      "error": "ctx.arcTo is not a function"
+    },
+    {
+      "slug": "football-formation-lineup-builder",
+      "error": "ctx.arcTo is not a function"
+    },
+    {
+      "slug": "instagram-hashtag-generator",
+      "error": "MutationObserver is not defined"
+    },
+    {
+      "slug": "podcast-rss-feed-generator",
+      "error": "Cannot set property type of #<HTMLTextAreaElement> which has only a getter"
+    },
+    {
+      "slug": "shipping-label-packing-slip-generator",
+      "error": "Cannot set property type of #<HTMLTextAreaElement> which has only a getter"
+    },
+    {
+      "slug": "online-metronome-tempo-trainer",
+      "error": "Runtime error(s): (window.AudioContext || window.webkitAudioContext) is not a constructor"
+    },
+    {
+      "slug": "fertilizer-npk-calculator",
+      "error": "Runtime error(s): setResult is not defined; setResult is not defined; setResult is not defined; setResult is not defined; setResult is not defined; setResult is not defined; setResult is not defined; setResult is not defined"
+    },
+    {
+      "slug": "_gemini-helper",
+      "error": "No mount() or default export function found"
+    },
+    {
+      "slug": "index",
+      "error": "No mount() or default export function found"
+    },
+    {
+      "slug": "label-crop-engine",
+      "error": "No mount() or default export function found"
+    }
+  ]
+}

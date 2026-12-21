@@ -1,0 +1,19 @@
+{
+  "projectName": "Toolsmaya",
+  "websiteUrl": "https://toolsmaya.com",
+  "githubRepo": "https://github.com/paresh101p-jpg/ToolsMaya",
+  "primaryBranch": "master",
+  "firebaseProjectId": "toolsmaya-web-46cb8",
+  "deployMode": "github-actions",
+  "stateFile": ".qa/tool-test-state.json",
+  "reportsDir": ".qa/reports",
+  "catalogFile": "tools_catalog.json",
+  "toolsDir": "tools",
+  "sharedDependencies": [
+    "app.js",
+    "ai-provider.js",
+    "styles.css",
+    "package.json",
+    "tools_catalog.json"
+  ]
+}

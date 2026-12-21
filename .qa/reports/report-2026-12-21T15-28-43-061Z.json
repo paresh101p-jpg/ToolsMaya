@@ -1,0 +1,96 @@
+{
+  "runId": "2026-12-21T15-28-43-061Z",
+  "mode": "incremental",
+  "commitSha": "9e4382d5e",
+  "totalDiscovered": 557,
+  "eligibleTested": 557,
+  "unchangedSkipped": 0,
+  "pass": 385,
+  "fail": 172,
+  "blocked": 0,
+  "needsManualReview": 0,
+  "dryRun": false,
+  "noDeploy": false,
+  "failures": [
+    {
+      "slug": "us-freelance-invoice-generator",
+      "error": "Cannot read properties of undefined (reading 'getItem')"
+    },
+    {
+      "slug": "roth-ira-401k-visualizer",
+      "error": "Runtime error(s): Cannot read properties of undefined (reading 'writeText')"
+    },
+    {
+      "slug": "hourly-to-salary-overtime",
+      "error": "Runtime error(s): Cannot read properties of undefined (reading 'writeText')"
+    },
+    {
+      "slug": "us-sales-tax-calculator",
+      "error": "Runtime error(s): Cannot read properties of undefined (reading 'writeText')"
+    },
+    {
+      "slug": "mortgage-calculator",
+      "error": "Cannot read properties of undefined (reading 'getItem')"
+    },
+    {
+      "slug": "credit-card-payoff-calculator",
+      "error": "Runtime error(s): Cannot read properties of undefined (reading 'writeText')"
+    },
+    {
+      "slug": "age-calculator",
+      "error": "Runtime error(s): Cannot read properties of undefined (reading 'writeText')"
+    },
+    {
+      "slug": "tip-calculator",
+      "error": "Runtime error(s): Cannot read properties of undefined (reading 'writeText')"
+    },
+    {
+      "slug": "us-federal-income-tax-calculator",
+      "error": "Runtime error(s): Cannot read properties of undefined (reading 'writeText')"
+    },
+    {
+      "slug": "emi-calculator",
+      "error": "Runtime error(s): Cannot read properties of undefined (reading 'writeText'); location is not defined"
+    },
+    {
+      "slug": "jwt-decoder",
+      "error": "Runtime error(s): Cannot read properties of undefined (reading 'writeText')"
+    },
+    {
+      "slug": "json-formatter",
+      "error": "Runtime error(s): Cannot read properties of undefined (reading 'writeText')"
+    },
+    {
+      "slug": "unixtimestamp",
+      "error": "Runtime error(s): Cannot read properties of undefined (reading 'writeText'); Cannot read properties of undefined (reading 'writeText'); Cannot read properties of undefined (reading 'writeText'); Cannot read properties of undefined (reading 'writeText'); Cannot read properties of undefined (reading 'writeText'); Cannot read properties of undefined (reading 'writeText'); Cannot read properties of undefined (reading 'writeText'); Cannot read properties of undefined (reading 'writeText'); Cannot read properties of undefined (reading 'writeText'); Cannot read properties of undefined (reading 'writeText')"
+    },
+    {
+      "slug": "case-converter",
+      "error": "Runtime error(s): Cannot read properties of undefined (reading 'writeText')"
+    },
+    {
+      "slug": "color-contrast",
+      "error": "location is not defined"
+    },
+    {
+      "slug": "meta-tags",
+      "error": "Runtime error(s): Cannot read properties of undefined (reading 'writeText'); Cannot read properties of undefined (reading 'writeText')"
+    },
+    {
+      "slug": "robots-txt",
+      "error": "Runtime error(s): Cannot read properties of undefined (reading 'writeText')"
+    },
+    {
+      "slug": "emergency-fund-calculator",
+      "error": "Runtime error(s): Cannot read properties of undefined (reading 'writeText')"
+    },
+    {
+      "slug": "net-worth-calculator",
+      "error": "Runtime error(s): Cannot read properties of undefined (reading 'writeText')"
+    },
+    {
+      "slug": "savings-goal-calculator",
+      "error": "Runtime error(s): Cannot read properties of undefined (reading 'writeText')"
+    }
+  ]
+}
