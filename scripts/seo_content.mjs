@@ -8387,6 +8387,36 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'number-to-words-currency-converter': {
+    tagline: 'Write any amount exactly the way a cheque or contract needs it.',
+    intro: "Typing an amount in words sounds simple until you reach a number like 12,34,56,789.45. Is that twelve million or twelve crore? Should it say and 45/100 Only? This converter handles the tricky parts for you, producing clean English words for cheques, invoices, contracts, and forms in seconds.\n\nChoose Indian lakh and crore grouping or the international thousand, million, and billion system. Add currency words for rupees, dollars, euros, pounds, dirhams, and more, switch on cheque format for the /100 fraction, and pick your letter case. You can also reverse the process and convert written words back into a number. Every conversion happens privately in your browser.",
+    features: [
+      "Converts numbers up to 15 digits into accurate English words",
+      "Indian lakh/crore and international million/billion grouping modes",
+      "Cheque and legal format with /100 fraction and Only wording",
+      "Currency words for INR, USD, EUR, GBP, AED, SAR, AUD, and CAD",
+      "Reverse mode converts written words back into numbers",
+      "Title Case, UPPERCASE, and lowercase output with one-click copy",
+      "100% private and client-side with no sign-up"
+    ],
+    steps: [
+      "Choose Number to Words or Words to Number from the Direction dropdown.",
+      "Enter the number or the written amount you want to convert.",
+      "Select Indian or international numbering and the currency you need.",
+      "Turn on cheque format if the document requires the /100 fraction and Only wording.",
+      "Click \"Convert Now\" and choose your preferred letter case.",
+      "Copy the result into your cheque, invoice, or document."
+    ],
+    faqs: [
+      ['Is this number-to-words tool free?', 'Yes. It is free, with no sign-up, no ads, and no data upload.'],
+      ['What is the difference between Indian and international grouping?', 'Indian grouping uses lakh and crore, for example 12,34,567. International grouping uses million and billion, for example 1,234,567.'],
+      ['Does it add currency words?', 'Yes. Choose a currency and the result includes words such as Rupees and Paise, or US Dollars and Cents.'],
+      ['Can I use it for cheques?', 'Yes. Cheque format adds the /100 fraction and the word Only, which banks commonly expect.'],
+      ['Can it convert words back to numbers?', 'Yes. Switch Direction to Words to Number. It understands Indian and international scale words and ignores rupees, only, and similar wording.'],
+      ['How large a number can I convert?', 'Up to 15 integer digits, which covers most personal and business amounts.'],
+      ['Is my data uploaded?', 'No. Everything runs in your browser and nothing is sent to a server.']
+    ]
+  },
   'gacha-pity-wish-calculator': {
     tagline: 'Turn your gem stash into a realistic banner plan.',
     intro: "Gacha banners are built on pity systems, but reading the rates and working out what your saved gems actually mean is tedious. This calculator turns your current pity and wish budget into a clear plan: how many wishes you can make, how many five-stars to expect, how many of them are likely to be featured, and how close you are to a hard-pity guarantee.\n\nPick a preset for Genshin Impact, Honkai Star Rail, Wuthering Waves, or Zenless Zone Zero, or edit the rules yourself. Enter your five-star and four-star pity, whether the featured character is guaranteed, and your gems and tickets. The tool models soft pity, hard pity, and the 50-50 rule, then shows expected results with a budget projection table. It is an unofficial fan tool, not affiliated with any publisher, and everything runs privately in your browser.",

@@ -11234,6 +11234,29 @@
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
       "needsFix": false
+    },
+    {
+      "id": 527,
+      "slug": "number-to-words-currency-converter",
+      "name": "Number to Words & Currency Amount Converter",
+      "category": "General Utilities",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h16M4 12h10M4 17h16\"/><path d=\"M17 10l3 2-3 2\"/></svg>",
+      "description": "Convert numbers to English words with Indian lakh/crore or international grouping, currency words, cheque format, and a words-to-number decoder. Free.",
+      "features": [
+        "Converts numbers up to 15 digits into correct English words",
+        "Indian lakh/crore and international million/billion grouping modes",
+        "Cheque and legal format with /100 fraction and Only wording",
+        "Currency words for INR, USD, EUR, GBP, AED, SAR, AUD, and CAD",
+        "Reverse mode converts written words back into numbers",
+        "Title Case, UPPERCASE, and lowercase output with copy button",
+        "100% client-side with no sign-up and no data upload"
+      ],
+      "searchVolume": 200000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }
