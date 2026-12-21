@@ -13413,6 +13413,51 @@ export const TOOL_CONTENT = {
         a: 'Yes. The layout is responsive and works well on small screens.'
       }
     ]
+  },
+  'birth-year-generation-calculator': {
+    tagline: 'Janam saal se peedhi pehchaanein — Greatest se Beta tak.',
+    intro: "People are curious about which generation they belong to, and the answer starts with a single number: the year they were born. From the Greatest Generation and Silent Generation to Baby Boomers, Gen X, Millennials, Gen Z, Generation Alpha, and the upcoming Generation Beta, each cohort carries its own era, technology, and cultural markers.\n\nThis calculator turns a birth year into a clear generation answer. Enter any year from 1900 to 2039 and it tells you the generation, the year range it covers, whether it is past, present, or future, and your age in 2026. A full table lists every generation side by side so you can compare them at a glance. It is useful for students, content creators, marketers, and anyone wanting generational context — all without uploading anything.",
+    features: [
+      "Finds your generation from any birth year between 1900 and 2039",
+      "Shows your age in 2026 and whether your generation is past, present, or future",
+      "Lists all eight generations with their year ranges in one table",
+      "Highlights your own generation in the results table",
+      "Copies a plain-text report with your generation and all ranges",
+      "Free, private, and client-side with no sign-up"
+    ],
+    steps: [
+      "Enter your birth year (YYYY) in the input box.",
+      "Click Peedhi Jaanein to see your generation.",
+      "Read your generation name, year range, era status, and age.",
+      "Scan the full table to see every generation from Greatest to Beta.",
+      "Copy the report if you want to save or share the result."
+    ],
+    faqs: [
+      {
+        q: 'Is this generation calculator free?',
+        a: 'Yes. It is free, with no sign-up, no ads, and no data upload.'
+      },
+      {
+        q: 'Which generations does it cover?',
+        a: 'Greatest Generation, Silent Generation, Baby Boomers, Generation X, Millennials, Generation Z, Generation Alpha, and Generation Beta.'
+      },
+      {
+        q: 'How is my generation found?',
+        a: 'It matches your birth year against the standard year range for each generation.'
+      },
+      {
+        q: 'Are these year ranges official?',
+        a: 'No single official definition exists; ranges are widely accepted estimates and may differ by source.'
+      },
+      {
+        q: 'Can I enter a future year?',
+        a: 'Yes. Years up to 2039 work, and future births fall under Generation Beta.'
+      },
+      {
+        q: 'Is my birth year uploaded?',
+        a: 'No. Everything runs in your browser and nothing is sent to a server.'
+      }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
