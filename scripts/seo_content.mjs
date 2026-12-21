@@ -8387,6 +8387,36 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'recipe-ingredient-substitution-calculator': {
+    tagline: 'Find the right swap and the exact amount before you start cooking.',
+    intro: "Almost every home cook has hit the same problem: the recipe is ready, and one ingredient is missing. Instead of abandoning dinner or making a stale online guess, this calculator gives you a clear substitute and the exact amount to use. It covers everyday ingredients such as eggs, butter, milk, flour, sugar, cream, buttermilk, oil, stock, and yogurt.\n\nChoose what you need to replace, enter the amount and unit from your recipe, and the tool shows several practical options with their ratios, best uses, and adjustment notes. It converts cups, spoons, millilitres, grams, ounces, and pieces, and it scales everything for a larger batch. Baking notes warn you when a swap changes liquid, sweetness, browning, or texture. Every calculation stays in your browser.",
+    features: [
+      "Ten common ingredients with several tested-style substitute options each",
+      "Converts cups, tablespoons, teaspoons, millilitres, grams, ounces, and pieces",
+      "Batch multiplier updates every swap for 1x, 2x, 3x, or 4x recipes",
+      "Shows the exact substitute amount, flag, best use, and practical adjustment note",
+      "Baking-aware guidance for liquid, sweetness, browning, and texture changes",
+      "Live 0% to 100% progress and a copyable swap summary",
+      "100% private and client-side with no sign-up"
+    ],
+    steps: [
+      "Select the ingredient you need to replace from the dropdown.",
+      "Enter the amount your recipe calls for and choose the matching unit.",
+      "Set the batch multiplier if you are cooking more than one recipe.",
+      "Click \"Find Substitutes\" to see the calculated amounts.",
+      "Compare the flags and notes, then pick the swap that fits your recipe and diet.",
+      "Copy the summary if you want to keep it with your shopping list."
+    ],
+    faqs: [
+      ['Is this substitution calculator free?', 'Yes. It is free, with no ads, no sign-up, and no data upload.'],
+      ['Which ingredients can I substitute?', 'Eggs, butter, milk, cream, all-purpose flour, sugar, buttermilk, oil, stock or broth, and plain yogurt, with several options for each.'],
+      ['Can I enter grams instead of cups?', 'Yes. The tool converts grams and ounces using common kitchen densities, and it also supports cups, spoons, millilitres, litres, and pieces where relevant.'],
+      ['Will swaps work exactly the same in baking?', 'Not always. Eggs, flour, fat, and sugar affect structure. The notes explain what to expect and what to adjust, but testing is still the best guide.'],
+      ['Does it handle food allergies?', 'It suggests culinary alternatives, but it is not medical or allergen-safety advice. Read every label and speak to a qualified professional when allergies are involved.'],
+      ['Can I scale the result for a bigger batch?', 'Yes. Choose 2x, 3x, or 4x and every substitute amount updates automatically.'],
+      ['Is my recipe data uploaded?', 'No. Everything runs in your browser and nothing is sent to a server.']
+    ]
+  },
   'air-fryer-oven-conversion-calculator': {
     tagline: 'Turn any oven recipe into air-fryer settings in seconds.',
     intro: "An air fryer is basically a small, fast convection oven, but you cannot simply copy the numbers from a conventional recipe. The smaller space moves heat around faster, so most oven recipes need a lower temperature and a shorter cook time. Getting that wrong is how you end up with dry chicken or burnt fries.\n\nThis calculator gives you a sensible starting point. Enter the oven temperature and time from your recipe, pick the food type, and adjust for how full your basket is. You will see the suggested air-fryer temperature, cook time, and a quick note on what changed. A safe internal-temperature table sits right beside the result so you can check food properly. Presets are practical examples, not brand-specific promises — always test and adjust for your own air fryer.",

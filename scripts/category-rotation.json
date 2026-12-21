@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 37,
-  "lastCategory": "Food & Cooking",
-  "totalRuns": 272,
-  "nextIndex": 38,
+  "lastIndex": 38,
+  "lastCategory": "Recipe & Nutrition",
+  "totalRuns": 273,
+  "nextIndex": 39,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
@@ -270,10 +270,10 @@
     },
     "Recipe & Nutrition": {
       "index": 38,
-      "toolsAdded": 3,
-      "lastPicked": "2026-12-19",
+      "toolsAdded": 4,
+      "lastPicked": "2026-12-21",
       "lastResult": "built",
-      "lastSlug": "meal-prep-macro-budget-planner"
+      "lastSlug": "recipe-ingredient-substitution-calculator"
     },
     "Health & Fitness": {
       "index": 39,
