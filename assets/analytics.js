@@ -23,6 +23,13 @@
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(IDS[0]);
     document.head.appendChild(s);
+
+    // Microsoft Clarity tracking (zwgr6t7jpf)
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i + '?ref=bwt';
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', 'zwgr6t7jpf');
   }
   ['pointerdown', 'keydown', 'scroll'].forEach(function (ev) {
     window.addEventListener(ev, injectGtag, { once: true, passive: true });
