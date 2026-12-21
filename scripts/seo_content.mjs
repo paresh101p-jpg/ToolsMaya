@@ -8387,6 +8387,36 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'assessment-rubric-generator': {
+    tagline: 'A fair, ready-to-print grading rubric in a couple of minutes.',
+    intro: "Handing back work is much faster when students already know exactly what earns each grade. A good rubric lists the criteria you are assessing, describes what strong and weak work looks like, and shows the points for every level. Building one in a spreadsheet means repeated formulas, messy cells, and a lot of fiddly formatting.\n\nThis generator keeps it simple. Name your levels, set each one as a percentage of the criterion’s points, and add as many criteria and descriptors as you need. The tool calculates every cell of the grade matrix, shows the maximum score at each level, and checks whether your criteria add up to a clean 100-point scale. Print the rubric for your class or copy it as text into your lesson plan. It all happens privately in your browser.",
+    features: [
+      "Creates a full grading rubric from editable criteria and achievement levels",
+      "Calculates the point value of each cell from level percentages",
+      "Lets you add or remove criteria and write custom descriptors",
+      "Shows a complete grade matrix and maximum score for each level",
+      "Includes a points-scale progress bar and a 100-point target check",
+      "Print-friendly output and one-click text copy",
+      "Free, private, and client-side with no sign-up"
+    ],
+    steps: [
+      "Enter the assignment title at the top.",
+      "Rename the four achievement levels and set their point percentages.",
+      "Edit the sample criteria, maximum points, and descriptors for each level.",
+      "Add or remove criteria until the rubric matches your task.",
+      "Click \"Generate Rubric\" to calculate the full grade matrix.",
+      "Print the rubric for your class or copy it as text into your plans."
+    ],
+    faqs: [
+      ['Is this rubric generator free?', 'Yes. It is free, with no sign-up, no ads, and no data upload.'],
+      ['How are the points in each cell calculated?', 'A level’s percentage is applied to the maximum points of its criterion. For example, 80% of a 20-point criterion is 16 points.'],
+      ['Can I change the number of levels?', 'The tool provides four editable levels. You can rename them and set any percentage, which covers most classroom rubrics.'],
+      ['Can I add more criteria?', 'Yes. Use Add Criterion, and use Remove on any row you no longer need.'],
+      ['Does it print nicely?', 'Yes. Use the Print Rubric button to produce a clean matrix for handouts or class display.'],
+      ['Can I copy the rubric into my lesson plan?', 'Yes. The Copy Rubric as Text button gives you a plain-text version with points and descriptors.'],
+      ['Is my data uploaded?', 'No. Everything runs in your browser and nothing is sent to a server.']
+    ]
+  },
   'cgpa-to-percentage-converter': {
     tagline: 'Turn your CGPA into the exact percentage your university expects.',
     intro: "Every student eventually meets the same confusing question: how much is 8.5 CGPA in percentage? The answer depends on which formula your board or university uses. CBSE commonly multiplies by 9.5, Anna University by 10, Mumbai University uses 7.1 times CGPA plus 11, and some engineering institutions use 7.5 or 10 minus 7.5. Guessing can cost you a scholarship or an admission cutoff.\n\nThis converter lets you pick the right formula from a list, or enter your own multiplier and offset. It shows the percentage, the matching 10-point grade label, a proportional 4.0 GPA equivalent, and every step of the calculation. You can also reverse the direction and convert a percentage back into CGPA. Everything works privately in your browser, with no sign-up and no data upload.",

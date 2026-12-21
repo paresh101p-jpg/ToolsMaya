@@ -11326,6 +11326,29 @@
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
       "needsFix": false
+    },
+    {
+      "id": 531,
+      "slug": "assessment-rubric-generator",
+      "name": "Assessment Rubric Generator & Grade Matrix",
+      "category": "Teachers & Classroom",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h16v16H4zM4 9h16M4 14h16M9 4v16\"/></svg>",
+      "description": "Build a classroom-ready grading rubric with criteria, level weights, point values, descriptors, print and copy. Free browser tool.",
+      "features": [
+        "Creates a grading rubric with editable criteria and achievement levels",
+        "Calculates point values for every level from a percentage weight",
+        "Adds or removes criteria and descriptors as needed",
+        "Shows a complete grade matrix with maximum score per level",
+        "Print-friendly layout and one-click text copy",
+        "Points scale progress bar with a live 100-point target check",
+        "100% client-side with no sign-up and no data upload"
+      ],
+      "searchVolume": 120000,
+      "status": "live",
+      "updatedAt": "2026-12-21",
+      "createdAt": "2026-12-21",
+      "rankDate": "2026-12-21",
+      "needsFix": false
     }
   ]
 }

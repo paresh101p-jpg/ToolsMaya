@@ -539,11 +539,13 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [CSS Specificity Calculator & Comparator](https://toolsmaya.com/?tool=css-specificity-calculator): Calculate CSS selector specificity with a, b, c scores, sort rules, compare selectors, and handle not, is, has, where, and inline styles. Free tool.
 - [Attendance Percentage & Bunk Calculator](https://toolsmaya.com/?tool=attendance-percentage-bunk-calculator): Calculate attendance percentage, classes needed to reach the cutoff, classes you can miss, and track multiple subjects with future projections. Free.
 - [CGPA to Percentage & GPA Converter (India)](https://toolsmaya.com/?tool=cgpa-to-percentage-converter): Convert CGPA to percentage using CBSE, Mumbai, Anna, UPTU, VTU or custom formulas, reverse percentages, and see 4.0 GPA and grade. Free.
+- [Assessment Rubric Generator & Grade Matrix](https://toolsmaya.com/?tool=assessment-rubric-generator): Build a classroom-ready grading rubric with criteria, level weights, point values, descriptors, print and copy. Free browser tool.
 
 ## Guides
 
 - [72+ Trending 9:16 AI Image Prompts Guide | Tools Maya](https://toolsmaya.com/blog/trending-ai-image-prompts-guide): Copy-paste 72+ trending 9:16 AI image prompts for Google Flow, Gemini, and Nano Banana. Keep your real face and body proportions from any reference photo.
 - [Air Fryer Oven Conversion Calculator Guide | Tools Maya](https://toolsmaya.com/blog/air-fryer-oven-conversion-calculator): Guide: Convert oven recipes to air-fryer temperature and time with food presets, basket-load adjustments, doneness tweaks, °F/°C support for every model.
+- [Assessment Rubric Generator & Grade Matrix Guide | Tools](https://toolsmaya.com/blog/assessment-rubric-generator): Guide: Build a classroom-ready grading rubric with criteria, level weights, point values, descriptors, print and copy. Free browser tool. Free, private.
 - [Attendance Percentage & Bunk Calculator Guide | Tools Maya](https://toolsmaya.com/blog/attendance-percentage-bunk-calculator): Guide: Calculate attendance percentage, classes needed to reach the cutoff, classes you can miss, and track multiple subjects with future projections. Free.
 - [Baby Wake Window & Nap Schedule Calculator Guide | Tools](https://toolsmaya.com/blog/baby-wake-window-nap-schedule-calculator): Guide: Estimate age-based wake windows, nap counts, total sleep, and a sample feed-play-sleep routine for your baby. Gentle guidance only, fully private.
 - [Baggage Allowance & Overweight Fee Calculator Guide | Tools](https://toolsmaya.com/blog/baggage-allowance-overweight-fee-calculator): Guide: Check baggage allowance, overweight/oversize status, and estimated extra fees before you fly. Add checked and carry-on bags with weight.
