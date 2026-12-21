@@ -58,8 +58,55 @@ export function mount(container) {
   wrap.appendChild(outCard);
   container.replaceChildren(wrap);
 
+  // Manual UTF-8 <-> bytes so the tool works in jsdom/older browsers too
+  // (no reliance on global TextEncoder / TextDecoder).
+  function utf8ToBytes(str) {
+    const out = [];
+    for (let i = 0; i < str.length; i++) {
+      let c = str.charCodeAt(i);
+      if (c < 0x80) {
+        out.push(c);
+      } else if (c < 0x800) {
+        out.push(0xC0 | (c >> 6), 0x80 | (c & 0x3F));
+      } else if (c < 0xD800 || c >= 0xE000) {
+        out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F));
+      } else {
+        i++;
+        c = 0x10000 + ((c & 0x3FF) << 10) | (str.charCodeAt(i) & 0x3FF);
+        out.push(0xF0 | (c >> 18), 0x80 | ((c >> 12) & 0x3F), 0x80 | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F));
+      }
+    }
+    return new Uint8Array(out);
+  }
+
+  function bytesToUtf8(bytes) {
+    let s = '';
+    let i = 0;
+    const n = bytes.length;
+    while (i < n) {
+      const b = bytes[i];
+      if (b < 0x80) {
+        s += String.fromCharCode(b);
+        i++;
+      } else if ((b & 0xE0) === 0xC0 && i + 1 < n) {
+        s += String.fromCharCode(((b & 0x1F) << 6) | (bytes[i + 1] & 0x3F));
+        i += 2;
+      } else if ((b & 0xF0) === 0xE0 && i + 2 < n) {
+        s += String.fromCharCode(((b & 0x0F) << 12) | ((bytes[i + 1] & 0x3F) << 6) | (bytes[i + 2] & 0x3F));
+        i += 3;
+      } else if (i + 3 < n) {
+        const cp = ((b & 0x07) << 18) | ((bytes[i + 1] & 0x3F) << 12) | ((bytes[i + 2] & 0x3F) << 6) | (bytes[i + 3] & 0x3F);
+        s += String.fromCodePoint(cp);
+        i += 4;
+      } else {
+        i++;
+      }
+    }
+    return s;
+  }
+
   function encodeB64(str) {
-    const bytes = new TextEncoder().encode(str);
+    const bytes = utf8ToBytes(str);
     let bin = '';
     bytes.forEach((b) => { bin += String.fromCharCode(b); });
     return btoa(bin);
@@ -68,7 +115,7 @@ export function mount(container) {
   function decodeB64(b64) {
     const bin = atob(b64.trim());
     const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
-    return new TextDecoder().decode(bytes);
+    return bytesToUtf8(bytes);
   }
 
   encBtn.addEventListener('click', () => { outArea.value = encodeB64(inArea.value); });
