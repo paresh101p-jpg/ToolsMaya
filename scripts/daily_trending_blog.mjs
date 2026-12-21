@@ -295,8 +295,9 @@ async function main() {
     ? JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'))
     : { publishedSlugs: [] };
 
-  const signals = await gatherTrendSignals();
-  const toolSummary = liveTools.map((t) => `${t.slug} (${t.category}): ${t.name}`).join('\n');
+  const signals = (await gatherTrendSignals()).slice(0, 20);
+  const shuffledTools = [...liveTools].sort(() => 0.5 - Math.random()).slice(0, 50);
+  const toolSummary = shuffledTools.map((t) => `${t.slug} (${t.category}): ${t.name}`).join('\n');
 
   const prompt = `You are Maya, the human founder of Tools Maya (toolsmaya.com), a 100% free, privacy-first browser tools website.
 Target audience: Global/World first, then US.
