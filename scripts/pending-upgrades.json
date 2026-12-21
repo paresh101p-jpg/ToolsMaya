@@ -200,11 +200,26 @@
         "Currency Converter & Multi-Currency Support: Real-time or manual conversion for international property buyers."
       ],
       "discoveredAt": "2026-12-21T16:53:32.620Z"
+    },
+    {
+      "slug": "jwt-decoder",
+      "name": "JWT Decoder & Inspector",
+      "category": "Developer & Security",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "JWT Diff / Comparison Tool: Compare two JWTs side-by-side to highlight differences in headers and claims.",
+        "Claims Documentation Tooltips: Inline explanations and standard definitions for common registered claims like exp, nbf, iat, sub, and iss.",
+        "Role & Permission Visualizer: Dedicated tab to extract and display user roles, scopes, and permissions in a clean permission-matrix UI.",
+        "Deep Link State Sharing: Encode the current token and secret directly into the URL hash so users can securely share debug states.",
+        "OAuth2 / OIDC Token Chain Inspector: Parse and inspect id_token, access_token, and refresh_token together in a unified authentication session view."
+      ],
+      "discoveredAt": "2026-12-21T23:33:54.758Z"
     }
   ],
   "checkedToday": {
     "us-federal-income-tax-calculator": "2026-12-21",
     "ev-charging-cost-calculator": "2026-12-21",
-    "emi-calculator": "2026-12-21"
+    "emi-calculator": "2026-12-21",
+    "jwt-decoder": "2026-12-21"
   }
 }
