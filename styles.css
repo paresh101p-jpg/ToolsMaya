@@ -6,11 +6,11 @@
   --border-outer: rgba(99, 102, 241, 0.14);
   --text: #0f172a;
   --muted: #475569;
-  --accent: #6366f1;
-  --accent-2: #ec4899;
+  --accent: #4f46e5;
+  --accent-2: #be185d;
   --accent-text: #ffffff;
-  --cat-color: #6366f1;
-  --cat-color-2: #ec4899;
+  --cat-color: #4f46e5;
+  --cat-color-2: #be185d;
   --badge-bg: rgba(16, 185, 129, 0.14);
   --badge-text: #047857;
   --shadow-3d: 0 12px 32px -10px rgba(79, 70, 229, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);

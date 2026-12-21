@@ -17,8 +17,10 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Generate AMP Web Stories
-        run: node scripts/generate_stories.mjs
+      - name: Build Lite Catalog & AMP Web Stories
+        run: |
+          node scripts/build_lite_catalog.mjs
+          node scripts/generate_stories.mjs
 
       - name: Deploy to Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
