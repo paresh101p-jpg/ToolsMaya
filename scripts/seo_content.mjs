@@ -8387,6 +8387,36 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'attendance-percentage-bunk-calculator': {
+    tagline: 'Know exactly how many classes you can miss and still stay eligible.',
+    intro: "Attendance rules can turn into a quiet source of stress. You know roughly how many classes you have attended, but working out whether you are safe, how many more you can miss, or how many you need to attend to recover takes real arithmetic. This calculator does it instantly for one subject or a full semester of subjects.\n\nEnter attended and total classes, set the required cutoff such as 75 percent, and see your current percentage, status, a visual progress bar, and the exact number of classes you must attend to reach the mark. You can also see how many absences you can still afford, project future attendance after attending or missing a stretch of classes, and add a personal target. Everything runs privately in your browser.",
+    features: [
+      "Calculates current attendance percentage from attended and total classes",
+      "Shows classes needed to reach the required cutoff or a personal target",
+      "Shows how many classes you can still miss while staying eligible",
+      "Projects attendance after attending or missing future classes",
+      "Tracks multiple subjects with individual percentages and statuses",
+      "Colour-coded progress bar with a required-cutoff marker",
+      "Free, private, and client-side with one-click copy"
+    ],
+    steps: [
+      "Enter the number of classes you attended and the total classes held.",
+      "Set the required attendance percentage your institution uses.",
+      "Add a personal target percentage and the number of upcoming classes to project.",
+      "Click \"Calculate Attendance\" to see your percentage, status, and limits.",
+      "Add subjects in the Subject Tracker to compare the whole semester at once.",
+      "Copy the attendance report to keep a record for yourself or your class group."
+    ],
+    faqs: [
+      ['Is this attendance calculator free?', 'Yes. It is free, with no sign-up, no ads, and no data upload.'],
+      ['How is attendance percentage calculated?', 'Attended classes divided by total classes held, multiplied by 100.'],
+      ['How many classes do I need to attend to reach 75%?', 'Enter 75 as the required cutoff. The tool shows the exact number of consecutive classes needed from today to reach that mark.'],
+      ['How many classes can I bunk?', 'The tool shows the maximum extra absences you can afford while staying at or above the cutoff.'],
+      ['Can I track more than one subject?', 'Yes. Use the Subject Tracker to add, edit, or remove subjects and see a status for each one.'],
+      ['Does this guarantee exam eligibility?', 'No. It is a planning estimate only. Your institution may apply grace margins or count labs and tutorials separately.'],
+      ['Is my data uploaded?', 'No. Everything runs in your browser and nothing is sent to a server.']
+    ]
+  },
   'css-specificity-calculator': {
     tagline: 'Find out which CSS rule actually wins, in seconds.',
     intro: "Two rules target the same element and only one takes effect. Working out why can be surprisingly fiddly once selectors include pseudo-classes, attribute matches, and functional helpers like :not() or :where(). This calculator turns any selector into its (a, b, c) specificity score and shows exactly which parts earned each point.\n\nPaste several selectors, one per line, and the tool sorts them from highest to lowest specificity. It compares the top two and explains the deciding column, so you can see whether an ID, a class, or an element count made the difference. It handles :not(), :is(), and :has() using the most specific argument, treats :where() as zero, and accounts for inline styles. Everything runs privately in your browser.",
