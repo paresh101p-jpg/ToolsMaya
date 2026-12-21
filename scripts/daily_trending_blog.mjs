@@ -93,7 +93,20 @@ async function callGemini(prompt, responseMimeType = 'application/json') {
   }
 
   if (GROQ_API_KEY) {
-    console.log('Falling back to Groq (llama-3.3-70b-versatile)...');
+    console.log('Falling back to Groq...');
+    let groqModel = 'llama-3.1-8b-instant';
+    try {
+      const mRes = await fetch('https://api.groq.com/openai/v1/models', {
+        headers: { Authorization: `Bearer ${GROQ_API_KEY}` }
+      });
+      if (mRes.ok) {
+        const mData = await mRes.json();
+        const available = (mData.data || []).map((m) => m.id).filter((id) => !id.includes('whisper') && !id.includes('guard'));
+        const preferred = available.find((id) => id.includes('70b')) || available.find((id) => id.includes('llama')) || available[0];
+        if (preferred) groqModel = preferred;
+      }
+    } catch {}
+    console.log(`Using Groq model: ${groqModel}`);
     const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
@@ -101,7 +114,7 @@ async function callGemini(prompt, responseMimeType = 'application/json') {
         Authorization: `Bearer ${GROQ_API_KEY}`
       },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        model: groqModel,
         messages: [{ role: 'user', content: prompt }],
         temperature: 0.7,
         response_format: { type: 'json_object' }
