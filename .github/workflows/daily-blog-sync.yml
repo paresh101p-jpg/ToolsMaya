@@ -57,7 +57,7 @@ jobs:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
         run: node scripts/submit_google_indexing.mjs
 
-      - name: Commit submitted Google Indexing URLs
+      - name: Commit submitted Google Indexing & IndexNow URLs
         run: |
-          git add scripts/submitted-urls.json
-          git diff --cached --quiet || (git commit -m "chore: update submitted Google Indexing URLs [skip ci]" && git pull --rebase --autostash origin master && (git push || (git pull --rebase --autostash origin master && git push)))
+          git add scripts/submitted-urls.json scripts/indexnow-submitted.json
+          git diff --cached --quiet || (git commit -m "chore: update submitted Google Indexing & IndexNow URLs [skip ci]" && git pull --rebase --autostash origin master && (git push || (git pull --rebase --autostash origin master && git push)))
