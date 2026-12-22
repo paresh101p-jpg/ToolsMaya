@@ -103,23 +103,31 @@ function readBlogs() {
 }
 
 
-const headBlock = ({ title, desc, url, image, type = 'website' }) => {
+const headBlock = ({ title, desc, url, image, type = 'website', date }) => {
   const img = `${SITE}/${image}`;
+  const articleTimes = type === 'article' && date
+    ? `
+  <meta property="article:published_time" content="${date}T09:00:00Z" />
+  <meta property="article:modified_time" content="${date}T09:00:00Z" />
+  <meta name="author" content="Tools Maya" />`
+    : '';
   return `<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <script src="/assets/analytics.js" defer></script>
   <meta property="og:type" content="${type}" />
   <meta property="og:site_name" content="Tools Maya" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(desc)}" />
   <meta property="og:url" content="${url}" />
   <meta property="og:image" content="${img}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="${esc(title)}" />
+  <meta property="og:image:alt" content="${esc(title)}" />${articleTimes}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(desc)}" />
   <meta name="twitter:image" content="${img}" />
+  <meta name="twitter:image:alt" content="${esc(title)}" />
   <link rel="alternate" type="application/rss+xml" title="Tools Maya Blog RSS" href="${SITE}/feed.xml" />
   <link rel="alternate" type="application/feed+json" title="Tools Maya Blog JSON Feed" href="${SITE}/feed.json" />`;
 };
@@ -262,13 +270,22 @@ function patchHead(file, opts) {
     ['name="twitter:title"', /\n  <meta name="twitter:title"[^>]*\/>/],
     ['name="twitter:description"', /\n  <meta name="twitter:description"[^>]*\/>/],
     ['name="twitter:image"', /\n  <meta name="twitter:image"[^>]*\/>/],
+    ['name="twitter:image:alt"', /\n  <meta name="twitter:image:alt"[^>]*\/>/],
     ['application/rss+xml', /\n  <link rel="alternate" type="application\/rss\+xml"[^>]*\/>/],
     ['application/feed+json', /\n  <link rel="alternate" type="application\/feed\+json"[^>]*\/>/],
     ['property="og:site_name"', /\n  <meta property="og:site_name"[^>]*\/>/],
+    ['property="og:locale"', /\n  <meta property="og:locale"[^>]*\/>/],
     ['property="og:type"', /\n  <meta property="og:type"[^>]*\/>/],
     ['property="og:title"', /\n  <meta property="og:title"[^>]*\/>/],
     ['property="og:description"', /\n  <meta property="og:description"[^>]*\/>/],
-    ['property="og:url"', /\n  <meta property="og:url"[^>]*\/>/]
+    ['property="og:url"', /\n  <meta property="og:url"[^>]*\/>/],
+    ['property="og:image"', /\n  <meta property="og:image"[^>]*\/>/],
+    ['property="og:image:width"', /\n  <meta property="og:image:width"[^>]*\/>/],
+    ['property="og:image:height"', /\n  <meta property="og:image:height"[^>]*\/>/],
+    ['property="og:image:alt"', /\n  <meta property="og:image:alt"[^>]*\/>/],
+    ['property="article:published_time"', /\n  <meta property="article:published_time"[^>]*\/>/],
+    ['property="article:modified_time"', /\n  <meta property="article:modified_time"[^>]*\/>/],
+    ['name="author"', /\n  <meta name="author"[^>]*\/>/]
   ];
   for (const [needle, re] of drop) {
     if (has(needle)) block = block.replace(re, '');
@@ -375,7 +392,8 @@ function patchBlogBody(blog) {
     desc: blog.desc,
     url: `${SITE}/blog/${blog.slug}`,
     image,
-    type: 'article'
+    type: 'article',
+    date: blog.date
   });
   patchJsonLd(file, {
     image: `${SITE}/${image}`,

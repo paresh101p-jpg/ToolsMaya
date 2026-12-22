@@ -15,6 +15,7 @@ import { buildContent, landingTitle, metaFor } from './tool_content.mjs';
 
 const SITE = 'https://toolsmaya.com';
 const GA_ID = 'G-LGFWSSTLJ3';
+const today = new Date().toISOString().split('T')[0];
 
 const catalog = JSON.parse(fs.readFileSync('tools_catalog.json', 'utf8'));
 const liveTools = catalog.tools.filter((t) => t.status === 'live');
@@ -74,6 +75,25 @@ function relatedCards(tool, items) {
     .join('\n');
 }
 
+function relatedGuideCards(items) {
+  return items
+    .map((t) => {
+      const [c1, c2] = CAT_COLORS[t.category] || ['#6366f1', '#ec4899'];
+      return `      <a href="/blog/${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};padding:0;overflow:hidden;display:flex;flex-direction:column;">
+        <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
+          <img src="/assets/og/tool-${t.slug}.webp" alt="${esc(t.name)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <div style="padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;">
+          <div><span class="cat-tab active" style="--cat-color:${c1};--cat-color-2:${c2};font-size:0.75rem;padding:4px 10px;display:inline-block;">${esc(t.category)}</span></div>
+          <h3 style="margin:2px 0;font-size:1.08rem;">${esc(t.name)}</h3>
+          <p style="color:var(--muted);font-size:0.85rem;margin-bottom:8px;flex:1;">${esc(t.description)}</p>
+          <span class="btn-primary" style="display:inline-flex;align-items:center;justify-content:space-between;margin-top:auto;"><span>Read Guide</span><span>&rarr;</span></span>
+        </div>
+      </a>`;
+    })
+    .join('\n');
+}
+
 function pageHtml(tool) {
   const c = buildContent(tool);
   const title = landingTitle(tool);
@@ -96,12 +116,26 @@ function pageHtml(tool) {
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       isAccessibleForFree: true,
       featureList: (tool.features || []).slice(0, 8),
+      datePublished: tool.createdAt || tool.updatedAt || today,
+      dateModified: tool.updatedAt || today,
       publisher: {
         '@type': 'Organization',
         name: 'Tools Maya',
         url: `${SITE}/`,
         logo: { '@type': 'ImageObject', url: `${SITE}/assets/og/logo.webp`, width: 600, height: 600 }
       }
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: title,
+      url,
+      description: desc,
+      inLanguage: 'en-US',
+      datePublished: tool.createdAt || tool.updatedAt || today,
+      dateModified: tool.updatedAt || today,
+      isPartOf: { '@type': 'WebSite', name: 'Tools Maya', url: `${SITE}/` },
+      primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 }
     },
     {
       '@context': 'https://schema.org',
@@ -163,16 +197,20 @@ function pageHtml(tool) {
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Tools Maya" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(desc)}" />
   <meta property="og:url" content="${url}" />
   <meta property="og:image" content="${image}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${esc(title)}" />
+  <meta property="og:updated_time" content="${tool.updatedAt || today}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(desc)}" />
   <meta name="twitter:image" content="${image}" />
+  <meta name="twitter:image:alt" content="${esc(title)}" />
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -275,6 +313,13 @@ function pageHtml(tool) {
       <h2 style="font-size:1.2rem;margin-bottom:12px;">Related tools</h2>
       <div class="tools-grid">
 ${relatedCards(tool, related)}
+      </div>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:12px;">Related guides</h2>
+      <div class="tools-grid">
+${relatedGuideCards(related)}
       </div>
     </section>
   </main>
