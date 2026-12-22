@@ -115,7 +115,13 @@ body {
   color: var(--badge-text);
 }
 
-.topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.topbar-actions .btn-ghost,
+.topbar-actions .btn-primary {
+  padding: 5px 10px !important;
+  font-size: 0.77rem !important;
+  line-height: 1.25;
+}
 .tool-counter {
   font-size: 0.82rem;
   font-weight: 700;
