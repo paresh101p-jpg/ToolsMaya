@@ -214,12 +214,23 @@
         "OAuth2 / OIDC Token Chain Inspector: Parse and inspect id_token, access_token, and refresh_token together in a unified authentication session view."
       ],
       "discoveredAt": "2026-12-21T23:33:54.758Z"
+    },
+    {
+      "slug": "gta-6-release-countdown",
+      "name": "GTA 6 Release Countdown",
+      "category": "Gaming & Fun",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "System Requirements Estimator: Hardware checker comparing user's PC/console specs against expected GTA 6 requirements",
+        "Pre-load & Storage Calculator: Interactive tool to check if user's SSD/HDD has enough free space for the estimated 150GB+ installation",
+        "Price & Edition Comparison: Breakdown of Standard, Deluxe, and Collector's Editions with regional pricing calculator",
+        "Easter Egg Mini-Game: Lightweight clicker or retro minigame themed around Vice City to keep users engaged while waiting",
+        "Dynamic Wallpaper Generator: Custom downloadable countdown wallpapers and social media banners featuring live timer graphics"
+      ],
+      "discoveredAt": "2026-12-22T06:40:00.986Z"
     }
   ],
   "checkedToday": {
-    "us-federal-income-tax-calculator": "2026-12-21",
-    "ev-charging-cost-calculator": "2026-12-21",
-    "emi-calculator": "2026-12-21",
-    "jwt-decoder": "2026-12-21"
+    "gta-6-release-countdown": "2026-12-22"
   }
 }
