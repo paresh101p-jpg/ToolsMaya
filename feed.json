@@ -141,6 +141,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/sql-in-clause-generator",
+      "url": "https://toolsmaya.com/blog/sql-in-clause-generator",
+      "title": "SQL IN Clause & Values List Generator Guide | Tools Maya",
+      "summary": "Guide: Turn a list of values into a clean SQL IN or NOT IN clause. Supports string/number mode, dedupe, trimming, and copy. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-sql-in-clause-generator.png",
+      "date_published": "2026-12-22T09:00:00Z",
+      "date_modified": "2026-12-22T09:00:00Z",
+      "tags": [
+        "Database & SQL Tools"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/url-phishing-link-safety-checker",
       "url": "https://toolsmaya.com/blog/url-phishing-link-safety-checker",
       "title": "URL Phishing & Link Safety Checker Guide | Tools Maya",

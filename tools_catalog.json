@@ -11989,6 +11989,27 @@
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
       "needsFix": false
+    },
+    {
+      "id": 560,
+      "slug": "sql-in-clause-generator",
+      "name": "SQL IN Clause & Values List Generator",
+      "category": "Database & SQL Tools",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5\"/><path d=\"M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7\"/></svg>",
+      "description": "Turn a list of values into a clean SQL IN or NOT IN clause. Supports string/number mode, dedupe, trimming, and copy.",
+      "features": [
+        "Convert line/comma-separated values into SQL IN or NOT IN clause",
+        "String quoting or numeric mode",
+        "Deduplicate, trim spaces, skip empty lines",
+        "Copy SQL or copy values only",
+        "100% client-side, no data upload"
+      ],
+      "searchVolume": 20000,
+      "status": "live",
+      "updatedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "rankDate": "2026-12-22",
+      "needsFix": false
     }
   ]
 }

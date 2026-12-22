@@ -7,6 +7,24 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "sql-in-clause-generator": {
+    tagline: "Turn a messy list of values into a clean SQL IN clause in seconds.",
+    intro: "If you've ever copied IDs from a spreadsheet and manually added quotes and commas for a SQL query, you know how error-prone it is. I built this SQL IN Clause Generator to do that boring part for you. Paste values (one per line or comma-separated), choose string or number mode, and get a ready-to-run IN or NOT IN clause.\n\nIt can dedupe values, trim spaces, and skip empty lines so your query stays clean. Everything runs in your browser—your data never leaves your device.",
+    features: [
+      "Convert lists into SQL IN or NOT IN clauses instantly.",
+      "String mode (auto-quoted) or number mode.",
+      "Deduplicate, trim spaces, and skip empty lines.",
+      "Copy full SQL or copy cleaned values only.",
+      "100% client-side, no data upload."
+    ],
+    steps: ["Paste your values (lines or commas).","Set column name, value type, and options (dedupe/trim/NOT IN).","Copy the generated SQL clause."],
+    faqs: [
+      {q:"Does this tool upload my data?",a:"No. It runs 100% in your browser."},
+      {q:"Can it handle numbers and strings?",a:"Yes. Use String mode to quote values or Number mode for numeric IDs."},
+      {q:"Can I generate NOT IN?",a:"Yes. Enable the NOT IN option."},
+      {q:"Does it remove duplicates?",a:"Yes, dedupe is on by default and you can turn it off."}
+    ]
+  },
   "http-header-curl-builder": {
     tagline: "Build HTTP headers and a clean cURL command without guessing syntax.",
     intro: "Writing a cURL command by hand is annoying—one missing quote or header and the request fails. I built this HTTP Header & cURL Builder so you can fill in the method, URL, headers, and JSON body and get a ready-to-copy command instantly.\n\nIt is useful for API testing, webhook debugging, and sharing reproducible requests with teammates. Nothing is sent anywhere: the builder runs in your browser and only generates text.",

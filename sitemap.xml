@@ -7939,6 +7939,20 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/sql-in-clause-generator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-sql-in-clause-generator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/stories/sql-in-clause-generator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -7986,6 +8000,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raci-matrix-generator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/sql-in-clause-generator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-sql-in-clause-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/url-phishing-link-safety-checker</loc>
@@ -14702,6 +14723,11 @@
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/es/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/es/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -17545,6 +17571,11 @@
     <loc>https://toolsmaya.com/pt/tools/http-header-curl-builder.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/about.html</loc>
@@ -20392,6 +20423,11 @@
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/hi/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/hi/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -23235,6 +23271,11 @@
     <loc>https://toolsmaya.com/fr/tools/http-header-curl-builder.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/about.html</loc>
@@ -26082,6 +26123,11 @@
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/de/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/de/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -28925,6 +28971,11 @@
     <loc>https://toolsmaya.com/ar/tools/http-header-curl-builder.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/about.html</loc>
@@ -31772,6 +31823,11 @@
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ja/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ja/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -34615,6 +34671,11 @@
     <loc>https://toolsmaya.com/zh/tools/http-header-curl-builder.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/about.html</loc>
@@ -37462,6 +37523,11 @@
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/id/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/id/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -40305,6 +40371,11 @@
     <loc>https://toolsmaya.com/ko/tools/http-header-curl-builder.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/about.html</loc>
@@ -43152,6 +43223,11 @@
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ru/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ru/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -45995,6 +46071,11 @@
     <loc>https://toolsmaya.com/tr/tools/http-header-curl-builder.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/about.html</loc>
@@ -48842,6 +48923,11 @@
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/vi/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/vi/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -51685,6 +51771,11 @@
     <loc>https://toolsmaya.com/it/tools/http-header-curl-builder.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/about.html</loc>
@@ -54532,6 +54623,11 @@
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/pl/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/pl/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -57375,6 +57471,11 @@
     <loc>https://toolsmaya.com/nl/tools/http-header-curl-builder.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/about.html</loc>
@@ -60222,6 +60323,11 @@
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/sv/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/sv/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -63065,6 +63171,11 @@
     <loc>https://toolsmaya.com/da/tools/http-header-curl-builder.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/about.html</loc>
@@ -65912,6 +66023,11 @@
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/no/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/no/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -68755,6 +68871,11 @@
     <loc>https://toolsmaya.com/fi/tools/http-header-curl-builder.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/about.html</loc>
@@ -71602,6 +71723,11 @@
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/he/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/he/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -74445,6 +74571,11 @@
     <loc>https://toolsmaya.com/cs/tools/http-header-curl-builder.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/about.html</loc>
@@ -77292,6 +77423,11 @@
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/el/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/el/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -80135,6 +80271,11 @@
     <loc>https://toolsmaya.com/th/tools/http-header-curl-builder.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/sql-in-clause-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/about.html</loc>
