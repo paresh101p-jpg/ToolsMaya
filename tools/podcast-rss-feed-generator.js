@@ -85,7 +85,7 @@ export function mount(container) {
     const box = document.createElement('div'); box.className = 'prg-field prg-col';
     const lab = document.createElement('label'); lab.textContent = label;
     const el = document.createElement(type === 'textarea' ? 'textarea' : 'input');
-    el.id = id; el.type = type; el.className = 'prg-' + (type === 'textarea' ? 'textarea' : 'input');
+    el.id = id; if (type !== 'textarea') el.type = type; el.className = 'prg-' + (type === 'textarea' ? 'textarea' : 'input');
     if (placeholder) el.placeholder = placeholder;
     if (value !== undefined) el.value = value;
     box.appendChild(lab); box.appendChild(el); return box;

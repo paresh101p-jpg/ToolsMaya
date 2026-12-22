@@ -1,0 +1,60 @@
+{
+  "runId": "2026-12-22T06-37-29-328Z",
+  "mode": "incremental",
+  "commitSha": "6cfea96c4",
+  "totalDiscovered": 566,
+  "eligibleTested": 566,
+  "unchangedSkipped": 0,
+  "pass": 555,
+  "fail": 11,
+  "blocked": 0,
+  "needsManualReview": 0,
+  "dryRun": false,
+  "noDeploy": false,
+  "failures": [
+    {
+      "slug": "strong-password-generator",
+      "error": "Runtime error(s): win.addEventListener is not a function"
+    },
+    {
+      "slug": "screenshot-beautifier",
+      "error": "ctx.arcTo is not a function"
+    },
+    {
+      "slug": "gpa-grade-calculator",
+      "error": "Runtime error(s): win.addEventListener is not a function; win.addEventListener is not a function; win.addEventListener is not a function"
+    },
+    {
+      "slug": "paycheck-calculator",
+      "error": "Runtime error(s): win.addEventListener is not a function"
+    },
+    {
+      "slug": "favicon-generator",
+      "error": "ctx.clip is not a function"
+    },
+    {
+      "slug": "code-screenshot-generator",
+      "error": "ctx.arcTo is not a function"
+    },
+    {
+      "slug": "football-formation-lineup-builder",
+      "error": "ctx.arcTo is not a function"
+    },
+    {
+      "slug": "instagram-hashtag-generator",
+      "error": "MutationObserver is not defined"
+    },
+    {
+      "slug": "podcast-rss-feed-generator",
+      "error": "Cannot set property type of #<HTMLTextAreaElement> which has only a getter"
+    },
+    {
+      "slug": "shipping-label-packing-slip-generator",
+      "error": "Cannot set property type of #<HTMLTextAreaElement> which has only a getter"
+    },
+    {
+      "slug": "online-metronome-tempo-trainer",
+      "error": "Runtime error(s): (window.AudioContext || window.webkitAudioContext) is not a constructor"
+    }
+  ]
+}

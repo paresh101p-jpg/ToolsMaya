@@ -40,7 +40,7 @@ export async function runDirectToolTest(tool, rootDir = process.cwd()) {
       fillRect: () => {}, clearRect: () => {}, strokeRect: () => {},
       fillText: () => {}, strokeText: () => {}, measureText: () => ({ width: 10 }),
       beginPath: () => {}, closePath: () => {}, moveTo: () => {}, lineTo: () => {},
-      arc: () => {}, rect: () => {}, fill: () => {}, stroke: () => {},
+      arc: () => {}, arcTo: () => {}, rect: () => {}, clip: () => {}, fill: () => {}, stroke: () => {},
       save: () => {}, restore: () => {}, scale: () => {}, rotate: () => {}, translate: () => {},
       drawImage: () => {}, createImageData: (w, h) => ({ data: new Uint8ClampedArray((w || 1) * (h || 1) * 4) }),
       getImageData: (x, y, w, h) => ({ data: new Uint8ClampedArray((w || 1) * (h || 1) * 4) }),
@@ -94,9 +94,23 @@ export async function runDirectToolTest(tool, rootDir = process.cwd()) {
   globalThis.Node = dom.window.Node;
   globalThis.XMLSerializer = dom.window.XMLSerializer;
   globalThis.history = dom.window.history;
+  globalThis.MutationObserver = dom.window.MutationObserver || class { observe() {} disconnect() {} takeRecords() { return []; } };
+  const MockAudioContext = class {
+    constructor() { this.state = 'running'; this.currentTime = 0; this.destination = {}; }
+    createOscillator() { return { type: 'sine', frequency: { value: 440, setValueAtTime() {} }, connect() {}, start() {}, stop() {} }; }
+    createGain() { return { gain: { value: 1, setValueAtTime() {}, exponentialRampToValueAtTime() {}, linearRampToValueAtTime() {} }, connect() {} }; }
+    createBuffer() { return { getChannelData: () => new Float32Array(1) }; }
+    createBufferSource() { return { buffer: null, connect() {}, start() {}, stop() {} }; }
+    resume() { return Promise.resolve(); }
+    suspend() { return Promise.resolve(); }
+    close() { return Promise.resolve(); }
+  };
+  dom.window.AudioContext = dom.window.AudioContext || MockAudioContext;
+  dom.window.webkitAudioContext = dom.window.webkitAudioContext || MockAudioContext;
+  globalThis.AudioContext = dom.window.AudioContext;
   dom.window.alert = () => {};
   dom.window.confirm = () => true;
-  dom.window.open = () => ({ document: dom.window.document, focus: () => {}, print: () => {}, close: () => {} });
+  dom.window.open = () => ({ document: dom.window.document, focus: () => {}, print: () => {}, close: () => {}, addEventListener: () => {}, removeEventListener: () => {} });
 
   const errors = [];
   const onError = (e) => errors.push(e?.message || String(e));

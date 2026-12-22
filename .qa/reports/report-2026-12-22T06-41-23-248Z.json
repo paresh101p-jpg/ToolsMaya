@@ -1,0 +1,15 @@
+{
+  "runId": "2026-12-22T06-41-23-248Z",
+  "mode": "retry-failed",
+  "commitSha": "6cfea96c4",
+  "totalDiscovered": 566,
+  "eligibleTested": 1,
+  "unchangedSkipped": 565,
+  "pass": 1,
+  "fail": 0,
+  "blocked": 0,
+  "needsManualReview": 0,
+  "dryRun": false,
+  "noDeploy": false,
+  "failures": []
+}

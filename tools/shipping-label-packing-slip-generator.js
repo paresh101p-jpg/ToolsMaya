@@ -84,7 +84,7 @@ export function mount(container) {
     const box = document.createElement('div'); box.className = 'slp-field slp-col';
     const lab = document.createElement('label'); lab.textContent = label;
     const el = document.createElement(type === 'textarea' ? 'textarea' : 'input');
-    el.id = id; el.type = type; el.className = 'slp-input';
+    el.id = id; if (type !== 'textarea') el.type = type; el.className = 'slp-input';
     if (placeholder) el.placeholder = placeholder;
     if (value !== undefined) el.value = value;
     box.appendChild(lab); box.appendChild(el); return box;
@@ -202,7 +202,7 @@ export function mount(container) {
 
   function requiredFilled() {
     const req = [fFromName, fFromAddr, fFromCity, fFromZip, fToName, fToAddr, fToCity, fToZip];
-    return req.every(el => el.value.trim() !== '');
+    return req.every(el => ((el.querySelector && el.querySelector('input, textarea')) || el).value.trim() !== '');
   }
   function updateGen() {
     genBtn.disabled = items.length === 0 || !requiredFilled();
