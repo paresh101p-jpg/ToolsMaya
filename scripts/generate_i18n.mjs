@@ -56,7 +56,7 @@ for (const lang of LANGUAGES) {
     .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${SITE}/${lang.code}/" />\n  ${buildHreflangs('')}`);
 
   fs.writeFileSync(path.join(langDir, 'index.html'), homeHtml);
-  newSitemapUrls.push({ loc: `${SITE}/${lang.code}/`, lastmod: today, image: `${SITE}/assets/og/home.webp` });
+  newSitemapUrls.push({ loc: `${SITE}/${lang.code}/`, lastmod: today, image: 'https://files.catbox.moe/sgz04i.webp' });
 
   // 2. Generate /<lang>/tools/<slug>.html
   for (const t of liveTools) {
@@ -124,7 +124,7 @@ for (const lang of LANGUAGES) {
         return {};
       }
     })();
-    const ogImgUrl = t.imageUrl || cdnMap[ogImgRel] || (fs.existsSync(ogImgRel) ? `${SITE}/${ogImgRel}` : `${SITE}/assets/og/home.webp`);
+    const ogImgUrl = t.imageUrl || cdnMap[ogImgRel] || (fs.existsSync(ogImgRel) ? `${SITE}/${ogImgRel}` : 'https://files.catbox.moe/sgz04i.webp');
     newSitemapUrls.push({ loc: toolUrl, lastmod: t.updatedAt || today, image: ogImgUrl });
   }
 
@@ -138,7 +138,7 @@ for (const lang of LANGUAGES) {
       .replace(/<head>/i, `<head>\n  <base href="/" />`)
       .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${SITE}/${lang.code}/${sp}" />\n  ${buildHreflangs(sp)}`);
     fs.writeFileSync(path.join(langDir, sp), spHtml);
-    newSitemapUrls.push({ loc: `${SITE}/${lang.code}/${sp}`, lastmod: today, image: `${SITE}/assets/og/home.webp` });
+    newSitemapUrls.push({ loc: `${SITE}/${lang.code}/${sp}`, lastmod: today, image: 'https://files.catbox.moe/sgz04i.webp' });
   }
 }
 

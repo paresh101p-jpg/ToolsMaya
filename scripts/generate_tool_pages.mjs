@@ -81,7 +81,7 @@ function relatedGuideCards(items) {
       const [c1, c2] = CAT_COLORS[t.category] || ['#6366f1', '#ec4899'];
       return `      <a href="/blog/${t.slug}" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};padding:0;overflow:hidden;display:flex;flex-direction:column;">
         <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
-          <img src="/assets/og/tool-${t.slug}.webp" alt="${esc(t.name)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <img src="${t.imageUrl || `/assets/og/tool-${t.slug}.webp`}" alt="${esc(t.name)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />
         </div>
         <div style="padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;">
           <div><span class="cat-tab active" style="--cat-color:${c1};--cat-color-2:${c2};font-size:0.75rem;padding:4px 10px;display:inline-block;">${esc(t.category)}</span></div>
@@ -122,7 +122,7 @@ function pageHtml(tool) {
         '@type': 'Organization',
         name: 'Tools Maya',
         url: `${SITE}/`,
-        logo: { '@type': 'ImageObject', url: `${SITE}/assets/og/logo.webp`, width: 600, height: 600 }
+        logo: { '@type': 'ImageObject', url: 'https://files.catbox.moe/5y07r0.webp', width: 600, height: 600 }
       }
     },
     {
@@ -379,7 +379,7 @@ ${tools
   <meta property="og:title" content="All Free Tools — PDF, Image, Finance &amp; Dev | Tools Maya" />
   <meta property="og:description" content="${desc}" />
   <meta property="og:url" content="${SITE}/tools/" />
-  <meta property="og:image" content="${SITE}/assets/og/home.webp" />
+  <meta property="og:image" content="https://files.catbox.moe/sgz04i.webp" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css?v=20261206e" />
   <script src="/assets/analytics.js" defer></script>

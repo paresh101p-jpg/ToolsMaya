@@ -23,11 +23,16 @@ const SITE = 'https://toolsmaya.com';
 // Blog-only architecture: guides live in /blog/<slug>.html. No static
 // /tools/<slug>/ landing pages are generated (tools open via /?tool=<slug>).
 const TODAY = new Date().toISOString().slice(0, 10);
-const LOGO = `${SITE}/assets/og/logo.webp`;
+const LOGO = 'https://files.catbox.moe/5y07r0.webp';
 const OG_DIR = 'assets/og';
 
 const catalog = JSON.parse(fs.readFileSync('tools_catalog.json', 'utf8'));
 const liveTools = catalog.tools.filter((t) => t.status === 'live');
+const ogCatbox = fs.existsSync('scripts/og-catbox-map.json') ? JSON.parse(fs.readFileSync('scripts/og-catbox-map.json','utf8')) : {};
+const ogUrlFor = (slug) => {
+  const t = liveTools.find(x=>x.slug===slug);
+  return (t && t.imageUrl) || ogCatbox[slug] || `${SITE}/${OG_DIR}/tool-${slug}.webp`;
+};
 
 // Every tool gets its own indexable page (/tools/<slug>) before the sitemap and
 // feeds are written, so a new tool is never missing from search discovery.
@@ -104,7 +109,7 @@ function readBlogs() {
 
 
 const headBlock = ({ title, desc, url, image, type = 'website', date }) => {
-  const img = `${SITE}/${image}`;
+  const img = image.startsWith('http') ? image : `${SITE}/${image}`;
   const articleTimes = type === 'article' && date
     ? `
   <meta property="article:published_time" content="${date}T09:00:00Z" />
@@ -150,7 +155,7 @@ function writeBlogIndex(blogs) {
       const [c1, c2] = BLOG_CAT_COLORS[b.category] || ['#6366f1', '#ec4899'];
       return `<a href="${b.slug}" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};padding:0;overflow:hidden;display:flex;flex-direction:column;">
         <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
-          <img src="../${OG_DIR}/tool-${b.slug}.webp" alt="${esc(b.h1)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <img src="${(liveTools.find(t=>t.slug===b.slug)?.imageUrl) || ogCatbox[b.slug] || `../${OG_DIR}/tool-${b.slug}.webp`}" alt="${esc(b.h1)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />
         </div>
         <div style="padding:14px;display:flex;flex-direction:column;gap:6px;flex:1;">
           <div>
@@ -368,9 +373,9 @@ function patchJsonLd(file, { image, url, title, desc, date, toolSlug }) {
 function patchBlogBody(blog) {
   const file = path.join('blog', blog.file);
   let html = fs.readFileSync(file, 'utf8');
-  const image = `${OG_DIR}/tool-${blog.slug}.webp`;
+  const imageUrl = ogUrlFor(blog.slug);
   const figure = `<figure data-seo-hero style="margin:0;">
-        <img src="../${image}" alt="${esc(blog.h1)}" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border-outer);" />
+        <img src="${imageUrl}" alt="${esc(blog.h1)}" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border-outer);" />
       </figure>`;
 
   // Drop an earlier hero so the patch stays idempotent.
@@ -391,12 +396,12 @@ function patchBlogBody(blog) {
     title: blog.title,
     desc: blog.desc,
     url: `${SITE}/blog/${blog.slug}`,
-    image,
+    image: imageUrl,
     type: 'article',
     date: blog.date
   });
   patchJsonLd(file, {
-    image: `${SITE}/${image}`,
+    image: imageUrl,
     url: `${SITE}/blog/${blog.slug}`,
     title: blog.h1,
     desc: blog.desc,
@@ -456,14 +461,14 @@ function patchCorePages() {
 function writeSitemap(blogs) {
   const urls = [];
 
-  urls.push({ loc: `${SITE}/`, lastmod: TODAY, changefreq: 'daily', priority: '1.0', image: `${SITE}/${OG_DIR}/home.webp` });
-  urls.push({ loc: `${SITE}/blog/`, lastmod: blogs[0] ? blogs[0].date : TODAY, changefreq: 'daily', priority: '0.9', image: `${SITE}/${OG_DIR}/blog.webp` });
+  urls.push({ loc: `${SITE}/`, lastmod: TODAY, changefreq: 'daily', priority: '1.0', image: 'https://files.catbox.moe/sgz04i.webp' });
+  urls.push({ loc: `${SITE}/blog/`, lastmod: blogs[0] ? blogs[0].date : TODAY, changefreq: 'daily', priority: '0.9', image: 'https://files.catbox.moe/brq1qj.webp' });
 
   for (const page of CORE_PAGES.filter((p) => p.file !== 'index.html' && p.file !== 'blog/index.html')) {
     urls.push({ loc: page.url, lastmod: TODAY, changefreq: 'monthly', priority: '0.4', image: `${SITE}/${OG_DIR}/${page.image}` });
   }
 
-  urls.push({ loc: `${SITE}/tools/`, lastmod: TODAY, changefreq: 'weekly', priority: '0.8', image: `${SITE}/${OG_DIR}/home.webp` });
+  urls.push({ loc: `${SITE}/tools/`, lastmod: TODAY, changefreq: 'weekly', priority: '0.8', image: 'https://files.catbox.moe/sgz04i.webp' });
   urls.push({ loc: `${SITE}/stories/`, lastmod: TODAY, changefreq: 'weekly', priority: '0.8', image: `${SITE}/assets/og-default.png` });
 
   for (const tool of liveTools) {
@@ -539,7 +544,7 @@ function writeFeeds(blogs) {
   <generator>Tools Maya build_seo.mjs</generator>
   <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml" />
   <image>
-    <url>${SITE}/${OG_DIR}/blog.webp</url>
+    <url>${SITE}/https://files.catbox.moe/brq1qj.webp</url>
     <title>Tools Maya Blog</title>
     <link>${SITE}/blog/</link>
   </image>
@@ -571,7 +576,7 @@ ${items
     description:
       'Step-by-step guides, examples and FAQs for free privacy-first browser tools: PDF redaction, image conversion, US converters, passport photos and mortgage maths.',
     language: 'en-US',
-    icon: `${SITE}/assets/og/logo.webp`,
+    icon: 'https://files.catbox.moe/5y07r0.webp',
     favicon: `${SITE}/icon-192.png`,
     authors: [{ name: 'Tools Maya', url: `${SITE}/` }],
     items: items.map((b) => ({
@@ -701,7 +706,7 @@ ${tools.map((t) => `        <li><a href="/?tool=${t.slug}">${esc(t.name)}</a> â€
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(desc)}" />
   <meta property="og:url" content="${SITE_URL}/sitemap" />
-  <meta property="og:image" content="${SITE_URL}/assets/og/home.webp" />
+  <meta property="og:image" content="${SITE_URL}https://files.catbox.moe/sgz04i.webp" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css?v=20261206e" />
   <script src="/assets/analytics.js" defer></script>

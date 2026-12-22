@@ -149,7 +149,8 @@
         "Live entropy and offline crack-time estimate for every result.",
         "Hash display for MD5, SHA-1, SHA-256 and SHA-512 of the generated value.",
         "Inclusion rules, extra character sets, clipboard auto-clear and batch .txt export."
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/zpgzb1.webp"
     },
     {
       "id": 2,
@@ -174,7 +175,8 @@
       ],
       "rankDate": "2026-12-11",
       "createdAt": "2026-12-11",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/j54ljh.webp"
     },
     {
       "id": 3,
@@ -201,7 +203,8 @@
       ],
       "rankDate": "2026-12-11",
       "createdAt": "2026-12-11",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/p97e25.webp"
     },
     {
       "id": 4,
@@ -223,7 +226,8 @@
         "Smart PII detection for Street Addresses, Names & Organizations"
       ],
       "status": "live",
-      "updatedAt": "2026-12-08"
+      "updatedAt": "2026-12-08",
+      "imageUrl": "https://files.catbox.moe/9gmq0e.webp"
     },
     {
       "id": 5,
@@ -249,7 +253,8 @@
       ],
       "rankDate": "2026-12-11",
       "createdAt": "2026-12-11",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/t28xv9.webp"
     },
     {
       "id": 6,
@@ -268,7 +273,8 @@
         "Client History & Auto-Save: form values saved to browser localStorage for repeat billing",
         "Expense & Receipt Attachment Reference: track deductible business expenses with receipt references",
         "Instant Print / Save as PDF, 100% local in-browser, no uploads or sign-up"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/aarus8.webp"
     },
     {
       "id": 7,
@@ -287,7 +293,8 @@
         "Debt-to-Income (DTI) Ratio Check: front-end housing and back-end total DTI vs lender guidelines",
         "Interest vs Principal chart: cumulative interest, principal and remaining balance over time",
         "15 vs 20 vs 30 year term comparison, affordability check, CSV export — 100% local"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/2xn7i5.webp"
     },
     {
       "id": 8,
@@ -306,7 +313,8 @@
         "Roth Conversion Ladder: model Traditional → Roth conversions, tax paid, and tax-free growth",
         "Required Minimum Distribution (RMD) Calculator: mandatory withdrawals from age 73 per IRS Uniform Lifetime Table",
         "Employer match, salary cap, contribution frequency — 100% local, no uploads"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/h2ozy4.webp"
     },
     {
       "id": 9,
@@ -324,7 +332,8 @@
         "Bonus, commission and tips integration for total compensation.",
         "Pre-tax and post-tax paycheck deductions (401(k), health insurance)."
       ],
-      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><line x1=\"8\" y1=\"8\" x2=\"16\" y2=\"16\"/><line x1=\"16\" y1=\"8\" x2=\"8\" y2=\"16\"/></svg>"
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><line x1=\"8\" y1=\"8\" x2=\"16\" y2=\"16\"/><line x1=\"16\" y1=\"8\" x2=\"8\" y2=\"16\"/></svg>",
+      "imageUrl": "https://files.catbox.moe/0a6cl7.webp"
     },
     {
       "id": 10,
@@ -342,7 +351,8 @@
         "ZIP archive download of all converted images in one click.",
         "Preset manager to save and load compression profiles.",
         "Side-by-side quality and file-size comparison slider before processing."
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/lcmllz.webp"
     },
     {
       "id": 11,
@@ -367,7 +377,7 @@
         "Logo and export: centre logo with automatic error-correction boost, PNG up to 2048 px and vector SVG.",
         "Private by design: every code is rendered on your device, so Wi-Fi passwords and contact lists never leave the browser."
       ],
-      "imageUrl": "https://files.catbox.moe/f5yop0.webp",
+      "imageUrl": "https://files.catbox.moe/w9b3nl.webp",
       "imageCdn": "catbox",
       "imageUpdatedAt": "2026-12-19T08:03:01.892037Z"
     },
@@ -386,7 +396,8 @@
         "Export & copy results: copy breakdown or export as CSV.",
         "Runs 100% in your browser — no uploads, no sign-up."
       ],
-      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"23\"/><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>"
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"23\"/><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>",
+      "imageUrl": "https://files.catbox.moe/ya577u.webp"
     },
     {
       "id": 45,
@@ -414,7 +425,8 @@
         "DTI ratio analyzer: front-end (housing) and back-end (total) debt-to-income ratios versus common lender limits.",
         "Refinance break-even analysis: months to recover closing costs from the lower payment on a new rate and term.",
         "100% local: no data leaves your browser."
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/sbat0p.webp"
     },
     {
       "id": 46,
@@ -437,7 +449,8 @@
         "State minimum vs recommended full coverage comparison.",
         "Premium factor breakdown table.",
         "100% local: no data leaves your browser."
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/6ezi7z.webp"
     },
     {
       "id": 47,
@@ -459,7 +472,8 @@
         "Bi-weekly payments: extra payments shorten the loan and cut interest.",
         "LTV check: flags private mortgage insurance risk above 80%.",
         "100% local: no data leaves your browser."
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/8o9tfn.webp"
     },
     {
       "id": 48,
@@ -480,7 +494,8 @@
         "Debt-to-Income (DTI) impact: see how the loan payment affects your DTI ratio.",
         "Total cost visualization: interactive canvas chart breaking down principal vs interest over the loan term.",
         "100% local: no data leaves your browser."
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/7kv9cw.webp"
     },
     {
       "id": 49,
@@ -497,7 +512,8 @@
         "Origination/closing/transfer fees — roll into loan or pay upfront",
         "Extra monthly payment simulator with interest/time saved",
         "Amortization schedule and copyable summary — 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/a35e01.webp"
     },
     {
       "id": 13,
@@ -515,7 +531,8 @@
         "Print and export PDF summary of payoff schedule amortization table.",
         "Runs 100% in your browser — no uploads, no sign-up."
       ],
-      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"1\" y=\"1\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><path d=\"M9 11l3 3L22 4\"/><path d=\"M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11\"/></svg>"
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"1\" y=\"1\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><path d=\"M9 11l3 3L22 4\"/><path d=\"M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11\"/></svg>",
+      "imageUrl": "https://files.catbox.moe/36ypvv.webp"
     },
     {
       "id": 14,
@@ -538,7 +555,8 @@
       ],
       "status": "live",
       "updatedAt": "2026-12-06",
-      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>"
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>",
+      "imageUrl": "https://files.catbox.moe/npiwfl.webp"
     },
     {
       "id": 15,
@@ -557,7 +575,8 @@
         "Quick tip percentage buttons (15%, 18%, 20%, 25%).",
         "Runs 100% in your browser — no uploads, no sign-up."
       ],
-      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M22 12h-4l3 3 9-9\"/><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"/></svg>"
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M22 12h-4l3 3 9-9\"/><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"/></svg>",
+      "imageUrl": "https://files.catbox.moe/kp4t28.webp"
     },
     {
       "id": 16,
@@ -579,7 +598,8 @@
       ],
       "status": "live",
       "updatedAt": "2026-12-06",
-      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M22 12h-4l3 3 9-9\"/><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"/></svg>"
+      "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M22 12h-4l3 3 9-9\"/><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"/></svg>",
+      "imageUrl": "https://files.catbox.moe/yawhc5.webp"
     },
     {
       "id": 17,
@@ -598,7 +618,8 @@
         "Per-charge, monthly and yearly cost breakdown.",
         "Runs 100% in your browser — no uploads, no sign-up."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M23 21v-2a4 4 0 0 0-3-3.87'/><path d='M16 3.13a4 4 0 0 1 0 7.75'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M23 21v-2a4 4 0 0 0-3-3.87'/><path d='M16 3.13a4 4 0 0 1 0 7.75'/></svg>",
+      "imageUrl": "https://files.catbox.moe/b2g7yg.webp"
     },
     {
       "id": 18,
@@ -617,7 +638,8 @@
         "Loan comparison: side-by-side two loan offers with difference column.",
         "Runs 100% in your browser — no uploads, no sign-up."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 22c-4.97 0-9-4.03-9-9s4.03-9 9-9 9 4.03 9 9-4.03 9-9 9Z'/><path d='M12 10v12M3 12h18'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 22c-4.97 0-9-4.03-9-9s4.03-9 9-9 9 4.03 9 9-4.03 9-9 9Z'/><path d='M12 10v12M3 12h18'/></svg>",
+      "imageUrl": "https://files.catbox.moe/iqmvnt.webp"
     },
     {
       "id": 19,
@@ -637,7 +659,8 @@
         "JWT generator/builder — create and sign custom JWTs.",
         "100% client-side; token never leaves your browser."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='1' y='1' width='7' height='7' rx='1'/><rect x='16' y='1' width='7' height='7' rx='1'/><rect x='1' y='16' width='7' height='7' rx='1'/><rect x='16' y='16' width='7' height='7' rx='1'/><path d='M12 13h3M12 7v6M18 12l-3 3 3 3'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='1' y='1' width='7' height='7' rx='1'/><rect x='16' y='1' width='7' height='7' rx='1'/><rect x='1' y='16' width='7' height='7' rx='1'/><rect x='16' y='16' width='7' height='7' rx='1'/><path d='M12 13h3M12 7v6M18 12l-3 3 3 3'/></svg>",
+      "imageUrl": "https://files.catbox.moe/byvio5.webp"
     },
     {
       "id": 20,
@@ -655,7 +678,8 @@
         "Syntax-colored formatting with 2-space, 4-space or tab indentation, minify and sort keys",
         "Search inside the formatted output plus live character, byte, line, key and depth stats",
         "Upload JSON files and download formatted or converted results, all offline"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/p5w6qw.webp"
     },
     {
       "id": 21,
@@ -673,7 +697,8 @@
         "Ready-to-paste snippets for MySQL, JavaScript, Python, PHP, PostgreSQL and Java",
         "Add or subtract seconds, minutes, hours, days, weeks, months or years",
         "Live ISO 8601, relative time, millisecond value and one-click copy on every result"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/4k8pdv.webp"
     },
     {
       "id": 22,
@@ -691,7 +716,8 @@
         "Copy all conversions in one click, plus live character, word and sentence counts",
         "Smart word splitting understands camelCase, snake_case, kebab-case and PascalCase input",
         "Runs 100% in your browser with no uploads, accounts or tracking"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/q6pef2.webp"
     },
     {
       "id": 23,
@@ -709,7 +735,8 @@
         "Batch encode or decode up to 500 lines at once, then copy or download the results as CSV",
         "UTF-8 byte viewer with hex offsets and printable ASCII for debugging escaped strings",
         "Recent conversions saved in your browser only, ready to reload or clear"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/4a7k8c.webp"
     },
     {
       "id": 24,
@@ -727,7 +754,8 @@
         "Controllable line wrapping: no breaks or every 76 / 64 / 128 characters (MIME)",
         "Copy and download results with one click, live input stats as you type"
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>",
+      "imageUrl": "https://files.catbox.moe/9yq418.webp"
     },
     {
       "id": 25,
@@ -746,7 +774,8 @@
         "Shareable URL — colors encoded in the link hash, nothing sent to a server",
         "Copy/download results with one click, live stats as you type"
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><path d='M12 6v6M6 12h6'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><path d='M12 6v6M6 12h6'/></svg>",
+      "imageUrl": "https://files.catbox.moe/u25c3e.webp"
     },
     {
       "id": 26,
@@ -762,7 +791,8 @@
         "Bulk meta tag validator — paste HTML source to extract and audit every title, meta and canonical tag",
         "Favicon & Apple Touch Icon generator — create platform-specific icons with theme colors and ready-to-paste HTML"
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M9 19l-7-7 7-7m7 7v-4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2m-7-7v7'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M9 19l-7-7 7-7m7 7v-4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2m-7-7v7'/></svg>",
+      "imageUrl": "https://files.catbox.moe/t71jun.webp"
     },
     {
       "id": 27,
@@ -779,7 +809,8 @@
         "Syntax Validator & Linter: Real-time validation of paths and wildcards to catch syntax errors before exporting",
         "Multi-Sitemap Support: Input and manage multiple XML sitemap URLs within the generated file",
         "Dark/Light Mode UI: Interface theme toggle for improved developer experience during late-night debugging"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/72v8a2.webp"
     },
     {
       "id": 28,
@@ -797,7 +828,8 @@
         "Bulk Export: Download generated UUIDs as a .txt, .csv, or .json file",
         "UUID Validator & Decoder: Input an existing UUID to check its version, variant, and extracted timestamp"
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>",
+      "imageUrl": "https://files.catbox.moe/5tjip8.webp"
     },
     {
       "id": 29,
@@ -816,7 +848,8 @@
         "Response visualizer: pretty JSON/XML, raw, table view, headers, and hex preview",
         "Request history & collections saved locally in your browser (localStorage)",
         "Copy response body or a ready-to-run cURL command; 100% client-side, no tracking"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/2dcpz8.webp"
     },
     {
       "id": 30,
@@ -837,7 +870,8 @@
         "Milestone breakdown: Display intermediate milestones (e.g., 1-month starter emergency fund, 3-month baseline) with actionable achievement dates."
       ],
       "status": "live",
-      "updatedAt": "2026-12-07"
+      "updatedAt": "2026-12-07",
+      "imageUrl": "https://files.catbox.moe/16xxyt.webp"
     },
     {
       "id": 31,
@@ -858,7 +892,8 @@
         "Custom Field Addition: Add unlimited custom asset and liability rows beyond defaults."
       ],
       "status": "live",
-      "updatedAt": "2026-12-07"
+      "updatedAt": "2026-12-07",
+      "imageUrl": "https://files.catbox.moe/nb4ws4.webp"
     },
     {
       "id": 32,
@@ -876,7 +911,8 @@
         "Currency selector — USD, INR, EUR, GBP, CAD and AUD with local number formatting, remembered in your browser."
       ],
       "status": "live",
-      "updatedAt": "2026-12-07"
+      "updatedAt": "2026-12-07",
+      "imageUrl": "https://files.catbox.moe/01fg46.webp"
     },
     {
       "id": 33,
@@ -893,7 +929,8 @@
       ],
       "status": "live",
       "updatedAt": "2026-12-08",
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='22 12 18 12 15 21 9 3 6 12 2 12'/><line x1='12' y1='22' x2='12' y2='2'/><path d='M5 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-1'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='22 12 18 12 15 21 9 3 6 12 2 12'/><line x1='12' y1='22' x2='12' y2='2'/><path d='M5 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-1'/></svg>",
+      "imageUrl": "https://files.catbox.moe/rsxvuz.webp"
     },
     {
       "slug": "us-self-employment-tax-calculator",
@@ -912,7 +949,8 @@
         "100% client-side in your browser — no sign-up or data uploads"
       ],
       "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M6 12h.01M18 12h.01\"/></svg>",
-      "id": "us-self-employment-tax-calculator"
+      "id": "us-self-employment-tax-calculator",
+      "imageUrl": "https://files.catbox.moe/um9edy.webp"
     },
     {
       "slug": "us-rent-vs-buy-calculator",
@@ -932,7 +970,8 @@
         "Exact buy break-even year including 6% selling costs and closing costs",
         "100% client-side in your browser - no sign-up, no paywall, no data upload"
       ],
-      "id": "us-rent-vs-buy-calculator"
+      "id": "us-rent-vs-buy-calculator",
+      "imageUrl": "https://files.catbox.moe/281ysj.webp"
     },
     {
       "id": "us-student-loan-payoff-calculator",
@@ -951,7 +990,8 @@
         "Multi-loan consolidation calculator with weighted-average rate (federal 1/8% rounding)",
         "Student loan interest tax deduction estimator (max $2,500) with AGI phaseout",
         "Shareable result link, copy summary, 100% client-side — no sign-up"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/n1v4dr.webp"
     },
     {
       "id": "tdee-calorie-calculator",
@@ -971,7 +1011,8 @@
         "Per-meal calorie and macro split (1–8 meals/day)",
         "Macro preset quick buttons: Balanced, High Protein, Low Carb, Keto",
         "Shareable result link and embeddable iframe widget"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/o6cmh0.webp"
     },
     {
       "id": "compound-interest-calculator",
@@ -991,7 +1032,8 @@
         "Currency selector (USD, EUR, GBP, INR, CAD, AUD) saved in your browser",
         "Year-by-year schedule with CSV export",
         "Shareable result link and embeddable iframe widget"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/59yi03.webp"
     },
     {
       "id": "us-rmd-calculator",
@@ -1013,7 +1055,8 @@
         "Roth IRA conversion planner: estimated tax due and year-1 RMD reduction",
         "Projected 10-year RMD schedule with deadlines",
         "Shareable result link and embeddable iframe widget"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/6xsmhb.webp"
     },
     {
       "id": "us-hsa-fsa-calculator",
@@ -1034,7 +1077,8 @@
         "HDHP deductible and out-of-pocket maximum comparison",
         "Qualified Medical Expenses (QME) category estimate checklist",
         "Shareable result link and embeddable iframe widget"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/9bk40r.webp"
     },
     {
       "id": 44,
@@ -1052,7 +1096,8 @@
         "Full amortization: month-by-month payment, interest, principal and balance schedule.",
         "Payoff date: estimated loan payoff month and year.",
         "Copy, print, reset: share results instantly; everything runs locally in your browser."
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/hofnnz.webp"
     },
     {
       "id": 41,
@@ -1070,7 +1115,8 @@
         "Export results as Markdown, TXT or a print-to-PDF page.",
         "Live word counter and estimated Gemini token count for input and output.",
         "Bring-your-own Gemini API key stored only in the browser — no Tools Maya server in the middle."
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/2r9xnn.webp"
     },
     {
       "id": 42,
@@ -1088,7 +1134,8 @@
         "Merge multiple PDFs in your chosen order with zero uploads and no sign-up.",
         "Download the merged PDF directly to your device."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='14' rx='1'/><rect x='14' y='3' width='7' height='14' rx='1'/><path d='M12 10l2 2 2-2'/><line x1='12' y1='16' x2='12' y2='22'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='14' rx='1'/><rect x='14' y='3' width='7' height='14' rx='1'/><path d='M12 10l2 2 2-2'/><line x1='12' y1='16' x2='12' y2='22'/></svg>",
+      "imageUrl": "https://files.catbox.moe/mrjmah.webp"
     },
     {
       "id": "bmi-calculator",
@@ -1106,7 +1153,8 @@
         "Alternative indices: Ponderal Index and Body Adiposity Index.",
         "Local BMI history with a trend chart of recent readings."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/><path d='M9 12l2 2 4-4M12 22V2'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/><path d='M9 12l2 2 4-4M12 22V2'/></svg>",
+      "imageUrl": "https://files.catbox.moe/abuygr.webp"
     },
     {
       "id": "word-counter",
@@ -1124,7 +1172,8 @@
         "Text-to-speech preview using the browser voice engine.",
         "Word goal tracker with progress bar saved in local storage."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/><path d='M4 12h16M4 18h16M12 18h-8M12 6h-6'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/><path d='M4 12h16M4 18h16M12 18h-8M12 6h-6'/></svg>",
+      "imageUrl": "https://files.catbox.moe/yor3vx.webp"
     },
     {
       "id": "unit-converter",
@@ -1142,7 +1191,8 @@
         "100% client-side and offline-ready with zero ads or sign-up"
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' y1='2' x2='12' y2='22'/><line x1='2' y1='12' x2='22' y2='12'/><path d='M17 21h-2.43a.18.18 0 0 1-.165-.108l-1.6-4.7a.18.18 0 0 1 .03-.22l2.23-1.12a.18.18 0 0 1 .225.03l.84 2.53a.18.18 0 0 0 .165.108H17a.18.18 0 0 1 0 .36M6 9l1.88 5.63a.18.18 0 0 0 .165.108h4.91a.18.18 0 0 0 .165-.108l1.88-5.63a.18.18 0 0 1 .225-.03h1.82a.18.18 0 0 1 .165.108l-1.6 4.7a.18.18 0 0 0 .03.22l2.23 1.12a.18.18 0 0 1 .225-.03z'/></svg>",
-      "searchVolume": 165000
+      "searchVolume": 165000,
+      "imageUrl": "https://files.catbox.moe/uahuec.webp"
     },
     {
       "id": "random-number-generator",
@@ -1160,7 +1210,8 @@
         "Instant stats: count, sum, average, min, max, range",
         "Export results to CSV, TXT, or JSON — 100% local, no sign-up"
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='M12 6l0 4M12 14l0 4M9 12l2 2M15 12l-2 2'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='M12 6l0 4M12 14l0 4M9 12l2 2M15 12l-2 2'/></svg>",
+      "imageUrl": "https://files.catbox.moe/ppxbma.webp"
     },
     {
       "id": "color-picker",
@@ -1182,7 +1233,8 @@
         "Save recent colors as swatches; clear palette anytime.",
         "Mobile-first UI, zero ads, zero sign-up, everything runs locally."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='2' width='20' height='20' rx='2' ry='2'/><path d='M12 4l2 8 4 4M9 12l2 2 4-4'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='2' width='20' height='20' rx='2' ry='2'/><path d='M12 4l2 8 4 4M9 12l2 2 4-4'/></svg>",
+      "imageUrl": "https://files.catbox.moe/ziacpf.webp"
     },
     {
       "id": "image-resizer",
@@ -1199,7 +1251,8 @@
         "Single or multiple images with per-image preview and download.",
         "Mobile-first UI, zero ads, zero sign-up, everything runs locally."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2' ry='2'/><path d='M3 9h18M9 21V3'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2' ry='2'/><path d='M3 9h18M9 21V3'/></svg>",
+      "imageUrl": "https://files.catbox.moe/cdpkub.webp"
     },
     {
       "id": "screenshot-beautifier",
@@ -1217,7 +1270,8 @@
         "Export as PNG, JPG, or WEBP — or copy image to clipboard.",
         "Live rendering with progress feedback; 100% local, no uploads."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2'/><line x1='8' y1='21' x2='16' y2='21'/><line x1='12' y1='17' x2='12' y2='21'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2'/><line x1='8' y1='21' x2='16' y2='21'/><line x1='12' y1='17' x2='12' y2='21'/></svg>",
+      "imageUrl": "https://files.catbox.moe/pqjnl4.webp"
     },
     {
       "id": "image-compressor",
@@ -1234,7 +1288,8 @@
         "Single or multiple images with individual or bulk download.",
         "Mobile-first UI, zero ads, zero sign-up, everything runs locally."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2' ry='2'/><path d='M8 3v3a2 2 0 0 1 2 2v3M3 16h3a2 2 0 0 1 2 2v3M15 3v3a2 2 0 0 1 2 2v3M21 16h-3a2 2 0 0 1-2-2v-3'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2' ry='2'/><path d='M8 3v3a2 2 0 0 1 2 2v3M3 16h3a2 2 0 0 1 2 2v3M15 3v3a2 2 0 0 1 2 2v3M21 16h-3a2 2 0 0 1-2-2v-3'/></svg>",
+      "imageUrl": "https://files.catbox.moe/ilwu20.webp"
     },
     {
       "id": 43,
@@ -1253,7 +1308,8 @@
         "Smaller files: choose JPEG quality, max resolution, or a target PDF size (e.g. under 1 MB) for email/WhatsApp.",
         "No watermark, no sign-up: every page is generated on your device and downloads instantly.",
         "Private by design: images never leave the browser, so IDs and family photos stay private."
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/uqzh44.webp"
     },
     {
       "id": "discount-calculator",
@@ -1271,7 +1327,8 @@
         "Compare deals: see which offer gives the lowest final price and biggest savings.",
         "Global currencies (USD, EUR, GBP, INR, JPY, AED and more), instant client-side, no ads, no sign-up."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>",
+      "imageUrl": "https://files.catbox.moe/7so9m7.webp"
     },
     {
       "id": "text-to-speech",
@@ -1289,7 +1346,8 @@
         "Saved voice presets in local storage and local audio export to WAV/WebM.",
         "Voice select, rate, pitch, volume, play, pause and stop controls."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 5L6 9v2a6 6 0 0 0 6 6v6a6 6 0 0 0 6-6V9l-5-4z'/><path d='M19 9v2a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 5L6 9v2a6 6 0 0 0 6 6v6a6 6 0 0 0 6-6V9l-5-4z'/><path d='M19 9v2a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z'/></svg>",
+      "imageUrl": "https://files.catbox.moe/lqoi21.webp"
     },
     {
       "id": "password-strength-checker",
@@ -1307,7 +1365,8 @@
         "Opt-in Have I Been Pwned k-anonymity check with live 0-100% progress; only a 5-character hash prefix is sent.",
         "Flags sequential patterns, repeated characters and common passwords; show/hide toggle."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='11' width='18' height='11' rx='2' ry='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4M7 11v4a5 5 0 0 0 10 0v-4'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='11' width='18' height='11' rx='2' ry='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4M7 11v4a5 5 0 0 0 10 0v-4'/></svg>",
+      "imageUrl": "https://files.catbox.moe/nod82j.webp"
     },
     {
       "id": "random-wheel-spinner",
@@ -1325,7 +1384,8 @@
         "Optional centre logo drawn on the wheel canvas.",
         "Winner history export as CSV or JSON."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1'/></svg>",
+      "imageUrl": "https://files.catbox.moe/5ug32i.webp"
     },
     {
       "id": "screen-recorder",
@@ -1342,7 +1402,8 @@
         "Preview and download recording locally as WebM (no upload).",
         "100% private, no watermark, no sign-up."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='3' fill='currentColor' stroke='none'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='3' fill='currentColor' stroke='none'/></svg>",
+      "imageUrl": "https://files.catbox.moe/3inj9z.webp"
     },
     {
       "id": "percentage-calculator",
@@ -1360,7 +1421,8 @@
         "Currency selector using Intl.NumberFormat, remembered on your device.",
         "Download calculation history as CSV."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='19' y1='5' x2='5' y2='19'/><circle cx='6.5' cy='6.5' r='2.5'/><circle cx='17.5' cy='17.5' r='2.5'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='19' y1='5' x2='5' y2='19'/><circle cx='6.5' cy='6.5' r='2.5'/><circle cx='17.5' cy='17.5' r='2.5'/></svg>",
+      "imageUrl": "https://files.catbox.moe/vmsuod.webp"
     },
     {
       "id": "typing-speed-test",
@@ -1378,7 +1440,8 @@
         "Themes (light, dark, solarized) and optional WebAudio key sounds.",
         "Local test history with personal best and average, up to 25 recent runs."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='6' width='20' height='12' rx='2'/><path d='M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='6' width='20' height='12' rx='2'/><path d='M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6'/></svg>",
+      "imageUrl": "https://files.catbox.moe/3qdpbc.webp"
     },
     {
       "id": "gpa-grade-calculator",
@@ -1396,7 +1459,8 @@
         "Grade reference table, copy-to-clipboard and print-ready summary.",
         "Mobile-friendly, zero ads, zero sign-up, fully client-side."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 10L12 5 2 10l10 5 10-5z'/><path d='M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5'/><path d='M22 10v6'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 10L12 5 2 10l10 5 10-5z'/><path d='M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5'/><path d='M22 10v6'/></svg>",
+      "imageUrl": "https://files.catbox.moe/eejr5y.webp"
     },
     {
       "slug": "hash-checksum-generator",
@@ -1414,7 +1478,8 @@
       ],
       "status": "live",
       "updatedAt": "2026-12-09",
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/><rect x='3' y='13' width='18' height='7' rx='2' ry='2'/><path d='M7 17h10M7 13h10'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/><rect x='3' y='13' width='18' height='7' rx='2' ry='2'/><path d='M7 17h10M7 13h10'/></svg>",
+      "imageUrl": "https://files.catbox.moe/g6hka6.webp"
     },
     {
       "id": 65,
@@ -1432,7 +1497,8 @@
         "Per-line tax table and visual chart, copy-to-clipboard and print-ready summary.",
         "100% client-side with no sign-up, no ads and no salary data leaving the browser."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='5' width='20' height='14' rx='3'/><path d='M2 10h20'/><circle cx='17' cy='15' r='1'/><path d='M6 15h4'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='5' width='20' height='14' rx='3'/><path d='M2 10h20'/><circle cx='17' cy='15' r='1'/><path d='M6 15h4'/></svg>",
+      "imageUrl": "https://files.catbox.moe/gsmqx1.webp"
     },
     {
       "id": 66,
@@ -1450,7 +1516,8 @@
         "Rebar grid estimate with spacing, #3/#4/#5 bar sizes, total length and weight.",
         "Copy-ready summary, full breakdown and step-by-step formulas, all client-side with no sign-up."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'><rect x='3' y='14' width='8' height='6'/><rect x='13' y='14' width='8' height='6'/><rect x='8' y='7' width='8' height='6'/><path d='M3 20h18'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'><rect x='3' y='14' width='8' height='6'/><rect x='13' y='14' width='8' height='6'/><rect x='8' y='7' width='8' height='6'/><path d='M3 20h18'/></svg>",
+      "imageUrl": "https://files.catbox.moe/uper84.webp"
     },
     {
       "slug": "gta-6-release-countdown",
@@ -1473,7 +1540,8 @@
       "createdAt": "2026-12-05",
       "rankDate": "2026-12-05",
       "needsFix": false,
-      "id": 67
+      "id": 67,
+      "imageUrl": "https://files.catbox.moe/7e6ur5.webp"
     },
     {
       "slug": "gta-6-map-size-comparison",
@@ -1496,7 +1564,8 @@
       "createdAt": "2026-12-05",
       "rankDate": "2026-12-05",
       "needsFix": false,
-      "id": 68
+      "id": 68,
+      "imageUrl": "https://files.catbox.moe/l6v0r8.webp"
     },
     {
       "slug": "gta-6-pc-requirements-checker",
@@ -1519,7 +1588,8 @@
       "createdAt": "2026-12-05",
       "rankDate": "2026-12-05",
       "needsFix": false,
-      "id": 69
+      "id": 69,
+      "imageUrl": "https://files.catbox.moe/8t9l0h.webp"
     },
     {
       "slug": "gta-6-preorder-price-calculator",
@@ -1542,7 +1612,8 @@
       "createdAt": "2026-12-05",
       "rankDate": "2026-12-05",
       "needsFix": false,
-      "id": 70
+      "id": 70,
+      "imageUrl": "https://files.catbox.moe/cq9g9h.webp"
     },
     {
       "slug": "gta-6-download-size-calculator",
@@ -1565,7 +1636,8 @@
       "createdAt": "2026-12-05",
       "rankDate": "2026-12-05",
       "needsFix": false,
-      "id": 71
+      "id": 71,
+      "imageUrl": "https://files.catbox.moe/3v619l.webp"
     },
     {
       "slug": "gta-6-heist-payout-splitter",
@@ -1588,7 +1660,8 @@
       "createdAt": "2026-12-05",
       "rankDate": "2026-12-05",
       "needsFix": false,
-      "id": 72
+      "id": 72,
+      "imageUrl": "https://files.catbox.moe/kejrdg.webp"
     },
     {
       "slug": "gta-6-money-grind-calculator",
@@ -1611,7 +1684,8 @@
       "createdAt": "2026-12-05",
       "rankDate": "2026-12-05",
       "needsFix": false,
-      "id": 73
+      "id": 73,
+      "imageUrl": "https://files.catbox.moe/xflh5x.webp"
     },
     {
       "slug": "gta-6-wanted-level-calculator",
@@ -1634,7 +1708,8 @@
       "createdAt": "2026-12-05",
       "rankDate": "2026-12-05",
       "needsFix": false,
-      "id": 74
+      "id": 74,
+      "imageUrl": "https://files.catbox.moe/2grdqf.webp"
     },
     {
       "slug": "gta-6-name-generator",
@@ -1657,7 +1732,8 @@
       "createdAt": "2026-12-05",
       "rankDate": "2026-12-05",
       "needsFix": false,
-      "id": 75
+      "id": 75,
+      "imageUrl": "https://files.catbox.moe/xqp8hw.webp"
     },
     {
       "slug": "gta-6-license-plate-maker",
@@ -1680,7 +1756,8 @@
       "createdAt": "2026-12-05",
       "rankDate": "2026-12-05",
       "needsFix": false,
-      "id": 76
+      "id": 76,
+      "imageUrl": "https://files.catbox.moe/opm5ul.webp"
     },
     {
       "slug": "gta-6-rp-level-calculator",
@@ -1703,7 +1780,8 @@
       "createdAt": "2026-12-05",
       "rankDate": "2026-12-05",
       "needsFix": false,
-      "id": 77
+      "id": 77,
+      "imageUrl": "https://files.catbox.moe/i11ysh.webp"
     },
     {
       "slug": "gta-6-stat-build-planner",
@@ -1726,7 +1804,8 @@
       "createdAt": "2026-12-05",
       "rankDate": "2026-12-05",
       "needsFix": false,
-      "id": 78
+      "id": 78,
+      "imageUrl": "https://files.catbox.moe/pibr2v.webp"
     },
     {
       "slug": "gta-6-release-timezone-converter",
@@ -1749,7 +1828,8 @@
       "createdAt": "2026-12-05",
       "rankDate": "2026-12-05",
       "needsFix": false,
-      "id": 79
+      "id": 79,
+      "imageUrl": "https://files.catbox.moe/n0e0fa.webp"
     },
     {
       "slug": "gta-6-vehicle-upgrade-cost-calculator",
@@ -1772,7 +1852,8 @@
       "createdAt": "2026-12-05",
       "rankDate": "2026-12-05",
       "needsFix": false,
-      "id": 80
+      "id": 80,
+      "imageUrl": "https://files.catbox.moe/hk7l4w.webp"
     },
     {
       "slug": "gta-6-fps-performance-estimator",
@@ -1795,7 +1876,8 @@
       "createdAt": "2026-12-05",
       "rankDate": "2026-12-05",
       "needsFix": false,
-      "id": 81
+      "id": 81,
+      "imageUrl": "https://files.catbox.moe/mczeyg.webp"
     },
     {
       "slug": "gta-6-business-profit-calculator",
@@ -1818,7 +1900,8 @@
       "createdAt": "2026-12-05",
       "rankDate": "2026-12-05",
       "needsFix": false,
-      "id": 82
+      "id": 82,
+      "imageUrl": "https://files.catbox.moe/q6iagv.webp"
     },
     {
       "slug": "gta-6-gta5-comparison-tool",
@@ -1841,7 +1924,8 @@
       "createdAt": "2026-12-05",
       "rankDate": "2026-12-05",
       "needsFix": false,
-      "id": 83
+      "id": 83,
+      "imageUrl": "https://files.catbox.moe/6k6e88.webp"
     },
     {
       "slug": "gta-6-trivia-quiz",
@@ -1864,7 +1948,8 @@
       "createdAt": "2026-12-05",
       "rankDate": "2026-12-05",
       "needsFix": false,
-      "id": 84
+      "id": 84,
+      "imageUrl": "https://files.catbox.moe/3k6jo1.webp"
     },
     {
       "slug": "gta-6-mission-payout-planner",
@@ -1887,7 +1972,8 @@
       "createdAt": "2026-12-05",
       "rankDate": "2026-12-05",
       "needsFix": false,
-      "id": 85
+      "id": 85,
+      "imageUrl": "https://files.catbox.moe/n56v2b.webp"
     },
     {
       "slug": "gta-6-radio-station-picker",
@@ -1910,7 +1996,8 @@
       "createdAt": "2026-12-05",
       "rankDate": "2026-12-05",
       "needsFix": false,
-      "id": 86
+      "id": 86,
+      "imageUrl": "https://files.catbox.moe/qz2zxv.webp"
     },
     {
       "id": 87,
@@ -1932,7 +2019,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/sp1ca9.webp"
     },
     {
       "id": 88,
@@ -1954,7 +2042,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/eg1w0c.webp"
     },
     {
       "id": 89,
@@ -1976,7 +2065,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/cvyrby.webp"
     },
     {
       "id": 90,
@@ -1998,7 +2088,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/wochqa.webp"
     },
     {
       "id": 91,
@@ -2020,7 +2111,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/od5x19.webp"
     },
     {
       "id": 92,
@@ -2042,7 +2134,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/ysla1n.webp"
     },
     {
       "id": 93,
@@ -2064,7 +2157,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/q0vvoj.webp"
     },
     {
       "id": 94,
@@ -2086,7 +2180,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/9qjqmr.webp"
     },
     {
       "id": 95,
@@ -2108,7 +2203,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/u8bgua.webp"
     },
     {
       "id": 96,
@@ -2130,7 +2226,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/asrzw1.webp"
     },
     {
       "id": 97,
@@ -2152,7 +2249,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/4q715n.webp"
     },
     {
       "id": 98,
@@ -2174,7 +2272,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/cfxan1.webp"
     },
     {
       "id": 99,
@@ -2196,7 +2295,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/ig1ozd.webp"
     },
     {
       "id": 100,
@@ -2218,7 +2318,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/klxq6b.webp"
     },
     {
       "id": 101,
@@ -2240,7 +2341,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/6p6n0u.webp"
     },
     {
       "id": 102,
@@ -2262,7 +2364,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/2ijzd7.webp"
     },
     {
       "id": 103,
@@ -2284,7 +2387,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/anmxmn.webp"
     },
     {
       "id": 104,
@@ -2306,7 +2410,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/6qdq5a.webp"
     },
     {
       "id": 105,
@@ -2328,7 +2433,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/gcidhy.webp"
     },
     {
       "id": 106,
@@ -2350,7 +2456,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/t2eiyt.webp"
     },
     {
       "id": 107,
@@ -2372,7 +2479,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/73hmr1.webp"
     },
     {
       "id": 108,
@@ -2394,7 +2502,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/dimr9s.webp"
     },
     {
       "id": 109,
@@ -2416,7 +2525,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/co1a80.webp"
     },
     {
       "id": 110,
@@ -2438,7 +2548,8 @@
       "updatedAt": "2026-12-06",
       "createdAt": "2026-12-06",
       "rankDate": "2026-12-06",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/adzod8.webp"
     },
     {
       "id": 111,
@@ -2459,7 +2570,8 @@
       "updatedAt": "2026-12-07",
       "createdAt": "2026-12-07",
       "rankDate": "2026-12-07",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/m9yxr3.webp"
     },
     {
       "id": 112,
@@ -2480,7 +2592,8 @@
       "updatedAt": "2026-12-07",
       "createdAt": "2026-12-07",
       "rankDate": "2026-12-07",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/z9mxq4.webp"
     },
     {
       "id": 113,
@@ -2502,7 +2615,8 @@
       "updatedAt": "2026-12-07",
       "createdAt": "2026-12-07",
       "rankDate": "2026-12-07",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/hec986.webp"
     },
     {
       "id": 114,
@@ -2526,7 +2640,8 @@
       "updatedAt": "2026-12-07",
       "createdAt": "2026-12-07",
       "rankDate": "2026-12-07",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/b5ea7q.webp"
     },
     {
       "id": 115,
@@ -2549,7 +2664,8 @@
       "updatedAt": "2026-12-08",
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/6g6ydu.webp"
     },
     {
       "id": 116,
@@ -2572,7 +2688,8 @@
       "updatedAt": "2026-12-08",
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/catsl5.webp"
     },
     {
       "id": 117,
@@ -2595,7 +2712,8 @@
       "updatedAt": "2026-12-08",
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/0k66j0.webp"
     },
     {
       "id": 118,
@@ -2619,7 +2737,8 @@
       "updatedAt": "2026-12-08",
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/2ue992.webp"
     },
     {
       "id": 119,
@@ -2644,7 +2763,8 @@
       "updatedAt": "2026-12-08",
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/5r08mb.webp"
     },
     {
       "id": 120,
@@ -2665,7 +2785,8 @@
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Monthly or Annual gross income toggle with automatic 28% max housing budget",
         "Shareable result link and embeddable widget support — 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/uuax5i.webp"
     },
     {
       "id": 121,
@@ -2686,7 +2807,8 @@
         "Full PITI breakdown: Principal & Interest, Property Tax, Insurance, and HOA",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/dh015i.webp"
     },
     {
       "id": 122,
@@ -2707,7 +2829,8 @@
         "Monthly or Annual after-tax income toggle",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/8miopy.webp"
     },
     {
       "id": 123,
@@ -2728,7 +2851,8 @@
         "Cumulative inflation percentage and purchasing power lost metrics",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/u6uomj.webp"
     },
     {
       "id": 124,
@@ -2748,7 +2872,8 @@
         "Computes Annualized ROI (CAGR) over any holding period in years",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/wxz6vb.webp"
     },
     {
       "id": 125,
@@ -2768,7 +2893,8 @@
         "Displays Gross Profit and Cost % of Revenue",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/z2w5jp.webp"
     },
     {
       "id": 126,
@@ -2789,7 +2915,8 @@
         "Target Profit planner showing exact units and revenue needed",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/qsassg.webp"
     },
     {
       "id": 127,
@@ -2810,7 +2937,8 @@
         "Displays Effective APY and Total Return %",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/varzy8.webp"
     },
     {
       "id": 128,
@@ -2830,7 +2958,8 @@
         "Computes Dividend Yield % and Total Portfolio Value",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/u47hs3.webp"
     },
     {
       "id": 129,
@@ -2850,7 +2979,8 @@
         "Supports Time Period in either Years or Months",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/xqg44o.webp"
     },
     {
       "id": 130,
@@ -2871,7 +3001,8 @@
         "Side-by-side original vs. accelerated payoff comparison",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/vhb1r1.webp"
     },
     {
       "id": 131,
@@ -2891,7 +3022,8 @@
         "Calculates exact tripling time (3x) and doubled portfolio value",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/81t59a.webp"
     },
     {
       "id": 132,
@@ -2912,7 +3044,8 @@
         "Computes Effective Gross Income and Gross Rent Multiplier (GRM)",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/lu53d3.webp"
     },
     {
       "id": 133,
@@ -2933,7 +3066,8 @@
         "Extra monthly payment slider to accelerate debt freedom",
         "Multi-currency support (USD, INR, EUR, GBP, CAD, AUD) with Intl.NumberFormat",
         "Shareable result link and embeddable widget support — 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/4kn3zs.webp"
     },
     {
       "slug": "ai-story-generator",
@@ -2953,7 +3087,8 @@
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
       "needsFix": false,
-      "id": 134
+      "id": 134,
+      "imageUrl": "https://files.catbox.moe/ae9e6u.webp"
     },
     {
       "slug": "ai-blog-writer",
@@ -2973,7 +3108,8 @@
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
       "needsFix": false,
-      "id": 135
+      "id": 135,
+      "imageUrl": "https://files.catbox.moe/hi0ixa.webp"
     },
     {
       "slug": "ai-paraphraser",
@@ -2993,7 +3129,8 @@
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
       "needsFix": false,
-      "id": 136
+      "id": 136,
+      "imageUrl": "https://files.catbox.moe/piwalb.webp"
     },
     {
       "slug": "ai-email-writer",
@@ -3013,7 +3150,8 @@
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
       "needsFix": false,
-      "id": 137
+      "id": 137,
+      "imageUrl": "https://files.catbox.moe/cim1wt.webp"
     },
     {
       "slug": "ai-seo-meta-generator",
@@ -3033,7 +3171,8 @@
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
       "needsFix": false,
-      "id": 138
+      "id": 138,
+      "imageUrl": "https://files.catbox.moe/87lruz.webp"
     },
     {
       "slug": "youtube-seo-generator",
@@ -3053,7 +3192,8 @@
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
       "needsFix": false,
-      "id": 139
+      "id": 139,
+      "imageUrl": "https://files.catbox.moe/czyp3w.webp"
     },
     {
       "slug": "serp-snippet-preview",
@@ -3073,7 +3213,8 @@
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
       "needsFix": false,
-      "id": 140
+      "id": 140,
+      "imageUrl": "https://files.catbox.moe/t4vtx0.webp"
     },
     {
       "slug": "keyword-density-checker",
@@ -3093,7 +3234,8 @@
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
       "needsFix": false,
-      "id": 141
+      "id": 141,
+      "imageUrl": "https://files.catbox.moe/uqj18w.webp"
     },
     {
       "slug": "ai-essay-writer",
@@ -3113,7 +3255,8 @@
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
       "needsFix": false,
-      "id": 142
+      "id": 142,
+      "imageUrl": "https://files.catbox.moe/hysa8p.webp"
     },
     {
       "slug": "ai-poem-lyrics-generator",
@@ -3133,7 +3276,8 @@
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
       "needsFix": false,
-      "id": 143
+      "id": 143,
+      "imageUrl": "https://files.catbox.moe/qrf2h7.webp"
     },
     {
       "slug": "ai-social-career-writer",
@@ -3153,7 +3297,8 @@
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
       "needsFix": false,
-      "id": 144
+      "id": 144,
+      "imageUrl": "https://files.catbox.moe/m1ufde.webp"
     },
     {
       "id": 145,
@@ -3174,7 +3319,8 @@
       "updatedAt": "2026-12-08",
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/3dtgo6.webp"
     },
     {
       "id": 146,
@@ -3195,7 +3341,8 @@
       "updatedAt": "2026-12-08",
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/um2dul.webp"
     },
     {
       "id": 147,
@@ -3216,7 +3363,8 @@
       "updatedAt": "2026-12-08",
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/2vtny5.webp"
     },
     {
       "id": 148,
@@ -3237,7 +3385,8 @@
       "updatedAt": "2026-12-08",
       "createdAt": "2026-12-08",
       "rankDate": "2026-12-08",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/b3hjrq.webp"
     },
     {
       "slug": "ai-text-cleaner",
@@ -3257,7 +3406,8 @@
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
       "needsFix": false,
-      "id": 149
+      "id": 149,
+      "imageUrl": "https://files.catbox.moe/7kge6m.webp"
     },
     {
       "id": 150,
@@ -3278,7 +3428,8 @@
         "Export a true vector SVG from draw and type modes that never blurs.",
         "Copy the signature image straight to the clipboard — 100% local, no account."
       ],
-      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 17c3-1 4.5-4 6-7s2.5-4 4-4 1.5 2 .5 4.5S10 15 10 16.5 11 19 13 18s3-3.5 4.5-3.5c1 0 1.2.8 2.5.8 1 0 1.5-.4 1-1.3-.4-.7-1.2-1-1.5-2\"/><path d=\"M4 21h16\"/></svg>"
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 17c3-1 4.5-4 6-7s2.5-4 4-4 1.5 2 .5 4.5S10 15 10 16.5 11 19 13 18s3-3.5 4.5-3.5c1 0 1.2.8 2.5.8 1 0 1.5-.4 1-1.3-.4-.7-1.2-1-1.5-2\"/><path d=\"M4 21h16\"/></svg>",
+      "imageUrl": "https://files.catbox.moe/fyz80v.webp"
     },
     {
       "id": 151,
@@ -3299,7 +3450,8 @@
         "Optional hourly rate with overtime multiplier for an estimated gross pay total.",
         "Download the timesheet as CSV or print a clean one-page time card — 100% local."
       ],
-      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/><path d=\"M9 15h2v4\"/><path d=\"M14 15h2\"/></svg>"
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/><path d=\"M9 15h2v4\"/><path d=\"M14 15h2\"/></svg>",
+      "imageUrl": "https://files.catbox.moe/5ey45r.webp"
     },
     {
       "id": 152,
@@ -3321,7 +3473,8 @@
       "updatedAt": "2026-12-09",
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/vwo8ad.webp"
     },
     {
       "id": 153,
@@ -3343,7 +3496,8 @@
       "updatedAt": "2026-12-09",
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/dkkaz5.webp"
     },
     {
       "id": 154,
@@ -3365,7 +3519,8 @@
       "updatedAt": "2026-12-09",
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/4qrbur.webp"
     },
     {
       "id": 155,
@@ -3387,7 +3542,8 @@
       "updatedAt": "2026-12-09",
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/d90u1s.webp"
     },
     {
       "id": "code-screenshot-generator",
@@ -3404,7 +3560,8 @@
         "Simple syntax coloring for common keywords, strings, numbers, comments.",
         "Copy image or download — 100% local, no upload, no watermark."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='16 18 22 12 16 6'/><polyline points='8 6 2 12 8 18'/><line x1='13' y1='4' x2='11' y2='20'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='16 18 22 12 16 6'/><polyline points='8 6 2 12 8 18'/><line x1='13' y1='4' x2='11' y2='20'/></svg>",
+      "imageUrl": "https://files.catbox.moe/c5cjh6.webp"
     },
     {
       "id": 156,
@@ -3426,7 +3583,7 @@
         "Adjustable output quality (10-100) for WebP and JPG",
         "100% client-side Canvas rendering with zero server uploads"
       ],
-      "imageUrl": "https://files.catbox.moe/jy8ida.webp",
+      "imageUrl": "https://files.catbox.moe/jaingp.webp",
       "imageCdn": "catbox",
       "imageUpdatedAt": "2026-12-19T08:03:01.892260Z"
     },
@@ -3451,7 +3608,8 @@
         "Standard VAT rate table by country for quick reference.",
         "100% local: every calculation runs in your browser — no uploads, no account, no ads."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='18' rx='2'/><path d='M8 9h8M8 13h4M12 7v10M16 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0z'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='18' rx='2'/><path d='M8 9h8M8 13h4M12 7v10M16 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0z'/></svg>",
+      "imageUrl": "https://files.catbox.moe/pn1m0e.webp"
     },
     {
       "id": 158,
@@ -3472,7 +3630,8 @@
         "Negative prompt and extra details fields for fine-tuning.",
         "Shareable result link and .txt download — one click each.",
         "100% local: every prompt builds in your browser — no uploads, no account, no ads."
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/1qsdfa.webp"
     },
     {
       "id": 159,
@@ -3494,7 +3653,8 @@
         "Copy the direct thumbnail link to clipboard in one click.",
         "One-click download with a descriptive filename.",
         "100% local: everything runs in your browser — no uploads, no account, no ads."
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/hg5bv0.webp"
     },
     {
       "id": 160,
@@ -3514,7 +3674,8 @@
         "Character, word and line count stats shown as you type.",
         "Copy result to clipboard, download as .txt, or share the exact setup via link.",
         "100% local: every conversion runs in your browser — no uploads, no account, no ads."
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/81qya5.webp"
     },
     {
       "id": 161,
@@ -3535,7 +3696,8 @@
         "Live preview as you type with input/output character stats.",
         "Copy result to clipboard, download as .txt, or share via link.",
         "100% local: every conversion runs in your browser — no uploads, no account, no ads."
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/c8n2x3.webp"
     },
     {
       "id": 162,
@@ -3557,7 +3719,8 @@
         "Copy to clipboard or download as .gitignore.",
         "Shareable link for your template selection.",
         "100% local: every conversion runs in your browser — no uploads, no account, no ads."
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/wohee5.webp"
     },
     {
       "id": 163,
@@ -3578,7 +3741,8 @@
         "Live preview as you type with input/output character stats.",
         "Copy result to clipboard, download as .txt, or share via link.",
         "100% local: every conversion runs in your browser — no uploads, no account, no ads."
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/l5hevz.webp"
     },
     {
       "id": 164,
@@ -3600,7 +3764,8 @@
         "Copy minified CSS or download as styles.min.css.",
         "Shareable link for your CSS input.",
         "100% local: every conversion runs in your browser — no uploads, no account, no ads."
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/io0yo6.webp"
     },
     {
       "id": 165,
@@ -3623,7 +3788,8 @@
         "Download as PNG.",
         "Shareable link for your configuration.",
         "100% local: images are drawn on canvas in your browser — no uploads, no account, no ads."
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/kzib2x.webp"
     },
     {
       "id": 167,
@@ -3644,7 +3810,8 @@
       "updatedAt": "2026-12-09",
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/tzlfjc.webp"
     },
     {
       "id": 168,
@@ -3666,7 +3833,7 @@
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
       "needsFix": false,
-      "imageUrl": "https://files.catbox.moe/u9svu9.webp",
+      "imageUrl": "https://files.catbox.moe/voae1b.webp",
       "imageCdn": "catbox",
       "imageUpdatedAt": "2026-12-19T08:03:01.891140Z"
     },
@@ -3689,7 +3856,8 @@
       "updatedAt": "2026-12-09",
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/jx26zp.webp"
     },
     {
       "id": 170,
@@ -3710,7 +3878,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/4mnrju.webp"
     },
     {
       "id": 171,
@@ -3731,7 +3900,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/0r5olv.webp"
     },
     {
       "id": 172,
@@ -3752,7 +3922,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/08976e.webp"
     },
     {
       "id": 173,
@@ -3773,7 +3944,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/vzpigg.webp"
     },
     {
       "id": 174,
@@ -3794,7 +3966,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/yalpk6.webp"
     },
     {
       "id": 175,
@@ -3815,7 +3988,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/z65vxt.webp"
     },
     {
       "id": 176,
@@ -3836,7 +4010,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/wi3e9b.webp"
     },
     {
       "id": 177,
@@ -3857,7 +4032,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/3tv2ah.webp"
     },
     {
       "id": 178,
@@ -3878,7 +4054,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/r3ppuu.webp"
     },
     {
       "slug": "minecraft-coordinate-distance",
@@ -3899,7 +4076,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/guvloz.webp"
     },
     {
       "slug": "minecraft-server-status",
@@ -3920,7 +4098,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-09",
       "rankDate": "2026-12-09",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/rquo94.webp"
     },
     {
       "id": 181,
@@ -3941,7 +4120,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/gw22zi.webp"
     },
     {
       "id": 182,
@@ -3962,7 +4142,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/q114f7.webp"
     },
     {
       "id": 183,
@@ -3983,7 +4164,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/2wpw5y.webp"
     },
     {
       "id": 184,
@@ -4004,7 +4186,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/w7i4o8.webp"
     },
     {
       "id": 185,
@@ -4025,7 +4208,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/fbx7cc.webp"
     },
     {
       "id": 186,
@@ -4046,7 +4230,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/93logs.webp"
     },
     {
       "id": 187,
@@ -4067,7 +4252,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/7d0y8w.webp"
     },
     {
       "id": 188,
@@ -4088,7 +4274,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/7m7e0m.webp"
     },
     {
       "id": 189,
@@ -4109,7 +4296,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/z47bni.webp"
     },
     {
       "id": 190,
@@ -4130,7 +4318,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/onfu42.webp"
     },
     {
       "id": 191,
@@ -4151,7 +4340,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/jswjz6.webp"
     },
     {
       "id": 192,
@@ -4172,7 +4362,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/l63lkl.webp"
     },
     {
       "id": 193,
@@ -4193,7 +4384,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/43c0z6.webp"
     },
     {
       "id": 194,
@@ -4214,7 +4406,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/pgyrrs.webp"
     },
     {
       "id": 195,
@@ -4235,7 +4428,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/f8r1x9.webp"
     },
     {
       "id": 196,
@@ -4256,7 +4450,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/hglf93.webp"
     },
     {
       "id": 197,
@@ -4277,7 +4472,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/rgr2v5.webp"
     },
     {
       "id": 198,
@@ -4298,7 +4494,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/uu48ml.webp"
     },
     {
       "id": 199,
@@ -4320,7 +4517,7 @@
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
       "needsFix": false,
-      "imageUrl": "https://files.catbox.moe/8p0jdh.webp",
+      "imageUrl": "https://files.catbox.moe/twr3g0.webp",
       "imageCdn": "catbox",
       "imageUpdatedAt": "2026-12-19T08:03:01.891491Z"
     },
@@ -4344,7 +4541,7 @@
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
       "needsFix": false,
-      "imageUrl": "https://files.catbox.moe/8bd1to.webp",
+      "imageUrl": "https://files.catbox.moe/8ihvth.webp",
       "imageCdn": "catbox",
       "imageUpdatedAt": "2026-12-19T08:03:01.891678Z"
     },
@@ -4368,7 +4565,7 @@
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
       "needsFix": false,
-      "imageUrl": "https://files.catbox.moe/6qsoto.webp",
+      "imageUrl": "https://files.catbox.moe/gxm9rr.webp",
       "imageCdn": "catbox",
       "imageUpdatedAt": "2026-12-19T08:03:01.892441Z"
     },
@@ -4392,7 +4589,7 @@
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
       "needsFix": false,
-      "imageUrl": "https://files.catbox.moe/j0h6be.webp",
+      "imageUrl": "https://files.catbox.moe/p5vvte.webp",
       "imageCdn": "catbox",
       "imageUpdatedAt": "2026-12-19T08:03:01.890959Z"
     },
@@ -4416,7 +4613,7 @@
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
       "needsFix": false,
-      "imageUrl": "https://files.catbox.moe/8qk3x1.webp",
+      "imageUrl": "https://files.catbox.moe/kuoust.webp",
       "imageCdn": "catbox",
       "imageUpdatedAt": "2026-12-19T08:03:01.891316Z"
     },
@@ -4440,7 +4637,7 @@
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
       "needsFix": false,
-      "imageUrl": "https://files.catbox.moe/iuikgd.webp",
+      "imageUrl": "https://files.catbox.moe/s65h46.webp",
       "imageCdn": "catbox",
       "imageUpdatedAt": "2026-12-19T08:03:01.890562Z"
     },
@@ -4464,7 +4661,7 @@
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
       "needsFix": false,
-      "imageUrl": "https://files.catbox.moe/vcdiyp.webp",
+      "imageUrl": "https://files.catbox.moe/q4l2do.webp",
       "imageCdn": "catbox",
       "imageUpdatedAt": "2026-12-19T08:03:01.890775Z"
     },
@@ -4488,7 +4685,7 @@
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
       "needsFix": false,
-      "imageUrl": "https://files.catbox.moe/r4etj4.webp",
+      "imageUrl": "https://files.catbox.moe/fyelk8.webp",
       "imageCdn": "catbox",
       "imageUpdatedAt": "2026-12-19T08:03:01.891853Z"
     },
@@ -4512,7 +4709,7 @@
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
       "needsFix": false,
-      "imageUrl": "https://files.catbox.moe/dls5f9.webp",
+      "imageUrl": "https://files.catbox.moe/mv4xg0.webp",
       "imageCdn": "catbox",
       "imageUpdatedAt": "2026-12-19T08:03:01.890162Z"
     },
@@ -4536,7 +4733,8 @@
       "updatedAt": "2026-12-10",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/acjv4j.webp"
     },
     {
       "id": 210,
@@ -4558,7 +4756,8 @@
       "updatedAt": "2026-12-10",
       "createdAt": "2026-12-10",
       "rankDate": "2026-12-10",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/03ptb0.webp"
     },
     {
       "id": 211,
@@ -4581,7 +4780,8 @@
       ],
       "rankDate": "2026-12-11",
       "createdAt": "2026-12-11",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/41pf1v.webp"
     },
     {
       "id": 212,
@@ -4604,7 +4804,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-11",
       "rankDate": "2026-12-11",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/xvcwwu.webp"
     },
     {
       "id": 213,
@@ -4626,7 +4827,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-11",
       "rankDate": "2026-12-11",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/xqx9xd.webp"
     },
     {
       "id": "pomodoro-study-timer",
@@ -4643,7 +4845,8 @@
         "Daily stats for pomodoros, focus minutes, and completed tasks (saved locally).",
         "Sound alert and optional browser notifications. 100% private, no sign-up."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='13' r='8'/><path d='M12 9v4l2 2'/><path d='M10 2h4'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='13' r='8'/><path d='M12 9v4l2 2'/><path d='M10 2h4'/></svg>",
+      "imageUrl": "https://files.catbox.moe/9x4ykg.webp"
     },
     {
       "id": "citation-generator",
@@ -4660,7 +4863,8 @@
         "Build a citation list and copy one or all references in one click.",
         "100% private in-browser tool — no uploads, no sign-up, no tracking."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M10 11H5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3l2 2v-9z'/><path d='M21 11h-5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3l2 2v-9z'/><path d='M7 7h.01'/><path d='M17 7h.01'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M10 11H5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3l2 2v-9z'/><path d='M21 11h-5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3l2 2v-9z'/><path d='M7 7h.01'/><path d='M17 7h.01'/></svg>",
+      "imageUrl": "https://files.catbox.moe/rsispd.webp"
     },
     {
       "id": 214,
@@ -4682,7 +4886,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-11",
       "rankDate": "2026-12-11",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/qzdoku.webp"
     },
     {
       "id": 215,
@@ -4704,7 +4909,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-11",
       "rankDate": "2026-12-11",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/f50yao.webp"
     },
     {
       "id": 216,
@@ -4726,7 +4932,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-11",
       "rankDate": "2026-12-11",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/zf66tf.webp"
     },
     {
       "id": 217,
@@ -4748,7 +4955,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-11",
       "rankDate": "2026-12-11",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/ey2941.webp"
     },
     {
       "id": 218,
@@ -4770,7 +4978,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-11",
       "rankDate": "2026-12-11",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/o37da3.webp"
     },
     {
       "id": 219,
@@ -4792,7 +5001,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-11",
       "rankDate": "2026-12-11",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/mui8a6.webp"
     },
     {
       "id": 220,
@@ -4814,7 +5024,8 @@
       "updatedAt": "2026-12-11",
       "createdAt": "2026-12-11",
       "rankDate": "2026-12-11",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/pn9193.webp"
     },
     {
       "id": 221,
@@ -4839,7 +5050,8 @@
         "100% local: every calculation stays in your browser, nothing is uploaded."
       ],
       "searchVolume": "medium",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/456827.webp"
     },
     {
       "id": 222,
@@ -4862,7 +5074,8 @@
         "100% local: nothing uploads, no sign-up, works offline"
       ],
       "searchVolume": "high",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/icy06q.webp"
     },
     {
       "id": 223,
@@ -4882,7 +5095,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/hsdvqu.webp"
     },
     {
       "id": 224,
@@ -4902,7 +5116,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/7cn1jo.webp"
     },
     {
       "id": 225,
@@ -4922,7 +5137,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/6a9zwz.webp"
     },
     {
       "id": 226,
@@ -4942,7 +5158,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/fqkluy.webp"
     },
     {
       "id": 227,
@@ -4962,7 +5179,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/nqjeg5.webp"
     },
     {
       "id": 228,
@@ -4982,7 +5200,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/ghsew9.webp"
     },
     {
       "id": 229,
@@ -5002,7 +5221,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/d4m7ej.webp"
     },
     {
       "id": 230,
@@ -5025,7 +5245,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/ovbtem.webp"
     },
     {
       "id": 231,
@@ -5047,7 +5268,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/b8pd4w.webp"
     },
     {
       "id": 232,
@@ -5070,7 +5292,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/vg51vz.webp"
     },
     {
       "id": 233,
@@ -5093,7 +5316,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/fx7a83.webp"
     },
     {
       "id": 234,
@@ -5116,7 +5340,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/avypb3.webp"
     },
     {
       "id": 235,
@@ -5139,7 +5364,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/yjighk.webp"
     },
     {
       "id": 236,
@@ -5162,7 +5388,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/cg7xku.webp"
     },
     {
       "id": 237,
@@ -5185,7 +5412,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/p2lsiz.webp"
     },
     {
       "id": 238,
@@ -5208,7 +5436,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/eb339j.webp"
     },
     {
       "id": 239,
@@ -5231,7 +5460,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/w7s5ri.webp"
     },
     {
       "id": 240,
@@ -5252,7 +5482,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/lsh57t.webp"
     },
     {
       "id": 241,
@@ -5273,7 +5504,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/h9vkcg.webp"
     },
     {
       "id": 242,
@@ -5294,7 +5526,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/wkzg6d.webp"
     },
     {
       "id": 243,
@@ -5315,7 +5548,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/or539b.webp"
     },
     {
       "id": 244,
@@ -5336,7 +5570,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/e5pazh.webp"
     },
     {
       "id": 245,
@@ -5357,7 +5592,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/03j7nh.webp"
     },
     {
       "id": 255,
@@ -5377,7 +5613,8 @@
       "updatedAt": "2026-12-12",
       "createdAt": "2026-12-12",
       "rankDate": "2026-12-12",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/43acqn.webp"
     },
     {
       "id": 256,
@@ -5398,7 +5635,8 @@
       "updatedAt": "2026-12-13",
       "createdAt": "2026-12-13",
       "rankDate": "2026-12-13",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/r4r3ct.webp"
     },
     {
       "id": 246,
@@ -5422,7 +5660,8 @@
         "Copy summary for contractors and inspectors.",
         "100% local: nothing is uploaded."
       ],
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/fqpxwi.webp"
     },
     {
       "id": 247,
@@ -5446,7 +5685,8 @@
         "Ride height change and gearing impact in inches or millimetres.",
         "Copy summary — no upload, no sign-up, no ads."
       ],
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/vpe562.webp"
     },
     {
       "id": 248,
@@ -5468,7 +5708,8 @@
         "Works for cars, bikes, scooters and any EV — metric and imperial units.",
         "Instant results, runs entirely in your browser — no upload, no sign-up, no ads."
       ],
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/yu0e0f.webp"
     },
     {
       "id": 249,
@@ -5491,7 +5732,8 @@
         "Multi-currency: INR (lakhs/crores), USD, EUR, GBP, AUD, CAD, SGD, AED, SAR, QAR, KWD, BHD, OMR, JOD, PKR, BDT — 15 countries.",
         "Copy result, export amortization CSV, shareable result link — no upload, no sign-up, no ads."
       ],
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/t7vj36.webp"
     },
     {
       "id": 250,
@@ -5512,7 +5754,8 @@
       "updatedAt": "2026-12-13",
       "createdAt": "2026-12-13",
       "rankDate": "2026-12-13",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/bcafxh.webp"
     },
     {
       "id": 251,
@@ -5533,7 +5776,8 @@
       "updatedAt": "2026-12-13",
       "createdAt": "2026-12-13",
       "rankDate": "2026-12-13",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/jnh2f8.webp"
     },
     {
       "id": 252,
@@ -5554,7 +5798,8 @@
       "updatedAt": "2026-12-13",
       "createdAt": "2026-12-13",
       "rankDate": "2026-12-13",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/uce4yr.webp"
     },
     {
       "id": 253,
@@ -5574,7 +5819,8 @@
       "updatedAt": "2026-12-13",
       "createdAt": "2026-12-13",
       "rankDate": "2026-12-13",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/y5ke6w.webp"
     },
     {
       "id": 254,
@@ -5594,7 +5840,8 @@
       "updatedAt": "2026-12-13",
       "createdAt": "2026-12-13",
       "rankDate": "2026-12-13",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/tc4m8g.webp"
     },
     {
       "id": 257,
@@ -5615,7 +5862,8 @@
       "updatedAt": "2026-12-13",
       "createdAt": "2026-12-13",
       "rankDate": "2026-12-13",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/8fbi89.webp"
     },
     {
       "id": 258,
@@ -5637,7 +5885,8 @@
       "updatedAt": "2026-12-13",
       "createdAt": "2026-12-13",
       "rankDate": "2026-12-13",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/u9bb40.webp"
     },
     {
       "id": 259,
@@ -5660,7 +5909,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/29yn72.webp"
     },
     {
       "id": 260,
@@ -5681,7 +5931,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/ni9l80.webp"
     },
     {
       "id": 261,
@@ -5704,7 +5955,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/xihjty.webp"
     },
     {
       "id": 262,
@@ -5727,7 +5979,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/zdywy1.webp"
     },
     {
       "id": 263,
@@ -5751,7 +6004,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/ws288l.webp"
     },
     {
       "id": 264,
@@ -5773,7 +6027,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/bsnw95.webp"
     },
     {
       "id": 342,
@@ -5794,7 +6049,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/6yhk9v.webp"
     },
     {
       "id": 265,
@@ -5815,7 +6071,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/z2j8di.webp"
     },
     {
       "id": 266,
@@ -5837,7 +6094,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/7ka0rz.webp"
     },
     {
       "id": 381,
@@ -5859,7 +6117,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/44ps1k.webp"
     },
     {
       "id": 382,
@@ -5881,7 +6140,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/5cwslp.webp"
     },
     {
       "id": 267,
@@ -5903,7 +6163,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/rg8obl.webp"
     },
     {
       "id": 268,
@@ -5925,7 +6186,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/f6f4e2.webp"
     },
     {
       "id": 269,
@@ -5947,7 +6209,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/6b9pzs.webp"
     },
     {
       "id": 270,
@@ -5969,7 +6232,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/1imgwd.webp"
     },
     {
       "id": 271,
@@ -5991,7 +6255,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/c1r642.webp"
     },
     {
       "id": 272,
@@ -6013,7 +6278,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/bu22bu.webp"
     },
     {
       "id": 273,
@@ -6035,7 +6301,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/bl1awr.webp"
     },
     {
       "id": 374,
@@ -6058,7 +6325,7 @@
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
       "needsFix": false,
-      "imageUrl": "https://files.catbox.moe/w8pqsn.webp",
+      "imageUrl": "https://files.catbox.moe/a806ll.webp",
       "imageCdn": "catbox"
     },
     {
@@ -6081,7 +6348,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/sfd754.webp"
     },
     {
       "id": 275,
@@ -6102,7 +6370,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/1e80xg.webp"
     },
     {
       "id": 276,
@@ -6124,7 +6393,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/sb4dyw.webp"
     },
     {
       "id": 277,
@@ -6146,7 +6416,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/r2dlxo.webp"
     },
     {
       "id": 278,
@@ -6168,7 +6439,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/f3n4ra.webp"
     },
     {
       "id": 279,
@@ -6190,7 +6462,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/1j32dr.webp"
     },
     {
       "id": 280,
@@ -6212,7 +6485,8 @@
       "updatedAt": "2026-12-14",
       "createdAt": "2026-12-14",
       "rankDate": "2026-12-14",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/9402oq.webp"
     },
     {
       "id": 281,
@@ -6234,7 +6508,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/mzddmd.webp"
     },
     {
       "id": 282,
@@ -6256,7 +6531,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/mkwtsn.webp"
     },
     {
       "id": 283,
@@ -6278,7 +6554,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/ae6amw.webp"
     },
     {
       "id": 284,
@@ -6300,7 +6577,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/m3gnsp.webp"
     },
     {
       "id": 285,
@@ -6322,7 +6600,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/7gt7tt.webp"
     },
     {
       "id": 286,
@@ -6345,7 +6624,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/35jqft.webp"
     },
     {
       "id": 287,
@@ -6369,7 +6649,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/55ifrt.webp"
     },
     {
       "id": 288,
@@ -6393,7 +6674,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/y25kik.webp"
     },
     {
       "id": 289,
@@ -6417,7 +6699,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/3xsy9u.webp"
     },
     {
       "id": 290,
@@ -6441,7 +6724,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/t39n9w.webp"
     },
     {
       "id": 291,
@@ -6465,7 +6749,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/z2t36m.webp"
     },
     {
       "id": 292,
@@ -6489,7 +6774,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/rmeu3z.webp"
     },
     {
       "id": 293,
@@ -6513,7 +6799,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/nvihld.webp"
     },
     {
       "id": 294,
@@ -6537,7 +6824,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/12mcps.webp"
     },
     {
       "id": 295,
@@ -6561,7 +6849,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/2aj5qq.webp"
     },
     {
       "id": 296,
@@ -6586,7 +6875,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/zvszjp.webp"
     },
     {
       "id": 343,
@@ -6607,7 +6897,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/dsy0w1.webp"
     },
     {
       "id": 297,
@@ -6632,7 +6923,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/j864v4.webp"
     },
     {
       "id": 298,
@@ -6657,7 +6949,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/unm8sp.webp"
     },
     {
       "id": 299,
@@ -6683,7 +6976,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/ut3qhx.webp"
     },
     {
       "id": 300,
@@ -6709,7 +7003,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/uh3f6s.webp"
     },
     {
       "id": 301,
@@ -6734,7 +7029,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/fxg8x2.webp"
     },
     {
       "id": 302,
@@ -6760,7 +7056,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/z70vae.webp"
     },
     {
       "id": 303,
@@ -6785,7 +7082,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/h93j95.webp"
     },
     {
       "id": 304,
@@ -6811,7 +7109,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/z9e25u.webp"
     },
     {
       "id": 305,
@@ -6837,7 +7136,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/qca0me.webp"
     },
     {
       "id": 306,
@@ -6863,7 +7163,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/sgn2ws.webp"
     },
     {
       "id": 307,
@@ -6889,7 +7190,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/w7h3h4.webp"
     },
     {
       "id": 308,
@@ -6915,7 +7217,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/fk2kx4.webp"
     },
     {
       "id": 309,
@@ -6941,7 +7244,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/cdvo55.webp"
     },
     {
       "id": 310,
@@ -6967,7 +7271,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/p3jywp.webp"
     },
     {
       "id": 311,
@@ -6993,7 +7298,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/5b8dom.webp"
     },
     {
       "id": 312,
@@ -7019,7 +7325,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/k6xa8h.webp"
     },
     {
       "id": 313,
@@ -7045,7 +7352,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/53bk3j.webp"
     },
     {
       "id": 314,
@@ -7071,7 +7379,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/gxjipe.webp"
     },
     {
       "id": 315,
@@ -7097,7 +7406,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/jmezle.webp"
     },
     {
       "id": 316,
@@ -7123,7 +7433,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/mics84.webp"
     },
     {
       "id": 317,
@@ -7149,7 +7460,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/5inq01.webp"
     },
     {
       "id": 318,
@@ -7175,7 +7487,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/lw001f.webp"
     },
     {
       "id": 319,
@@ -7196,7 +7509,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/1po615.webp"
     },
     {
       "id": 320,
@@ -7217,7 +7531,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/s4efk0.webp"
     },
     {
       "id": 321,
@@ -7238,7 +7553,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/d4ukfw.webp"
     },
     {
       "id": 322,
@@ -7259,7 +7575,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/fcukck.webp"
     },
     {
       "id": 323,
@@ -7280,7 +7597,8 @@
       "updatedAt": "2026-12-15",
       "createdAt": "2026-12-15",
       "rankDate": "2026-12-15",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/vz47f7.webp"
     },
     {
       "id": 324,
@@ -7301,7 +7619,8 @@
       "updatedAt": "2026-12-16",
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/489hqs.webp"
     },
     {
       "id": "meme-generator",
@@ -7318,7 +7637,8 @@
         "Export as PNG/JPG/WEBP or copy image to clipboard.",
         "100% local, no watermark, no sign-up, no uploads."
       ],
-      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='8.5' cy='8.5' r='1.5'/><path d='M21 15l-5-5L5 21'/></svg>"
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='8.5' cy='8.5' r='1.5'/><path d='M21 15l-5-5L5 21'/></svg>",
+      "imageUrl": "https://files.catbox.moe/aq5t72.webp"
     },
     {
       "id": 325,
@@ -7339,7 +7659,8 @@
       "updatedAt": "2026-12-16",
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/cpgksv.webp"
     },
     {
       "id": 326,
@@ -7359,7 +7680,8 @@
       "updatedAt": "2026-12-16",
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/h5is0e.webp"
     },
     {
       "id": 327,
@@ -7380,7 +7702,8 @@
       "updatedAt": "2026-12-16",
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/gp9ifo.webp"
     },
     {
       "id": 328,
@@ -7401,7 +7724,8 @@
       "updatedAt": "2026-12-16",
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/zxjtr2.webp"
     },
     {
       "id": 329,
@@ -7422,7 +7746,8 @@
       "updatedAt": "2026-12-16",
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/n9utnv.webp"
     },
     {
       "id": 330,
@@ -7442,7 +7767,8 @@
       "updatedAt": "2026-12-16",
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/mdu7u5.webp"
     },
     {
       "id": 331,
@@ -7462,7 +7788,8 @@
       "updatedAt": "2026-12-16",
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/7s2ynj.webp"
     },
     {
       "id": 332,
@@ -7482,7 +7809,8 @@
       "updatedAt": "2026-12-16",
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/d26bha.webp"
     },
     {
       "id": 333,
@@ -7502,7 +7830,8 @@
       "updatedAt": "2026-12-16",
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/iezta3.webp"
     },
     {
       "id": 334,
@@ -7522,7 +7851,8 @@
       "updatedAt": "2026-12-16",
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/rda4o1.webp"
     },
     {
       "id": 335,
@@ -7542,7 +7872,8 @@
       "updatedAt": "2026-12-16",
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/femysa.webp"
     },
     {
       "id": 336,
@@ -7562,7 +7893,8 @@
       "updatedAt": "2026-12-16",
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/m41szx.webp"
     },
     {
       "id": 337,
@@ -7582,7 +7914,8 @@
       "updatedAt": "2026-12-16",
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/43rkk1.webp"
     },
     {
       "id": 338,
@@ -7602,7 +7935,8 @@
       "updatedAt": "2026-12-16",
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/8h1sb1.webp"
     },
     {
       "id": 339,
@@ -7622,7 +7956,8 @@
       "updatedAt": "2026-12-16",
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/g8kl7z.webp"
     },
     {
       "id": 340,
@@ -7642,7 +7977,8 @@
       "updatedAt": "2026-12-16",
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/qzht8l.webp"
     },
     {
       "id": 341,
@@ -7664,7 +8000,8 @@
       "updatedAt": "2026-12-16",
       "createdAt": "2026-12-16",
       "rankDate": "2026-12-16",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/fab3r3.webp"
     },
     {
       "id": 344,
@@ -7685,7 +8022,8 @@
       "updatedAt": "2026-12-17",
       "createdAt": "2026-12-17",
       "rankDate": "2026-12-17",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/yd1qs1.webp"
     },
     {
       "id": 345,
@@ -7708,7 +8046,8 @@
       "updatedAt": "2026-12-17",
       "createdAt": "2026-12-17",
       "rankDate": "2026-12-17",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/3r4gol.webp"
     },
     {
       "id": 346,
@@ -7729,7 +8068,8 @@
       "updatedAt": "2026-12-18",
       "createdAt": "2026-12-18",
       "rankDate": "2026-12-18",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/cli8tb.webp"
     },
     {
       "id": 347,
@@ -7751,7 +8091,8 @@
       "updatedAt": "2026-12-18",
       "createdAt": "2026-12-18",
       "rankDate": "2026-12-18",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/xhnmtv.webp"
     },
     {
       "id": 348,
@@ -7772,7 +8113,8 @@
       "updatedAt": "2026-12-18",
       "createdAt": "2026-12-18",
       "rankDate": "2026-12-18",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/cq2qfp.webp"
     },
     {
       "id": 349,
@@ -7793,7 +8135,8 @@
       "updatedAt": "2026-12-18",
       "createdAt": "2026-12-18",
       "rankDate": "2026-12-18",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/816ths.webp"
     },
     {
       "id": 351,
@@ -7815,7 +8158,8 @@
       "updatedAt": "2026-12-18",
       "createdAt": "2026-12-18",
       "rankDate": "2026-12-18",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/2p5roo.webp"
     },
     {
       "id": 352,
@@ -7838,7 +8182,8 @@
       "updatedAt": "2026-12-18",
       "createdAt": "2026-12-18",
       "rankDate": "2026-12-18",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/3bhu0e.webp"
     },
     {
       "id": 353,
@@ -7859,7 +8204,8 @@
       "updatedAt": "2026-12-18",
       "createdAt": "2026-12-18",
       "rankDate": "2026-12-18",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/8jeiph.webp"
     },
     {
       "id": 354,
@@ -7880,7 +8226,8 @@
       "updatedAt": "2026-12-18",
       "createdAt": "2026-12-18",
       "rankDate": "2026-12-18",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/s7nw2p.webp"
     },
     {
       "id": 355,
@@ -7901,7 +8248,8 @@
       "updatedAt": "2026-12-18",
       "createdAt": "2026-12-18",
       "rankDate": "2026-12-18",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/2na4f2.webp"
     },
     {
       "id": 356,
@@ -7922,7 +8270,8 @@
       "updatedAt": "2026-12-18",
       "createdAt": "2026-12-18",
       "rankDate": "2026-12-18",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/ou7azj.webp"
     },
     {
       "id": 357,
@@ -7943,7 +8292,8 @@
       "updatedAt": "2026-12-18",
       "createdAt": "2026-12-18",
       "rankDate": "2026-12-18",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/krlbn1.webp"
     },
     {
       "id": 358,
@@ -7965,7 +8315,8 @@
       "updatedAt": "2026-12-18",
       "createdAt": "2026-12-18",
       "rankDate": "2026-12-18",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/vk2jjh.webp"
     },
     {
       "id": 359,
@@ -7987,7 +8338,8 @@
       "updatedAt": "2026-12-18",
       "createdAt": "2026-12-18",
       "rankDate": "2026-12-18",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/6rlm4u.webp"
     },
     {
       "id": 360,
@@ -8009,7 +8361,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/68v45a.webp"
     },
     {
       "id": 361,
@@ -8031,7 +8384,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/yf9vvk.webp"
     },
     {
       "id": 362,
@@ -8053,7 +8407,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/wfeell.webp"
     },
     {
       "id": 363,
@@ -8075,7 +8430,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/j78gdh.webp"
     },
     {
       "id": 364,
@@ -8097,7 +8453,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/swejlu.webp"
     },
     {
       "id": 365,
@@ -8119,7 +8476,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/309emc.webp"
     },
     {
       "id": 366,
@@ -8141,7 +8499,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/yo2966.webp"
     },
     {
       "id": 367,
@@ -8163,7 +8522,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/ne166a.webp"
     },
     {
       "id": 368,
@@ -8185,7 +8545,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/hwsxtd.webp"
     },
     {
       "id": 369,
@@ -8207,7 +8568,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/sg9cvf.webp"
     },
     {
       "id": 370,
@@ -8229,7 +8591,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/9t9u8b.webp"
     },
     {
       "id": 371,
@@ -8251,7 +8614,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/ktly61.webp"
     },
     {
       "id": 372,
@@ -8274,7 +8638,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/tunhax.webp"
     },
     {
       "id": 373,
@@ -8296,7 +8661,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/hcp9y6.webp"
     },
     {
       "id": 387,
@@ -8317,7 +8683,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/ry2e1w.webp"
     },
     {
       "id": 375,
@@ -8338,7 +8705,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/sfw0m8.webp"
     },
     {
       "id": 376,
@@ -8359,7 +8727,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/uobf3d.webp"
     },
     {
       "id": 377,
@@ -8380,7 +8749,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/19i7rn.webp"
     },
     {
       "id": 378,
@@ -8401,7 +8771,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/njl7pz.webp"
     },
     {
       "id": 379,
@@ -8422,7 +8793,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/v4fsoa.webp"
     },
     {
       "id": 380,
@@ -8443,7 +8815,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/ym4q0g.webp"
     },
     {
       "id": 383,
@@ -8465,7 +8838,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/c4e3j5.webp"
     },
     {
       "id": 384,
@@ -8487,7 +8861,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/qtdg45.webp"
     },
     {
       "id": 385,
@@ -8509,7 +8884,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/loow4i.webp"
     },
     {
       "id": 386,
@@ -8531,14 +8907,15 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/u8sy6x.webp"
     },
     {
       "id": 388,
       "slug": "audio-vocal-remover-karaoke-maker",
       "name": "Audio Vocal Remover & Karaoke Maker",
       "category": "Audio & Music",
-      "imageUrl": "https://files.catbox.moe/clqexx.webp",
+      "imageUrl": "https://files.catbox.moe/qndfo2.webp",
       "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 19V6l12-3v13M9 19c0 1.105-1.343 1.657-2 1.77M9 19c-1 .657-1 1.77-1 1.77s3-.214 3-1.77M9 19v-5c0-1 .3-.4 1-.4s1 .4 1 .4v4M6 7h.01M12 10h.01M18 6h.01\"/></svg>",
       "description": "Remove or reduce center-panned vocals from any stereo audio file to make karaoke/instrumental tracks, or isolate the vocal-center. Works entirely in your browser — nothing is uploaded, no signup, no limits. Output as WAV.",
       "features": [
@@ -8561,7 +8938,7 @@
       "slug": "podcast-rss-feed-generator",
       "name": "Podcast RSS Feed Generator",
       "category": "Podcasting & Streaming",
-      "imageUrl": "https://files.catbox.moe/clqexx.webp",
+      "imageUrl": "https://files.catbox.moe/a7od74.webp",
       "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M11 3.055A9.001 9.001 0 1020.943 11H11a9 9 0 00-9-9zM20.488 9H15V3.512.000M20.488A9 9 0 013.512 20.488M9 13l3 3 3-3\"/></svg>",
       "description": "Generate a valid RSS 2.0 + iTunes podcast feed XML in your browser. Add episodes with title, description, audio URL, duration and publish date — no uploads, no signup, no server. Download the feed XML and publish to any podcast platform.",
       "features": [
@@ -8585,7 +8962,7 @@
       "slug": "shipping-label-packing-slip-generator",
       "name": "Shipping Label & Packing Slip Generator",
       "category": "Printing & Labels",
-      "imageUrl": "https://files.catbox.moe/clqexx.webp",
+      "imageUrl": "https://files.catbox.moe/71la66.webp",
       "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 002-2H6a2 2 0 002-2v12a2 2 0 002 2z\"/></svg>",
       "description": "Create print-ready shipping labels and packing slips in your browser. Add sender/recipient addresses, package weight and dimensions, shipping method, tracking number and order items — then print or download. No uploads, no signup, 100% client-side.",
       "features": [
@@ -8610,7 +8987,7 @@
       "slug": "pallet-calculator",
       "name": "Pallet Calculator",
       "category": "Packaging & Shipping",
-      "imageUrl": "https://files.catbox.moe/clqexx.webp",
+      "imageUrl": "https://files.catbox.moe/ygmw69.webp",
       "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3 10h18M3 10v10a2 2 0 002 2h12a2 2 0 002-2V10M3 10L12 3l9 7M12 3v10z\"/></svg>",
       "description": "Calculate how many cartons fit on a pallet in your browser. Enter pallet and carton dimensions, weights and unit, then get cartons per layer, total cartons, gross weight and utilization %. No uploads, no signup, 100% client-side.",
       "features": [
@@ -8636,7 +9013,7 @@
       "slug": "courier-tracking-number-validator",
       "name": "Courier Tracking Number Validator & Identifier",
       "category": "Logistics & Courier",
-      "imageUrl": "https://files.catbox.moe/clqexx.webp",
+      "imageUrl": "https://files.catbox.moe/yfjq7e.webp",
       "icon": "<svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 15l-2 5L9 9l11 4-5 2-2-5 5-2z\"/></svg>",
       "description": "Validate and identify any courier tracking number in your browser. Enter a tracking number to detect the carrier (FedEx, UPS, DHL, USPS, India Post, Blue Dart, Delhivery, Aramex and more), check the format and get a direct tracking link. No uploads, no signup, 100% client-side and private.",
       "features": [
@@ -8680,7 +9057,8 @@
       "updatedAt": "2026-12-19",
       "createdAt": "2026-12-19",
       "rankDate": "2026-12-19",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/7cai8b.webp"
     },
     {
       "id": 394,
@@ -8701,7 +9079,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/yg6lo8.webp"
     },
     {
       "id": 395,
@@ -8722,7 +9101,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/7m35jn.webp"
     },
     {
       "id": 396,
@@ -8743,7 +9123,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/zura5c.webp"
     },
     {
       "id": 397,
@@ -8764,7 +9145,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/98mvem.webp"
     },
     {
       "id": 398,
@@ -8785,7 +9167,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/rsivmm.webp"
     },
     {
       "id": 399,
@@ -8806,7 +9189,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/7nvq4u.webp"
     },
     {
       "id": 400,
@@ -8827,7 +9211,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/7r8t6n.webp"
     },
     {
       "id": 401,
@@ -8848,7 +9233,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/p0mt5l.webp"
     },
     {
       "id": 402,
@@ -8869,7 +9255,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/l3xgcy.webp"
     },
     {
       "id": 403,
@@ -8890,7 +9277,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/s5mh75.webp"
     },
     {
       "id": 404,
@@ -8911,7 +9299,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/s9e3zo.webp"
     },
     {
       "id": 405,
@@ -8932,7 +9321,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/dore9i.webp"
     },
     {
       "id": 406,
@@ -8953,7 +9343,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/jiiqzs.webp"
     },
     {
       "id": 407,
@@ -8974,7 +9365,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/26089o.webp"
     },
     {
       "id": 408,
@@ -8995,7 +9387,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/q4ixkv.webp"
     },
     {
       "id": 409,
@@ -9016,7 +9409,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/zxm36q.webp"
     },
     {
       "id": 410,
@@ -9037,7 +9431,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/rbsbng.webp"
     },
     {
       "id": 411,
@@ -9058,7 +9453,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/ul73qm.webp"
     },
     {
       "id": 412,
@@ -9079,7 +9475,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/viv648.webp"
     },
     {
       "id": 413,
@@ -9100,7 +9497,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/xt3oi0.webp"
     },
     {
       "id": 414,
@@ -9121,7 +9519,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/pgw5jj.webp"
     },
     {
       "id": 415,
@@ -9142,7 +9541,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/zlza8d.webp"
     },
     {
       "id": 416,
@@ -9163,7 +9563,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/vh995z.webp"
     },
     {
       "id": 417,
@@ -9184,7 +9585,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/wpt3vy.webp"
     },
     {
       "id": 418,
@@ -9205,7 +9607,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/t3r2mn.webp"
     },
     {
       "id": 419,
@@ -9226,7 +9629,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/icmh9y.webp"
     },
     {
       "id": 420,
@@ -9247,7 +9651,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/kfcvic.webp"
     },
     {
       "id": 421,
@@ -9268,7 +9673,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/2l6oko.webp"
     },
     {
       "id": 422,
@@ -9289,7 +9695,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/wja3e9.webp"
     },
     {
       "id": 423,
@@ -9310,7 +9717,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/b92wqb.webp"
     },
     {
       "id": 424,
@@ -9330,7 +9738,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/bc8euf.webp"
     },
     {
       "id": 425,
@@ -9350,7 +9759,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/99fkod.webp"
     },
     {
       "id": 426,
@@ -9370,7 +9780,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/d0njt1.webp"
     },
     {
       "id": 427,
@@ -9390,7 +9801,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/yr1qj6.webp"
     },
     {
       "id": 428,
@@ -9410,7 +9822,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/tz4r33.webp"
     },
     {
       "id": 429,
@@ -9429,7 +9842,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/p5d7r7.webp"
     },
     {
       "id": 430,
@@ -9448,7 +9862,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/uqn7i2.webp"
     },
     {
       "id": 431,
@@ -9468,7 +9883,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/x81889.webp"
     },
     {
       "id": 432,
@@ -9488,7 +9904,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/by34zq.webp"
     },
     {
       "id": 433,
@@ -9507,7 +9924,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/8lv6xx.webp"
     },
     {
       "id": 434,
@@ -9526,7 +9944,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/7zbyzu.webp"
     },
     {
       "id": 435,
@@ -9545,7 +9964,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/8f9dib.webp"
     },
     {
       "id": 436,
@@ -9564,7 +9984,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/x6cjwz.webp"
     },
     {
       "id": 437,
@@ -9583,7 +10004,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/9itf0l.webp"
     },
     {
       "id": 438,
@@ -9603,7 +10025,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/knd9p9.webp"
     },
     {
       "id": 439,
@@ -9622,7 +10045,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/d5qcd2.webp"
     },
     {
       "id": 440,
@@ -9641,7 +10065,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/j9bnmm.webp"
     },
     {
       "id": 441,
@@ -9660,7 +10085,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/9byi3z.webp"
     },
     {
       "id": 442,
@@ -9679,7 +10105,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/o2pjtv.webp"
     },
     {
       "id": 443,
@@ -9698,7 +10125,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/ph7x87.webp"
     },
     {
       "id": 444,
@@ -9718,7 +10146,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/5ufkhf.webp"
     },
     {
       "id": 445,
@@ -9737,7 +10166,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/t98vff.webp"
     },
     {
       "id": 446,
@@ -9756,7 +10186,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/34ungq.webp"
     },
     {
       "id": 447,
@@ -9775,7 +10206,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/dxv6w0.webp"
     },
     {
       "id": 448,
@@ -9795,7 +10227,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/u3cg77.webp"
     },
     {
       "id": 449,
@@ -9814,7 +10247,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/rg33mc.webp"
     },
     {
       "id": 450,
@@ -9833,7 +10267,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/e8ezkb.webp"
     },
     {
       "id": 451,
@@ -9852,7 +10287,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/6f947r.webp"
     },
     {
       "id": 452,
@@ -9871,7 +10307,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/h7hhhw.webp"
     },
     {
       "id": 453,
@@ -9890,7 +10327,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/3ai96e.webp"
     },
     {
       "id": 454,
@@ -9909,7 +10347,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/0bvcbs.webp"
     },
     {
       "id": 455,
@@ -9928,7 +10367,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/x4dzu5.webp"
     },
     {
       "id": 456,
@@ -9947,7 +10387,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/hpf5ht.webp"
     },
     {
       "id": 457,
@@ -9966,7 +10407,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/p8j0bp.webp"
     },
     {
       "id": 458,
@@ -9985,7 +10427,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/y9wjvt.webp"
     },
     {
       "id": 459,
@@ -10004,7 +10447,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/7ii93m.webp"
     },
     {
       "id": 460,
@@ -10023,7 +10467,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/csb3os.webp"
     },
     {
       "id": 461,
@@ -10042,7 +10487,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/lbtosn.webp"
     },
     {
       "id": 462,
@@ -10061,7 +10507,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/rzq2zl.webp"
     },
     {
       "id": 463,
@@ -10080,7 +10527,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/1ya64c.webp"
     },
     {
       "id": 464,
@@ -10099,7 +10547,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/01bmj4.webp"
     },
     {
       "id": 465,
@@ -10118,7 +10567,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/9munld.webp"
     },
     {
       "id": 466,
@@ -10137,7 +10587,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/xvcw82.webp"
     },
     {
       "id": 467,
@@ -10155,7 +10606,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/r0iz9o.webp"
     },
     {
       "id": 468,
@@ -10174,7 +10626,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/pyz5ip.webp"
     },
     {
       "id": 469,
@@ -10193,7 +10646,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/7jqwvt.webp"
     },
     {
       "id": 470,
@@ -10212,7 +10666,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/htlyol.webp"
     },
     {
       "id": 471,
@@ -10230,7 +10685,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/c5vsr3.webp"
     },
     {
       "id": 472,
@@ -10249,7 +10705,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/sz1gxe.webp"
     },
     {
       "id": 473,
@@ -10267,7 +10724,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/qcpgjr.webp"
     },
     {
       "id": 474,
@@ -10286,7 +10744,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/4dvyng.webp"
     },
     {
       "id": 475,
@@ -10304,7 +10763,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/57v3p5.webp"
     },
     {
       "id": 476,
@@ -10322,7 +10782,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/niy5nm.webp"
     },
     {
       "id": 477,
@@ -10341,7 +10802,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/fowuim.webp"
     },
     {
       "id": 478,
@@ -10360,7 +10822,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/q96qo1.webp"
     },
     {
       "id": 479,
@@ -10379,7 +10842,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/1wjzhn.webp"
     },
     {
       "id": 480,
@@ -10398,7 +10862,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/9prdun.webp"
     },
     {
       "id": 481,
@@ -10417,7 +10882,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/b2si47.webp"
     },
     {
       "id": 482,
@@ -10436,7 +10902,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/u046pd.webp"
     },
     {
       "id": 483,
@@ -10455,7 +10922,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/t7bqjj.webp"
     },
     {
       "id": 484,
@@ -10473,7 +10941,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/olyzfr.webp"
     },
     {
       "id": 485,
@@ -10491,7 +10960,8 @@
       "updatedAt": "2026-12-20",
       "createdAt": "2026-12-20",
       "rankDate": "2026-12-20",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/cozc7l.webp"
     },
     {
       "id": 486,
@@ -10509,7 +10979,8 @@
         "YTD withholding check for projected refund or shortfall estimate",
         "Global currency selector (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
         "Instant copyable W-4 summary and CSV report download with live progress indicator"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/9iobhz.webp"
     },
     {
       "id": 487,
@@ -10526,7 +10997,8 @@
         "Styled Choose PDF / Image File + Clear button with HD A4 live canvas preview",
         "Export watermarked HD PNG, transparent SVG stamp overlay, or Print / Save as PDF",
         "Live 0% to 100% progress indicator, 100% client-side with zero uploads"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/k2onb5.webp"
     },
     {
       "id": 488,
@@ -10542,7 +11014,8 @@
         "Click-to-pick eyedropper directly on the image canvas with auto-copy HEX",
         "One-click export to CSS :root variables, JSON palette, or PNG swatch card",
         "Live 0% to 100% progress indicator, 100% client-side with zero uploads"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/hxv12c.webp"
     },
     {
       "id": 489,
@@ -10558,7 +11031,8 @@
         "12 common baking ingredient densities for accurate volume-to-weight conversion",
         "Recipe multiplier (0.5x to 4x) and instant unit swap button",
         "Built-in oven temperature converter (°F, °C, and UK Gas Mark)"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/fh6hu5.webp"
     },
     {
       "id": 490,
@@ -10575,7 +11049,8 @@
         "Time signatures: 2/4, 3/4, 4/4, 5/4, 6/8, and 7/8 with Beat 1 accent toggle",
         "3 Web Audio sound presets: Crisp Click, Woodblock, and Studio Beep",
         "Built-in Tempo Trainer to automatically increase BPM every N bars"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/drhu2n.webp"
     },
     {
       "id": 491,
@@ -10591,7 +11066,8 @@
         "Special bits support: Setuid (4), Setgid (2), and Sticky Bit (1)",
         "Instant octal (755) ↔ symbolic (-rwxr-xr-x) conversion with -R recursive flag",
         "One-click common presets (755, 644, 700, 600, 400, 775, 777) and Copy Command button"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/lrrk5c.webp"
     },
     {
       "id": 492,
@@ -10607,7 +11083,8 @@
         "Reaction Time Test with millisecond precision and early-click detection",
         "Average of last 5 reaction attempts and personal best saved in localStorage",
         "Mobile tap-friendly pad, 100% client-side with zero ads"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/gxs7sy.webp"
     },
     {
       "id": 493,
@@ -10623,7 +11100,8 @@
         "Dynamic weighted average class grade builder with Add/Remove assignment rows",
         "Automatic US letter grade conversion (A to F) and total weight tracker",
         "One-click Copy Result, 100% client-side with zero uploads"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/5l59vc.webp"
     },
     {
       "id": 494,
@@ -10639,7 +11117,8 @@
         "Live days-left countdown with green, amber, and red urgency badges",
         "Auto-calculated daily study hours target across all upcoming exams",
         "Saved automatically in browser localStorage with zero sign-up"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/qb3nct.webp"
     },
     {
       "id": 495,
@@ -10655,7 +11134,8 @@
         "Fair client-side Fisher-Yates shuffle with customizable group prefix",
         "Accepts newline or comma-separated participant names",
         "One-click Copy All Groups and CSV download with zero uploads"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/rypjdz.webp"
     },
     {
       "id": 496,
@@ -10671,7 +11151,8 @@
         "Live editable cover letter preview with real-time word counter",
         "Includes key skills, years of experience, and quantified achievement fields",
         "One-click Copy, Download .TXT, and Print / Save as PDF with zero sign-up"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/71houi.webp"
     },
     {
       "id": 497,
@@ -10687,7 +11168,8 @@
         "Calculates ARR, Pre-Money, Post-Money, Investor Ownership %, and Share Price",
         "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
         "One-click Copy Summary and CSV download, 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/914etp.webp"
     },
     {
       "id": 498,
@@ -10703,7 +11185,8 @@
         "Supports 16 major global locales including en, hi-IN, es, pt-BR, de, ja, ar, ru, id, tr, vi, zh-CN",
         "Output in HTML <link>, XML Sitemap <xhtml:link>, or HTTP Link header format",
         "One-click Copy Code and Download File, 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/xiz9ra.webp"
     },
     {
       "id": 499,
@@ -10719,7 +11202,8 @@
         "Calculates both ER by Followers and ER by Reach / Views",
         "Counts likes, comments, shares/reposts, and saves/bookmarks",
         "One-click Copy Engagement Report, 100% client-side with zero logins"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/h3bgxw.webp"
     },
     {
       "id": 500,
@@ -10735,7 +11219,8 @@
         "Optional custom keyword blending with instant matching @handle formatting",
         "Generate 8, 12, 16, or 24 unique ideas per click with individual or bulk copy",
         "100% client-side with zero sign-up or API keys"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/9qghce.webp"
     },
     {
       "id": 501,
@@ -10751,7 +11236,8 @@
         "Live 150-character counter to keep every bio within Instagram limits",
         "Built-in Unicode Font Styler (Bold Serif, Bold Sans, Italic Sans, Monospace)",
         "One-click Copy Bio and Copy Font buttons, 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/oeo9qe.webp"
     },
     {
       "id": 502,
@@ -10767,7 +11253,8 @@
         "Automatic 0–3 second hook word preview to maximize viewer retention",
         "Built-in viral hook idea generator with custom topic and one-click Copy",
         "100% client-side with zero sign-up or uploads"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/yub6ww.webp"
     },
     {
       "id": 503,
@@ -10783,7 +11270,8 @@
         "Live Google SERP 60-character truncation preview",
         "Actionable CTR tips for bloggers, marketers, and YouTube creators",
         "100% client-side with zero email wall or sign-up"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/29ejk4.webp"
     },
     {
       "id": 504,
@@ -10799,7 +11287,8 @@
         "Side-by-side API pricing table for Gemini 2.5 Flash/Pro, GPT-4o, and Claude 3.5",
         "Calculates both cost per request and 30-day monthly API spend",
         "100% client-side with zero uploads or API keys required"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/mbokd9.webp"
     },
     {
       "id": 505,
@@ -10815,7 +11304,8 @@
         "Curated presets (Aurora, Sunset, Mint, Peach) plus Randomize button",
         "Copy clean CSS background-image code in one click",
         "Export 1920x1080 HD PNG wallpaper locally in your browser"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/d24gnj.webp"
     },
     {
       "id": 506,
@@ -10831,7 +11321,8 @@
         "Discount % and payment/marketplace fee deductions built in",
         "Target Margin solver to find your recommended selling price",
         "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/cq5e5d.webp"
     },
     {
       "id": 507,
@@ -10847,7 +11338,8 @@
         "Calculates Net Profit/Unit, Net Margin %, ROI %, Total Fees, and Break-Even Price",
         "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
         "One-click Copy FBA Summary, 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/szo7tb.webp"
     },
     {
       "id": 508,
@@ -10863,7 +11355,8 @@
         "Shows total MRR, projected annual revenue, and effective hourly rate",
         "Billable capacity utilization alert (spots overbooking automatically)",
         "12 global currencies and one-click Copy Proposal Numbers"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/6khbiv.webp"
     },
     {
       "id": 509,
@@ -10879,7 +11372,8 @@
         "Margin % displayed for every single line item",
         "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
         "One-click Copy P&L Summary and CSV Download, 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/vvwwv3.webp"
     },
     {
       "id": 510,
@@ -10895,7 +11389,8 @@
         "Clean printable cash-memo preview with business name, receipt #, date, and payment method",
         "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
         "One-click Print / Save PDF and Copy Receipt Text, 100% client-side with zero watermark"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/t52815.webp"
     },
     {
       "id": 511,
@@ -10911,7 +11406,8 @@
         "Automatic regular vs. overtime hours split (custom threshold & multiplier)",
         "Total gross pay in 12 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)",
         "One-click CSV Timesheet Download and Copy Summary, 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/u73qd1.webp"
     },
     {
       "id": 512,
@@ -10927,7 +11423,8 @@
         "Built-in mortgage payment (P&I) estimator with down payment %, rate, and term",
         "Includes vacancy rate % and monthly operating expense deductions",
         "12 global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR)"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/f1zshp.webp"
     },
     {
       "id": 513,
@@ -10943,7 +11440,8 @@
         "Adjusts for ceiling height, sun exposure, occupants, and kitchen heat load",
         "Outputs required BTU/hr, AC Tonnage, kW capacity, and recommended split AC size",
         "100% client-side with zero uploads"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/36rkw0.webp"
     },
     {
       "id": 514,
@@ -10959,7 +11457,8 @@
         "Supports Feet and Meters wall dimensions with custom wastage %",
         "Estimates total bricks/blocks, 80-lb mortar bags, and material cost",
         "12 global currencies, 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/ke06kn.webp"
     },
     {
       "id": 515,
@@ -10975,7 +11474,8 @@
         "Live visual proportion bar in mm, cm, m, in, ft, or px",
         "Architectural scale drawing equivalents table (1:10, 1:20, 1:25, 1:50, 1:100, 1:200)",
         "One-click Copy Proportions, 100% client-side"
-      ]
+      ],
+      "imageUrl": "https://files.catbox.moe/fjob3v.webp"
     },
     {
       "id": 516,
@@ -10999,7 +11499,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/pkflrn.webp"
     },
     {
       "id": 517,
@@ -11023,7 +11524,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/c4kyzi.webp"
     },
     {
       "id": 518,
@@ -11047,7 +11549,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/2p9xnv.webp"
     },
     {
       "id": 519,
@@ -11071,7 +11574,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/kruelg.webp"
     },
     {
       "id": 520,
@@ -11095,7 +11599,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/ip6clz.webp"
     },
     {
       "id": 521,
@@ -11118,7 +11623,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/wcqfew.webp"
     },
     {
       "id": 522,
@@ -11141,7 +11647,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/mu2g5q.webp"
     },
     {
       "id": 523,
@@ -11164,7 +11671,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/32hbq6.webp"
     },
     {
       "id": 524,
@@ -11187,7 +11695,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/jqwjts.webp"
     },
     {
       "id": 525,
@@ -11210,7 +11719,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/6gwyyn.webp"
     },
     {
       "id": 526,
@@ -11233,7 +11743,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/tlsc0v.webp"
     },
     {
       "id": 527,
@@ -11256,7 +11767,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/66xyli.webp"
     },
     {
       "id": 528,
@@ -11279,7 +11791,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/h7h3g8.webp"
     },
     {
       "id": 529,
@@ -11302,7 +11815,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/ni7ir4.webp"
     },
     {
       "id": 530,
@@ -11325,7 +11839,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/sgugjb.webp"
     },
     {
       "id": 531,
@@ -11348,7 +11863,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/xm81b2.webp"
     },
     {
       "id": 532,
@@ -11371,7 +11887,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/kgu9c5.webp"
     },
     {
       "id": 533,
@@ -11394,7 +11911,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/i3m4lv.webp"
     },
     {
       "id": 534,
@@ -11417,7 +11935,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/pek8e1.webp"
     },
     {
       "id": 535,
@@ -11440,7 +11959,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/o8lctj.webp"
     },
     {
       "id": 536,
@@ -11467,7 +11987,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/f4gup2.webp"
     },
     {
       "id": 537,
@@ -11493,7 +12014,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/xlfcff.webp"
     },
     {
       "id": 538,
@@ -11520,7 +12042,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/mjscnq.webp"
     },
     {
       "id": 539,
@@ -11546,7 +12069,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/vpbjsv.webp"
     },
     {
       "id": 540,
@@ -11573,7 +12097,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/ru1sih.webp"
     },
     {
       "id": 541,
@@ -11600,7 +12125,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/0h0xz0.webp"
     },
     {
       "id": 542,
@@ -11622,7 +12148,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/zsi5ar.webp"
     },
     {
       "id": 543,
@@ -11643,7 +12170,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/o8e5gw.webp"
     },
     {
       "id": 544,
@@ -11664,7 +12192,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/rwgp7g.webp"
     },
     {
       "id": 545,
@@ -11686,7 +12215,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/49juu6.webp"
     },
     {
       "id": 546,
@@ -11708,7 +12238,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/74u91d.webp"
     },
     {
       "id": 547,
@@ -11730,7 +12261,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/ybydwk.webp"
     },
     {
       "id": 548,
@@ -11752,7 +12284,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/35j9wl.webp"
     },
     {
       "id": 549,
@@ -11774,7 +12307,8 @@
       "updatedAt": "2026-12-21",
       "createdAt": "2026-12-21",
       "rankDate": "2026-12-21",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/7tpruq.webp"
     },
     {
       "id": 550,
@@ -11796,7 +12330,8 @@
       "updatedAt": "2026-12-22",
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/7unkod.webp"
     },
     {
       "id": 551,
@@ -11818,7 +12353,8 @@
       "updatedAt": "2026-12-22",
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/rkqa9a.webp"
     },
     {
       "id": 552,
@@ -11840,7 +12376,8 @@
       "updatedAt": "2026-12-22",
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/5vynna.webp"
     },
     {
       "id": 553,
@@ -11862,7 +12399,8 @@
       "updatedAt": "2026-12-22",
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/qn24z8.webp"
     },
     {
       "id": 554,
@@ -11883,7 +12421,8 @@
       "updatedAt": "2026-12-22",
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/qcmbtg.webp"
     },
     {
       "id": 555,
@@ -11904,7 +12443,8 @@
       "updatedAt": "2026-12-22",
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/r18g0c.webp"
     },
     {
       "id": 556,
@@ -11925,7 +12465,8 @@
       "updatedAt": "2026-12-22",
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/bepedd.webp"
     },
     {
       "id": 557,
@@ -11946,7 +12487,8 @@
       "updatedAt": "2026-12-22",
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/8yv5wv.webp"
     },
     {
       "id": 558,
@@ -11967,7 +12509,8 @@
       "updatedAt": "2026-12-22",
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/i8cuj2.webp"
     },
     {
       "id": 559,
@@ -11988,7 +12531,8 @@
       "updatedAt": "2026-12-22",
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/6ylbnk.webp"
     },
     {
       "id": 560,
@@ -12009,7 +12553,8 @@
       "updatedAt": "2026-12-22",
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/17g9td.webp"
     },
     {
       "id": 561,
@@ -12030,7 +12575,8 @@
       "updatedAt": "2026-12-22",
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
-      "needsFix": false
+      "needsFix": false,
+      "imageUrl": "https://files.catbox.moe/5d69y7.webp"
     }
   ]
 }
