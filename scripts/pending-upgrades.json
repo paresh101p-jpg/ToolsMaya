@@ -228,9 +228,23 @@
         "Dynamic Wallpaper Generator: Custom downloadable countdown wallpapers and social media banners featuring live timer graphics"
       ],
       "discoveredAt": "2026-12-22T06:40:00.986Z"
+    },
+    {
+      "slug": "gta-6-map-size-comparison",
+      "name": "GTA 6 Map Size Comparison",
+      "category": "Gaming & Fun",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Interactive Side-by-Side Map Overlay: Visual top-down image overlay comparing the exact geographical footprint of GTA 6 and GTA 5 maps with opacity sliders",
+        "Land vs Water Area Breakdown: Percentage calculator showing usable landmass versus ocean/water bodies for each game map",
+        "Landmark Distance Calculator: Tool to measure specific hypothetical routes between major cities and regions on the GTA 6 map",
+        "Density and POI Comparison: Comparative metrics estimating the density of interiors, buildings, and points of interest relative to map size"
+      ],
+      "discoveredAt": "2026-12-22T14:58:13.046Z"
     }
   ],
   "checkedToday": {
-    "gta-6-release-countdown": "2026-12-22"
+    "gta-6-release-countdown": "2026-12-22",
+    "gta-6-map-size-comparison": "2026-12-22"
   }
 }
