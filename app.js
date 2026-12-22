@@ -2070,16 +2070,15 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
   });
 
   function syncSidebar() {
-    if (activeCategory === '__FAV__' || activeCategory === '__AI__') {
-      sidebar.classList.add('hidden');
-      layout.classList.remove('has-sidebar');
-      return;
-    }
     const cardsEl = document.getElementById('category-cards');
-    const hdrEl = document.getElementById('category-header');
-    const show = (cardsEl && !cardsEl.classList.contains('hidden')) ||
-                 (hdrEl && !hdrEl.classList.contains('hidden')) ||
-                 window.location.search.includes('cat=');
+    const inAllCategories = Boolean(viewCategories || (cardsEl && !cardsEl.classList.contains('hidden')));
+    const inRealCategory = Boolean(
+      activeCategory &&
+      activeCategory !== 'All' &&
+      activeCategory !== '__FAV__' &&
+      activeCategory !== '__AI__'
+    );
+    const show = inAllCategories || inRealCategory;
     sidebar.classList.toggle('hidden', !show);
     layout.classList.toggle('has-sidebar', show);
     if (show) renderSidebar();
