@@ -14295,6 +14295,37 @@ export const TOOL_CONTENT = {
       { q: 'Which card brands are detected?', a: 'Visa, Mastercard, American Express, Discover, Diners Club, JCB, UnionPay and several others based on the IIN/BIN prefix.' },
       { q: 'Does it work offline?', a: 'Yes. Once the page loads, the validator works without any internet connection.' }
     ]
+  },
+  'url-slug-generator': {
+    tagline: 'Convert page titles, headings, or any text into clean SEO-friendly URL slugs — free, in your browser, no upload.',
+    intro: [
+      'Clean, readable URLs are better for SEO and users. The URL Slug Generator turns any page title, heading, or text into a URL-friendly slug in seconds: lowercase, spaces replaced with hyphens, special characters stripped, and multiple spaces collapsed.\n\nYou can choose your separator — hyphen (recommended), underscore, or no separator — and see the character and word count update live. Copy the slug with one click and paste it straight into your CMS or website. Everything runs in your browser; nothing is uploaded or stored.',
+      'Ideal for bloggers, marketers, and developers who need SEO-optimized URLs without installing plugins or signing up for another service. Works offline after the page loads.'
+    ],
+    features: [
+      ['SEO-friendly slugs', 'Convert any text into clean, lowercase, hyphenated URL slugs.'],
+      ['Custom separators', 'Choose hyphen, underscore, or no separator between words.'],
+      ['Special character stripping', 'Removes punctuation, emojis, and unsafe URL characters automatically.'],
+      ['Live counts', 'See character and word count update as you type.'],
+      ['Collapse whitespace', 'Multiple spaces and line breaks are collapsed into a single separator.'],
+      ['One-click copy', 'Copy the slug to your clipboard instantly.'],
+      ['100 percent client-side', 'Pure JavaScript in your browser — no upload, no signup, works offline.']
+    ],
+    steps: [
+      'Type or paste your title or text into the input field.',
+      'Choose your preferred separator: hyphen, underscore, or none.',
+      'Watch the slug update live as you type.',
+      'Check the character and word count if needed.',
+      'Click Copy to copy the slug to your clipboard.'
+    ],
+    faqs: [
+      { q: 'Is the URL slug generator free?', a: 'Yes. No account, no limit, no signup — generate as many slugs as you need.' },
+      { q: 'Is my text uploaded?', a: 'No. Everything runs in your browser tab — nothing is sent or stored anywhere.' },
+      { q: 'What characters are removed?', a: 'Special characters, punctuation, emojis, and anything not safe in a URL are stripped automatically.' },
+      { q: 'Which separator should I use?', a: 'Hyphens are recommended for SEO. Underscores are supported but less SEO-friendly. No separator joins words together.' },
+      { q: 'Does it work offline?', a: 'Yes. Once the page loads, the generator works without any internet connection.' },
+      { q: 'Can I use this for blog post URLs?', a: 'Yes. It is designed for creating clean, SEO-friendly slugs for blog posts, pages, and products.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [

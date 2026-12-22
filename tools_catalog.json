@@ -12756,6 +12756,29 @@
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
       "needsFix": false
+    },
+    {
+      "id": 570,
+      "slug": "url-slug-generator",
+      "name": "URL Slug Generator",
+      "category": "General Utilities",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M10 13a5 5 0 0 0 7.54.54l3-3a2 2 0 0 0-2.83-2.82l-3 3A5 5 0 0 0 10 13z'/><path d='M14 13a5 5 0 0 0-7.54-.54l-3 3a2 2 0 0 0 2.83 2.82l3-3A5 5 0 0 0 14 13z'/></svg>",
+      "description": "Convert page titles, headings, or any text into clean SEO-friendly URL slugs. Lowercases text, replaces spaces with hyphens, strips special characters, and supports custom separators — 100% client-side, no upload.",
+      "features": [
+        "Convert any text to an SEO-friendly URL slug.",
+        "Lowercase conversion and space-to-hyphen replacement.",
+        "Strips special characters and extra whitespace.",
+        "Custom separator option (hyphen, underscore, or none).",
+        "Character and word count displayed live.",
+        "One-click copy of the generated slug.",
+        "100 percent client-side — no upload, no signup, works offline."
+      ],
+      "searchVolume": 25000,
+      "status": "live",
+      "updatedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "rankDate": "2026-12-22",
+      "needsFix": false
     }
   ]
 }
