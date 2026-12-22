@@ -18,7 +18,10 @@ if (!data.queue || !data.queue.length) {
 }
 
 const item = data.queue[0];
-const caption = `✨ ${item.title || 'Free Online Browser Tool'}\n\n100% Local & Private — No Uploads, No Sign-Up!\nTry 306+ Free Tools now 👉 https://toolsmaya.com/\n\n#ToolsMaya #FreeTools #Productivity #WebTools #AI #Tech`;
+const toolLink = item.slug ? `https://toolsmaya.com/tools/${item.slug}` : 'https://toolsmaya.com/';
+const caption = item.caption
+  ? item.caption
+  : `✨ ${item.title || 'Free Online Browser Tool'}\n\n100% Local & Private — No Uploads, No Sign-Up!\nTry 500+ Free Tools now 👉 ${toolLink}\n\n${item.hashtags || '#ToolsMaya #FreeTools #Productivity #WebTools #AI #Tech'}`;
 
 async function postFacebook(imageUrl, message) {
   const res = await fetch(`https://graph.facebook.com/v21.0/${FB_PAGE_ID}/photos`, {
