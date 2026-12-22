@@ -290,6 +290,7 @@ async function init() {
   if (savedTheme) applyTheme(savedTheme);
   bootComplete = true;
   loadSharedToolStats();
+  loadSharedToolRatings();
 }
 
 function bindEvents() {
@@ -551,6 +552,12 @@ function renderCategories() {
   addChip(null, trUi('topTrending', 'Top Trending Tools'), activeSort === 'trending', 'trending');
   const aiCount = catalog.tools.filter((t) => isToolVisible(t) && isAiTool(t)).length;
   addChip('__AI__', `✨ ${trUi('aiTools', 'AI Tools')} (${aiCount})`, activeCategory === '__AI__', 'popular');
+  let favCount = 0;
+  try {
+    const favs = new Set(JSON.parse(localStorage.getItem('toolsmaya_bookmarks') || '[]'));
+    favCount = catalog.tools.filter((t) => isToolVisible(t) && favs.has(t.slug)).length;
+  } catch {}
+  addChip('__FAV__', `❤️ ${trUi('favorites', 'Favorites')} (${favCount})`, activeCategory === '__FAV__', 'popular');
 
   // "View All Categories" card view at the end of the category list.
   if (uniqueCats.length > 0) {
@@ -602,16 +609,20 @@ function isAiTool(t) {
 }
 
 function getFilteredTools() {
+  let favSet = new Set();
+  try { favSet = new Set(JSON.parse(localStorage.getItem('toolsmaya_bookmarks') || '[]')); } catch {}
   let filtered = catalog.tools.filter((t) => {
     if (!isToolVisible(t)) return false;
     const isBeta = isToolBeta(t);
     const matchCat =
       activeCategory === 'All' ||
-      (activeCategory === '__AI__'
-        ? isAiTool(t)
-        : activeCategory === 'Beta'
-          ? isBeta
-          : t.category === activeCategory);
+      (activeCategory === '__FAV__'
+        ? favSet.has(t.slug)
+        : activeCategory === '__AI__'
+          ? isAiTool(t)
+          : activeCategory === 'Beta'
+            ? isBeta
+            : t.category === activeCategory);
     const matchSearch =
       !searchQuery ||
       t.name.toLowerCase().includes(searchQuery) ||
@@ -657,10 +668,41 @@ function createToolCard(tool, issueSlugs) {
       </div>
       <h3>${tool.name}</h3>
       <p>${tool.description}</p>
-      <div class="tc-views" data-slug="${tool.slug}" style="margin-top:auto;padding-top:8px;font-size:0.75rem;color:var(--text-muted,#94a3b8);font-weight:500;"></div>
+      <div class="tc-meta-row" style="margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.75rem;color:var(--text-muted,#94a3b8);font-weight:500;">
+        <span class="tc-views" data-slug="${tool.slug}"></span>
+        <span style="display:inline-flex;align-items:center;gap:8px;">
+          <span class="tc-rating" data-slug="${tool.slug}" style="color:#f59e0b;font-weight:600;white-space:nowrap;"></span>
+          <button type="button" class="tc-fav-btn" data-slug="${tool.slug}" aria-label="Toggle favorite" style="background:none;border:none;padding:0 2px;cursor:pointer;font-size:1rem;line-height:1;">🤍</button>
+        </span>
+      </div>
     `;
   const viewsEl = card.querySelector('.tc-views');
   if (viewsEl && typeof loadToolViews === 'function') loadToolViews(tool.slug, viewsEl);
+  const ratingEl = card.querySelector('.tc-rating');
+  if (ratingEl && typeof applyCardRating === 'function') applyCardRating(tool.slug, ratingEl);
+  const favBtn = card.querySelector('.tc-fav-btn');
+  if (favBtn) {
+    const BM_KEY = 'toolsmaya_bookmarks';
+    const getFavs = () => { try { return JSON.parse(localStorage.getItem(BM_KEY) || '[]'); } catch { return []; } };
+    const syncFavBtn = (btn) => {
+      const saved = getFavs().includes(tool.slug);
+      btn.textContent = saved ? '❤️' : '🤍';
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.title = saved ? 'Remove from Favorites' : 'Add to Favorites';
+    };
+    syncFavBtn(favBtn);
+    favBtn.onclick = (e) => {
+      e.stopPropagation();
+      const list = getFavs();
+      const idx = list.indexOf(tool.slug);
+      if (idx >= 0) list.splice(idx, 1);
+      else list.push(tool.slug);
+      try { localStorage.setItem(BM_KEY, JSON.stringify(list)); } catch {}
+      document.querySelectorAll(`.tc-fav-btn[data-slug="${tool.slug}"]`).forEach(syncFavBtn);
+      if (typeof renderCategories === 'function') renderCategories();
+      if (activeCategory === '__FAV__' && typeof renderGrid === 'function') renderGrid();
+    };
+  }
   if (isToolVisible(tool)) {
     card.onclick = () => openTool(tool);
   }
@@ -857,6 +899,367 @@ function loadToolViews(slug, el) {
   if (count > 0) el.textContent = `👁 ${count.toLocaleString()} views`;
 }
 
+// --- Real User Ratings & Reviews (Firestore REST, Spark Free Tier Friendly) ---
+let sharedToolRatings = {};
+try { sharedToolRatings = JSON.parse(localStorage.getItem('tm_cached_ratings') || '{}'); } catch {}
+
+function applyCardRating(slug, node) {
+  const info = sharedToolRatings[slug];
+  if (!info || !info.count || info.count < 1) {
+    node.textContent = '';
+    return;
+  }
+  const avg = (info.sum / info.count).toFixed(1);
+  node.textContent = `★ ${avg} (${info.count})`;
+}
+
+async function loadSharedToolRatings() {
+  try {
+    const cachedAt = Number(localStorage.getItem('tm_cached_ratings_at') || 0);
+    if (cachedAt > 0 && (Date.now() - cachedAt) < 2 * 60 * 60 * 1000 && Object.keys(sharedToolRatings).length > 0) {
+      return;
+    }
+    const res = await fetch(`${FS_BASE}:runQuery?key=${encodeURIComponent(FS_KEY)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId: 'tool_rating_stats' }],
+          limit: 1000
+        }
+      })
+    });
+    if (!res.ok) return;
+    const rows = await res.json();
+    const map = {};
+    rows.forEach((row) => {
+      const f = row.document && row.document.fields;
+      if (!f) return;
+      const slug = (f.slug && f.slug.stringValue) || row.document.name.split('/').pop();
+      const sum = Number((f.ratingSum && (f.ratingSum.integerValue || f.ratingSum.doubleValue)) || 0);
+      const count = Number((f.ratingCount && (f.ratingCount.integerValue || f.ratingCount.doubleValue)) || 0);
+      if (slug && count > 0 && sum > 0) map[slug] = { sum, count };
+    });
+    sharedToolRatings = map;
+    try {
+      localStorage.setItem('tm_cached_ratings', JSON.stringify(map));
+      localStorage.setItem('tm_cached_ratings_at', String(Date.now()));
+    } catch {}
+    document.querySelectorAll('.tc-rating[data-slug]').forEach((node) => {
+      applyCardRating(node.getAttribute('data-slug'), node);
+    });
+  } catch {}
+}
+
+function injectAggregateRatingSchema(tool, stats, reviews) {
+  const existing = document.getElementById('tm-rating-jsonld');
+  if (existing) existing.remove();
+  if (!stats || !stats.count || stats.count < 1) return;
+  const avg = Number((stats.sum / stats.count).toFixed(1));
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: tool.name,
+    url: `https://toolsmaya.com/?tool=${tool.slug}`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (browser-based)',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: avg,
+      ratingCount: stats.count,
+      bestRating: 5,
+      worstRating: 1
+    }
+  };
+  if (Array.isArray(reviews) && reviews.length > 0) {
+    const withText = reviews.filter((r) => r.comment && r.comment.trim().length > 0).slice(0, 5);
+    if (withText.length > 0) {
+      schema.review = withText.map((r) => ({
+        '@type': 'Review',
+        author: { '@type': 'Person', name: r.name || 'Anonymous' },
+        reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5, worstRating: 1 },
+        reviewBody: r.comment
+      }));
+    }
+  }
+  const script = document.createElement('script');
+  script.id = 'tm-rating-jsonld';
+  script.type = 'application/ld+json';
+  script.textContent = JSON.stringify(schema);
+  document.head.appendChild(script);
+}
+
+async function fetchToolReviews(slug) {
+  try {
+    const res = await fetch(`${FS_BASE}:runQuery?key=${encodeURIComponent(FS_KEY)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId: 'tool_reviews' }],
+          where: {
+            fieldFilter: {
+              field: { fieldPath: 'slug' },
+              op: 'EQUAL',
+              value: { stringValue: slug }
+            }
+          },
+          orderBy: [{ field: { fieldPath: 'createdAt' }, direction: 'DESCENDING' }],
+          limit: 15
+        }
+      })
+    });
+    if (!res.ok) return [];
+    const rows = await res.json();
+    const list = [];
+    rows.forEach((row) => {
+      const f = row.document && row.document.fields;
+      if (!f) return;
+      list.push({
+        rating: Number((f.rating && (f.rating.integerValue || f.rating.doubleValue)) || 0),
+        name: (f.name && f.name.stringValue) || 'Anonymous',
+        comment: (f.comment && f.comment.stringValue) || '',
+        createdAt: (f.createdAt && f.createdAt.timestampValue) || ''
+      });
+    });
+    return list;
+  } catch {
+    return [];
+  }
+}
+
+function attachToolReviews(tool, workspace) {
+  if (!tool || !workspace) return;
+  const old = workspace.querySelector('.tm-reviews-box');
+  if (old) old.remove();
+
+  const box = document.createElement('section');
+  box.className = 'tm-reviews-box';
+  box.setAttribute('aria-label', 'User Ratings and Reviews');
+  box.style.cssText = 'margin-top:24px;padding:18px;border:1px solid var(--border-outer,rgba(148,163,184,0.28));border-radius:14px;background:var(--card-bg,rgba(255,255,255,0.03));';
+
+  const header = document.createElement('div');
+  header.style.cssText = 'display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;';
+
+  const title = document.createElement('h3');
+  title.textContent = 'Ratings & Reviews';
+  title.style.cssText = 'margin:0;font-size:1.05rem;';
+
+  const summary = document.createElement('div');
+  summary.style.cssText = 'font-size:0.9rem;font-weight:600;color:#f59e0b;';
+  const curStats = sharedToolRatings[tool.slug];
+  summary.textContent = (curStats && curStats.count > 0)
+    ? `★ ${(curStats.sum / curStats.count).toFixed(1)} / 5 (${curStats.count} ${curStats.count === 1 ? 'review' : 'reviews'})`
+    : 'Be the first to rate this tool';
+
+  header.appendChild(title);
+  header.appendChild(summary);
+  box.appendChild(header);
+
+  const ratedKey = 'tm_rated_' + tool.slug;
+  const alreadyRated = localStorage.getItem(ratedKey) === '1';
+
+  const formWrap = document.createElement('div');
+  formWrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:10px;background:rgba(148,163,184,0.08);margin-bottom:16px;';
+
+  if (alreadyRated) {
+    const thanks = document.createElement('p');
+    thanks.textContent = 'Thank you for rating this tool! Your feedback helps others.';
+    thanks.style.cssText = 'margin:0;font-size:0.88rem;color:#10b981;font-weight:500;';
+    formWrap.appendChild(thanks);
+  } else {
+    let selected = 0;
+    const starRow = document.createElement('div');
+    starRow.style.cssText = 'display:flex;align-items:center;gap:6px;';
+    starRow.setAttribute('role', 'radiogroup');
+    starRow.setAttribute('aria-label', 'Rate 1 to 5 stars');
+
+    const starButtons = [];
+    const paintStars = (val) => {
+      starButtons.forEach((b, idx) => {
+        const active = idx < val;
+        b.textContent = active ? '★' : '☆';
+        b.style.color = active ? '#f59e0b' : 'var(--text-muted,#94a3b8)';
+        b.setAttribute('aria-checked', idx + 1 === selected ? 'true' : 'false');
+      });
+    };
+
+    for (let i = 1; i <= 5; i++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = '☆';
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-label', `${i} star${i > 1 ? 's' : ''}`);
+      btn.style.cssText = 'background:none;border:none;font-size:1.6rem;cursor:pointer;padding:2px 4px;line-height:1;color:var(--text-muted,#94a3b8);';
+      btn.onmouseenter = () => paintStars(i);
+      btn.onmouseleave = () => paintStars(selected);
+      btn.onclick = () => { selected = i; paintStars(selected); };
+      starButtons.push(btn);
+      starRow.appendChild(btn);
+    }
+
+    const nameInput = document.createElement('input');
+    nameInput.type = 'text';
+    nameInput.maxLength = 60;
+    nameInput.placeholder = 'Your name (optional)';
+    nameInput.style.cssText = 'padding:8px 10px;border-radius:8px;border:1px solid var(--border-outer,rgba(148,163,184,0.35));background:transparent;color:inherit;font-size:0.88rem;';
+
+    const commentInput = document.createElement('textarea');
+    commentInput.maxLength = 500;
+    commentInput.rows = 2;
+    commentInput.placeholder = 'Write a short review (optional)...';
+    commentInput.style.cssText = 'padding:8px 10px;border-radius:8px;border:1px solid var(--border-outer,rgba(148,163,184,0.35));background:transparent;color:inherit;font-size:0.88rem;resize:vertical;';
+
+    const actionRow = document.createElement('div');
+    actionRow.style.cssText = 'display:flex;align-items:center;gap:10px;flex-wrap:wrap;';
+
+    const submitBtn = document.createElement('button');
+    submitBtn.type = 'button';
+    submitBtn.className = 'btn-primary btn-sm';
+    submitBtn.textContent = 'Submit Review';
+
+    const statusEl = document.createElement('span');
+    statusEl.style.cssText = 'font-size:0.82rem;';
+
+    actionRow.appendChild(submitBtn);
+    actionRow.appendChild(statusEl);
+
+    formWrap.appendChild(starRow);
+    formWrap.appendChild(nameInput);
+    formWrap.appendChild(commentInput);
+    formWrap.appendChild(actionRow);
+
+    submitBtn.onclick = async () => {
+      if (selected < 1 || selected > 5) {
+        statusEl.textContent = 'Please select 1 to 5 stars first.';
+        statusEl.style.color = '#ef4444';
+        return;
+      }
+      submitBtn.disabled = true;
+      statusEl.textContent = 'Submitting...';
+      statusEl.style.color = 'var(--text-muted,#94a3b8)';
+      const cleanName = (nameInput.value || '').trim().slice(0, 60) || 'Anonymous';
+      const cleanComment = (commentInput.value || '').trim().slice(0, 500);
+      const revId = `${tool.slug}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`.slice(0, 120);
+      const revDoc = `projects/${FS_PROJECT}/databases/(default)/documents/tool_reviews/${revId}`;
+      const statDoc = `projects/${FS_PROJECT}/databases/(default)/documents/tool_rating_stats/${tool.slug}`;
+
+      try {
+        const res = await fetch(`${FS_BASE}:commit?key=${encodeURIComponent(FS_KEY)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            writes: [
+              {
+                update: {
+                  name: revDoc,
+                  fields: {
+                    slug: { stringValue: tool.slug },
+                    rating: { integerValue: String(selected) },
+                    name: { stringValue: cleanName },
+                    comment: { stringValue: cleanComment }
+                  }
+                },
+                currentDocument: { exists: false },
+                updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }]
+              },
+              {
+                update: {
+                  name: statDoc,
+                  fields: { slug: { stringValue: tool.slug } }
+                },
+                updateMask: { fieldPaths: ['slug'] },
+                updateTransforms: [
+                  { fieldPath: 'ratingSum', increment: { integerValue: String(selected) } },
+                  { fieldPath: 'ratingCount', increment: { integerValue: '1' } },
+                  { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }
+                ]
+              }
+            ]
+          })
+        });
+        if (!res.ok) throw new Error('Failed');
+
+        try { localStorage.setItem(ratedKey, '1'); } catch {}
+        const prev = sharedToolRatings[tool.slug] || { sum: 0, count: 0 };
+        const next = { sum: prev.sum + selected, count: prev.count + 1 };
+        sharedToolRatings[tool.slug] = next;
+        try { localStorage.setItem('tm_cached_ratings', JSON.stringify(sharedToolRatings)); } catch {}
+        summary.textContent = `★ ${(next.sum / next.count).toFixed(1)} / 5 (${next.count} ${next.count === 1 ? 'review' : 'reviews'})`;
+        document.querySelectorAll(`.tc-rating[data-slug="${tool.slug}"]`).forEach((node) => {
+          applyCardRating(tool.slug, node);
+        });
+
+        formWrap.textContent = '';
+        const thanks = document.createElement('p');
+        thanks.textContent = 'Thank you! Your review has been posted.';
+        thanks.style.cssText = 'margin:0;font-size:0.88rem;color:#10b981;font-weight:500;';
+        formWrap.appendChild(thanks);
+
+        const newItem = { rating: selected, name: cleanName, comment: cleanComment, createdAt: new Date().toISOString() };
+        listWrap.prepend(renderReviewItem(newItem));
+        emptyMsg.style.display = 'none';
+        injectAggregateRatingSchema(tool, next, [newItem]);
+      } catch {
+        submitBtn.disabled = false;
+        statusEl.textContent = 'Could not submit right now. Please try again.';
+        statusEl.style.color = '#ef4444';
+      }
+    };
+  }
+
+  box.appendChild(formWrap);
+
+  const listWrap = document.createElement('div');
+  listWrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;';
+
+  const emptyMsg = document.createElement('p');
+  emptyMsg.textContent = 'Loading reviews...';
+  emptyMsg.style.cssText = 'margin:0;font-size:0.85rem;color:var(--text-muted,#94a3b8);';
+  listWrap.appendChild(emptyMsg);
+  box.appendChild(listWrap);
+
+  workspace.appendChild(box);
+
+  const renderReviewItem = (r) => {
+    const item = document.createElement('div');
+    item.style.cssText = 'padding:10px 12px;border-radius:10px;border:1px solid var(--border-outer,rgba(148,163,184,0.2));';
+    const top = document.createElement('div');
+    top.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;';
+    const who = document.createElement('strong');
+    who.textContent = r.name || 'Anonymous';
+    who.style.cssText = 'font-size:0.86rem;';
+    const stars = document.createElement('span');
+    stars.textContent = '★'.repeat(Math.max(1, Math.min(5, r.rating))) + '☆'.repeat(Math.max(0, 5 - r.rating));
+    stars.style.cssText = 'color:#f59e0b;font-size:0.85rem;letter-spacing:1px;';
+    top.appendChild(who);
+    top.appendChild(stars);
+    item.appendChild(top);
+    if (r.comment) {
+      const p = document.createElement('p');
+      p.textContent = r.comment;
+      p.style.cssText = 'margin:0;font-size:0.85rem;line-height:1.45;opacity:0.9;';
+      item.appendChild(p);
+    }
+    return item;
+  };
+
+  fetchToolReviews(tool.slug).then((reviews) => {
+    if (!box.isConnected) return;
+    listWrap.textContent = '';
+    if (!reviews.length) {
+      emptyMsg.textContent = 'No reviews yet. Be the first to share your experience!';
+      listWrap.appendChild(emptyMsg);
+    } else {
+      reviews.forEach((r) => listWrap.appendChild(renderReviewItem(r)));
+    }
+    if (sharedToolRatings[tool.slug]) {
+      injectAggregateRatingSchema(tool, sharedToolRatings[tool.slug], reviews);
+    }
+  });
+}
+
 function incrementSharedWebView(slug) {
   if (!slug || slug.length < 2) return;
   const now = Date.now();
@@ -952,6 +1355,7 @@ async function openTool(tool, push = true) {
     workspace.innerHTML = '';
     mod.mount(workspace);
     attachShareAndEmbed(tool, workspace);
+    attachToolReviews(tool, workspace);
   } catch (err) {
     workspace.innerHTML = '<p>Failed to load tool.</p>';
     logIssue(tool.slug, err.message);
