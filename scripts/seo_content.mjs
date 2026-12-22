@@ -14264,6 +14264,37 @@ export const TOOL_CONTENT = {
       { q: 'Where can I place the stamp?', a: 'Choose from six positions: top-left, top-center, top-right, bottom-left, bottom-center or bottom-right.' },
       { q: 'Does it work on a phone?', a: 'Yes. The layout is mobile-friendly, though very large PDFs process faster on a desktop.' }
     ]
+  },
+  'credit-card-validator': {
+    tagline: 'Validate credit card numbers with the Luhn algorithm, detect card brand, and check IIN/BIN range — free, in your browser, no upload.',
+    intro: [
+      'Before you enter a card number anywhere, it helps to know whether the number is even structurally valid. The Credit Card Validator runs the Luhn algorithm (Mod-10 check) right in your browser tab and tells you instantly if a card number passes or fails.\n\nIt also detects the card brand from the first few digits — Visa, Mastercard, American Express, Discover, Diners Club, JCB, UnionPay and more — and checks whether the length and prefix match that brand’s rules. Nothing is uploaded, nothing is stored, and no card data ever leaves your device.',
+      'This is a structural check only: it verifies the number format and checksum, not whether the card is active, has funds, or belongs to a real account. Ideal for form validation, testing payment flows, or checking a number you typed by hand.'
+    ],
+    features: [
+      ['Luhn (Mod-10) check', 'Validates the checksum digit to catch typos and invalid numbers.'],
+      ['Card brand detection', 'Identifies Visa, Mastercard, Amex, Discover, Diners Club, JCB, UnionPay and others from the IIN/BIN prefix.'],
+      ['IIN/BIN range check', 'Verifies the leading digits against known card-brand ranges.'],
+      ['Length validation', 'Checks that the number has the right digit count for its brand.'],
+      ['Auto formatting', 'Adds spaces every 4 digits as you type for easy reading.'],
+      ['Real-time validation', 'Result updates as you type — valid or invalid shown instantly.'],
+      ['100 percent client-side', 'Pure JavaScript in your browser — no upload, no storage, no server. Works offline.']
+    ],
+    steps: [
+      'Type or paste a credit card number into the field.',
+      'Watch the Luhn check and brand detection update as you type.',
+      'Read the result: valid or invalid, plus the detected card brand.',
+      'Use the formatted number (spaces every 4 digits) if you need to copy it.',
+      'Click Clear to start over with a new number.'
+    ],
+    faqs: [
+      { q: 'Is the credit card validator free?', a: 'Yes. No account, no limit, no signup — validate as many numbers as you like.' },
+      { q: 'Is my card number uploaded?', a: 'No. Everything runs in your browser tab with plain JavaScript — nothing is sent or stored anywhere.' },
+      { q: 'Does this check if a card has money?', a: 'No. It only checks the structure and checksum (Luhn). It cannot verify balances, funds, or whether the card is active.' },
+      { q: 'What is the Luhn algorithm?', a: 'A checksum formula (Mod-10) used to validate identification numbers, including credit cards. It catches common typing errors like a single wrong digit or swapped adjacent digits.' },
+      { q: 'Which card brands are detected?', a: 'Visa, Mastercard, American Express, Discover, Diners Club, JCB, UnionPay and several others based on the IIN/BIN prefix.' },
+      { q: 'Does it work offline?', a: 'Yes. Once the page loads, the validator works without any internet connection.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [

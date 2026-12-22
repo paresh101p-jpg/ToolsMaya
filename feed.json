@@ -105,6 +105,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/credit-card-validator",
+      "url": "https://toolsmaya.com/blog/credit-card-validator",
+      "title": "Credit Card Validator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Validate credit card numbers using the Luhn algorithm, detect the card brand (Visa, Mastercard, Amex, Discover, etc.), and check the IIN/BIN range.",
+      "image": "https://toolsmaya.com/assets/og/tool-credit-card-validator.png",
+      "date_published": "2026-12-22T09:00:00Z",
+      "date_modified": "2026-12-22T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/dns-propagation-checker",
       "url": "https://toolsmaya.com/blog/dns-propagation-checker",
       "title": "DNS Propagation & Record Checker: Free Tool, Examples & FAQ",

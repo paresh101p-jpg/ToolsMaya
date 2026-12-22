@@ -12733,6 +12733,29 @@
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
       "needsFix": false
+    },
+    {
+      "id": 569,
+      "slug": "credit-card-validator",
+      "name": "Credit Card Validator",
+      "category": "US Finance & Tax",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='1' y='4' width='22' height='16' rx='2' ry='2'/><path d='M1 10h22M1 14h22'/></svg>",
+      "description": "Validate credit card numbers using the Luhn algorithm, detect the card brand (Visa, Mastercard, Amex, Discover, etc.), and check the IIN/BIN range — 100% in your browser, no upload, no storage.",
+      "features": [
+        "Luhn algorithm validation for credit card numbers.",
+        "Card brand detection from the IIN/BIN prefix.",
+        "Card number formatting with spaces every 4 digits.",
+        "Validates length and prefix for each card brand.",
+        "Works offline after page loads — pure client-side JavaScript.",
+        "No card data is stored, logged, or sent anywhere.",
+        "Copy or clear the result with one click."
+      ],
+      "searchVolume": 35000,
+      "status": "live",
+      "updatedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "rankDate": "2026-12-22",
+      "needsFix": false
     }
   ]
 }
