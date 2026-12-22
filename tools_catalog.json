@@ -12802,6 +12802,29 @@
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
       "needsFix": false
+    },
+    {
+      "id": 572,
+      "slug": "barcode-generator",
+      "name": "Barcode Generator",
+      "category": "Image & Media",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M5 5h1v14H5zM7 5h1v14H7zM9 5h1v14H9zM11 5h1v14h-1zM13 5h1v14h-1zM15 5h1v14h-1zM17 5h1v14h-1zM19 5h1v14h-1z'/><path d='M5 21h14v2H5z'/></svg>",
+      "description": "Generate barcode images (Code128, EAN-13, UPC-A) from text or numbers. Download as PNG — 100% client-side, no upload, no storage. Useful for inventory, products, and labels.",
+      "features": [
+        "Generate Code128, EAN-13, and UPC-A barcodes.",
+        "Enter text or numbers to convert into a barcode image.",
+        "Adjustable barcode width and height.",
+        "Optional human-readable text below the barcode.",
+        "Download the barcode as a PNG image.",
+        "One-click copy of the barcode data.",
+        "100 percent client-side — no upload, no signup, works offline."
+      ],
+      "searchVolume": 40000,
+      "status": "live",
+      "updatedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "rankDate": "2026-12-22",
+      "needsFix": false
     }
   ]
 }

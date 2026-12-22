@@ -14356,6 +14356,37 @@ export const TOOL_CONTENT = {
       { q: 'Do meta tags affect SEO?', a: 'Yes. Title and description tags influence search rankings and click-through rates. Open Graph and Twitter Card tags improve social sharing engagement.' },
       { q: 'Does it work offline?', a: 'Yes. Once the page loads, the generator works without any internet connection.' }
     ]
+  },
+  'barcode-generator': {
+    tagline: 'Generate Code128, EAN-13, and UPC-A barcode images from text or numbers — download as PNG, free, in your browser, no upload.',
+    intro: [
+      'Barcodes are used everywhere — inventory, products, shipping labels, and asset tracking. The Barcode Generator turns any text or number into a barcode image right in your browser, with no upload and no storage.\\n\\nChoose from Code128 (alphanumeric, high density), EAN-13 (retail products worldwide), or UPC-A (North American retail). Enter your data, adjust width and height, toggle the human-readable text below the barcode, and download the result as a PNG. Everything is processed locally; your data never leaves your device.\\n\\nIdeal for small businesses, warehouses, and anyone who needs quick barcode labels without installing software or signing up for another service.',
+      'The generator works entirely client-side with plain JavaScript and SVG rendering, so it is fast, private, and works offline after the page loads. Download the barcode PNG and print it, or copy the encoded value for your records.'
+    ],
+    features: [
+      ['Code128, EAN-13, UPC-A', 'Generate the three most common barcode symbologies from your input.'],
+      ['Text or number input', 'Encode any string or numeric value into a barcode image.'],
+      ['Adjustable size', 'Set barcode width and height to fit your labels.'],
+      ['Human-readable text', 'Optionally show the encoded value below the barcode.'],
+      ['PNG download', 'Save the generated barcode as a PNG image.'],
+      ['Copy encoded value', 'Copy the input text to your clipboard with one click.'],
+      ['100 percent client-side', 'Pure JavaScript in your browser — no upload, no signup, works offline.']
+    ],
+    steps: [
+      'Enter the text or number you want to encode.',
+      'Choose the barcode type: Code128, EAN-13, or UPC-A.',
+      'Adjust width, height, and toggle human-readable text if needed.',
+      'Preview the barcode live as you change settings.',
+      'Click Download to save the barcode as a PNG image.'
+    ],
+    faqs: [
+      { q: 'Is the barcode generator free?', a: 'Yes. No account, no limit, no signup — generate as many barcodes as you need.' },
+      { q: 'Is my data uploaded?', a: 'No. Everything runs in your browser tab — nothing is sent or stored anywhere.' },
+      { q: 'Which barcode type should I use?', a: 'Use Code128 for alphanumeric data, EAN-13 for retail products worldwide, and UPC-A for North American retail.' },
+      { q: 'Can I download the barcode?', a: 'Yes. Download the generated barcode as a PNG image for printing or digital use.' },
+      { q: 'Does it work offline?', a: 'Yes. Once the page loads, the generator works without any internet connection.' },
+      { q: 'What symbologies are supported?', a: 'Code128, EAN-13, and UPC-A are supported.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
