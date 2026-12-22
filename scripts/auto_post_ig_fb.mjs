@@ -167,11 +167,21 @@ if (!caption) {
   caption = `✨ ${title}\n\n${desc}${bullets}\n\n🔒 100% Local & Private — Try 500+ Free Tools now 👉 ${toolLink}\n\n${hashtags}`;
 }
 
+async function getPageAccessToken() {
+  try {
+    const res = await fetch(`https://graph.facebook.com/v21.0/${FB_PAGE_ID}?fields=access_token&access_token=${encodeURIComponent(TOKEN)}`);
+    const json = await res.json();
+    if (res.ok && json.access_token) return json.access_token;
+  } catch (_) {}
+  return TOKEN;
+}
+
 async function postFacebook(imageUrl, message) {
+  const pageToken = await getPageAccessToken();
   const res = await fetch(`https://graph.facebook.com/v21.0/${FB_PAGE_ID}/photos`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ url: imageUrl, message, access_token: TOKEN })
+    body: JSON.stringify({ url: imageUrl, message, access_token: pageToken })
   });
   const json = await res.json();
   if (!res.ok || json.error) throw new Error('FB Error: ' + JSON.stringify(json));
