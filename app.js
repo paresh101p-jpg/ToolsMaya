@@ -1074,6 +1074,27 @@ async function fetchToolReviews(slug) {
   }
 }
 
+let fullFeaturesMapPromise = null;
+function getToolFullFeatures(slug) {
+  if (!fullFeaturesMapPromise) {
+    fullFeaturesMapPromise = fetch('tools_catalog.json')
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => {
+        const map = {};
+        if (data && Array.isArray(data.tools)) {
+          data.tools.forEach((t) => {
+            if (t.slug && Array.isArray(t.features) && t.features.length > 0) {
+              map[t.slug] = t.features;
+            }
+          });
+        }
+        return map;
+      })
+      .catch(() => ({}));
+  }
+  return fullFeaturesMapPromise.then((map) => map[slug] || []);
+}
+
 function attachToolOverview(tool, workspace) {
   if (!tool || !workspace) return;
   const old = workspace.querySelector('.tm-overview-box');
@@ -1128,16 +1149,26 @@ function attachToolOverview(tool, workspace) {
   featCol.appendChild(featTitle);
   const ul = document.createElement('ul');
   ul.style.cssText = 'margin:0;padding-left:18px;font-size:0.84rem;line-height:1.55;opacity:0.9;';
-  const listItems = feats.length > 0 ? feats : [
-    '100% client-side — no file or data upload',
-    'Free forever with no sign-up required',
-    'Fast and mobile-friendly on any device'
-  ];
-  listItems.forEach((f) => {
-    const li = document.createElement('li');
-    li.textContent = f;
-    ul.appendChild(li);
-  });
+  const fillFeatures = (arr) => {
+    ul.textContent = '';
+    arr.slice(0, 6).forEach((f) => {
+      const li = document.createElement('li');
+      li.textContent = f;
+      ul.appendChild(li);
+    });
+  };
+  if (feats.length > 0) {
+    fillFeatures(feats);
+  } else {
+    fillFeatures([
+      '100% client-side — no file or data upload',
+      'Free forever with no sign-up required',
+      'Fast and mobile-friendly on any device'
+    ]);
+    getToolFullFeatures(tool.slug).then((realFeats) => {
+      if (realFeats.length > 0 && ul.isConnected) fillFeatures(realFeats);
+    });
+  }
   featCol.appendChild(ul);
   grid.appendChild(featCol);
 
