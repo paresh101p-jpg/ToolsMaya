@@ -533,7 +533,7 @@ function renderCategories() {
       btn.style.setProperty('--cat-color-2', getCatColor2(cat));
     }
     btn.onclick = () => {
-      if (cat && cat !== '__AI__') bumpCatUsage(cat);
+      if (cat && cat !== '__AI__' && cat !== '__FAV__') bumpCatUsage(cat);
       viewCategories = false;
       activeSort = sort || 'popular';
       activeCategory = cat || 'All';
@@ -766,7 +766,11 @@ function renderGrid() {
   const hCount = el('category-header-count');
   if (activeCategory && activeCategory !== 'All') {
     header.classList.remove('hidden');
-    hTitle.textContent = activeCategory === '__AI__' ? `✨ ${trUi('aiTools', 'AI Tools')}` : activeCategory;
+    hTitle.textContent = activeCategory === '__FAV__'
+      ? `❤️ ${trUi('favorites', 'Favorites')}`
+      : activeCategory === '__AI__'
+        ? `✨ ${trUi('aiTools', 'AI Tools')}`
+        : activeCategory;
     hCount.textContent = `${filtered.length} tool${filtered.length !== 1 ? 's' : ''}`;
     el('back-to-categories').onclick = () => {
       viewCategories = true;
@@ -2016,6 +2020,11 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
   });
 
   function syncSidebar() {
+    if (activeCategory === '__FAV__') {
+      sidebar.classList.add('hidden');
+      layout.classList.remove('has-sidebar');
+      return;
+    }
     const cardsEl = document.getElementById('category-cards');
     const hdrEl = document.getElementById('category-header');
     const show = (cardsEl && !cardsEl.classList.contains('hidden')) ||
