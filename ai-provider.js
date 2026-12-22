@@ -44,6 +44,86 @@
 
   const STORAGE_KEY = "toolsmaya_ai_config";
   const GEMINI_MODEL_CACHE_KEY = "toolsmaya_gemini_active_model";
+  const PROVIDER_FALLBACKS = {
+    groq: ["llama-3.1-8b-instant", "llama-3.3-70b-versatile", "qwen/qwen3-32b", "gemma2-9b-it"],
+    openrouter: [
+      "meta-llama/llama-3.2-3b-instruct:free",
+      "google/gemma-2-9b-it:free",
+      "qwen/qwen-2.5-7b-instruct:free",
+      "mistralai/mistral-7b-instruct:free"
+    ],
+    huggingface: [
+      "Qwen/Qwen2.5-7B-Instruct",
+      "meta-llama/Llama-3.2-3B-Instruct",
+      "mistralai/Mistral-7B-Instruct-v0.3"
+    ]
+  };
+
+  async function callOpenAICompatAuto(providerKey, chatUrl, modelsUrl, apiKey, filterFn, messages) {
+    const cacheKey = `toolsmaya_${providerKey}_active_model`;
+    const cached = localStorage.getItem(cacheKey);
+    const fallbacks = PROVIDER_FALLBACKS[providerKey] || [];
+    const tryOrder = [...new Set([cached, ...fallbacks].filter(Boolean))];
+    const headers = {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey}`
+    };
+
+    const tryModel = async (model) => {
+      const res = await fetch(chatUrl, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ model, messages, max_tokens: 1024 })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        localStorage.setItem(cacheKey, model);
+        return data.choices?.[0]?.message?.content || "";
+      }
+      const msg = data?.error?.message || data?.message || `${providerKey} error (${res.status})`;
+      const err = new Error(msg);
+      err.status = res.status;
+      throw err;
+    };
+
+    let lastErr = null;
+    for (const m of tryOrder) {
+      try {
+        return await tryModel(m);
+      } catch (err) {
+        lastErr = err;
+        if (err.status === 401 || err.status === 403 || /invalid.*key|unauthorized/i.test(err.message)) {
+          throw err;
+        }
+        if (
+          err.status !== 404 &&
+          err.status !== 400 &&
+          !/model|decommission|deprecated|not found|not supported|unavailable/i.test(err.message)
+        ) {
+          throw err;
+        }
+      }
+    }
+
+    // Auto-discover active models from provider's /models endpoint
+    try {
+      const listRes = await fetch(modelsUrl, { headers: { Authorization: `Bearer ${apiKey}` } });
+      if (listRes.ok) {
+        const listData = await listRes.json().catch(() => ({}));
+        const ids = (listData.data || [])
+          .map((x) => x.id)
+          .filter((id) => id && !tryOrder.includes(id) && (!filterFn || filterFn(id)));
+        for (const id of ids.slice(0, 3)) {
+          try {
+            return await tryModel(id);
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+      }
+    } catch (_) {}
+    throw lastErr || new Error(`No active ${providerKey} model available.`);
+  }
   const GEMINI_FALLBACK_MODELS = [
     "gemini-3.5-flash-lite",
     "gemini-3.5-flash",
@@ -169,24 +249,20 @@
       throw new Error("Please add your free AI API key in the top bar first.");
     }
 
+    const messages = [
+      { role: "system", content: systemPrompt },
+      { role: "user", content: prompt }
+    ];
+
     if (cfg.provider === "groq") {
-      const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${cfg.apiKey}`
-        },
-        body: JSON.stringify({
-          model: "llama-3.1-8b-instant",
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: prompt }
-          ]
-        })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data?.error?.message || `Groq error (${res.status})`);
-      return data.choices?.[0]?.message?.content || "";
+      return await callOpenAICompatAuto(
+        "groq",
+        "https://api.groq.com/openai/v1/chat/completions",
+        "https://api.groq.com/openai/v1/models",
+        cfg.apiKey,
+        (id) => !/whisper|guard|tts|audio/i.test(id),
+        messages
+      );
     }
 
     if (cfg.provider === "gemini") {
@@ -198,44 +274,25 @@
     }
 
     if (cfg.provider === "openrouter") {
-      const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${cfg.apiKey}`
-        },
-        body: JSON.stringify({
-          model: "meta-llama/llama-3.2-3b-instruct:free",
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: prompt }
-          ]
-        })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data?.error?.message || `OpenRouter error (${res.status})`);
-      return data.choices?.[0]?.message?.content || "";
+      return await callOpenAICompatAuto(
+        "openrouter",
+        "https://openrouter.ai/api/v1/chat/completions",
+        "https://openrouter.ai/api/v1/models",
+        cfg.apiKey,
+        (id) => id.endsWith(":free"),
+        messages
+      );
     }
 
     if (cfg.provider === "huggingface") {
-      const res = await fetch("https://router.huggingface.co/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${cfg.apiKey}`
-        },
-        body: JSON.stringify({
-          model: "Qwen/Qwen2.5-7B-Instruct",
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: prompt }
-          ],
-          max_tokens: 1024
-        })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data?.error?.message || `Hugging Face error (${res.status})`);
-      return data.choices?.[0]?.message?.content || "";
+      return await callOpenAICompatAuto(
+        "huggingface",
+        "https://router.huggingface.co/v1/chat/completions",
+        "https://router.huggingface.co/v1/models",
+        cfg.apiKey,
+        (id) => /instruct|chat/i.test(id),
+        messages
+      );
     }
 
     throw new Error("Unsupported AI provider.");
