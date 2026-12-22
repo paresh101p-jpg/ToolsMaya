@@ -5318,6 +5318,34 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'color-blindness-simulator': {
+    tagline: "See how your image looks with protanopia, deuteranopia or tritanopia — free and private.",
+    intro: "About 1 in 12 men and 1 in 200 women have some form of color blindness. I built this Color Blindness Simulator so designers and developers can check how their images appear to people with protanopia (red-blind), deuteranopia (green-blind) or tritanopia (blue-blind) vision.\n\nUpload an image, pick a type, and see the simulation side-by-side with the original — all in your browser using canvas. Nothing is uploaded to a server, there are no watermarks, and there are no usage limits. Download the simulated image when you're done. Keep in mind this is an approximation: real-world testing with actual users is always the best way to confirm accessibility.",
+    features: [
+      "Upload PNG, JPG or WebP images and simulate color blindness instantly.",
+      "Protanopia, deuteranopia and tritanopia simulation types.",
+      "Side-by-side original vs simulated comparison with dimensions.",
+      "Live progress during canvas-based processing.",
+      "Download the simulated image with one click.",
+      "100% client-side — no upload, no watermark, no signup, no limits."
+    ],
+    steps: [
+      "Upload an image using the file picker.",
+      "Choose a color blindness type (protanopia, deuteranopia or tritanopia).",
+      "Wait for the live progress to reach 100% as the simulation renders.",
+      "Compare the original and simulated versions side by side.",
+      "Download the simulated image to include in your accessibility notes."
+    ],
+    faqs: [
+      {q:"Is this color blindness simulator free?",a:"Yes. It is completely free with no sign-up, no watermark and no usage limits."},
+      {q:"Do you upload my images to a server?",a:"No. The simulation runs entirely in your browser using HTML5 canvas. Your image never leaves your device."},
+      {q:"Which color blindness types are supported?",a:"Protanopia (red-blind), deuteranopia (green-blind) and tritanopia (blue-blind). You can switch between them instantly."},
+      {q:"Is the simulation accurate?",a:"It uses standard color-blindness matrices and is a good approximation, but it is not a substitute for testing with real users who have color blindness."},
+      {q:"Can I download the result?",a:"Yes. Use 'Download Simulated Image' to save the result as a PNG file."},
+      {q:"What image formats are supported?",a:"PNG, JPG and WebP images are supported via the browser file picker."}
+    ]
+  },
+
   'youtube-thumbnail-downloader': {
     tagline: 'Paste any YouTube video URL and download its thumbnail in every available quality.',
     intro: [

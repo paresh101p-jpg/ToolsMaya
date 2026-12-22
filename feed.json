@@ -51,6 +51,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/color-blindness-simulator",
+      "url": "https://toolsmaya.com/blog/color-blindness-simulator",
+      "title": "Color Blindness Simulator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Upload an image and simulate how it looks with protanopia, deuteranopia or tritanopia color blindness. Runs entirely in the browser via canvas.",
+      "image": "https://toolsmaya.com/assets/og/tool-color-blindness-simulator.png",
+      "date_published": "2026-12-22T09:00:00Z",
+      "date_modified": "2026-12-22T09:00:00Z",
+      "tags": [
+        "Accessibility & UX"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/dns-propagation-checker",
       "url": "https://toolsmaya.com/blog/dns-propagation-checker",
       "title": "DNS Propagation & Record Checker: Free Tool, Examples & FAQ",

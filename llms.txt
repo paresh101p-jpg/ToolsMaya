@@ -572,11 +572,13 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [SLA Uptime & Downtime Calculator](https://toolsmaya.com/?tool=sla-uptime-downtime-calculator): Convert SLA uptime percentages into allowed downtime per day, month, and year. Compare 99.9% vs 99.99% instantly.
 - [XML Sitemap Generator (Unlimited)](https://toolsmaya.com/?tool=xml-sitemap-generator): Generate a valid XML sitemap from your URL list in the browser. Unlimited URLs, no uploads, no paywall. Set priority, changefreq, and lastmod, then download sitemap.xml instantly.
 - [DNS Propagation & Record Checker](https://toolsmaya.com/?tool=dns-propagation-checker): Check DNS records (A, AAAA, CNAME, MX, TXT, NS, SOA) across multiple public resolvers — Cloudflare, Google, Quad9 — in your browser. Unlimited lookups, no signup, no paywall.
+- [Color Blindness Simulator](https://toolsmaya.com/?tool=color-blindness-simulator): Upload an image and simulate how it looks with protanopia, deuteranopia or tritanopia color blindness. Runs entirely in the browser via canvas — no server upload, no watermark, no limits.
 
 ## Guides
 
 - [72+ Trending 9:16 AI Image Prompts Guide | Tools Maya](https://toolsmaya.com/blog/trending-ai-image-prompts-guide): Copy-paste 72+ trending 9:16 AI image prompts for Google Flow, Gemini, and Nano Banana. Keep your real face and body proportions from any reference photo.
 - [App Store & Play Store Screenshot Size Checker Guide](https://toolsmaya.com/blog/app-store-screenshot-size-checker): Guide: Check App Store and Google Play screenshot sizes, aspect ratios, and megapixels. Pick presets for iPhone, iPad, and Android or enter custom dimensions.
+- [Color Blindness Simulator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/color-blindness-simulator): Guide: Upload an image and simulate how it looks with protanopia, deuteranopia or tritanopia color blindness. Runs entirely in the browser via canvas.
 - [DNS Propagation & Record Checker: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/dns-propagation-checker): Guide: Check DNS records (A, AAAA, CNAME, MX, TXT, NS, SOA) across multiple public resolvers — Cloudflare, Google, Quad9 — in your browser. Unlimited.
 - [Download Time & Data Transfer Calculator Guide | Tools Maya](https://toolsmaya.com/blog/download-time-calculator): Guide: Calculate how long a download or upload will take from file size and internet speed. Supports KB/MB/GB/TB and Kbps/Mbps/Gbps/MBps. Free, private.
 - [Email Signature Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/email-signature-generator): Guide: Create a professional email signature with your name, title, contact details, links, and brand color. Copy HTML for Gmail or Outlook instantly.

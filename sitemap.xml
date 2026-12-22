@@ -7995,6 +7995,20 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/color-blindness-simulator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-color-blindness-simulator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/stories/color-blindness-simulator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -8007,6 +8021,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://files.catbox.moe/i8cuj2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/color-blindness-simulator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-color-blindness-simulator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/dns-propagation-checker</loc>
@@ -14803,6 +14824,11 @@
   <url>
     <loc>https://toolsmaya.com/es/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -17667,6 +17693,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -20533,6 +20564,11 @@
   <url>
     <loc>https://toolsmaya.com/hi/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -23397,6 +23433,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -26263,6 +26304,11 @@
   <url>
     <loc>https://toolsmaya.com/de/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -29127,6 +29173,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -31993,6 +32044,11 @@
   <url>
     <loc>https://toolsmaya.com/ja/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -34857,6 +34913,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -37723,6 +37784,11 @@
   <url>
     <loc>https://toolsmaya.com/id/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -40587,6 +40653,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -43453,6 +43524,11 @@
   <url>
     <loc>https://toolsmaya.com/ru/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -46317,6 +46393,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -49183,6 +49264,11 @@
   <url>
     <loc>https://toolsmaya.com/vi/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -52047,6 +52133,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -54913,6 +55004,11 @@
   <url>
     <loc>https://toolsmaya.com/pl/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -57777,6 +57873,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -60643,6 +60744,11 @@
   <url>
     <loc>https://toolsmaya.com/sv/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -63507,6 +63613,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -66373,6 +66484,11 @@
   <url>
     <loc>https://toolsmaya.com/no/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -69237,6 +69353,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -72103,6 +72224,11 @@
   <url>
     <loc>https://toolsmaya.com/he/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -74967,6 +75093,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -77833,6 +77964,11 @@
   <url>
     <loc>https://toolsmaya.com/el/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -80697,6 +80833,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/9hav1u.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>

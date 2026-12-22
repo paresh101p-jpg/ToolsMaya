@@ -12621,6 +12621,28 @@
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
       "needsFix": false
+    },
+    {
+      "id": 564,
+      "slug": "color-blindness-simulator",
+      "name": "Color Blindness Simulator",
+      "category": "Accessibility & UX",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3h18v18H3z\"/><path d=\"M3 3h18v18H3z\"/><path d=\"M12 6l2 4-2 4\"/><path d=\"M6 12h12\"/><path d=\"M12 6v12\"/></svg>",
+      "description": "Upload an image and simulate how it looks with protanopia, deuteranopia or tritanopia color blindness. Runs entirely in the browser via canvas — no server upload, no watermark, no limits.",
+      "features": [
+        "Upload any image (PNG, JPG, WebP) and simulate color blindness",
+        "Protanopia (red-blind), deuteranopia (green-blind), tritanopia (blue-blind)",
+        "Side-by-side original vs simulated view with image dimensions",
+        "Client-side canvas processing with live progress indicator",
+        "Download the simulated image in one click",
+        "100% client-side — no upload to any server, no watermark, no signup"
+      ],
+      "searchVolume": 20000,
+      "status": "live",
+      "updatedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "rankDate": "2026-12-22",
+      "needsFix": false
     }
   ]
 }
