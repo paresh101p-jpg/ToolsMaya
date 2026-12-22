@@ -5403,6 +5403,34 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'google-font-pair-generator': {
+    tagline: "Pair a Google Fonts heading font with a body font — preview, copy embed link and CSS.",
+    intro: "Good typography starts with a font pair that works together — one for headings, one for body. I built this Google Font Pair Generator so you can try heading and body combinations from a curated Google Fonts list, see them side by side with your own sample text, and copy the embed code or CSS stack in one click. Free, no API key, no signup.\n\nPick your heading font and body font, adjust the sample text and preview size, and see the result instantly. Fonts load from Google Fonts when you preview, so what you see is what you'll get on your site. Copy the <link> embed, the @import statement, or the ready CSS font-family stack. Nothing is uploaded to a server.",
+    features: [
+      "Choose a heading font and a body font from a curated Google Fonts list.",
+      "Live preview with custom sample text and adjustable size.",
+      "Copy the Google Fonts <link> embed code.",
+      "Copy the CSS @import statement.",
+      "Copy the ready CSS font-family stack.",
+      "100% client-side — no API key, no signup, no account required."
+    ],
+    steps: [
+      "Pick a heading font and a body font from the dropdowns.",
+      "Enter your own sample text (or keep the default).",
+      "Adjust the preview size in pixels.",
+      "Click Update Preview to load the fonts and see the result.",
+      "Copy the <link> embed, @import or CSS font-family stack for your site."
+    ],
+    faqs: [
+      {q:"Is this font pair generator free?",a:"Yes. It is completely free with no sign-up, no API key and no account required."},
+      {q:"Do I need a Google Fonts API key?",a:"No. The embed code loads fonts directly from Google Fonts; no API key is needed."},
+      {q:"Can I use my own sample text?",a:"Yes. Type any text into the sample text field to see how your actual copy will look."},
+      {q:"What can I copy?",a:"You can copy the Google Fonts <link> embed tag, a CSS @import statement, or a ready font-family CSS stack."},
+      {q:"Are the fonts loaded from Google Fonts?",a:"Yes. When you preview, the fonts are fetched from fonts.googleapis.com so the preview matches what your site will use."},
+      {q:"Does it work on mobile?",a:"Yes. The generator works on mobile and desktop browsers."}
+    ]
+  },
+
   'youtube-thumbnail-downloader': {
     tagline: 'Paste any YouTube video URL and download its thumbnail in every available quality.',
     intro: [
