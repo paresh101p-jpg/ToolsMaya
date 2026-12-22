@@ -8,7 +8,7 @@
  * links keep working when offline.
  */
 
-const CACHE_NAME = 'toolsmaya-v70';
+const CACHE_NAME = 'toolsmaya-v70-catbox1';
 const TOOLS_CACHE = 'toolsmaya-tools-v58';
 
 // App shell: everything needed to show the directory + install prompt.
@@ -24,7 +24,7 @@ const SHELL_URLS = [
   './icon-192.png',
   './icon-512.png',
   '/assets/analytics.js',
-  '/assets/og/logo.webp'
+
 ];
 
 // Strip query strings / origin for cache-key matching.
