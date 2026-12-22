@@ -336,6 +336,12 @@ async function main() {
     ? JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'))
     : { publishedSlugs: [] };
 
+  const todayIso = new Date().toISOString().split('T')[0];
+  if (state.lastRun === todayIso && process.env.FORCE_RUN !== '1') {
+    console.log(`⏭️ Daily trending blog already published today (${todayIso}). Skipping.`);
+    return;
+  }
+
   const signals = (await gatherTrendSignals()).slice(0, 20);
   const shuffledTools = [...liveTools].sort(() => 0.5 - Math.random()).slice(0, 50);
   const toolSummary = shuffledTools.map((t) => `${t.slug} (${t.category}): ${t.name}`).join('\n');
