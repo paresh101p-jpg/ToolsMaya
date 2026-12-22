@@ -12710,6 +12710,29 @@
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
       "needsFix": false
+    },
+    {
+      "id": 568,
+      "slug": "pdf-page-numberer",
+      "name": "PDF Page Numberer & Bates Stamper",
+      "category": "PDF & Document Tools",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='4' y='4' width='16' height='16' rx='2'/><path d='M8 8h4M8 12h5M5 7h14'/></svg>",
+      "description": "Add page numbers, Bates numbers, or a custom text stamp to every page of a PDF — right in your browser. Choose page, Bates or custom mode, set start number, digit padding, position and font size, then download the numbered PDF. No upload, no signup, no limits.",
+      "features": [
+        "Page numbering, Bates numbering and custom text plus page number modes.",
+        "Choose starting number and Bates digit padding from 1 to 10 digits.",
+        "Six stamp positions: top-left, top-center, top-right, bottom-left, bottom-center, bottom-right.",
+        "Adjustable font size from 6 pt to 72 pt.",
+        "Live progress bar and page count while processing.",
+        "Download the numbered PDF with a descriptive filename.",
+        "100 percent client-side via pdf-lib — your PDF never leaves your device."
+      ],
+      "searchVolume": 45000,
+      "status": "live",
+      "updatedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "rankDate": "2026-12-22",
+      "needsFix": false
     }
   ]
 }

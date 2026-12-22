@@ -14231,6 +14231,39 @@ export const TOOL_CONTENT = {
       { q: 'Does this replace an electrical code calculation?', a: 'No. It is a resistance-based planning estimate at operating temperature. Long AC runs also have reactance, and final designs must follow local codes and be approved by a qualified electrician.' },
       { q: 'Is my circuit data uploaded anywhere?', a: 'No. Everything is calculated in your browser. Nothing is sent to a server or stored online.' }
     ]
+  },
+  'pdf-page-numberer': {
+    tagline: 'Add page numbers, Bates numbers, or a custom text stamp to every page of a PDF — free, in your browser, no upload.',
+    intro: [
+      'Legal filings, contracts and invoices often need a page number or Bates stamp on every page before they are sent out. Most online tools ask you to upload the document first, which is exactly what you do not want with sensitive paperwork.\n\nThe PDF Page Numberer & Bates Stamper numbers every page of your PDF right in your browser tab. Pick plain page numbers (1, 2, 3...), Bates numbers with leading zeros (0001, 0002...), or a custom prefix plus the page number. Choose where the stamp appears — top or bottom, left, center or right — and set the font size from 6 to 72 pt. Everything is processed locally with pdf-lib, so your PDF never leaves your device.',
+      'Unlike hosted tools, nothing is uploaded and there is no signup, watermark or daily limit. Load a PDF, choose your mode and settings, watch the live progress bar, and download the numbered file. Bates mode pads numbers with leading zeros, which is useful for document discovery and court filings.'
+    ],
+    features: [
+      ['Page numbers', 'Stamp every page with 1, 2, 3... starting from any number you choose.'],
+      ['Bates numbers', 'Add Bates-style labels with leading zeros, for example 0001, 0002, 0003.'],
+      ['Custom text stamp', 'Combine your own prefix with the page number on every page.'],
+      ['Start number and digit padding', 'Set where numbering begins and how many digits Bates numbers use (1 to 10).'],
+      ['Six stamp positions', 'Top or bottom, aligned left, center or right.'],
+      ['Adjustable font size', 'Choose any size from 6 pt to 72 pt.'],
+      ['Live progress', 'See a progress bar and page count while the PDF is being numbered.'],
+      ['Download result', 'Save the numbered PDF to your device with a clean filename.'],
+      ['100 percent client-side', 'All processing happens in your browser — no upload, no signup, no watermark.']
+    ],
+    steps: [
+      'Select the PDF file you want to number.',
+      'Choose a numbering mode: Page numbers, Bates numbers or Custom text plus page number.',
+      'Set the starting number, Bates digit padding, position and font size.',
+      'Click Number Pages and watch the live progress bar.',
+      'Download the numbered PDF to your device.'
+    ],
+    faqs: [
+      { q: 'Is the PDF page numberer free?', a: 'Yes. There is no account, no watermark and no daily limit. Number as many pages as you need.' },
+      { q: 'Is my PDF uploaded to a server?', a: 'No. Everything is processed in your browser tab with pdf-lib — your file never leaves your device.' },
+      { q: 'What are Bates numbers?', a: 'Bates numbers are sequential labels with leading zeros, such as 0001, 0002, commonly used in legal and business documents.' },
+      { q: 'Can I start numbering from a custom number?', a: 'Yes. Set any starting number, and Bates digit padding from 1 to 10 digits.' },
+      { q: 'Where can I place the stamp?', a: 'Choose from six positions: top-left, top-center, top-right, bottom-left, bottom-center or bottom-right.' },
+      { q: 'Does it work on a phone?', a: 'Yes. The layout is mobile-friendly, though very large PDFs process faster on a desktop.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
