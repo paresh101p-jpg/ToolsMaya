@@ -11797,6 +11797,28 @@
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
       "needsFix": false
+    },
+    {
+      "id": 551,
+      "slug": "raci-matrix-generator",
+      "name": "RACI Matrix Generator & Responsibility Chart",
+      "category": "Project Management",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/></svg>",
+      "description": "Build a RACI matrix (Responsible, Accountable, Consulted, Informed) for your project. Free responsibility chart maker with CSV export and print.",
+      "features": [
+        "Create tasks and team members with a clear RACI assignment table",
+        "Checks for missing or multiple Accountable owners per task",
+        "Edit project name, roles, and assignments in real time",
+        "Download CSV, copy summary, and print a clean RACI chart",
+        "Works on mobile with scrollable table and instant updates",
+        "100% client-side, no sign-up, no data upload"
+      ],
+      "searchVolume": 60000,
+      "status": "live",
+      "updatedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "rankDate": "2026-12-22",
+      "needsFix": false
     }
   ]
 }

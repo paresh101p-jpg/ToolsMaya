@@ -7,6 +7,51 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "raci-matrix-generator": {
+    tagline: "Build a clear RACI chart for your project—assign who is Responsible, Accountable, Consulted, and Informed without spreadsheets or sign-ups.",
+    intro: "Projects get messy when everyone assumes someone else owns the task. I built this RACI Matrix Generator for that exact moment: a product launch where design, dev, and marketing all touch the same deliverable, but nobody is sure who makes the final call. Paid PM tools hide simple responsibility charts behind accounts and plans, and spreadsheet templates break on phones.\n\nAdd your team members, list the tasks, and mark each cell as R, A, C, or I. The chart flags tasks that are missing an Accountable owner or have too many. When it looks right, download a CSV or print a clean chart for your kickoff meeting. Everything runs in your browser—your project plan never leaves your device.",
+    features: [
+      "Editable RACI table with custom team members and task rows.",
+      "Built-in checks for missing or multiple Accountable (A) owners and missing Responsible (R) roles.",
+      "Live summary counts for tasks, members, and total assignments.",
+      "Download CSV, copy a text summary, or print a meeting-ready RACI chart.",
+      "Mobile-friendly layout with a scrollable table for larger teams.",
+      "100% client-side and private—no account, no upload, no ads."
+    ],
+    steps: [
+      "Enter your project name and rename the sample team members to match your team.",
+      "Add or remove tasks and team members using the '+ Add' buttons.",
+      "For each task, choose R, A, C, or I for every person (each task should have exactly one A).",
+      "Review the status message and summary to catch missing owners or unclear roles.",
+      "Click 'Download CSV', 'Copy Summary', or 'Print Chart' to share the plan."
+    ],
+    faqs: [
+      {
+        q: "What does RACI stand for?",
+        a: "RACI stands for Responsible (does the work), Accountable (owns the final outcome), Consulted (gives input before a decision), and Informed (kept updated after a decision)."
+      },
+      {
+        q: "How many people should be Accountable for a task?",
+        a: "Usually one. This tool warns you when a task has no Accountable owner or more than one, so decision ownership stays clear."
+      },
+      {
+        q: "Is this RACI matrix generator free?",
+        a: "Yes. It is 100% free with no sign-up and no paywall."
+      },
+      {
+        q: "Can I export the RACI chart?",
+        a: "Yes. You can download a CSV for spreadsheets, copy a text summary, or print a clean chart for meetings."
+      },
+      {
+        q: "Is my project data private?",
+        a: "Yes. Everything runs in your browser. Your tasks, names, and assignments are not uploaded to any server."
+      },
+      {
+        q: "Does it work on mobile?",
+        a: "Yes. The table scrolls horizontally on small screens so you can edit members and roles on your phone."
+      }
+    ]
+  },
   "work-hours-time-card-calculator": {
     tagline: "Calculate weekly work hours, overtime, and gross pay from real clock-in/out times—free, private, and right in your browser.",
     intro: "If you get paid by the hour, a small timecard mistake can quietly shrink your paycheck. I built this Work Hours & Time Card Calculator for the moments you need a clear answer fast: a barista logging five 8.5-hour shifts with a 30-minute break, a freelancer billing 42 hours in a week, or a manager double-checking overtime before payroll. Many time-tracking apps lock timesheets behind accounts and monthly plans, and the free calculators are often cluttered with ads.\n\nType your clock-in and clock-out times, add breaks, pick a daily or weekly overtime rule, and the totals update instantly. You can switch currency (USD, EUR, GBP, INR, CAD, AUD, JPY, AED and more), estimate a tax/deduction percentage, then download a CSV or print a clean report. Everything stays on your device—no sign-up, no upload.",
