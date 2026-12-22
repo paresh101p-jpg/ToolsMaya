@@ -7,6 +7,30 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "username-generator": {
+    tagline: "Generate cool, aesthetic, professional, or gamer username ideas you can actually use—instantly and privately.",
+    intro: "Picking a username sounds easy until every good one is taken. I built this Username Generator to give you fresh, usable ideas fast—whether you need a clean professional handle, an aesthetic Instagram name, or a gamer tag that doesn't look random. Instead of staring at a blank signup form, type a keyword and get a list you can copy in one click.\n\nChoose a style (Cool, Aesthetic, Professional, or Gamer), set a max length, and generate 12–24 options at once. Everything runs in your browser, so your keyword and ideas stay on your device.",
+    features: [
+      "Four styles: Cool, Aesthetic, Professional, and Gamer.",
+      "Keyword-based suggestions with adjustable max length.",
+      "Generate 12–24 usernames at once and copy any name or copy all.",
+      "Good for Instagram, YouTube, gaming, forums, and professional profiles.",
+      "100% client-side, no sign-up, no data upload."
+    ],
+    steps: [
+      "Enter an optional keyword (your name, niche, or hobby).",
+      "Pick a style and max length.",
+      "Click 'Generate Usernames' to get a fresh list.",
+      "Copy your favorite, or click 'Copy All' to save the full list."
+    ],
+    faqs: [
+      {q:"Is this username generator free?",a:"Yes. It is 100% free with no sign-up."},
+      {q:"Can I generate usernames for Instagram or gaming?",a:"Yes. Choose Aesthetic for social profiles, Gamer for gaming tags, or Cool/Professional for other platforms."},
+      {q:"Does it check if a username is available?",a:"No. It generates ideas only. You still need to check availability on the platform you use."},
+      {q:"Is my keyword stored anywhere?",a:"No. Everything runs in your browser and nothing is uploaded."},
+      {q:"How do I get better results?",a:"Use a short keyword (like your name or niche), try different styles, and regenerate a few times until one fits."}
+    ]
+  },
   "url-phishing-link-safety-checker": {
     tagline: "Spot common phishing red flags in a link before you click—right in your browser, with no URL upload.",
     intro: "Phishing links usually look 'almost right' at a glance: a familiar brand name buried in a long subdomain, a confusing @ sign, or a punycode character that mimics a real letter. I built this URL Phishing & Link Safety Checker to help you pause and inspect those red flags before you enter a password.\n\nPaste any URL and the tool checks it locally for common warning signs like HTTP, IP-address hosts, punycode, URL shorteners, suspicious TLDs, and brand impersonation patterns. It gives a simple risk score and a plain-English report you can copy. This is a heuristic check, not a guarantee: a clean result does not prove a link is safe, and a risky result does not prove malware.",

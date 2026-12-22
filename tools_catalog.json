@@ -11905,6 +11905,27 @@
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
       "needsFix": false
+    },
+    {
+      "id": 556,
+      "slug": "username-generator",
+      "name": "Username Generator",
+      "category": "Password & Identity",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/><path d=\"M16 3l2 2-2 2\"/></svg>",
+      "description": "Generate cool, aesthetic, professional, and gamer username ideas. Free username generator with keyword and style options, 100% client-side.",
+      "features": [
+        "Cool, aesthetic, professional, and gamer username styles",
+        "Keyword-based ideas with adjustable max length",
+        "Generate 12–24 usernames at once and copy any or all",
+        "Works for social media, gaming, and professional profiles",
+        "100% client-side, no sign-up, no data upload"
+      ],
+      "searchVolume": 70000,
+      "status": "live",
+      "updatedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "rankDate": "2026-12-22",
+      "needsFix": false
     }
   ]
 }
