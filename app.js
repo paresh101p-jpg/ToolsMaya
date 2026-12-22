@@ -1074,6 +1074,94 @@ async function fetchToolReviews(slug) {
   }
 }
 
+function attachToolOverview(tool, workspace) {
+  if (!tool || !workspace) return;
+  const old = workspace.querySelector('.tm-overview-box');
+  if (old) old.remove();
+
+  const box = document.createElement('section');
+  box.className = 'tm-overview-box';
+  box.setAttribute('aria-label', `About ${tool.name}`);
+  box.style.cssText = 'margin-top:20px;padding:18px;border:1px solid var(--border-outer,rgba(148,163,184,0.28));border-radius:14px;background:var(--card-bg,rgba(255,255,255,0.03));';
+
+  const heading = document.createElement('h3');
+  heading.textContent = `About ${tool.name}`;
+  heading.style.cssText = 'margin:0 0 8px;font-size:1.02rem;';
+  box.appendChild(heading);
+
+  if (tool.description) {
+    const desc = document.createElement('p');
+    desc.textContent = tool.description;
+    desc.style.cssText = 'margin:0 0 12px;font-size:0.88rem;line-height:1.55;opacity:0.9;';
+    box.appendChild(desc);
+  }
+
+  const grid = document.createElement('div');
+  grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:14px;';
+
+  // Quick 3-step How to Use
+  const stepsCol = document.createElement('div');
+  const stepsTitle = document.createElement('strong');
+  stepsTitle.textContent = 'Quick How to Use';
+  stepsTitle.style.cssText = 'display:block;font-size:0.86rem;margin-bottom:6px;';
+  stepsCol.appendChild(stepsTitle);
+  const ol = document.createElement('ol');
+  ol.style.cssText = 'margin:0;padding-left:18px;font-size:0.84rem;line-height:1.55;opacity:0.9;';
+  [
+    `Enter your inputs or select options in ${tool.name}.`,
+    'View instant results calculated locally in your browser.',
+    'Copy, export, or bookmark this tool for quick access.'
+  ].forEach((txt) => {
+    const li = document.createElement('li');
+    li.textContent = txt;
+    ol.appendChild(li);
+  });
+  stepsCol.appendChild(ol);
+  grid.appendChild(stepsCol);
+
+  // Key Features from tools_catalog.json
+  const feats = Array.isArray(tool.features) ? tool.features.filter(Boolean).slice(0, 6) : [];
+  const featCol = document.createElement('div');
+  const featTitle = document.createElement('strong');
+  featTitle.textContent = 'Key Features';
+  featTitle.style.cssText = 'display:block;font-size:0.86rem;margin-bottom:6px;';
+  featCol.appendChild(featTitle);
+  const ul = document.createElement('ul');
+  ul.style.cssText = 'margin:0;padding-left:18px;font-size:0.84rem;line-height:1.55;opacity:0.9;';
+  const listItems = feats.length > 0 ? feats : [
+    '100% client-side — no file or data upload',
+    'Free forever with no sign-up required',
+    'Fast and mobile-friendly on any device'
+  ];
+  listItems.forEach((f) => {
+    const li = document.createElement('li');
+    li.textContent = f;
+    ul.appendChild(li);
+  });
+  featCol.appendChild(ul);
+  grid.appendChild(featCol);
+
+  box.appendChild(grid);
+
+  const foot = document.createElement('div');
+  foot.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--border-outer,rgba(148,163,184,0.2));font-size:0.82rem;';
+
+  const privacy = document.createElement('span');
+  privacy.textContent = '🔒 Runs 100% locally in your browser. Zero uploads.';
+  privacy.style.cssText = 'color:#10b981;font-weight:500;';
+
+  const guide = document.createElement('a');
+  guide.href = `blog/${tool.slug}`;
+  guide.textContent = 'Read Full Guide & FAQs →';
+  guide.style.cssText = 'font-weight:600;text-decoration:none;color:#6366f1;';
+
+  foot.appendChild(privacy);
+  foot.appendChild(guide);
+  box.appendChild(foot);
+
+  workspace.appendChild(box);
+}
+
 function attachToolReviews(tool, workspace) {
   if (!tool || !workspace) return;
   const old = workspace.querySelector('.tm-reviews-box');
@@ -1487,6 +1575,7 @@ function syncToolBreadcrumb(tool) {
     workspace.innerHTML = '';
     mod.mount(workspace);
     attachShareAndEmbed(tool, workspace);
+    attachToolOverview(tool, workspace);
     attachToolReviews(tool, workspace);
   } catch (err) {
     workspace.innerHTML = '<p>Failed to load tool.</p>';
