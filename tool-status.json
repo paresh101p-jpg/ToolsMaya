@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-22T03:47:08.575Z",
-  "count": 2,
+  "generatedAt": "2026-12-22T04:30:54.556Z",
+  "count": 5,
   "tools": {
     "shipping-label-packing-slip-generator": {
       "name": "Shipping Label & Packing Slip Generator",
@@ -20,6 +20,36 @@
       "reason": "1 open issue(s)",
       "issues": [
         "HIGH: Interaction error: Online Metronome & Tempo Trainer"
+      ]
+    },
+    "work-hours-time-card-calculator": {
+      "name": "Work Hours & Time Card Calculator",
+      "category": "Time & Productivity",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "MEDIUM: document.write() used in tools/work-hours-time-card-calculator.js"
+      ]
+    },
+    "raci-matrix-generator": {
+      "name": "RACI Matrix Generator & Responsibility Chart",
+      "category": "Project Management",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "MEDIUM: document.write() used in tools/raci-matrix-generator.js"
+      ]
+    },
+    "meeting-cost-calculator": {
+      "name": "Meeting Cost Calculator",
+      "category": "Meeting & Collaboration",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "MEDIUM: document.write() used in tools/meeting-cost-calculator.js"
       ]
     }
   }
