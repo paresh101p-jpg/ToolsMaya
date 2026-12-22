@@ -5346,6 +5346,34 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'brand-color-palette-generator': {
+    tagline: "Generate brand color harmonies, tints and shades — with WCAG contrast checks and CSS/SCSS/JSON export.",
+    intro: "Choosing a brand color is only half the job. The real work is building a full palette: tints for backgrounds, shades for borders, accent colors for buttons, and making sure everything passes contrast requirements. I built this Brand Color Palette Generator to do all of that from a single base color — free, in your browser, no account needed.\n\nPick your base brand color, choose a harmony (monochromatic, complementary, analogous, triadic or tetradic), and get a ready-to-use palette. Every swatch shows its WCAG contrast ratio against white and black, so you know what passes AA before you commit. Export as CSS variables, SCSS variables or JSON, or download the palette file. Nothing is uploaded to a server — your colors stay on your device.",
+    features: [
+      "Generate tints, shades and harmonies from one base brand color.",
+      "Five harmonies: monochromatic, complementary, analogous, triadic, tetradic.",
+      "WCAG contrast ratio vs white and black for every swatch (AA pass/fail).",
+      "Copy as CSS variables, SCSS variables or JSON.",
+      "Download the palette as a JSON file.",
+      "100% client-side — no upload, no signup, no account required."
+    ],
+    steps: [
+      "Pick a base brand color using the color picker or type a hex value.",
+      "Choose a harmony type (monochromatic is selected by default).",
+      "Review the generated swatches and their contrast ratios.",
+      "Copy the palette as CSS variables, SCSS or JSON — or download the JSON file.",
+      "Apply the colors in your design system or brand guidelines."
+    ],
+    faqs: [
+      {q:"Is this palette generator free?",a:"Yes. It is completely free with no sign-up, no account and no usage limits."},
+      {q:"Do you save or upload my brand colors?",a:"No. Everything runs in your browser. Your color values never leave your device."},
+      {q:"Which harmonies does it support?",a:"Monochromatic (tints + shades), complementary, analogous, triadic and tetradic."},
+      {q:"What does the contrast check tell me?",a:"It shows the WCAG contrast ratio of each swatch against white and black, with a pass/fail mark for AA (4.5:1 for normal text, 3:1 for large text)."},
+      {q:"Can I export the palette?",a:"Yes. Copy as CSS variables, SCSS variables or JSON, or download the palette as a JSON file."},
+      {q:"Does it work on mobile?",a:"Yes. The generator works on mobile and desktop browsers."}
+    ]
+  },
+
   'youtube-thumbnail-downloader': {
     tagline: 'Paste any YouTube video URL and download its thumbnail in every available quality.',
     intro: [

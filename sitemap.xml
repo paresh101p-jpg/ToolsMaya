@@ -8009,6 +8009,20 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/brand-color-palette-generator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-brand-color-palette-generator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/stories/brand-color-palette-generator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -8021,6 +8035,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://files.catbox.moe/i8cuj2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/brand-color-palette-generator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-brand-color-palette-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/color-blindness-simulator</loc>
@@ -14829,6 +14850,11 @@
   <url>
     <loc>https://toolsmaya.com/es/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -17698,6 +17724,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -20569,6 +20600,11 @@
   <url>
     <loc>https://toolsmaya.com/hi/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -23438,6 +23474,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -26309,6 +26350,11 @@
   <url>
     <loc>https://toolsmaya.com/de/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -29178,6 +29224,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -32049,6 +32100,11 @@
   <url>
     <loc>https://toolsmaya.com/ja/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -34918,6 +34974,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -37789,6 +37850,11 @@
   <url>
     <loc>https://toolsmaya.com/id/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -40658,6 +40724,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -43529,6 +43600,11 @@
   <url>
     <loc>https://toolsmaya.com/ru/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -46398,6 +46474,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -49269,6 +49350,11 @@
   <url>
     <loc>https://toolsmaya.com/vi/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -52138,6 +52224,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -55009,6 +55100,11 @@
   <url>
     <loc>https://toolsmaya.com/pl/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -57878,6 +57974,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -60749,6 +60850,11 @@
   <url>
     <loc>https://toolsmaya.com/sv/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -63618,6 +63724,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -66489,6 +66600,11 @@
   <url>
     <loc>https://toolsmaya.com/no/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -69358,6 +69474,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -72229,6 +72350,11 @@
   <url>
     <loc>https://toolsmaya.com/he/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -75098,6 +75224,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -77969,6 +78100,11 @@
   <url>
     <loc>https://toolsmaya.com/el/tools/color-blindness-simulator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -80838,6 +80974,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/color-blindness-simulator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/483zdn.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>

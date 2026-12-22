@@ -12643,6 +12643,28 @@
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
       "needsFix": false
+    },
+    {
+      "id": 565,
+      "slug": "brand-color-palette-generator",
+      "name": "Brand Color Palette Generator",
+      "category": "Design & Branding",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6l2 4-2 4\"/><path d=\"M18 10l-2 4-4-4\"/></svg>",
+      "description": "Generate tints, shades and color harmonies (monochromatic, complementary, analogous, triadic, tetradic) from a base brand color — with WCAG contrast checks and CSS/SCSS/JSON export. Free, client-side, no signup.",
+      "features": [
+        "Pick a base brand color and generate tints, shades and harmonies",
+        "Harmonies: monochromatic, complementary, analogous, triadic, tetradic",
+        "WCAG contrast ratios vs white and black per swatch (AA pass/fail)",
+        "Copy as CSS variables, SCSS variables or JSON",
+        "Download palette as JSON file",
+        "100% client-side — no upload, no signup, no account required"
+      ],
+      "searchVolume": 30000,
+      "status": "live",
+      "updatedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "rankDate": "2026-12-22",
+      "needsFix": false
     }
   ]
 }
