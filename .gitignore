@@ -9,3 +9,6 @@ node_modules/
 # Local secrets (never commit)
 .env
 .env.local
+
+# Local social images (uploaded to Catbox only, never Git/Firebase)
+Auto Insta FB Post/
