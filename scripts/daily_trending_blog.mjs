@@ -143,6 +143,15 @@ function renderBlogHtml({ slug, title, metaDesc, category, date, imageUrl, intro
     }))
   };
   const fullImageUrl = imageUrl.startsWith('http') ? imageUrl : `${SITE}${imageUrl}`;
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog/` },
+      { '@type': 'ListItem', position: 3, name: title, item: canonical }
+    ]
+  };
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -182,7 +191,7 @@ function renderBlogHtml({ slug, title, metaDesc, category, date, imageUrl, intro
     .join('\n');
 
   return `<!DOCTYPE html>
-<html lang="${esc(langCode)}">
+<html lang="${langCode === 'en' ? 'en-US' : esc(langCode)}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -200,6 +209,7 @@ function renderBlogHtml({ slug, title, metaDesc, category, date, imageUrl, intro
   <link rel="stylesheet" href="/styles.css" />
   <script type="application/ld+json">${JSON.stringify(articleSchema)}</script>
   <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
+  <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
   <style>
     @media (max-width: 768px) {
       article, .tool-workspace, main.container {
