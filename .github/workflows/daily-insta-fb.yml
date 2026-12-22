@@ -19,6 +19,7 @@ jobs:
       - name: Post next image to FB & IG
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/auto_post_ig_fb.mjs
       - name: Commit updated queue
         run: |
