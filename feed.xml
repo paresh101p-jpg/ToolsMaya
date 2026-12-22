@@ -37,6 +37,17 @@
     <media:thumbnail url="https://toolsmaya.com/assets/og/tool-app-store-screenshot-size-checker.png" width="1200" height="630" />
   </item>
   <item>
+    <title>DNS Propagation &amp; Record Checker: Free Tool, Examples &amp; FAQ</title>
+    <link>https://toolsmaya.com/blog/dns-propagation-checker</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/dns-propagation-checker</guid>
+    <pubDate>Tue, 22 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>Hosting &amp; Performance</category>
+    <description>Guide: Check DNS records (A, AAAA, CNAME, MX, TXT, NS, SOA) across multiple public resolvers — Cloudflare, Google, Quad9 — in your browser. Unlimited.</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-dns-propagation-checker.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-dns-propagation-checker.png" width="1200" height="630" />
+  </item>
+  <item>
     <title>Download Time &amp; Data Transfer Calculator Guide | Tools Maya</title>
     <link>https://toolsmaya.com/blog/download-time-calculator</link>
     <guid isPermaLink="true">https://toolsmaya.com/blog/download-time-calculator</guid>

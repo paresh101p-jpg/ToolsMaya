@@ -7981,6 +7981,20 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/dns-propagation-checker</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-dns-propagation-checker.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/stories/dns-propagation-checker</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -7993,6 +8007,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://files.catbox.moe/i8cuj2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/dns-propagation-checker</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-dns-propagation-checker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/download-time-calculator</loc>
@@ -14777,6 +14798,11 @@
   <url>
     <loc>https://toolsmaya.com/es/tools/xml-sitemap-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -17636,6 +17662,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/xml-sitemap-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -20497,6 +20528,11 @@
   <url>
     <loc>https://toolsmaya.com/hi/tools/xml-sitemap-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -23356,6 +23392,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/xml-sitemap-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -26217,6 +26258,11 @@
   <url>
     <loc>https://toolsmaya.com/de/tools/xml-sitemap-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -29076,6 +29122,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/xml-sitemap-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -31937,6 +31988,11 @@
   <url>
     <loc>https://toolsmaya.com/ja/tools/xml-sitemap-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -34796,6 +34852,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/xml-sitemap-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -37657,6 +37718,11 @@
   <url>
     <loc>https://toolsmaya.com/id/tools/xml-sitemap-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -40516,6 +40582,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/xml-sitemap-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -43377,6 +43448,11 @@
   <url>
     <loc>https://toolsmaya.com/ru/tools/xml-sitemap-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -46236,6 +46312,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/xml-sitemap-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -49097,6 +49178,11 @@
   <url>
     <loc>https://toolsmaya.com/vi/tools/xml-sitemap-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -51956,6 +52042,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/xml-sitemap-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -54817,6 +54908,11 @@
   <url>
     <loc>https://toolsmaya.com/pl/tools/xml-sitemap-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -57676,6 +57772,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/xml-sitemap-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -60537,6 +60638,11 @@
   <url>
     <loc>https://toolsmaya.com/sv/tools/xml-sitemap-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -63396,6 +63502,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/xml-sitemap-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -66257,6 +66368,11 @@
   <url>
     <loc>https://toolsmaya.com/no/tools/xml-sitemap-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -69116,6 +69232,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/xml-sitemap-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -71977,6 +72098,11 @@
   <url>
     <loc>https://toolsmaya.com/he/tools/xml-sitemap-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -74836,6 +74962,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/xml-sitemap-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -77697,6 +77828,11 @@
   <url>
     <loc>https://toolsmaya.com/el/tools/xml-sitemap-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/dns-propagation-checker.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -80556,6 +80692,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/xml-sitemap-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/z31ma1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/dns-propagation-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>

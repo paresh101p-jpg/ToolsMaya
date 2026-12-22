@@ -5290,6 +5290,34 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'dns-propagation-checker': {
+    tagline: "Check DNS records across multiple public resolvers — unlimited and private.",
+    intro: "DNS changes don't update everywhere at once. I built this DNS Propagation & Record Checker so you can query A, AAAA, CNAME, MX, TXT, NS and SOA records across Cloudflare, Google and Quad9 resolvers at the same time, right in your browser. No signup, no query limits, no paywall.\n\nEnter a domain, pick your record type (or check all common types), choose your resolvers, and run. The tool shows live progress as each query completes, then lets you copy or download the results. It's useful for verifying migrations, confirming MX records before email setup, and spotting propagation delays. Everything runs client-side via DNS-over-HTTPS — your queries stay on your device.",
+    features: [
+      "Query A, AAAA, CNAME, MX, TXT, NS and SOA records for any domain.",
+      "Check across Cloudflare (1.1.1.1), Google (8.8.8.8) and Quad9 (9.9.9.9) in one run.",
+      "Select a single record type or check all common types at once.",
+      "Live 0-100% progress as each resolver query completes.",
+      "Copy results or download them as a text file.",
+      "100% client-side via DNS-over-HTTPS — no server, no upload, no sign-up."
+    ],
+    steps: [
+      "Enter the domain or hostname you want to check.",
+      "Pick a record type (or 'All common types' for A, AAAA, CNAME, MX, TXT, NS).",
+      "Choose which resolvers to query (all three are selected by default).",
+      "Click Check DNS and watch the live progress reach 100%.",
+      "Copy the results or download them for your records."
+    ],
+    faqs: [
+      {q:"Is this DNS checker free and unlimited?",a:"Yes. You can run as many lookups as you need with no sign-up and no paywall."},
+      {q:"Which resolvers does it use?",a:"Cloudflare (1.1.1.1), Google (8.8.8.8) and Quad9 (9.9.9.9) via public DNS-over-HTTPS endpoints."},
+      {q:"Can I check multiple record types at once?",a:"Yes. Choose 'All common types' to query A, AAAA, CNAME, MX, TXT and NS for each resolver in a single run."},
+      {q:"Why do different resolvers show different results?",a:"DNS changes propagate at different speeds and resolvers cache records differently, so results can vary while propagation is in progress."},
+      {q:"Is my domain data uploaded anywhere?",a:"No. Queries go straight from your browser to the public resolvers; nothing is uploaded to Tools Maya."},
+      {q:"Can I use this on my phone?",a:"Yes. The checker works on mobile and desktop browsers."}
+    ]
+  },
+
   'youtube-thumbnail-downloader': {
     tagline: 'Paste any YouTube video URL and download its thumbnail in every available quality.',
     intro: [

@@ -12599,6 +12599,28 @@
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
       "needsFix": false
+    },
+    {
+      "id": 563,
+      "slug": "dns-propagation-checker",
+      "name": "DNS Propagation & Record Checker",
+      "category": "Hosting & Performance",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 0 1-9 9c-4.76 0-8.75-3.72-9-9h6a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h6c4.76 0 8.75 3.72 9 9\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>",
+      "description": "Check DNS records (A, AAAA, CNAME, MX, TXT, NS, SOA) across multiple public resolvers — Cloudflare, Google, Quad9 — in your browser. Unlimited lookups, no signup, no paywall.",
+      "features": [
+        "Query A, AAAA, CNAME, MX, TXT, NS and SOA records per domain",
+        "Check across Cloudflare (1.1.1.1), Google (8.8.8.8) and Quad9 (9.9.9.9) resolvers",
+        "Pick specific record types or check all common types at once",
+        "Live 0-100% progress as each resolver query completes",
+        "Copy results or download as a text file",
+        "100% client-side via DNS-over-HTTPS — no server, no upload, no sign-up"
+      ],
+      "searchVolume": 35000,
+      "status": "live",
+      "updatedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "rankDate": "2026-12-22",
+      "needsFix": false
     }
   ]
 }
