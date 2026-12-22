@@ -4,7 +4,6 @@ import path from 'path';
 import { execSync } from 'child_process';
 
 const SRC_DIR = path.resolve('Auto Insta FB Post');
-const DONE_DIR = path.join(SRC_DIR, 'uploaded');
 const QUEUE_FILE = path.resolve('social_queue.json');
 const CATALOG_FILE = path.resolve('tools_catalog.json');
 
@@ -21,7 +20,7 @@ if (!process.env.GEMINI_API_KEY && fs.existsSync('.env')) {
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 
-fs.mkdirSync(DONE_DIR, { recursive: true });
+fs.mkdirSync(SRC_DIR, { recursive: true });
 const qData = fs.existsSync(QUEUE_FILE)
   ? JSON.parse(fs.readFileSync(QUEUE_FILE, 'utf8'))
   : { queue: [], posted: [] };
@@ -181,8 +180,8 @@ for (const f of files) {
       file: f,
       addedAt: new Date().toISOString()
     });
-    fs.renameSync(full, path.join(DONE_DIR, f));
-    console.log('  -> Uploaded to Catbox:', url);
+    fs.unlinkSync(full);
+    console.log('  -> Uploaded to Catbox & deleted from PC:', url);
     added++;
   } catch (e) {
     console.error('Failed:', f, e.message);
