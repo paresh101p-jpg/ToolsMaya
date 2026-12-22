@@ -5374,6 +5374,35 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  'color-tint-shade-generator': {
+    tagline: "Generate a full tint and shade scale from one base color — hex, RGB and HSL for every step.",
+    intro: "A single brand color isn't enough to build a UI. You need lighter tints for backgrounds, hover states and disabled states, and darker shades for borders, text and active states. I built this Color Tint & Shade Generator to create a complete scale from one base hex color — free, in your browser, no account needed.\n\nPick your base color, choose 6, 8, 10 or 12 steps, and get a ready-to-use tint and shade scale. The base color sits in the middle, with tints getting lighter toward one end and shades getting darker toward the other. Every step shows its hex, RGB and HSL values, so you can drop them straight into your design system. Export as a hex list, CSS variables or JSON, or download the scale file. Nothing is uploaded to a server — your colors stay on your device.",
+    features: [
+      "Generate tint (lighter) and shade (darker) scale from one base hex color.",
+      "Choose 6, 8, 10 or 12 steps for the scale.",
+      "Hex, RGB and HSL values for every step.",
+      "Base color marked in the middle of the scale.",
+      "Copy as hex list, CSS variables or JSON.",
+      "Download the scale as a JSON file.",
+      "100% client-side — no upload, no signup, no account required."
+    ],
+    steps: [
+      "Pick a base color using the color picker or type a hex value.",
+      "Choose the number of steps (6, 8, 10 or 12).",
+      "Review the generated tint and shade scale.",
+      "Copy the scale as a hex list, CSS variables or JSON — or download the JSON file.",
+      "Apply the colors in your design system or component library."
+    ],
+    faqs: [
+      {q:"Is this tint and shade generator free?",a:"Yes. It is completely free with no sign-up, no account and no usage limits."},
+      {q:"Do you save or upload my colors?",a:"No. Everything runs in your browser. Your color values never leave your device."},
+      {q:"How many steps can I generate?",a:"You can choose 6, 8, 10 or 12 steps for the tint and shade scale."},
+      {q:"What is the difference between a tint and a shade?",a:"A tint mixes the base color toward white (lighter); a shade mixes it toward black (darker). The base color sits in the middle of the scale."},
+      {q:"Can I export the scale?",a:"Yes. Copy as a hex list, CSS variables or JSON, or download the scale as a JSON file."},
+      {q:"Does it work on mobile?",a:"Yes. The generator works on mobile and desktop browsers."}
+    ]
+  },
+
   'youtube-thumbnail-downloader': {
     tagline: 'Paste any YouTube video URL and download its thumbnail in every available quality.',
     intro: [

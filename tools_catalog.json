@@ -12665,6 +12665,29 @@
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
       "needsFix": false
+    },
+    {
+      "id": 566,
+      "slug": "color-tint-shade-generator",
+      "name": "Color Tint & Shade Generator",
+      "category": "Color & Palette",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M2 3h20\"/><path d=\"M2 17h20\"/><path d=\"M7 3v14\"/><path d=\"M12 3v14\"/><path d=\"M17 3v14\"/></svg>",
+      "description": "Generate a full tint (lighter) and shade (darker) scale from one base color — hex, RGB and HSL for every step. Choose 6, 8, 10 or 12 steps. Free, client-side, no signup.",
+      "features": [
+        "Generate tint (lighter) and shade (darker) scale from a base hex color",
+        "Choose 6, 8, 10 or 12 steps for the scale",
+        "Hex, RGB and HSL values for every step",
+        "Base color marked in the middle of the scale",
+        "Copy as hex list, CSS variables or JSON",
+        "Download the scale as a JSON file",
+        "100% client-side — no upload, no signup, no account required"
+      ],
+      "searchVolume": 25000,
+      "status": "live",
+      "updatedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "rankDate": "2026-12-22",
+      "needsFix": false
     }
   ]
 }

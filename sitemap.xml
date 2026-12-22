@@ -8023,6 +8023,20 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/color-tint-shade-generator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-color-tint-shade-generator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/stories/color-tint-shade-generator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -8049,6 +8063,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-color-blindness-simulator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/color-tint-shade-generator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-color-tint-shade-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/dns-propagation-checker</loc>
@@ -14855,6 +14876,11 @@
   <url>
     <loc>https://toolsmaya.com/es/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/color-tint-shade-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -17729,6 +17755,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/color-tint-shade-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -20605,6 +20636,11 @@
   <url>
     <loc>https://toolsmaya.com/hi/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/color-tint-shade-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -23479,6 +23515,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/color-tint-shade-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -26355,6 +26396,11 @@
   <url>
     <loc>https://toolsmaya.com/de/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/color-tint-shade-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -29229,6 +29275,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/color-tint-shade-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -32105,6 +32156,11 @@
   <url>
     <loc>https://toolsmaya.com/ja/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/color-tint-shade-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -34979,6 +35035,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/color-tint-shade-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -37855,6 +37916,11 @@
   <url>
     <loc>https://toolsmaya.com/id/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/color-tint-shade-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -40729,6 +40795,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/color-tint-shade-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -43605,6 +43676,11 @@
   <url>
     <loc>https://toolsmaya.com/ru/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/color-tint-shade-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -46479,6 +46555,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/color-tint-shade-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -49355,6 +49436,11 @@
   <url>
     <loc>https://toolsmaya.com/vi/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/color-tint-shade-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -52229,6 +52315,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/it/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/color-tint-shade-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -55105,6 +55196,11 @@
   <url>
     <loc>https://toolsmaya.com/pl/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/color-tint-shade-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -57979,6 +58075,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/color-tint-shade-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -60855,6 +60956,11 @@
   <url>
     <loc>https://toolsmaya.com/sv/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/color-tint-shade-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -63729,6 +63835,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/da/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/color-tint-shade-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -66605,6 +66716,11 @@
   <url>
     <loc>https://toolsmaya.com/no/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/color-tint-shade-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -69479,6 +69595,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/color-tint-shade-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -72355,6 +72476,11 @@
   <url>
     <loc>https://toolsmaya.com/he/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/color-tint-shade-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -75229,6 +75355,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/color-tint-shade-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
@@ -78105,6 +78236,11 @@
   <url>
     <loc>https://toolsmaya.com/el/tools/brand-color-palette-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/color-tint-shade-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
@@ -80979,6 +81115,11 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/th/tools/brand-color-palette-generator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/3pv23d.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/color-tint-shade-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
