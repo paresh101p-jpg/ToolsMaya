@@ -792,11 +792,19 @@ function renderGrid() {
     const empty = document.createElement('div');
     empty.className = 'empty-state';
     empty.style.cssText = 'grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 12px;color:var(--muted);';
-    empty.innerHTML = `
-      <div style="font-size:2.4rem;margin-bottom:10px;">📭</div>
-      <p style="margin:0 0 8px;font-size:1rem;font-weight:600;color:var(--text);">No tools in <b>${escapeHtml(activeCategory)}</b> yet.</p>
-      <p style="margin:0;font-size:0.88rem;">Add the first tool in this category, or browse <b>${escapeHtml(activeCategory)}</b> guides on the blog.</p>
-    `;
+    if (activeCategory === '__FAV__') {
+      empty.innerHTML = `
+        <div style="font-size:2.4rem;margin-bottom:10px;">❤️</div>
+        <p style="margin:0 0 8px;font-size:1rem;font-weight:600;color:var(--text);">No favorite tools yet.</p>
+        <p style="margin:0;font-size:0.88rem;">Tap the <b>🤍 heart</b> on any tool card (or inside a tool) to save it here.</p>
+      `;
+    } else {
+      empty.innerHTML = `
+        <div style="font-size:2.4rem;margin-bottom:10px;">📭</div>
+        <p style="margin:0 0 8px;font-size:1rem;font-weight:600;color:var(--text);">No tools in <b>${escapeHtml(activeCategory)}</b> yet.</p>
+        <p style="margin:0;font-size:0.88rem;">Add the first tool in this category, or browse <b>${escapeHtml(activeCategory)}</b> guides on the blog.</p>
+      `;
+    }
     grid.appendChild(empty);
     el('pagination').innerHTML = '';
     return;
