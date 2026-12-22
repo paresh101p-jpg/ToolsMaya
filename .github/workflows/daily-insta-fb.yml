@@ -2,7 +2,7 @@ name: Daily ToolsMaya Insta & FB Auto Post
 
 on:
   schedule:
-    - cron: '30 4 * * *'
+    - cron: '17 15 * * *' # 10:17 AM EST / 7:17 AM PST (8:47 PM IST) — off-peak minute for reliable GitHub Actions run
   workflow_dispatch:
 
 permissions:
