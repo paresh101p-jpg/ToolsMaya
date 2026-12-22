@@ -7,6 +7,18 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "sla-uptime-downtime-calculator": {
+    tagline: "See what 99.9% uptime really means in minutes of downtime per month and year.",
+    intro: "“99.9% uptime” sounds great until you translate it into real time. I built this SLA Uptime & Downtime Calculator so teams can see the actual downtime budget before signing an SLA or setting reliability goals. For example, 99.9% allows about 43.8 minutes per month, while 99.99% allows about 4.38 minutes.\n\nEnter your SLA percentage, choose a period, and get allowed downtime instantly. You can also add incident count and average recovery time to see whether you're within budget. Everything runs in your browser.",
+    features: ["Convert uptime % to allowed downtime per day, week, month, quarter, and year.","Comparison table for common SLAs (99% to 99.999%).","Optional incident + MTTR check for SLA status.","Copy results.","100% client-side, no data upload."],
+    steps: ["Enter your SLA uptime percentage (e.g., 99.9).","Choose a period to view allowed downtime.","Optionally enter incidents and average recovery time to check SLA status.","Copy the result or use the comparison table."],
+    faqs: [
+      {q:"How much downtime is 99.9% per month?",a:"About 43.8 minutes per month (using a 30.44-day average month)."},
+      {q:"How much downtime is 99.99% per year?",a:"About 52.6 minutes per year."},
+      {q:"Does this use exact calendar months?",a:"It uses average periods (30.44 days/month, 365 days/year). Real SLAs may define periods differently."},
+      {q:"Is this tool free and private?",a:"Yes. It runs in your browser and does not upload data."}
+    ]
+  },
   "sql-in-clause-generator": {
     tagline: "Turn a messy list of values into a clean SQL IN clause in seconds.",
     intro: "If you've ever copied IDs from a spreadsheet and manually added quotes and commas for a SQL query, you know how error-prone it is. I built this SQL IN Clause Generator to do that boring part for you. Paste values (one per line or comma-separated), choose string or number mode, and get a ready-to-run IN or NOT IN clause.\n\nIt can dedupe values, trim spaces, and skip empty lines so your query stays clean. Everything runs in your browser—your data never leaves your device.",

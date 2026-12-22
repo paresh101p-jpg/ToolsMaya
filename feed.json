@@ -141,6 +141,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/sla-uptime-downtime-calculator",
+      "url": "https://toolsmaya.com/blog/sla-uptime-downtime-calculator",
+      "title": "SLA Uptime & Downtime Calculator: Free Tool, Examples & FAQ",
+      "summary": "Guide: Convert SLA uptime percentages into allowed downtime per day, month, and year. Compare 99.9% vs 99.99% instantly. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-sla-uptime-downtime-calculator.png",
+      "date_published": "2026-12-22T09:00:00Z",
+      "date_modified": "2026-12-22T09:00:00Z",
+      "tags": [
+        "Cloud & DevOps"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/sql-in-clause-generator",
       "url": "https://toolsmaya.com/blog/sql-in-clause-generator",
       "title": "SQL IN Clause & Values List Generator Guide | Tools Maya",

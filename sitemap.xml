@@ -7953,6 +7953,20 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/sla-uptime-downtime-calculator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-sla-uptime-downtime-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/stories/sla-uptime-downtime-calculator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -8000,6 +8014,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-raci-matrix-generator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/sla-uptime-downtime-calculator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-sla-uptime-downtime-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/sql-in-clause-generator</loc>
@@ -14728,6 +14749,11 @@
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/es/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/es/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -17576,6 +17602,11 @@
     <loc>https://toolsmaya.com/pt/tools/sql-in-clause-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/about.html</loc>
@@ -20428,6 +20459,11 @@
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/hi/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/hi/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -23276,6 +23312,11 @@
     <loc>https://toolsmaya.com/fr/tools/sql-in-clause-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/about.html</loc>
@@ -26128,6 +26169,11 @@
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/de/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/de/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -28976,6 +29022,11 @@
     <loc>https://toolsmaya.com/ar/tools/sql-in-clause-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/about.html</loc>
@@ -31828,6 +31879,11 @@
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ja/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ja/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -34676,6 +34732,11 @@
     <loc>https://toolsmaya.com/zh/tools/sql-in-clause-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/about.html</loc>
@@ -37528,6 +37589,11 @@
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/id/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/id/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -40376,6 +40442,11 @@
     <loc>https://toolsmaya.com/ko/tools/sql-in-clause-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/about.html</loc>
@@ -43228,6 +43299,11 @@
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ru/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ru/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -46076,6 +46152,11 @@
     <loc>https://toolsmaya.com/tr/tools/sql-in-clause-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/about.html</loc>
@@ -48928,6 +49009,11 @@
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/vi/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/vi/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -51776,6 +51862,11 @@
     <loc>https://toolsmaya.com/it/tools/sql-in-clause-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/about.html</loc>
@@ -54628,6 +54719,11 @@
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/pl/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/pl/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -57476,6 +57572,11 @@
     <loc>https://toolsmaya.com/nl/tools/sql-in-clause-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/about.html</loc>
@@ -60328,6 +60429,11 @@
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/sv/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/sv/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -63176,6 +63282,11 @@
     <loc>https://toolsmaya.com/da/tools/sql-in-clause-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/about.html</loc>
@@ -66028,6 +66139,11 @@
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/no/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/no/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -68876,6 +68992,11 @@
     <loc>https://toolsmaya.com/fi/tools/sql-in-clause-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/about.html</loc>
@@ -71728,6 +71849,11 @@
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/he/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/he/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -74576,6 +74702,11 @@
     <loc>https://toolsmaya.com/cs/tools/sql-in-clause-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/about.html</loc>
@@ -77428,6 +77559,11 @@
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/el/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/el/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -80276,6 +80412,11 @@
     <loc>https://toolsmaya.com/th/tools/sql-in-clause-generator.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/spluq0.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/sla-uptime-downtime-calculator.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/5d69y7.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/about.html</loc>

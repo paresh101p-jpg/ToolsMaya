@@ -12010,6 +12010,27 @@
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
       "needsFix": false
+    },
+    {
+      "id": 561,
+      "slug": "sla-uptime-downtime-calculator",
+      "name": "SLA Uptime & Downtime Calculator",
+      "category": "Cloud & DevOps",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12h4l2 7 4-14 2 7h6\"/></svg>",
+      "description": "Convert SLA uptime percentages into allowed downtime per day, month, and year. Compare 99.9% vs 99.99% instantly.",
+      "features": [
+        "Convert uptime % to downtime per day/week/month/quarter/year",
+        "Common SLA comparison table (99% to 99.999%)",
+        "Optional incident count + MTTR SLA status check",
+        "Copy result",
+        "100% client-side, no data upload"
+      ],
+      "searchVolume": 30000,
+      "status": "live",
+      "updatedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "rankDate": "2026-12-22",
+      "needsFix": false
     }
   ]
 }
