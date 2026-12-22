@@ -83,8 +83,8 @@
           ]
         })
       });
-      if (!res.ok) throw new Error(`Groq error (${res.status})`);
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.error?.message || `Groq error (${res.status})`);
       return data.choices?.[0]?.message?.content || "";
     }
 
@@ -92,7 +92,7 @@
       const isAuthKey = cfg.apiKey.startsWith("AQ.");
       const url = isAuthKey
         ? "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
-        : `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${cfg.apiKey}`;
+        : `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
       const headers = { "Content-Type": "application/json" };
       if (isAuthKey) headers["x-goog-api-key"] = cfg.apiKey;
       const res = await fetch(url, {
@@ -103,8 +103,8 @@
           contents: [{ role: "user", parts: [{ text: prompt }] }]
         })
       });
-      if (!res.ok) throw new Error(`Gemini error (${res.status})`);
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.error?.message || `Gemini error (${res.status})`);
       return data.candidates?.[0]?.content?.parts?.[0]?.text || "";
     }
 
@@ -123,13 +123,13 @@
           ]
         })
       });
-      if (!res.ok) throw new Error(`OpenRouter error (${res.status})`);
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.error?.message || `OpenRouter error (${res.status})`);
       return data.choices?.[0]?.message?.content || "";
     }
 
     if (cfg.provider === "huggingface") {
-      const res = await fetch("https://api-inference.huggingface.co/models/Qwen/Qwen2.5-7B-Instruct/v1/chat/completions", {
+      const res = await fetch("https://router.huggingface.co/v1/chat/completions", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -144,8 +144,8 @@
           max_tokens: 1024
         })
       });
-      if (!res.ok) throw new Error(`Hugging Face error (${res.status})`);
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.error?.message || `Hugging Face error (${res.status})`);
       return data.choices?.[0]?.message?.content || "";
     }
 
@@ -164,7 +164,7 @@
       <div class="tm-ai-inner">
         <div class="tm-ai-top">
           <strong class="tm-ai-title">✨ Unlock All AI Tools Free — 100% Private in Browser - 1 Key = All AI Tools</strong>
-          <span id="tm-ai-status" class="tm-ai-status">${cfg.apiKey ? "✅ Active — All AI Tools Unlocked" : "⚪ Not Set"}</span>
+          <span id="tm-ai-status" class="tm-ai-status">${cfg.apiKey ? (cfg.verified === false ? "⚠️ Key Saved (Not Verified)" : "🟢 Connected — All AI Tools Unlocked") : "⚪ Not Set"}</span>
           <button id="tm-ai-close-btn" class="tm-ai-btn" type="button" style="margin-left:auto;">✕ Close</button>
         </div>
         <div class="tm-ai-row">
@@ -176,7 +176,7 @@
           <a id="tm-ai-get-btn" class="tm-ai-get-btn" href="${PROVIDERS[cfg.provider]?.url || PROVIDERS.gemini.url}" target="_blank" rel="noopener">Get Free Key ↗</a>
           <button id="tm-ai-guide-toggle" class="tm-ai-btn tm-ai-guide-btn" type="button">Steps</button>
           <input id="tm-ai-key-input" class="tm-ai-input" type="password" value="${cfg.apiKey || ""}" placeholder="${PROVIDERS[cfg.provider]?.placeholder || ""}" />
-          <button id="tm-ai-save-btn" class="tm-ai-btn tm-ai-save" type="button">Save</button>
+          <button id="tm-ai-save-btn" class="tm-ai-btn tm-ai-save" type="button">Save &amp; Test</button>
           <button id="tm-ai-clear-btn" class="tm-ai-btn tm-ai-clear" type="button" title="Clear saved API key">Clear</button>
         </div>
         <div id="tm-ai-steps" class="tm-ai-steps hidden"></div>
@@ -216,6 +216,33 @@
     const stepsBox = document.getElementById("tm-ai-steps");
     const statusEl = document.getElementById("tm-ai-status");
 
+    function syncHeaderAiBadge(state, label) {
+      const hdrBtn = document.getElementById("free-ai-tools-btn");
+      if (!hdrBtn) return;
+      if (state === "connected") {
+        hdrBtn.textContent = label ? `🟢 ${label} Connected` : "🟢 AI Connected";
+        hdrBtn.style.background = "rgba(16, 185, 129, 0.14)";
+        hdrBtn.style.borderColor = "rgba(16, 185, 129, 0.48)";
+        hdrBtn.style.color = "#059669";
+      } else if (state === "error") {
+        hdrBtn.textContent = "⚠️ AI Key Error";
+        hdrBtn.style.background = "rgba(239, 68, 68, 0.12)";
+        hdrBtn.style.borderColor = "rgba(239, 68, 68, 0.45)";
+        hdrBtn.style.color = "#dc2626";
+      } else {
+        hdrBtn.textContent = "✨ Free AI Tools";
+        hdrBtn.style.background = "";
+        hdrBtn.style.borderColor = "";
+        hdrBtn.style.color = "";
+      }
+    }
+
+    function setStatusBadge(type, text) {
+      statusEl.textContent = text;
+      statusEl.style.color = type === "ok" ? "#059669" : type === "err" ? "#dc2626" : type === "busy" ? "#d97706" : "";
+      statusEl.style.fontWeight = type === "ok" || type === "err" ? "700" : "";
+    }
+
     function updateProviderUI() {
       const p = PROVIDERS[providerSel.value] || PROVIDERS.groq;
       getBtn.href = p.url;
@@ -224,6 +251,11 @@
     }
 
     updateProviderUI();
+    if (cfg.apiKey && cfg.verified !== false) {
+      const shortName = (PROVIDERS[cfg.provider]?.name || cfg.provider || "AI").split(" ")[0];
+      setStatusBadge("ok", `🟢 Connected (${PROVIDERS[cfg.provider]?.name || cfg.provider})`);
+      syncHeaderAiBadge("connected", shortName);
+    }
 
     providerSel.addEventListener("change", () => {
       updateProviderUI();
@@ -234,21 +266,41 @@
       stepsBox.classList.toggle("hidden");
     });
 
-    saveBtn.addEventListener("click", () => {
+    saveBtn.addEventListener("click", async () => {
       const key = keyInput.value.trim();
+      const prov = providerSel.value;
+      const provName = PROVIDERS[prov]?.name || prov;
+      const shortName = provName.split(" ")[0];
       if (!key) {
-        statusEl.textContent = "⚠️ Paste key first";
+        setStatusBadge("err", "⚠️ Paste key first");
         return;
       }
-      saveConfig({ provider: providerSel.value, apiKey: key });
-      statusEl.textContent = "✅ Key Active (All AI Tools)";
-      stepsBox.classList.add("hidden");
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Testing...";
+      setStatusBadge("busy", `⏳ Testing ${provName}...`);
+      saveConfig({ provider: prov, apiKey: key, verified: false });
+      try {
+        await generate("Reply with OK", "Reply with just OK.");
+        saveConfig({ provider: prov, apiKey: key, verified: true });
+        setStatusBadge("ok", `🟢 Connected (${provName}) — All AI Tools Unlocked`);
+        syncHeaderAiBadge("connected", shortName);
+        stepsBox.classList.add("hidden");
+      } catch (err) {
+        saveConfig({ provider: prov, apiKey: key, verified: false });
+        const msg = String(err?.message || "Invalid key or network error").slice(0, 80);
+        setStatusBadge("err", `❌ Failed: ${msg}`);
+        syncHeaderAiBadge("error");
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Save & Test";
+      }
     });
 
     clearBtn.addEventListener("click", () => {
       clearConfig();
       keyInput.value = "";
-      statusEl.textContent = "🗑️ Key Cleared";
+      setStatusBadge("idle", "🗑️ Key Cleared");
+      syncHeaderAiBadge("idle");
     });
   }
 
