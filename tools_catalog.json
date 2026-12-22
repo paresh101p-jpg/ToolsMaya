@@ -11841,6 +11841,28 @@
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
       "needsFix": false
+    },
+    {
+      "id": 553,
+      "slug": "work-from-home-savings-calculator",
+      "name": "Work From Home Savings Calculator",
+      "category": "Freelancers & Agencies",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V21h14V9.5\"/><path d=\"M9 21v-6h6v6\"/></svg>",
+      "description": "Calculate how much money and time you save by working from home. Compare commute, food, clothing, and extra home costs with global currency support.",
+      "features": [
+        "Monthly and annual WFH savings with full cost breakdown",
+        "Commute cost, lunch/coffee, clothing, car, and extra home-cost inputs",
+        "Hours saved and commute days avoided per year",
+        "Global currency support (USD, EUR, GBP, INR, CAD, AUD, JPY, AED & more)",
+        "Download CSV and copy summary",
+        "100% client-side, no sign-up, no data upload"
+      ],
+      "searchVolume": 35000,
+      "status": "live",
+      "updatedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "rankDate": "2026-12-22",
+      "needsFix": false
     }
   ]
 }

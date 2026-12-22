@@ -7,6 +7,51 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "work-from-home-savings-calculator": {
+    tagline: "Calculate how much money and commute time you save by working from home—based on your real weekly routine.",
+    intro: "Working from home feels cheaper, but the real number is often bigger than people guess. I built this Work From Home Savings Calculator so you can put a clear figure on it. If you skip a $12 commute and a $10 lunch three days a week for 48 weeks, that is already $3,168 a year before you count clothing, parking, or car wear.\n\nEnter your WFH days per week, commute cost and time, food savings, and monthly extras like clothing or maintenance. The calculator also lets you subtract extra home costs such as electricity or internet, so the result is honest. Everything runs in your browser and supports 15 global currencies.",
+    features: [
+      "Monthly and annual net savings with a clear line-by-line breakdown.",
+      "Commute, lunch/coffee, clothing, car/maintenance, and other savings inputs.",
+      "Extra WFH costs (electricity/internet) subtracted for a realistic net result.",
+      "Commute days avoided and hours saved per year, plus optional time-value estimate.",
+      "Global currency support for USD, EUR, GBP, INR, CAD, AUD, JPY, AED and more.",
+      "100% client-side, no sign-up, no data upload, with CSV and copy summary."
+    ],
+    steps: [
+      "Choose your currency and enter how many days per week you work from home.",
+      "Fill in commute cost, commute time, lunch/coffee savings, and monthly clothing or car savings.",
+      "Add any extra home-office costs (like electricity or internet) so the net number is realistic.",
+      "Review monthly/annual savings, hours saved, and the full breakdown.",
+      "Click 'Download CSV' or 'Copy Summary' to save or share your estimate."
+    ],
+    faqs: [
+      {
+        q: "What costs should I include in WFH savings?",
+        a: "Common ones are commute fuel or transit, parking, lunches, coffee, work clothing, grooming, and some car maintenance. You can also subtract extra home electricity or internet costs."
+      },
+      {
+        q: "Is this calculator free?",
+        a: "Yes. It is 100% free with no sign-up and no ads."
+      },
+      {
+        q: "Can I use my local currency?",
+        a: "Yes. The calculator supports 15 currencies including USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, BRL, MXN, and ZAR."
+      },
+      {
+        q: "Does it calculate time saved too?",
+        a: "Yes. It shows commute hours saved per year and commute days avoided. You can also enter an optional value for your time to estimate that benefit."
+      },
+      {
+        q: "Is my financial data private?",
+        a: "Yes. All calculations run in your browser. Nothing is uploaded or stored on a server."
+      },
+      {
+        q: "Are the results exact?",
+        a: "They are estimates based on the numbers you enter. Real savings depend on your commute, city, habits, and home utility costs."
+      }
+    ]
+  },
   "meeting-cost-calculator": {
     tagline: "See what a meeting actually costs—in real money—based on attendees, hourly rates, and how often it happens.",
     intro: "A one-hour weekly meeting with six people sounds harmless until you put a number on it. I built this Meeting Cost Calculator so you can see that number before the calendar invite goes out. For example, 6 people at an average $45/hour in a weekly 60-minute meeting costs $270 per meeting and about $14,040 a year. That kind of math changes which meetings deserve to exist.\n\nAdd attendee groups (managers, engineers, clients), set their hourly cost, choose the meeting length and frequency, and the totals update instantly. You can switch currency, see the yearly cost, and even check how much you save by cutting 15 minutes. The report stays in your browser—no account, no spreadsheet upload.",
