@@ -11819,6 +11819,28 @@
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
       "needsFix": false
+    },
+    {
+      "id": 552,
+      "slug": "meeting-cost-calculator",
+      "name": "Meeting Cost Calculator",
+      "category": "Meeting & Collaboration",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 3\"/><path d=\"M16 3h3v3\"/><path d=\"M21 3l-4 4\"/></svg>",
+      "description": "Calculate the real cost of meetings by attendee count, hourly rates, duration, and frequency. See per-meeting and annual cost in any currency.",
+      "features": [
+        "Per-meeting, per-minute, annual, and 10-meeting cost totals",
+        "Add attendee groups with different hourly rates",
+        "Daily, weekly, monthly, or one-time meeting frequency",
+        "Global currency support and yearly savings if you trim 15 minutes",
+        "Download CSV, copy summary, and print a clean report",
+        "100% client-side, no sign-up, no data upload"
+      ],
+      "searchVolume": 40000,
+      "status": "live",
+      "updatedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "rankDate": "2026-12-22",
+      "needsFix": false
     }
   ]
 }

@@ -7,6 +7,51 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "meeting-cost-calculator": {
+    tagline: "See what a meeting actually costs—in real money—based on attendees, hourly rates, and how often it happens.",
+    intro: "A one-hour weekly meeting with six people sounds harmless until you put a number on it. I built this Meeting Cost Calculator so you can see that number before the calendar invite goes out. For example, 6 people at an average $45/hour in a weekly 60-minute meeting costs $270 per meeting and about $14,040 a year. That kind of math changes which meetings deserve to exist.\n\nAdd attendee groups (managers, engineers, clients), set their hourly cost, choose the meeting length and frequency, and the totals update instantly. You can switch currency, see the yearly cost, and even check how much you save by cutting 15 minutes. The report stays in your browser—no account, no spreadsheet upload.",
+    features: [
+      "Cost per meeting, per minute, annual total, and 10-meeting cost.",
+      "Multiple attendee groups with different headcounts and hourly rates.",
+      "Frequency options: one-time, daily (weekdays), weekly, or monthly with adjustable yearly count.",
+      "Global currency support plus a 'savings if 15 minutes shorter' estimate.",
+      "Download CSV, copy a summary, or print a clean meeting cost report.",
+      "100% client-side and private—no sign-up, no data sent anywhere."
+    ],
+    steps: [
+      "Pick your currency, meeting duration, and frequency (weekly, daily, monthly, or one-time).",
+      "Add attendee groups and enter how many people and the average hourly cost per person.",
+      "Review cost per meeting, annual cost, people-hours, and the 15-minute savings figure.",
+      "Adjust duration or attendees to compare scenarios (for example 60 min vs 45 min).",
+      "Click 'Download CSV', 'Copy Summary', or 'Print Report' to share the numbers."
+    ],
+    faqs: [
+      {
+        q: "How do I estimate hourly cost per attendee?",
+        a: "A simple way is annual salary divided by working hours (e.g., $90,000 / 2,080 ≈ $43/hour). For a fuller cost, include benefits and overhead, often 1.2x–1.5x salary."
+      },
+      {
+        q: "Does this meeting cost calculator include recurring meetings?",
+        a: "Yes. Choose daily, weekly, monthly, or one-time and adjust the meetings-per-year number to match your schedule."
+      },
+      {
+        q: "Can I use different currencies?",
+        a: "Yes. You can calculate in USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, BRL, MXN, ZAR, and more."
+      },
+      {
+        q: "Is my team or salary data stored anywhere?",
+        a: "No. Everything runs in your browser. No names, rates, or reports are uploaded to a server."
+      },
+      {
+        q: "What does 'savings if 15 minutes shorter' mean?",
+        a: "It shows how much money you would save per year if every meeting in that recurring series was 15 minutes shorter with the same attendees."
+      },
+      {
+        q: "Can I export the meeting cost report?",
+        a: "Yes. Download a CSV, copy a quick summary, or print a report for your team."
+      }
+    ]
+  },
   "raci-matrix-generator": {
     tagline: "Build a clear RACI chart for your project—assign who is Responsible, Accountable, Consulted, and Informed without spreadsheets or sign-ups.",
     intro: "Projects get messy when everyone assumes someone else owns the task. I built this RACI Matrix Generator for that exact moment: a product launch where design, dev, and marketing all touch the same deliverable, but nobody is sure who makes the final call. Paid PM tools hide simple responsibility charts behind accounts and plans, and spreadsheet templates break on phones.\n\nAdd your team members, list the tasks, and mark each cell as R, A, C, or I. The chart flags tasks that are missing an Accountable owner or have too many. When it looks right, download a CSV or print a clean chart for your kickoff meeting. Everything runs in your browser—your project plan never leaves your device.",
