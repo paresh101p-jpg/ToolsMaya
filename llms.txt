@@ -562,10 +562,12 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [RACI Matrix Generator & Responsibility Chart](https://toolsmaya.com/?tool=raci-matrix-generator): Build a RACI matrix (Responsible, Accountable, Consulted, Informed) for your project. Free responsibility chart maker with CSV export and print.
 - [Meeting Cost Calculator](https://toolsmaya.com/?tool=meeting-cost-calculator): Calculate the real cost of meetings by attendee count, hourly rates, duration, and frequency. See per-meeting and annual cost in any currency.
 - [Work From Home Savings Calculator](https://toolsmaya.com/?tool=work-from-home-savings-calculator): Calculate how much money and time you save by working from home. Compare commute, food, clothing, and extra home costs with global currency support.
+- [Email Signature Generator](https://toolsmaya.com/?tool=email-signature-generator): Create a professional email signature with your name, title, contact details, links, and brand color. Copy HTML for Gmail or Outlook instantly.
 
 ## Guides
 
 - [72+ Trending 9:16 AI Image Prompts Guide | Tools Maya](https://toolsmaya.com/blog/trending-ai-image-prompts-guide): Copy-paste 72+ trending 9:16 AI image prompts for Google Flow, Gemini, and Nano Banana. Keep your real face and body proportions from any reference photo.
+- [Email Signature Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/email-signature-generator): Guide: Create a professional email signature with your name, title, contact details, links, and brand color. Copy HTML for Gmail or Outlook instantly.
 - [Meeting Cost Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/meeting-cost-calculator): Guide: Calculate the real cost of meetings by attendee count, hourly rates, duration, and frequency. See per-meeting and annual cost in any currency.
 - [RACI Matrix Generator & Responsibility Chart Guide | Tools](https://toolsmaya.com/blog/raci-matrix-generator): Guide: Build a RACI matrix (Responsible, Accountable, Consulted, Informed) for your project. Free responsibility chart maker with CSV export and print.
 - [Work From Home Savings Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/work-from-home-savings-calculator): Guide: Calculate how much money and time you save by working from home. Compare commute, food, clothing, and extra home costs with global currency support.

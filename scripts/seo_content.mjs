@@ -7,6 +7,50 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "email-signature-generator": {
+    tagline: "Create a clean, professional email signature you can copy into Gmail, Outlook, or Apple Mail in minutes.",
+    intro: "A messy email signature makes even a good message look unpolished. I built this Email Signature Generator for people who just want a clear, professional sign-off without paying for a signature SaaS or handing contact details to a lead-gen form. Add your name, role, phone, website, and links, and you get a ready-to-use signature with a live preview.\n\nYou can tweak the accent color and font, add an optional photo URL, and then copy the HTML or the rich signature straight into your email settings. Everything is made in your browser, so your contact details stay on your device.",
+    features: [
+      "Live preview signature with name, title, company, contact details, and social links.",
+      "Optional photo URL, custom accent color, and clean font choices.",
+      "Copy HTML for email clients, copy rich signature, or download an HTML file.",
+      "Works with common setups like Gmail, Outlook, and Apple Mail.",
+      "100% client-side and private—no sign-up, no data upload."
+    ],
+    steps: [
+      "Enter your name, job title, company, email, phone, website, and address.",
+      "Add optional LinkedIn/X links and a photo URL if you want one.",
+      "Pick an accent color and font, then check the live preview.",
+      "Click 'Copy Signature' or 'Copy HTML' and paste it into your email signature settings.",
+      "Use 'Download HTML' if you want to save the signature file."
+    ],
+    faqs: [
+      {
+        q: "Is this email signature generator free?",
+        a: "Yes. It is 100% free with no sign-up and no paywall."
+      },
+      {
+        q: "Can I use the signature in Gmail or Outlook?",
+        a: "Yes. Copy the HTML or the rich signature and paste it into the signature settings in Gmail, Outlook, Apple Mail, or most email clients."
+      },
+      {
+        q: "Do you store my contact details?",
+        a: "No. The signature is generated in your browser. Your details are not uploaded to any server."
+      },
+      {
+        q: "Can I add my logo or photo?",
+        a: "Yes. Paste a public image URL in the Photo URL field. The image is referenced by URL; it is not uploaded by this tool."
+      },
+      {
+        q: "Why should I use HTML instead of plain text?",
+        a: "HTML lets you keep clean spacing, clickable links, and your accent color so the signature looks consistent across devices."
+      },
+      {
+        q: "Will this work on mobile?",
+        a: "Yes. You can build and copy the signature on mobile, then paste it into your email app settings."
+      }
+    ]
+  },
   "work-from-home-savings-calculator": {
     tagline: "Calculate how much money and commute time you save by working from home—based on your real weekly routine.",
     intro: "Working from home feels cheaper, but the real number is often bigger than people guess. I built this Work From Home Savings Calculator so you can put a clear figure on it. If you skip a $12 commute and a $10 lunch three days a week for 48 weeks, that is already $3,168 a year before you count clothing, parking, or car wear.\n\nEnter your WFH days per week, commute cost and time, food savings, and monthly extras like clothing or maintenance. The calculator also lets you subtract extra home costs such as electricity or internet, so the result is honest. Everything runs in your browser and supports 15 global currencies.",
