@@ -558,10 +558,12 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [AC Size & Cooling Load Calculator (BTU)](https://toolsmaya.com/?tool=ac-size-cooling-load-calculator): Estimate the right air conditioner size in BTU and tons from room size, sun exposure, insulation, people, and devices. Includes energy and cost estimates in 13 currencies.
 - [Pipe Flow & Pressure Drop Calculator](https://toolsmaya.com/?tool=pipe-flow-pressure-drop-calculator): Calculate water flow velocity, Reynolds number, friction factor, head loss, and pressure drop in pipes using Darcy-Weisbach and Hazen-Williams methods, in Imperial or Metric.
 - [Voltage Drop & Wire Size Calculator](https://toolsmaya.com/?tool=voltage-drop-wire-size-calculator): Calculate voltage drop, drop percentage, and minimum wire size for DC, single-phase, or three-phase circuits, with copper/aluminium conductors in AWG or mm².
+- [Work Hours & Time Card Calculator](https://toolsmaya.com/?tool=work-hours-time-card-calculator): Calculate weekly work hours, breaks, overtime, and gross pay from clock-in/out times. Free time card calculator with multi-currency, CSV export, and printable report.
 
 ## Guides
 
 - [72+ Trending 9:16 AI Image Prompts Guide | Tools Maya](https://toolsmaya.com/blog/trending-ai-image-prompts-guide): Copy-paste 72+ trending 9:16 AI image prompts for Google Flow, Gemini, and Nano Banana. Keep your real face and body proportions from any reference photo.
+- [Work Hours & Time Card Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/work-hours-time-card-calculator): Guide: Calculate weekly work hours, breaks, overtime, and gross pay from clock-in/out times. Free time card calculator with multi-currency, CSV export.
 - [AC Size & Cooling Load Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/ac-size-cooling-load-calculator): Guide: Estimate the right air conditioner size in BTU and tons from room size, sun exposure, insulation, people, and devices. Includes energy and cost.
 - [Air Fryer Oven Conversion Calculator Guide | Tools Maya](https://toolsmaya.com/blog/air-fryer-oven-conversion-calculator): Guide: Convert oven recipes to air-fryer temperature and time with food presets, basket-load adjustments, doneness tweaks, °F/°C support for every model.
 - [Assessment Rubric Generator & Grade Matrix Guide | Tools](https://toolsmaya.com/blog/assessment-rubric-generator): Guide: Build a classroom-ready grading rubric with criteria, level weights, point values, descriptors, print and copy. Free browser tool. Free, private.

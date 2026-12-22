@@ -7,6 +7,55 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "work-hours-time-card-calculator": {
+    tagline: "Calculate weekly work hours, overtime, and gross pay from real clock-in/out times—free, private, and right in your browser.",
+    intro: "If you get paid by the hour, a small timecard mistake can quietly shrink your paycheck. I built this Work Hours & Time Card Calculator for the moments you need a clear answer fast: a barista logging five 8.5-hour shifts with a 30-minute break, a freelancer billing 42 hours in a week, or a manager double-checking overtime before payroll. Many time-tracking apps lock timesheets behind accounts and monthly plans, and the free calculators are often cluttered with ads.\n\nType your clock-in and clock-out times, add breaks, pick a daily or weekly overtime rule, and the totals update instantly. You can switch currency (USD, EUR, GBP, INR, CAD, AUD, JPY, AED and more), estimate a tax/deduction percentage, then download a CSV or print a clean report. Everything stays on your device—no sign-up, no upload.",
+    features: [
+      "Time card rows for each shift with date, clock-in, clock-out, and break minutes.",
+      "Automatic daily or weekly overtime (after 8 hrs/day or 40 hrs/week) with a custom multiplier like 1.5x.",
+      "Gross pay, regular pay, overtime pay, and an optional estimated tax/deduction percentage.",
+      "Global currency support for 15 currencies including USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, BRL, MXN, ZAR.",
+      "One-click CSV download, copy summary, and a printable time card report.",
+      "Works 100% client-side in your browser—no account, no ads, no data sent anywhere."
+    ],
+    steps: [
+      "Choose your currency, base hourly rate, overtime rule (daily/weekly/none), and multiplier.",
+      "Enter each shift's date, clock-in time, clock-out time, and break minutes (use 09:00 or 9:00 AM).",
+      "Check the Hours and Pay columns as totals update live, including regular and overtime hours.",
+      "Add optional tax/deduction % to see an estimated net amount after deductions.",
+      "Click 'Download CSV', 'Copy Summary', or 'Print Report' to save or share your time card."
+    ],
+    faqs: [
+      {
+        q: "Is this time card calculator free to use?",
+        a: "Yes. It is 100% free with no sign-up, no paywall, and no ads. You can calculate as many weeks as you need."
+      },
+      {
+        q: "Does this calculator support overnight shifts?",
+        a: "Yes. If the clock-out time is earlier than the clock-in time (for example 10:00 PM to 6:00 AM), the calculator treats it as an overnight shift that ends the next day."
+      },
+      {
+        q: "How is overtime calculated?",
+        a: "You can choose weekly overtime (hours over 40 per week), daily overtime (hours over 8 per day), or no overtime. The overtime multiplier defaults to 1.5x and you can change it."
+      },
+      {
+        q: "Can I use currencies other than USD?",
+        a: "Yes. Pick from 15 global currencies including USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, BRL, MXN, and ZAR."
+      },
+      {
+        q: "Is my timesheet data uploaded or stored on a server?",
+        a: "No. All calculations run in your browser. Your hours, pay rate, and report never leave your device."
+      },
+      {
+        q: "Can I export or print my time card?",
+        a: "Yes. Use 'Download CSV' for a spreadsheet-ready file, 'Copy Summary' for a quick text summary, or 'Print Report' for a clean printable time card."
+      },
+      {
+        q: "Does the calculator handle breaks and time rounding?",
+        a: "Yes. Enter break minutes for each row and choose optional rounding to the nearest 5, 10, 15, 30, or 60 minutes to match your workplace policy."
+      }
+    ]
+  },
   "private-period-cycle-tracker": {
     tagline: "Track your period, cycle phases, ovulation window, and daily symptoms 100% privately in your browser—with zero cloud sync.",
     intro: "Your cycle data is deeply personal, yet most period-tracking apps require an account, store your health history on remote servers, and charge $40–$120/year for basic predictions. I built this tracker so you can check your current cycle day, see your next period and fertile window, and log daily symptoms without ever sending a single byte of data off your device.\n\nEnter the start date of your last period, your average cycle length (e.g., 28 days), and your typical period duration. The tool immediately calculates your current phase (Menstrual, Follicular, Ovulation, or Luteal), estimates your next period, and lets you export your symptom logs as a clean CSV for doctor visits.",
