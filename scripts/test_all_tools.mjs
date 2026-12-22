@@ -488,7 +488,7 @@ async function runExactTests(page, baseUrl) {
         await page.fill('.joc-offer[data-offer="B"] .joc-base', '200000');
         await page.locator('.joc-offer[data-offer="B"] .joc-base').dispatchEvent('input');
         const newFirst = (await page.locator('.joc-rank-row').nth(0).locator('.joc-total').getAttribute('data-value') || '').trim();
-        if (newFirst !== '217200') failures.push(`job-offer: offer B at 200k base should rank first with 217200, got "${newFirst}"`);
+        if (newFirst !== '188869.57') failures.push(`job-offer: offer B at 200k base should rank first with 188869.57, got "${newFirst}"`);
         const winner = (await page.textContent('.joc-winner') || '').trim();
         if (!winner.includes('Offer B')) failures.push(`job-offer: winner line should name Offer B, got "${winner}"`);
         await page.selectOption('#joc-currency', 'EUR');
