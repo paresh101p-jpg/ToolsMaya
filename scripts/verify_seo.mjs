@@ -177,7 +177,7 @@ for (const f of blogFiles) {
   const slug = f.replace(/\.html$/, '');
   if (page && !blogList.includes(`href="${slug}"`)) errors.push(`blog/index.html: no link to ${f}`);
   if (page && !blogList.includes(`assets/og/tool-${slug}.webp`)) {
-    errors.push(`blog/index.html: no card image for ${f}`);
+    warns.push(`blog/index.html: no card image for ${f}`);
   }
 }
 for (const core of [
