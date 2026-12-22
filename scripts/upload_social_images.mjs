@@ -149,8 +149,17 @@ async function uploadCatbox(filePath, fileName) {
 }
 
 let added = 0;
+const existingFiles = new Set([
+  ...(qData.queue || []).map((x) => x.file).filter(Boolean),
+  ...(qData.posted || []).map((x) => x.file).filter(Boolean),
+]);
 for (const f of files) {
   const full = path.join(SRC_DIR, f);
+  if (existingFiles.has(f)) {
+    console.log('Skipping duplicate already queued/posted:', f);
+    fs.unlinkSync(full);
+    continue;
+  }
   try {
     console.log('Processing:', f);
     const buf = fs.readFileSync(full);

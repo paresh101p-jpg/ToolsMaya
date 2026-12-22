@@ -1,6 +1,5 @@
 #!/usr/bin/env node
 import fs from 'fs';
-import path from 'path';
 
 const FB_PAGE_ID = '1569577212896516';
 const IG_USER_ID = '17841457986517414';
@@ -15,7 +14,10 @@ if (!TOKEN) {
 }
 
 const data = JSON.parse(fs.readFileSync(QUEUE_FILE, 'utf8'));
-if (!data.queue || !data.queue.length) {
+data.queue = Array.isArray(data.queue) ? data.queue : [];
+data.posted = Array.isArray(data.posted) ? data.posted : [];
+
+if (!data.queue.length) {
   console.log('Queue is empty. Nothing to post today.');
   process.exit(0);
 }
@@ -23,6 +25,10 @@ if (!data.queue || !data.queue.length) {
 const catalogTools = fs.existsSync(CATALOG_FILE)
   ? (JSON.parse(fs.readFileSync(CATALOG_FILE, 'utf8')).tools || []).filter((t) => t.status === 'live')
   : [];
+
+const postedUrls = new Set(data.posted.map((p) => p.url).filter(Boolean));
+const postedFiles = new Set(data.posted.map((p) => p.file).filter(Boolean));
+const postedSlugs = new Set(data.posted.map((p) => p.slug).filter(Boolean));
 
 function findMatchingTool(hintText) {
   const q = String(hintText || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -53,15 +59,21 @@ async function generateVisionCaptionFromUrl(imageUrl, fallbackHint) {
   const buf = Buffer.from(await imgRes.arrayBuffer());
   const b64 = buf.toString('base64');
 
+  const preMatch = findMatchingTool(fallbackHint);
+  const websiteContext = preMatch
+    ? `Possible matching website tool: Name="${preMatch.name}", Category="${preMatch.category}", Description="${preMatch.description}", Features="${(preMatch.features || []).slice(0, 4).join(' | ')}".`
+    : '';
+
   const prompt = `You are a social media growth & SEO expert for ToolsMaya.com (500+ free, 100% client-side, privacy-first browser tools).
-Carefully inspect this image. Read any tool name, category, features, or UI shown in the image.
+Carefully inspect this image. Read the tool name, category, features, and details shown in the image.
+${websiteContext}
 Return ONLY valid JSON (no markdown fences) with these exact keys:
 {
   "title": "Exact tool name shown in image",
   "category": "Tool category",
   "keywords": ["6 to 10 best high-intent SEO keywords for this exact tool"],
   "hashtags": "#ToolsMaya #FreeTools ... (12 to 15 targeted Instagram/Facebook hashtags matching the tool & visual)",
-  "caption": "Engaging, punchy Instagram & Facebook caption (hook line + 2-3 short benefit bullets + '100% Free & Local in Browser — No Uploads' + CTA 'Try it free on ToolsMaya.com'). Do NOT include hashtags inside caption; we will append them."
+  "caption": "Engaging, punchy Instagram & Facebook caption (hook line + 2-3 short benefit bullets + '100% Free & Local in Browser — No Uploads' + CTA). Do NOT include hashtags or URL inside caption; we will append them."
 }`;
 
   const res = await fetch(
@@ -76,7 +88,7 @@ Return ONLY valid JSON (no markdown fences) with these exact keys:
             { inline_data: { mime_type: mimeType, data: b64 } }
           ]
         }],
-        generationConfig: { responseMimeType: 'application/json', temperature: 0.5 }
+        generationConfig: { responseMimeType: 'application/json', temperature: 0.4 }
       })
     }
   );
@@ -86,34 +98,52 @@ Return ONLY valid JSON (no markdown fences) with these exact keys:
   const gJson = await res.json();
   const rawText = gJson?.candidates?.[0]?.content?.parts?.[0]?.text || '';
   const parsed = JSON.parse(rawText);
-  const matched = findMatchingTool(`${parsed.title || ''} ${fallbackHint || ''}`);
+  const matched = findMatchingTool(`${parsed.title || ''} ${fallbackHint || ''}`) || preMatch;
   const toolUrl = matched ? `https://toolsmaya.com/tools/${matched.slug}` : 'https://toolsmaya.com/';
   const fullCaption = `${(parsed.caption || '').trim()}\n\n👉 Try Free: ${toolUrl}\n\n${(parsed.hashtags || '').trim()}`.trim();
 
   return {
-    title: parsed.title || (matched ? matched.name : fallbackHint),
+    title: matched ? matched.name : (parsed.title || fallbackHint),
     slug: matched ? matched.slug : '',
-    keywords: Array.isArray(parsed.keywords) ? parsed.keywords : [],
-    hashtags: parsed.hashtags || '',
     caption: fullCaption
   };
 }
 
-const item = data.queue[0];
+// Pick next non-duplicate item from queue (cleanly discard any duplicate already in posted)
+let item = null;
+let droppedDupes = 0;
+while (data.queue.length > 0) {
+  const candidate = data.queue.shift();
+  const isDupUrl = candidate.url && postedUrls.has(candidate.url);
+  const isDupFile = candidate.file && postedFiles.has(candidate.file);
+  const isDupSlug = candidate.slug && postedSlugs.has(candidate.slug);
+  if (isDupUrl || isDupFile || isDupSlug) {
+    droppedDupes++;
+    console.log('Skipping duplicate already posted:', candidate.file || candidate.url);
+    continue;
+  }
+  item = candidate;
+  break;
+}
+
+if (!item) {
+  if (droppedDupes > 0) {
+    fs.writeFileSync(QUEUE_FILE, JSON.stringify(data, null, 2));
+  }
+  console.log('No new non-duplicate items left in queue.');
+  process.exit(0);
+}
+
 let finalTitle = item.title || 'Free Online Browser Tool';
 let finalSlug = item.slug || '';
-let finalKeywords = item.keywords || [];
-let finalHashtags = item.hashtags || '#ToolsMaya #FreeTools #Productivity #WebTools #AI #Tech';
-let caption = item.caption || '';
+let caption = '';
 
-if (!item.aiGenerated && GEMINI_API_KEY) {
+if (GEMINI_API_KEY) {
   try {
     console.log('Inspecting image from Catbox URL with Gemini Vision AI...');
-    const aiMeta = await generateVisionCaptionFromUrl(item.url, item.file || item.title);
+    const aiMeta = await generateVisionCaptionFromUrl(item.url, `${item.title || ''} ${item.file || ''}`);
     finalTitle = aiMeta.title;
     finalSlug = aiMeta.slug || finalSlug;
-    finalKeywords = aiMeta.keywords;
-    finalHashtags = aiMeta.hashtags || finalHashtags;
     caption = aiMeta.caption;
     console.log('AI Caption generated for:', finalTitle, '| Slug:', finalSlug || 'homepage');
   } catch (err) {
@@ -124,9 +154,17 @@ if (!item.aiGenerated && GEMINI_API_KEY) {
 if (!caption) {
   const matched = findMatchingTool(`${finalTitle} ${item.file || ''}`);
   const slug = finalSlug || (matched ? matched.slug : '');
+  finalSlug = slug;
   const toolLink = slug ? `https://toolsmaya.com/tools/${slug}` : 'https://toolsmaya.com/';
+  const title = matched ? matched.name : finalTitle;
   const desc = matched ? matched.description : '100% Local & Private — No Uploads, No Sign-Up!';
-  caption = `✨ ${matched ? matched.name : finalTitle}\n\n${desc}\n\n🔒 100% Local & Private — Try 500+ Free Tools now 👉 ${toolLink}\n\n${finalHashtags}`;
+  const feats = matched && Array.isArray(matched.features) ? matched.features.slice(0, 3) : [];
+  const bullets = feats.length ? '\n\n' + feats.map((f) => `✅ ${f}`).join('\n') : '';
+  const catTag = matched && matched.category ? '#' + matched.category.replace(/[^a-zA-Z0-9]+/g, '') : '';
+  const hashtags = [
+    '#ToolsMaya', catTag, '#FreeOnlineTools', '#NoUpload', '#PrivacyFirst', '#WebTools', '#Productivity', '#TechTools'
+  ].filter((v, i, a) => v && v.length > 1 && a.indexOf(v) === i).join(' ');
+  caption = `✨ ${title}\n\n${desc}${bullets}\n\n🔒 100% Local & Private — Try 500+ Free Tools now 👉 ${toolLink}\n\n${hashtags}`;
 }
 
 async function postFacebook(imageUrl, message) {
@@ -166,14 +204,11 @@ console.log('Posted to Facebook:', fbId);
 const igId = await postInstagram(item.url, caption);
 console.log('Posted to Instagram:', igId);
 
-data.queue.shift();
+// Store only minimal dedup record — zero caption/bloat stored!
 data.posted.push({
-  ...item,
-  title: finalTitle,
-  slug: finalSlug,
-  keywords: finalKeywords,
-  hashtags: finalHashtags,
-  caption,
+  url: item.url,
+  file: item.file || '',
+  slug: finalSlug || '',
   fbId,
   igId,
   postedAt: new Date().toISOString()
