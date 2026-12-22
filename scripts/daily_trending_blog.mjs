@@ -217,11 +217,18 @@ function renderBlogHtml({ slug, title, metaDesc, category, date, imageUrl, intro
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="/" class="brand"><img src="/Logo/logo.png" alt="Logo" class="brand-logo" /><span class="brand-name">Tools Maya</span></a>
+      <a href="/" class="brand" id="home-link">
+        <img src="/assets/og/logo-64.webp" alt="Logo" class="brand-logo" width="32" height="32" />
+        <span class="brand-name">Tools Maya</span>
+        <span class="badge-local">100% Local</span>
+      </a>
       <div class="topbar-actions">
-        <a href="/" class="btn-ghost" style="text-decoration:none;">All Tools</a>
-        <a href="/blog/" class="btn-ghost" style="text-decoration:none;">Guides</a>
-        <a href="/about.html" class="btn-ghost" style="text-decoration:none;">About</a>
+        <a href="/extensions/" class="btn-ghost" style="text-decoration:none;">🧩 Extensions</a>
+        <a href="/tools/" class="btn-ghost" style="text-decoration:none;">All Tools</a>
+        <a href="/?filter=free-ai" class="btn-ghost" style="text-decoration:none;">✨ Free AI Tools</a>
+        <a href="/blog/" class="btn-ghost" style="text-decoration:none;">Blog</a>
+        <a href="/prompts/" class="btn-ghost" style="text-decoration:none;">🎨 Image Prompt</a>
+        <a href="/" class="btn-primary" style="padding:6px 12px;font-size:0.82rem;text-decoration:none;">Install App</a>
       </div>
     </div>
   </header>
