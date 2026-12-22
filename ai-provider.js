@@ -43,6 +43,107 @@
   };
 
   const STORAGE_KEY = "toolsmaya_ai_config";
+  const GEMINI_MODEL_CACHE_KEY = "toolsmaya_gemini_active_model";
+  const GEMINI_FALLBACK_MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-3.0-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-2.5-flash"
+  ];
+
+  async function discoverGeminiModel(apiKey, failedModel) {
+    const isAuthKey = apiKey.startsWith("AQ.");
+    const listUrl = isAuthKey
+      ? "https://generativelanguage.googleapis.com/v1beta/models"
+      : `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`;
+    const headers = isAuthKey ? { "x-goog-api-key": apiKey } : {};
+    const res = await fetch(listUrl, { headers });
+    if (!res.ok) return null;
+    const data = await res.json().catch(() => ({}));
+    const candidates = (data.models || [])
+      .filter((m) => {
+        const name = (m.name || "").replace(/^models\//, "");
+        const methods = m.supportedGenerationMethods || [];
+        return (
+          methods.includes("generateContent") &&
+          name.startsWith("gemini-") &&
+          name !== failedModel &&
+          !/embedding|imagen|tts|aqa|robotics|computer-use|image-generation/i.test(name)
+        );
+      })
+      .map((m) => (m.name || "").replace(/^models\//, ""));
+    if (!candidates.length) return null;
+
+    // Prefer newest flash-lite -> flash -> pro
+    const score = (n) => {
+      const verMatch = n.match(/gemini-(\d+(?:\.\d+)?)/);
+      const ver = verMatch ? parseFloat(verMatch[1]) : 0;
+      const tier = n.includes("flash-lite") ? 3 : n.includes("flash") ? 2 : n.includes("pro") ? 1 : 0;
+      const stableBonus = /exp|preview/i.test(n) ? 0 : 0.5;
+      return ver * 10 + tier + stableBonus;
+    };
+    candidates.sort((a, b) => score(b) - score(a));
+    return candidates[0];
+  }
+
+  async function callGeminiAuto(apiKey, payload) {
+    const isAuthKey = apiKey.startsWith("AQ.");
+    const cached = localStorage.getItem(GEMINI_MODEL_CACHE_KEY);
+    const tryOrder = [...new Set([cached, ...GEMINI_FALLBACK_MODELS].filter(Boolean))];
+
+    let lastErr = null;
+    for (const model of tryOrder) {
+      const url = isAuthKey
+        ? `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`
+        : `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const headers = { "Content-Type": "application/json" };
+      if (isAuthKey) headers["x-goog-api-key"] = apiKey;
+
+      const res = await fetch(url, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        localStorage.setItem(GEMINI_MODEL_CACHE_KEY, model);
+        return { data, model };
+      }
+      const msg = data?.error?.message || `Gemini error (${res.status})`;
+      lastErr = new Error(msg);
+      // If auth/key itself is invalid, stop immediately
+      if (res.status === 401 || res.status === 403 || /API_KEY_INVALID|API key not valid/i.test(msg)) {
+        throw lastErr;
+      }
+      // If model is deprecated/not found (404), continue trying fallbacks or auto-discover
+      if (res.status !== 404 && !/not found|deprecated|no longer available|not supported/i.test(msg)) {
+        throw lastErr;
+      }
+    }
+
+    // Live auto-discovery from Google /v1beta/models for future new models
+    const discovered = await discoverGeminiModel(apiKey, tryOrder[0]);
+    if (discovered) {
+      const url = isAuthKey
+        ? `https://generativelanguage.googleapis.com/v1beta/models/${discovered}:generateContent`
+        : `https://generativelanguage.googleapis.com/v1beta/models/${discovered}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const headers = { "Content-Type": "application/json" };
+      if (isAuthKey) headers["x-goog-api-key"] = apiKey;
+      const res = await fetch(url, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        localStorage.setItem(GEMINI_MODEL_CACHE_KEY, discovered);
+        return { data, model: discovered };
+      }
+      throw new Error(data?.error?.message || `Gemini error (${res.status})`);
+    }
+    throw lastErr || new Error("No active Gemini model available.");
+  }
 
   function getConfig() {
     try {
@@ -89,22 +190,10 @@
     }
 
     if (cfg.provider === "gemini") {
-      const isAuthKey = cfg.apiKey.startsWith("AQ.");
-      const url = isAuthKey
-        ? "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
-        : `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
-      const headers = { "Content-Type": "application/json" };
-      if (isAuthKey) headers["x-goog-api-key"] = cfg.apiKey;
-      const res = await fetch(url, {
-        method: "POST",
-        headers,
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemPrompt }] },
-          contents: [{ role: "user", parts: [{ text: prompt }] }]
-        })
+      const { data } = await callGeminiAuto(cfg.apiKey, {
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents: [{ role: "user", parts: [{ text: prompt }] }]
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data?.error?.message || `Gemini error (${res.status})`);
       return data.candidates?.[0]?.content?.parts?.[0]?.text || "";
     }
 
@@ -309,7 +398,8 @@
     getConfig,
     saveConfig,
     clearConfig,
-    generate
+    generate,
+    callGeminiAuto
   };
 
   function renderShareButton() {

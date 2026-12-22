@@ -7,7 +7,7 @@
 
 const STORAGE_KEY = 'toolsmaya_gemini_key';
 const LEGACY_KEY = 'toolsmaya_ai_summarizer_key';
-const MODEL = 'gemini-2.0-flash';
+const MODEL = 'gemini-3.5-flash-lite';
 const API_BASE = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 
 const LENGTH_OPTIONS = [
@@ -332,17 +332,22 @@ export function mount(container) {
     runBtn.disabled = true;
     runBtn.textContent = 'Working…';
     try {
-      const res = await fetch(`${API_BASE}?key=${encodeURIComponent(key)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts: [{ text: buildPrompt(text) }] }] })
-      });
-      if (!res.ok) {
-        let detail = '';
-        try { detail = (await res.json()).error?.message || ''; } catch {}
-        throw new Error(detail || `Gemini API returned ${res.status}`);
+      let data;
+      if (window.ToolsMayaAI?.callGeminiAuto) {
+        ({ data } = await window.ToolsMayaAI.callGeminiAuto(key, { contents: [{ parts: [{ text: buildPrompt(text) }] }] }));
+      } else {
+        const res = await fetch(`${API_BASE}?key=${encodeURIComponent(key)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: buildPrompt(text) }] }] })
+        });
+        if (!res.ok) {
+          let detail = '';
+          try { detail = (await res.json()).error?.message || ''; } catch {}
+          throw new Error(detail || `Gemini API returned ${res.status}`);
+        }
+        data = await res.json();
       }
-      const data = await res.json();
       const result = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
       if (!result) throw new Error('Empty response from Gemini.');
       outputEl.textContent = result;

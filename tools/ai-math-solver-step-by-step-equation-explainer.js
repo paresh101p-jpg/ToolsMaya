@@ -196,14 +196,21 @@ export function mount(container) {
     localStorage.setItem(GEMINI_KEY_STORAGE, key);
     out.textContent = 'Thinking step-by-step...';
     try {
-      const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(key)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      let data;
+      if (window.ToolsMayaAI?.callGeminiAuto) {
+        ({ data } = await window.ToolsMayaAI.callGeminiAuto(key, {
           contents: [{ parts: [{ text: `Solve this math problem clearly step-by-step and state the final answer at the end:\n\n${q}` }] }]
-        })
-      });
-      const data = await resp.json();
+        }));
+      } else {
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(key)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `Solve this math problem clearly step-by-step and state the final answer at the end:\n\n${q}` }] }]
+          })
+        });
+        data = await resp.json();
+      }
       const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
       out.textContent = text || (data?.error?.message ? `API Error: ${data.error.message}` : 'No response received.');
     } catch (err) {
