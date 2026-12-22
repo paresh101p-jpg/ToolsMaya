@@ -2028,7 +2028,7 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
   });
 
   function syncSidebar() {
-    if (activeCategory === '__FAV__') {
+    if (activeCategory === '__FAV__' || activeCategory === '__AI__') {
       sidebar.classList.add('hidden');
       layout.classList.remove('has-sidebar');
       return;
