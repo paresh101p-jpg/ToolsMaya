@@ -11926,6 +11926,27 @@
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
       "needsFix": false
+    },
+    {
+      "id": 557,
+      "slug": "download-time-calculator",
+      "name": "Download Time & Data Transfer Calculator",
+      "category": "Networking & IP Tools",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v12\"/><path d=\"M7 11l5 5 5-5\"/><path d=\"M5 21h14\"/></svg>",
+      "description": "Calculate how long a download or upload will take from file size and internet speed. Supports KB/MB/GB/TB and Kbps/Mbps/Gbps/MBps.",
+      "features": [
+        "Instant download/upload time estimate from file size and speed",
+        "Supports KB/MB/GB/TB and Kbps/Mbps/Gbps/MB/s units",
+        "Quick speed presets (10 Mbps, 100 Mbps, 1 Gbps) and comparison table",
+        "Copy result in one click",
+        "100% client-side, no sign-up, no data upload"
+      ],
+      "searchVolume": 55000,
+      "status": "live",
+      "updatedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "rankDate": "2026-12-22",
+      "needsFix": false
     }
   ]
 }

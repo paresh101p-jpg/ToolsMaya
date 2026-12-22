@@ -7,6 +7,30 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "download-time-calculator": {
+    tagline: "Find out how long a download or upload will take—based on your file size and real internet speed.",
+    intro: "Ever started a big game download and wondered if it will finish before you leave? I built this Download Time & Data Transfer Calculator to give you a quick, honest estimate. Enter the file size, enter your speed, and you'll see the time in seconds, minutes, or hours.\n\nIt supports common size units (KB, MB, GB, TB) and speed units (Kbps, Mbps, Gbps, MB/s), plus quick presets like 10 Mbps, 100 Mbps, and 1 Gbps. The math is simple (8 bits = 1 byte), and real speeds can be lower because of Wi‑Fi and server limits—but this gives you a solid baseline. Everything runs in your browser.",
+    features: [
+      "Instant download/upload time estimate from file size and internet speed.",
+      "Supports KB/MB/GB/TB and Kbps/Mbps/Gbps/MB/s units.",
+      "Quick presets (10 Mbps, 100 Mbps, 1 Gbps) and a speed comparison table.",
+      "Copy result for sharing or planning.",
+      "100% client-side, no sign-up, no data upload."
+    ],
+    steps: [
+      "Enter the file size and choose the size unit (MB, GB, TB, etc.).",
+      "Enter your internet speed and choose the speed unit (Mbps, MB/s, Gbps).",
+      "See the estimated transfer time and the comparison table for common speeds.",
+      "Use presets to test different connections, then copy the result if needed."
+    ],
+    faqs: [
+      {q:"How is download time calculated?",a:"The tool converts file size to megabytes and speed to megabits per second, then uses 8 bits = 1 byte to estimate seconds: time = (MB × 8) / Mbps."},
+      {q:"Why is my real download slower than the estimate?",a:"Real speeds can be lower because of Wi‑Fi signal, network congestion, server limits, and protocol overhead. Treat the result as a best-case baseline."},
+      {q:"What's the difference between Mbps and MB/s?",a:"Mbps means megabits per second (used by ISPs). MB/s means megabytes per second. 8 Mbps equals about 1 MB/s."},
+      {q:"Can I use this for uploads too?",a:"Yes. The math is the same—just enter your upload speed instead of download speed."},
+      {q:"Is this free and private?",a:"Yes. It runs 100% in your browser with no sign-up and no data upload."}
+    ]
+  },
   "username-generator": {
     tagline: "Generate cool, aesthetic, professional, or gamer username ideas you can actually use—instantly and privately.",
     intro: "Picking a username sounds easy until every good one is taken. I built this Username Generator to give you fresh, usable ideas fast—whether you need a clean professional handle, an aesthetic Instagram name, or a gamer tag that doesn't look random. Instead of staring at a blank signup form, type a keyword and get a list you can copy in one click.\n\nChoose a style (Cool, Aesthetic, Professional, or Gamer), set a max length, and generate 12–24 options at once. Everything runs in your browser, so your keyword and ideas stay on your device.",
