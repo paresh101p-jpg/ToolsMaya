@@ -107,6 +107,25 @@
       </div>
     </div>
   </header>
+  <style>
+    @media (max-width: 768px) {
+      .topbar .topbar-inner { flex-direction: column; align-items: center; gap: 10px; padding: 10px 12px; }
+      .topbar .brand { justify-content: center; }
+      .topbar .topbar-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; width: 100%; }
+      .topbar .topbar-actions > a,
+      .topbar .topbar-actions > button {
+        min-height: 32px;
+        padding: 5px 9px !important;
+        font-size: 0.76rem !important;
+        line-height: 1.1;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9px;
+      }
+    }
+  </style>
 
   <main class="container" style="position:relative;z-index:1;">
     <div class="search-wrap" style="position:relative;margin:18px 0 6px;">
