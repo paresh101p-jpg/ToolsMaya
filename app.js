@@ -1371,7 +1371,85 @@ async function openTool(tool, push = true) {
       ? `Beta: ${info ? info.reason : 'issue reported, fix in progress'}`
       : 'Tool runs locally in your browser';
   }
+function syncToolBreadcrumb(tool) {
+  const titleEl = el('active-tool-title');
+  if (!titleEl || !tool) return;
+  let nav = document.getElementById('active-tool-breadcrumb');
+  if (!nav) {
+    nav = document.createElement('nav');
+    nav.id = 'active-tool-breadcrumb';
+    nav.setAttribute('aria-label', 'Breadcrumb');
+    nav.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px;font-size:0.8rem;color:var(--text-muted,#94a3b8);';
+    titleEl.insertAdjacentElement('beforebegin', nav);
+  }
+  nav.textContent = '';
+
+  const makeLink = (label, onClick) => {
+    const a = document.createElement('a');
+    a.href = '#';
+    a.textContent = label;
+    a.style.cssText = 'color:inherit;text-decoration:none;opacity:0.85;cursor:pointer;';
+    a.onmouseenter = () => { a.style.textDecoration = 'underline'; };
+    a.onmouseleave = () => { a.style.textDecoration = 'none'; };
+    a.onclick = (e) => {
+      e.preventDefault();
+      onClick();
+    };
+    return a;
+  };
+  const sep = () => {
+    const s = document.createElement('span');
+    s.textContent = '›';
+    s.style.opacity = '0.5';
+    return s;
+  };
+  const goDirectory = (opts) => {
+    el('tool-view').classList.add('hidden');
+    el('directory-view').classList.remove('hidden');
+    activeToolSlug = null;
+    viewCategories = Boolean(opts && opts.viewCategories);
+    activeCategory = (opts && opts.category) || 'All';
+    activeSort = 'popular';
+    currentPage = 1;
+    renderCategories();
+    renderGrid();
+    history.pushState({}, '', '/');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  nav.appendChild(makeLink('Home', () => goDirectory({ category: 'All' })));
+  nav.appendChild(sep());
+  nav.appendChild(makeLink('Tools', () => goDirectory({ viewCategories: true, category: 'All' })));
+  nav.appendChild(sep());
+  nav.appendChild(makeLink(trCat(tool.category), () => goDirectory({ category: tool.category })));
+  nav.appendChild(sep());
+  const cur = document.createElement('span');
+  cur.textContent = tool.name;
+  cur.style.cssText = 'font-weight:600;color:var(--text,inherit);opacity:1;';
+  cur.setAttribute('aria-current', 'page');
+  nav.appendChild(cur);
+
+  // SEO BreadcrumbList JSON-LD
+  const oldLd = document.getElementById('tm-breadcrumb-jsonld');
+  if (oldLd) oldLd.remove();
+  const ld = document.createElement('script');
+  ld.id = 'tm-breadcrumb-jsonld';
+  ld.type = 'application/ld+json';
+  ld.textContent = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://toolsmaya.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://toolsmaya.com/?cat=all-categories' },
+      { '@type': 'ListItem', position: 3, name: tool.category, item: `https://toolsmaya.com/?cat=${encodeURIComponent(tool.category)}` },
+      { '@type': 'ListItem', position: 4, name: tool.name, item: `https://toolsmaya.com/?tool=${tool.slug}` }
+    ]
+  });
+  document.head.appendChild(ld);
+}
+
   el('active-tool-title').textContent = tool.name;
+  syncToolBreadcrumb(tool);
   syncTopToolRating(tool.slug);
   el('active-tool-desc').textContent = tool.description;
   const guideLink = el('tool-guide-link');
