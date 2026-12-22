@@ -532,7 +532,7 @@ function renderCategories() {
       btn.style.setProperty('--cat-color-2', getCatColor2(cat));
     }
     btn.onclick = () => {
-      if (cat) bumpCatUsage(cat);
+      if (cat && cat !== '__AI__') bumpCatUsage(cat);
       viewCategories = false;
       activeSort = sort || 'popular';
       activeCategory = cat || 'All';
@@ -549,6 +549,8 @@ function renderCategories() {
   addChip('All', trUi('all', 'All'), activeCategory === 'All' && activeSort === 'popular', 'popular');
   addChip(null, trUi('latest', 'Latest'), activeSort === 'latest', 'latest');
   addChip(null, trUi('topTrending', 'Top Trending Tools'), activeSort === 'trending', 'trending');
+  const aiCount = catalog.tools.filter((t) => isToolVisible(t) && isAiTool(t)).length;
+  addChip('__AI__', `✨ ${trUi('aiTools', 'AI Tools')} (${aiCount})`, activeCategory === '__AI__', 'popular');
 
   // "View All Categories" card view at the end of the category list.
   if (uniqueCats.length > 0) {
@@ -594,13 +596,22 @@ function createCategoryCard(cat) {
   return card;
 }
 
+function isAiTool(t) {
+  const hay = `${t.name || ''} ${t.category || ''} ${t.slug || ''} ${t.description || ''}`;
+  return /\bAI\b/i.test(hay);
+}
+
 function getFilteredTools() {
   let filtered = catalog.tools.filter((t) => {
     if (!isToolVisible(t)) return false;
     const isBeta = isToolBeta(t);
     const matchCat =
       activeCategory === 'All' ||
-      (activeCategory === 'Beta' ? isBeta : t.category === activeCategory);
+      (activeCategory === '__AI__'
+        ? isAiTool(t)
+        : activeCategory === 'Beta'
+          ? isBeta
+          : t.category === activeCategory);
     const matchSearch =
       !searchQuery ||
       t.name.toLowerCase().includes(searchQuery) ||
@@ -713,7 +724,7 @@ function renderGrid() {
   const hCount = el('category-header-count');
   if (activeCategory && activeCategory !== 'All') {
     header.classList.remove('hidden');
-    hTitle.textContent = activeCategory;
+    hTitle.textContent = activeCategory === '__AI__' ? `✨ ${trUi('aiTools', 'AI Tools')}` : activeCategory;
     hCount.textContent = `${filtered.length} tool${filtered.length !== 1 ? 's' : ''}`;
     el('back-to-categories').onclick = () => {
       viewCategories = true;
