@@ -570,6 +570,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [HTTP Header & cURL Builder](https://toolsmaya.com/?tool=http-header-curl-builder): Build HTTP request headers and generate a ready-to-copy cURL command. Add method, URL, headers, and JSON body locally in your browser.
 - [SQL IN Clause & Values List Generator](https://toolsmaya.com/?tool=sql-in-clause-generator): Turn a list of values into a clean SQL IN or NOT IN clause. Supports string/number mode, dedupe, trimming, and copy.
 - [SLA Uptime & Downtime Calculator](https://toolsmaya.com/?tool=sla-uptime-downtime-calculator): Convert SLA uptime percentages into allowed downtime per day, month, and year. Compare 99.9% vs 99.99% instantly.
+- [XML Sitemap Generator (Unlimited)](https://toolsmaya.com/?tool=xml-sitemap-generator): Generate a valid XML sitemap from your URL list in the browser. Unlimited URLs, no uploads, no paywall. Set priority, changefreq, and lastmod, then download sitemap.xml instantly.
 
 ## Guides
 
@@ -586,6 +587,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Username Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/username-generator): Guide: Generate cool, aesthetic, professional, and gamer username ideas. Free username generator with keyword and style options, 100% client-side.
 - [Work From Home Savings Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/work-from-home-savings-calculator): Guide: Calculate how much money and time you save by working from home. Compare commute, food, clothing, and extra home costs with global currency support.
 - [Work Hours & Time Card Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/work-hours-time-card-calculator): Guide: Calculate weekly work hours, breaks, overtime, and gross pay from clock-in/out times. Free time card calculator with multi-currency, CSV export.
+- [XML Sitemap Generator (Unlimited): Free Tool, Examples & FAQ](https://toolsmaya.com/blog/xml-sitemap-generator): Guide: Generate a valid XML sitemap from your URL list in the browser. Unlimited URLs, no uploads, no paywall. Set priority, changefreq, and lastmod, then.
 - [AC Size & Cooling Load Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/ac-size-cooling-load-calculator): Guide: Estimate the right air conditioner size in BTU and tons from room size, sun exposure, insulation, people, and devices. Includes energy and cost.
 - [Air Fryer Oven Conversion Calculator Guide | Tools Maya](https://toolsmaya.com/blog/air-fryer-oven-conversion-calculator): Guide: Convert oven recipes to air-fryer temperature and time with food presets, basket-load adjustments, doneness tweaks, °F/°C support for every model.
 - [Assessment Rubric Generator & Grade Matrix Guide | Tools](https://toolsmaya.com/blog/assessment-rubric-generator): Guide: Build a classroom-ready grading rubric with criteria, level weights, point values, descriptors, print and copy. Free browser tool. Free, private.

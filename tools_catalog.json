@@ -12577,6 +12577,28 @@
       "rankDate": "2026-12-22",
       "needsFix": false,
       "imageUrl": "https://files.catbox.moe/5d69y7.webp"
+    },
+    {
+      "id": 562,
+      "slug": "xml-sitemap-generator",
+      "name": "XML Sitemap Generator (Unlimited)",
+      "category": "Domain & Website Tools",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 5h7v4H3z\"/><path d=\"M14 5h7v4h-7z\"/><path d=\"M3 15h7v4H3z\"/><path d=\"M10 7h4\"/><path d=\"M6.5 9v6\"/><path d=\"M6.5 15h7.5\"/></svg>",
+      "description": "Generate a valid XML sitemap from your URL list in the browser. Unlimited URLs, no uploads, no paywall. Set priority, changefreq, and lastmod, then download sitemap.xml instantly.",
+      "features": [
+        "Generate valid sitemap.xml from pasted URLs (one per line)",
+        "Unlimited URLs with no signup or server upload (100% client-side)",
+        "Set default priority, changefreq, and last modified (today/custom/none)",
+        "Auto-dedupe, URL validation, and trailing-slash normalization",
+        "Live 0-100% progress, copy XML, and download sitemap.xml",
+        "Mobile-friendly with clear stats and 50,000-URL limit warning"
+      ],
+      "searchVolume": 40000,
+      "status": "live",
+      "updatedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "rankDate": "2026-12-22",
+      "needsFix": false
     }
   ]
 }

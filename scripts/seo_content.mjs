@@ -7,6 +7,35 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "xml-sitemap-generator": {
+    tagline: "Turn a list of URLs into a clean, valid sitemap.xml — unlimited and private.",
+    intro: "If you have ever hit the \"500 URLs free\" wall on sitemap tools, you know the pain. I built this XML Sitemap Generator so you can paste your URLs and get a valid sitemap.xml without sign-ups, uploads, or page limits. A small blog might need 40 URLs; a growing store can easily cross 2,000 — and you should not have to pay just to generate a file.\n\nPaste one URL per line, pick your default priority, change frequency, and last modified date, then generate and download. The tool checks for bad URLs, removes duplicates, and shows live progress as it works. Everything runs in your browser, so your URL list stays on your device. One honest note: a single sitemap supports up to 50,000 URLs or 50 MB uncompressed — for bigger sites, split into multiple sitemaps and use a sitemap index.",
+    features: [
+      "Build a valid sitemap.xml from pasted URLs (one per line) with no 500-URL paywall.",
+      "Set default priority, changefreq, and lastmod (today, custom date, or omit).",
+      "Auto-fixes missing https://, removes duplicates, and skips invalid or non-http links.",
+      "Live 0-100% progress, instant stats, and a 50,000-URL limit warning.",
+      "Copy the XML or download sitemap.xml in one click.",
+      "100% client-side — no uploads, no sign-up, no tracking of your URLs."
+    ],
+    steps: [
+      "Paste your full URLs into the box, one per line (you can also load a sample).",
+      "Choose your default change frequency, priority, and last modified date.",
+      "Turn on dedupe or trailing-slash cleanup if you need it.",
+      "Click Generate Sitemap and watch the live progress reach 100%.",
+      "Copy the XML or download sitemap.xml and submit it in Google Search Console."
+    ],
+    faqs: [
+      {q:"Is this XML sitemap generator free and unlimited?",a:"Yes. You can generate sitemaps with as many URLs as your browser can handle, with no sign-up and no paywall. Many online generators cap free plans at 500 URLs."},
+      {q:"Do you upload or crawl my website?",a:"No. This tool does not crawl or upload anything. You paste the URLs yourself and the sitemap is built locally in your browser."},
+      {q:"What is the maximum size of a sitemap?",a:"Google and the sitemaps protocol allow up to 50,000 URLs or 50 MB uncompressed per sitemap file. If you have more, split them into multiple sitemaps and link them with a sitemap index."},
+      {q:"Should I include lastmod, changefreq, and priority?",a:"Lastmod is useful when it reflects a real update date. Changefreq and priority are optional hints; Google mostly ignores them, but other crawlers may read them. You can omit any of them."},
+      {q:"Why are some of my URLs skipped?",a:"The tool skips empty lines, invalid URLs, and non-http/https links (when that option is on). It can also remove duplicates so the same page is not listed twice."},
+      {q:"Can I use this on my phone?",a:"Yes. The generator works on mobile and desktop browsers. Paste your URLs, generate, and download the sitemap.xml file."},
+      {q:"What do I do after generating the sitemap?",a:"Upload sitemap.xml to your site root (usually /sitemap.xml), then submit the URL in Google Search Console and add it to your robots.txt file."}
+    ]
+  },
+
   "sla-uptime-downtime-calculator": {
     tagline: "See what 99.9% uptime really means in minutes of downtime per month and year.",
     intro: "“99.9% uptime” sounds great until you translate it into real time. I built this SLA Uptime & Downtime Calculator so teams can see the actual downtime budget before signing an SLA or setting reliability goals. For example, 99.9% allows about 43.8 minutes per month, while 99.99% allows about 4.38 minutes.\n\nEnter your SLA percentage, choose a period, and get allowed downtime instantly. You can also add incident count and average recovery time to see whether you're within budget. Everything runs in your browser.",
