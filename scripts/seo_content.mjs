@@ -7,6 +7,50 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "url-phishing-link-safety-checker": {
+    tagline: "Spot common phishing red flags in a link before you click—right in your browser, with no URL upload.",
+    intro: "Phishing links usually look 'almost right' at a glance: a familiar brand name buried in a long subdomain, a confusing @ sign, or a punycode character that mimics a real letter. I built this URL Phishing & Link Safety Checker to help you pause and inspect those red flags before you enter a password.\n\nPaste any URL and the tool checks it locally for common warning signs like HTTP, IP-address hosts, punycode, URL shorteners, suspicious TLDs, and brand impersonation patterns. It gives a simple risk score and a plain-English report you can copy. This is a heuristic check, not a guarantee: a clean result does not prove a link is safe, and a risky result does not prove malware.",
+    features: [
+      "Client-side heuristic risk score with plain-English red-flag explanations.",
+      "Checks for punycode, @ tricks, raw IP hosts, long subdomains, shorteners, HTTP, and look-alike patterns.",
+      "Shows host, protocol, and main domain so you can see where the link really goes.",
+      "Copyable safety report for sharing with a team or IT helpdesk.",
+      "100% private—your URL is checked in the browser and not uploaded."
+    ],
+    steps: [
+      "Paste the suspicious URL into the input box.",
+      "Click 'Check Link' to run the local heuristic checks.",
+      "Review the risk score, host/domain details, and each red-flag note.",
+      "If anything looks off, do not sign in—open the official site by typing its address yourself.",
+      "Use 'Copy Report' to save or share the findings."
+    ],
+    faqs: [
+      {
+        q: "Is this link checker 100% accurate?",
+        a: "No. It is a heuristic checker that spots common red flags. A low-risk result does not guarantee safety, and a high-risk result does not prove a link is malicious."
+      },
+      {
+        q: "Do you send my URL to a server?",
+        a: "No. The checks run in your browser. The URL you paste is not uploaded by this tool."
+      },
+      {
+        q: "What red flags does it detect?",
+        a: "It looks for signs like punycode (xn--), @ in the URL, raw IP hosts, many subdomains, URL shorteners, HTTP, unusual ports, and brand-name impersonation patterns."
+      },
+      {
+        q: "What should I do if a link looks risky?",
+        a: "Do not enter passwords or payment details. Open the official website by typing the known address yourself, or contact the sender through a trusted channel."
+      },
+      {
+        q: "Can this replace antivirus or VirusTotal?",
+        a: "No. It is a quick, private first check. For deeper investigation, use trusted security tools and your organization's security process."
+      },
+      {
+        q: "Is it free?",
+        a: "Yes. It is 100% free with no sign-up."
+      }
+    ]
+  },
   "email-signature-generator": {
     tagline: "Create a clean, professional email signature you can copy into Gmail, Outlook, or Apple Mail in minutes.",
     intro: "A messy email signature makes even a good message look unpolished. I built this Email Signature Generator for people who just want a clear, professional sign-off without paying for a signature SaaS or handing contact details to a lead-gen form. Add your name, role, phone, website, and links, and you get a ready-to-use signature with a live preview.\n\nYou can tweak the accent color and font, add an optional photo URL, and then copy the HTML or the rich signature straight into your email settings. Everything is made in your browser, so your contact details stay on your device.",

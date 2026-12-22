@@ -563,6 +563,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Meeting Cost Calculator](https://toolsmaya.com/?tool=meeting-cost-calculator): Calculate the real cost of meetings by attendee count, hourly rates, duration, and frequency. See per-meeting and annual cost in any currency.
 - [Work From Home Savings Calculator](https://toolsmaya.com/?tool=work-from-home-savings-calculator): Calculate how much money and time you save by working from home. Compare commute, food, clothing, and extra home costs with global currency support.
 - [Email Signature Generator](https://toolsmaya.com/?tool=email-signature-generator): Create a professional email signature with your name, title, contact details, links, and brand color. Copy HTML for Gmail or Outlook instantly.
+- [URL Phishing & Link Safety Checker](https://toolsmaya.com/?tool=url-phishing-link-safety-checker): Check a URL for common phishing red flags like punycode, @ tricks, IP hosts, and misleading domains. Client-side heuristic check, no data upload.
 
 ## Guides
 
@@ -570,6 +571,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Email Signature Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/email-signature-generator): Guide: Create a professional email signature with your name, title, contact details, links, and brand color. Copy HTML for Gmail or Outlook instantly.
 - [Meeting Cost Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/meeting-cost-calculator): Guide: Calculate the real cost of meetings by attendee count, hourly rates, duration, and frequency. See per-meeting and annual cost in any currency.
 - [RACI Matrix Generator & Responsibility Chart Guide | Tools](https://toolsmaya.com/blog/raci-matrix-generator): Guide: Build a RACI matrix (Responsible, Accountable, Consulted, Informed) for your project. Free responsibility chart maker with CSV export and print.
+- [URL Phishing & Link Safety Checker Guide | Tools Maya](https://toolsmaya.com/blog/url-phishing-link-safety-checker): Guide: Check a URL for common phishing red flags like punycode, @ tricks, IP hosts, and misleading domains. Client-side heuristic check, no data upload.
 - [Work From Home Savings Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/work-from-home-savings-calculator): Guide: Calculate how much money and time you save by working from home. Compare commute, food, clothing, and extra home costs with global currency support.
 - [Work Hours & Time Card Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/work-hours-time-card-calculator): Guide: Calculate weekly work hours, breaks, overtime, and gross pay from clock-in/out times. Free time card calculator with multi-currency, CSV export.
 - [AC Size & Cooling Load Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/ac-size-cooling-load-calculator): Guide: Estimate the right air conditioner size in BTU and tons from room size, sun exposure, insulation, people, and devices. Includes energy and cost.

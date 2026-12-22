@@ -11884,6 +11884,27 @@
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
       "needsFix": false
+    },
+    {
+      "id": 555,
+      "slug": "url-phishing-link-safety-checker",
+      "name": "URL Phishing & Link Safety Checker",
+      "category": "Privacy & Cybersecurity",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/><path d=\"M12 8v4\"/><path d=\"M12 16h.01\"/></svg>",
+      "description": "Check a URL for common phishing red flags like punycode, @ tricks, IP hosts, and misleading domains. Client-side heuristic check, no data upload.",
+      "features": [
+        "Heuristic risk score and clear red-flag explanations",
+        "Detects punycode, @ trick, IP host, long subdomains, shorteners, HTTP, and look-alike patterns",
+        "Shows host, protocol, and main domain at a glance",
+        "Copy a shareable safety report",
+        "100% client-side, no sign-up, no URL upload"
+      ],
+      "searchVolume": 45000,
+      "status": "live",
+      "updatedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "rankDate": "2026-12-22",
+      "needsFix": false
     }
   ]
 }

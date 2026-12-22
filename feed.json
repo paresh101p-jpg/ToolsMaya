@@ -87,6 +87,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/url-phishing-link-safety-checker",
+      "url": "https://toolsmaya.com/blog/url-phishing-link-safety-checker",
+      "title": "URL Phishing & Link Safety Checker Guide | Tools Maya",
+      "summary": "Guide: Check a URL for common phishing red flags like punycode, @ tricks, IP hosts, and misleading domains. Client-side heuristic check, no data upload.",
+      "image": "https://toolsmaya.com/assets/og/tool-url-phishing-link-safety-checker.png",
+      "date_published": "2026-12-22T09:00:00Z",
+      "date_modified": "2026-12-22T09:00:00Z",
+      "tags": [
+        "Privacy & Cybersecurity"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/work-from-home-savings-calculator",
       "url": "https://toolsmaya.com/blog/work-from-home-savings-calculator",
       "title": "Work From Home Savings Calculator: Free Tool, Examples & FAQ",
