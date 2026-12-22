@@ -14326,6 +14326,36 @@ export const TOOL_CONTENT = {
       { q: 'Does it work offline?', a: 'Yes. Once the page loads, the generator works without any internet connection.' },
       { q: 'Can I use this for blog post URLs?', a: 'Yes. It is designed for creating clean, SEO-friendly slugs for blog posts, pages, and products.' }
     ]
+  },
+  'meta-tag-generator': {
+    tagline: 'Generate HTML meta tags for SEO and social sharing — title, description, Open Graph, and Twitter Card tags — free, in your browser, no upload.',
+    intro: [
+      'Meta tags tell search engines and social platforms what your page is about. The Meta Tag Generator creates ready-to-paste HTML meta tags for title, description, keywords, author, robots, Open Graph (Facebook, LinkedIn), and Twitter Card — all from a simple form.\n\nFill in your page title, description, and optional details, pick your Open Graph image type and Twitter Card variant, and copy the generated HTML block. Paste it into your page\u2019s <head> and you are done. Everything runs in your browser; nothing is uploaded or stored.\n\nOpen Graph tags control how your link looks when shared on Facebook, LinkedIn, Discord, and other platforms — title, description, image, and site name. Twitter Card tags do the same for X (Twitter), with card type options for summary, summary with large image, app, and player.'
+    ],
+    features: [
+      ['Basic meta tags', 'Title, description, keywords, author, robots, and language attributes.'],
+      ['Open Graph tags', 'og:title, og:description, og:image, og:url, og:site_name, and og:type for social sharing.'],
+      ['Twitter Card tags', 'twitter:card, twitter:title, twitter:description, twitter:image, and twitter:creator.'],
+      ['Canonical URL', 'Set the preferred URL for search engines to avoid duplicate content.'],
+      ['Live preview', 'See the generated HTML update as you fill in the form.'],
+      ['One-click copy', 'Copy the full meta tag block to your clipboard.'],
+      ['100 percent client-side', 'Pure JavaScript in your browser — no upload, no signup, works offline.']
+    ],
+    steps: [
+      'Enter your page title and description.',
+      'Optionally add keywords, author, robots directives, and canonical URL.',
+      'Choose Open Graph image type and Twitter Card variant.',
+      'Preview the generated meta tag HTML live.',
+      'Click Copy and paste the block into your page\u2019s <head>.'
+    ],
+    faqs: [
+      { q: 'Is the meta tag generator free?', a: 'Yes. No account, no limit, no signup — generate as many tag sets as you need.' },
+      { q: 'Is my data uploaded?', a: 'No. Everything runs in your browser tab — nothing is sent or stored anywhere.' },
+      { q: 'What are Open Graph tags?', a: 'Meta tags that control how your page appears when shared on Facebook, LinkedIn, Discord, and other social platforms.' },
+      { q: 'Which Twitter Card type should I use?', a: 'summary for standard links, summary_large_image for articles with big images, app for mobile apps, and player for media players.' },
+      { q: 'Do meta tags affect SEO?', a: 'Yes. Title and description tags influence search rankings and click-through rates. Open Graph and Twitter Card tags improve social sharing engagement.' },
+      { q: 'Does it work offline?', a: 'Yes. Once the page loads, the generator works without any internet connection.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
