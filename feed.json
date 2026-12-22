@@ -87,6 +87,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/http-header-curl-builder",
+      "url": "https://toolsmaya.com/blog/http-header-curl-builder",
+      "title": "HTTP Header & cURL Builder: Free Tool, Examples, Tips & FAQ",
+      "summary": "Guide: Build HTTP request headers and generate a ready-to-copy cURL command. Add method, URL, headers, and JSON body locally in your browser.",
+      "image": "https://toolsmaya.com/assets/og/tool-http-header-curl-builder.png",
+      "date_published": "2026-12-22T09:00:00Z",
+      "date_modified": "2026-12-22T09:00:00Z",
+      "tags": [
+        "API & JSON Tools"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/meeting-cost-calculator",
       "url": "https://toolsmaya.com/blog/meeting-cost-calculator",
       "title": "Meeting Cost Calculator: Free Tool, Examples, Tips & FAQ",

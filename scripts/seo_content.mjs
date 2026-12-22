@@ -7,6 +7,30 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "http-header-curl-builder": {
+    tagline: "Build HTTP headers and a clean cURL command without guessing syntax.",
+    intro: "Writing a cURL command by hand is annoying—one missing quote or header and the request fails. I built this HTTP Header & cURL Builder so you can fill in the method, URL, headers, and JSON body and get a ready-to-copy command instantly.\n\nIt is useful for API testing, webhook debugging, and sharing reproducible requests with teammates. Nothing is sent anywhere: the builder runs in your browser and only generates text.",
+    features: [
+      "Build GET/POST/PUT/PATCH/DELETE requests with custom headers.",
+      "Generate a ready-to-copy cURL command with proper escaping.",
+      "Copy headers as JSON for docs or code.",
+      "Optional JSON body field for API requests.",
+      "100% client-side—no request is sent, no data uploaded."
+    ],
+    steps: [
+      "Choose the HTTP method and enter the request URL.",
+      "Add or edit headers (like Content-Type and Authorization).",
+      "Paste an optional JSON body for POST/PUT/PATCH requests.",
+      "Copy the generated cURL command or copy headers as JSON."
+    ],
+    faqs: [
+      {q:"Does this tool send the API request?",a:"No. It only builds the cURL command and header JSON in your browser. No request is sent."},
+      {q:"Is my API token safe here?",a:"The tool runs locally in your browser and does not upload data. Still, avoid sharing real secrets in screenshots or public docs."},
+      {q:"Can I copy headers as JSON?",a:"Yes. Use 'Copy Headers JSON' to get a JSON object of your headers."},
+      {q:"Does it support JSON request bodies?",a:"Yes. Add a JSON body and the builder includes it in the cURL command for POST/PUT/PATCH/DELETE methods."},
+      {q:"Is it free?",a:"Yes, free with no sign-up."}
+    ]
+  },
   "app-store-screenshot-size-checker": {
     tagline: "Get the right App Store and Google Play screenshot sizes before you upload—no guesswork.",
     intro: "App store screenshots get rejected for the simplest reason: wrong dimensions. I built this App Store & Play Store Screenshot Size Checker so you can quickly confirm the exact pixel size, aspect ratio, and orientation before you export designs.\n\nPick a preset for iPhone, iPad, or Google Play, or enter your own width and height. The tool shows the ratio and megapixels instantly. Store requirements can change, so always double-check in App Store Connect or Google Play Console before publishing. Everything runs in your browser.",

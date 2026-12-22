@@ -567,6 +567,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Username Generator](https://toolsmaya.com/?tool=username-generator): Generate cool, aesthetic, professional, and gamer username ideas. Free username generator with keyword and style options, 100% client-side.
 - [Download Time & Data Transfer Calculator](https://toolsmaya.com/?tool=download-time-calculator): Calculate how long a download or upload will take from file size and internet speed. Supports KB/MB/GB/TB and Kbps/Mbps/Gbps/MBps.
 - [App Store & Play Store Screenshot Size Checker](https://toolsmaya.com/?tool=app-store-screenshot-size-checker): Check App Store and Google Play screenshot sizes, aspect ratios, and megapixels. Pick presets for iPhone, iPad, and Android or enter custom dimensions.
+- [HTTP Header & cURL Builder](https://toolsmaya.com/?tool=http-header-curl-builder): Build HTTP request headers and generate a ready-to-copy cURL command. Add method, URL, headers, and JSON body locally in your browser.
 
 ## Guides
 
@@ -574,6 +575,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [App Store & Play Store Screenshot Size Checker Guide](https://toolsmaya.com/blog/app-store-screenshot-size-checker): Guide: Check App Store and Google Play screenshot sizes, aspect ratios, and megapixels. Pick presets for iPhone, iPad, and Android or enter custom dimensions.
 - [Download Time & Data Transfer Calculator Guide | Tools Maya](https://toolsmaya.com/blog/download-time-calculator): Guide: Calculate how long a download or upload will take from file size and internet speed. Supports KB/MB/GB/TB and Kbps/Mbps/Gbps/MBps. Free, private.
 - [Email Signature Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/email-signature-generator): Guide: Create a professional email signature with your name, title, contact details, links, and brand color. Copy HTML for Gmail or Outlook instantly.
+- [HTTP Header & cURL Builder: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/http-header-curl-builder): Guide: Build HTTP request headers and generate a ready-to-copy cURL command. Add method, URL, headers, and JSON body locally in your browser.
 - [Meeting Cost Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/meeting-cost-calculator): Guide: Calculate the real cost of meetings by attendee count, hourly rates, duration, and frequency. See per-meeting and annual cost in any currency.
 - [RACI Matrix Generator & Responsibility Chart Guide | Tools](https://toolsmaya.com/blog/raci-matrix-generator): Guide: Build a RACI matrix (Responsible, Accountable, Consulted, Informed) for your project. Free responsibility chart maker with CSV export and print.
 - [URL Phishing & Link Safety Checker Guide | Tools Maya](https://toolsmaya.com/blog/url-phishing-link-safety-checker): Guide: Check a URL for common phishing red flags like punycode, @ tricks, IP hosts, and misleading domains. Client-side heuristic check, no data upload.

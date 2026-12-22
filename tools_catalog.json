@@ -11968,6 +11968,27 @@
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
       "needsFix": false
+    },
+    {
+      "id": 559,
+      "slug": "http-header-curl-builder",
+      "name": "HTTP Header & cURL Builder",
+      "category": "API & JSON Tools",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h16\"/><path d=\"M4 12h16\"/><path d=\"M4 17h10\"/></svg>",
+      "description": "Build HTTP request headers and generate a ready-to-copy cURL command. Add method, URL, headers, and JSON body locally in your browser.",
+      "features": [
+        "Build GET/POST/PUT/PATCH/DELETE requests with custom headers",
+        "Generate a ready-to-copy cURL command",
+        "Copy headers as JSON",
+        "Optional JSON body for API requests",
+        "100% client-side, no requests sent, no data upload"
+      ],
+      "searchVolume": 30000,
+      "status": "live",
+      "updatedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "rankDate": "2026-12-22",
+      "needsFix": false
     }
   ]
 }

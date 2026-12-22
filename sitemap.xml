@@ -7925,6 +7925,20 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/http-header-curl-builder</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-http-header-curl-builder.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/stories/http-header-curl-builder</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -7951,6 +7965,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-email-signature-generator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/http-header-curl-builder</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-http-header-curl-builder.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/meeting-cost-calculator</loc>
@@ -14676,6 +14697,11 @@
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/es/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/es/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -17514,6 +17540,11 @@
     <loc>https://toolsmaya.com/pt/tools/app-store-screenshot-size-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/about.html</loc>
@@ -20356,6 +20387,11 @@
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/hi/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/hi/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -23194,6 +23230,11 @@
     <loc>https://toolsmaya.com/fr/tools/app-store-screenshot-size-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/about.html</loc>
@@ -26036,6 +26077,11 @@
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/de/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/de/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -28874,6 +28920,11 @@
     <loc>https://toolsmaya.com/ar/tools/app-store-screenshot-size-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/about.html</loc>
@@ -31716,6 +31767,11 @@
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ja/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ja/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -34554,6 +34610,11 @@
     <loc>https://toolsmaya.com/zh/tools/app-store-screenshot-size-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/about.html</loc>
@@ -37396,6 +37457,11 @@
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/id/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/id/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -40234,6 +40300,11 @@
     <loc>https://toolsmaya.com/ko/tools/app-store-screenshot-size-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/about.html</loc>
@@ -43076,6 +43147,11 @@
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ru/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ru/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -45914,6 +45990,11 @@
     <loc>https://toolsmaya.com/tr/tools/app-store-screenshot-size-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/about.html</loc>
@@ -48756,6 +48837,11 @@
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/vi/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/vi/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -51594,6 +51680,11 @@
     <loc>https://toolsmaya.com/it/tools/app-store-screenshot-size-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/about.html</loc>
@@ -54436,6 +54527,11 @@
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/pl/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/pl/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -57274,6 +57370,11 @@
     <loc>https://toolsmaya.com/nl/tools/app-store-screenshot-size-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/about.html</loc>
@@ -60116,6 +60217,11 @@
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/sv/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/sv/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -62954,6 +63060,11 @@
     <loc>https://toolsmaya.com/da/tools/app-store-screenshot-size-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/about.html</loc>
@@ -65796,6 +65907,11 @@
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/no/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/no/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -68634,6 +68750,11 @@
     <loc>https://toolsmaya.com/fi/tools/app-store-screenshot-size-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/about.html</loc>
@@ -71476,6 +71597,11 @@
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/he/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/he/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -74314,6 +74440,11 @@
     <loc>https://toolsmaya.com/cs/tools/app-store-screenshot-size-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/about.html</loc>
@@ -77156,6 +77287,11 @@
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/el/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/el/about.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
@@ -79994,6 +80130,11 @@
     <loc>https://toolsmaya.com/th/tools/app-store-screenshot-size-checker.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://files.catbox.moe/gf31s1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/http-header-curl-builder.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/vxbbco.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/about.html</loc>
