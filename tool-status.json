@@ -1,17 +1,7 @@
 {
-  "generatedAt": "2026-12-22T05:48:16.204Z",
-  "count": 5,
+  "generatedAt": "2026-12-22T12:34:11.496Z",
+  "count": 4,
   "tools": {
-    "shipping-label-packing-slip-generator": {
-      "name": "Shipping Label & Packing Slip Generator",
-      "category": "Printing & Labels",
-      "status": "live",
-      "beta": true,
-      "reason": "1 open issue(s)",
-      "issues": [
-        "HIGH: Interaction error: Shipping Label & Packing Slip Generator"
-      ]
-    },
     "online-metronome-tempo-trainer": {
       "name": "Online Metronome & Tempo Trainer",
       "category": "General Utilities",
