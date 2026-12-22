@@ -7,6 +7,29 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "app-store-screenshot-size-checker": {
+    tagline: "Get the right App Store and Google Play screenshot sizes before you upload—no guesswork.",
+    intro: "App store screenshots get rejected for the simplest reason: wrong dimensions. I built this App Store & Play Store Screenshot Size Checker so you can quickly confirm the exact pixel size, aspect ratio, and orientation before you export designs.\n\nPick a preset for iPhone, iPad, or Google Play, or enter your own width and height. The tool shows the ratio and megapixels instantly. Store requirements can change, so always double-check in App Store Connect or Google Play Console before publishing. Everything runs in your browser.",
+    features: [
+      "Presets for common iPhone, iPad, and Google Play screenshot sizes.",
+      "Custom width/height with aspect ratio and megapixel calculation.",
+      "Portrait/landscape orientation helper.",
+      "Copy size details in one click.",
+      "100% client-side, no sign-up, no data upload."
+    ],
+    steps: [
+      "Select a store/device preset or enter custom width and height.",
+      "Choose portrait or landscape orientation.",
+      "Check dimensions, aspect ratio, and megapixels.",
+      "Copy the size and export your screenshots to match."
+    ],
+    faqs: [
+      {q:"Are these App Store screenshot sizes always up to date?",a:"The presets cover common sizes, but Apple and Google can change requirements. Always confirm in App Store Connect and Google Play Console before publishing."},
+      {q:"Does this tool resize images?",a:"No. It calculates and checks sizes/ratios. You can use your design tool to export at the exact dimensions."},
+      {q:"Can I enter custom screenshot dimensions?",a:"Yes. Enter any width and height to get the aspect ratio and megapixel count."},
+      {q:"Is it free?",a:"Yes, 100% free and client-side with no sign-up."}
+    ]
+  },
   "download-time-calculator": {
     tagline: "Find out how long a download or upload will take—based on your file size and real internet speed.",
     intro: "Ever started a big game download and wondered if it will finish before you leave? I built this Download Time & Data Transfer Calculator to give you a quick, honest estimate. Enter the file size, enter your speed, and you'll see the time in seconds, minutes, or hours.\n\nIt supports common size units (KB, MB, GB, TB) and speed units (Kbps, Mbps, Gbps, MB/s), plus quick presets like 10 Mbps, 100 Mbps, and 1 Gbps. The math is simple (8 bits = 1 byte), and real speeds can be lower because of Wi‑Fi and server limits—but this gives you a solid baseline. Everything runs in your browser.",

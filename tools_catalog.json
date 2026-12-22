@@ -11947,6 +11947,27 @@
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
       "needsFix": false
+    },
+    {
+      "id": 558,
+      "slug": "app-store-screenshot-size-checker",
+      "name": "App Store & Play Store Screenshot Size Checker",
+      "category": "App & Mobile Tools",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2\"/><path d=\"M9 18h6\"/></svg>",
+      "description": "Check App Store and Google Play screenshot sizes, aspect ratios, and megapixels. Pick presets for iPhone, iPad, and Android or enter custom dimensions.",
+      "features": [
+        "iPhone, iPad, and Google Play screenshot presets",
+        "Custom width/height with aspect ratio and megapixel calculation",
+        "Portrait/landscape orientation helper",
+        "Copy size in one click",
+        "100% client-side, no sign-up, no data upload"
+      ],
+      "searchVolume": 25000,
+      "status": "live",
+      "updatedAt": "2026-12-22",
+      "createdAt": "2026-12-22",
+      "rankDate": "2026-12-22",
+      "needsFix": false
     }
   ]
 }
