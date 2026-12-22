@@ -915,14 +915,46 @@ function loadToolViews(slug, el) {
 let sharedToolRatings = {};
 try { sharedToolRatings = JSON.parse(localStorage.getItem('tm_cached_ratings') || '{}'); } catch {}
 
+function ratingColor(val) {
+  const n = Number(val) || 0;
+  if (n >= 4.5) return '#f59e0b';
+  if (n >= 4.0) return '#eab308';
+  if (n >= 3.0) return '#f97316';
+  if (n >= 2.0) return '#fb7185';
+  return '#ef4444';
+}
+
 function applyCardRating(slug, node) {
   const info = sharedToolRatings[slug];
   if (!info || !info.count || info.count < 1) {
     node.textContent = '';
     return;
   }
-  const avg = (info.sum / info.count).toFixed(1);
-  node.textContent = `★ ${avg} (${info.count})`;
+  const avg = info.sum / info.count;
+  node.textContent = `★ ${avg.toFixed(1)} (${info.count})`;
+  node.style.color = ratingColor(avg);
+}
+
+function syncTopToolRating(slug) {
+  const titleEl = el('active-tool-title');
+  if (!titleEl) return;
+  let badge = document.getElementById('active-tool-rating-badge');
+  if (!badge) {
+    badge = document.createElement('span');
+    badge.id = 'active-tool-rating-badge';
+    badge.style.cssText = 'display:inline-flex;align-items:center;gap:4px;margin-left:10px;font-size:0.88rem;font-weight:700;vertical-align:middle;white-space:nowrap;';
+    titleEl.insertAdjacentElement('afterend', badge);
+  }
+  const info = sharedToolRatings[slug];
+  if (!info || !info.count || info.count < 1) {
+    badge.textContent = '';
+    badge.style.display = 'none';
+    return;
+  }
+  const avg = info.sum / info.count;
+  badge.style.display = 'inline-flex';
+  badge.style.color = ratingColor(avg);
+  badge.textContent = `★ ${avg.toFixed(1)} (${info.count})`;
 }
 
 async function loadSharedToolRatings() {
@@ -960,6 +992,7 @@ async function loadSharedToolRatings() {
     document.querySelectorAll('.tc-rating[data-slug]').forEach((node) => {
       applyCardRating(node.getAttribute('data-slug'), node);
     });
+    if (activeToolSlug) syncTopToolRating(activeToolSlug);
   } catch {}
 }
 
@@ -1061,9 +1094,13 @@ function attachToolReviews(tool, workspace) {
   const summary = document.createElement('div');
   summary.style.cssText = 'font-size:0.9rem;font-weight:600;color:#f59e0b;';
   const curStats = sharedToolRatings[tool.slug];
-  summary.textContent = (curStats && curStats.count > 0)
-    ? `★ ${(curStats.sum / curStats.count).toFixed(1)} / 5 (${curStats.count} ${curStats.count === 1 ? 'review' : 'reviews'})`
-    : 'Be the first to rate this tool';
+  if (curStats && curStats.count > 0) {
+    const avg = curStats.sum / curStats.count;
+    summary.textContent = `★ ${avg.toFixed(1)} / 5 (${curStats.count} ${curStats.count === 1 ? 'review' : 'reviews'})`;
+    summary.style.color = ratingColor(avg);
+  } else {
+    summary.textContent = 'Be the first to rate this tool';
+  }
 
   header.appendChild(title);
   header.appendChild(summary);
@@ -1089,10 +1126,11 @@ function attachToolReviews(tool, workspace) {
 
     const starButtons = [];
     const paintStars = (val) => {
+      const col = ratingColor(val);
       starButtons.forEach((b, idx) => {
         const active = idx < val;
         b.textContent = active ? '★' : '☆';
-        b.style.color = active ? '#f59e0b' : 'var(--text-muted,#94a3b8)';
+        b.style.color = active ? col : 'var(--text-muted,#94a3b8)';
         b.setAttribute('aria-checked', idx + 1 === selected ? 'true' : 'false');
       });
     };
@@ -1198,10 +1236,13 @@ function attachToolReviews(tool, workspace) {
         const next = { sum: prev.sum + selected, count: prev.count + 1 };
         sharedToolRatings[tool.slug] = next;
         try { localStorage.setItem('tm_cached_ratings', JSON.stringify(sharedToolRatings)); } catch {}
-        summary.textContent = `★ ${(next.sum / next.count).toFixed(1)} / 5 (${next.count} ${next.count === 1 ? 'review' : 'reviews'})`;
+        const nextAvg = next.sum / next.count;
+        summary.textContent = `★ ${nextAvg.toFixed(1)} / 5 (${next.count} ${next.count === 1 ? 'review' : 'reviews'})`;
+        summary.style.color = ratingColor(nextAvg);
         document.querySelectorAll(`.tc-rating[data-slug="${tool.slug}"]`).forEach((node) => {
           applyCardRating(tool.slug, node);
         });
+        syncTopToolRating(tool.slug);
 
         formWrap.textContent = '';
         const thanks = document.createElement('p');
@@ -1244,7 +1285,7 @@ function attachToolReviews(tool, workspace) {
     who.style.cssText = 'font-size:0.86rem;';
     const stars = document.createElement('span');
     stars.textContent = '★'.repeat(Math.max(1, Math.min(5, r.rating))) + '☆'.repeat(Math.max(0, 5 - r.rating));
-    stars.style.cssText = 'color:#f59e0b;font-size:0.85rem;letter-spacing:1px;';
+    stars.style.cssText = `color:${ratingColor(r.rating)};font-size:0.85rem;letter-spacing:1px;`;
     top.appendChild(who);
     top.appendChild(stars);
     item.appendChild(top);
@@ -1331,6 +1372,7 @@ async function openTool(tool, push = true) {
       : 'Tool runs locally in your browser';
   }
   el('active-tool-title').textContent = tool.name;
+  syncTopToolRating(tool.slug);
   el('active-tool-desc').textContent = tool.description;
   const guideLink = el('tool-guide-link');
   if (guideLink) {
