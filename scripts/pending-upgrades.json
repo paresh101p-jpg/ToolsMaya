@@ -241,10 +241,23 @@
         "Density and POI Comparison: Comparative metrics estimating the density of interiors, buildings, and points of interest relative to map size"
       ],
       "discoveredAt": "2026-12-22T14:58:13.046Z"
+    },
+    {
+      "slug": "gta-6-pc-requirements-checker",
+      "name": "GTA 6 PC Requirements Checker",
+      "category": "Gaming & Fun",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "FPS & Resolution Estimator: Predicts average frame rates (FPS) at 1080p, 1440p, and 4K based on user hardware",
+        "Bottleneck Calculator percentage: Numerical percentage breakdown of CPU vs GPU bottlenecking specifically for open-world games",
+        "Visual Presets Benchmark: Recommends specific in-game graphics settings (Low, Medium, High, Ultra) tailored to the detected rig"
+      ],
+      "discoveredAt": "2026-12-22T20:50:19.342Z"
     }
   ],
   "checkedToday": {
     "gta-6-release-countdown": "2026-12-22",
-    "gta-6-map-size-comparison": "2026-12-22"
+    "gta-6-map-size-comparison": "2026-12-22",
+    "gta-6-pc-requirements-checker": "2026-12-22"
   }
 }
