@@ -389,6 +389,16 @@
       statusEl.style.fontWeight = type === "ok" || type === "err" ? "700" : "";
     }
 
+    function syncKeyButtons(isConnected) {
+      if (isConnected) {
+        saveBtn.style.display = "none";
+        clearBtn.style.display = "";
+      } else {
+        saveBtn.style.display = "";
+        clearBtn.style.display = "none";
+      }
+    }
+
     function updateProviderUI() {
       const p = PROVIDERS[providerSel.value] || PROVIDERS.groq;
       getBtn.href = p.url;
@@ -401,7 +411,14 @@
       const shortName = (PROVIDERS[cfg.provider]?.name || cfg.provider || "AI").split(" ")[0];
       setStatusBadge("ok", `🟢 Connected (${PROVIDERS[cfg.provider]?.name || cfg.provider})`);
       syncHeaderAiBadge("connected", shortName);
+      syncKeyButtons(true);
+    } else {
+      syncKeyButtons(false);
     }
+
+    keyInput.addEventListener("input", () => {
+      syncKeyButtons(false);
+    });
 
     providerSel.addEventListener("change", () => {
       updateProviderUI();
@@ -430,12 +447,14 @@
         saveConfig({ provider: prov, apiKey: key, verified: true });
         setStatusBadge("ok", `🟢 Connected (${provName}) — All AI Tools Unlocked`);
         syncHeaderAiBadge("connected", shortName);
+        syncKeyButtons(true);
         stepsBox.classList.add("hidden");
       } catch (err) {
         saveConfig({ provider: prov, apiKey: key, verified: false });
         const msg = String(err?.message || "Invalid key or network error").slice(0, 80);
         setStatusBadge("err", `❌ Failed: ${msg}`);
         syncHeaderAiBadge("error");
+        syncKeyButtons(false);
       } finally {
         saveBtn.disabled = false;
         saveBtn.textContent = "Save & Test";
@@ -447,6 +466,7 @@
       keyInput.value = "";
       setStatusBadge("idle", "🗑️ Key Cleared");
       syncHeaderAiBadge("idle");
+      syncKeyButtons(false);
     });
   }
 
