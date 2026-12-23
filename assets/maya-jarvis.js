@@ -454,6 +454,32 @@
     renderMessages();
   }
 
+  async function verifyApiKey(provider, apiKey) {
+    if (window.ToolsMayaAI && typeof window.ToolsMayaAI.generate === 'function') {
+      await window.ToolsMayaAI.generate('Reply with OK', 'Reply with just OK.');
+      return true;
+    }
+    if (provider === 'gemini') {
+      var res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(apiKey));
+      if (!res.ok) throw new Error('Invalid Gemini key');
+      return true;
+    }
+    var ep = provider === 'groq'
+      ? 'https://api.groq.com/openai/v1/models'
+      : (provider === 'openrouter' ? 'https://openrouter.ai/api/v1/models' : 'https://api.openai.com/v1/models');
+    var r2 = await fetch(ep, { headers: { 'Authorization': 'Bearer ' + apiKey } });
+    if (!r2.ok) throw new Error('Invalid API key');
+    return true;
+  }
+
+  function syncDrawerStatus(type, txt) {
+    var el = document.getElementById('tm-maya-status');
+    if (!el) return;
+    el.textContent = txt;
+    el.style.color = type === 'ok' ? '#10b981' : (type === 'err' ? '#ef4444' : (type === 'busy' ? '#f59e0b' : ''));
+    el.style.fontWeight = (type === 'ok' || type === 'err') ? '700' : '';
+  }
+
   function detectPastedApiKey(text) {
     var t = String(text || '').trim();
     if (/^AIza[0-9A-Za-z_-]{25,}$/.test(t)) return { provider: 'gemini', apiKey: t };
@@ -471,16 +497,14 @@
     var pastedKey = detectPastedApiKey(clean);
     if (pastedKey) {
       addMessage('user', pastedKey.apiKey.slice(0, 8) + '••••••••••••' + pastedKey.apiKey.slice(-4));
-      setStatus('Testing API Key...');
+      syncDrawerStatus('busy', '⏳ Testing API Key...');
       saveCfg(pastedKey.provider, pastedKey.apiKey);
       var keyInp = document.getElementById('tm-maya-apikey');
       var provSel = document.getElementById('tm-maya-provider');
       if (keyInp) keyInp.value = pastedKey.apiKey;
       if (provSel && provSel.querySelector('option[value="' + pastedKey.provider + '"]')) provSel.value = pastedKey.provider;
       try {
-        if (window.ToolsMayaAI && typeof window.ToolsMayaAI.generate === 'function') {
-          await window.ToolsMayaAI.generate('Reply with OK', 'Reply with just OK.');
-        }
+        await verifyApiKey(pastedKey.provider, pastedKey.apiKey);
         openKeyPanel(false);
         var hdrBtn = document.getElementById('free-ai-tools-btn');
         if (hdrBtn) {
@@ -489,14 +513,16 @@
           hdrBtn.style.borderColor = 'rgba(16, 185, 129, 0.48)';
           hdrBtn.style.color = '#059669';
         }
-        var okMsg = '✅ API Key set aur connect ho gayi hai! Ab boliye main aapke liye kaunsa tool kholun ya kya kaam karoon?';
-        addMessage('maya', okMsg, ['Connected: ' + pastedKey.provider]);
-        setStatus('Connected');
+        var okMsg = '🟢 Connected! API Key sahi hai — ab boliye main aapke liye kya karoon?';
+        addMessage('maya', okMsg, ['🟢 Connected: ' + pastedKey.provider]);
+        syncDrawerStatus('ok', '🟢 Connected (' + pastedKey.provider + ')');
         speakText(okMsg);
       } catch (_) {
-        var failMsg = '❌ Ye API key connect nahi ho paayi. Please check karke dubara paste karein.';
+        localStorage.removeItem(CFG_KEY);
+        if (window.ToolsMayaAI && typeof window.ToolsMayaAI.clearConfig === 'function') window.ToolsMayaAI.clearConfig();
+        var failMsg = '❌ Ye API key galat ya invalid hai. Please sahi key check karke dubara paste karein.';
         addMessage('maya', failMsg);
-        setStatus('Key error');
+        syncDrawerStatus('err', '❌ Invalid API Key');
         speakText(failMsg);
       }
       return;
@@ -513,9 +539,9 @@
       setStatus(state.muted ? 'Muted' : 'Ready');
       speakText(reply);
     } catch (err) {
-      var msg = 'API key check kar lo — connect nahi ho paaya. Upar 🔑 se key update kar sakte ho.';
+      var msg = '❌ API key galat hai ya connect nahi ho paayi. Upar 🔑 se sahi key paste karein.';
       addMessage('maya', msg);
-      setStatus('Key error');
+      syncDrawerStatus('err', '❌ Invalid / Disconnected Key');
       speakText(msg);
     }
   }
@@ -824,7 +850,7 @@
           '<img src="/assets/og/logo-64.webp?v=20261223" alt="Maya" class="tm-maya-hdr-img" />' +
           '<div>' +
             '<div style="font-weight:800;font-size:0.95rem;display:flex;align-items:center;gap:6px;">Maya Jarvis <canvas id="tm-maya-hdr-canvas" class="tm-maya-hdr-canvas" width="90" height="22" aria-hidden="true"></canvas></div>' +
-            '<div id="tm-maya-status" style="font-size:0.74rem;opacity:0.78;">Ready — Boliye ya likhiye</div>' +
+            '<div id="tm-maya-status" style="font-size:0.74rem;opacity:0.9;">' + (cfg.apiKey ? ('🟢 Connected (' + cfg.provider + ')') : '⚪ API Key Not Set — Tap 🔑') + '</div>' +
           '</div>' +
         '</div>' +
         '<div class="tm-maya-hdr-btns">' +
@@ -879,13 +905,28 @@
       var box = document.getElementById('tm-maya-keybox');
       openKeyPanel(box.style.display === 'none');
     };
-    document.getElementById('tm-maya-savekey').onclick = function () {
+    document.getElementById('tm-maya-savekey').onclick = async function () {
       var p = document.getElementById('tm-maya-provider').value;
-      var k = document.getElementById('tm-maya-apikey').value;
+      var k = document.getElementById('tm-maya-apikey').value.trim();
+      if (!k) {
+        syncDrawerStatus('err', '❌ Please paste API key first');
+        return;
+      }
+      syncDrawerStatus('busy', '⏳ Testing API Key...');
       saveCfg(p, k);
-      openKeyPanel(false);
-      setStatus('API Key saved!');
+      try {
+        await verifyApiKey(p, k);
+        openKeyPanel(false);
+        syncDrawerStatus('ok', '🟢 Connected (' + p + ')');
+        addMessage('maya', '🟢 Connected! API Key sahi hai — ab boliye main aapke liye kya karoon?', ['🟢 Connected: ' + p]);
+      } catch (_) {
+        syncDrawerStatus('err', '❌ Invalid API Key — Check & retry');
+        addMessage('maya', '❌ Ye API key galat ya invalid hai. Please sahi key check karein.');
+      }
     };
+    if (cfg.apiKey) {
+      syncDrawerStatus('ok', '🟢 Connected (' + cfg.provider + ')');
+    }
     document.getElementById('tm-maya-form').onsubmit = function (e) {
       e.preventDefault();
       var inp = document.getElementById('tm-maya-input');

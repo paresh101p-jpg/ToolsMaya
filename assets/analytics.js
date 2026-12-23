@@ -106,7 +106,7 @@
     var s = document.createElement('script');
     s.id = 'tm-maya-script';
     s.defer = true;
-    s.src = '/assets/maya-jarvis.js?v=20261223f';
+    s.src = '/assets/maya-jarvis.js?v=20261223g';
     document.head.appendChild(s);
   }
   if (document.readyState === 'loading') {
