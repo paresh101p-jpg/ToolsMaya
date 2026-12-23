@@ -589,6 +589,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Gold & Silver Price Calculator](https://toolsmaya.com/?tool=gold-silver-price-calculator): Calculate gold and silver prices by weight, purity, making charges, tax, and discount. Supports global currencies and countries with an instant transparent breakdown — 100% client-side.
 - [Printable Calendar Maker & PDF Generator](https://toolsmaya.com/?tool=printable-calendar-maker): Create a printable monthly or yearly calendar with custom events, country locale, and colors. Download as PDF or PNG — 100% client-side, no signup.
 - [BYO API Key Language Translator](https://toolsmaya.com/?tool=byo-api-language-translator): Translate text using your own API key (Google Cloud Translation or LibreTranslate-compatible endpoint). Runs from your browser only — no ToolsMaya server, no key storage on our side.
+- [Zakat Calculator (Gold, Silver, Cash & Assets)](https://toolsmaya.com/?tool=zakat-calculator): Estimate Zakat (2.5%) on gold, silver, cash, investments, and assets after liabilities. Set Nisab and currency for your country — 100% client-side.
 
 ## Guides
 
@@ -600,6 +601,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Markdown to PDF Converter: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/markdown-to-pdf-converter): Convert Markdown to a clean PDF or HTML file in your browser. Live preview, A4/Letter sizes, custom margins, and one-click export — 100% private, no upload.
 - [Printable Calendar Maker & PDF Generator Guide | Tools Maya](https://toolsmaya.com/blog/printable-calendar-maker): Create a printable monthly or yearly calendar with custom events, country locale, and colors. Download as PDF or PNG — 100% client-side, no signup.
 - [Sign PDF Online — Draw & Place Signature Guide | Tools Maya](https://toolsmaya.com/blog/sign-pdf-online-free): Sign any PDF in your browser by drawing, typing, or uploading your signature. Place it on any page and download the signed PDF instantly — 100% private.
+- [Zakat Calculator Guide: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/zakat-calculator): Estimate Zakat (2.5%) on gold, silver, cash, investments, and assets after liabilities. Set Nisab and currency for your country — 100% client-side.
 - [ZIP File Creator — Compress Files to ZIP Guide | Tools Maya](https://toolsmaya.com/blog/zip-file-creator): Create a ZIP file from multiple files in your browser. Fast local compression with live progress and one-click download — 100% private, no upload.
 - [App Store & Play Store Screenshot Size Checker Guide](https://toolsmaya.com/blog/app-store-screenshot-size-checker): Check App Store and Google Play screenshot sizes, aspect ratios, and megapixels. Pick presets for iPhone, iPad, and Android or enter custom dimensions.
 - [Barcode Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/barcode-generator): Generate barcode images (Code128, EAN-13, UPC-A) from text or numbers. Download as PNG — 100% client-side, no upload, no storage. Useful for inventory.

@@ -12994,6 +12994,27 @@
       "createdAt": "2026-12-23",
       "rankDate": "2026-12-23",
       "needsFix": false
+    },
+    {
+      "id": 581,
+      "slug": "zakat-calculator",
+      "name": "Zakat Calculator (Gold, Silver, Cash & Assets)",
+      "category": "Religion & Spirituality",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 3v18'/><path d='M5 7c0-2 3-4 7-4s7 2 7 4-3 4-7 4-7 2-7 4 3 4 7 4 7-2 7-4'/></svg>",
+      "description": "Estimate Zakat (2.5%) on gold, silver, cash, investments, and assets after liabilities. Set Nisab and currency for your country — 100% client-side.",
+      "features": [
+        "Calculate Zakat at 2.5% on net zakatable wealth (assets minus liabilities).",
+        "Supports gold/silver Nisab basis (87.48g / 612.36g) or manual Nisab amount.",
+        "Global country and currency support (USD, INR, PKR, SAR, AED, IDR, MYR, and more).",
+        "Clear breakdown with total assets, liabilities, net wealth, Nisab, and Zakat due.",
+        "Download a PNG receipt with live 0–100% progress — 100% client-side, no upload."
+      ],
+      "searchVolume": 120000,
+      "status": "live",
+      "updatedAt": "2026-12-23",
+      "createdAt": "2026-12-23",
+      "rankDate": "2026-12-23",
+      "needsFix": false
     }
   ]
 }

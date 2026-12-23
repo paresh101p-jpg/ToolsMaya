@@ -65,6 +65,35 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  "zakat-calculator": {
+    tagline: "Work out your Zakat with a clear breakdown — assets, liabilities, Nisab, and 2.5%.",
+    intro: "Zakat is one of those duties where the intention is clear, but the numbers can get messy. You have cash in one place, gold somewhere else, maybe some investments, and then a few debts to subtract. I built this Zakat Calculator to help you sit down, add the numbers calmly, and see the 2.5% figure with a clear breakdown.\n\nYou can choose your country and currency, pick a Nisab basis (gold 87.48g or silver 612.36g) or enter a manual Nisab amount, and list your assets and liabilities. The calculator shows your net zakatable wealth and whether it is above Nisab. Everything runs in your browser, so your financial details stay private. This is a helpful estimate — for your final ruling, please speak with a qualified local scholar.",
+    features: [
+      "Calculate Zakat at 2.5% on net zakatable wealth (total assets minus liabilities).",
+      "Nisab options: gold (87.48g), silver (612.36g), or a manual Nisab amount.",
+      "Global country and currency support including USD, GBP, INR, PKR, SAR, AED, IDR, MYR, and more.",
+      "Covers cash, gold, silver, investments, business assets, receivables, and debts.",
+      "Download a PNG receipt with live 0–100% progress for your records.",
+      "100% client-side — no sign-up, no uploads, no tracking."
+    ],
+    steps: [
+      "Select your country/currency and choose a Nisab basis (gold, silver, or manual).",
+      "Enter current gold/silver price per gram if using metal-based Nisab.",
+      "Add your assets: cash, gold, silver, investments, business assets, receivables, and other assets.",
+      "Add liabilities: short-term debts, bills due now, and other immediate liabilities.",
+      "Review the net wealth and Zakat due, then download the PNG receipt if you want a record."
+    ],
+    faqs: [
+      {q:"Is this Zakat calculator free?",a:"Yes. It is free to use with no sign-up."},
+      {q:"Does this tool upload my financial information?",a:"No. The calculation runs in your browser. Your numbers stay on your device."},
+      {q:"What Nisab values does it use?",a:"You can choose gold Nisab (87.48 grams), silver Nisab (612.36 grams), or enter a manual Nisab amount. You can also set the gold/silver price per gram in your currency."},
+      {q:"What Zakat rate is used?",a:"The calculator uses 2.5% (1/40) of net zakatable wealth when your net wealth is at or above Nisab."},
+      {q:"Which assets and liabilities can I include?",a:"You can include cash, gold, silver, investments, business assets, money owed to you, and other assets. For liabilities, you can include short-term debts, due bills/taxes, and other immediate liabilities."},
+      {q:"Is this a fatwa or financial advice?",a:"No. It is an informational estimate to help with the math. Zakat rules can vary by situation and school of thought, so please confirm with a qualified local scholar."},
+      {q:"Which currencies are supported?",a:"You can choose from common global currencies like USD, GBP, EUR, INR, PKR, BDT, IDR, MYR, SAR, AED, QAR, TRY, and more."}
+    ]
+  },
+
   "byo-api-language-translator": {
     tagline: "Translate text with your own API key — private, simple, and fully in your browser.",
     intro: "Most online translators are easy to use, but you do not always know where your text goes. I built this BYO API Key Language Translator for people who want the convenience of quick translation without handing their content to a random website. You bring your own API key (Google Cloud Translation v2 or a LibreTranslate-compatible endpoint), and the request goes directly from your browser to that provider.\n\nThis is useful when you already have an API key, when you need a specific provider, or when you want more control over privacy. Add your key, pick the source and target languages, paste your text, and translate. ToolsMaya does not proxy your request and does not store your key on any server. If you choose, you can save the key locally on your own device for next time.",
