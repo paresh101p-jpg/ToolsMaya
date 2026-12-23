@@ -372,12 +372,40 @@
       'CURRENT_SCREEN: ' + JSON.stringify(screen) + '\n' +
       'MATCHING_TOOLS: ' + JSON.stringify(matches);
 
+    var parseMayaJson = function (rawText) {
+      var txt = String(rawText || '').trim();
+      var fence = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      if (fence && fence[1]) txt = fence[1].trim();
+      try {
+        return JSON.parse(txt);
+      } catch (_) {
+        var first = txt.indexOf('{');
+        var last = txt.lastIndexOf('}');
+        if (first !== -1 && last > first) {
+          try {
+            return JSON.parse(txt.slice(first, last + 1));
+          } catch (_) {}
+        }
+        return { reply: txt || 'Ho gaya!', actions: [] };
+      }
+    };
+
+    var recentText = state.history.slice(-6).map(function (m) {
+      return (m.role === 'user' ? 'User: ' : 'Maya: ') + m.text;
+    }).join('\n');
+    var fullPrompt = (recentText ? 'CONVERSATION:\n' + recentText + '\n\n' : '') + 'User: ' + userText;
+
+    if (window.ToolsMayaAI && typeof window.ToolsMayaAI.generate === 'function') {
+      var siteRaw = await window.ToolsMayaAI.generate(fullPrompt, sysPrompt);
+      return parseMayaJson(siteRaw);
+    }
+
     var recent = state.history.slice(-6).map(function (m) {
       return { role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.text }] };
     });
 
     if (cfg.provider === 'gemini') {
-      var models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+      var models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest', 'gemini-2.0-flash'];
       var contents = recent.concat([{ role: 'user', parts: [{ text: userText }] }]);
       for (var i = 0; i < models.length; i++) {
         try {
@@ -394,7 +422,7 @@
           var data = await res.json();
           var raw = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
           if (raw) {
-            return JSON.parse(raw);
+            return parseMayaJson(raw);
           }
         } catch (_) {}
       }
@@ -411,11 +439,11 @@
       var r2 = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.apiKey },
-        body: JSON.stringify({ model: model, messages: msgs, response_format: { type: 'json_object' } })
+        body: JSON.stringify({ model: model, messages: msgs })
       });
       if (!r2.ok) throw new Error('API error ' + r2.status);
       var d2 = await r2.json();
-      return JSON.parse(d2.choices[0].message.content);
+      return parseMayaJson(d2.choices[0].message.content);
     }
   }
 
