@@ -36,6 +36,35 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  "fantasy-football-points-calculator": {
+    tagline: "Calculate fantasy football points by position with editable scoring for goals, assists, clean sheets, and more.",
+    intro: "Fantasy football points can get confusing the moment a match gets messy. A defender scores, your goalkeeper makes five saves, and then a late yellow card wipes out part of the gain. I built this Fantasy Football Points Calculator so you can enter the match stats and see the points breakdown right away.\n\nChoose a position (GK, DEF, MID, or FWD), enter minutes, goals, assists, clean sheet, cards, saves, and bonus points, and the tool does the math. The default scoring follows common fantasy football rules, but every value is editable. That makes it useful for Premier League-style leagues, private contests, or your own custom scoring. Everything runs in your browser — no account, no uploads.",
+    features: [
+      "Position-based scoring for Goalkeeper, Defender, Midfielder, and Forward.",
+      "Covers minutes, goals, assists, clean sheets, saves, cards, own goals, and bonus points.",
+      "Editable point values so you can match your league's exact rules.",
+      "Instant points breakdown with attack, defence, and cards/bonus totals.",
+      "Copy a summary or download a TXT report with 0–100% progress.",
+      "100% client-side, free, no sign-up, and no ads."
+    ],
+    steps: [
+      "Select the player position (GK, DEF, MID, or FWD).",
+      "Review the default point values and adjust any rule your league scores differently.",
+      "Enter match performance: minutes, goals, assists, clean sheet, goals conceded, and saves.",
+      "Add penalties, cards, own goals, and bonus points if they apply.",
+      "Click “Calculate Points” to see the total and breakdown, then copy or download the report."
+    ],
+    faqs: [
+      {q:"Is this fantasy football points calculator free?",a:"Yes. It is free to use with no sign-up and no limits."},
+      {q:"Does this tool send my player stats anywhere?",a:"No. The calculation runs in your browser. Your match stats stay on your device."},
+      {q:"Which positions are supported?",a:"You can calculate points for Goalkeeper (GK), Defender (DEF), Midfielder (MID), and Forward (FWD). Each position loads sensible default scoring values."},
+      {q:"Can I use this for FPL-style scoring?",a:"Yes. The defaults are close to common Premier League fantasy scoring, and you can edit any value to match your exact league rules. This tool is independent and not affiliated with FPL or any official platform."},
+      {q:"How are clean sheets and goals conceded handled?",a:"Clean sheet points apply based on position. Goals conceded penalties apply for GK/DEF using the “per 2 goals conceded” value, which you can adjust."},
+      {q:"Can I include bonus points and penalty saves?",a:"Yes. You can add bonus points manually, plus penalty saves, penalties missed, yellow/red cards, and own goals."},
+      {q:"Can I download the points breakdown?",a:"Yes. You can copy the summary or download a TXT report with a live 0–100% progress indicator."}
+    ]
+  },
+
   "bulk-qr-code-generator": {
     tagline: "Generate QR codes in bulk from a CSV or list — download them all as a ZIP.",
     intro: "Making QR codes one by one is fine for a single link. It gets old fast when you have 50 product URLs, event tickets, or payment links. I built this Bulk QR Code Generator so you can paste a list (or upload a CSV), generate QR codes in one go, and download the whole batch as a ZIP.\n\nYou can map which CSV column becomes the QR value and which one becomes the file name. Pick the size, margin, and colors, then export. Everything runs in your browser — your links and data never leave your device.",

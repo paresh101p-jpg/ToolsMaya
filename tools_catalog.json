@@ -13098,6 +13098,26 @@
       "createdAt": "2026-12-23",
       "rankDate": "2026-12-23",
       "needsFix": false
+    },
+    {
+      "id": 586,
+      "slug": "fantasy-football-points-calculator",
+      "name": "Fantasy Football Points Calculator (Goals, Assists, Clean Sheets)",
+      "category": "Football & Soccer",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 7l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9L8.4 18l.7-4-2.9-2.8 4-.6z'/></svg>",
+      "description": "Calculate fantasy football points from match performance for GK, DEF, MID, and FWD. Editable scoring for goals, assists, clean sheets, cards, and saves.",
+      "features": [
+        "GK/DEF/MID/FWD positions",
+        "Goals, assists, clean sheets, saves",
+        "Editable scoring rules",
+        "Instant breakdown + export"
+      ],
+      "searchVolume": 55000,
+      "status": "live",
+      "updatedAt": "2026-12-23",
+      "createdAt": "2026-12-23",
+      "rankDate": "2026-12-23",
+      "needsFix": false
     }
   ]
 }
