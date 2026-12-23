@@ -12909,6 +12909,27 @@
       "createdAt": "2026-12-23",
       "rankDate": "2026-12-23",
       "needsFix": false
+    },
+    {
+      "id": 577,
+      "slug": "bulk-qr-code-generator",
+      "name": "Bulk QR Code Generator — From CSV or List",
+      "category": "QR & Barcode Tools",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='3' width='7' height='7'/><rect x='14' y='3' width='7' height='7'/><rect x='3' y='14' width='7' height='7'/><path d='M14 14h3v3h-3zM17 17h4v4h-4zM14 17h1M21 14v1'/></svg>",
+      "description": "Generate QR codes in bulk from a CSV or list. Preview, download individual PNGs, or export all as a ZIP — 100% client-side, no upload.",
+      "features": [
+        "Paste a list or upload CSV/TXT to generate many QR codes at once.",
+        "Map CSV columns for QR value and file name.",
+        "Custom QR size, margin, and colors.",
+        "Download individual PNGs or all QR codes as a ZIP.",
+        "Live 0–100% progress — 100% client-side, no upload."
+      ],
+      "searchVolume": 33000,
+      "status": "live",
+      "updatedAt": "2026-12-23",
+      "createdAt": "2026-12-23",
+      "rankDate": "2026-12-23",
+      "needsFix": false
     }
   ]
 }

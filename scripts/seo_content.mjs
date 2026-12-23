@@ -7,6 +7,35 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "bulk-qr-code-generator": {
+    tagline: "Generate QR codes in bulk from a CSV or list — download them all as a ZIP.",
+    intro: "Making QR codes one by one is fine for a single link. It gets old fast when you have 50 product URLs, event tickets, or payment links. I built this Bulk QR Code Generator so you can paste a list (or upload a CSV), generate QR codes in one go, and download the whole batch as a ZIP.\n\nYou can map which CSV column becomes the QR value and which one becomes the file name. Pick the size, margin, and colors, then export. Everything runs in your browser — your links and data never leave your device.",
+    features: [
+      "Generate many QR codes at once from a pasted list or CSV/TXT upload.",
+      "Use CSV columns for QR value and file name (handy for labeled batches).",
+      "Customize QR size, margin, foreground color, and background color.",
+      "Preview generated QR codes and download individual PNGs.",
+      "Download all QR codes as a ZIP with live 0–100% progress.",
+      "100% client-side — no uploads, no sign-up, no tracking."
+    ],
+    steps: [
+      "Paste your values (one per line) or upload a CSV/TXT file.",
+      "If using CSV, set the value/URL column and optional name column.",
+      "Choose QR size, margin, and colors.",
+      "Click “Generate QR Codes” and check the preview.",
+      "Download individual PNGs or click “Download ZIP (PNG)” for the full batch."
+    ],
+    faqs: [
+      {q:"Is this bulk QR code generator free?",a:"Yes. You can generate QR codes in bulk for free with no sign-up."},
+      {q:"Do you upload my links or CSV data?",a:"No. QR codes are generated in your browser. Your data stays on your device."},
+      {q:"What input formats work?",a:"You can paste one value per line, or upload a CSV/TXT file. For CSV, you can map the value and name columns."},
+      {q:"Can I download all QR codes at once?",a:"Yes. Use “Download ZIP (PNG)” to get all generated QR codes in one ZIP file."},
+      {q:"Can I change QR colors and size?",a:"Yes. You can set the size, margin, QR color, and background color before generating."},
+      {q:"Is there a limit?",a:"The tool generates up to 500 QR codes in one browser run for stability. For bigger batches, split your list into parts."},
+      {q:"Does it work on mobile?",a:"Yes. It works on mobile browsers. For large batches, desktop is smoother."}
+    ]
+  },
+
   "zip-file-creator": {
     tagline: "Make a ZIP file from multiple files in your browser — fast, private, no upload.",
     intro: "Sometimes you just need to bundle a few files and send them as one ZIP. No cloud upload, no account, no waiting for a server. I built this ZIP File Creator so you can pick your files, pack them into a ZIP, and download it right away.\n\nYou can add as many files as you need, choose the compression level, and watch the progress as the archive is built. Everything happens on your device. Your files never leave your browser, which makes it a handy option for documents, photos, or anything you would rather not upload to a random site.",

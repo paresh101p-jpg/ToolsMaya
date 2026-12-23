@@ -8177,11 +8177,32 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bulk-qr-code-generator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/stories/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trending-ai-image-prompts-guide.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bulk-qr-code-generator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/csv-merger-combiner</loc>
@@ -15144,6 +15165,11 @@
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/es/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/es/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -18072,6 +18098,11 @@
     <loc>https://toolsmaya.com/pt/tools/zip-file-creator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/about</loc>
@@ -21004,6 +21035,11 @@
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/hi/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/hi/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -23932,6 +23968,11 @@
     <loc>https://toolsmaya.com/fr/tools/zip-file-creator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/about</loc>
@@ -26864,6 +26905,11 @@
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/de/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/de/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -29792,6 +29838,11 @@
     <loc>https://toolsmaya.com/ar/tools/zip-file-creator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/about</loc>
@@ -32724,6 +32775,11 @@
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ja/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ja/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -35652,6 +35708,11 @@
     <loc>https://toolsmaya.com/zh/tools/zip-file-creator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/about</loc>
@@ -38584,6 +38645,11 @@
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/id/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/id/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -41512,6 +41578,11 @@
     <loc>https://toolsmaya.com/ko/tools/zip-file-creator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/about</loc>
@@ -44444,6 +44515,11 @@
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ru/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ru/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -47372,6 +47448,11 @@
     <loc>https://toolsmaya.com/tr/tools/zip-file-creator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/about</loc>
@@ -50304,6 +50385,11 @@
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/vi/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/vi/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -53232,6 +53318,11 @@
     <loc>https://toolsmaya.com/it/tools/zip-file-creator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/about</loc>
@@ -56164,6 +56255,11 @@
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/pl/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/pl/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -59092,6 +59188,11 @@
     <loc>https://toolsmaya.com/nl/tools/zip-file-creator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/about</loc>
@@ -62024,6 +62125,11 @@
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/sv/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/sv/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -64952,6 +65058,11 @@
     <loc>https://toolsmaya.com/da/tools/zip-file-creator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/about</loc>
@@ -67884,6 +67995,11 @@
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/no/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/no/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -70812,6 +70928,11 @@
     <loc>https://toolsmaya.com/fi/tools/zip-file-creator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/about</loc>
@@ -73744,6 +73865,11 @@
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/he/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/he/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -76672,6 +76798,11 @@
     <loc>https://toolsmaya.com/cs/tools/zip-file-creator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/about</loc>
@@ -79604,6 +79735,11 @@
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/el/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/el/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -82532,6 +82668,11 @@
     <loc>https://toolsmaya.com/th/tools/zip-file-creator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/bulk-qr-code-generator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/rum2gn.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/about</loc>
