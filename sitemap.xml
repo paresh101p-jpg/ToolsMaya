@@ -10263,13 +10263,6 @@
     <image:image><image:loc>https://files.catbox.moe/w7h3h4.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://toolsmaya.com/blog/percentage-calculator-multi</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://files.catbox.moe/fxg8x2.webp</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://toolsmaya.com/blog/nda-generator</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -10324,6 +10317,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://files.catbox.moe/t39n9w.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/percentage-calculator-multi</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://files.catbox.moe/fxg8x2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/personal-loan-calculator</loc>
@@ -11789,6 +11789,13 @@
     <image:image><image:loc>https://files.catbox.moe/p5w6qw.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/meta-tags</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://files.catbox.moe/t71jun.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/net-worth-calculator</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -11815,13 +11822,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://files.catbox.moe/01fg46.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/meta-tags</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://files.catbox.moe/t71jun.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/unixtimestamp</loc>

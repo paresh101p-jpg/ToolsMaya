@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T04:42:10.713Z",
-  "count": 5,
+  "generatedAt": "2026-12-23T06:26:06.035Z",
+  "count": 4,
   "tools": {
     "online-metronome-tempo-trainer": {
       "name": "Online Metronome & Tempo Trainer",
@@ -40,17 +40,6 @@
       "reason": "1 open issue(s)",
       "issues": [
         "MEDIUM: document.write() used in tools/meeting-cost-calculator.js"
-      ]
-    },
-    "barcode-generator": {
-      "name": "Barcode Generator",
-      "category": "Image & Media",
-      "status": "live",
-      "beta": true,
-      "reason": "2 open issue(s)",
-      "issues": [
-        "CRITICAL: Syntax error in tools/barcode-generator.js",
-        "CRITICAL: Tool module fails to load: Barcode Generator"
       ]
     }
   }

@@ -5343,24 +5343,6 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/percentage-calculator-multi",
-      "url": "https://toolsmaya.com/blog/percentage-calculator-multi",
-      "title": "Multi-Mode Percentage Calculator — Increase, Decrease & Diff Free",
-      "summary": "Work out percentages fast: X% of Y, X is what % of Y, percentage increase / decrease, and add / subtract a percent. Free, private and instant.",
-      "image": "https://toolsmaya.com/assets/og/tool-percentage-calculator-multi.png",
-      "date_published": "2026-12-15T09:00:00Z",
-      "date_modified": "2026-12-15T09:00:00Z",
-      "tags": [
-        "Math & Numbers"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
       "id": "https://toolsmaya.com/blog/nda-generator",
       "url": "https://toolsmaya.com/blog/nda-generator",
       "title": "NDA Generator Guide: Free Tool, Examples, Tips & FAQ",
@@ -5496,6 +5478,24 @@
       "date_modified": "2026-12-15T09:00:00Z",
       "tags": [
         "Packaging & Shipping"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/percentage-calculator-multi",
+      "url": "https://toolsmaya.com/blog/percentage-calculator-multi",
+      "title": "Percentage Calculator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Work out percentages fast: X% of Y, X is what % of Y, percentage increase / decrease, and add / subtract a percent. Free, private and instant.",
+      "image": "https://toolsmaya.com/assets/og/tool-percentage-calculator-multi.png",
+      "date_published": "2026-12-15T09:00:00Z",
+      "date_modified": "2026-12-15T09:00:00Z",
+      "tags": [
+        "Math & Numbers"
       ],
       "authors": [
         {
@@ -9267,6 +9267,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/meta-tags",
+      "url": "https://toolsmaya.com/blog/meta-tags",
+      "title": "Meta Tag Generator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Generate a complete HTML head block — title, description, canonical, Open Graph, Twitter Card, robots and optional JSON-LD — 100% local. Free, private.",
+      "image": "https://toolsmaya.com/assets/og/tool-meta-tags.png",
+      "date_published": "2026-12-07T09:00:00Z",
+      "date_modified": "2026-12-07T09:00:00Z",
+      "tags": [
+        "Developer & Security"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/net-worth-calculator",
       "url": "https://toolsmaya.com/blog/net-worth-calculator",
       "title": "Net Worth Calculator: Free Tool, Examples, Tips & FAQ",
@@ -9330,24 +9348,6 @@
       "date_modified": "2026-12-07T09:00:00Z",
       "tags": [
         "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/meta-tags",
-      "url": "https://toolsmaya.com/blog/meta-tags",
-      "title": "SEO Meta Tags & Open Graph Generator — Preview & Copy Free",
-      "summary": "Generate a complete HTML head block — title, description, canonical, Open Graph, Twitter Card, robots and optional JSON-LD — 100% local. Free, private.",
-      "image": "https://toolsmaya.com/assets/og/tool-meta-tags.png",
-      "date_published": "2026-12-07T09:00:00Z",
-      "date_modified": "2026-12-07T09:00:00Z",
-      "tags": [
-        "Developer & Security"
       ],
       "authors": [
         {
