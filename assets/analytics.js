@@ -94,11 +94,25 @@
       lbl.textContent = 'Copied!';
       setTimeout(function () { lbl.textContent = 'Share'; }, 1800);
     });
-    document.body.appendChild(btn);
+    var dock = document.getElementById('tm-float-dock');
+    if (dock) {
+      dock.appendChild(btn);
+    } else {
+      document.body.appendChild(btn);
+    }
+  }
+  function loadMayaJarvis() {
+    if (document.getElementById('tm-maya-script') || window.__tmMayaJarvisLoaded) return;
+    var s = document.createElement('script');
+    s.id = 'tm-maya-script';
+    s.defer = true;
+    s.src = '/assets/maya-jarvis.js?v=20261223';
+    document.head.appendChild(s);
   }
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mountFloatingShare);
+    document.addEventListener('DOMContentLoaded', function () { mountFloatingShare(); loadMayaJarvis(); });
   } else {
     mountFloatingShare();
+    loadMayaJarvis();
   }
 })();

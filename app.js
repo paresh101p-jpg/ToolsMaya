@@ -289,6 +289,14 @@ async function init() {
   const savedTheme = localStorage.getItem(THEME_KEY);
   if (savedTheme) applyTheme(savedTheme);
   bootComplete = true;
+  window.tmOpenToolBySlug = (slug) => {
+    const match = catalog.tools.find((t) => t.slug === slug);
+    if (match) {
+      openTool(match, true);
+      return true;
+    }
+    return false;
+  };
   loadSharedToolStats();
   loadSharedToolRatings();
 }
