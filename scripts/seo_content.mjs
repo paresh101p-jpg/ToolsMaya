@@ -96,6 +96,38 @@ export const TOOL_CONTENT = {
 
 
 
+
+  "breaking-news-banner-ticker-maker": {
+    tagline: "Design a broadcast-style breaking news banner and animated ticker, then export PNG, SVG, or embed code.",
+    intro: [
+      "Need a breaking news graphic for a livestream, school broadcast, podcast clip, or community update? This tool builds a clean lower-third banner with a scrolling ticker right in your browser. No design account, no watermark, and no file upload.",
+      "Type your badge label, headline, source desk, and ticker text, then pick an accent color and speed. The preview updates live so you can see exactly what your viewers will get. When it looks right, export a 1200×400 PNG, a scalable SVG, or copy a self-contained HTML embed snippet."
+    ],
+    features: [
+      "Live preview of a broadcast-style breaking news banner with animated scrolling ticker.",
+      "Edit badge label, main headline, news desk/source, and ticker headlines.",
+      "Five accent colors and four background themes, including a clean white option.",
+      "Ticker speed control (5–60 seconds per loop) and animation toggle.",
+      "Export PNG (1200×400), vector SVG, or a self-contained HTML embed snippet with 0–100% progress.",
+      "100% client-side and private — nothing is uploaded or stored."
+    ],
+    steps: [
+      "Enter your badge label, headline, source desk, and ticker text.",
+      "Choose an accent color and background theme, then set the ticker speed.",
+      "Watch the live preview and toggle animation on or off.",
+      "Download a PNG or SVG, or click 'Copy Embed Code' for a website overlay.",
+      "Use the Reset button to start a fresh banner."
+    ],
+    faqs: [
+      { q: "Is this breaking news banner maker free?", a: "Yes. Every feature is free, with no sign-up, no watermark, and no paid tier." },
+      { q: "Does the tool upload my headline or graphics?", a: "No. All rendering happens in your browser. Your text never goes to a ToolsMaya server." },
+      { q: "What sizes can I export?", a: "PNG exports at 1200×400 pixels (3:1 broadcast-style banner). The SVG is vector and scales cleanly to any size." },
+      { q: "Can I use this on a livestream?", a: "Yes. Export the PNG or SVG for your streaming software, or copy the self-contained HTML embed snippet for a web overlay." },
+      { q: "Does the ticker animation work in the exported files?", a: "The live preview and the HTML embed snippet include the animated ticker. PNG and SVG are still graphics (the ticker text is rendered once)." },
+      { q: "Can I change the color to match my channel branding?", a: "Yes. Pick from five accent colors and four backgrounds, including a clean white theme." },
+      { q: "Does it work on mobile?", a: "Yes. The editor and live preview adapt to phone and tablet screens." }
+    ]
+  },
   "easter-date-calculator": {
     tagline: "Find Easter Sunday and Holy Week dates for any year, plus a live countdown you can share.",
     intro: [

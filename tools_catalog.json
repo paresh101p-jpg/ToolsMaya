@@ -13057,6 +13057,27 @@
       "createdAt": "2026-12-23",
       "rankDate": "2026-12-23",
       "needsFix": false
+    },
+    {
+      "id": 584,
+      "slug": "breaking-news-banner-ticker-maker",
+      "name": "Breaking News Banner & Live Ticker Maker",
+      "category": "News & Media Tools",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='2' y='4' width='20' height='16' rx='2'/><path d='M2 15h20'/><path d='M6 8h5'/><path d='M6 11h8'/></svg>",
+      "description": "Create broadcast-style breaking news banners and animated scrolling tickers in your browser. Export PNG, SVG, or self-contained embed code — 100% private, client-side.",
+      "features": [
+        "Live animated breaking news lower-third and scrolling ticker preview.",
+        "Customize badge label, headline, source desk, ticker text, accent color, and background.",
+        "Adjustable ticker speed (5–60 seconds per loop) with play/pause animation toggle.",
+        "Export 1200×400 PNG, clean SVG, or copy a self-contained HTML embed snippet.",
+        "Live 0–100% progress on exports — 100% client-side, no signup, no upload."
+      ],
+      "searchVolume": 35000,
+      "status": "live",
+      "updatedAt": "2026-12-23",
+      "createdAt": "2026-12-23",
+      "rankDate": "2026-12-23",
+      "needsFix": false
     }
   ]
 }
