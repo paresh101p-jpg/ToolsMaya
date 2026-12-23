@@ -12952,6 +12952,27 @@
       "createdAt": "2026-12-23",
       "rankDate": "2026-12-23",
       "needsFix": false
+    },
+    {
+      "id": 579,
+      "slug": "printable-calendar-maker",
+      "name": "Printable Calendar Maker & PDF Generator",
+      "category": "Date & Calendar Tools",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='4' width='18' height='18' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/><path d='M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01'/></svg>",
+      "description": "Create a printable monthly or yearly calendar with custom events, country locale, and colors. Download as PDF or PNG — 100% client-side, no signup.",
+      "features": [
+        "Make monthly or full-year (12-month) printable calendars in seconds.",
+        "Choose country/locale for month and weekday names, plus Sunday/Monday week start.",
+        "Add custom holidays/events, title, accent color, paper size, and orientation.",
+        "Download as PDF or PNG with live 0–100% progress.",
+        "100% client-side — your calendar stays on your device, no upload."
+      ],
+      "searchVolume": 200000,
+      "status": "live",
+      "updatedAt": "2026-12-23",
+      "createdAt": "2026-12-23",
+      "rankDate": "2026-12-23",
+      "needsFix": false
     }
   ]
 }

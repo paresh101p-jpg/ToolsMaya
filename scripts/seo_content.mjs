@@ -65,6 +65,35 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  "printable-calendar-maker": {
+    tagline: "Make a clean printable calendar for any month or year — then download it as PDF or PNG.",
+    intro: "A good calendar should be boring in the best way: clear dates, enough space to write, and no clutter. I built this Printable Calendar Maker for the moments when you need one fast — a monthly planner for your desk, a yearly calendar for a wall, or a simple schedule with your own holidays marked in.\n\nPick the month or a full year, choose your country/locale so the month and weekday names feel familiar, and add your own events like exams, birthdays, or office holidays. You can change the accent color, set the paper size, and download a ready-to-print PDF or PNG. Everything happens in your browser, so your plans stay private.",
+    features: [
+      "Create a monthly calendar or a full 12-month yearly calendar.",
+      "Country/locale support for month and weekday names, with Sunday/Monday/Saturday week start.",
+      "Add custom events and holidays (one per line) that show up on the calendar.",
+      "Customize title, accent color, paper size (A4/Letter), and portrait/landscape layout.",
+      "Download as PDF or PNG with live 0–100% progress.",
+      "100% client-side — no sign-up, no uploads, no tracking."
+    ],
+    steps: [
+      "Choose Monthly or Yearly mode, then set the month and year.",
+      "Pick your country/locale and week start day.",
+      "Add a title, choose an accent color, and type any custom events/holidays.",
+      "Click “Update Preview” to check the calendar layout.",
+      "Download as PDF for printing, or PNG for sharing."
+    ],
+    faqs: [
+      {q:"Is this printable calendar maker free?",a:"Yes. You can create and download calendars for free with no sign-up."},
+      {q:"Can I download the calendar as a PDF?",a:"Yes. You can download a PDF for printing, or a PNG image if you prefer."},
+      {q:"Can I make a yearly calendar?",a:"Yes. Switch to Yearly mode to generate a 12-month calendar for the selected year."},
+      {q:"Can I add my own holidays or events?",a:"Yes. Add one event per line in the format YYYY-MM-DD: Event name. They will appear on the calendar."},
+      {q:"Does it support my country and language?",a:"You can choose from many country/locale options so month and weekday names match your region. You can also set the week start day."},
+      {q:"Is my calendar data uploaded anywhere?",a:"No. The calendar is generated in your browser. Your events and settings stay on your device."},
+      {q:"Which paper sizes are supported?",a:"You can download in A4 or Letter size, in portrait or landscape orientation."}
+    ]
+  },
+
   "zip-file-creator": {
     tagline: "Make a ZIP file from multiple files in your browser — fast, private, no upload.",
     intro: "Sometimes you just need to bundle a few files and send them as one ZIP. No cloud upload, no account, no waiting for a server. I built this ZIP File Creator so you can pick your files, pack them into a ZIP, and download it right away.\n\nYou can add as many files as you need, choose the compression level, and watch the progress as the archive is built. Everything happens on your device. Your files never leave your browser, which makes it a handy option for documents, photos, or anything you would rather not upload to a random site.",

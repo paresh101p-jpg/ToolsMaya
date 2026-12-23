@@ -8205,6 +8205,20 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/stories/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -8238,6 +8252,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-markdown-to-pdf-converter.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/sign-pdf-online-free</loc>
@@ -15193,7 +15214,12 @@
   <url>
     <loc>https://toolsmaya.com/es/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/es/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/es/about</loc>
@@ -18133,7 +18159,12 @@
   <url>
     <loc>https://toolsmaya.com/pt/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/about</loc>
@@ -21073,7 +21104,12 @@
   <url>
     <loc>https://toolsmaya.com/hi/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/hi/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/hi/about</loc>
@@ -24013,7 +24049,12 @@
   <url>
     <loc>https://toolsmaya.com/fr/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/about</loc>
@@ -26953,7 +26994,12 @@
   <url>
     <loc>https://toolsmaya.com/de/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/de/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/de/about</loc>
@@ -29893,7 +29939,12 @@
   <url>
     <loc>https://toolsmaya.com/ar/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/about</loc>
@@ -32833,7 +32884,12 @@
   <url>
     <loc>https://toolsmaya.com/ja/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ja/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ja/about</loc>
@@ -35773,7 +35829,12 @@
   <url>
     <loc>https://toolsmaya.com/zh/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/about</loc>
@@ -38713,7 +38774,12 @@
   <url>
     <loc>https://toolsmaya.com/id/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/id/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/id/about</loc>
@@ -41653,7 +41719,12 @@
   <url>
     <loc>https://toolsmaya.com/ko/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/about</loc>
@@ -44593,7 +44664,12 @@
   <url>
     <loc>https://toolsmaya.com/ru/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ru/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ru/about</loc>
@@ -47533,7 +47609,12 @@
   <url>
     <loc>https://toolsmaya.com/tr/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/about</loc>
@@ -50473,7 +50554,12 @@
   <url>
     <loc>https://toolsmaya.com/vi/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/vi/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/vi/about</loc>
@@ -53413,7 +53499,12 @@
   <url>
     <loc>https://toolsmaya.com/it/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/about</loc>
@@ -56353,7 +56444,12 @@
   <url>
     <loc>https://toolsmaya.com/pl/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pl/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pl/about</loc>
@@ -59293,7 +59389,12 @@
   <url>
     <loc>https://toolsmaya.com/nl/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/about</loc>
@@ -62233,7 +62334,12 @@
   <url>
     <loc>https://toolsmaya.com/sv/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/sv/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/sv/about</loc>
@@ -65173,7 +65279,12 @@
   <url>
     <loc>https://toolsmaya.com/da/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/about</loc>
@@ -68113,7 +68224,12 @@
   <url>
     <loc>https://toolsmaya.com/no/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/no/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/no/about</loc>
@@ -71053,7 +71169,12 @@
   <url>
     <loc>https://toolsmaya.com/fi/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/about</loc>
@@ -73993,7 +74114,12 @@
   <url>
     <loc>https://toolsmaya.com/he/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/he/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/he/about</loc>
@@ -76933,7 +77059,12 @@
   <url>
     <loc>https://toolsmaya.com/cs/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/about</loc>
@@ -79873,7 +80004,12 @@
   <url>
     <loc>https://toolsmaya.com/el/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/el/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/el/about</loc>
@@ -82813,7 +82949,12 @@
   <url>
     <loc>https://toolsmaya.com/th/tools/gold-silver-price-calculator</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/printable-calendar-maker</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/about</loc>

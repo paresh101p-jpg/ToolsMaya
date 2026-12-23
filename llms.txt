@@ -587,6 +587,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [ZIP File Creator — Compress Files to ZIP](https://toolsmaya.com/?tool=zip-file-creator): Create a ZIP file from multiple files in your browser. Fast local compression with live progress and one-click download — 100% private, no upload.
 - [Bulk QR Code Generator — From CSV or List](https://toolsmaya.com/?tool=bulk-qr-code-generator): Generate QR codes in bulk from a CSV or list. Preview, download individual PNGs, or export all as a ZIP — 100% client-side, no upload.
 - [Gold & Silver Price Calculator](https://toolsmaya.com/?tool=gold-silver-price-calculator): Calculate gold and silver prices by weight, purity, making charges, tax, and discount. Supports global currencies and countries with an instant transparent breakdown — 100% client-side.
+- [Printable Calendar Maker & PDF Generator](https://toolsmaya.com/?tool=printable-calendar-maker): Create a printable monthly or yearly calendar with custom events, country locale, and colors. Download as PDF or PNG — 100% client-side, no signup.
 
 ## Guides
 
@@ -595,6 +596,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [CSV Merger & Combiner — Merge Multiple CSV Files Guide](https://toolsmaya.com/blog/csv-merger-combiner): Merge multiple CSV files into one clean CSV in your browser. Match columns by header, remove duplicates, and download the combined file — 100% private.
 - [Gold & Silver Price Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/gold-silver-price-calculator): Calculate gold and silver prices by weight, purity, making charges, tax, and discount. Supports global currencies and countries with an instant transparent.
 - [Markdown to PDF Converter: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/markdown-to-pdf-converter): Convert Markdown to a clean PDF or HTML file in your browser. Live preview, A4/Letter sizes, custom margins, and one-click export — 100% private, no upload.
+- [Printable Calendar Maker & PDF Generator Guide | Tools Maya](https://toolsmaya.com/blog/printable-calendar-maker): Create a printable monthly or yearly calendar with custom events, country locale, and colors. Download as PDF or PNG — 100% client-side, no signup.
 - [Sign PDF Online — Draw & Place Signature Guide | Tools Maya](https://toolsmaya.com/blog/sign-pdf-online-free): Sign any PDF in your browser by drawing, typing, or uploading your signature. Place it on any page and download the signed PDF instantly — 100% private.
 - [ZIP File Creator — Compress Files to ZIP Guide | Tools Maya](https://toolsmaya.com/blog/zip-file-creator): Create a ZIP file from multiple files in your browser. Fast local compression with live progress and one-click download — 100% private, no upload.
 - [App Store & Play Store Screenshot Size Checker Guide](https://toolsmaya.com/blog/app-store-screenshot-size-checker): Check App Store and Google Play screenshot sizes, aspect ratios, and megapixels. Pick presets for iPhone, iPad, and Android or enter custom dimensions.
