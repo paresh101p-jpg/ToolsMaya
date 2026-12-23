@@ -60,7 +60,7 @@ for (const lang of LANGUAGES) {
 
   // 2. Generate /<lang>/tools/<slug>.html
   for (const t of liveTools) {
-    const relToolPath = `tools/${t.slug}.html`;
+    const relToolPath = `tools/${t.slug}`;
     const toolUrl = `${SITE}/${lang.code}/${relToolPath}`;
     const featuresHtml = (t.features || [])
       .map((f) => `<li style="margin-bottom:6px;">${esc(f)}</li>`)
@@ -132,13 +132,14 @@ for (const lang of LANGUAGES) {
   const staticPages = ['about.html', 'contact.html', 'faq.html', 'privacy-policy.html', 'terms.html', 'disclaimer.html'];
   for (const sp of staticPages) {
     if (!fs.existsSync(sp)) continue;
+    const cleanSp = sp.replace(/\.html$/i, '');
     const rawSp = fs.readFileSync(sp, 'utf8');
     const spHtml = rawSp
       .replace(/<html[^>]*>/i, `<html lang="${lang.code}" dir="${lang.dir}">`)
       .replace(/<head>/i, `<head>\n  <base href="/" />`)
-      .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${SITE}/${lang.code}/${sp}" />\n  ${buildHreflangs(sp)}`);
+      .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${SITE}/${lang.code}/${cleanSp}" />\n  ${buildHreflangs(cleanSp)}`);
     fs.writeFileSync(path.join(langDir, sp), spHtml);
-    newSitemapUrls.push({ loc: `${SITE}/${lang.code}/${sp}`, lastmod: today, image: 'https://files.catbox.moe/sgz04i.webp' });
+    newSitemapUrls.push({ loc: `${SITE}/${lang.code}/${cleanSp}`, lastmod: today, image: 'https://files.catbox.moe/sgz04i.webp' });
   }
 }
 
