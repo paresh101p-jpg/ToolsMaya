@@ -172,6 +172,40 @@ const EXTENSIONS = [
       "Trusted by 470+ active users (4.29★ rating)"
     ],
     url: "https://chromewebstore.google.com/detail/mcdkfcmkmmcpajffcmnebkccbnogjlpd"
+  },
+  {
+    slug: "tools-maya-browser-lock",
+    name: "Tools Maya Browser Lock — Password Protect Chrome",
+    icon: "🔒",
+    status: "In Review",
+    live: false,
+    images: [
+      "https://files.catbox.moe/048inp.png",
+      "https://files.catbox.moe/dp605c.png",
+      "https://files.catbox.moe/2e1psm.png",
+      "https://files.catbox.moe/pgv4si.png",
+      "https://files.catbox.moe/ajjd0o.png",
+      "https://files.catbox.moe/ms0m35.png",
+      "https://files.catbox.moe/hvvf20.png"
+    ],
+    imageAlts: [
+      "Tools Maya Browser Lock Chrome extension 1-click master password lock popup and Alt+Shift+L shortcut",
+      "Tools Maya Browser Lock auto-hides all open Chrome tabs behind password popup and restores them on unlock",
+      "Tools Maya Browser Lock PBKDF2-SHA256 100k encryption and 5-attempt brute-force guard protection",
+      "Tools Maya Browser Lock auto-lock on Chrome startup, Windows Win+L screen sleep, and inactivity timer",
+      "Tools Maya Browser Lock 100% local privacy-first browser security extension with zero cloud tracking",
+      "Tools Maya Browser Lock promo tile — password protect Chrome locally with PBKDF2 encryption",
+      "Tools Maya Browser Lock marquee banner — 1-click Chrome password lock, tab privacy shield, and auto-lock"
+    ],
+    shortDesc: "Lock Chrome with a PBKDF2-encrypted master password, auto-hide all open tabs behind a compact popup, and auto-lock on startup or Win+L.",
+    seoDesc: "Stepping away from your desk even for a minute can leave your open tabs, Gmail, work dashboards, and accounts exposed to anyone nearby.\n\nTools Maya Browser Lock protects your entire Chrome browser with a master password — 100% locally on your device. Press Alt+Shift+L or click Lock Now to instantly minimize every open Chrome window behind a compact centered password popup so zero tabs are visible, then restore every tab intact the moment you unlock.\n\nYour password is secured with 100,000-iteration PBKDF2-HMAC-SHA256 encryption, a 5-attempt brute-force cooldown guard, anti-tamper lock screen protection, and automatic locking on Chrome open/reopen, PC sleep (Win+L), or custom inactivity timers.",
+    features: [
+      "1-click lock & Alt+Shift+L shortcut with compact centered password popup",
+      "Auto-hides all open Chrome tabs while locked & restores every tab on unlock",
+      "Bank-grade PBKDF2-SHA256 (100,000 iterations) + 5-attempt 30s brute-force guard",
+      "Auto-lock on Chrome startup/reopen, PC screen lock (Win+L), and 5–60 min idle timer"
+    ],
+    url: "https://chromewebstore.google.com/detail/ldjekmkflemfdaajchiblbbpnbboldph"
   }
 ];
 
@@ -241,7 +275,7 @@ if (activeSlug) {
         <h2 style="font-size:1.25rem;margin:0 0 6px;">📸 Screenshots &amp; Preview (${ext.images.length})</h2>
         <p style="margin:0 0 14px;font-size:0.9rem;color:var(--text-muted,#64748b);">Explore the interface and features of ${ext.name} below.</p>
         <div class="ext-gallery">
-          ${ext.images.map((src, idx) => `<img src="${src}" alt="${ext.name} screenshot ${idx + 1}" loading="lazy" />`).join('')}
+          ${ext.images.map((src, idx) => `<img src="${src}" alt="${(ext.imageAlts && ext.imageAlts[idx]) || `${ext.name} screenshot ${idx + 1}`}" loading="lazy" />`).join('')}
         </div>
       </div>
     `;
@@ -254,7 +288,7 @@ if (!activeSlug || detail.style.display === 'none') {
     card.className = 'ext-card';
     card.href = `/extensions/?ext=${encodeURIComponent(ext.slug)}`;
     card.innerHTML = `
-      <img class="ext-thumb" src="${ext.images[0]}" alt="${ext.name}" loading="lazy" />
+      <img class="ext-thumb" src="${ext.images[0]}" alt="${(ext.imageAlts && ext.imageAlts[0]) || ext.name}" loading="lazy" />
       <div class="ext-card-top">
         <div class="ext-ico">${ext.icon}</div>
         <span class="ext-status ${ext.live ? 'live' : 'soon'}">${ext.status}</span>
