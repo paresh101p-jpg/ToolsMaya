@@ -28,8 +28,14 @@
 
   function loadCfg() {
     try {
+      var siteCfg = (window.ToolsMayaAI && typeof window.ToolsMayaAI.getConfig === 'function')
+        ? window.ToolsMayaAI.getConfig()
+        : JSON.parse(localStorage.getItem('toolsmaya_ai_config') || '{}');
       var c = JSON.parse(localStorage.getItem(CFG_KEY) || '{}');
       var gKey = localStorage.getItem(GEMINI_KEY) || '';
+      if (siteCfg && siteCfg.apiKey) {
+        return { provider: siteCfg.provider || 'gemini', apiKey: siteCfg.apiKey };
+      }
       return {
         provider: c.provider || 'gemini',
         apiKey: c.apiKey || gKey || ''
@@ -42,6 +48,11 @@
   function saveCfg(provider, apiKey) {
     var clean = String(apiKey || '').trim();
     localStorage.setItem(CFG_KEY, JSON.stringify({ provider: provider, apiKey: clean }));
+    if (window.ToolsMayaAI && typeof window.ToolsMayaAI.saveConfig === 'function') {
+      window.ToolsMayaAI.saveConfig({ provider: provider, apiKey: clean, verified: true });
+    } else {
+      localStorage.setItem('toolsmaya_ai_config', JSON.stringify({ provider: provider, apiKey: clean, verified: true }));
+    }
     if (provider === 'gemini' && clean) {
       localStorage.setItem(GEMINI_KEY, clean);
     }
