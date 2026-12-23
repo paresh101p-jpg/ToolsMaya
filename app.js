@@ -1716,7 +1716,7 @@ function attachShareAndEmbed(tool, workspace) {
   const suggestBtn = document.createElement('button');
   suggestBtn.type = 'button';
   suggestBtn.style.cssText = uniformBtnStyle('rgba(124,58,237,0.14)', '#5b21b6', '#7c3aed');
-  suggestBtn.textContent = '💡 Suggest Tool';
+  suggestBtn.textContent = '🐞 Bug / Idea';
   suggestBtn.onclick = () => openSuggestModal(tool);
 
   const guideLink = document.getElementById('tool-guide-link');
@@ -1756,7 +1756,7 @@ function openSuggestModal(tool) {
   const header = document.createElement('div');
   header.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;';
   const title = document.createElement('h3');
-  title.textContent = '💡 Suggest a Tool';
+  title.textContent = '🐞 Bug Report & Suggestion';
   title.style.cssText = 'margin:0;font-size:1.15rem;font-weight:700;';
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
@@ -1766,18 +1766,19 @@ function openSuggestModal(tool) {
   header.append(title, closeBtn);
 
   const tabs = document.createElement('div');
-  tabs.style.cssText = 'display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px;';
+  tabs.style.cssText = `display:grid;grid-template-columns:${tool ? '1fr 1fr 1fr' : '1fr 1fr'};gap:8px;margin-bottom:14px;`;
   const tabNew = document.createElement('button');
   tabNew.type = 'button';
   tabNew.textContent = 'New Tool';
   const tabThis = document.createElement('button');
   tabThis.type = 'button';
   tabThis.textContent = 'Update Tool';
+  if (!tool) tabThis.style.display = 'none';
   const tabBug = document.createElement('button');
   tabBug.type = 'button';
-  tabBug.textContent = 'Bug Tool';
+  tabBug.textContent = 'Report Bug';
 
-  let mode = 'this';
+  let mode = tool ? 'this' : 'new';
   const nameInput = document.createElement('input');
   nameInput.type = 'text';
   nameInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:2px solid #475569;font-weight:600;background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:12px;';
@@ -1800,7 +1801,7 @@ function openSuggestModal(tool) {
     tabNew.style.cssText = mode === 'new' ? activeStyle : idleStyle;
     tabThis.style.cssText = mode === 'this' ? activeStyle : idleStyle;
     tabBug.style.cssText = mode === 'bug' ? activeStyle : idleStyle;
-    if (mode === 'this' || mode === 'bug') {
+    if ((mode === 'this' || mode === 'bug') && tool) {
       nameInput.value = tool.name || '';
       nameInput.readOnly = true;
       nameInput.style.opacity = '0.8';
@@ -1811,8 +1812,10 @@ function openSuggestModal(tool) {
       nameInput.value = '';
       nameInput.readOnly = false;
       nameInput.style.opacity = '1';
-      nameInput.placeholder = 'Enter new tool name...';
-      descInput.placeholder = 'Describe what kind of tool you want and its features...';
+      nameInput.placeholder = mode === 'bug' ? 'Which tool or page has the bug?' : 'Enter new tool name...';
+      descInput.placeholder = mode === 'bug'
+        ? 'Describe the bug or issue you found...'
+        : 'Describe what kind of tool you want and its features...';
     }
   };
 
@@ -2128,6 +2131,12 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
     new MutationObserver(scan).observe(ws, { childList: true, subtree: true });
   }
   scan();
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#header-bug-idea-btn')) {
+      const curTool = activeToolSlug ? catalog.tools.find((t) => t.slug === activeToolSlug) || null : null;
+      openSuggestModal(curTool);
+    }
+  });
 })();
 
 
@@ -2167,6 +2176,12 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
       }
     }
   } catch (e) {}
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#header-bug-idea-btn')) {
+      const curTool = activeToolSlug ? catalog.tools.find((t) => t.slug === activeToolSlug) || null : null;
+      openSuggestModal(curTool);
+    }
+  });
 })();
 
 (async function handleQuickApprove() {
@@ -2189,6 +2204,12 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
       alert('❌ Failed: HTTP ' + r.status);
     }
   } catch (e) {}
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#header-bug-idea-btn')) {
+      const curTool = activeToolSlug ? catalog.tools.find((t) => t.slug === activeToolSlug) || null : null;
+      openSuggestModal(curTool);
+    }
+  });
 })();
 
 
@@ -2219,6 +2240,12 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
   });
 
   applyLayout(savedMode, savedCols);
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#header-bug-idea-btn')) {
+      const curTool = activeToolSlug ? catalog.tools.find((t) => t.slug === activeToolSlug) || null : null;
+      openSuggestModal(curTool);
+    }
+  });
 })();
 
 // === Category Sidebar (Top 30 + Show More/Less) ===
@@ -2315,6 +2342,12 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
   });
 
   syncSidebar();
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#header-bug-idea-btn')) {
+      const curTool = activeToolSlug ? catalog.tools.find((t) => t.slug === activeToolSlug) || null : null;
+      openSuggestModal(curTool);
+    }
+  });
 })();
 
 // === Persist Category Page in URL (?cat=...) across Refresh ===
@@ -2366,4 +2399,10 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
     }, 80);
     setTimeout(() => clearInterval(timer), 8000);
   }
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#header-bug-idea-btn')) {
+      const curTool = activeToolSlug ? catalog.tools.find((t) => t.slug === activeToolSlug) || null : null;
+      openSuggestModal(curTool);
+    }
+  });
 })();
