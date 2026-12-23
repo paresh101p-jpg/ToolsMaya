@@ -61,7 +61,7 @@ function makeTitle(name) {
 }
 
 function makeDescription(tool) {
-  const base = `Guide: ${String(tool.description || '')
+  const base = `${String(tool.description || '')
     .replace(/\s+/g, ' ')
     .replace(/&/g, 'and')
     .replace(/"/g, '')
