@@ -31,6 +31,7 @@ const EXTENSIONS = [
     status: "Published",
     live: true,
     images: [
+      "https://files.catbox.moe/80ssxg.png",
       "https://files.catbox.moe/16g999.png",
       "https://files.catbox.moe/q08s62.png",
       "https://files.catbox.moe/f5o7ti.png",
@@ -39,6 +40,16 @@ const EXTENSIONS = [
       "https://files.catbox.moe/bfw0lm.png",
       "https://files.catbox.moe/29rniv.png"
 ],
+    imageAlts: [
+      "Smart Clipboard History, PIN Lock & Snippets Chrome extension thumbnail by Tools Maya",
+      "Smart Clipboard History manager saving copied text, links, and images locally in Chrome",
+      "Smart Clipboard PIN Lock and custom auto-lock timer protection screen",
+      "Smart Clipboard reusable quick snippets and 1-click paste productivity feature",
+      "Smart Clipboard 1-click bulk image download from copied clipboard history",
+      "Smart Clipboard Light and Dark mode clean user interface",
+      "Smart Clipboard 100% local privacy-first storage with zero cloud tracking",
+      "Smart Clipboard Chrome Web Store promo overview by Tools Maya"
+    ],
     shortDesc: "Automatic clipboard history manager with optional PIN lock, auto-lock timer, saved snippets, and bulk image download.",
     seoDesc: "We have all been there — you copy an important link, a paragraph, or a client image, copy something else two seconds later, and the first one is gone forever.\n\nI designed Smart Clipboard History, PIN Lock & Snippets — Maya to be your quiet, reliable memory inside Chrome. It automatically saves your copied text, links, and images locally on your device, and lets you protect your history with an optional PIN Lock and a custom auto-lock timer.\n\nNeed to grab multiple images or reuse your favorite email replies? Save them as 1-click Snippets or download copied images in bulk — all with a clean Light & Dark theme and zero cloud tracking.",
     features: [
