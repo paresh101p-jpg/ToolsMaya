@@ -780,7 +780,7 @@
     {
       "id": 26,
       "slug": "meta-tags",
-      "name": "Meta Tag Generator",
+      "name": "HTML Head & Meta Tags Generator",
       "category": "Developer & Security",
       "description": "Generate a complete HTML head block — title, description, canonical, Open Graph, Twitter Card, robots and optional JSON-LD — 100% local.",
       "status": "live",
