@@ -7,6 +7,35 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "sign-pdf-online-free": {
+    tagline: "Sign a PDF in your browser — draw, type, or upload your signature without sending the file anywhere.",
+    intro: "I made this because signing a PDF should not mean printing a form, hunting for a pen, scanning it back, or handing your document to a random website. Sometimes you just need to sign a rental agreement, a school form, or a client PDF and move on. This tool lets you draw your signature with a mouse or finger, type your name in a signature style, or upload a signature image — then place it exactly where you want on the page.\n\nEverything happens on your device. Your PDF never gets uploaded, and there is no account to create. You can drop the signature on one page, every page, or a custom range, then download the signed PDF in one click. One honest note: if the PDF is password-protected, you will need to unlock it first before signing.",
+    features: [
+      "Draw a signature with mouse or touch, type it in a clean script style, or upload a PNG/JPG signature.",
+      "Click on the PDF preview to place the signature exactly where it should go.",
+      "Apply the signature to the current page, all pages, the first/last page, or a custom page range.",
+      "Adjust signature size and opacity so it fits the form without looking messy.",
+      "Live 0–100% progress while the signed PDF is being prepared and downloaded.",
+      "100% client-side — no uploads, no sign-up, no watermarks on your document."
+    ],
+    steps: [
+      "Click “Choose PDF File” and select the PDF you need to sign.",
+      "Create your signature: draw it, type your name, or upload a signature image.",
+      "Click on the PDF preview to set the position, then choose which pages should get the signature.",
+      "Adjust the size and opacity if needed (a quick preview helps).",
+      "Press “Sign & Download PDF” and save the signed file to your device."
+    ],
+    faqs: [
+      {q:"Is this Sign PDF tool free to use?",a:"Yes. You can sign PDFs for free with no account, no trial, and no watermark added to your file."},
+      {q:"Do you upload my PDF or my signature?",a:"No. The signing happens in your browser. Your PDF and signature stay on your device and are never sent to a server."},
+      {q:"Can I sign a PDF on my phone?",a:"Yes. It works on mobile and desktop browsers. On a phone, you can draw your signature with your finger and place it on the page."},
+      {q:"Can I put my signature on multiple pages?",a:"Yes. You can apply it to the current page only, all pages, the first or last page, or a custom page range like 1-3, 5."},
+      {q:"What if my PDF is password-protected?",a:"You’ll need to remove the password first (using the PDF’s password) and then sign the unlocked copy. This tool does not bypass PDF passwords."},
+      {q:"Will the signed PDF keep its quality?",a:"Yes. The tool places your signature on the original PDF pages and exports a new PDF, so the rest of the document stays intact."},
+      {q:"What signature formats can I use?",a:"You can draw a signature, type your name, or upload an image (PNG, JPG, or WebP). For the cleanest look, a PNG with a transparent background works best."}
+    ]
+  },
+
   "xml-sitemap-generator": {
     tagline: "Turn a list of URLs into a clean, valid sitemap.xml — unlimited and private.",
     intro: "If you have ever hit the \"500 URLs free\" wall on sitemap tools, you know the pain. I built this XML Sitemap Generator so you can paste your URLs and get a valid sitemap.xml without sign-ups, uploads, or page limits. A small blog might need 40 URLs; a growing store can easily cross 2,000 — and you should not have to pay just to generate a file.\n\nPaste one URL per line, pick your default priority, change frequency, and last modified date, then generate and download. The tool checks for bad URLs, removes duplicates, and shows live progress as it works. Everything runs in your browser, so your URL list stays on your device. One honest note: a single sitemap supports up to 50,000 URLs or 50 MB uncompressed — for bigger sites, split into multiple sitemaps and use a sitemap index.",

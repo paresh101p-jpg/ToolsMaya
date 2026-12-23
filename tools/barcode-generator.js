@@ -1,3 +1,335 @@
 export function mount(container) {
   const wrap = document.createElement('div');
-  wrap.style.cssText = 'max-width:900px;margin:0 auto;display:grid;gap:16px;font-family:inherit;';\n\n  const cardStyle = 'background:var(--surface,#141824);border:1px solid var(--border,rgba(255,255,255,0.1));border-radius:14px;padding:16px;';\n  const labelStyle = 'display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;color:var(--text-muted,#9aa4b2);';\n  const inputStyle = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(255,255,255,0.14));background:var(--bg,#0d1117);color:var(--text,#f3f4f6);font-size:0.9rem;';\n  const selectStyle = inputStyle;\n  const btnPrimary = 'padding:10px 16px;border-radius:10px;border:none;background:var(--accent,#6366f1);color:#fff;font-weight:600;cursor:pointer;font-size:0.9rem;';\n  const btnGhost = 'padding:10px 16px;border-radius:10px;border:1px solid var(--border,rgba(255,255,255,0.2));background:transparent;color:var(--text,#f3f4f6);font-weight:600;cursor:pointer;font-size:0.9rem;';\n\n  function makeField(labelText, el) {\n    const box = document.createElement('div');\n    const lbl = document.createElement('label');\n    lbl.textContent = labelText;\n    lbl.style.cssText = labelStyle;\n    box.appendChild(lbl);\n    box.appendChild(el);\n    return box;\n  }\n\n  const inCard = document.createElement('div');\n  inCard.style.cssText = cardStyle + 'display:grid;gap:14px;';\n\n  const title = document.createElement('div');\n  title.style.cssText = 'font-size:1rem;font-weight:700;color:var(--text,#f3f4f6);';\n  title.textContent = 'Barcode Generator';\n\n  const sub = document.createElement('div');\n  sub.style.cssText = 'font-size:0.85rem;color:var(--text-muted,#9aa4b2);margin-top:-6px;';\n  sub.textContent = 'Generate Code128, EAN-13, and UPC-A barcode images from text or numbers — 100% in your browser.';\n\n  const textInp = document.createElement('input');\n  textInp.type = 'text';\n  textInp.placeholder = '123456789012';\n  textInp.style.cssText = inputStyle + 'font-family:monospace;';\n\n  const typeSel = document.createElement('select');\n  typeSel.style.cssText = selectStyle;\n  ['Code128', 'EAN-13', 'UPC-A'].forEach(v => {\n    const o = document.createElement('option');\n    o.value = v; o.textContent = v;\n    if (v === 'Code128') o.selected = true;\n    typeSel.appendChild(o);\n  });\n\n  const widthInp = document.createElement('input');\n  widthInp.type = 'number';\n  widthInp.value = '400';\n  widthInp.min = '100';\n  widthInp.max = '1200';\n  widthInp.style.cssText = inputStyle;\n\n  const heightInp = document.createElement('input');\n  heightInp.type = 'number';\n  heightInp.value = '100';\n  heightInp.min = '40';\n  heightInp.max = '400';\n  heightInp.style.cssText = inputStyle;\n\n  const showText = document.createElement('input');\n  showText.type = 'checkbox';\n  showText.checked = true;\n  showText.style.cssText = 'width:16px;height:16px;accent-color:var(--accent,#6366f1);';\n  const showTextLabel = document.createElement('label');\n  showTextLabel.style.cssText = 'display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--text-muted,#9aa4b2);margin:0;';\n  showTextLabel.appendChild(showText);\n  showTextLabel.appendChild(document.createTextNode('Show human-readable text below barcode'));\n\n  const barcodeWrap = document.createElement('div');\n  barcodeWrap.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:10px;min-height:140px;';\n  const svgOut = document.createElement('div');\n  svgOut.style.cssText = 'border:1px dashed var(--border,rgba(255,255,255,0.14));border-radius:8px;background:rgba(255,255,255,0.03);width:100%;overflow:auto;';\n  barcodeWrap.appendChild(svgOut);\n  const textOut = document.createElement('div');\n  textOut.style.cssText = 'font-size:0.85rem;color:var(--text,#f3f4f6);font-family:monospace;';\n  barcodeWrap.appendChild(textOut);\n\n  const actionRow = document.createElement('div');\n  actionRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;align-items:center;';\n\n  const downloadBtn = document.createElement('button');\n  downloadBtn.type = 'button';\n  downloadBtn.textContent = 'Download PNG';\n  downloadBtn.disabled = true;\n  downloadBtn.style.cssText = btnPrimary;\n\n  const copyBtn = document.createElement('button');\n  copyBtn.type = 'button';\n  copyBtn.textContent = 'Copy value';\n  copyBtn.disabled = true;\n  copyBtn.style.cssText = btnGhost;\n\n  const clearBtn = document.createElement('button');\n  clearBtn.type = 'button';\n  clearBtn.textContent = 'Clear';\n  clearBtn.style.cssText = btnGhost;\n\n  actionRow.appendChild(downloadBtn);\n  actionRow.appendChild(copyBtn);\n  actionRow.appendChild(clearBtn);\n\n  const note = document.createElement('div');\n  note.style.cssText = 'font-size:0.78rem;color:var(--text-muted,#9aa4b2);line-height:1.5;';\n  note.textContent = 'Code128 for alphanumeric data, EAN-13 for retail worldwide, UPC-A for North American retail. Nothing is stored or sent.';\n\n  inCard.appendChild(title);\n  inCard.appendChild(sub);\n  inCard.appendChild(makeField('Text or number', textInp));\n  inCard.appendChild(makeField('Barcode type', typeSel));\n  inCard.appendChild(makeField('Width (px)', widthInp));\n  inCard.appendChild(makeField('Height (px)', heightInp));\n  inCard.appendChild(makeField('Options', showTextLabel));\n  inCard.appendChild(makeField('Barcode', barcodeWrap));\n  inCard.appendChild(actionRow);\n  inCard.appendChild(note);\n\n  wrap.appendChild(inCard);\n  container.replaceChildren(wrap);\n\n  // Simple Code128 encoding (subset C for digits, B otherwise)\n  const CODE128_START = { A: 103, B: 104, C: 105 };\n  const CODE128_STOP = 106;\n  const QUIET_ZONE = 10;\n\n  function code128CharValue(c, subset) {\n    const code = c.charCodeAt(0);\n    if (subset === 'C') {\n      return code - 48;\n    }\n    if (code < 32) return code + 64;\n    if (code < 96) return code - 32;\n    return code - 96;\n  }\n\n  function encodeCode128(data) {\n    const values = [];\n    let subset = /^\\d*$/.test(data) ? 'C' : 'B';\n    let i = 0;\n    if (subset === 'C') {\n      values.push(CODE128_START.C);\n      while (i < data.length) {\n        if (i + 2 <= data.length && /^\\d{2}$/.test(data.slice(i, i + 2))) {\n          values.push(parseInt(data.slice(i, i + 2), 10));\n          i += 2;\n        } else {\n          values.push(CODE128_START.B);\n          subset = 'B';\n          values.push(code128CharValue(data[i], 'B'));\n          i += 1;\n        }\n      }\n    } else {\n      values.push(CODE128_START.B);\n      while (i < data.length) {\n        values.push(code128CharValue(data[i], 'B'));\n        i += 1;\n      }\n    }\n    // checksum\n    let sum = values[0];\n    for (let j = 1; j < values.length; j++) sum += j * values[j];\n    values.push(sum % 103);\n    values.push(CODE128_STOP);\n    return values;\n  }\n\n  function encodeEAN13(data) {\n    let d = data.replace(/\\D/g, '');\n    if (d.length > 13) d = d.slice(0, 13);\n    while (d.length < 13) d = '0' + d;\n    const first = parseInt(d[0], 10);\n    const parity = [0, 0, 0, 0, 0, 0]; // EAN-13 first digit uses L/G parity pattern\n    const patterns = [\n      [0, 0, 0, 0, 0, 0],\n      [0, 0, 1, 0, 1, 1],\n      [0, 0, 1, 1, 0, 1],\n      [0, 0, 1, 1, 1, 0],\n      [0, 1, 0, 0, 1, 1],\n      [0, 1, 1, 0, 0, 1],\n      [0, 1, 1, 1, 0, 0],\n      [0, 1, 0, 1, 0, 1],\n      [0, 1, 0, 1, 1, 0],\n      [0, 1, 1, 0, 1, 0]\n    ];\n    const p = patterns[first];\n    const left = d.slice(1, 7);\n    const right = d.slice(7, 13);\n    const L = ['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];\n    const G = ['0100111','0110011','0011011','0100001','0011101','0111001','0000101','0010001','0001001','0010111'];\n    const R = ['1110010','1100110','1101100','1000010','1011100','1001110','1010000','1000100','1001000','1110100'];\n    let bits = '101';\n    for (let k = 0; k < 6; k++) {\n      const digit = parseInt(left[k], 10);\n      bits += (p[k] === 0 ? L : G)[digit];\n    }\n    bits += '01010';\n    for (let k = 0; k < 6; k++) {\n      bits += R[parseInt(right[k], 10)];\n    }\n    bits += '101';\n    return bits;\n  }\n\n  function encodeUPC(data) {\n    // UPC-A is EAN-13 with leading 0\n    return encodeEAN13('0' + data.replace(/\\D/g, '').slice(0, 11));\n  }\n\n  function drawBarcode(bits, width, height, showText, value) {\n    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');\n    svg.setAttribute('width', width);\n    svg.setAttribute('height', height + (showText ? 30 : 0));\n    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + (height + (showText ? 30 : 0)));\n    const barWidth = width / bits.length;\n    let x = 0;\n    for (let b = 0; b < bits.length; b++) {\n      if (bits[b] === '1') {\n        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');\n        rect.setAttribute('x', x);\n        rect.setAttribute('y', 0);\n        rect.setAttribute('width', barWidth);\n        rect.setAttribute('height', height);\n        rect.setAttribute('fill', '#000');\n        svg.appendChild(rect);\n      }\n      x += barWidth;\n    }\n    if (showText && value) {\n      const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');\n      t.setAttribute('x', width / 2);\n      t.setAttribute('y', height + 20);\n      t.setAttribute('text-anchor', 'middle');\n      t.setAttribute('font-family', 'monospace');\n      t.setAttribute('font-size', 14);\n      t.setAttribute('fill', '#000');\n      t.textContent = value;\n      svg.appendChild(t);\n    }\n    return svg;\n  }\n\n  function render() {\n    const value = textInp.value;\n    const type = typeSel.value;\n    const w = parseInt(widthInp.value, 10) || 400;\n    const h = parseInt(heightInp.value, 10) || 100;\n    const show = showText.checked;\n    svgOut.innerHTML = '';\n    textOut.textContent = '';\n    downloadBtn.disabled = true;\n    copyBtn.disabled = true;\n    if (!value) return;\n    let bits = '';\n    let display = value;\n    try {\n      if (type === 'Code128') {\n        const vals = encodeCode128(value);\n        bits = vals.map(v => {\n          const patterns = [\n            '11011001100','11001101100','11001100110','10010011000','10010001100','10001001100','10011001000','10011000100','10001100100','11001001000',\n            '11001000100','11000100100','10110011100','10011011100','10011101100','10111001100','10011001110','10011100110','11001110010','11001011100',\n            '11001001110','11001010010','11000110100','11000101100','11000100010','11000110000','10100111100','10100110010','10110010010','10110001010',\n            '10100011010','10100010110','10110111000','10110100010','10011011000','10011001010','10001101110','10001100011','10010001110','10010000110',\n            '10001001011','10001000101','10010001011','10010000101','10001001101','10001001011','10100110110','10100101110','10100100110','10110010110',\n            '10110001110','10110101110','10110110110','10101110110','10101101110','10101100110','10100110011','10100100111','10110010011','10110001011',\n            '10110100011','10110110011','10101110011','10101100011','10100111011','10100110101','10110011101','10110010101','10011011101','10011001011',\n            '10001101011','10001100101','10010001001','10010000011','10001000011','10001000101','10001000010','10001001001','10001000110','10001000010',\n            '10101110101','10101101011','10101100101','10100110101','10100101101','10100100101','10110011011','10110010011','10110010101','10110100011'\n          ];\n          return patterns[v] || '10000000000';\n        }).join('');\n        bits = '11010110010110' + bits + '11010110010110';\n      } else if (type === 'EAN-13') {\n        bits = encodeEAN13(value);\n      } else {\n        bits = encodeUPC(value);\n      }\n    } catch (e) {\n      svgOut.textContent = 'Invalid input for ' + type;\n      return;\n    }\n    const svg = drawBarcode(bits, w, h, show, display);\n    svgOut.appendChild(svg);\n    textOut.textContent = value;\n    downloadBtn.disabled = false;\n    copyBtn.disabled = false;\n  }\n\n  [textInp, typeSel, widthInp, heightInp, showText].forEach(el => el.addEventListener('input', render));\n  showText.addEventListener('change', render);\n\n  downloadBtn.addEventListener('click', () => {\n    const svg = svgOut.querySelector('svg');\n    if (!svg) return;\n    const serializer = new XMLSerializer();\n    const src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(serializer.serializeToString(svg))));\n    const img = new Image();\n    img.onload = () => {\n      const canvas = document.createElement('canvas');\n      canvas.width = img.naturalWidth;\n      canvas.height = img.naturalHeight;\n      const ctx = canvas.getContext('2d');\n      ctx.fillStyle = '#fff';\n      ctx.fillRect(0, 0, canvas.width, canvas.height);\n      ctx.drawImage(img, 0, 0);\n      canvas.toBlob(blob => {\n        const url = URL.createObjectURL(blob);\n        const a = document.createElement('a');\n        a.href = url;\n        a.download = 'barcode-' + typeSel.value + '.png';\n        a.click();\n        URL.revokeObjectURL(url);\n      });\n    };\n    img.src = src;\n  });\n\n  copyBtn.addEventListener('click', () => {\n    navigator.clipboard.writeText(textInp.value).then(() => {\n      copyBtn.textContent = 'Copied!';\n      setTimeout(() => { copyBtn.textContent = 'Copy value'; }, 1500);\n    });\n  });\n\n  clearBtn.addEventListener('click', () => {\n    textInp.value = '';\n    svgOut.innerHTML = '';\n    textOut.textContent = '';\n    downloadBtn.disabled = true;\n    copyBtn.disabled = true;\n  });\n\n  render();\n}
+  wrap.style.cssText = 'max-width:900px;margin:0 auto;display:grid;gap:16px;font-family:inherit;';
+
+  const cardStyle = 'background:var(--surface,#141824);border:1px solid var(--border,rgba(255,255,255,0.1));border-radius:14px;padding:16px;';
+  const labelStyle = 'display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;color:var(--text-muted,#9aa4b2);';
+  const inputStyle = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(255,255,255,0.14));background:var(--bg,#0d1117);color:var(--text,#f3f4f6);font-size:0.9rem;';
+  const selectStyle = inputStyle;
+  const btnPrimary = 'padding:10px 16px;border-radius:10px;border:none;background:var(--accent,#6366f1);color:#fff;font-weight:600;cursor:pointer;font-size:0.9rem;';
+  const btnGhost = 'padding:10px 16px;border-radius:10px;border:1px solid var(--border,rgba(255,255,255,0.2));background:transparent;color:var(--text,#f3f4f6);font-weight:600;cursor:pointer;font-size:0.9rem;';
+
+  function makeField(labelText, el) {
+    const box = document.createElement('div');
+    const lbl = document.createElement('label');
+    lbl.textContent = labelText;
+    lbl.style.cssText = labelStyle;
+    box.appendChild(lbl);
+    box.appendChild(el);
+    return box;
+  }
+
+  const inCard = document.createElement('div');
+  inCard.style.cssText = cardStyle + 'display:grid;gap:14px;';
+
+  const title = document.createElement('div');
+  title.style.cssText = 'font-size:1rem;font-weight:700;color:var(--text,#f3f4f6);';
+  title.textContent = 'Barcode Generator';
+
+  const sub = document.createElement('div');
+  sub.style.cssText = 'font-size:0.85rem;color:var(--text-muted,#9aa4b2);margin-top:-6px;';
+  sub.textContent = 'Generate Code128, EAN-13, and UPC-A barcode images from text or numbers — 100% in your browser.';
+
+  const textInp = document.createElement('input');
+  textInp.type = 'text';
+  textInp.placeholder = '123456789012';
+  textInp.style.cssText = inputStyle + 'font-family:monospace;';
+
+  const typeSel = document.createElement('select');
+  typeSel.style.cssText = selectStyle;
+  ['Code128', 'EAN-13', 'UPC-A'].forEach(v => {
+    const o = document.createElement('option');
+    o.value = v; o.textContent = v;
+    if (v === 'Code128') o.selected = true;
+    typeSel.appendChild(o);
+  });
+
+  const widthInp = document.createElement('input');
+  widthInp.type = 'number';
+  widthInp.value = '400';
+  widthInp.min = '100';
+  widthInp.max = '1200';
+  widthInp.style.cssText = inputStyle;
+
+  const heightInp = document.createElement('input');
+  heightInp.type = 'number';
+  heightInp.value = '100';
+  heightInp.min = '40';
+  heightInp.max = '400';
+  heightInp.style.cssText = inputStyle;
+
+  const showText = document.createElement('input');
+  showText.type = 'checkbox';
+  showText.checked = true;
+  showText.style.cssText = 'width:16px;height:16px;accent-color:var(--accent,#6366f1);';
+  const showTextLabel = document.createElement('label');
+  showTextLabel.style.cssText = 'display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--text-muted,#9aa4b2);margin:0;';
+  showTextLabel.appendChild(showText);
+  showTextLabel.appendChild(document.createTextNode('Show human-readable text below barcode'));
+
+  const barcodeWrap = document.createElement('div');
+  barcodeWrap.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:10px;min-height:140px;';
+  const svgOut = document.createElement('div');
+  svgOut.style.cssText = 'border:1px dashed var(--border,rgba(255,255,255,0.14));border-radius:8px;background:rgba(255,255,255,0.03);width:100%;overflow:auto;';
+  barcodeWrap.appendChild(svgOut);
+  const textOut = document.createElement('div');
+  textOut.style.cssText = 'font-size:0.85rem;color:var(--text,#f3f4f6);font-family:monospace;';
+  barcodeWrap.appendChild(textOut);
+
+  const actionRow = document.createElement('div');
+  actionRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;align-items:center;';
+
+  const downloadBtn = document.createElement('button');
+  downloadBtn.type = 'button';
+  downloadBtn.textContent = 'Download PNG';
+  downloadBtn.disabled = true;
+  downloadBtn.style.cssText = btnPrimary;
+
+  const copyBtn = document.createElement('button');
+  copyBtn.type = 'button';
+  copyBtn.textContent = 'Copy value';
+  copyBtn.disabled = true;
+  copyBtn.style.cssText = btnGhost;
+
+  const clearBtn = document.createElement('button');
+  clearBtn.type = 'button';
+  clearBtn.textContent = 'Clear';
+  clearBtn.style.cssText = btnGhost;
+
+  actionRow.appendChild(downloadBtn);
+  actionRow.appendChild(copyBtn);
+  actionRow.appendChild(clearBtn);
+
+  const note = document.createElement('div');
+  note.style.cssText = 'font-size:0.78rem;color:var(--text-muted,#9aa4b2);line-height:1.5;';
+  note.textContent = 'Code128 for alphanumeric data, EAN-13 for retail worldwide, UPC-A for North American retail. Nothing is stored or sent.';
+
+  inCard.appendChild(title);
+  inCard.appendChild(sub);
+  inCard.appendChild(makeField('Text or number', textInp));
+  inCard.appendChild(makeField('Barcode type', typeSel));
+  inCard.appendChild(makeField('Width (px)', widthInp));
+  inCard.appendChild(makeField('Height (px)', heightInp));
+  inCard.appendChild(makeField('Options', showTextLabel));
+  inCard.appendChild(makeField('Barcode', barcodeWrap));
+  inCard.appendChild(actionRow);
+  inCard.appendChild(note);
+
+  wrap.appendChild(inCard);
+  container.replaceChildren(wrap);
+
+  // Simple Code128 encoding (subset C for digits, B otherwise)
+  const CODE128_START = { A: 103, B: 104, C: 105 };
+  const CODE128_STOP = 106;
+  const QUIET_ZONE = 10;
+
+  function code128CharValue(c, subset) {
+    const code = c.charCodeAt(0);
+    if (subset === 'C') {
+      return code - 48;
+    }
+    if (code < 32) return code + 64;
+    if (code < 96) return code - 32;
+    return code - 96;
+  }
+
+  function encodeCode128(data) {
+    const values = [];
+    let subset = /^\\d*$/.test(data) ? 'C' : 'B';
+    let i = 0;
+    if (subset === 'C') {
+      values.push(CODE128_START.C);
+      while (i < data.length) {
+        if (i + 2 <= data.length && /^\\d{2}$/.test(data.slice(i, i + 2))) {
+          values.push(parseInt(data.slice(i, i + 2), 10));
+          i += 2;
+        } else {
+          values.push(CODE128_START.B);
+          subset = 'B';
+          values.push(code128CharValue(data[i], 'B'));
+          i += 1;
+        }
+      }
+    } else {
+      values.push(CODE128_START.B);
+      while (i < data.length) {
+        values.push(code128CharValue(data[i], 'B'));
+        i += 1;
+      }
+    }
+    // checksum
+    let sum = values[0];
+    for (let j = 1; j < values.length; j++) sum += j * values[j];
+    values.push(sum % 103);
+    values.push(CODE128_STOP);
+    return values;
+  }
+
+  function encodeEAN13(data) {
+    let d = data.replace(/\\D/g, '');
+    if (d.length > 13) d = d.slice(0, 13);
+    while (d.length < 13) d = '0' + d;
+    const first = parseInt(d[0], 10);
+    const parity = [0, 0, 0, 0, 0, 0]; // EAN-13 first digit uses L/G parity pattern
+    const patterns = [
+      [0, 0, 0, 0, 0, 0],
+      [0, 0, 1, 0, 1, 1],
+      [0, 0, 1, 1, 0, 1],
+      [0, 0, 1, 1, 1, 0],
+      [0, 1, 0, 0, 1, 1],
+      [0, 1, 1, 0, 0, 1],
+      [0, 1, 1, 1, 0, 0],
+      [0, 1, 0, 1, 0, 1],
+      [0, 1, 0, 1, 1, 0],
+      [0, 1, 1, 0, 1, 0]
+    ];
+    const p = patterns[first];
+    const left = d.slice(1, 7);
+    const right = d.slice(7, 13);
+    const L = ['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
+    const G = ['0100111','0110011','0011011','0100001','0011101','0111001','0000101','0010001','0001001','0010111'];
+    const R = ['1110010','1100110','1101100','1000010','1011100','1001110','1010000','1000100','1001000','1110100'];
+    let bits = '101';
+    for (let k = 0; k < 6; k++) {
+      const digit = parseInt(left[k], 10);
+      bits += (p[k] === 0 ? L : G)[digit];
+    }
+    bits += '01010';
+    for (let k = 0; k < 6; k++) {
+      bits += R[parseInt(right[k], 10)];
+    }
+    bits += '101';
+    return bits;
+  }
+
+  function encodeUPC(data) {
+    // UPC-A is EAN-13 with leading 0
+    return encodeEAN13('0' + data.replace(/\\D/g, '').slice(0, 11));
+  }
+
+  function drawBarcode(bits, width, height, showText, value) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', width);
+    svg.setAttribute('height', height + (showText ? 30 : 0));
+    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + (height + (showText ? 30 : 0)));
+    const barWidth = width / bits.length;
+    let x = 0;
+    for (let b = 0; b < bits.length; b++) {
+      if (bits[b] === '1') {
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', x);
+        rect.setAttribute('y', 0);
+        rect.setAttribute('width', barWidth);
+        rect.setAttribute('height', height);
+        rect.setAttribute('fill', '#000');
+        svg.appendChild(rect);
+      }
+      x += barWidth;
+    }
+    if (showText && value) {
+      const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('x', width / 2);
+      t.setAttribute('y', height + 20);
+      t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('font-family', 'monospace');
+      t.setAttribute('font-size', 14);
+      t.setAttribute('fill', '#000');
+      t.textContent = value;
+      svg.appendChild(t);
+    }
+    return svg;
+  }
+
+  function render() {
+    const value = textInp.value;
+    const type = typeSel.value;
+    const w = parseInt(widthInp.value, 10) || 400;
+    const h = parseInt(heightInp.value, 10) || 100;
+    const show = showText.checked;
+    svgOut.innerHTML = '';
+    textOut.textContent = '';
+    downloadBtn.disabled = true;
+    copyBtn.disabled = true;
+    if (!value) return;
+    let bits = '';
+    let display = value;
+    try {
+      if (type === 'Code128') {
+        const vals = encodeCode128(value);
+        bits = vals.map(v => {
+          const patterns = [
+            '11011001100','11001101100','11001100110','10010011000','10010001100','10001001100','10011001000','10011000100','10001100100','11001001000',
+            '11001000100','11000100100','10110011100','10011011100','10011101100','10111001100','10011001110','10011100110','11001110010','11001011100',
+            '11001001110','11001010010','11000110100','11000101100','11000100010','11000110000','10100111100','10100110010','10110010010','10110001010',
+            '10100011010','10100010110','10110111000','10110100010','10011011000','10011001010','10001101110','10001100011','10010001110','10010000110',
+            '10001001011','10001000101','10010001011','10010000101','10001001101','10001001011','10100110110','10100101110','10100100110','10110010110',
+            '10110001110','10110101110','10110110110','10101110110','10101101110','10101100110','10100110011','10100100111','10110010011','10110001011',
+            '10110100011','10110110011','10101110011','10101100011','10100111011','10100110101','10110011101','10110010101','10011011101','10011001011',
+            '10001101011','10001100101','10010001001','10010000011','10001000011','10001000101','10001000010','10001001001','10001000110','10001000010',
+            '10101110101','10101101011','10101100101','10100110101','10100101101','10100100101','10110011011','10110010011','10110010101','10110100011'
+          ];
+          return patterns[v] || '10000000000';
+        }).join('');
+        bits = '11010110010110' + bits + '11010110010110';
+      } else if (type === 'EAN-13') {
+        bits = encodeEAN13(value);
+      } else {
+        bits = encodeUPC(value);
+      }
+    } catch (e) {
+      svgOut.textContent = 'Invalid input for ' + type;
+      return;
+    }
+    const svg = drawBarcode(bits, w, h, show, display);
+    svgOut.appendChild(svg);
+    textOut.textContent = value;
+    downloadBtn.disabled = false;
+    copyBtn.disabled = false;
+  }
+
+  [textInp, typeSel, widthInp, heightInp, showText].forEach(el => el.addEventListener('input', render));
+  showText.addEventListener('change', render);
+
+  downloadBtn.addEventListener('click', () => {
+    const svg = svgOut.querySelector('svg');
+    if (!svg) return;
+    const serializer = new XMLSerializer();
+    const src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(serializer.serializeToString(svg))));
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0);
+      canvas.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'barcode-' + typeSel.value + '.png';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    };
+    img.src = src;
+  });
+
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(textInp.value).then(() => {
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => { copyBtn.textContent = 'Copy value'; }, 1500);
+    });
+  });
+
+  clearBtn.addEventListener('click', () => {
+    textInp.value = '';
+    svgOut.innerHTML = '';
+    textOut.textContent = '';
+    downloadBtn.disabled = true;
+    copyBtn.disabled = true;
+  });
+
+  render();
+}

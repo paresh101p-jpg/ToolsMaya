@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 102,
-  "lastCategory": "Typography & Fonts",
-  "totalRuns": 312,
-  "nextIndex": 103,
+  "lastIndex": 103,
+  "lastCategory": "PDF & Document Tools",
+  "totalRuns": 313,
+  "nextIndex": 104,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
@@ -725,10 +725,10 @@
     },
     "PDF & Document Tools": {
       "index": 103,
-      "toolsAdded": 0,
-      "lastPicked": null,
-      "lastResult": null,
-      "lastSlug": null
+      "toolsAdded": 1,
+      "lastPicked": "2026-12-23",
+      "lastResult": "built",
+      "lastSlug": "sign-pdf-online-free"
     },
     "Spreadsheet & CSV Tools": {
       "index": 104,

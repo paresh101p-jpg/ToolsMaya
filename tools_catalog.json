@@ -12825,6 +12825,27 @@
       "createdAt": "2026-12-22",
       "rankDate": "2026-12-22",
       "needsFix": false
+    },
+    {
+      "id": 573,
+      "slug": "sign-pdf-online-free",
+      "name": "Sign PDF Online — Draw & Place Signature",
+      "category": "PDF & Document Tools",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 20h9'/><path d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'/><path d='M15 5l3 3'/></svg>",
+      "description": "Sign any PDF in your browser by drawing, typing, or uploading your signature. Place it on any page and download the signed PDF instantly — 100% private, no upload.",
+      "features": [
+        "Draw your signature with mouse or touch, type it, or upload a signature image.",
+        "Click on the PDF preview to place the signature exactly where you want.",
+        "Apply the signature to the current page, all pages, or a custom page range.",
+        "Adjust signature size, opacity, and position before downloading.",
+        "Download the signed PDF instantly — everything runs locally in your browser."
+      ],
+      "searchVolume": 165000,
+      "status": "live",
+      "updatedAt": "2026-12-23",
+      "createdAt": "2026-12-23",
+      "rankDate": "2026-12-23",
+      "needsFix": false
     }
   ]
 }
