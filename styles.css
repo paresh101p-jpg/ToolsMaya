@@ -1871,34 +1871,6 @@ body {
   border-bottom: 1px solid rgba(148, 163, 184, 0.24);
 }
 .tm-maya-hdr-img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
-.tm-maya-stage-wrap {
-  position: relative;
-  width: 100%;
-  height: 165px;
-  overflow: hidden;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.24);
-  background: radial-gradient(circle at 50% 40%, rgba(99, 102, 241, 0.22), rgba(15, 23, 42, 0.88));
-  flex-shrink: 0;
-}
-.tm-maya-stage {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-}
-.tm-maya-stage-badge {
-  position: absolute;
-  left: 10px;
-  bottom: 8px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.65);
-  color: #f8fafc;
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
 .tm-maya-hdr-btns { display: flex; gap: 4px; }
 .tm-maya-hdr-btns button {
   width: 28px;

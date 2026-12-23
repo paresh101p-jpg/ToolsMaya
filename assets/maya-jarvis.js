@@ -25,7 +25,6 @@
   var waveRaf = null;
   var wavePhase = 0;
   var speakEnergy = 0;
-  var maya25D = null;
 
   function loadCfg() {
     try {
@@ -347,7 +346,7 @@
     var cfg = loadCfg();
     if (!cfg.apiKey) {
       return {
-        reply: 'Pehle apni Gemini / OpenAI API key upar 🔑 button me add kar do — uske baad main aapke liye koi bhi tool khol aur chala sakti hoon!',
+        reply: 'Abhi API key add nahi hai! Free Gemini API key laane ke liye:\n1. https://aistudio.google.com/apikey kholo\n2. "Create API key" par click karke key copy karo\n3. Seedha isi chat me paste kar do — main khud set aur connect kar dungi!',
         actions: [],
         needKey: true
       };
@@ -455,9 +454,54 @@
     renderMessages();
   }
 
+  function detectPastedApiKey(text) {
+    var t = String(text || '').trim();
+    if (/^AIza[0-9A-Za-z_-]{25,}$/.test(t)) return { provider: 'gemini', apiKey: t };
+    if (/^gsk_[0-9A-Za-z_-]{20,}$/.test(t)) return { provider: 'groq', apiKey: t };
+    if (/^sk-or-[0-9A-Za-z_-]{20,}$/.test(t)) return { provider: 'openrouter', apiKey: t };
+    if (/^hf_[0-9A-Za-z_-]{20,}$/.test(t)) return { provider: 'huggingface', apiKey: t };
+    if (/^sk-[0-9A-Za-z_-]{20,}$/.test(t)) return { provider: 'openai', apiKey: t };
+    return null;
+  }
+
   async function handleUserPrompt(text) {
     var clean = String(text || '').trim();
     if (!clean || state.paused) return;
+
+    var pastedKey = detectPastedApiKey(clean);
+    if (pastedKey) {
+      addMessage('user', pastedKey.apiKey.slice(0, 8) + '••••••••••••' + pastedKey.apiKey.slice(-4));
+      setStatus('Testing API Key...');
+      saveCfg(pastedKey.provider, pastedKey.apiKey);
+      var keyInp = document.getElementById('tm-maya-apikey');
+      var provSel = document.getElementById('tm-maya-provider');
+      if (keyInp) keyInp.value = pastedKey.apiKey;
+      if (provSel && provSel.querySelector('option[value="' + pastedKey.provider + '"]')) provSel.value = pastedKey.provider;
+      try {
+        if (window.ToolsMayaAI && typeof window.ToolsMayaAI.generate === 'function') {
+          await window.ToolsMayaAI.generate('Reply with OK', 'Reply with just OK.');
+        }
+        openKeyPanel(false);
+        var hdrBtn = document.getElementById('free-ai-tools-btn');
+        if (hdrBtn) {
+          hdrBtn.textContent = '🟢 ' + pastedKey.provider.toUpperCase() + ' Connected';
+          hdrBtn.style.background = 'rgba(16, 185, 129, 0.14)';
+          hdrBtn.style.borderColor = 'rgba(16, 185, 129, 0.48)';
+          hdrBtn.style.color = '#059669';
+        }
+        var okMsg = '✅ API Key set aur connect ho gayi hai! Ab boliye main aapke liye kaunsa tool kholun ya kya kaam karoon?';
+        addMessage('maya', okMsg, ['Connected: ' + pastedKey.provider]);
+        setStatus('Connected');
+        speakText(okMsg);
+      } catch (_) {
+        var failMsg = '❌ Ye API key connect nahi ho paayi. Please check karke dubara paste karein.';
+        addMessage('maya', failMsg);
+        setStatus('Key error');
+        speakText(failMsg);
+      }
+      return;
+    }
+
     addMessage('user', clean);
     setStatus('Maya soch rahi hai...');
     try {
@@ -570,7 +614,6 @@
       }
       draw3DWaveCanvas(document.getElementById('tm-maya-3dcanvas'), level, state.listening);
       draw3DWaveCanvas(document.getElementById('tm-maya-hdr-canvas'), level, state.listening);
-      if (maya25D) maya25D.setSpeak(state.speaking ? level : 0, state.listening);
       waveRaf = requestAnimationFrame(frame);
     }
     waveRaf = requestAnimationFrame(frame);
@@ -588,134 +631,7 @@
           if (ctx) ctx.clearRect(0, 0, c.width, c.height);
         }
       });
-      if (maya25D) maya25D.setSpeak(0, false);
     }
-  }
-
-  function initMaya25DStage(canvas) {
-    if (!canvas) return null;
-    var gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false }) || canvas.getContext('experimental-webgl');
-    var img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.src = '/assets/maya-avatar.webp?v=20261223';
-
-    var curSpeak = 0;
-    var isListen = false;
-    var mx = 0, my = 0;
-    canvas.addEventListener('mousemove', function (e) {
-      var r = canvas.getBoundingClientRect();
-      mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      my = ((e.clientY - r.top) / r.height - 0.5) * 2;
-    });
-    canvas.addEventListener('mouseleave', function () { mx = 0; my = 0; });
-
-    if (!gl) {
-      var ctx2 = canvas.getContext('2d');
-      img.onload = function () {
-        if (ctx2) ctx2.drawImage(img, 0, 0, img.width, img.height * 0.68, 0, 0, canvas.width, canvas.height);
-      };
-      return { setSpeak: function () {} };
-    }
-
-    var vsSrc = 'attribute vec2 aPos; varying vec2 vUv; void main(){ vUv = vec2((aPos.x+1.0)*0.5, 1.0-(aPos.y+1.0)*0.5); gl_Position = vec4(aPos, 0.0, 1.0); }';
-    var fsSrc =
-      'precision mediump float;' +
-      'uniform sampler2D uTex;' +
-      'uniform float uTime;' +
-      'uniform vec2 uLook;' +
-      'uniform float uSpeak;' +
-      'uniform float uListen;' +
-      'uniform float uPaused;' +
-      'uniform float uBlink;' +
-      'varying vec2 vUv;' +
-      'void main(){' +
-      '  vec2 uv = vec2(vUv.x, vUv.y * 0.66 + 0.02);' +
-      '  float dCenter = length((uv - vec2(0.49, 0.30)) * vec2(1.1, 0.85));' +
-      '  float depth = smoothstep(0.65, 0.05, dCenter);' +
-      '  float breath = (1.0 - uPaused) * sin(uTime * 1.55) * 0.0045 * smoothstep(0.25, 0.62, uv.y);' +
-      '  float idleYaw = (1.0 - uPaused) * sin(uTime * 0.85) * 0.012;' +
-      '  float listenTilt = uListen * 0.016;' +
-      '  float speakNod = uSpeak * sin(uTime * 6.5) * 0.007;' +
-      '  vec2 shift = (uLook * 0.014 + vec2(idleYaw + listenTilt, breath + speakNod)) * depth;' +
-      '  uv += shift;' +
-      '  vec2 mDist = (uv - vec2(0.49, 0.295)) * vec2(12.0, 28.0);' +
-      '  float mMask = exp(-dot(mDist, mDist));' +
-      '  float jaw = uSpeak * (0.5 + 0.5 * sin(uTime * 15.0)) * 0.011;' +
-      '  if (uv.y > 0.292) uv.y -= jaw * mMask;' +
-      '  vec2 e1 = (uv - vec2(0.43, 0.222)) * vec2(22.0, 44.0);' +
-      '  vec2 e2 = (uv - vec2(0.55, 0.222)) * vec2(22.0, 44.0);' +
-      '  float eMask = max(exp(-dot(e1, e1)), exp(-dot(e2, e2)));' +
-      '  uv.y -= uBlink * 0.009 * eMask * sign(uv.y - 0.222);' +
-      '  vec4 col = texture2D(uTex, clamp(uv, 0.005, 0.995));' +
-      '  if (uPaused > 0.5) col.rgb *= 0.72;' +
-      '  gl_FragColor = col;' +
-      '}';
-
-    function compile(type, src) {
-      var s = gl.createShader(type);
-      gl.shaderSource(s, src);
-      gl.compileShader(s);
-      return s;
-    }
-    var prog = gl.createProgram();
-    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
-    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
-    gl.linkProgram(prog);
-    gl.useProgram(prog);
-
-    var buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-    var aPos = gl.getAttribLocation(prog, 'aPos');
-    gl.enableVertexAttribArray(aPos);
-    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
-    var tex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-
-    var ready = false;
-    img.onload = function () {
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-      ready = true;
-    };
-
-    var uTime = gl.getUniformLocation(prog, 'uTime');
-    var uLook = gl.getUniformLocation(prog, 'uLook');
-    var uSpeak = gl.getUniformLocation(prog, 'uSpeak');
-    var uListen = gl.getUniformLocation(prog, 'uListen');
-    var uPaused = gl.getUniformLocation(prog, 'uPaused');
-    var uBlink = gl.getUniformLocation(prog, 'uBlink');
-
-    var t0 = performance.now();
-    function renderStage(now) {
-      if (ready && state.chatOpen) {
-        var t = (now - t0) * 0.001;
-        var blinkCycle = t % 4.2;
-        var blink = (blinkCycle > 4.02) ? Math.sin(((blinkCycle - 4.02) / 0.18) * Math.PI) : 0.0;
-        gl.viewport(0, 0, canvas.width, canvas.height);
-        gl.uniform1f(uTime, t);
-        gl.uniform2f(uLook, mx, my);
-        gl.uniform1f(uSpeak, state.paused ? 0.0 : curSpeak);
-        gl.uniform1f(uListen, (isListen && !state.paused) ? 1.0 : 0.0);
-        gl.uniform1f(uPaused, state.paused ? 1.0 : 0.0);
-        gl.uniform1f(uBlink, state.paused ? 0.0 : blink);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      }
-      requestAnimationFrame(renderStage);
-    }
-    requestAnimationFrame(renderStage);
-
-    return {
-      setSpeak: function (lvl, listening) {
-        curSpeak = lvl || 0;
-        isListen = Boolean(listening);
-      }
-    };
   }
 
   function stopListening() {
@@ -817,9 +733,13 @@
     var list = document.getElementById('tm-maya-msgs');
     if (!list) return;
     if (!state.history.length) {
+      var cfgNow = loadCfg();
       list.innerHTML =
         '<div class="tm-maya-msg maya">' +
           'Namaste! Main <strong>Maya</strong> hoon. Boliye ya likhiye — main koi bhi tool khol sakti hoon, details fill kar sakti hoon, aur results padh kar suna sakti hoon!' +
+          (!cfgNow.apiKey
+            ? '<br><br>🔑 <strong>API Key nahi hai?</strong><br>1. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:#4f46e5;font-weight:700;">Yahan se Free Gemini Key banao ↗</a><br>2. Key copy karke <strong>seedha isi chat me paste</strong> kar do — main khud connect kar dungi!'
+            : '') +
         '</div>';
       return;
     }
@@ -924,10 +844,6 @@
         '<input id="tm-maya-apikey" type="password" value="' + (cfg.apiKey || '').replace(/"/g, '&quot;') + '" placeholder="Paste your API key..." />' +
         '<button id="tm-maya-savekey" type="button">Save</button>' +
       '</div>' +
-      '<div class="tm-maya-stage-wrap">' +
-        '<canvas id="tm-maya-stage" class="tm-maya-stage" width="360" height="210"></canvas>' +
-        '<span class="tm-maya-stage-badge" id="tm-maya-stage-badge">Live 2.5D</span>' +
-      '</div>' +
       '<div id="tm-maya-msgs" class="tm-maya-msgs"></div>' +
       '<form id="tm-maya-form" class="tm-maya-form">' +
         '<button id="tm-maya-mic" type="button" class="tm-maya-mic" title="Speak to Maya">🎙️</button>' +
@@ -986,7 +902,6 @@
     if ('speechSynthesis' in window) {
       window.speechSynthesis.getVoices();
     }
-    maya25D = initMaya25DStage(document.getElementById('tm-maya-stage'));
     renderMessages();
     updateUI();
   }
