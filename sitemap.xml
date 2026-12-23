@@ -8149,6 +8149,20 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-markdown-to-pdf-converter.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/stories/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -8161,6 +8175,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-csv-merger-combiner.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-markdown-to-pdf-converter.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/sign-pdf-online-free</loc>
@@ -15092,6 +15113,11 @@
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/es/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/es/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -18010,6 +18036,11 @@
     <loc>https://toolsmaya.com/pt/tools/csv-merger-combiner</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/about</loc>
@@ -20932,6 +20963,11 @@
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/hi/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/hi/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -23850,6 +23886,11 @@
     <loc>https://toolsmaya.com/fr/tools/csv-merger-combiner</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/about</loc>
@@ -26772,6 +26813,11 @@
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/de/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/de/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -29690,6 +29736,11 @@
     <loc>https://toolsmaya.com/ar/tools/csv-merger-combiner</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/about</loc>
@@ -32612,6 +32663,11 @@
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ja/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ja/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -35530,6 +35586,11 @@
     <loc>https://toolsmaya.com/zh/tools/csv-merger-combiner</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/about</loc>
@@ -38452,6 +38513,11 @@
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/id/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/id/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -41370,6 +41436,11 @@
     <loc>https://toolsmaya.com/ko/tools/csv-merger-combiner</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/about</loc>
@@ -44292,6 +44363,11 @@
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ru/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ru/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -47210,6 +47286,11 @@
     <loc>https://toolsmaya.com/tr/tools/csv-merger-combiner</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/about</loc>
@@ -50132,6 +50213,11 @@
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/vi/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/vi/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -53050,6 +53136,11 @@
     <loc>https://toolsmaya.com/it/tools/csv-merger-combiner</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/about</loc>
@@ -55972,6 +56063,11 @@
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/pl/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/pl/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -58890,6 +58986,11 @@
     <loc>https://toolsmaya.com/nl/tools/csv-merger-combiner</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/about</loc>
@@ -61812,6 +61913,11 @@
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/sv/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/sv/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -64730,6 +64836,11 @@
     <loc>https://toolsmaya.com/da/tools/csv-merger-combiner</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/about</loc>
@@ -67652,6 +67763,11 @@
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/no/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/no/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -70570,6 +70686,11 @@
     <loc>https://toolsmaya.com/fi/tools/csv-merger-combiner</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/about</loc>
@@ -73492,6 +73613,11 @@
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/he/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/he/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -76410,6 +76536,11 @@
     <loc>https://toolsmaya.com/cs/tools/csv-merger-combiner</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/about</loc>
@@ -79332,6 +79463,11 @@
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/el/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/el/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -82250,6 +82386,11 @@
     <loc>https://toolsmaya.com/th/tools/csv-merger-combiner</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/hfqf9q.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/markdown-to-pdf-converter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/about</loc>

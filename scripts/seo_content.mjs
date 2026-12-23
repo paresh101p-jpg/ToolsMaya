@@ -7,6 +7,35 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "markdown-to-pdf-converter": {
+    tagline: "Turn Markdown into a clean PDF or HTML file — no uploads, no account.",
+    intro: "Markdown is great for writing, but sharing a .md file is not always practical. Sometimes you need a clean PDF for a client, a class, or a quick document you can attach to an email. I built this Markdown to PDF Converter so you can paste your Markdown, see the preview, and export a neat file without sending your content anywhere.\n\nIt handles the stuff people actually use: headings, lists, tables, code blocks, quotes, and links. You can pick A4 or Letter, adjust margins and font size, and download as PDF or HTML. Everything runs in your browser, so your notes and drafts stay on your device.",
+    features: [
+      "Live Markdown preview so you can see the document before exporting.",
+      "Download as a real PDF file or as clean HTML.",
+      "Supports headings, bold/italic, links, lists, tables, blockquotes, and code blocks.",
+      "Choose A4 or Letter page size, margin width, font size, and output file name.",
+      "Print / Save as PDF option as a handy fallback.",
+      "100% client-side — your Markdown never leaves your browser."
+    ],
+    steps: [
+      "Paste or type your Markdown in the editor (or load the sample).",
+      "Check the live preview on the right/below to make sure it looks right.",
+      "Set the file name, page size, margin, and font size.",
+      "Click “Download PDF” for a PDF file, or “Download HTML” for a web file.",
+      "If you prefer the browser print dialog, use “Print / Save as PDF”."
+    ],
+    faqs: [
+      {q:"Is this Markdown to PDF converter free?",a:"Yes. You can export Markdown to PDF or HTML for free with no sign-up."},
+      {q:"Do you upload my Markdown content?",a:"No. The preview and export run in your browser. Your text stays on your device."},
+      {q:"What Markdown features are supported?",a:"Headings, paragraphs, bold/italic, inline code, code blocks, links, blockquotes, horizontal rules, ordered/unordered lists, and basic tables."},
+      {q:"Can I choose A4 or Letter size?",a:"Yes. You can pick A4 or Letter, set margins, and adjust the font size before exporting."},
+      {q:"Why is there also a Print / Save as PDF button?",a:"It opens the browser print dialog as a fallback. This is useful if you want to use your browser’s built-in Save as PDF option."},
+      {q:"Can I export as HTML too?",a:"Yes. The Download HTML button saves a clean HTML file you can open in any browser."},
+      {q:"Does it work on mobile?",a:"Yes. You can edit and export on mobile. For large documents, desktop browsers usually give the smoothest PDF export."}
+    ]
+  },
+
   "csv-merger-combiner": {
     tagline: "Merge multiple CSV files into one clean file — right in your browser, no uploads.",
     intro: "If you have ever tried to combine a pile of CSV exports by hand, you know it gets messy fast. One file has an extra column, another uses semicolons, and suddenly you are copying rows at midnight hoping nothing slips. I built this CSV Merger so you can drop in multiple CSV files, line up the columns, and download one clean combined file.\n\nYou can match columns by header name, stack them by position, or keep every column with a union. There are small but handy controls too: remove duplicate rows, trim spaces, skip empty lines, and add a source-file column so you know where each row came from. Everything runs on your device. Your CSV data never leaves your browser.",
