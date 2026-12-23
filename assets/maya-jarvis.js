@@ -18,6 +18,13 @@
   var catalogCache = null;
   var recognition = null;
   var activeUtterance = null;
+  var micStream = null;
+  var audioCtx = null;
+  var analyser = null;
+  var freqData = null;
+  var waveRaf = null;
+  var wavePhase = 0;
+  var speakEnergy = 0;
 
   function loadCfg() {
     try {
@@ -306,12 +313,19 @@
     utt.rate = 0.98;
     utt.onstart = function () {
       state.speaking = true;
+      speakEnergy = 0.7;
       updateUI();
+      startWaveLoop();
+    };
+    utt.onboundary = function () {
+      speakEnergy = 0.95;
     };
     utt.onend = utt.onerror = function () {
       state.speaking = false;
+      speakEnergy = 0;
       activeUtterance = null;
       updateUI();
+      stopWaveLoopIfIdle();
     };
     activeUtterance = utt;
     window.speechSynthesis.speak(utt);
@@ -422,12 +436,128 @@
     }
   }
 
+  async function startRealMicAnalyser() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+      var src = audioCtx.createMediaStreamSource(micStream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 64;
+      analyser.smoothingTimeConstant = 0.75;
+      src.connect(analyser);
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+    } catch (_) {
+      stopRealMicAnalyser();
+    }
+  }
+
+  function stopRealMicAnalyser() {
+    if (micStream) {
+      micStream.getTracks().forEach(function (t) { t.stop(); });
+      micStream = null;
+    }
+    if (audioCtx) {
+      try { audioCtx.close(); } catch (_) {}
+      audioCtx = null;
+    }
+    analyser = null;
+    freqData = null;
+  }
+
+  function draw3DWaveCanvas(canvas, level, isListening) {
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    var w = canvas.width;
+    var h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    var layers = isListening
+      ? [
+          { amp: 1.0, freq: 2.3, speed: 0.14, color: 'rgba(16, 185, 129, 0.92)', glow: '#10b981', yOff: 0 },
+          { amp: 0.72, freq: 3.1, speed: -0.10, color: 'rgba(56, 189, 248, 0.78)', glow: '#38bdf8', yOff: 3 },
+          { amp: 0.5, freq: 1.7, speed: 0.08, color: 'rgba(99, 102, 241, 0.62)', glow: '#6366f1', yOff: -3 }
+        ]
+      : [
+          { amp: 1.0, freq: 2.2, speed: 0.13, color: 'rgba(236, 72, 153, 0.92)', glow: '#ec4899', yOff: 0 },
+          { amp: 0.72, freq: 3.0, speed: -0.09, color: 'rgba(99, 102, 241, 0.78)', glow: '#6366f1', yOff: 3 },
+          { amp: 0.5, freq: 1.6, speed: 0.07, color: 'rgba(168, 85, 247, 0.62)', glow: '#a855f7', yOff: -3 }
+        ];
+
+    layers.forEach(function (ly, idx) {
+      ctx.save();
+      ctx.beginPath();
+      var maxAmp = (h * 0.36) * level * ly.amp;
+      for (var x = 0; x <= w; x += 2) {
+        var norm = x / w;
+        var env = Math.sin(norm * Math.PI);
+        var y = (h / 2) + ly.yOff +
+          Math.sin(norm * Math.PI * ly.freq + wavePhase * (1 + idx * 0.25) * (ly.speed > 0 ? 1 : -1)) * maxAmp * env;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = ly.color;
+      ctx.lineWidth = 2.4 - idx * 0.4;
+      ctx.shadowColor = ly.glow;
+      ctx.shadowBlur = 10;
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+
+  function startWaveLoop() {
+    if (waveRaf) return;
+    function frame() {
+      var active = !state.paused && (state.listening || state.speaking);
+      if (!active) {
+        waveRaf = null;
+        return;
+      }
+      wavePhase += 0.14;
+      var level = 0.2;
+      if (state.listening && analyser && freqData) {
+        analyser.getByteFrequencyData(freqData);
+        var sum = 0;
+        for (var i = 0; i < freqData.length; i++) sum += freqData[i];
+        var avg = sum / (freqData.length * 255);
+        level = Math.min(1.15, Math.max(0.14, avg * 3.6));
+      } else if (state.speaking) {
+        speakEnergy = Math.max(0.32, speakEnergy * 0.92);
+        level = speakEnergy * (0.68 + 0.32 * Math.sin(wavePhase * 1.9));
+      }
+      draw3DWaveCanvas(document.getElementById('tm-maya-3dcanvas'), level, state.listening);
+      draw3DWaveCanvas(document.getElementById('tm-maya-hdr-canvas'), level, state.listening);
+      waveRaf = requestAnimationFrame(frame);
+    }
+    waveRaf = requestAnimationFrame(frame);
+  }
+
+  function stopWaveLoopIfIdle() {
+    if (state.paused || (!state.listening && !state.speaking)) {
+      if (waveRaf) {
+        cancelAnimationFrame(waveRaf);
+        waveRaf = null;
+      }
+      [document.getElementById('tm-maya-3dcanvas'), document.getElementById('tm-maya-hdr-canvas')].forEach(function (c) {
+        if (c) {
+          var ctx = c.getContext('2d');
+          if (ctx) ctx.clearRect(0, 0, c.width, c.height);
+        }
+      });
+    }
+  }
+
   function stopListening() {
     state.listening = false;
+    stopRealMicAnalyser();
     if (recognition) {
       try { recognition.abort(); } catch (_) {}
     }
     updateUI();
+    stopWaveLoopIfIdle();
   }
 
   function toggleListening() {
@@ -453,7 +583,9 @@
       state.listening = true;
       state.chatOpen = true;
       setStatus('Sun rahi hoon... boliye');
+      startRealMicAnalyser();
       updateUI();
+      startWaveLoop();
     };
     recognition.onresult = function (ev) {
       if (state.paused) return;
@@ -472,8 +604,7 @@
       }
     };
     recognition.onerror = recognition.onend = function () {
-      state.listening = false;
-      updateUI();
+      stopListening();
     };
     try { recognition.start(); } catch (_) {}
   }
@@ -484,12 +615,14 @@
       stopListening();
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       state.speaking = false;
+      speakEnergy = 0;
       setStatus('Paused — Maya kuch nahi sunegi');
     } else {
       setStatus('Ready');
     }
     saveSession();
     updateUI();
+    stopWaveLoopIfIdle();
   }
 
   function toggleMute() {
@@ -578,7 +711,7 @@
         '</button>' +
         '<div class="tm-maya-wave-pill">' +
           '<span class="tm-maya-name">Maya</span>' +
-          '<span class="tm-maya-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+          '<canvas id="tm-maya-3dcanvas" class="tm-maya-3dcanvas" width="90" height="24" aria-hidden="true"></canvas>' +
         '</div>' +
         '<div class="tm-maya-mini-ctrls">' +
           '<button id="tm-dock-chat" type="button" title="Open Maya Chat">💬</button>' +
@@ -602,7 +735,7 @@
         '<div style="display:flex;align-items:center;gap:10px;">' +
           '<img src="/assets/og/logo-64.webp?v=20261223" alt="Maya" class="tm-maya-hdr-img" />' +
           '<div>' +
-            '<div style="font-weight:800;font-size:0.95rem;display:flex;align-items:center;gap:6px;">Maya Jarvis <span class="tm-maya-hdr-bars"><i></i><i></i><i></i><i></i><i></i></span></div>' +
+            '<div style="font-weight:800;font-size:0.95rem;display:flex;align-items:center;gap:6px;">Maya Jarvis <canvas id="tm-maya-hdr-canvas" class="tm-maya-hdr-canvas" width="90" height="22" aria-hidden="true"></canvas></div>' +
             '<div id="tm-maya-status" style="font-size:0.74rem;opacity:0.78;">Ready — Boliye ya likhiye</div>' +
           '</div>' +
         '</div>' +
