@@ -279,10 +279,23 @@
         "Historical preload comparison: Compare GTA 6 estimated size against past massive game releases like Red Dead Redemption 2 and GTA V"
       ],
       "discoveredAt": "2026-12-23T08:44:18.803Z"
+    },
+    {
+      "slug": "gta-6-heist-payout-splitter",
+      "name": "GTA 6 Heist Payout Splitter",
+      "category": "Gaming & Fun",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Scenario presets: Pre-loaded payout splits and cut limitations for classic heists and upcoming GTA 6 heist missions",
+        "Time-per-hour tracker: Estimates real-world time investment and hourly earnings based on average heist completion duration",
+        "Role-based cut advisor: Recommends optimal crew member percentages based on specific heist roles and pre-set cut maximums"
+      ],
+      "discoveredAt": "2026-12-23T16:34:58.384Z"
     }
   ],
   "checkedToday": {
     "gta-6-preorder-price-calculator": "2026-12-23",
-    "gta-6-download-size-calculator": "2026-12-23"
+    "gta-6-download-size-calculator": "2026-12-23",
+    "gta-6-heist-payout-splitter": "2026-12-23"
   }
 }
