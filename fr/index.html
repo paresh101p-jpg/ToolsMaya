@@ -50,7 +50,7 @@
     type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tools Maya","url":"https://toolsmaya.com/","description":"Free, privacy-first browser tools for US finance, PDF redaction, image conversion and everyday converters. Everything runs 100% locally.","inLanguage":"en-US","publisher":{"@type":"Organization","name":"Tools Maya","url":"https://toolsmaya.com/","logo":{"@type":"ImageObject","url":"https://files.catbox.moe/5y07r0.webp","width":600,"height":600}}}</script>
   <link rel="stylesheet" href="styles.css?v=20261222a" />
   <link rel="preload" href="tools_catalog_lite.json" as="fetch" crossorigin />
-  <link rel="modulepreload" href="app.js?v=20261222h" />
+  <link rel="modulepreload" href="app.js?v=20261222j" />
 
   <!-- seo:enhanced -->
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
@@ -134,6 +134,25 @@
       </div>
     </div>
   </header>
+  <style>
+    @media (max-width: 768px) {
+      .topbar .topbar-inner { flex-direction: column; align-items: center; gap: 10px; padding: 10px 12px; }
+      .topbar .brand { justify-content: center; }
+      .topbar .topbar-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; width: 100%; }
+      .topbar .topbar-actions > a,
+      .topbar .topbar-actions > button {
+        min-height: 32px;
+        padding: 5px 9px !important;
+        font-size: 0.76rem !important;
+        line-height: 1.1;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9px;
+      }
+    }
+  </style>
 
   <main class="container" style="position:relative;z-index:1;">
     <div class="search-wrap" style="position:relative;margin:18px 0 6px;">
@@ -1504,7 +1523,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="app.js?v=20261222h" type="module"></script>
+  <script src="app.js?v=20261222j" type="module"></script>
   <script src="grammar-assistant.js?v=20261204g" defer></script>
   <script src="/ai-provider.js" defer></script>
 </body>
