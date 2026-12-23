@@ -318,7 +318,7 @@ if (!activeSlug || detail.style.display === 'none') {
       <h2>${ext.name}</h2>
       <p>${ext.shortDesc}</p>
       <div class="ext-card-foot">
-        <span>Open Full Page (${ext.images.length} Images)</span>
+        <span>Open Full Page</span>
         <span>&rarr;</span>
       </div>
     `;
