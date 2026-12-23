@@ -253,11 +253,21 @@
         "Visual Presets Benchmark: Recommends specific in-game graphics settings (Low, Medium, High, Ultra) tailored to the detected rig"
       ],
       "discoveredAt": "2026-12-22T20:50:19.342Z"
+    },
+    {
+      "slug": "gta-6-preorder-price-calculator",
+      "name": "GTA 6 Pre-Order Price Calculator",
+      "category": "Gaming & Fun",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Platform Selector: Breakdown pricing differences between PS5, Xbox Series X|S, and PC editions",
+        "Release Date Countdown: Live timer counting down to the expected Grand Theft Auto VI launch date",
+        "Trade-In Estimator: Calculate potential savings by trading in current-gen games toward the pre-order"
+      ],
+      "discoveredAt": "2026-12-23T01:21:04.091Z"
     }
   ],
   "checkedToday": {
-    "gta-6-release-countdown": "2026-12-22",
-    "gta-6-map-size-comparison": "2026-12-22",
-    "gta-6-pc-requirements-checker": "2026-12-22"
+    "gta-6-preorder-price-calculator": "2026-12-23"
   }
 }
