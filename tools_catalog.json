@@ -13078,6 +13078,26 @@
       "createdAt": "2026-12-23",
       "rankDate": "2026-12-23",
       "needsFix": false
+    },
+    {
+      "id": 585,
+      "slug": "fantasy-cricket-points-calculator",
+      "name": "Fantasy Cricket Points Calculator (T20, ODI & Test)",
+      "category": "Sports & Cricket",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='8.5' cy='8.5' r='3.5'/><path d='M11 11l6.5 6.5'/><path d='M14 13l3 3'/><path d='M16.5 10.5l2 2'/><path d='M19 7l-2 2'/><path d='M7 18h10'/></svg>",
+      "description": "Calculate fantasy cricket points from batting, bowling, and fielding performance for T20, ODI, and Test matches. Uses editable point values with instant breakdown.",
+      "features": [
+        "T20/ODI/Test formats",
+        "Batting + bowling + fielding points",
+        "Editable point system",
+        "Instant breakdown + export"
+      ],
+      "searchVolume": 60000,
+      "status": "live",
+      "updatedAt": "2026-12-23",
+      "createdAt": "2026-12-23",
+      "rankDate": "2026-12-23",
+      "needsFix": false
     }
   ]
 }

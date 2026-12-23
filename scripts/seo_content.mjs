@@ -7,6 +7,35 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "fantasy-cricket-points-calculator": {
+    tagline: "Calculate fantasy cricket points for T20, ODI, and Test matches with an editable scoring system.",
+    intro: "If you play fantasy cricket, you already know the feeling: a player scores 62 off 35, takes a catch, and you are still guessing the final points. I built this Fantasy Cricket Points Calculator so you can check the math yourself, without opening a cluttered app or signing in.\n\nPick a format (T20, ODI, or Test), enter the batting, bowling, and fielding numbers, and the tool shows a clear points breakdown. The default values follow common fantasy scoring rules, but every point value is editable. That means you can match your own league or contest rules. Everything runs in your browser, and nothing you type is uploaded.",
+    features: [
+      "Calculate points for T20, ODI, and Test formats with format-wise defaults.",
+      "Covers batting, bowling, and fielding actions in one clear breakdown.",
+      "Editable point values so you can match your league or private contest rules.",
+      "Strike rate and economy bonuses/penalties with minimum-over/ball conditions.",
+      "Copy a full summary or download a TXT report with 0–100% progress.",
+      "100% client-side, free to use, no sign-up, and no ads."
+    ],
+    steps: [
+      "Choose the match format: T20, ODI, or Test.",
+      "Review the default point values and edit any value if your league uses different scoring.",
+      "Enter batting details like runs, balls, fours, sixes, and dismissal status.",
+      "Add bowling and fielding numbers (wickets, overs, maidens, catches, run outs, etc.).",
+      "Click “Calculate Points” to see the total and breakdown, then copy or download the report."
+    ],
+    faqs: [
+      {q:"Is this fantasy cricket points calculator free?",a:"Yes. It is completely free to use with no sign-up and no limits."},
+      {q:"Does this tool upload my player or match data?",a:"No. All calculations run in your browser. Your inputs stay on your device."},
+      {q:"Which formats are supported?",a:"You can calculate points for T20, ODI, and Test matches. Each format loads sensible default point values, and you can edit them."},
+      {q:"Can I change the point system to match my league?",a:"Yes. Every point value is editable, including run points, wicket points, bonuses, and penalties. This helps when your league uses different scoring rules."},
+      {q:"Does it include strike rate and economy bonuses?",a:"Yes. Strike rate and economy bonuses/penalties are included for T20 and ODI when the minimum balls or overs condition is met. You can see the exact impact in the breakdown."},
+      {q:"Is this an official Dream11 or fantasy app calculator?",a:"No. This is an independent, generic fantasy cricket points calculator by Tools Maya. It is not affiliated with Dream11 or any fantasy platform. Always check your contest's official scoring rules."},
+      {q:"Can I save or share the result?",a:"Yes. You can copy the full summary to your clipboard or download a TXT report for your records."}
+    ]
+  },
+
   "bulk-qr-code-generator": {
     tagline: "Generate QR codes in bulk from a CSV or list — download them all as a ZIP.",
     intro: "Making QR codes one by one is fine for a single link. It gets old fast when you have 50 product URLs, event tickets, or payment links. I built this Bulk QR Code Generator so you can paste a list (or upload a CSV), generate QR codes in one go, and download the whole batch as a ZIP.\n\nYou can map which CSV column becomes the QR value and which one becomes the file name. Pick the size, margin, and colors, then export. Everything runs in your browser — your links and data never leave your device.",
