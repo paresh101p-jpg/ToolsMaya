@@ -1,19 +1,19 @@
 {
   "strong-password-generator": {
-    "lastCheckedCommit": "f6bdaef306195609eb2204efac57a38f23159610",
+    "lastCheckedCommit": "9519f39f41ac662f62f7546f9727176221dd279c",
     "knownFeatures": [
       "Upgrade all 4 live tools",
       "feat(tool): add Print + Web"
     ]
   },
   "fraction-to-decimal": {
-    "lastCheckedCommit": "f6bdaef306195609eb2204efac57a38f23159610",
+    "lastCheckedCommit": "9519f39f41ac662f62f7546f9727176221dd279c",
     "knownFeatures": [
       "Upgrade all 4 live tools"
     ]
   },
   "us-passport-photo-maker": {
-    "lastCheckedCommit": "f6bdaef306195609eb2204efac57a38f23159610",
+    "lastCheckedCommit": "9519f39f41ac662f62f7546f9727176221dd279c",
     "knownFeatures": [
       "Fix passport photo tool: keep",
       "Upgrade all 4 live tools",
@@ -21,7 +21,7 @@
     ]
   },
   "local-pdf-redactor": {
-    "lastCheckedCommit": "f6bdaef306195609eb2204efac57a38f23159610",
+    "lastCheckedCommit": "9519f39f41ac662f62f7546f9727176221dd279c",
     "knownFeatures": [
       "Fix PDF Redactor: real PDF",
       "Upgrade all 4 live tools",
@@ -29,20 +29,20 @@
     ]
   },
   "exif-metadata-remover": {
-    "lastCheckedCommit": "f6bdaef306195609eb2204efac57a38f23159610",
+    "lastCheckedCommit": "9519f39f41ac662f62f7546f9727176221dd279c",
     "knownFeatures": [
       "Add Image EXIF & GPS"
     ]
   },
   "us-freelance-invoice-generator": {
-    "lastCheckedCommit": "f6bdaef306195609eb2204efac57a38f23159610",
+    "lastCheckedCommit": "9519f39f41ac662f62f7546f9727176221dd279c",
     "knownFeatures": [
       "P4: Add state tax estimation",
       "feat(new tool): us-freelance-invoice-generator — live"
     ]
   },
   "mortgage-hoa-simulator": {
-    "lastCheckedCommit": "f6bdaef306195609eb2204efac57a38f23159610",
+    "lastCheckedCommit": "9519f39f41ac662f62f7546f9727176221dd279c",
     "knownFeatures": [
       "Add US Mortgage + Property",
       "feat: add Savings Goal Calculator",
@@ -50,19 +50,19 @@
     ]
   },
   "roth-ira-401k-visualizer": {
-    "lastCheckedCommit": "f6bdaef306195609eb2204efac57a38f23159610",
+    "lastCheckedCommit": "9519f39f41ac662f62f7546f9727176221dd279c",
     "knownFeatures": [
       "feat(new tool): roth-ira-401k-visualizer — retirement"
     ]
   },
   "hourly-to-salary-overtime": {
-    "lastCheckedCommit": "f6bdaef306195609eb2204efac57a38f23159610",
+    "lastCheckedCommit": "9519f39f41ac662f62f7546f9727176221dd279c",
     "knownFeatures": [
       "feat(new tool): hourly-to-salary-overtime — salary"
     ]
   },
   "bulk-webp-avif-converter": {
-    "lastCheckedCommit": "f6bdaef306195609eb2204efac57a38f23159610",
+    "lastCheckedCommit": "9519f39f41ac662f62f7546f9727176221dd279c",
     "knownFeatures": [
       "Fix Bulk Converter: real AVIF",
       "Add Bulk Image Compressor &"

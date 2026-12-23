@@ -265,9 +265,24 @@
         "Trade-In Estimator: Calculate potential savings by trading in current-gen games toward the pre-order"
       ],
       "discoveredAt": "2026-12-23T01:21:04.091Z"
+    },
+    {
+      "slug": "gta-6-download-size-calculator",
+      "name": "GTA 6 Download Size Calculator",
+      "category": "Gaming & Fun",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Platform comparison: Compare estimated download sizes and storage requirements across PS5, Xbox Series X/S, and PC",
+        "Pre-load countdown timer: Real-time countdown to anticipated pre-load and official release dates to calculate required download window",
+        "Data cap warning: Calculate potential Internet service provider overage fees or data cap exhaustion based on regional broadband limits",
+        "SSD vs HDD performance impact: Advisory notes on loading times and texture streaming requirements specifically for storage hardware types",
+        "Historical preload comparison: Compare GTA 6 estimated size against past massive game releases like Red Dead Redemption 2 and GTA V"
+      ],
+      "discoveredAt": "2026-12-23T08:44:18.803Z"
     }
   ],
   "checkedToday": {
-    "gta-6-preorder-price-calculator": "2026-12-23"
+    "gta-6-preorder-price-calculator": "2026-12-23",
+    "gta-6-download-size-calculator": "2026-12-23"
   }
 }
