@@ -8163,6 +8163,20 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-zip-file-creator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/stories/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -8189,6 +8203,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-sign-pdf-online-free.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-zip-file-creator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/app-store-screenshot-size-checker</loc>
@@ -15118,6 +15139,11 @@
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/es/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/es/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -18041,6 +18067,11 @@
     <loc>https://toolsmaya.com/pt/tools/markdown-to-pdf-converter</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/about</loc>
@@ -20968,6 +20999,11 @@
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/hi/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/hi/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -23891,6 +23927,11 @@
     <loc>https://toolsmaya.com/fr/tools/markdown-to-pdf-converter</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/about</loc>
@@ -26818,6 +26859,11 @@
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/de/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/de/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -29741,6 +29787,11 @@
     <loc>https://toolsmaya.com/ar/tools/markdown-to-pdf-converter</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/about</loc>
@@ -32668,6 +32719,11 @@
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ja/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ja/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -35591,6 +35647,11 @@
     <loc>https://toolsmaya.com/zh/tools/markdown-to-pdf-converter</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/about</loc>
@@ -38518,6 +38579,11 @@
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/id/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/id/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -41441,6 +41507,11 @@
     <loc>https://toolsmaya.com/ko/tools/markdown-to-pdf-converter</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/about</loc>
@@ -44368,6 +44439,11 @@
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ru/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ru/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -47291,6 +47367,11 @@
     <loc>https://toolsmaya.com/tr/tools/markdown-to-pdf-converter</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/about</loc>
@@ -50218,6 +50299,11 @@
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/vi/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/vi/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -53141,6 +53227,11 @@
     <loc>https://toolsmaya.com/it/tools/markdown-to-pdf-converter</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/about</loc>
@@ -56068,6 +56159,11 @@
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/pl/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/pl/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -58991,6 +59087,11 @@
     <loc>https://toolsmaya.com/nl/tools/markdown-to-pdf-converter</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/about</loc>
@@ -61918,6 +62019,11 @@
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/sv/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/sv/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -64841,6 +64947,11 @@
     <loc>https://toolsmaya.com/da/tools/markdown-to-pdf-converter</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/about</loc>
@@ -67768,6 +67879,11 @@
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/no/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/no/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -70691,6 +70807,11 @@
     <loc>https://toolsmaya.com/fi/tools/markdown-to-pdf-converter</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/about</loc>
@@ -73618,6 +73739,11 @@
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/he/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/he/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -76541,6 +76667,11 @@
     <loc>https://toolsmaya.com/cs/tools/markdown-to-pdf-converter</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/about</loc>
@@ -79468,6 +79599,11 @@
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/el/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/el/about</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -82391,6 +82527,11 @@
     <loc>https://toolsmaya.com/th/tools/markdown-to-pdf-converter</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://files.catbox.moe/dkfpnx.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/zip-file-creator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/sru2hl.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/about</loc>

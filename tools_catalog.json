@@ -12888,6 +12888,27 @@
       "createdAt": "2026-12-23",
       "rankDate": "2026-12-23",
       "needsFix": false
+    },
+    {
+      "id": 576,
+      "slug": "zip-file-creator",
+      "name": "ZIP File Creator — Compress Files to ZIP",
+      "category": "Compression & Zip Tools",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M21 8v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8'/><rect x='3' y='3' width='18' height='5' rx='1'/><path d='M10 12h4'/></svg>",
+      "description": "Create a ZIP file from multiple files in your browser. Fast local compression with live progress and one-click download — 100% private, no upload.",
+      "features": [
+        "Add multiple files and create a single ZIP archive.",
+        "Choose compression level (store, fast, normal, best).",
+        "Live 0–100% progress while files are packed and compressed.",
+        "Automatic duplicate-name handling inside the ZIP.",
+        "100% client-side — files never leave your device."
+      ],
+      "searchVolume": 45000,
+      "status": "live",
+      "updatedAt": "2026-12-23",
+      "createdAt": "2026-12-23",
+      "rankDate": "2026-12-23",
+      "needsFix": false
     }
   ]
 }

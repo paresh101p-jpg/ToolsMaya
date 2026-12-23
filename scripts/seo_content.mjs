@@ -7,6 +7,35 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "zip-file-creator": {
+    tagline: "Make a ZIP file from multiple files in your browser — fast, private, no upload.",
+    intro: "Sometimes you just need to bundle a few files and send them as one ZIP. No cloud upload, no account, no waiting for a server. I built this ZIP File Creator so you can pick your files, pack them into a ZIP, and download it right away.\n\nYou can add as many files as you need, choose the compression level, and watch the progress as the archive is built. Everything happens on your device. Your files never leave your browser, which makes it a handy option for documents, photos, or anything you would rather not upload to a random site.",
+    features: [
+      "Add multiple files at once and create a single ZIP archive.",
+      "Choose compression level: store, fast, normal, or best.",
+      "Live 0–100% progress while files are added and compressed.",
+      "Handles duplicate file names safely inside the archive.",
+      "Custom ZIP file name before download.",
+      "100% client-side — no uploads, no sign-up, no file tracking."
+    ],
+    steps: [
+      "Click “Choose Files” and select one or more files.",
+      "Check the file list and remove anything you do not want in the ZIP.",
+      "Set the ZIP name and compression level.",
+      "Click “Create ZIP & Download” and watch the live progress.",
+      "Save the ZIP file to your device."
+    ],
+    faqs: [
+      {q:"Is this ZIP creator free?",a:"Yes. You can create ZIP files for free with no sign-up."},
+      {q:"Do my files get uploaded anywhere?",a:"No. The ZIP is created in your browser. Your files stay on your device."},
+      {q:"Can I add multiple files?",a:"Yes. Select multiple files at once, or use “Add More Files” to add another batch."},
+      {q:"Can I choose compression level?",a:"Yes. You can pick Store (no compression), Fast, Normal, or Best compression."},
+      {q:"Is there a file size limit?",a:"The tool does not set its own limit. Very large files depend on your device memory and browser."},
+      {q:"What if two files have the same name?",a:"The tool automatically renames duplicates inside the ZIP (for example file-1.txt) so nothing gets overwritten."},
+      {q:"Does it work on mobile?",a:"Yes. It works on modern mobile browsers, though large archives are easier on desktop."}
+    ]
+  },
+
   "markdown-to-pdf-converter": {
     tagline: "Turn Markdown into a clean PDF or HTML file — no uploads, no account.",
     intro: "Markdown is great for writing, but sharing a .md file is not always practical. Sometimes you need a clean PDF for a client, a class, or a quick document you can attach to an email. I built this Markdown to PDF Converter so you can paste your Markdown, see the preview, and export a neat file without sending your content anywhere.\n\nIt handles the stuff people actually use: headings, lists, tables, code blocks, quotes, and links. You can pick A4 or Letter, adjust margins and font size, and download as PDF or HTML. Everything runs in your browser, so your notes and drafts stay on your device.",
