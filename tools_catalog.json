@@ -12973,6 +12973,27 @@
       "createdAt": "2026-12-23",
       "rankDate": "2026-12-23",
       "needsFix": false
+    },
+    {
+      "id": 580,
+      "slug": "byo-api-language-translator",
+      "name": "BYO API Key Language Translator",
+      "category": "Language & Translation",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M5 8l6 6'/><path d='M4 14l6-6 2-3'/><path d='M2 5h12'/><path d='M7 2h1'/><path d='M22 22l-5-10-5 10'/><path d='M14 18h6'/></svg>",
+      "description": "Translate text using your own API key (Google Cloud Translation or LibreTranslate-compatible endpoint). Runs from your browser only — no ToolsMaya server, no key storage on our side.",
+      "features": [
+        "Bring your own API key: Google Cloud Translation v2 or LibreTranslate-compatible endpoint.",
+        "Translate between 40+ languages with auto-detect source option.",
+        "Your key and text go directly from your browser to the provider you choose.",
+        "Copy translation, swap languages, and optional local key memory on your device.",
+        "Live 0–100% progress while translating — 100% client-side request flow."
+      ],
+      "searchVolume": 150000,
+      "status": "live",
+      "updatedAt": "2026-12-23",
+      "createdAt": "2026-12-23",
+      "rankDate": "2026-12-23",
+      "needsFix": false
     }
   ]
 }

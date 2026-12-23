@@ -65,6 +65,35 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  "byo-api-language-translator": {
+    tagline: "Translate text with your own API key — private, simple, and fully in your browser.",
+    intro: "Most online translators are easy to use, but you do not always know where your text goes. I built this BYO API Key Language Translator for people who want the convenience of quick translation without handing their content to a random website. You bring your own API key (Google Cloud Translation v2 or a LibreTranslate-compatible endpoint), and the request goes directly from your browser to that provider.\n\nThis is useful when you already have an API key, when you need a specific provider, or when you want more control over privacy. Add your key, pick the source and target languages, paste your text, and translate. ToolsMaya does not proxy your request and does not store your key on any server. If you choose, you can save the key locally on your own device for next time.",
+    features: [
+      "Use your own Google Cloud Translation API key or a LibreTranslate-compatible endpoint.",
+      "Translate between 40+ languages with auto-detect source support.",
+      "Requests go directly from your browser to the provider you choose.",
+      "Copy translation, swap languages, and clear text quickly.",
+      "Optional localStorage setting to remember key/endpoint on your device (off by default).",
+      "Live 0–100% progress during translation — no ToolsMaya server in the middle."
+    ],
+    steps: [
+      "Choose a provider (Google Cloud Translation or LibreTranslate-compatible endpoint).",
+      "Paste your own API key (and endpoint URL if using LibreTranslate).",
+      "Select source and target languages, then paste your text.",
+      "Click “Translate” and watch the live progress.",
+      "Copy the translated text or swap languages for another pass."
+    ],
+    faqs: [
+      {q:"Is this translator free?",a:"The tool on ToolsMaya is free. Your translation provider may charge based on your own API plan or key usage."},
+      {q:"Do you store my API key or text?",a:"No. The request is sent directly from your browser to the provider you choose. ToolsMaya does not store your key or text on a server."},
+      {q:"Which providers are supported?",a:"You can use a Google Cloud Translation v2 API key or a LibreTranslate-compatible endpoint (with an optional key, depending on the provider)."},
+      {q:"Do I need my own API key?",a:"Yes for Google Cloud Translation. For LibreTranslate-compatible services, it depends on the endpoint you use."},
+      {q:"Why did my translation fail?",a:"Common reasons are an invalid key, missing API enablement, wrong endpoint URL, or CORS restrictions on the provider. Check the error message and your provider settings."},
+      {q:"Can I save my key for later?",a:"Yes. You can enable “Remember key/endpoint on this device” to store it in your browser localStorage. It stays off by default."},
+      {q:"Does it work on mobile?",a:"Yes. The interface works on mobile browsers. Translation quality and speed depend on the provider you choose."}
+    ]
+  },
+
   "printable-calendar-maker": {
     tagline: "Make a clean printable calendar for any month or year — then download it as PDF or PNG.",
     intro: "A good calendar should be boring in the best way: clear dates, enough space to write, and no clutter. I built this Printable Calendar Maker for the moments when you need one fast — a monthly planner for your desk, a yearly calendar for a wall, or a simple schedule with your own holidays marked in.\n\nPick the month or a full year, choose your country/locale so the month and weekday names feel familiar, and add your own events like exams, birthdays, or office holidays. You can change the accent color, set the paper size, and download a ready-to-print PDF or PNG. Everything happens in your browser, so your plans stay private.",

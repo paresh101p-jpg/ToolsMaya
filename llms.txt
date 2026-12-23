@@ -588,11 +588,13 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Bulk QR Code Generator — From CSV or List](https://toolsmaya.com/?tool=bulk-qr-code-generator): Generate QR codes in bulk from a CSV or list. Preview, download individual PNGs, or export all as a ZIP — 100% client-side, no upload.
 - [Gold & Silver Price Calculator](https://toolsmaya.com/?tool=gold-silver-price-calculator): Calculate gold and silver prices by weight, purity, making charges, tax, and discount. Supports global currencies and countries with an instant transparent breakdown — 100% client-side.
 - [Printable Calendar Maker & PDF Generator](https://toolsmaya.com/?tool=printable-calendar-maker): Create a printable monthly or yearly calendar with custom events, country locale, and colors. Download as PDF or PNG — 100% client-side, no signup.
+- [BYO API Key Language Translator](https://toolsmaya.com/?tool=byo-api-language-translator): Translate text using your own API key (Google Cloud Translation or LibreTranslate-compatible endpoint). Runs from your browser only — no ToolsMaya server, no key storage on our side.
 
 ## Guides
 
 - [72+ Trending 9:16 AI Image Prompts Guide | Tools Maya](https://toolsmaya.com/blog/trending-ai-image-prompts-guide): Copy-paste 72+ trending 9:16 AI image prompts for Google Flow, Gemini, and Nano Banana. Keep your real face and body proportions from any reference photo.
 - [Bulk QR Code Generator — From CSV or List Guide | Tools Maya](https://toolsmaya.com/blog/bulk-qr-code-generator): Generate QR codes in bulk from a CSV or list. Preview, download individual PNGs, or export all as a ZIP — 100% client-side, no upload. Free, private.
+- [BYO API Key Language Translator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/byo-api-language-translator): Translate text using your own API key (Google Cloud Translation or LibreTranslate-compatible endpoint). Runs from your browser only — no ToolsMaya server.
 - [CSV Merger & Combiner — Merge Multiple CSV Files Guide](https://toolsmaya.com/blog/csv-merger-combiner): Merge multiple CSV files into one clean CSV in your browser. Match columns by header, remove duplicates, and download the combined file — 100% private.
 - [Gold & Silver Price Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/gold-silver-price-calculator): Calculate gold and silver prices by weight, purity, making charges, tax, and discount. Supports global currencies and countries with an instant transparent.
 - [Markdown to PDF Converter: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/markdown-to-pdf-converter): Convert Markdown to a clean PDF or HTML file in your browser. Live preview, A4/Letter sizes, custom margins, and one-click export — 100% private, no upload.
