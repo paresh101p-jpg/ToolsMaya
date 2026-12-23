@@ -255,7 +255,11 @@ if (activeSlug) {
               <span class="ext-status ${ext.live ? 'live' : 'soon'}" style="display:inline-block;margin-top:6px;">${ext.status}</span>
             </div>
           </div>
-          <a class="ext-cta" href="${ext.url}" target="_blank" rel="noopener noreferrer">${ext.live ? 'Add to Chrome — Free →' : 'View on Chrome Web Store (Pending Review) →'}</a>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+            <a class="ext-cta" href="${ext.url}" target="_blank" rel="noopener noreferrer">${ext.live ? 'Add to Chrome — Free →' : 'View on Chrome Web Store (Pending Review) →'}</a>
+            <button id="ext-share-btn" type="button" class="btn-ghost" style="padding:11px 16px;border-radius:12px;border:1px solid var(--border,rgba(148,163,184,0.35));background:var(--surface,rgba(255,255,255,0.85));color:var(--text,inherit);font:inherit;font-size:0.9rem;font-weight:700;cursor:pointer;">📤 Share</button>
+            <button id="ext-suggest-btn" type="button" class="btn-ghost" style="padding:11px 16px;border-radius:12px;border:1px solid var(--border,rgba(148,163,184,0.35));background:var(--surface,rgba(255,255,255,0.85));color:var(--text,inherit);font:inherit;font-size:0.9rem;font-weight:700;cursor:pointer;">💡 Suggest Tool</button>
+          </div>
         </div>
         <div style="font-size:1.02rem;line-height:1.8;display:flex;flex-direction:column;gap:14px;">${ext.seoDesc.split("\n\n").map(p => `<p style="margin:0;">${p}</p>`).join("")}</div>
       </div>
@@ -301,7 +305,139 @@ if (activeSlug) {
         </div>
       </div>
     `;
+
+    const shareBtn = document.getElementById('ext-share-btn');
+    if (shareBtn) {
+      shareBtn.onclick = async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: ext.name, text: ext.shortDesc, url: location.href });
+            return;
+          } catch (_) {}
+        }
+        try {
+          await navigator.clipboard.writeText(location.href);
+        } catch (_) {
+          const inp = document.createElement('input');
+          inp.value = location.href;
+          document.body.appendChild(inp);
+          inp.select();
+          document.execCommand('copy');
+          inp.remove();
+        }
+        shareBtn.textContent = '✅ Link Copied!';
+        setTimeout(() => { shareBtn.textContent = '📤 Share'; }, 1800);
+      };
+    }
+
+    const suggestBtn = document.getElementById('ext-suggest-btn');
+    if (suggestBtn) {
+      suggestBtn.onclick = () => openExtSuggestModal(ext);
+    }
   }
+}
+
+function openExtSuggestModal(ext) {
+  let modal = document.getElementById('maya-ext-suggest-modal');
+  if (modal) modal.remove();
+
+  modal = document.createElement('div');
+  modal.id = 'maya-ext-suggest-modal';
+  modal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.65);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;';
+  modal.innerHTML = `
+    <div style="width:100%;max-width:480px;background:var(--surface,#fff);color:var(--text,#0f172a);border:1px solid var(--border,rgba(148,163,184,0.35));border-radius:18px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,0.28);position:relative;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+        <h3 style="margin:0;font-size:1.15rem;">💡 Suggest Tool / Report Bug</h3>
+        <button id="ext-sug-close" type="button" aria-label="Close" style="background:transparent;border:none;font-size:1.25rem;cursor:pointer;color:inherit;padding:4px 8px;">✕</button>
+      </div>
+      <div id="ext-sug-tabs" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;">
+        <button type="button" data-mode="this" style="padding:8px 10px;border-radius:10px;border:1px solid #6366f1;background:#6366f1;color:#fff;font-weight:700;font-size:0.82rem;cursor:pointer;">Update Extension</button>
+        <button type="button" data-mode="bug" style="padding:8px 10px;border-radius:10px;border:1px solid var(--border,rgba(148,163,184,0.35));background:transparent;color:inherit;font-weight:600;font-size:0.82rem;cursor:pointer;">Report Bug</button>
+        <button type="button" data-mode="new" style="padding:8px 10px;border-radius:10px;border:1px solid var(--border,rgba(148,163,184,0.35));background:transparent;color:inherit;font-weight:600;font-size:0.82rem;cursor:pointer;">New Idea</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <input id="ext-sug-name" type="text" value="${ext.name.replace(/"/g, '&quot;')}" placeholder="Extension or Tool Name" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(148,163,184,0.35));background:transparent;color:inherit;font:inherit;font-size:0.9rem;" />
+        <textarea id="ext-sug-desc" rows="4" placeholder="Describe the feature, update, or bug..." style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(148,163,184,0.35));background:transparent;color:inherit;font:inherit;font-size:0.9rem;resize:vertical;"></textarea>
+        <input id="ext-sug-email" type="email" placeholder="Your email (optional, for reply)" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(148,163,184,0.35));background:transparent;color:inherit;font:inherit;font-size:0.9rem;" />
+        <div id="ext-sug-status" style="font-size:0.85rem;min-height:18px;"></div>
+        <button id="ext-sug-submit" type="button" style="padding:11px 16px;border-radius:12px;border:none;background:linear-gradient(135deg,#6366f1,#ec4899);color:#fff;font:inherit;font-size:0.94rem;font-weight:700;cursor:pointer;">Send Suggestion →</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  let activeMode = 'this';
+  const nameInput = modal.querySelector('#ext-sug-name');
+  const descInput = modal.querySelector('#ext-sug-desc');
+  const emailInput = modal.querySelector('#ext-sug-email');
+  const statusEl = modal.querySelector('#ext-sug-status');
+  const submitBtn = modal.querySelector('#ext-sug-submit');
+  const tabs = modal.querySelectorAll('#ext-sug-tabs button');
+
+  tabs.forEach((btn) => {
+    btn.onclick = () => {
+      activeMode = btn.dataset.mode;
+      tabs.forEach((b) => {
+        const active = b === btn;
+        b.style.background = active ? '#6366f1' : 'transparent';
+        b.style.color = active ? '#fff' : 'inherit';
+        b.style.borderColor = active ? '#6366f1' : 'var(--border,rgba(148,163,184,0.35))';
+        b.style.fontWeight = active ? '700' : '600';
+      });
+      nameInput.value = activeMode === 'new' ? '' : ext.name;
+      nameInput.placeholder = activeMode === 'new' ? 'Suggested Tool or Extension Name' : 'Extension Name';
+    };
+  });
+
+  modal.querySelector('#ext-sug-close').onclick = () => modal.remove();
+  modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
+
+  submitBtn.onclick = async () => {
+    const title = nameInput.value.trim();
+    const desc = descInput.value.trim();
+    if (!title || !desc) {
+      statusEl.style.color = '#ef4444';
+      statusEl.textContent = 'Please enter both a name and details.';
+      return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    statusEl.textContent = '';
+
+    const typeLabel = activeMode === 'bug' ? 'Extension Bug Report' : (activeMode === 'this' ? 'Extension Update Request' : 'New Tool / Extension Idea');
+    const payload = {
+      _subject: `Tools Maya ${typeLabel}: ${title}`,
+      _template: 'table',
+      _captcha: 'false',
+      Type: typeLabel,
+      Tool_Name: title,
+      Extension_Slug: ext.slug,
+      Page_URL: location.href,
+      Details: desc,
+      User_Email: emailInput.value.trim() || 'Not provided'
+    };
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/Paresh101p@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success !== false) {
+        statusEl.style.color = '#10b981';
+        statusEl.textContent = '✅ Thank you! Your feedback has been sent.';
+        setTimeout(() => modal.remove(), 1600);
+      } else {
+        throw new Error('Failed');
+      }
+    } catch (_) {
+      statusEl.style.color = '#ef4444';
+      statusEl.textContent = 'Could not send right now. Please try again.';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Suggestion →';
+    }
+  };
 }
 
 if (!activeSlug || detail.style.display === 'none') {
