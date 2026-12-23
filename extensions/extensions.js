@@ -31,8 +31,8 @@ const EXTENSIONS = [
     status: "Published",
     live: true,
     images: [
-      "https://files.catbox.moe/q08s62.png",
       "https://files.catbox.moe/16g999.png",
+      "https://files.catbox.moe/q08s62.png",
       "https://files.catbox.moe/f5o7ti.png",
       "https://files.catbox.moe/z3lmim.png",
       "https://files.catbox.moe/6kiqd0.png",
