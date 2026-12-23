@@ -52,3 +52,53 @@
     IDS.forEach(function(id){ gtag('event', 'tm_click', payload); });
   }, true);
 })();
+
+(function () {
+  function mountFloatingShare() {
+    if (!document.body || document.getElementById('tm-float-share')) return;
+    var btn = document.createElement('button');
+    btn.id = 'tm-float-share';
+    btn.type = 'button';
+    btn.className = 'tm-float-share';
+    btn.setAttribute('aria-label', 'Share this page');
+    btn.innerHTML =
+      '<span class="tm-float-share-ico" aria-hidden="true">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+          '<circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle>' +
+          '<line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>' +
+        '</svg>' +
+      '</span>' +
+      '<span class="tm-float-share-lbl">Share</span>';
+
+    var lbl = btn.querySelector('.tm-float-share-lbl');
+    btn.addEventListener('click', async function () {
+      var url = location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: document.title, url: url });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch (_) {
+        var inp = document.createElement('input');
+        inp.value = url;
+        document.body.appendChild(inp);
+        inp.select();
+        document.execCommand('copy');
+        inp.remove();
+      }
+      lbl.textContent = 'Copied!';
+      setTimeout(function () { lbl.textContent = 'Share'; }, 1800);
+    });
+    document.body.appendChild(btn);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountFloatingShare);
+  } else {
+    mountFloatingShare();
+  }
+})();
