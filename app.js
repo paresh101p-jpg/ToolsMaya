@@ -1212,14 +1212,14 @@ function attachToolReviews(tool, workspace) {
   title.style.cssText = 'margin:0;font-size:1.05rem;';
 
   const summary = document.createElement('div');
-  summary.style.cssText = 'font-size:0.9rem;font-weight:600;color:#f59e0b;';
   const curStats = sharedToolRatings[tool.slug];
   if (curStats && curStats.count > 0) {
     const avg = curStats.sum / curStats.count;
     summary.textContent = `★ ${avg.toFixed(1)} / 5 (${curStats.count} ${curStats.count === 1 ? 'review' : 'reviews'})`;
-    summary.style.color = ratingColor(avg);
+    summary.style.cssText = `font-size:0.84rem;font-weight:700;padding:4px 12px;border-radius:999px;background:${ratingColor(avg)};color:#ffffff;box-shadow:0 2px 8px rgba(22,163,74,0.22);`;
   } else {
     summary.textContent = 'Be the first to rate this tool';
+    summary.style.cssText = 'font-size:0.86rem;font-weight:600;color:var(--text-muted,#64748b);';
   }
 
   header.appendChild(title);
@@ -1239,20 +1239,32 @@ function attachToolReviews(tool, workspace) {
     formWrap.appendChild(thanks);
   } else {
     let selected = 0;
+    const starLabels = ['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent!'];
     const starRow = document.createElement('div');
-    starRow.style.cssText = 'display:flex;align-items:center;gap:6px;';
+    starRow.style.cssText = 'display:flex;align-items:center;gap:6px;flex-wrap:wrap;';
     starRow.setAttribute('role', 'radiogroup');
     starRow.setAttribute('aria-label', 'Rate 1 to 5 stars');
 
+    const starPrefix = document.createElement('span');
+    starPrefix.textContent = 'Your Rating:';
+    starPrefix.style.cssText = 'font-size:0.84rem;font-weight:600;color:var(--text-muted,#64748b);margin-right:4px;';
+    starRow.appendChild(starPrefix);
+
     const starButtons = [];
+    const starLabelEl = document.createElement('span');
+    starLabelEl.style.cssText = 'font-size:0.82rem;font-weight:700;margin-left:6px;';
+
     const paintStars = (val) => {
       const col = ratingColor(val);
       starButtons.forEach((b, idx) => {
         const active = idx < val;
         b.textContent = active ? '★' : '☆';
         b.style.color = active ? col : 'var(--text-muted,#94a3b8)';
+        b.style.transform = active ? 'scale(1.08)' : 'scale(1)';
         b.setAttribute('aria-checked', idx + 1 === selected ? 'true' : 'false');
       });
+      starLabelEl.textContent = val > 0 ? starLabels[val] : '';
+      starLabelEl.style.color = val > 0 ? col : '';
     };
 
     for (let i = 1; i <= 5; i++) {
@@ -1261,25 +1273,27 @@ function attachToolReviews(tool, workspace) {
       btn.textContent = '☆';
       btn.setAttribute('role', 'radio');
       btn.setAttribute('aria-label', `${i} star${i > 1 ? 's' : ''}`);
-      btn.style.cssText = 'background:none;border:none;font-size:1.6rem;cursor:pointer;padding:2px 4px;line-height:1;color:var(--text-muted,#94a3b8);';
+      btn.style.cssText = 'background:none;border:none;font-size:1.75rem;cursor:pointer;padding:2px 3px;line-height:1;color:var(--text-muted,#94a3b8);transition:transform 0.12s,color 0.12s;';
       btn.onmouseenter = () => paintStars(i);
       btn.onmouseleave = () => paintStars(selected);
       btn.onclick = () => { selected = i; paintStars(selected); };
       starButtons.push(btn);
       starRow.appendChild(btn);
     }
+    starRow.appendChild(starLabelEl);
 
     const nameInput = document.createElement('input');
     nameInput.type = 'text';
     nameInput.maxLength = 60;
     nameInput.placeholder = 'Your name (optional)';
-    nameInput.style.cssText = 'padding:8px 10px;border-radius:8px;border:1px solid var(--border-outer,rgba(148,163,184,0.35));background:transparent;color:inherit;font-size:0.88rem;';
+    nameInput.style.cssText = 'padding:9px 12px;border-radius:8px;border:1px solid var(--border-outer,rgba(148,163,184,0.35));background:var(--surface,#ffffff);color:inherit;font-size:0.88rem;';
 
     const commentInput = document.createElement('textarea');
     commentInput.maxLength = 500;
     commentInput.rows = 2;
+    commentInput.dataset.kiloGrammarAttached = '1';
     commentInput.placeholder = 'Write a short review (optional)...';
-    commentInput.style.cssText = 'padding:8px 10px;border-radius:8px;border:1px solid var(--border-outer,rgba(148,163,184,0.35));background:transparent;color:inherit;font-size:0.88rem;resize:vertical;';
+    commentInput.style.cssText = 'padding:9px 12px;border-radius:8px;border:1px solid var(--border-outer,rgba(148,163,184,0.35));background:var(--surface,#ffffff);color:inherit;font-size:0.88rem;resize:vertical;';
 
     const actionRow = document.createElement('div');
     actionRow.style.cssText = 'display:flex;align-items:center;gap:10px;flex-wrap:wrap;';
@@ -1288,6 +1302,7 @@ function attachToolReviews(tool, workspace) {
     submitBtn.type = 'button';
     submitBtn.className = 'btn-primary btn-sm';
     submitBtn.textContent = 'Submit Review';
+    submitBtn.style.cssText = 'padding:8px 18px;font-weight:700;border-radius:8px;opacity:1;cursor:pointer;';
 
     const statusEl = document.createElement('span');
     statusEl.style.cssText = 'font-size:0.82rem;';
@@ -1422,7 +1437,9 @@ function attachToolReviews(tool, workspace) {
     if (!box.isConnected) return;
     listWrap.textContent = '';
     if (!reviews.length) {
-      emptyMsg.textContent = 'No reviews yet. Be the first to share your experience!';
+      emptyMsg.textContent = (curStats && curStats.count > 0)
+        ? `Rated ★ ${(curStats.sum / curStats.count).toFixed(1)} by ${curStats.count} ${curStats.count === 1 ? 'user' : 'users'} — share a written review above!`
+        : 'No reviews yet. Be the first to share your experience!';
       listWrap.appendChild(emptyMsg);
     } else {
       reviews.forEach((r) => listWrap.appendChild(renderReviewItem(r)));
