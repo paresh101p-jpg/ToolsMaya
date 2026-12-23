@@ -289,16 +289,26 @@
     if (!voices.length) return null;
     var targetLang = detectTextLang(text).toLowerCase();
     var baseLang = targetLang.split('-')[0];
-    var langVoices = voices.filter(function (vo) {
+    var maleRe = /\b(david|mark|daniel|alex|fred|george|james|ryan|guy|eric|christopher|andrew|brian|steffan|roger|hemant|madhur|ravi|prabhat|male|man)\b/i;
+    var femalePool = voices.filter(function (vo) { return !maleRe.test(vo.name); });
+    if (!femalePool.length) femalePool = voices;
+
+    var langVoices = femalePool.filter(function (vo) {
       var l = (vo.lang || '').toLowerCase();
       return l === targetLang || l.startsWith(baseLang + '-') || l === baseLang;
     });
-    var pool = langVoices.length ? langVoices : voices;
-    var naturalHints = ['natural', 'online', 'google', 'swara', 'neerja', 'dhwani', 'aria', 'jenny', 'samantha', 'helena', 'sabina', 'amelie', 'kyoko', 'zira', 'female', 'woman'];
-    for (var i = 0; i < naturalHints.length; i++) {
-      var h = naturalHints[i];
-      var match = pool.find(function (vo) { return vo.name.toLowerCase().includes(h); });
-      if (match) return match;
+    var pool = langVoices.length ? langVoices : femalePool;
+
+    var priority = [
+      'swara', 'neerja', 'aria', 'jenny', 'emma', 'ava', 'sonia', 'libby',
+      'google हिन्दी', 'google uk english female', 'google us english',
+      'natural', 'online', 'neural', 'google',
+      'samantha', 'lekha', 'dhwani', 'helena', 'sabina', 'amelie', 'kyoko', 'karen', 'victoria', 'zira'
+    ];
+    for (var i = 0; i < priority.length; i++) {
+      var p = priority[i];
+      var hit = pool.find(function (vo) { return vo.name.toLowerCase().includes(p); });
+      if (hit) return hit;
     }
     return pool[0];
   }
@@ -306,7 +316,7 @@
   function cleanForSpeech(text) {
     return String(text || '')
       .replace(/https?:\/\/\S+/g, '')
-      .replace(/[*_`#>~]/g, '')
+      .replace(/[*_`#>~|]/g, '')
       .replace(/[\u{1F300}-\u{1FAFF}]/gu, '')
       .replace(/\s+/g, ' ')
       .trim();
@@ -317,29 +327,60 @@
     var clean = cleanForSpeech(text);
     if (!clean) return;
     window.speechSynthesis.cancel();
-    var utt = new SpeechSynthesisUtterance(clean);
-    var v = pickFemaleVoice(clean);
-    if (v) utt.voice = v;
-    utt.pitch = 1.05;
-    utt.rate = 0.98;
-    utt.onstart = function () {
-      state.speaking = true;
-      speakEnergy = 0.7;
-      updateUI();
-      startWaveLoop();
-    };
-    utt.onboundary = function () {
-      speakEnergy = 0.95;
-    };
-    utt.onend = utt.onerror = function () {
-      state.speaking = false;
-      speakEnergy = 0;
-      activeUtterance = null;
-      updateUI();
-      stopWaveLoopIfIdle();
-    };
-    activeUtterance = utt;
-    window.speechSynthesis.speak(utt);
+
+    var chunks = clean.match(/[^.!?।]+[.!?।]*/g) || [clean];
+    chunks = chunks.map(function (c) { return c.trim(); }).filter(Boolean);
+    if (!chunks.length) chunks = [clean];
+
+    var voice = pickFemaleVoice(clean);
+    var idx = 0;
+
+    function speakNext() {
+      if (state.paused || state.muted || idx >= chunks.length) {
+        state.speaking = false;
+        speakEnergy = 0;
+        activeUtterance = null;
+        updateUI();
+        stopWaveLoopIfIdle();
+        return;
+      }
+      var part = chunks[idx++];
+      var utt = new SpeechSynthesisUtterance(part);
+      if (voice) utt.voice = voice;
+      utt.pitch = 1.07;
+      utt.rate = 0.96;
+      utt.volume = 1.0;
+      utt.onstart = function () {
+        state.speaking = true;
+        speakEnergy = 0.78;
+        updateUI();
+        startWaveLoop();
+      };
+      utt.onboundary = function () {
+        speakEnergy = 0.96;
+      };
+      utt.onend = function () {
+        if (idx < chunks.length && !state.paused && !state.muted) {
+          setTimeout(speakNext, 90);
+        } else {
+          state.speaking = false;
+          speakEnergy = 0;
+          activeUtterance = null;
+          updateUI();
+          stopWaveLoopIfIdle();
+        }
+      };
+      utt.onerror = function () {
+        state.speaking = false;
+        speakEnergy = 0;
+        activeUtterance = null;
+        updateUI();
+        stopWaveLoopIfIdle();
+      };
+      activeUtterance = utt;
+      window.speechSynthesis.speak(utt);
+    }
+    speakNext();
   }
 
   async function callLLM(userText) {
@@ -942,6 +983,9 @@
 
     if ('speechSynthesis' in window) {
       window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = function () {
+        window.speechSynthesis.getVoices();
+      };
     }
     renderMessages();
     updateUI();
