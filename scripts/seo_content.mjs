@@ -94,6 +94,38 @@ export const TOOL_CONTENT = {
     ]
   },
 
+
+  "lo-shu-grid-numerology-calculator": {
+    tagline: "Generate your Lo Shu Grid from date of birth and see your Moolank, Bhagyank, Kua number, and missing numbers in seconds.",
+    intro: [
+      "The Lo Shu Grid is a 3×3 numerology chart used to map the numbers in your date of birth into a fixed pattern. People use it to spot which numbers are present, which are missing, and which repeat. This calculator builds your grid instantly from your date of birth and shows your Driver (Moolank), Conductor (Bhagyank), and Kua number in one place.",
+      "You do not need to calculate anything by hand. Enter your date of birth, and the tool places each digit into the traditional Lo Shu layout (4-9-2, 3-5-7, 8-1-6). It also highlights missing and repeating numbers and gives a plain-English view of the Mental, Emotional, Practical, Thought, Will, and Action planes. Everything runs in your browser, so your birth details stay private."
+    ],
+    features: [
+      "Instant 3×3 Lo Shu Grid generated from your date of birth.",
+      "Calculates Driver (Moolank) from your birth day and Conductor (Bhagyank) from your full date of birth.",
+      "Shows Kua Number using the popular Feng Shui method (with gender option).",
+      "Highlights missing numbers and repeating numbers with clear visual cues.",
+      "Plane analysis for Mental, Emotional, Practical, Thought, Will, and Action planes.",
+      "Copy your summary or download a shareable PNG result card with 0–100% progress."
+    ],
+    steps: [
+      "Enter your name (optional) and select your date of birth.",
+      "Choose your gender if you want to calculate the Kua Number (optional).",
+      "Click 'Calculate Lo Shu Grid' to generate your grid and core numbers.",
+      "Review your missing/repeating numbers and plane strengths for quick self-reflection.",
+      "Copy the summary or download the PNG result card to save or share."
+    ],
+    faqs: [
+      { q: "What is a Lo Shu Grid?", a: "A Lo Shu Grid is a 3×3 numerology chart based on the ancient Lo Shu square. It places digits from your date of birth into nine positions to show which energies (numbers 1–9) are present, missing, or repeated." },
+      { q: "How is Moolank (Driver Number) calculated?", a: "Moolank, also called Driver Number, is calculated by reducing your birth day (DD) to a single digit. For example, if you were born on 29, then 2 + 9 = 11 and 1 + 1 = 2." },
+      { q: "How is Bhagyank (Conductor Number) calculated?", a: "Bhagyank, also called Conductor or Life Path Number in this method, is calculated by adding all digits of your full date of birth (DD + MM + YYYY) and reducing the total to a single digit." },
+      { q: "What does a missing number mean in the Lo Shu Grid?", a: "A missing number means that digit does not appear in your date of birth. In Lo Shu numerology, this is often seen as an area that may need more balance or conscious attention. It is a prompt for self-reflection, not a fixed verdict." },
+      { q: "Is my date of birth uploaded or stored?", a: "No. The calculator runs 100% in your browser. Your name and date of birth are not uploaded to ToolsMaya servers." },
+      { q: "Can I use this on my phone?", a: "Yes. The tool is mobile-friendly and works on modern phones, tablets, and desktop browsers. You can also download your result as a PNG." },
+      { q: "Is this Lo Shu Grid calculator accurate for prediction?", a: "The math (digit placement and reductions) is accurate to the traditional Lo Shu method used here. But interpretations are general and for self-reflection only, not professional, medical, legal, or financial advice." }
+    ]
+  },
   "byo-api-language-translator": {
     tagline: "Translate text with your own API key — private, simple, and fully in your browser.",
     intro: "Most online translators are easy to use, but you do not always know where your text goes. I built this BYO API Key Language Translator for people who want the convenience of quick translation without handing their content to a random website. You bring your own API key (Google Cloud Translation v2 or a LibreTranslate-compatible endpoint), and the request goes directly from your browser to that provider.\n\nThis is useful when you already have an API key, when you need a specific provider, or when you want more control over privacy. Add your key, pick the source and target languages, paste your text, and translate. ToolsMaya does not proxy your request and does not store your key on any server. If you choose, you can save the key locally on your own device for next time.",

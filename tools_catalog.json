@@ -13015,6 +13015,27 @@
       "createdAt": "2026-12-23",
       "rankDate": "2026-12-23",
       "needsFix": false
+    },
+    {
+      "id": 582,
+      "slug": "lo-shu-grid-numerology-calculator",
+      "name": "Lo Shu Grid Numerology Calculator (Moolank, Bhagyank & Kua)",
+      "category": "Astrology & Panchang",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='3' width='18' height='18' rx='2'/><path d='M3 9h18'/><path d='M3 15h18'/><path d='M9 3v18'/><path d='M15 3v18'/></svg>",
+      "description": "Generate your Lo Shu Grid from date of birth to see Driver (Moolank), Conductor (Bhagyank), Kua number, missing and repeating numbers, and plane strengths — 100% private, client-side.",
+      "features": [
+        "Instant Lo Shu Grid (3×3) from your date of birth with clear missing/repeating numbers.",
+        "Calculates Driver (Moolank), Conductor (Bhagyank), and Kua Number (Feng Shui method).",
+        "Plane analysis for Mental, Emotional, Practical, Thought, Will, and Action planes.",
+        "Copy summary and download a shareable PNG result card with 0–100% progress.",
+        "100% client-side and private — no signup, no data upload."
+      ],
+      "searchVolume": 45000,
+      "status": "live",
+      "updatedAt": "2026-12-23",
+      "createdAt": "2026-12-23",
+      "rankDate": "2026-12-23",
+      "needsFix": false
     }
   ]
 }
