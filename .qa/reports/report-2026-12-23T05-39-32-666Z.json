@@ -1,0 +1,24 @@
+{
+  "runId": "2026-12-23T05-39-32-666Z",
+  "mode": "incremental",
+  "commitSha": "5d6f0c422",
+  "totalDiscovered": 577,
+  "eligibleTested": 577,
+  "unchangedSkipped": 0,
+  "pass": 575,
+  "fail": 2,
+  "blocked": 0,
+  "needsManualReview": 0,
+  "dryRun": false,
+  "noDeploy": false,
+  "failures": [
+    {
+      "slug": "audio-trimmer-cutter",
+      "error": "Runtime error(s): Cannot read properties of undefined (reading 'toFixed')"
+    },
+    {
+      "slug": "meditation-binaural-timer",
+      "error": "Runtime error(s): osc.frequency.exponentialRampToValueAtTime is not a function; osc.frequency.exponentialRampToValueAtTime is not a function"
+    }
+  ]
+}

@@ -133,7 +133,7 @@ export function mount(container) {
 
   function loadBuffer(buf, label) {
     audioBuffer = buf;
-    const dur = Number(buf.duration.toFixed(2));
+    const dur = Number((Number(buf && buf.duration) || 0).toFixed(2));
     $('atStart').max = dur;
     $('atEnd').max = dur;
     $('atStart').value = 0;

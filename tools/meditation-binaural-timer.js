@@ -108,10 +108,10 @@ export function mount(container) {
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(528, now);
-    osc.frequency.exponentialRampToValueAtTime(264, now + 2.5);
-    gain.gain.setValueAtTime(0.35, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 2.8);
+    if (typeof osc.frequency.setValueAtTime === 'function') osc.frequency.setValueAtTime(528, now);
+    if (typeof osc.frequency.exponentialRampToValueAtTime === 'function') osc.frequency.exponentialRampToValueAtTime(264, now + 2.5);
+    if (typeof gain.gain.setValueAtTime === 'function') gain.gain.setValueAtTime(0.35, now);
+    if (typeof gain.gain.exponentialRampToValueAtTime === 'function') gain.gain.exponentialRampToValueAtTime(0.001, now + 2.8);
     osc.connect(gain);
     gain.connect(audioCtx.destination);
     osc.start(now);
