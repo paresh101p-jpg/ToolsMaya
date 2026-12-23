@@ -36,6 +36,35 @@ export const TOOL_CONTENT = {
     ]
   },
 
+  "gold-silver-price-calculator": {
+    tagline: "Know the real gold or silver price before you buy or sell — with making charges, tax, and your currency.",
+    intro: "Gold prices look simple until you are standing at a jewellery counter. The rate is quoted per gram or per 10 grams, the purity changes the math (22K is not 24K), and then making charges, GST/VAT, and discounts get added on top. I built this Gold & Silver Price Calculator so you can check the full number yourself, calmly, before you pay.\n\nEnter the weight, pick the purity, type today’s rate, and add making charges or tax if they apply. It works for gold and silver, supports grams, tola, troy ounce, and kilogram, and lets you switch country and currency. The full breakdown stays on your screen, and you can download a receipt PNG for your records. Nothing leaves your browser.",
+    features: [
+      "Gold (24K to 10K) and silver (999 to 800) purity options, plus custom purity.",
+      "Weight units people actually use: gram, 10 grams, tola, troy ounce, ounce, and kilogram.",
+      "Add making charges as a percentage or flat amount, plus tax/GST/VAT and discount.",
+      "Global country and currency support (INR, USD, AED, SAR, EUR, GBP, and more).",
+      "Clear breakdown table with metal value, pure metal content, charges, tax, and final total.",
+      "Copy summary or download a PNG receipt with live 0–100% progress — 100% client-side."
+    ],
+    steps: [
+      "Choose Gold or Silver and select the purity (or enter a custom purity %).",
+      "Enter the weight and pick the unit (gram, tola, troy ounce, etc.).",
+      "Type the current rate for that purity and choose the rate unit and currency.",
+      "Add making charges, tax/GST/VAT, discount, and quantity if needed.",
+      "Review the breakdown, then copy the summary or download the PNG receipt."
+    ],
+    faqs: [
+      {q:"Is this gold and silver price calculator free?",a:"Yes. It is free to use with no sign-up and no limits."},
+      {q:"Does this tool upload my price or weight details?",a:"No. The calculation runs in your browser. Your numbers stay on your device."},
+      {q:"Which purities can I calculate?",a:"For gold you can pick 24K, 22K, 21K, 18K, 14K, 10K, or enter a custom purity. For silver you can pick 999, 958, 925, 900, 800, or custom."},
+      {q:"Can I use tola, gram, and troy ounce?",a:"Yes. You can enter weight and rate in gram, 10 grams, kilogram, tola, troy ounce, or ounce."},
+      {q:"Does it include making charges and GST/VAT?",a:"Yes. You can add making charges as a percentage or a flat amount, then add tax/GST/VAT and a discount to see the final total."},
+      {q:"Which countries and currencies are supported?",a:"You can pick from common countries and currencies like INR, USD, EUR, GBP, AED, SAR, SGD, AUD, CAD, JPY, and more. You can also choose a different currency manually."},
+      {q:"Is the final price the same as the shop price?",a:"It gives you a clear estimate based on the rate and charges you enter. Actual shop prices can vary by local market rate, design, stone weight, and store policies, so always confirm the final bill with the seller."}
+    ]
+  },
+
   "zip-file-creator": {
     tagline: "Make a ZIP file from multiple files in your browser — fast, private, no upload.",
     intro: "Sometimes you just need to bundle a few files and send them as one ZIP. No cloud upload, no account, no waiting for a server. I built this ZIP File Creator so you can pick your files, pack them into a ZIP, and download it right away.\n\nYou can add as many files as you need, choose the compression level, and watch the progress as the archive is built. Everything happens on your device. Your files never leave your browser, which makes it a handy option for documents, photos, or anything you would rather not upload to a random site.",

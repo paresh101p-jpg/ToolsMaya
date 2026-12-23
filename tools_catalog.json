@@ -12930,6 +12930,28 @@
       "createdAt": "2026-12-23",
       "rankDate": "2026-12-23",
       "needsFix": false
+    },
+    {
+      "id": 578,
+      "slug": "gold-silver-price-calculator",
+      "name": "Gold & Silver Price Calculator",
+      "category": "Calculator & Converter Tools",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='9' cy='10' r='4'/><circle cx='15' cy='14' r='4'/><path d='M3 20h18'/></svg>",
+      "description": "Calculate gold and silver prices by weight, purity, making charges, tax, and discount. Supports global currencies and countries with an instant transparent breakdown — 100% client-side.",
+      "features": [
+        "Calculate gold (24K–10K) and silver (999–800) prices with custom purity support.",
+        "Enter weight in grams, tola, troy oz, kg, or ounce and use any rate unit.",
+        "Add making charges (% or flat), tax/GST/VAT, discount, and quantity.",
+        "Global country and currency support (USD, INR, EUR, GBP, AED, SAR, and more).",
+        "Instant breakdown table plus copy summary and downloadable PNG receipt.",
+        "100% client-side with live progress on receipt download — no upload, no signup."
+      ],
+      "searchVolume": 300000,
+      "status": "live",
+      "updatedAt": "2026-12-23",
+      "createdAt": "2026-12-23",
+      "rankDate": "2026-12-23",
+      "needsFix": false
     }
   ]
 }
