@@ -6443,8 +6443,8 @@
     {
       "id": "https://toolsmaya.com/blog/travel-budget-calculator",
       "url": "https://toolsmaya.com/blog/travel-budget-calculator",
-      "title": "Travel Budget & Trip Cost Calculator Guide | Tools Maya",
-      "summary": "Plan your trip budget and estimate total trip cost from flights, accommodation, food, local transport, activities and a miscellaneous buffer. Shows.",
+      "title": "Travel Budget Calculator — Plan Trip Costs Free | Tools Maya",
+      "summary": "Plan your trip budget and estimate total trip cost from flights, hotels, food, transport, activities and a buffer. Free, private, no sign-up.",
       "image": "https://toolsmaya.com/assets/og/tool-travel-budget-calculator.png",
       "date_published": "2026-12-13T09:00:00Z",
       "date_modified": "2026-12-13T09:00:00Z",
@@ -9375,11 +9375,11 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/json-formatter",
-      "url": "https://toolsmaya.com/blog/json-formatter",
-      "title": "JSON Formatter & Validator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Format, validate, explore and convert JSON: collapsible tree view, JSONPath queries, CSV, XML, YAML and TypeScript export — 100% local in your browser.",
-      "image": "https://toolsmaya.com/assets/og/tool-json-formatter.png",
+      "id": "https://toolsmaya.com/blog/meta-tags",
+      "url": "https://toolsmaya.com/blog/meta-tags",
+      "title": "HTML Head & Meta Tags Generator: Free Tool, Examples & FAQ",
+      "summary": "Generate a complete HTML head block — title, description, canonical, Open Graph, Twitter Card, robots and optional JSON-LD — 100% local. Free, private.",
+      "image": "https://toolsmaya.com/assets/og/tool-meta-tags.png",
       "date_published": "2026-12-07T09:00:00Z",
       "date_modified": "2026-12-07T09:00:00Z",
       "tags": [
@@ -9393,11 +9393,11 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/meta-tags",
-      "url": "https://toolsmaya.com/blog/meta-tags",
-      "title": "Meta Tag Generator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Generate a complete HTML head block — title, description, canonical, Open Graph, Twitter Card, robots and optional JSON-LD — 100% local. Free, private.",
-      "image": "https://toolsmaya.com/assets/og/tool-meta-tags.png",
+      "id": "https://toolsmaya.com/blog/json-formatter",
+      "url": "https://toolsmaya.com/blog/json-formatter",
+      "title": "JSON Formatter & Validator: Free Tool, Examples, Tips & FAQ",
+      "summary": "Format, validate, explore and convert JSON: collapsible tree view, JSONPath queries, CSV, XML, YAML and TypeScript export — 100% local in your browser.",
+      "image": "https://toolsmaya.com/assets/og/tool-json-formatter.png",
       "date_published": "2026-12-07T09:00:00Z",
       "date_modified": "2026-12-07T09:00:00Z",
       "tags": [
