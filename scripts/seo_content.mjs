@@ -7,6 +7,35 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "csv-merger-combiner": {
+    tagline: "Merge multiple CSV files into one clean file — right in your browser, no uploads.",
+    intro: "If you have ever tried to combine a pile of CSV exports by hand, you know it gets messy fast. One file has an extra column, another uses semicolons, and suddenly you are copying rows at midnight hoping nothing slips. I built this CSV Merger so you can drop in multiple CSV files, line up the columns, and download one clean combined file.\n\nYou can match columns by header name, stack them by position, or keep every column with a union. There are small but handy controls too: remove duplicate rows, trim spaces, skip empty lines, and add a source-file column so you know where each row came from. Everything runs on your device. Your CSV data never leaves your browser.",
+    features: [
+      "Merge multiple CSV files at once and reorder them before combining.",
+      "Match columns by header name, stack by column position, or keep a full union of columns.",
+      "Auto-detect comma, semicolon, tab, or pipe delimiters and handle quoted values safely.",
+      "Remove duplicate rows, trim extra spaces, and skip empty lines with one click.",
+      "Optional Source File column so you can trace every merged row back to its original file.",
+      "Live 0–100% progress, preview table, and one-click merged CSV download — 100% local."
+    ],
+    steps: [
+      "Click “Choose CSV Files” and select two or more CSV files (you can add more later).",
+      "Pick how columns should match: by header name, by position, or as a union.",
+      "Choose cleanup options like remove duplicates, trim spaces, or skip empty rows.",
+      "Click “Preview Merge” to check the first rows, or go straight to “Merge & Download CSV”.",
+      "Download the merged CSV and open it in Excel, Google Sheets, or any spreadsheet app."
+    ],
+    faqs: [
+      {q:"Is this CSV merger free?",a:"Yes. You can merge CSV files for free with no sign-up and no file limits imposed by the tool."},
+      {q:"Do you upload my CSV files?",a:"No. The merge runs in your browser. Your files and data stay on your device."},
+      {q:"Can I merge CSV files with different columns?",a:"Yes. Use “Match columns by header name” or “Keep all columns (union)”. Missing values are left blank in the merged file."},
+      {q:"What if my CSV uses semicolons or tabs?",a:"The tool can auto-detect common delimiters (comma, semicolon, tab, pipe). You can also pick the delimiter manually."},
+      {q:"Can I remove duplicate rows while merging?",a:"Yes. Turn on “Remove duplicate rows” before merging. The tool compares full rows and keeps the first copy."},
+      {q:"Will this work on my phone?",a:"Yes. It works on mobile and desktop browsers. For very large files, a desktop browser will feel faster."},
+      {q:"How do I keep track of which file a row came from?",a:"Turn on “Add Source File column”. The merged CSV will include the original file name for each row."}
+    ]
+  },
+
   "sign-pdf-online-free": {
     tagline: "Sign a PDF in your browser — draw, type, or upload your signature without sending the file anywhere.",
     intro: "I made this because signing a PDF should not mean printing a form, hunting for a pen, scanning it back, or handing your document to a random website. Sometimes you just need to sign a rental agreement, a school form, or a client PDF and move on. This tool lets you draw your signature with a mouse or finger, type your name in a signature style, or upload a signature image — then place it exactly where you want on the page.\n\nEverything happens on your device. Your PDF never gets uploaded, and there is no account to create. You can drop the signature on one page, every page, or a custom range, then download the signed PDF in one click. One honest note: if the PDF is password-protected, you will need to unlock it first before signing.",

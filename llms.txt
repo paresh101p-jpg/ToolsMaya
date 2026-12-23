@@ -582,10 +582,12 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Meta Tag Generator](https://toolsmaya.com/?tool=meta-tag-generator): Generate HTML meta tags for SEO and social sharing — title, description, keywords, Open Graph (Facebook/LinkedIn), and Twitter Card tags. Copy ready-to-paste HTML — 100% client-side, no upload.
 - [Barcode Generator](https://toolsmaya.com/?tool=barcode-generator): Generate barcode images (Code128, EAN-13, UPC-A) from text or numbers. Download as PNG — 100% client-side, no upload, no storage. Useful for inventory, products, and labels.
 - [Sign PDF Online — Draw & Place Signature](https://toolsmaya.com/?tool=sign-pdf-online-free): Sign any PDF in your browser by drawing, typing, or uploading your signature. Place it on any page and download the signed PDF instantly — 100% private, no upload.
+- [CSV Merger & Combiner — Merge Multiple CSV Files](https://toolsmaya.com/?tool=csv-merger-combiner): Merge multiple CSV files into one clean CSV in your browser. Match columns by header, remove duplicates, and download the combined file — 100% private, no upload.
 
 ## Guides
 
 - [72+ Trending 9:16 AI Image Prompts Guide | Tools Maya](https://toolsmaya.com/blog/trending-ai-image-prompts-guide): Copy-paste 72+ trending 9:16 AI image prompts for Google Flow, Gemini, and Nano Banana. Keep your real face and body proportions from any reference photo.
+- [CSV Merger & Combiner — Merge Multiple CSV Files Guide](https://toolsmaya.com/blog/csv-merger-combiner): Merge multiple CSV files into one clean CSV in your browser. Match columns by header, remove duplicates, and download the combined file — 100% private.
 - [Sign PDF Online — Draw & Place Signature Guide | Tools Maya](https://toolsmaya.com/blog/sign-pdf-online-free): Sign any PDF in your browser by drawing, typing, or uploading your signature. Place it on any page and download the signed PDF instantly — 100% private.
 - [App Store & Play Store Screenshot Size Checker Guide](https://toolsmaya.com/blog/app-store-screenshot-size-checker): Check App Store and Google Play screenshot sizes, aspect ratios, and megapixels. Pick presets for iPhone, iPad, and Android or enter custom dimensions.
 - [Barcode Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/barcode-generator): Generate barcode images (Code128, EAN-13, UPC-A) from text or numbers. Download as PNG — 100% client-side, no upload, no storage. Useful for inventory.

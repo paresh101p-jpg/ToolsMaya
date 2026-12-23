@@ -12846,6 +12846,27 @@
       "createdAt": "2026-12-23",
       "rankDate": "2026-12-23",
       "needsFix": false
+    },
+    {
+      "id": 574,
+      "slug": "csv-merger-combiner",
+      "name": "CSV Merger & Combiner — Merge Multiple CSV Files",
+      "category": "Spreadsheet & CSV Tools",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M8 6h13'/><path d='M8 12h13'/><path d='M8 18h13'/><path d='M3 6h.01'/><path d='M3 12h.01'/><path d='M3 18h.01'/></svg>",
+      "description": "Merge multiple CSV files into one clean CSV in your browser. Match columns by header, remove duplicates, and download the combined file — 100% private, no upload.",
+      "features": [
+        "Merge multiple CSV files at once with drag-order control (move up/down).",
+        "Match columns by header name, stack by position, or keep a full union of columns.",
+        "Auto-detect delimiter (comma, semicolon, tab, pipe) and handle quoted CSV values.",
+        "Remove duplicate rows, trim spaces, skip empty rows, and optionally add a source-file column.",
+        "Live 0–100% progress with preview table and one-click merged CSV download."
+      ],
+      "searchVolume": 28000,
+      "status": "live",
+      "updatedAt": "2026-12-23",
+      "createdAt": "2026-12-23",
+      "rankDate": "2026-12-23",
+      "needsFix": false
     }
   ]
 }
