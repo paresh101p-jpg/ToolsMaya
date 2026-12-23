@@ -917,11 +917,9 @@ try { sharedToolRatings = JSON.parse(localStorage.getItem('tm_cached_ratings') |
 
 function ratingColor(val) {
   const n = Number(val) || 0;
-  if (n >= 4.5) return '#f59e0b';
-  if (n >= 4.0) return '#eab308';
-  if (n >= 3.0) return '#f97316';
-  if (n >= 2.0) return '#fb7185';
-  return '#ef4444';
+  if (n >= 4.0) return '#16a34a';
+  if (n >= 3.0) return '#d97706';
+  return '#dc2626';
 }
 
 function applyCardRating(slug, node) {
@@ -942,8 +940,10 @@ function syncTopToolRating(slug) {
   if (!badge) {
     badge = document.createElement('span');
     badge.id = 'active-tool-rating-badge';
-    badge.style.cssText = 'display:inline-flex;align-items:center;gap:4px;margin-left:10px;font-size:0.88rem;font-weight:700;vertical-align:middle;white-space:nowrap;';
-    titleEl.insertAdjacentElement('afterend', badge);
+    badge.style.cssText = 'display:inline-flex;align-items:center;gap:4px;margin-left:10px;padding:3px 10px;border-radius:999px;font-size:0.82rem;font-weight:700;vertical-align:middle;white-space:nowrap;color:#ffffff;letter-spacing:0.01em;box-shadow:0 2px 8px rgba(22,163,74,0.25);';
+  }
+  if (badge.parentElement !== titleEl) {
+    titleEl.appendChild(badge);
   }
   const info = sharedToolRatings[slug];
   if (!info || !info.count || info.count < 1) {
@@ -953,7 +953,8 @@ function syncTopToolRating(slug) {
   }
   const avg = info.sum / info.count;
   badge.style.display = 'inline-flex';
-  badge.style.color = ratingColor(avg);
+  badge.style.background = ratingColor(avg);
+  badge.style.color = '#ffffff';
   badge.textContent = `★ ${avg.toFixed(1)} (${info.count})`;
 }
 
