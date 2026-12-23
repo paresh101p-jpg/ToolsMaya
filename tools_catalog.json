@@ -13036,6 +13036,27 @@
       "createdAt": "2026-12-23",
       "rankDate": "2026-12-23",
       "needsFix": false
+    },
+    {
+      "id": 583,
+      "slug": "easter-date-calculator",
+      "name": "Easter Date Calculator & Holy Week Countdown",
+      "category": "Festival & Holiday",
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 2C8 2 5 6 5 10c0 5 3 9 7 12 4-3 7-7 7-12 0-4-3-8-7-8z'/><path d='M9 9h6'/><path d='M12 6v6'/></svg>",
+      "description": "Find Easter Sunday and Holy Week dates for any year (1900–2100) with a live countdown, key observances, and a downloadable PNG summary — 100% client-side.",
+      "features": [
+        "Calculate Western (Gregorian) Easter Sunday for any year from 1900 to 2100.",
+        "See key dates: Ash Wednesday, Palm Sunday, Good Friday, Easter Monday, Ascension, Pentecost.",
+        "Live countdown to Easter with local or UTC reference.",
+        "Copy the full date summary or download a PNG card with 0–100% progress.",
+        "100% client-side and private — no signup, no data upload."
+      ],
+      "searchVolume": 60000,
+      "status": "live",
+      "updatedAt": "2026-12-23",
+      "createdAt": "2026-12-23",
+      "rankDate": "2026-12-23",
+      "needsFix": false
     }
   ]
 }

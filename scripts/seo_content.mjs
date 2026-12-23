@@ -95,6 +95,38 @@ export const TOOL_CONTENT = {
   },
 
 
+
+  "easter-date-calculator": {
+    tagline: "Find Easter Sunday and Holy Week dates for any year, plus a live countdown you can share.",
+    intro: [
+      "Easter does not fall on the same date every year. That makes planning church services, school breaks, travel, and family gatherings harder than it should be. This Easter Date Calculator gives you the exact Easter Sunday for any year from 1900 to 2100, along with the key dates around it.",
+      "Pick a year and the tool instantly shows Ash Wednesday, Palm Sunday, Good Friday, Easter Monday, Ascension Day, and Pentecost. You also get a live countdown to Easter, so you know exactly how much time is left. Everything runs in your browser — no sign-up, no tracking, no data upload."
+    ],
+    features: [
+      "Western (Gregorian) Easter Sunday calculation for any year from 1900 to 2100.",
+      "Key observance dates including Ash Wednesday, Palm Sunday, Holy Thursday, Good Friday, and Easter Monday.",
+      "Extended dates like Ascension Day, Pentecost, Trinity Sunday, and Corpus Christi.",
+      "Live countdown to Easter with local or UTC reference.",
+      "Copy the full date summary or download a PNG card with 0–100% progress.",
+      "Works on mobile and desktop, fully private and client-side."
+    ],
+    steps: [
+      "Enter a year (1900–2100) or use the This Year / Next Year buttons.",
+      "Click 'Calculate Easter Dates' to generate the full list.",
+      "Check Easter Sunday, Good Friday, and Ash Wednesday at a glance.",
+      "Review the Holy Week and related observances table for planning.",
+      "Copy the summary or download the PNG card to save or share."
+    ],
+    faqs: [
+      { q: "How is the date of Easter calculated?", a: "This tool uses the Anonymous Gregorian algorithm for Western (Roman Catholic and Protestant) Easter. Easter Sunday falls on the first Sunday after the Paschal full moon on or after the spring equinox (fixed as March 21 in the calculation)." },
+      { q: "Why does Easter change every year?", a: "Easter is a movable feast tied to the lunar cycle. Because the Paschal full moon falls on different dates each year, Easter Sunday can fall anywhere between March 22 and April 25." },
+      { q: "Does this show Eastern Orthodox Easter?", a: "No. This calculator shows Western (Gregorian) Easter dates. Eastern Orthodox Easter uses the Julian calendar calculation and can fall on a different date." },
+      { q: "What is the earliest and latest Easter can be?", a: "In the Gregorian calendar, Easter Sunday can fall as early as March 22 and as late as April 25." },
+      { q: "Is my data saved or uploaded?", a: "No. The calculation runs entirely in your browser. No dates or personal data are uploaded to ToolsMaya." },
+      { q: "Can I use this to plan holidays and events?", a: "Yes. The tool is great for planning church events, school holidays, travel, and family gatherings. For official public holiday confirmation, check your local calendar or government source." },
+      { q: "Does the countdown work on mobile?", a: "Yes. The live countdown and all features work on modern mobile and desktop browsers." }
+    ]
+  },
   "lo-shu-grid-numerology-calculator": {
     tagline: "Generate your Lo Shu Grid from date of birth and see your Moolank, Bhagyank, Kua number, and missing numbers in seconds.",
     intro: [
