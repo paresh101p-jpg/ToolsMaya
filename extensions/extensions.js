@@ -67,6 +67,7 @@ const EXTENSIONS = [
     status: "Published",
     live: true,
     images: [
+      "https://files.catbox.moe/uwqn3s.png",
       "https://files.catbox.moe/qwkvfz.png",
       "https://files.catbox.moe/2ok7et.png",
       "https://files.catbox.moe/kyrebi.png",
@@ -75,6 +76,16 @@ const EXTENSIONS = [
       "https://files.catbox.moe/svhu5u.png",
       "https://files.catbox.moe/9e4msb.png"
 ],
+    imageAlts: [
+      "Video Frame Screenshot & Timestamp Notes Chrome extension thumbnail by Tools Maya",
+      "1-click clean HD video frame capture without player controls or watermarks",
+      "Clickable video timestamp notes that jump back to the exact second",
+      "Export video frame screenshots and study notes to Markdown or PDF",
+      "YouTube and HTML5 video lecture note-taking interface in Chrome",
+      "100% local private storage for video screenshots and timestamped notes",
+      "Video Frame Screenshot dark/light UI preview by Tools Maya",
+      "Video Frame Screenshot Chrome Web Store banner"
+    ],
     shortDesc: "Capture clean HD video frame screenshots from any player and take clickable timestamp notes with Markdown/PDF export.",
     seoDesc: "If you learn from YouTube lectures, tutorials, or webinars, pausing a video and taking a messy full-screen screenshot with the play bar in the way is frustrating.\n\nVideo Frame Screenshot & Timestamp Notes — Maya solves that in one click. Capture crystal-clear HD frames directly from any HTML5 video player without controls or watermarks, and write clickable timestamp notes that jump right back to that exact second whenever you review.\n\nWhen you are done studying, export your entire session — notes and screenshots together — as a clean Markdown or PDF document.",
     features: [
