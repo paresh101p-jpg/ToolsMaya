@@ -57,12 +57,16 @@ body {
 .hidden { display: none !important; }
 
 .topbar {
-  border-bottom: 1px solid var(--border-outer);
+  width: min(1160px, calc(100% - 24px));
+  margin: 10px auto 0;
+  border: 1px solid var(--border-outer);
+  border-radius: 22px;
   background: var(--surface);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-3d);
   position: sticky;
-  top: 0;
+  top: 10px;
   z-index: 100;
 }
 
@@ -72,8 +76,8 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: 56px;
-  padding: 8px 0;
+  min-height: 52px;
+  padding: 6px 14px;
 }
 
 .brand {
@@ -124,7 +128,8 @@ body {
   white-space: nowrap;
 }
 @media (min-width: 980px) {
-  .topbar-inner { flex-wrap: nowrap; gap: 8px; }
+  .topbar { border-radius: 999px; }
+  .topbar-inner { flex-wrap: nowrap; gap: 8px; padding: 6px 16px; }
   .brand { flex-shrink: 0; white-space: nowrap; }
   .topbar-actions { flex-wrap: nowrap; }
 }
