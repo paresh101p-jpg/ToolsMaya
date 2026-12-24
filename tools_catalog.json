@@ -13322,6 +13322,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 597,
+      "slug": "study-abroad-total-cost-proof-of-funds-calculator",
+      "name": "Study Abroad Total Cost & Proof of Funds Calculator",
+      "category": "Education Abroad",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 10v6M2 10l10-5 10 5-10 5z'/><path d='M6 12v5c3 3 9 3 12 0v-5'/></svg>",
+      "description": "Estimate international study budgets and proof of funds. Compare tuition, living, insurance, travel, scholarships, funding gaps, and emergency buffer in 15+ currencies.",
+      "features": [
+        "12 destination country cost presets",
+        "Total cost, monthly burn, and funding coverage %",
+        "Proof-of-funds target with customizable buffer",
+        "Scholarship, sponsor, savings, and loan tracking",
+        "Global currency support (USD, EUR, GBP, INR, CAD, AUD, and more)",
+        "CSV budget plan export with live progress"
+      ],
+      "searchVolume": 22000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }

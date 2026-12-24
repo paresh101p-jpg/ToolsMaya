@@ -15057,6 +15057,37 @@ export const TOOL_CONTENT = {
       { q: 'Which currencies are supported?', a: 'You can choose from USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, ZAR, BRL, MXN, and more.' },
       { q: 'Can I export the results?', a: 'Yes. You can download a CSV report with a live progress indicator.' }
     ]
+  },
+  'study-abroad-total-cost-proof-of-funds-calculator': {
+    tagline: 'See the real first-year cost of studying abroad, how much funding you have, and what you still need to show for a student visa.',
+    intro: [
+      `Studying abroad is exciting, and the budget conversation can get stressful fast. This Study Abroad Total Cost & Proof of Funds Calculator puts tuition, housing, insurance, flights, books, and dependent costs in one place. It also totals your savings, scholarships, sponsor support, and loans so you can see your exact funding gap before an agent or visa deadline surprises you.`,
+      `Start with a destination preset for the US, UK, Canada, Australia, Germany, and more, then replace the numbers with your offer letter and city costs. Add a buffer for proof-of-funds requirements and export a clean CSV plan. Everything happens in your browser, so your financial information is never uploaded anywhere.`
+    ],
+    features: [
+      'Cost presets for 11 popular study destinations plus custom mode',
+      'Total estimated cost, monthly average burn, and funding coverage %',
+      'Proof-of-funds target with an adjustable emergency buffer',
+      'Savings, scholarship, sponsor, and education loan tracking',
+      '15+ global currencies for realistic local planning',
+      'CSV budget plan download with live 0% to 100% progress'
+    ],
+    steps: [
+      'Choose your destination country and display currency.',
+      'Review or edit the preset tuition, living, insurance, travel, and miscellaneous costs.',
+      'Enter your available savings, scholarships, sponsor support, and education loan.',
+      'Set an emergency buffer percentage for your proof-of-funds target.',
+      'Click Calculate Budget, check the funding gap, and download the CSV plan.'
+    ],
+    faqs: [
+      { q: 'Is this study abroad cost calculator free?', a: 'Yes. It is completely free, with no signup or lead form.' },
+      { q: 'Are my financial details uploaded?', a: 'No. All calculations run locally in your browser; nothing is sent to Tools Maya.' },
+      { q: 'What is proof of funds for a student visa?', a: 'It is evidence that you can cover tuition and living costs for a period required by the visa authority. Requirements vary by country, so always verify official rules.' },
+      { q: 'Are the country presets exact official figures?', a: 'No. They are rough planning starting points in USD-equivalent. Replace them with your actual university offer letter and local housing costs.' },
+      { q: 'Can I plan for dependents?', a: 'Yes. Use the dependent costs field to add spouse or family expenses.' },
+      { q: 'Which currencies can I use?', a: 'Choose from USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, ZAR, BRL, MXN, and more.' },
+      { q: 'Can I download my budget plan?', a: 'Yes. Click Download CSV Plan for a structured report with a live progress indicator.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
