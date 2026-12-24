@@ -291,9 +291,22 @@
         "Role-based cut advisor: Recommends optimal crew member percentages based on specific heist roles and pre-set cut maximums"
       ],
       "discoveredAt": "2026-12-23T16:34:58.384Z"
+    },
+    {
+      "slug": "gta-6-wanted-level-calculator",
+      "name": "GTA 6 Wanted Level Calculator",
+      "category": "Gaming & Fun",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Interactive Leonida Map Integration: Visualizing police search radiuses and safehouse locations across Vice City.",
+        "AI Police Dispatch Voice Generator: Audio soundbites of simulated police scanner chatter for your specific wanted level.",
+        "Custom Character Profile Multipliers: Setting stats like Lucia or Jason's stamina and driving skill to alter escape odds."
+      ],
+      "discoveredAt": "2026-12-24T10:14:35.967Z"
     }
   ],
   "checkedToday": {
-    "gta-6-money-grind-calculator": "2026-12-24"
+    "gta-6-money-grind-calculator": "2026-12-24",
+    "gta-6-wanted-level-calculator": "2026-12-24"
   }
 }
