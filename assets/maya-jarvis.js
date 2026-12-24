@@ -866,7 +866,7 @@
           '<span class="tm-maya-ring r1"></span>' +
           '<span class="tm-maya-ring r2"></span>' +
           '<span class="tm-maya-ring r3"></span>' +
-          '<img src="/assets/og/logo-64.webp?v=20261223" alt="Maya AI" class="tm-maya-avatar" />' +
+          '<img src="/assets/maya-avatar.webp?v=20261224" alt="Maya AI" class="tm-maya-avatar" />' +
         '</button>' +
         '<div class="tm-maya-wave-pill">' +
           '<span class="tm-maya-name">Maya</span>' +
@@ -892,7 +892,7 @@
     drawer.innerHTML =
       '<div class="tm-maya-hdr">' +
         '<div style="display:flex;align-items:center;gap:10px;">' +
-          '<img src="/assets/og/logo-64.webp?v=20261223" alt="Maya" class="tm-maya-hdr-img" />' +
+          '<img src="/assets/maya-avatar.webp?v=20261224" alt="Maya" class="tm-maya-hdr-img" />' +
           '<div>' +
             '<div style="font-weight:800;font-size:0.95rem;display:flex;align-items:center;gap:6px;">Maya Jarvis <canvas id="tm-maya-hdr-canvas" class="tm-maya-hdr-canvas" width="90" height="22" aria-hidden="true"></canvas></div>' +
             '<div id="tm-maya-status" style="font-size:0.74rem;opacity:0.9;">' + (cfg.apiKey ? ('🟢 Connected (' + cfg.provider + ')') : '⚪ API Key Not Set — Tap 🔑') + '</div>' +
