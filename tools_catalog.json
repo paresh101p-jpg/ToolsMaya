@@ -13872,6 +13872,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 622,
+      "slug": "ai-logo-prompt-generator",
+      "name": "AI Logo Prompt Generator",
+      "category": "AI Image & Design",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5z'/><path d='M2 17l10 5 10-5'/><path d='M2 12l10 5 10-5'/></svg>",
+      "description": "Generate detailed AI image prompts for logo design. Enter your brand name, industry, and style preferences to get ready-to-use Midjourney, DALL-E, or Stable Diffusion prompts. 100% client-side, no signup, no uploads.",
+      "features": [
+        "Enter brand name and industry to get logo prompts",
+        "Choose style: minimalist, modern, vintage, playful, or luxury",
+        "Ready-to-use prompts for Midjourney, DALL-E, and Stable Diffusion",
+        "Color palette suggestions included with each prompt",
+        "One-click copy of any prompt to your clipboard",
+        "100% client-side — no account, no uploads, no ads, works offline"
+      ],
+      "searchVolume": 48000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }

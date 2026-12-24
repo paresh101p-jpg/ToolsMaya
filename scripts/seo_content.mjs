@@ -15842,6 +15842,39 @@ export const TOOL_CONTENT = {
       ['Can I use the paragraph as-is?', 'Yes, but we recommend reviewing and editing it so it matches your exact voice and needs.'],
       ['Is this an AI tool?', 'It generates paragraphs using local templates — no external AI model or API key is required.']
     ]
+  },
+  'ai-logo-prompt-generator': {
+    tagline: 'Enter your brand name and industry — get detailed AI image prompts for logo design (Midjourney, DALL-E, Stable Diffusion).',
+    intro: [
+      'A strong logo starts with a strong prompt. The AI Logo Prompt Generator helps you write detailed, ready-to-use image prompts for AI image generators like Midjourney, DALL-E, and Stable Diffusion. Enter your brand name, pick your industry and style, and the tool drafts a prompt you can copy and paste straight into your image generator.',
+      'Everything runs in your browser. No account, no uploads, no ads. Each prompt includes style keywords, color palette suggestions, and composition guidance so your logo looks professional and on-brand. Copy any prompt with one click and start generating.'
+    ],
+    features: [
+      ['Brand-based prompts', 'Enter your brand name and industry to get logo prompts tailored to your business.'],
+      ['Style picker', 'Choose minimalist, modern, vintage, playful, or luxury to match your brand identity.'],
+      ['Multi-platform ready', 'Prompts work with Midjourney, DALL-E, Stable Diffusion, and other AI image generators.'],
+      ['Color palette suggestions', 'Every prompt comes with suggested color palettes to keep your logo on-brand.'],
+      ['One-click copy', 'Copy any prompt to your clipboard and paste it into your image generator instantly.'],
+      ['Private and offline', 'All processing happens in your browser. No sign-up, no uploads, and the page works offline once loaded.']
+    ],
+    steps: [
+      'Enter your brand name in the input box.',
+      'Select your industry from the dropdown.',
+      'Choose a style: minimalist, modern, vintage, playful, or luxury.',
+      'Review the generated logo prompts and color suggestions.',
+      'Pick the prompt that best fits your brand vision.',
+      'Click Copy next to your chosen prompt.',
+      'Paste the prompt into Midjourney, DALL-E, or Stable Diffusion to generate your logo.'
+    ],
+    faqs: [
+      ['Is the AI Logo Prompt Generator free?', 'Yes. Completely free, no account, no watermark, and no daily limit.'],
+      ['Does this tool upload my brand name?', 'No. Everything is processed in your browser. Your brand details are not sent to a Tools Maya server.'],
+      ['Can I use it on my phone?', 'Yes. The layout is mobile-friendly and works in modern browsers on phones, tablets, and desktops.'],
+      ['Which AI image generators does it support?', 'Prompts work with Midjourney, DALL-E, Stable Diffusion, and most other AI image generators.'],
+      ['Can I choose a style?', 'Yes. Choose minimalist, modern, vintage, playful, or luxury to match your brand identity.'],
+      ['Does it work offline?', 'Yes. Once the page has loaded, all processing happens in your browser with no internet needed.'],
+      ['Does it generate the actual logo image?', 'No. It generates the text prompt — you use that prompt in your preferred AI image generator to create the logo.']
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
