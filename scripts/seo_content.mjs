@@ -15555,6 +15555,37 @@ export const TOOL_CONTENT = {
       ['Does it work offline?', 'Yes. Once the page has loaded, all processing happens in your browser with no internet needed.'],
       ['Is this an official resume writer?', 'It is a writing aid. Review and adjust suggestions to match your voice and experience before using them.']
     ]
+  },
+  'salary-negotiation-email-generator': {
+    tagline: 'Enter your offer and target salary — get a professional negotiation email template you can send right away.',
+    intro: [
+      'Asking for more money is awkward, but leaving money on the table is worse. The Salary Negotiation Email Generator helps you write a polite, confident email to a recruiter or hiring manager. Enter your current offer, your target salary, and your key achievements, and the tool drafts a ready-to-send negotiation email.',
+      'Everything runs in your browser. No account, no uploads, no ads. The tone is professional — assertive without being aggressive, grateful without being apologetic. Copy the full email with one click and send it from your own inbox.'
+    ],
+    features: [
+      ['Ready-to-send template', 'Get a complete negotiation email with subject line, greeting, body, and sign-off in seconds.'],
+      ['Your numbers, your voice', 'Plug in your current offer, target salary, and top achievements — the email is built around your actual situation.'],
+      ['Professional tone', 'Polite but confident — frames negotiation as a conversation, not a demand.'],
+      ['One-click copy', 'Copy the entire email to your clipboard and paste it into Gmail, Outlook, or any email client.'],
+      ['Works for any scenario', 'Counter-offers, raise requests, new-hire negotiations, and promotion talks.'],
+      ['Private and offline', 'All processing happens in your browser. No sign-up, no uploads, and the page works offline once loaded.']
+    ],
+    steps: [
+      'Enter your current job offer or current salary.',
+      'Enter your target salary — the number you want to negotiate for.',
+      'Add 2–3 key achievements or skills that justify your ask.',
+      'Review the generated email — subject line, body, and sign-off.',
+      'Adjust any wording so it sounds like you.',
+      'Click Copy and paste the email into your own inbox to send.'
+    ],
+    faqs: [
+      ['Is the Salary Negotiation Email Generator free?', 'Yes. Completely free, no account, no watermark, and no daily limit.'],
+      ['Does this tool upload my salary details?', 'No. Everything is processed in your browser. Your numbers are not sent to a Tools Maya server.'],
+      ['Can I use it on my phone?', 'Yes. The layout is mobile-friendly and works in modern browsers on phones, tablets, and desktops.'],
+      ['Is the tone too aggressive?', 'No. It is written to be polite and confident — assertive about your value without sounding demanding.'],
+      ['Does it work offline?', 'Yes. Once the page has loaded, all processing happens in your browser with no internet needed.'],
+      ['Is this legal advice?', 'No. It is a writing aid. Review local employment norms and adjust before sending.']
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [

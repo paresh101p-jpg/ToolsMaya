@@ -13674,6 +13674,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 613,
+      "slug": "salary-negotiation-email-generator",
+      "name": "Salary Negotiation Email Generator",
+      "category": "Jobs & Interview",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z'/><polyline points='22,6 12,13 2,6'/></svg>",
+      "description": "Generate a professional salary negotiation email — enter your current offer, target salary, and key achievements. Get a polite, confident email template you can send to a recruiter or hiring manager. 100% client-side, no signup, no uploads.",
+      "features": [
+        "Professional salary negotiation email template in seconds",
+        "Enter current offer, target salary, and top achievements",
+        "Polite but confident tone — not aggressive, not apologetic",
+        "Copy-to-clipboard button for the full email",
+        "Works for counter-offers, raise requests, and new-hire negotiations",
+        "100% client-side — no account, no uploads, no ads, works offline"
+      ],
+      "searchVolume": 45000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }
