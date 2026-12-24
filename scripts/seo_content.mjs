@@ -14995,6 +14995,37 @@ export const TOOL_CONTENT = {
       { q: 'Does it work offline?', a: 'Yes. Once the page loads, the generator works without any internet connection.' },
       { q: 'What symbologies are supported?', a: 'Code128, EAN-13, and UPC-A are supported.' }
     ]
+  },
+  'restaurant-menu-engineering-profit-matrix-calculator': {
+    tagline: 'See which dishes make money, which ones just stay popular, and what to fix on your menu.',
+    intro: [
+      `A busy menu can still leak profit. One dish sells all day but barely covers its food cost. Another has a great margin but nobody notices it. This Restaurant Menu Engineering Profit Matrix Calculator helps you spot that clearly. You enter each item's plate cost, menu price, and units sold, and it shows food cost %, contribution margin, menu mix, and the classic Star/Plowhorse/Puzzle/Dog classification.`,
+      `I built it for restaurant owners, cafe managers, cloud kitchens, and food truck teams who want quick answers without paying for a POS add-on. Everything runs in your browser, so your menu prices and sales numbers stay on your device. You can test price changes, compare categories, and download a CSV report when you are ready to act.`
+    ],
+    features: [
+      'Menu engineering matrix with Star, Plowhorse, Puzzle, and Dog labels',
+      'Food cost %, contribution margin, menu mix %, and profit contribution per item',
+      'Global currency selector (USD, EUR, GBP, INR, CAD, AUD, AED, and more)',
+      'Target food cost % input to flag overpriced-cost dishes',
+      'Practical action suggestion for every menu item',
+      'CSV report download with live 0% to 100% progress'
+    ],
+    steps: [
+      'Choose your currency and period (weekly, monthly, or custom).',
+      'Add each menu item with food cost per plate, menu price, and units sold.',
+      'Set an optional target food cost % (many restaurants start around 28% to 35%).',
+      'Click Analyze Menu to see margin, popularity, and matrix class for every item.',
+      'Download the CSV report and use the action notes to reprice, promote, rework, or remove items.'
+    ],
+    faqs: [
+      { q: 'Is this menu engineering calculator free?', a: 'Yes. It is free to use with no signup, no account, and no usage limit.' },
+      { q: 'Is my menu and sales data uploaded anywhere?', a: 'No. The calculations run in your browser. Your item names, prices, costs, and sales counts are not uploaded to Tools Maya servers.' },
+      { q: 'What does Star, Plowhorse, Puzzle, and Dog mean?', a: 'Star means high profit and high popularity. Plowhorse means popular but low profit. Puzzle means profitable but not popular. Dog means low profit and low popularity.' },
+      { q: 'Which currency can I use?', a: 'You can pick from major global currencies like USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, ZAR, BRL, and MXN.' },
+      { q: 'How is popularity calculated?', a: 'The tool uses menu mix % (item units sold divided by total units sold) and compares it to a classic menu engineering threshold of 70% of the average item mix.' },
+      { q: 'Can I use this for a cafe, cloud kitchen, or food truck?', a: 'Yes. Any food business with menu items, plate costs, selling prices, and sales counts can use it.' },
+      { q: 'Does it work on mobile and offline?', a: 'Yes. The layout is mobile-friendly, and once the page is loaded the calculator works without sending your data anywhere.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [

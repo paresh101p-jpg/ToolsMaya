@@ -13278,6 +13278,28 @@
       "createdAt": "2026-12-23",
       "rankDate": "2026-12-23",
       "needsFix": false
+    },
+    {
+      "id": 595,
+      "slug": "restaurant-menu-engineering-profit-matrix-calculator",
+      "name": "Restaurant Menu Engineering Profit Matrix Calculator",
+      "category": "Restaurant & Cafe",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 3h7v7H3z'/><path d='M14 3h7v7h-7z'/><path d='M14 14h7v7h-7z'/><path d='M3 14h7v7H3z'/><path d='M10 7h4'/><path d='M7 10v4'/></svg>",
+      "description": "Analyze restaurant menu items with a profit and popularity matrix. Calculate food cost %, contribution margin, Stars/Plowhorses/Puzzles/Dogs, and get clear pricing actions in 15+ currencies.",
+      "features": [
+        "Menu engineering matrix (Star, Plowhorse, Puzzle, Dog)",
+        "Food cost %, contribution margin, and menu mix % per item",
+        "Global currency support (USD, EUR, GBP, INR, AED, and more)",
+        "Actionable pricing and promotion recommendations",
+        "CSV report export with live progress indicator",
+        "100% client-side, no signup, mobile-friendly"
+      ],
+      "searchVolume": 18000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }
