@@ -13894,6 +13894,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 623,
+      "slug": "print-on-demand-profit-margin-calculator",
+      "name": "Print-on-Demand Profit & Margin Calculator",
+      "category": "Ecommerce & Dropshipping",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z'/><line x1='7' y1='7' x2='7.01' y2='7'/><path d='M12 6l1.5 3 3 .5-2.2 2.1.5 3-2.8-1.5L9.2 14.6l.5-3L7.5 9.5l3-.5z'/></svg>",
+      "description": "Calculate real print-on-demand profit per sale after base cost, shipping, marketplace fees, payment fees, ads, and discounts. See margin, ROI, break-even price, and quantity projections in global currencies. 100% client-side, no signup.",
+      "features": [
+        "Calculate net POD profit per item after all real costs",
+        "Includes product base cost, shipping, platform fees, payment fees, ads, and discounts",
+        "Shows profit margin %, ROI, break-even selling price, and total profit by quantity",
+        "Supports 15+ global currencies including USD, EUR, GBP, INR, CAD, AUD, JPY, AED, and more",
+        "Live calculation progress indicator with instant recalculation on every input",
+        "Copy summary or download CSV report — 100% private, no uploads, no signup"
+      ],
+      "searchVolume": 22000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }

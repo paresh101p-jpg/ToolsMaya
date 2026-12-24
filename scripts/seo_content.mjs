@@ -7,6 +7,35 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "print-on-demand-profit-margin-calculator": {
+    tagline: "See your real POD profit per sale after every fee, cost, and discount.",
+    intro: "Selling a $29.99 t-shirt feels good until the base cost, shipping, marketplace cut, payment fee, and ad spend all take their bite. I built this Print-on-Demand Profit & Margin Calculator for creators and store owners who want the real number before they scale a product.\n\nEnter your selling price, product base cost, shipping, fees, ad cost, and discount. You’ll get net profit per item, profit margin, ROI, break-even selling price, and a quantity projection table. It runs in your browser, supports global currencies, and nothing you type leaves your device.",
+    features: [
+      "Calculate real net profit per POD sale after every cost and fee.",
+      "Include base cost, shipping, marketplace fee, payment processing fee, ad cost, and discounts.",
+      "See profit margin %, ROI on cost, and break-even selling price instantly.",
+      "Quantity projection table for 1, 10, 50, 100, 500+ sales with mobile-friendly scroll.",
+      "Supports 15+ global currencies including USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, BRL, MXN, and ZAR.",
+      "Copy a summary or download a CSV report — 100% client-side, no sign-up, no ads."
+    ],
+    steps: [
+      "Choose your currency and enter your selling price.",
+      "Add your POD base cost, shipping you pay, and any shipping charged to the customer.",
+      "Fill in platform/payment fees, ad cost per sale, discount, and extra costs if any.",
+      "Click “Calculate Profit” to see net profit, margin, ROI, and break-even price.",
+      "Review the quantity projection table, then copy the summary or download the CSV."
+    ],
+    faqs: [
+      {q:"Is this print-on-demand profit calculator free?",a:"Yes. It is completely free to use with no sign-up, no limits, and no ads."},
+      {q:"What costs can I include in the calculation?",a:"You can include product base cost, shipping you pay, shipping charged to customer, marketplace/platform fees (percent and flat), payment processing fees (percent and flat), ad cost per sale, discount percentage, and extra costs like packaging or branding."},
+      {q:"Does it work for t-shirts, mugs, hoodies, and other merch?",a:"Yes. The calculator works for any print-on-demand product. Just enter the base cost and selling price for the product you sell."},
+      {q:"Which currencies are supported?",a:"It supports 15+ currencies including USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, BRL, MXN, and ZAR."},
+      {q:"Is my product and pricing data uploaded anywhere?",a:"No. Everything runs in your browser. Your prices, costs, and profit numbers stay on your device."},
+      {q:"Can I see profit for multiple sales?",a:"Yes. The quantity projection table shows revenue, costs, fees, and net profit for common quantities like 1, 10, 50, 100, 500, and your chosen quantity."},
+      {q:"Can I save or share the result?",a:"Yes. You can copy a full summary to your clipboard or download a CSV report for your records."}
+    ]
+  },
+
   "business-hours-sign-generator": {
     tagline: "Create a clean printable business hours sign and download it as a PNG.",
     intro: "A clear opening-hours sign saves customers from guessing and saves you from answering the same question all day. I built this Business Hours Sign Generator for small shops, salons, clinics, cafes, and local services that just need a clean sign fast.\n\nEnter your business name, weekly hours, and an optional note, then download a ready-to-print PNG. Everything runs in your browser, so your details stay private.",
