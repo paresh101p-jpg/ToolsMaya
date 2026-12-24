@@ -62,7 +62,7 @@ export function mount(container){
       const c=td(); const inp=document.createElement('input'); inp.type='number'; inp.value=spec[1]; inp.step=spec[2]; inp.min=spec[3]; inp.style.cssText=inputStyle+'margin-top:0;min-width:120px;'; c.appendChild(inp); tr.appendChild(c); fields.push(inp);
     });
     tbody.appendChild(tr);
-    rows.push({name,price:fields[0],wears:fields[1],care:fields[2],months:fields[3]});
+    rows.push({name,price:{input:fields[0]},wears:{input:fields[1]},care:{input:fields[2]},months:{input:fields[3]}});
   });
   root.appendChild(itemsCard);
 

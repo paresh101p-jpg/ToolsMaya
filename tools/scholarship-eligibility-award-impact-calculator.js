@@ -59,7 +59,7 @@ export function mount(container){
     const volunteer=makeField('Volunteer hours (yearly)',idPrefix+'-vol',defaults.volunteer,'number','1','0');
     const essay=makeSelect('Essay / recommendation strength',idPrefix+'-essay',[{value:'1',label:'1 - Basic'},{value:'2',label:'2 - Fair'},{value:'3',label:'3 - Good',selected:true},{value:'4',label:'4 - Strong'},{value:'5',label:'5 - Exceptional'}]);
     [gpa,income,test,activities,volunteer,essay].forEach(function(f){g.appendChild(f.wrap);}); card.appendChild(g);
-    return {gpa,income,test,activities,volunteer,essay};
+    return {card,gpa,income,test,activities,volunteer,essay};
   }
   const profileA=buildProfile('Scenario A — Primary Application','sa',{gpa:'3.7',income:'52000',test:'1280',activities:'4',volunteer:'80'});
   const profileB=buildProfile('Scenario B — What-If Comparison','sb',{gpa:'3.9',income:'45000',test:'1380',activities:'6',volunteer:'140'});
