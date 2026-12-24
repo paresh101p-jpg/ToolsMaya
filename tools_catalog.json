@@ -13542,6 +13542,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 607,
+      "slug": "private-password-strength-meter-passphrase-generator",
+      "name": "Private Password Strength Meter & Passphrase Generator",
+      "category": "General Utilities",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='11' width='18' height='11' rx='2'/><path d='M7 11V7a5 5 0 0110 0v4'/><circle cx='12' cy='16' r='1'/></svg>",
+      "description": "Generate CSPRNG passwords and memorable passphrases with Web Crypto, and audit any password for entropy, patterns, and estimated crack time. Zero upload, zero storage.",
+      "features": [
+        "Web Crypto CSPRNG password generation from 8 to 64 characters",
+        "Character-set toggles and ambiguous character exclusion",
+        "3 to 8 word passphrase generator with separator and number options",
+        "Live strength meter with entropy bits and offline crack-time estimate",
+        "Dictionary, repeat, sequence, and year pattern checks",
+        "Audit summary CSV export; nothing is logged, uploaded, or stored"
+      ],
+      "searchVolume": 120000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }

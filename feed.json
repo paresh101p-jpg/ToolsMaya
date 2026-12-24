@@ -141,6 +141,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/private-password-strength-meter-passphrase-generator",
+      "url": "https://toolsmaya.com/blog/private-password-strength-meter-passphrase-generator",
+      "title": "Private Password Strength Meter & Passphrase Generator",
+      "summary": "Generate CSPRNG passwords and memorable passphrases with Web Crypto, and audit any password for entropy, patterns, and estimated crack time. Zero upload.",
+      "image": "https://toolsmaya.com/assets/og/tool-private-password-strength-meter-passphrase-generator.png",
+      "date_published": "2026-12-24T09:00:00Z",
+      "date_modified": "2026-12-24T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/restaurant-menu-engineering-profit-matrix-calculator",
       "url": "https://toolsmaya.com/blog/restaurant-menu-engineering-profit-matrix-calculator",
       "title": "Restaurant Menu Engineering Profit Matrix Calculator Guide",

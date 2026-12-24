@@ -92,6 +92,17 @@
     <media:thumbnail url="https://toolsmaya.com/assets/og/tool-menopause-perimenopause-symptom-timeline-guide.png" width="1200" height="630" />
   </item>
   <item>
+    <title>Private Password Strength Meter &amp; Passphrase Generator</title>
+    <link>https://toolsmaya.com/blog/private-password-strength-meter-passphrase-generator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/private-password-strength-meter-passphrase-generator</guid>
+    <pubDate>Thu, 24 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>General Utilities</category>
+    <description>Generate CSPRNG passwords and memorable passphrases with Web Crypto, and audit any password for entropy, patterns, and estimated crack time. Zero upload.</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-private-password-strength-meter-passphrase-generator.png" medium="image" type="image/png" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-private-password-strength-meter-passphrase-generator.png" width="1200" height="630" />
+  </item>
+  <item>
     <title>Restaurant Menu Engineering Profit Matrix Calculator Guide</title>
     <link>https://toolsmaya.com/blog/restaurant-menu-engineering-profit-matrix-calculator</link>
     <guid isPermaLink="true">https://toolsmaya.com/blog/restaurant-menu-engineering-profit-matrix-calculator</guid>

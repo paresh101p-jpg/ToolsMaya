@@ -15367,6 +15367,37 @@ export const TOOL_CONTENT = {
       { q: 'What are coin roll equivalents?', a: 'Standard US rolls: 40 quarters ($10), 50 dimes ($5), 40 nickels ($2), and 50 pennies ($0.50), with loose leftovers shown separately.' },
       { q: 'Can I print or save the breakdown?', a: 'Yes. Use Download CSV Breakdown for a structured report.' }
     ]
+  },
+  'private-password-strength-meter-passphrase-generator': {
+    tagline: 'Create strong passwords and passphrases with Web Crypto, and audit any secret locally — never typed into a server.',
+    intro: [
+      `Most online password generators and strength checkers make you trust someone else's server with the exact secret you are about to use. This Private Password Strength Meter & Passphrase Generator runs entirely in your browser. Passwords and passphrases are built with crypto.getRandomValues, a cryptographically secure random number generator, with unbiased rejection sampling.`,
+      `Paste any existing password into the local audit panel to see its entropy in bits, character pool size, estimated offline crack time, and specific warnings for dictionary words, repeated characters, sequential runs, and years. The tool never uploads, logs, stores, or exports your actual password.`
+    ],
+    features: [
+      'Web Crypto CSPRNG password generator, 8 to 64 characters',
+      'Lowercase, uppercase, digits, symbols, and ambiguous-character toggles',
+      'Memorable 3 to 8 word passphrase generator with custom separators',
+      'Live 0-100 strength meter with entropy bits and crack-time estimate',
+      'Dictionary, repeat, sequence, and year pattern flags',
+      'Summary-only CSV export with no secret values, no upload, no storage'
+    ],
+    steps: [
+      'Set a password length and choose the character sets you want to include.',
+      'Click Generate Password, then Copy it directly into your password manager.',
+      'Or generate a 3 to 8 word passphrase with your preferred separator.',
+      'Paste any password into the audit box to review its entropy and risk flags.',
+      'Optionally download the summary-only CSV audit for your records.'
+    ],
+    faqs: [
+      { q: 'Is my password sent anywhere?', a: 'No. Generation and strength checks happen entirely in your browser. Nothing is uploaded, logged, stored, or included in the CSV export.' },
+      { q: 'What makes the random output secure?', a: 'It uses the browser Web Crypto API (crypto.getRandomValues) with rejection sampling to avoid modulo bias, not Math.random().' },
+      { q: 'How is crack time estimated?', a: 'Entropy is estimated from length and character pool, then divided by an assumed offline rate of 10 billion guesses per second with penalties for detected patterns. It is an educational approximation, not a guarantee.' },
+      { q: 'Are passphrases safer than short complex passwords?', a: 'Length usually dominates entropy. A randomly chosen multi-word passphrase can be both stronger and easier to type or remember than a short symbol-heavy password.' },
+      { q: 'What patterns does the meter flag?', a: 'Common passwords and dictionary words, repeated character runs like aaa, sequential runs like abc or 123, 4-digit years, and lengths under 12 characters.' },
+      { q: 'Does the tool save my generated passwords?', a: 'Never. Clearing or reloading the page removes the values from memory; there is no local storage or cookie involved.' },
+      { q: 'Is it free and private?', a: 'Yes. Free, no signup, no ads, no trackers, and 100% client-side.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
