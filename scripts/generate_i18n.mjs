@@ -4,6 +4,15 @@ import path from 'path';
 import { LANGUAGES, UI_STRINGS } from './i18n.mjs';
 
 const SITE = 'https://toolsmaya.com';
+const ROLLOUT_START_MS = Date.parse('2026-12-24T00:00:00Z');
+const ROLLOUT_STEP_DAYS = 5;
+const LANG_PRIORITY = [
+  'hi', 'es', 'pt', 'fr', 'de', 'ar', 'id', 'ja',
+  'ru', 'ko', 'tr', 'vi', 'it', 'pl', 'nl', 'th',
+  'zh', 'sv', 'da', 'no', 'fi', 'he', 'cs', 'el'
+];
+const daysSinceStart = Math.max(0, Math.floor((Date.now() - ROLLOUT_START_MS) / 86400000));
+const unlockedLangs = new Set(LANG_PRIORITY.slice(0, Math.floor(daysSinceStart / ROLLOUT_STEP_DAYS)));
 const catalog = JSON.parse(fs.readFileSync('tools_catalog.json', 'utf8'));
 const toolsList = Array.isArray(catalog) ? catalog : (catalog.tools || []);
 const liveTools = toolsList.filter((t) => t.status === 'live');
@@ -143,11 +152,15 @@ for (const lang of LANGUAGES) {
   }
 }
 
-// 3. Merge i18n URLs into sitemap.xml
+// 3. Merge unlocked i18n URLs into sitemap.xml (1 new language every 5 days; all languages after rollout)
+const activeSitemapUrls = unlockedLangs.size >= LANGUAGES.length
+  ? newSitemapUrls
+  : newSitemapUrls.filter((u) => [...unlockedLangs].some((c) => u.loc.startsWith(`${SITE}/${c}/`)));
+
 if (fs.existsSync('sitemap.xml')) {
   let sitemap = fs.readFileSync('sitemap.xml', 'utf8');
   const existingLocs = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
-  const toAdd = newSitemapUrls
+  const toAdd = activeSitemapUrls
     .filter((u) => !existingLocs.has(u.loc))
     .map((u) => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <image:image><image:loc>${u.image}</image:loc></image:image>\n  </url>`)
     .join('\n');
@@ -158,4 +171,4 @@ if (fs.existsSync('sitemap.xml')) {
   }
 }
 
-console.log(`Generated i18n pages for ${LANGUAGES.length} languages (${newSitemapUrls.length} URLs).`);
+console.log(`Generated i18n pages for ${LANGUAGES.length} languages (${newSitemapUrls.length} URLs; ${unlockedLangs.size}/${LANGUAGES.length} languages unlocked in sitemap.xml).`);
