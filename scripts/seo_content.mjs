@@ -15714,6 +15714,38 @@ export const TOOL_CONTENT = {
       ['Does it work offline?', 'Yes. Once the page has loaded, all processing happens in your browser with no internet needed.'],
       ['Will this guarantee more views?', 'No. Descriptions help with search and context, but views also depend on your title, thumbnail, and content quality.']
     ]
+  },
+  'instagram-caption-generator': {
+    tagline: 'Enter your post topic — get several catchy Instagram captions with emojis and hashtags, optimized for likes and engagement.',
+    intro: [
+      'A great Instagram post starts with a great caption. The Instagram Caption Generator helps creators and brands write caption ideas that drive likes, comments, and shares. Enter your photo or video topic, pick a vibe, and the tool drafts several ready-to-use captions with emojis and hashtags in seconds.',
+      'Everything runs in your browser. No account, no uploads, no ads. Each caption shows its character count so you can keep it punchy — the first 125 characters show before the "more" cut-off. Copy any caption with one click and paste it straight into Instagram.'
+    ],
+    features: [
+      ['Topic-based ideas', 'Enter your post topic and get multiple caption suggestions tailored to your content.'],
+      ['Vibe picker', 'Choose funny, aesthetic, motivational, short, or question to match your post style.'],
+      ['Emojis and hashtags', 'Every caption comes with relevant emojis and hashtags to boost reach and engagement.'],
+      ['Character count', 'See the length of each caption — shorter captions (around 125 characters) perform better before the cut-off.'],
+      ['One-click copy', 'Copy any caption to your clipboard and paste it into Instagram instantly.'],
+      ['Private and offline', 'All processing happens in your browser. No sign-up, no uploads, and the page works offline once loaded.']
+    ],
+    steps: [
+      'Enter your photo or video topic in the input box.',
+      'Choose a vibe: funny, aesthetic, motivational, short, or question.',
+      'Review the generated caption ideas and their character counts.',
+      'Pick the caption that best fits your post and audience.',
+      'Click Copy next to your chosen caption.',
+      'Paste the caption into Instagram when creating or editing your post.'
+    ],
+    faqs: [
+      ['Is the Instagram Caption Generator free?', 'Yes. Completely free, no account, no watermark, and no daily limit.'],
+      ['Does this tool upload my post topic?', 'No. Everything is processed in your browser. Your topic is not sent to a Tools Maya server.'],
+      ['Can I use it on my phone?', 'Yes. The layout is mobile-friendly and works in modern browsers on phones, tablets, and desktops.'],
+      ['What makes a good Instagram caption?', 'A strong hook in the first line, relevant emojis and hashtags, and a call-to-action like "double tap if you agree" or "tag a friend."'],
+      ['Can I pick a vibe?', 'Yes. Choose funny, aesthetic, motivational, short, or question to match your post style.'],
+      ['Does it work offline?', 'Yes. Once the page has loaded, all processing happens in your browser with no internet needed.'],
+      ['Will these captions guarantee likes?', 'No. Captions help with engagement, but likes also depend on your photo quality, timing, and audience.']
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [

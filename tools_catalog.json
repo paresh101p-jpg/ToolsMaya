@@ -13784,6 +13784,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 618,
+      "slug": "instagram-caption-generator",
+      "name": "Instagram Caption Generator",
+      "category": "Instagram & Reels Tools",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='18' rx='2' ry='2'/><line x1='16' y1='3' x2='16' y2='21'/></svg>",
+      "description": "Generate catchy Instagram captions from your photo or video topic. Pick a vibe (funny, aesthetic, motivational, short, or question) and get several caption options with emojis and hashtags. 100% client-side, no signup, no uploads.",
+      "features": [
+        "Enter your post topic and get multiple caption ideas",
+        "Choose a vibe: funny, aesthetic, motivational, short, or question",
+        "Emojis and relevant hashtags included with each caption",
+        "Character count shown for each caption (ideal under 125 chars)",
+        "One-click copy of any caption to your clipboard",
+        "100% client-side — no account, no uploads, no ads, works offline"
+      ],
+      "searchVolume": 68000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }
