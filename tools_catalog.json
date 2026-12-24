@@ -13178,6 +13178,26 @@
       "createdAt": "2026-12-23",
       "rankDate": "2026-12-23",
       "needsFix": false
+    },
+    {
+      "id": 590,
+      "slug": "viral-post-hook-generator",
+      "name": "Viral Post Hook Generator (Reels, Shorts & X)",
+      "category": "Memes & Viral Tools",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M13 2L4 14h7l-1 8 10-12h-7z'/></svg>",
+      "description": "Generate scroll-stopping hooks for Reels, Shorts, X, and LinkedIn from your topic. Copy-ready, template-based, and 100% client-side.",
+      "features": [
+        "Reels/Shorts/X/LinkedIn hooks",
+        "Topic-based templates",
+        "Copy one or all",
+        "100% client-side"
+      ],
+      "searchVolume": 30000,
+      "status": "live",
+      "updatedAt": "2026-12-23",
+      "createdAt": "2026-12-23",
+      "rankDate": "2026-12-23",
+      "needsFix": false
     }
   ]
 }

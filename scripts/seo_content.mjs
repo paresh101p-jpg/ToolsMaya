@@ -7,6 +7,35 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "viral-post-hook-generator": {
+    tagline: "Generate scroll-stopping hooks for Reels, Shorts, X, and LinkedIn from your topic.",
+    intro: "A good post can die in the first line. I built this Viral Post Hook Generator to help you get past that blank-screen moment. Type your topic, pick a platform, and you get ready-to-use hook ideas you can tweak in your own voice.\n\nThis tool is template-based and runs fully in your browser. No AI API key, no sign-up, and no uploads. It is great for creators, small businesses, and anyone who wants a quick starting point for Reels, Shorts, X posts, or LinkedIn.",
+    features: [
+      "Generate hooks for Instagram Reels, YouTube Shorts, X (Twitter), and LinkedIn.",
+      "Topic-based templates that give you a fast starting point.",
+      "Generate 5 or 8 hook ideas at once.",
+      "Copy one hook or copy the full list with one click.",
+      "Works offline-style in your browser with no account needed.",
+      "100% client-side, free, no sign-up, and no ads."
+    ],
+    steps: [
+      "Enter your topic (for example: budget travel, fitness, AI tools).",
+      "Choose the platform: Reels, Shorts, X, or LinkedIn.",
+      "Select how many hooks you want.",
+      "Click “Generate Hooks” to get copy-ready ideas.",
+      "Copy one hook or copy all, then edit it to match your voice."
+    ],
+    faqs: [
+      {q:"Is this viral hook generator free?",a:"Yes. It is free to use with no sign-up and no limits."},
+      {q:"Does this tool use AI or upload my topic?",a:"No. It uses built-in templates in your browser. Your topic is not uploaded to a server."},
+      {q:"Which platforms are supported?",a:"You can generate hooks for Instagram Reels, YouTube Shorts, X (Twitter), and LinkedIn."},
+      {q:"Can I copy the hooks?",a:"Yes. You can copy a single hook or copy the full list."},
+      {q:"Will these hooks go viral?",a:"No tool can guarantee virality. These hooks are strong starting points — the best results come when you edit them to fit your audience and offer real value."},
+      {q:"Can I use this for business posts?",a:"Yes. It works for creator posts, small business marketing, product tips, and professional LinkedIn posts."},
+      {q:"Does it work on mobile?",a:"Yes. It works on mobile and desktop browsers."}
+    ]
+  },
+
   "would-you-rather-generator": {
     tagline: "Generate fun Would You Rather questions for parties, friends, and family in one click.",
     intro: "A good \"Would you rather\" question can save a quiet room. I built this Would You Rather Generator for game nights, road trips, classrooms, and those moments when everyone is staring at their phones. Pick a category, generate a few questions, and you are ready to play.\n\nThe questions are grouped into family-friendly, funny, deep, food, and travel categories. You can generate one question or a small batch and copy them all. Everything runs in your browser, so there is no sign-up and no tracking.",
