@@ -13388,6 +13388,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 600,
+      "slug": "shaving-cost-razor-longevity-calculator",
+      "name": "Shaving Cost & Razor Longevity Calculator",
+      "category": "Men's Grooming",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 17l6-6 4 4 8-8'/><path d='M14 7h7v7'/><path d='M3 21h18'/></svg>",
+      "description": "Compare cartridge, safety, and electric shaving costs. Calculate cost per shave, monthly and yearly spend, and multi-year savings in 15+ currencies.",
+      "features": [
+        "Side-by-side comparison of cartridge, safety, and electric shavers",
+        "Blade/refill cost per shave and cream cost breakdown",
+        "Monthly, yearly, and 1/3/5/10-year total projections",
+        "Automatic cheapest method and savings vs priciest method",
+        "15+ global currencies and adjustable shaves per week",
+        "CSV comparison export with live 0% to 100% progress"
+      ],
+      "searchVolume": 9000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }

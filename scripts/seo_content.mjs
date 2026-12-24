@@ -15150,6 +15150,37 @@ export const TOOL_CONTENT = {
       { q: 'Is it free?', a: 'Yes. No account, no subscription, no ads.' },
       { q: 'Does it work offline and on mobile?', a: 'Yes. Once loaded, it runs locally and the layout is mobile-friendly.' }
     ]
+  },
+  'shaving-cost-razor-longevity-calculator': {
+    tagline: 'Find your real cost per shave and see how much a razor switch could save you over the next five years.',
+    intro: [
+      `Cartridge refills look cheap until you divide the pack price by how many shaves you actually get. This Shaving Cost & Razor Longevity Calculator puts cartridge razors, safety razors, and electric shavers on the same page. Enter the device cost, refill pack price, units per pack, shaves per unit, and cream cost to see the true cost per shave.`,
+      `Then choose a 1, 3, 5, or 10-year horizon and your shaves per week to get monthly spending, yearly spending, and the total savings from switching to the cheapest method. Every number is editable, works in 15+ currencies, and is calculated locally in your browser — nothing is uploaded.`
+    ],
+    features: [
+      'Side-by-side cartridge, safety, and electric shaver comparison',
+      'Blade/refill cost per shave and cream cost per shave',
+      'Monthly, yearly, and 1/3/5/10-year spend projections',
+      'Cheapest method highlight and savings vs the priciest option',
+      '15+ currencies with editable shaves per week',
+      'CSV comparison export with live 0% to 100% progress'
+    ],
+    steps: [
+      'Pick your currency, shaves per week, and projection period.',
+      'Edit the handle/device cost, refill pack cost, units per pack, shaves per unit, and cream cost for each method.',
+      'Click Compare Costs to see the cost per shave, monthly spend, and yearly spend for all three methods.',
+      'Check the starred cheapest method and your potential multi-year savings.',
+      'Download the CSV comparison to keep or share your numbers.'
+    ],
+    faqs: [
+      { q: 'Is this shaving cost calculator free?', a: 'Yes. No account, no subscription, no ads, and no brand sponsorship.' },
+      { q: 'Are my entries uploaded anywhere?', a: 'No. All math runs in your browser; nothing is sent to Tools Maya.' },
+      { q: 'How is cost per shave calculated?', a: 'Refill pack cost divided by units in the pack, divided by shaves per unit, plus your cream or gel cost per shave.' },
+      { q: 'How do I enter an electric shaver?', a: 'Put the replacement foil or head cost as Pack cost, set Units in pack to 1, and enter the number of shaves you get from it as Shaves per unit. Device cost is counted once at the start.' },
+      { q: 'Does it include the initial razor handle cost?', a: 'Yes. Device/handle cost is added once at the beginning of the projection period.' },
+      { q: 'Can I use my own currency?', a: 'Yes. Choose from USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, and more.' },
+      { q: 'Can I download the results?', a: 'Yes. Click Download CSV Comparison for a full breakdown with a live progress indicator.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
