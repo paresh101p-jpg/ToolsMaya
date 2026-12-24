@@ -15243,6 +15243,37 @@ export const TOOL_CONTENT = {
       { q: 'Can I plan for swimming or sports?', a: 'Yes. The activity and water-resistance selectors adjust the reapplication interval accordingly.' },
       { q: 'Can I save my plan?', a: 'Yes. Use Download CSV Schedule for a clock-time plan plus the safety checklist.' }
     ]
+  },
+  'aca-premium-tax-credit-health-subsidy-estimator': {
+    tagline: 'See what your ACA marketplace health insurance would really cost after the premium tax credit, without a broker form.',
+    intro: [
+      `Health insurance quotes can look shocking before subsidies are applied. This ACA Premium Tax Credit & Health Subsidy Estimator gives you a clear, private preview of what you might pay. Enter your household size, estimated MAGI, and the monthly price of the benchmark Silver plan to see your federal poverty level percentage, expected contribution, and monthly premium tax credit.`,
+      `It also flags important edge cases like income below 100% FPL, at or above 400% FPL, and married filing separately. Nothing is uploaded and no email is required. Use the numbers to prepare for Healthcare.gov, then confirm your exact eligibility on the official Marketplace.`
+    ],
+    features: [
+      'FPL percentage and applicable contribution cap estimate',
+      'Monthly and annual premium tax credit calculation',
+      'Net monthly premium after estimated subsidy',
+      'Household sizes 1-8 with editable 2025 FPL reference amounts',
+      'Eligibility flags for 100% FPL, 400% FPL, and filing status',
+      'CSV estimate download with live 0% to 100% progress'
+    ],
+    steps: [
+      'Choose your household size and tax filing status.',
+      'Enter your estimated annual MAGI and the monthly price of the benchmark Silver plan.',
+      'Adjust the FPL reference amount if you are checking a different coverage year or state.',
+      'Click Estimate Subsidy to see your FPL %, expected contribution, credit, and net premium.',
+      'Read the eligibility notes, verify on Healthcare.gov, and download the CSV estimate if useful.'
+    ],
+    faqs: [
+      { q: 'Is this ACA subsidy calculator free?', a: 'Yes. No account, no email, no broker call, and no ads.' },
+      { q: 'Is my income information uploaded?', a: 'No. Every calculation happens locally in your browser.' },
+      { q: 'Is the estimate exact?', a: 'No. It uses approximate ACA contribution percentages and 2025 48-state FPL reference amounts. Your official credit depends on exact MAGI, coverage year tables, and Form 8962 reconciliation.' },
+      { q: 'What is MAGI?', a: 'Modified Adjusted Gross Income is generally adjusted gross income plus tax-exempt interest, excluded foreign income, and certain deductions. The Marketplace uses it to determine subsidy eligibility.' },
+      { q: 'What is the benchmark Silver plan?', a: 'The second-lowest-cost Silver plan available in your rating area. Premium tax credits are tied to that plan price.' },
+      { q: 'What if my income is above 400% FPL?', a: 'Standard premium tax credit ended in 2025 under current law, but you may still qualify if the benchmark premium exceeds 8.5% of income. Check current-year rules on Healthcare.gov.' },
+      { q: 'Can married couples filing separately get a subsidy?', a: 'Generally no. The tool flags this common disqualifier.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [

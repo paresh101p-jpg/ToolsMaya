@@ -13454,6 +13454,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 603,
+      "slug": "aca-premium-tax-credit-health-subsidy-estimator",
+      "name": "ACA Premium Tax Credit & Health Subsidy Estimator",
+      "category": "US Finance & Tax",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z'/><path d='M9 12h6M12 9v6'/></svg>",
+      "description": "Estimate your ACA marketplace premium tax credit from household size, MAGI, and Silver plan premium. See FPL %, expected contribution, monthly subsidy, and net premium.",
+      "features": [
+        "Federal poverty level percentage and expected contribution cap",
+        "Monthly and annual premium tax credit estimate",
+        "Net monthly health insurance premium after subsidy",
+        "Household size 1-8 with 2025 FPL reference amounts",
+        "Eligibility notes for 100% and 400% FPL and filing status",
+        "CSV estimate export with live 0% to 100% progress"
+      ],
+      "searchVolume": 18000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }
