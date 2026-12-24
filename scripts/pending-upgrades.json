@@ -315,11 +315,25 @@
         "Favorite & Export List: Save multiple generated names into a persistent list and export them as a text file"
       ],
       "discoveredAt": "2026-12-24T17:16:41.464Z"
+    },
+    {
+      "slug": "gta-6-license-plate-maker",
+      "name": "GTA 6 License Plate Maker",
+      "category": "Gaming & Fun",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "State Decals and Stickers: Add customizable registration stickers, inspection decals, and state badges specific to the Leonida region.",
+        "Dirt and Wear Effects: Apply weathering, scratches, mud splatter, and bullet hole overlays to make the plate look authentic to in-game vehicles.",
+        "Custom Font and Character Spacing: Allow users to adjust character kerning and choose between multiple fictional state-specific font styles.",
+        "Frame and Cover Customization: Add decorative license plate frames, dealership surrounds, and tinted protective covers common in GTA vehicle customization."
+      ],
+      "discoveredAt": "2026-12-24T22:00:19.470Z"
     }
   ],
   "checkedToday": {
     "gta-6-money-grind-calculator": "2026-12-24",
     "gta-6-wanted-level-calculator": "2026-12-24",
-    "gta-6-name-generator": "2026-12-24"
+    "gta-6-name-generator": "2026-12-24",
+    "gta-6-license-plate-maker": "2026-12-24"
   }
 }
