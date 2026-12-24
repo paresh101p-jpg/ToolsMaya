@@ -13586,6 +13586,27 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 609,
+      "slug": "timed-reading-speed-wpm-test-fluency-tracker",
+      "name": "Timed Reading Speed (WPM) Test & Fluency Tracker",
+      "category": "Students & Education",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M19 21l-7-5-7 5V5l7-5 7 5z'/><path d='M12 17v-6'/><path d='M3 12l7-5v10l-7-5z'/><path d='M21 12l-7 5V2l7-5z'/></svg>",
+      "description": "Take a timed reading speed test with built-in passages and comprehension questions, measure WPM and pace, and track sessions in a local log with CSV export.",
+      "features": [
+        "Timed silent reading test measured in words per minute (WPM)",
+        "Three built-in passages with comprehension quizzes and custom text support",
+        "Live timer and pace band (slow / average / fast / very fast)",
+        "Comprehension-adjusted fluency score and session log",
+        "CSV export of all saved sessions, no account or upload"
+      ],
+      "searchVolume": 28000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }

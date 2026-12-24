@@ -8625,6 +8625,20 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/timed-reading-speed-wpm-test-fluency-tracker</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-timed-reading-speed-wpm-test-fluency-tracker.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/stories/timed-reading-speed-wpm-test-fluency-tracker</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
@@ -8728,6 +8742,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-study-abroad-total-cost-proof-of-funds-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/timed-reading-speed-wpm-test-fluency-tracker</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-timed-reading-speed-wpm-test-fluency-tracker.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/us-cash-change-coin-bill-breakdown-converter</loc>

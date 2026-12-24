@@ -15429,6 +15429,37 @@ export const TOOL_CONTENT = {
       { q: 'Can I shuffle an existing list of names?', a: 'Yes. Click Shuffle Names to randomize the list using Web Crypto before generating the bracket.' },
       { q: 'How do I share or print the bracket?', a: 'Download the CSV for spreadsheets or printing, or use your browser print dialog on this page.' }
     ]
+  },
+  'timed-reading-speed-wpm-test-fluency-tracker': {
+    tagline: 'Measure your reading speed in words per minute with built-in passages and comprehension checks.',
+    intro: [
+      `Reading fast without understanding is just scanning, and reading carefully without timing yourself leaves fluency guesswork. This Timed Reading Speed (WPM) Test & Fluency Tracker measures real silent-reading speed: you read a passage, stop the timer, answer comprehension questions, and see your WPM, pace band, comprehension score, and comprehension-adjusted fluency — all inside your browser.`,
+      `Choose from three built-in passages covering study skills, urban design, and learning science, each with three comprehension questions, or paste your own text for a custom test. Save each session to a local log and download the full history as CSV. No account, no upload, no ads.`
+    ],
+    features: [
+      'Timed silent reading test reported in words per minute',
+      'Three built-in passages plus custom text input',
+      'Three comprehension questions per built-in passage',
+      'Pace band and comprehension-adjusted fluency score',
+      'Local session log with timestamps and CSV export',
+      '100% client-side; no account, no upload, no storage'
+    ],
+    steps: [
+      'Choose a built-in passage or paste your own text (at least 40 words).',
+      'Click Start Reading Test and read at your normal pace.',
+      'Click I’ve Finished Reading when you are done.',
+      'Answer the three comprehension questions to refine your fluency score.',
+      'Save the session and optionally download your session history as CSV.'
+    ],
+    faqs: [
+      { q: 'Is this reading speed test free?', a: 'Yes. Completely free, no signup, no ads, and no usage limits.' },
+      { q: 'What counts as my WPM?', a: 'Passage word count divided by the elapsed reading time in minutes, a standard silent-reading measure.' },
+      { q: 'Is an account needed to save sessions?', a: 'No. Sessions live only in your browser memory for this visit; there is no server-side account or storage.' },
+      { q: 'What does comprehension-adjusted WPM mean?', a: 'Your raw WPM multiplied by your comprehension percentage, so guessing quickly without understanding does not score highly.' },
+      { q: 'Can I paste my own article?', a: 'Yes. Use the custom text option; custom passages skip the comprehension quiz but still produce WPM and pace.' },
+      { q: 'What is a normal adult reading speed?', a: 'Roughly 200-250 WPM for silent reading, though it varies with text difficulty and purpose.' },
+      { q: 'Is it a diagnostic reading test?', a: 'No. It is a self-assessment for students and learners, not a clinical or diagnostic test.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
