@@ -7,6 +7,35 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "freelance-late-payment-fee-interest-calculator": {
+    tagline: "Calculate late fees and interest on overdue freelance invoices in seconds.",
+    intro: "Chasing a late invoice is awkward enough without guessing the numbers. I built this Freelance Late Payment Fee & Interest Calculator so freelancers and agencies can quickly figure out what a client owes after the due date.\n\nEnter the invoice amount, due date, payment date, grace period, flat fee, percentage fee, and annual interest. You’ll see days overdue, extra charges, and the total due now. It supports global currencies, runs in your browser, and keeps your invoice details private.",
+    features: [
+      "Calculate overdue days after an optional grace period.",
+      "Add a flat late fee, a percentage fee, annual interest, or all three.",
+      "Choose simple daily interest or monthly compounding.",
+      "Set an optional cap on total extra charges.",
+      "Supports 15+ global currencies including USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, BRL, MXN, and ZAR.",
+      "Copy a summary or download a CSV report — 100% client-side, no sign-up, no ads."
+    ],
+    steps: [
+      "Choose your currency and enter the original invoice amount.",
+      "Set the invoice due date and the payment/calculation date.",
+      "Add grace period, flat fee, percentage fee, interest rate, and optional cap.",
+      "Click “Calculate” to see overdue days, extra charges, and total due now.",
+      "Copy the summary or download the CSV to share with your client or keep for records."
+    ],
+    faqs: [
+      {q:"Is this late payment fee calculator free?",a:"Yes. It is free to use with no sign-up, no limits, and no ads."},
+      {q:"Can I calculate both a late fee and interest?",a:"Yes. You can add a flat late fee, a percentage late fee, annual interest, or any combination of them."},
+      {q:"Does it support a grace period?",a:"Yes. You can set a grace period in days. Extra charges apply only after the grace period ends."},
+      {q:"Can I cap the total late charges?",a:"Yes. Enter a maximum cap amount to limit total extra charges."},
+      {q:"Which currencies are supported?",a:"It supports 15+ global currencies including USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, BRL, MXN, and ZAR."},
+      {q:"Is my invoice data uploaded?",a:"No. Everything runs in your browser. Your invoice amounts and dates stay on your device."},
+      {q:"Is this legal advice?",a:"No. This is a math calculator. Late fee and interest rules depend on your contract and local laws, so check your agreement before charging a client."}
+    ]
+  },
+
   "amazon-fba-restock-reorder-planner": {
     tagline: "Know when to reorder FBA stock before you run out.",
     intro: "Running out of stock on Amazon hurts rank, kills momentum, and hands sales to competitors. I built this Amazon FBA Restock & Reorder Point Planner for sellers who want a clear reorder date and quantity without paying for expensive inventory software.\n\nEnter your average daily sales, lead time, safety stock, prep time, current inventory, and inbound units. You’ll get your reorder point, estimated stockout date, recommended reorder quantity (with MOQ and case pack rounding), and a 30/60/90-day outlook. Everything runs in your browser, so your sales numbers stay private.",

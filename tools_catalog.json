@@ -13938,6 +13938,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 625,
+      "slug": "freelance-late-payment-fee-interest-calculator",
+      "name": "Freelance Late Payment Fee & Interest Calculator",
+      "category": "Freelancers & Agencies",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 3'/><path d='M16.5 16.5l2 2'/><path d='M7.5 7.5l-2-2'/></svg>",
+      "description": "Calculate overdue invoice totals with flat late fees, percentage fees, annual interest, grace period, and optional cap. See days overdue and total due now in global currencies. 100% client-side.",
+      "features": [
+        "Calculate overdue days, flat late fee, percentage fee, and interest",
+        "Supports simple daily interest or monthly compounding",
+        "Add grace period and optional maximum cap on extra charges",
+        "Shows clear total-due-now breakdown with copy and CSV export",
+        "Supports 15+ global currencies including USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, BRL, MXN, ZAR",
+        "Live 0–100% progress, 100% client-side, no signup, no ads"
+      ],
+      "searchVolume": 8000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }
