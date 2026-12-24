@@ -7,6 +7,35 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "would-you-rather-generator": {
+    tagline: "Generate fun Would You Rather questions for parties, friends, and family in one click.",
+    intro: "A good \"Would you rather\" question can save a quiet room. I built this Would You Rather Generator for game nights, road trips, classrooms, and those moments when everyone is staring at their phones. Pick a category, generate a few questions, and you are ready to play.\n\nThe questions are grouped into family-friendly, funny, deep, food, and travel categories. You can generate one question or a small batch and copy them all. Everything runs in your browser, so there is no sign-up and no tracking.",
+    features: [
+      "Generate random Would You Rather questions in one click.",
+      "Categories include Funny, Family-friendly, Deep, Food, and Travel.",
+      "Generate 1, 3, or 5 questions at a time.",
+      "Copy all generated questions for chats, parties, or icebreakers.",
+      "Simple mobile-friendly layout with quick reset.",
+      "100% client-side, free, no sign-up, and no ads."
+    ],
+    steps: [
+      "Choose a category (or keep All categories).",
+      "Pick how many questions you want (1, 3, or 5).",
+      "Click “Generate Questions”.",
+      "Read the questions out loud or share them in a group chat.",
+      "Use “Copy All” to save the list or “Reset” to start over."
+    ],
+    faqs: [
+      {q:"Is this Would You Rather generator free?",a:"Yes. It is free to use with no sign-up and no limits."},
+      {q:"Are the questions family-friendly?",a:"The default categories are designed to be clean and suitable for general audiences, including family game nights. You can choose the Family-friendly category for the safest set."},
+      {q:"Can I generate multiple questions at once?",a:"Yes. You can generate 1, 3, or 5 questions at a time."},
+      {q:"Does this tool store my activity?",a:"No. Questions are generated in your browser. Nothing is uploaded or saved to a server."},
+      {q:"Can I copy the questions?",a:"Yes. Use the “Copy All” button to copy the generated questions to your clipboard."},
+      {q:"Does it work on mobile?",a:"Yes. The tool works on phones, tablets, and desktop browsers."},
+      {q:"Can I use these for parties or classrooms?",a:"Yes. They work well as icebreakers for parties, road trips, team activities, and classroom warm-ups."}
+    ]
+  },
+
   "chess-elo-rating-calculator": {
     tagline: "Calculate your new chess ELO rating after wins, losses, or draws with an editable K-factor.",
     intro: "Chess ratings feel mysterious until you see the math. You beat a higher-rated player and gain a lot. You draw against a lower-rated player and lose a few points. I built this Chess ELO Rating Calculator so you can check that change before or after a game.\n\nEnter your current rating, the opponent rating, the result, and your K-factor. You can also add multiple games to estimate a tournament swing. The tool shows expected score, actual score, rating change, and your new rating. Everything runs in your browser, so your ratings stay private.",

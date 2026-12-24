@@ -597,6 +597,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Fantasy Football Points Calculator (Goals, Assists, Clean Sheets)](https://toolsmaya.com/?tool=fantasy-football-points-calculator): Calculate fantasy football points from match performance for GK, DEF, MID, and FWD. Editable scoring for goals, assists, clean sheets, cards, and saves.
 - [Twitch Streamer Earnings Calculator (Subs, Bits & Ads)](https://toolsmaya.com/?tool=twitch-streamer-earnings-calculator): Estimate Twitch streamer earnings from Tier 1/2/3 subs, Prime subs, Bits, and ads. Includes editable revenue split, CPM, and global currency display.
 - [Chess ELO Rating Calculator (Win, Loss & Draw)](https://toolsmaya.com/?tool=chess-elo-rating-calculator): Calculate chess ELO rating change after one or more games. Enter your rating, opponent ratings, results, and K-factor to get expected score and new rating.
+- [Would You Rather Generator (Fun Questions)](https://toolsmaya.com/?tool=would-you-rather-generator): Generate fun Would You Rather questions for parties, friends, and family. Pick a category, get random questions, and copy them instantly.
 
 ## Guides
 
@@ -616,6 +617,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Printable Calendar Maker & PDF Generator Guide | Tools Maya](https://toolsmaya.com/blog/printable-calendar-maker): Create a printable monthly or yearly calendar with custom events, country locale, and colors. Download as PDF or PNG — 100% client-side, no signup.
 - [Sign PDF Online — Draw & Place Signature Guide | Tools Maya](https://toolsmaya.com/blog/sign-pdf-online-free): Sign any PDF in your browser by drawing, typing, or uploading your signature. Place it on any page and download the signed PDF instantly — 100% private.
 - [Twitch Streamer Earnings Calculator Guide | Tools Maya](https://toolsmaya.com/blog/twitch-streamer-earnings-calculator): Estimate Twitch streamer earnings from Tier 1/2/3 subs, Prime subs, Bits, and ads. Includes editable revenue split, CPM, and global currency display.
+- [Would You Rather Generator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/would-you-rather-generator): Generate fun Would You Rather questions for parties, friends, and family. Pick a category, get random questions, and copy them instantly. Free, private.
 - [Zakat Calculator Guide: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/zakat-calculator): Estimate Zakat (2.5%) on gold, silver, cash, investments, and assets after liabilities. Set Nisab and currency for your country — 100% client-side.
 - [ZIP File Creator — Compress Files to ZIP Guide | Tools Maya](https://toolsmaya.com/blog/zip-file-creator): Create a ZIP file from multiple files in your browser. Fast local compression with live progress and one-click download — 100% private, no upload.
 - [App Store & Play Store Screenshot Size Checker Guide](https://toolsmaya.com/blog/app-store-screenshot-size-checker): Check App Store and Google Play screenshot sizes, aspect ratios, and megapixels. Pick presets for iPhone, iPad, and Android or enter custom dimensions.
