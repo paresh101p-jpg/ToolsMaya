@@ -7,6 +7,35 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "amazon-fba-restock-reorder-planner": {
+    tagline: "Know when to reorder FBA stock before you run out.",
+    intro: "Running out of stock on Amazon hurts rank, kills momentum, and hands sales to competitors. I built this Amazon FBA Restock & Reorder Point Planner for sellers who want a clear reorder date and quantity without paying for expensive inventory software.\n\nEnter your average daily sales, lead time, safety stock, prep time, current inventory, and inbound units. You’ll get your reorder point, estimated stockout date, recommended reorder quantity (with MOQ and case pack rounding), and a 30/60/90-day outlook. Everything runs in your browser, so your sales numbers stay private.",
+    features: [
+      "Calculate reorder point, days of stock left, and estimated stockout date.",
+      "Factor in supplier lead time, prep time, safety stock days, and inbound units.",
+      "Get a recommended reorder quantity with MOQ and case pack rounding.",
+      "See a 30/60/90-day inventory outlook table with clear stock status.",
+      "Estimate reorder cost in 12 global currencies including USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, and SAR.",
+      "Copy a summary or download a CSV report — 100% client-side, no sign-up, no ads."
+    ],
+    steps: [
+      "Enter your average daily sales, lead time, safety stock, and prep time.",
+      "Add your current available inventory and any inbound units.",
+      "Set target days of cover, MOQ, case pack size, and cost per unit (optional).",
+      "Click “Calculate Plan” to see reorder point, stockout date, and reorder quantity.",
+      "Review the 30/60/90-day outlook, then copy the summary or download the CSV."
+    ],
+    faqs: [
+      {q:"Is this Amazon FBA restock calculator free?",a:"Yes. It is free to use with no sign-up, no limits, and no ads."},
+      {q:"How is the reorder point calculated?",a:"Reorder point is based on demand during lead time plus prep time, plus your safety stock buffer. The formula is (average daily sales × (lead time + prep days)) + (average daily sales × safety stock days)."},
+      {q:"Can I include inbound inventory and MOQ?",a:"Yes. You can add inbound/in-transit units, set a minimum order quantity (MOQ), and round the reorder quantity up to full case packs."},
+      {q:"Does this work for non-Amazon marketplaces too?",a:"Yes. The planner works for any ecommerce or marketplace seller (Amazon, Walmart, Etsy, eBay, Shopify). Just enter your sales pace and lead times."},
+      {q:"Is my sales and inventory data uploaded?",a:"No. Everything runs in your browser. Your numbers stay on your device."},
+      {q:"Which currencies are supported for reorder cost?",a:"It supports USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, and SAR."},
+      {q:"What is safety stock and why does it matter?",a:"Safety stock is extra buffer inventory (in days) that protects you from supplier delays or sudden demand spikes. A few days of safety stock can prevent costly stockouts."}
+    ]
+  },
+
   "print-on-demand-profit-margin-calculator": {
     tagline: "See your real POD profit per sale after every fee, cost, and discount.",
     intro: "Selling a $29.99 t-shirt feels good until the base cost, shipping, marketplace cut, payment fee, and ad spend all take their bite. I built this Print-on-Demand Profit & Margin Calculator for creators and store owners who want the real number before they scale a product.\n\nEnter your selling price, product base cost, shipping, fees, ad cost, and discount. You’ll get net profit per item, profit margin, ROI, break-even selling price, and a quantity projection table. It runs in your browser, supports global currencies, and nothing you type leaves your device.",
