@@ -15336,6 +15336,37 @@ export const TOOL_CONTENT = {
       { q: 'Does it check WCAG contrast?', a: 'This tool focuses on color-vision differentiation. Use the separate WCAG contrast checker for text contrast ratios.' },
       { q: 'Can I download the simulated image?', a: 'Yes. Click Download Simulated PNG after loading an image.' }
     ]
+  },
+  'us-cash-change-coin-bill-breakdown-converter': {
+    tagline: 'Get the exact fewest US bills and coins for any change amount — no mental math, no app install.',
+    intro: [
+      `Counting out change quickly is easier when you already know the exact bills and coins to hand back. This US Cash Change & Coin/Bill Breakdown Converter takes the amount due and the cash received, then computes the fewest-pieces combination from $100 bills down to pennies using exact cent arithmetic — no floating-point rounding surprises.`,
+      `It also shows how many standard coin rolls your change fills, warns you if the cash received is short, and exports a clean CSV breakdown. Useful at a register, a school fundraiser, a flea market, or for teaching money math. Everything runs locally in your browser.`
+    ],
+    features: [
+      'Fewest-pieces breakdown across all 10 US bill and coin denominations',
+      'Exact cent-based math with no rounding drift',
+      'Amount due, cash paid, and shortfall warning',
+      'Standard coin-roll equivalents for quarters, dimes, nickels, and pennies',
+      'One-tap $10, $20, $50, and $100 payment presets',
+      'CSV breakdown download with live 0% to 100% progress'
+    ],
+    steps: [
+      'Enter the amount due and the cash received.',
+      'Or tap a quick preset button for a common $10, $20, $50, or $100 bill.',
+      'Click Calculate Change to see the change due and the fewest bills and coins.',
+      'Use the coin-roll equivalents to prep change trays or bank deposits.',
+      'Download the CSV breakdown if you want a record for your register or class.'
+    ],
+    faqs: [
+      { q: 'Is this cash change calculator free?', a: 'Yes. Free, no signup, no ads, and no install.' },
+      { q: 'Does it upload my transaction amounts?', a: 'No. All arithmetic happens locally in your browser.' },
+      { q: 'Why fewest bills and coins?', a: 'The greedy breakdown from $100 down to 1¢ gives the minimum number of pieces for standard US currency denominations.' },
+      { q: 'What if the customer paid less than the amount due?', a: 'The tool shows the exact shortfall in red instead of a negative change amount.' },
+      { q: 'Does it handle cents accurately?', a: 'Yes. All math is done in whole cents to avoid floating-point rounding errors.' },
+      { q: 'What are coin roll equivalents?', a: 'Standard US rolls: 40 quarters ($10), 50 dimes ($5), 40 nickels ($2), and 50 pennies ($0.50), with loose leftovers shown separately.' },
+      { q: 'Can I print or save the breakdown?', a: 'Yes. Use Download CSV Breakdown for a structured report.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [

@@ -13520,6 +13520,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 606,
+      "slug": "us-cash-change-coin-bill-breakdown-converter",
+      "name": "US Cash Change & Coin/Bill Breakdown Converter",
+      "category": "US Converters",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='6' width='20' height='12' rx='2'/><circle cx='12' cy='12' r='3'/><path d='M6 12h.01M18 12h.01'/></svg>",
+      "description": "Convert any cash change amount into the fewest US bills and coins from $100 to 1¢, with coin-roll counts, quick bill presets, and CSV export.",
+      "features": [
+        "Fewest-pieces breakdown across $100 to 1¢ denominations",
+        "Amount due and cash paid with exact cent arithmetic",
+        "Shortfall warning when payment is below the total",
+        "Coin roll equivalents for quarters, dimes, nickels, and pennies",
+        "Quick $10, $20, $50, $100 payment presets",
+        "CSV breakdown export with live 0% to 100% progress"
+      ],
+      "searchVolume": 16000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }
