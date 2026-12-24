@@ -8331,11 +8331,32 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-chess-elo-rating-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/stories/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-trending-ai-image-prompts-guide.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/freelance-transition-guide-financial-roadmap</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-transition-guide-financial-roadmap.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/breaking-news-banner-ticker-maker</loc>
@@ -8357,6 +8378,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-byo-api-language-translator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-chess-elo-rating-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/csv-merger-combiner</loc>
@@ -15430,6 +15458,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/es/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/es/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -18413,6 +18446,11 @@
     <loc>https://toolsmaya.com/pt/tools/twitch-streamer-earnings-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/about</loc>
@@ -21400,6 +21438,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/hi/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/hi/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -24383,6 +24426,11 @@
     <loc>https://toolsmaya.com/fr/tools/twitch-streamer-earnings-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/about</loc>
@@ -27370,6 +27418,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/de/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/de/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -30353,6 +30406,11 @@
     <loc>https://toolsmaya.com/ar/tools/twitch-streamer-earnings-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/about</loc>
@@ -33340,6 +33398,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ja/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ja/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -36323,6 +36386,11 @@
     <loc>https://toolsmaya.com/zh/tools/twitch-streamer-earnings-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/about</loc>
@@ -39310,6 +39378,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/id/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/id/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -42293,6 +42366,11 @@
     <loc>https://toolsmaya.com/ko/tools/twitch-streamer-earnings-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/about</loc>
@@ -45280,6 +45358,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ru/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ru/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -48263,6 +48346,11 @@
     <loc>https://toolsmaya.com/tr/tools/twitch-streamer-earnings-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/about</loc>
@@ -51250,6 +51338,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/vi/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/vi/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -54233,6 +54326,11 @@
     <loc>https://toolsmaya.com/it/tools/twitch-streamer-earnings-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/about</loc>
@@ -57220,6 +57318,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/pl/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/pl/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -60203,6 +60306,11 @@
     <loc>https://toolsmaya.com/nl/tools/twitch-streamer-earnings-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/about</loc>
@@ -63190,6 +63298,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/sv/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/sv/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -66173,6 +66286,11 @@
     <loc>https://toolsmaya.com/da/tools/twitch-streamer-earnings-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/about</loc>
@@ -69160,6 +69278,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/no/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/no/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -72143,6 +72266,11 @@
     <loc>https://toolsmaya.com/fi/tools/twitch-streamer-earnings-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/about</loc>
@@ -75130,6 +75258,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/he/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/he/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -78113,6 +78246,11 @@
     <loc>https://toolsmaya.com/cs/tools/twitch-streamer-earnings-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/about</loc>
@@ -81100,6 +81238,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/el/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/el/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -84083,6 +84226,11 @@
     <loc>https://toolsmaya.com/th/tools/twitch-streamer-earnings-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-twitch-streamer-earnings-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/chess-elo-rating-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/kvs83a.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/about</loc>

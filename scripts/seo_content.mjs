@@ -7,6 +7,35 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "chess-elo-rating-calculator": {
+    tagline: "Calculate your new chess ELO rating after wins, losses, or draws with an editable K-factor.",
+    intro: "Chess ratings feel mysterious until you see the math. You beat a higher-rated player and gain a lot. You draw against a lower-rated player and lose a few points. I built this Chess ELO Rating Calculator so you can check that change before or after a game.\n\nEnter your current rating, the opponent rating, the result, and your K-factor. You can also add multiple games to estimate a tournament swing. The tool shows expected score, actual score, rating change, and your new rating. Everything runs in your browser, so your ratings stay private.",
+    features: [
+      "Calculate ELO change for a win, loss, or draw in seconds.",
+      "Add multiple games to estimate a tournament or match rating swing.",
+      "Editable K-factor (40, 20, 10, or custom) for different player levels.",
+      "Shows expected score, actual score, total change, and new rating.",
+      "Copy a summary or download a TXT report with 0–100% progress.",
+      "100% client-side, free, no sign-up, and no ads."
+    ],
+    steps: [
+      "Enter your current chess rating and choose a K-factor.",
+      "Add an opponent rating and select the game result (win, draw, or loss).",
+      "Add more games if you want to calculate a series or tournament.",
+      "Click “Calculate Rating” to see expected score, change, and new rating.",
+      "Copy the summary or download the TXT report."
+    ],
+    faqs: [
+      {q:"Is this chess ELO calculator free?",a:"Yes. It is free to use with no sign-up and no limits."},
+      {q:"Does this tool store my ratings?",a:"No. The calculation runs in your browser. Your ratings and results stay on your device."},
+      {q:"What is the K-factor?",a:"The K-factor controls how much one game affects your rating. New or provisional players often use 40, many players use 20, and established high-rated players often use 10. You can also enter a custom K-factor."},
+      {q:"Can I calculate multiple games at once?",a:"Yes. You can add multiple opponent rows to estimate your rating change across a match or tournament."},
+      {q:"Which ELO formula does this use?",a:"It uses the standard ELO expected-score formula: 1 / (1 + 10^((Opponent − Player) / 400)), then applies New Rating = Old Rating + K × (Actual − Expected)."},
+      {q:"Is this the same as official FIDE or chess.com ratings?",a:"It gives a solid estimate using the standard formula. Official ratings can differ because federations and platforms use their own K-factor rules, floors, and timing."},
+      {q:"Can I download the result?",a:"Yes. You can copy the summary or download a TXT report with live 0–100% progress."}
+    ]
+  },
+
   "twitch-streamer-earnings-calculator": {
     tagline: "Estimate Twitch earnings from subs, Prime, Bits, and ads with editable splits and currency.",
     intro: "Twitch income is rarely one number. A few Tier 1 subs, some Prime subs, a burst of Bits, and ad revenue can look promising — until you try to work out what actually lands in your pocket. I built this Twitch Streamer Earnings Calculator so you can plug in your real numbers and get a clear monthly and yearly estimate.\n\nEnter your Tier 1/2/3 subs, Prime subs, gifted subs, Bits, average viewers, and ad settings. You can change the revenue split, Prime payout, CPM, and display currency. The result is an honest estimate, not a promise. Everything runs in your browser, and your channel numbers stay private.",
