@@ -13366,6 +13366,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 599,
+      "slug": "menopause-perimenopause-symptom-timeline-guide",
+      "name": "Menopause & Perimenopause Symptom Timeline Guide",
+      "category": "Women's Health",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83'/></svg>",
+      "description": "Explore menopause stages and build a private symptom timeline for your doctor. Rate 12 symptoms, see burden scores and appointment questions, and download a CSV summary.",
+      "features": [
+        "Non-diagnostic perimenopause / menopause / postmenopause stage guidance",
+        "12-symptom severity checklist with optional notes",
+        "Symptom burden score and group breakdowns",
+        "Tailored questions to bring to a healthcare appointment",
+        "CSV doctor-visit summary with live 0% to 100% progress",
+        "100% client-side, no account, no health data upload"
+      ],
+      "searchVolume": 20000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }

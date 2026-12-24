@@ -15119,6 +15119,37 @@ export const TOOL_CONTENT = {
       { q: 'Does it support currencies outside the US?', a: 'Yes. Pick from USD, EUR, GBP, INR, CAD, AUD, AED, SGD, and many more.' },
       { q: 'What if my GPA is below the minimum requirement?', a: 'The calculator flags that and lowers the estimate. Some programs allow exceptions, so check the official rules before ruling yourself out.' }
     ]
+  },
+  'menopause-perimenopause-symptom-timeline-guide': {
+    tagline: 'Make sense of perimenopause symptoms and walk into your appointment with a clear, private summary.',
+    intro: [
+      `Hot flashes, broken sleep, and unpredictable cycles can feel confusing when you are trying to figure out what is happening. This Menopause & Perimenopause Symptom Timeline Guide turns what you are experiencing into a simple, structured summary. Rate 12 common symptoms, note patterns, and get educational stage guidance plus a short list of questions to ask your doctor.`,
+      `It is not a diagnosis and it does not replace a clinician. What it does well is help you describe symptoms clearly, spot which areas hit hardest, and export a CSV summary for an appointment. Your answers stay in your browser tab — there is no account and no health data upload.`
+    ],
+    features: [
+      'Educational stage guidance for perimenopause, menopause, and postmenopause',
+      '12-symptom checklist with None / Mild / Moderate / Severe ratings and notes',
+      'Symptom burden score plus vasomotor, sleep/mood, and physical breakdowns',
+      'Personalized appointment questions based on your symptom pattern',
+      'CSV doctor-visit summary with live 0% to 100% progress',
+      '100% local, private, no signup, and mobile-friendly'
+    ],
+    steps: [
+      'Enter your age, cycle pattern, how long symptoms have been present, and daily-life impact.',
+      'Rate each of the 12 symptoms as None, Mild, Moderate, or Severe and add optional notes.',
+      'Click Build My Summary to see likely stage guidance and symptom burden scores.',
+      'Review the suggested questions for your healthcare appointment.',
+      'Download the CSV doctor-visit summary when you want to save or share it.'
+    ],
+    faqs: [
+      { q: 'Does this tool diagnose menopause?', a: 'No. It provides educational guidance only. Only a qualified healthcare professional can diagnose menopause or other conditions.' },
+      { q: 'Are my symptoms uploaded or stored online?', a: 'No. Everything happens in your browser tab. Nothing is sent to Tools Maya servers.' },
+      { q: 'What is the difference between perimenopause and menopause?', a: 'Perimenopause is the transition before menopause when cycles and symptoms start changing. Menopause is typically identified after 12 consecutive months without bleeding.' },
+      { q: 'Can I use this to prepare for a doctor visit?', a: 'Yes. The CSV summary lists your symptom ratings, notes, and suggested questions so you do not forget anything during the appointment.' },
+      { q: 'What if my periods changed before age 40?', a: 'Cycle changes before 40 have many possible causes. The tool flags this and encourages speaking with a healthcare professional.' },
+      { q: 'Is it free?', a: 'Yes. No account, no subscription, no ads.' },
+      { q: 'Does it work offline and on mobile?', a: 'Yes. Once loaded, it runs locally and the layout is mobile-friendly.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
