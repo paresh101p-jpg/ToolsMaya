@@ -602,6 +602,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Group Gift Contribution Split Calculator](https://toolsmaya.com/?tool=group-gift-contribution-split-calculator): Split a group gift fairly across people, track who already paid, and see who owes or gets back. Supports global currencies and instant report export.
 - [BOGO & Multi-Buy Deal Value Calculator](https://toolsmaya.com/?tool=bogo-deal-value-calculator): Calculate the real value of BOGO and multi-buy deals. See effective price per item, savings percent, and total cost with global currency support.
 - [Coupon Stack Savings Calculator (Percent + Flat + Shipping)](https://toolsmaya.com/?tool=coupon-stack-savings-calculator): Compare percent-off, flat-off, and shipping coupon combos to find the best final price and savings. Global currency support, 100% client-side.
+- [Business Hours Sign Generator (Printable)](https://toolsmaya.com/?tool=business-hours-sign-generator): Create a clean printable business hours sign for your shop or office. Edit weekly hours, preview instantly, and download a PNG sign.
 
 ## Guides
 
@@ -610,6 +611,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [BOGO & Multi-Buy Deal Value Calculator Guide | Tools Maya](https://toolsmaya.com/blog/bogo-deal-value-calculator): Calculate the real value of BOGO and multi-buy deals. See effective price per item, savings percent, and total cost with global currency support.
 - [Breaking News Banner & Live Ticker Maker Guide | Tools Maya](https://toolsmaya.com/blog/breaking-news-banner-ticker-maker): Create broadcast-style breaking news banners and animated scrolling tickers in your browser. Export PNG, SVG, or self-contained embed code — 100% private.
 - [Bulk QR Code Generator — From CSV or List Guide | Tools Maya](https://toolsmaya.com/blog/bulk-qr-code-generator): Generate QR codes in bulk from a CSV or list. Preview, download individual PNGs, or export all as a ZIP — 100% client-side, no upload. Free, private.
+- [Business Hours Sign Generator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/business-hours-sign-generator): Create a clean printable business hours sign for your shop or office. Edit weekly hours, preview instantly, and download a PNG sign. Free, private.
 - [BYO API Key Language Translator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/byo-api-language-translator): Translate text using your own API key (Google Cloud Translation or LibreTranslate-compatible endpoint). Runs from your browser only — no ToolsMaya server.
 - [Chess ELO Rating Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/chess-elo-rating-calculator): Calculate chess ELO rating change after one or more games. Enter your rating, opponent ratings, results, and K-factor to get expected score and new rating.
 - [Coupon Stack Savings Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/coupon-stack-savings-calculator): Compare percent-off, flat-off, and shipping coupon combos to find the best final price and savings. Global currency support, 100% client-side.

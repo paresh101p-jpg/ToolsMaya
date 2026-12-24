@@ -13258,6 +13258,26 @@
       "createdAt": "2026-12-23",
       "rankDate": "2026-12-23",
       "needsFix": false
+    },
+    {
+      "id": 594,
+      "slug": "business-hours-sign-generator",
+      "name": "Business Hours Sign Generator (Printable)",
+      "category": "Local Business & Services",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 3'/></svg>",
+      "description": "Create a clean printable business hours sign for your shop or office. Edit weekly hours, preview instantly, and download a PNG sign.",
+      "features": [
+        "Weekly hours editor",
+        "Live sign preview",
+        "Printable PNG download",
+        "No signup, client-side"
+      ],
+      "searchVolume": 15000,
+      "status": "live",
+      "updatedAt": "2026-12-23",
+      "createdAt": "2026-12-23",
+      "rankDate": "2026-12-23",
+      "needsFix": false
     }
   ]
 }

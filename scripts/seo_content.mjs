@@ -7,6 +7,22 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "business-hours-sign-generator": {
+    tagline: "Create a clean printable business hours sign and download it as a PNG.",
+    intro: "A clear opening-hours sign saves customers from guessing and saves you from answering the same question all day. I built this Business Hours Sign Generator for small shops, salons, clinics, cafes, and local services that just need a clean sign fast.\n\nEnter your business name, weekly hours, and an optional note, then download a ready-to-print PNG. Everything runs in your browser, so your details stay private.",
+    features: ["Edit weekly opening and closing hours for every day.","Add business name, contact line, and holiday note.","Live sign preview before download.","Download a printable PNG with 0–100% progress.","Simple, mobile-friendly layout.","100% client-side, free, no sign-up, and no ads."],
+    steps: ["Enter your business name and optional contact/note.","Set open/close times for each day or mark days as closed.","Check the live preview.","Click “Download PNG” to save the sign.","Print it or share it digitally."],
+    faqs: [
+      {q:"Is this business hours sign generator free?",a:"Yes. It is free to use with no sign-up."},
+      {q:"Can I download the sign?",a:"Yes. You can download the sign as a PNG file."},
+      {q:"Can I mark days as closed?",a:"Yes. Each day has a Closed checkbox."},
+      {q:"Is my business information uploaded?",a:"No. The sign is generated in your browser. Your details stay on your device."},
+      {q:"Can I print the PNG?",a:"Yes. The downloaded PNG is suitable for printing and posting at your entrance or counter."},
+      {q:"Does it work on mobile?",a:"Yes. It works on mobile and desktop browsers."},
+      {q:"Can I add a holiday note?",a:"Yes. Use the note field for holiday hours or special messages."}
+    ]
+  },
+
   "coupon-stack-savings-calculator": {
     tagline: "Compare coupon combos and find the best final price after percent, flat, and shipping savings.",
     intro: "Coupons look simple until you have two of them. Should you apply 15% off first or the flat $10 off? Does free shipping beat a bigger discount? I built this Coupon Stack Savings Calculator so you can test the common combinations before checkout.\n\nEnter your cart total, percent coupon, flat coupon, shipping cost, and free-shipping threshold. The tool compares the options and shows the best final price and savings. It runs in your browser and supports common global currencies.",
