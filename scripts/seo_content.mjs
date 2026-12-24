@@ -7,6 +7,35 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "twitch-streamer-earnings-calculator": {
+    tagline: "Estimate Twitch earnings from subs, Prime, Bits, and ads with editable splits and currency.",
+    intro: "Twitch income is rarely one number. A few Tier 1 subs, some Prime subs, a burst of Bits, and ad revenue can look promising — until you try to work out what actually lands in your pocket. I built this Twitch Streamer Earnings Calculator so you can plug in your real numbers and get a clear monthly and yearly estimate.\n\nEnter your Tier 1/2/3 subs, Prime subs, gifted subs, Bits, average viewers, and ad settings. You can change the revenue split, Prime payout, CPM, and display currency. The result is an honest estimate, not a promise. Everything runs in your browser, and your channel numbers stay private.",
+    features: [
+      "Estimate earnings from Tier 1, Tier 2, Tier 3, Prime, and gifted subscriptions.",
+      "Include Bits revenue and ad revenue with editable CPM and stream hours.",
+      "Adjust your sub revenue split (50%, 70%, or custom) and Prime payout.",
+      "See monthly and yearly totals in USD plus a selected global currency.",
+      "Copy a summary or download a TXT report with 0–100% progress.",
+      "100% client-side, free, no sign-up, and no ads."
+    ],
+    steps: [
+      "Choose your display currency and sub revenue split.",
+      "Enter your monthly subs (Tier 1/2/3), Prime subs, and gifted subs.",
+      "Add Bits, average viewers, ad minutes per hour, hours streamed, and CPM.",
+      "Click “Calculate Earnings” to see the monthly/yearly estimate and breakdown.",
+      "Copy the summary or download the TXT report for your records."
+    ],
+    faqs: [
+      {q:"Is this Twitch earnings calculator free?",a:"Yes. It is free to use with no sign-up and no limits."},
+      {q:"Does this tool connect to my Twitch account?",a:"No. It does not connect to Twitch or upload any data. You enter numbers manually and the estimate is calculated in your browser."},
+      {q:"How accurate is the estimate?",a:"It is a practical estimate based on the numbers you enter. Real payouts vary by local sub pricing, taxes, fees, ad fill, region, and your Twitch contract."},
+      {q:"Can I change the sub split and Prime payout?",a:"Yes. You can choose common splits like 50% or 70%, and edit the Prime sub payout to match your situation."},
+      {q:"Does it support currencies other than USD?",a:"Yes. You can view estimates in USD and other currencies like EUR, GBP, INR, CAD, AUD, JPY, BRL, MXN, and PHP."},
+      {q:"Is this affiliated with Twitch?",a:"No. This is an independent Tools Maya calculator and is not affiliated with or endorsed by Twitch."},
+      {q:"Can I save the result?",a:"Yes. You can copy the summary or download a TXT report with live 0–100% progress."}
+    ]
+  },
+
   "fantasy-cricket-points-calculator": {
     tagline: "Calculate fantasy cricket points for T20, ODI, and Test matches with an editable scoring system.",
     intro: "If you play fantasy cricket, you already know the feeling: a player scores 62 off 35, takes a catch, and you are still guessing the final points. I built this Fantasy Cricket Points Calculator so you can check the math yourself, without opening a cluttered app or signing in.\n\nPick a format (T20, ODI, or Test), enter the batting, bowling, and fielding numbers, and the tool shows a clear points breakdown. The default values follow common fantasy scoring rules, but every point value is editable. That means you can match your own league or contest rules. Everything runs in your browser, and nothing you type is uploaded.",

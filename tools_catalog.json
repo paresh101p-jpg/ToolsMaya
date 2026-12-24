@@ -13118,6 +13118,26 @@
       "createdAt": "2026-12-23",
       "rankDate": "2026-12-23",
       "needsFix": false
+    },
+    {
+      "id": 587,
+      "slug": "twitch-streamer-earnings-calculator",
+      "name": "Twitch Streamer Earnings Calculator (Subs, Bits & Ads)",
+      "category": "Esports & Streaming Games",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 4h16v11l-4 4H11l-2 2H7v-2H4z'/><path d='M9 9v4'/><path d='M14 9v4'/></svg>",
+      "description": "Estimate Twitch streamer earnings from Tier 1/2/3 subs, Prime subs, Bits, and ads. Includes editable revenue split, CPM, and global currency display.",
+      "features": [
+        "Subs, Prime, Bits & ads",
+        "Editable split and CPM",
+        "Monthly + yearly estimate",
+        "Global currency display"
+      ],
+      "searchVolume": 45000,
+      "status": "live",
+      "updatedAt": "2026-12-23",
+      "createdAt": "2026-12-23",
+      "rankDate": "2026-12-23",
+      "needsFix": false
     }
   ]
 }
