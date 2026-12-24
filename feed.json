@@ -231,6 +231,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/single-elimination-tournament-bracket-seeding-generator",
+      "url": "https://toolsmaya.com/blog/single-elimination-tournament-bracket-seeding-generator",
+      "title": "Single-Elimination Tournament Bracket & Seeding Generator",
+      "summary": "Generate a single-elimination bracket for 4, 8, 16, or 32 teams with standard seeding or CSPRNG random draws, auto-advancing byes, interactive winner picks.",
+      "image": "https://toolsmaya.com/assets/og/tool-single-elimination-tournament-bracket-seeding-generator.png",
+      "date_published": "2026-12-24T09:00:00Z",
+      "date_modified": "2026-12-24T09:00:00Z",
+      "tags": [
+        "Gaming & Fun"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/spf-reapplication-sun-safety-schedule-calculator",
       "url": "https://toolsmaya.com/blog/spf-reapplication-sun-safety-schedule-calculator",
       "title": "SPF Reapplication & Sun Safety Schedule Calculator Guide",

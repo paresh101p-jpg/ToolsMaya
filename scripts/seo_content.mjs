@@ -15398,6 +15398,37 @@ export const TOOL_CONTENT = {
       { q: 'Does the tool save my generated passwords?', a: 'Never. Clearing or reloading the page removes the values from memory; there is no local storage or cookie involved.' },
       { q: 'Is it free and private?', a: 'Yes. Free, no signup, no ads, no trackers, and 100% client-side.' }
     ]
+  },
+  'single-elimination-tournament-bracket-seeding-generator': {
+    tagline: 'Make a seeded or randomly drawn single-elimination bracket in seconds — click winners, export CSV, no account.',
+    intro: [
+      `Running an esports cup, a school sports day, a board-game night, or an office March Madness pool shouldn't require signing up for a tournament platform. This Single-Elimination Tournament Bracket & Seeding Generator builds a complete 4, 8, 16, or 32 team bracket directly in your browser.`,
+      `Enter team names in seed order for the classic 1-vs-last, 4-vs-5 setup, or let Web Crypto shuffle the draw randomly. Missing players become BYE slots that advance automatically. Click a team in any matchup to pick the winner, watch the bracket update round by round until a champion is crowned, and download the entire bracket as a CSV.`
+    ],
+    features: [
+      'Bracket sizes for 4, 8, 16, or 32 teams',
+      'Standard seeding (1 vs last, 4 vs 5, 2 vs 7) or CSPRNG random draw',
+      'Automatic BYE filling and advancement when fewer teams are entered',
+      'Interactive winner selection that propagates to later rounds',
+      'Live champion card and winners-picked counter',
+      'Complete CSV export of all rounds, no signup or ads'
+    ],
+    steps: [
+      'Choose a bracket size and draw method.',
+      'Type one team or player name per line, in seed order if using standard seeding.',
+      'Click Generate Bracket to build the first-round matchups.',
+      'Click a team in each match to pick the winner and advance them automatically.',
+      'Download Bracket CSV when you have a champion or a partial bracket.'
+    ],
+    faqs: [
+      { q: 'Is this tournament bracket generator free?', a: 'Yes. Completely free with no account, no ads, and no watermark.' },
+      { q: 'Are my team names uploaded?', a: 'No. Everything is generated, edited, and exported locally in your browser.' },
+      { q: 'How does standard seeding work?', a: 'For 8 teams the first round is 1 vs 8, 4 vs 5, 2 vs 7, and 3 vs 6, so top seeds meet only in later rounds.' },
+      { q: 'What happens if I enter fewer teams than the bracket size?', a: 'Remaining slots are filled with BYE markers and those matches auto-advance the real team.' },
+      { q: 'Can I change a winner after picking it?', a: 'Yes. Click the current winner to deselect it, or click the other team in that match; downstream picks are cleared so the bracket stays consistent.' },
+      { q: 'Can I shuffle an existing list of names?', a: 'Yes. Click Shuffle Names to randomize the list using Web Crypto before generating the bracket.' },
+      { q: 'How do I share or print the bracket?', a: 'Download the CSV for spreadsheets or printing, or use your browser print dialog on this page.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
