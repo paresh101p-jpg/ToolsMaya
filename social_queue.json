@@ -1,23 +1,6 @@
 {
   "queue": [
     {
-      "url": "https://files.catbox.moe/g5z3r5.png",
-      "title": "UTM Campaign Link Builder with Bulk Tracking Export",
-      "slug": "utm-campaign-link-builder-with-bulk-tracking-export",
-      "caption": "✨ UTM Campaign Link Builder with Bulk Tracking Export\n\nBuild GA4-compatible campaign links with utm_source, utm_medium, utm_campaign, utm_term and utm_content plus the optional GA4 parameters. Score the naming for lowercase, spacing, length and PII, inspect already-tagged links, bulk-tag up to 200 URLs, save campaigns on your device, print a campaign sheet and export CSV. Runs 100% in your browser.\n\n✅ All five UTM parameters plus utm_id, source_platform, creative_format and marketing_tactic\n✅ Naming score out of 100 with fixes for lowercase, spaces, length and personal data\n✅ Presets for newsletter, cpc and social campaigns with source and medium datalists\n\n🔒 100% Local & Private — Runs in your browser, zero uploads!\n👉 Try Free Now: https://toolsmaya.com/tools/utm-campaign-link-builder-with-bulk-tracking-export\n\n#ToolsMaya #UTMCampaignLinkBuilderwithBu #MarketingSEO #FreeOnlineTools #NoUpload #PrivacyFirst #WebTools #Productivity #TechTools #FreeTools",
-      "keywords": [
-        "UTM Campaign Link Builder with Bulk Tracking Export",
-        "Marketing & SEO",
-        "free online tool",
-        "privacy-first",
-        "browser tool",
-        "Tools Maya"
-      ],
-      "hashtags": "#ToolsMaya #UTMCampaignLinkBuilderwithBu #MarketingSEO #FreeOnlineTools #NoUpload #PrivacyFirst #WebTools #Productivity #TechTools #FreeTools",
-      "file": "Woman_building_UTM_campaign_links_7151d114.png",
-      "addedAt": "2026-12-22T06:41:30.763Z"
-    },
-    {
       "url": "https://files.catbox.moe/e3p6oe.png",
       "title": "UTM Campaign URL Builder",
       "slug": "utm-campaign-url-builder",
@@ -8066,6 +8049,14 @@
       "fbId": "122107365063583302",
       "igId": "18119715155158240",
       "postedAt": "2026-12-23T20:39:47.122Z"
+    },
+    {
+      "url": "https://files.catbox.moe/g5z3r5.png",
+      "file": "Woman_building_UTM_campaign_links_7151d114.png",
+      "slug": "utm-campaign-link-builder-with-bulk-tracking-export",
+      "fbId": "122107717977583302",
+      "igId": "18133640038880953",
+      "postedAt": "2026-12-24T20:38:30.807Z"
     }
   ]
 }
