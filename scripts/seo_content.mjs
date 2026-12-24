@@ -15810,6 +15810,38 @@ export const TOOL_CONTENT = {
       ['Does it work offline?', 'Yes. Once the page has loaded, all processing happens in your browser with no internet needed.'],
       ['Will this write the full article for me?', 'No. It generates the structure and key points — you write the actual content.']
     ]
+  },
+  'ai-paragraph-generator': {
+    tagline: 'Enter your topic — get a well-written paragraph in your chosen tone (professional, casual, persuasive, informative, or creative).',
+    intro: [
+      'Blank pages slow writers down. The AI Paragraph Generator helps you draft a clean, ready-to-use paragraph from any topic or prompt. Pick a tone that fits your audience, and the tool writes a full paragraph in seconds — perfect for emails, essays, blog intros, social posts, and more.',
+      'Everything runs in your browser. No account, no uploads, no ads. Each paragraph shows its word and character count so you can stay within limits. Copy any paragraph with one click and paste it straight into your draft.'
+    ],
+    features: [
+      ['Topic-based paragraph', 'Enter a topic or prompt and get a complete paragraph tailored to your content.'],
+      ['Tone picker', 'Choose professional, casual, persuasive, informative, or creative to match your voice.'],
+      ['Word and character count', 'See the length of each paragraph so you can keep it concise or detailed as needed.'],
+      ['One-click copy', 'Copy any paragraph to your clipboard and paste it into your editor instantly.'],
+      ['Multi-purpose', 'Works for emails, essays, blog posts, captions, cover letters, and more.'],
+      ['Private and offline', 'All processing happens in your browser. No sign-up, no uploads, and the page works offline once loaded.']
+    ],
+    steps: [
+      'Enter your topic or prompt in the input box.',
+      'Choose a tone: professional, casual, persuasive, informative, or creative.',
+      'Review the generated paragraph and its word/character count.',
+      'Pick the paragraph that best fits your needs and audience.',
+      'Click Copy next to your chosen paragraph.',
+      'Paste the paragraph into your email, essay, blog, or social post.'
+    ],
+    faqs: [
+      ['Is the AI Paragraph Generator free?', 'Yes. Completely free, no account, no watermark, and no daily limit.'],
+      ['Does this tool upload my topic or prompt?', 'No. Everything is processed in your browser. Your text is not sent to a Tools Maya server.'],
+      ['Can I use it on my phone?', 'Yes. The layout is mobile-friendly and works in modern browsers on phones, tablets, and desktops.'],
+      ['Can I choose the tone?', 'Yes. Choose professional, casual, persuasive, informative, or creative to match your voice.'],
+      ['Does it work offline?', 'Yes. Once the page has loaded, all processing happens in your browser with no internet needed.'],
+      ['Can I use the paragraph as-is?', 'Yes, but we recommend reviewing and editing it so it matches your exact voice and needs.'],
+      ['Is this an AI tool?', 'It generates paragraphs using local templates — no external AI model or API key is required.']
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [

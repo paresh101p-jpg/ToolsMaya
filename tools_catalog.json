@@ -13850,6 +13850,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 621,
+      "slug": "ai-paragraph-generator",
+      "name": "AI Paragraph Generator",
+      "category": "AI Writing & Prompts",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/><polyline points='14 2 14 8 20 8'/><line x1='16' y1='13' x2='16' y2='13'/><line x1='18' y1='13' x2='18' y2='13'/></svg>",
+      "description": "Generate a well-written paragraph from your topic or prompt. Pick a tone (professional, casual, persuasive, informative, or creative) and get a ready-to-use paragraph in seconds. 100% client-side, no signup, no uploads.",
+      "features": [
+        "Enter a topic or prompt and get a full paragraph",
+        "Choose a tone: professional, casual, persuasive, informative, or creative",
+        "Character and word count shown for each paragraph",
+        "One-click copy of any paragraph to your clipboard",
+        "Works for emails, essays, blogs, captions, and more",
+        "100% client-side — no account, no uploads, no ads, works offline"
+      ],
+      "searchVolume": 52000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }
