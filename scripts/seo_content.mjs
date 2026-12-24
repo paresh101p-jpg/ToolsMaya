@@ -15088,6 +15088,37 @@ export const TOOL_CONTENT = {
       { q: 'Which currencies can I use?', a: 'Choose from USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, ZAR, BRL, MXN, and more.' },
       { q: 'Can I download my budget plan?', a: 'Yes. Click Download CSV Plan for a structured report with a live progress indicator.' }
     ]
+  },
+  'scholarship-eligibility-award-impact-calculator': {
+    tagline: 'Find out how competitive your scholarship application is and what the award actually saves you on tuition.',
+    intro: [
+      `Scholarship sites love to make you create an account before showing numbers. This calculator skips the signup. Enter the award criteria, your GPA, household income, test score, and activities, and you get an eligibility score plus a realistic award estimate and net tuition figure.`,
+      `You can compare two applications side by side — for example, applying with a slightly higher GPA versus a stronger activities profile — before you spend hours on essays. All the math happens in your browser, so your family income and grades are never uploaded or shared.`
+    ],
+    features: [
+      'Eligibility score out of 100 with merit, need, and criteria-fit sub-scores',
+      'Award estimate split into merit and need-based portions',
+      'Net tuition and percentage of tuition covered',
+      'Side-by-side Scenario A vs Scenario B comparison',
+      '4.0, 10.0, and percentage GPA scales with 15+ currencies',
+      'CSV comparison download with live 0% to 100% progress'
+    ],
+    steps: [
+      'Choose your currency and GPA scale (4.0, 10.0, or percentage).',
+      'Enter the tuition, maximum award, minimum GPA, income cap, and scoring weights from the scholarship listing.',
+      'Fill Scenario A with your current GPA, household income, test score, activities, volunteer hours, and essay strength.',
+      'Fill Scenario B with a what-if version to see which improvement matters most.',
+      'Click Calculate Eligibility, then download the CSV comparison to keep your plan.'
+    ],
+    faqs: [
+      { q: 'Is this scholarship calculator free?', a: 'Yes. No account, no email, no lead form, and no limit.' },
+      { q: 'Is my GPA and household income uploaded?', a: 'No. Everything is calculated locally in your browser.' },
+      { q: 'Is the eligibility score an official decision?', a: 'No. It is a planning estimate based only on the criteria you enter. Each scholarship committee uses its own rubric and verification process.' },
+      { q: 'What do merit, need, and profile weights mean?', a: 'They reflect how much the award emphasizes grades/test scores, financial need, and activities/essay fit. Check the scholarship description and adjust the weights to match.' },
+      { q: 'Can I use a 10.0 or percentage GPA scale?', a: 'Yes. Switch the GPA scale dropdown to 4.0, 10.0, or percentage and enter the minimum GPA in the same scale.' },
+      { q: 'Does it support currencies outside the US?', a: 'Yes. Pick from USD, EUR, GBP, INR, CAD, AUD, AED, SGD, and many more.' },
+      { q: 'What if my GPA is below the minimum requirement?', a: 'The calculator flags that and lowers the estimate. Some programs allow exceptions, so check the official rules before ruling yourself out.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [

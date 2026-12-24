@@ -13344,6 +13344,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 598,
+      "slug": "scholarship-eligibility-award-impact-calculator",
+      "name": "Scholarship Eligibility & Award Impact Calculator",
+      "category": "Scholarship & Grants",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 10v6M2 10l10-5 10 5-10 5z'/><path d='M12 1v3'/><circle cx='12' cy='17' r='2'/></svg>",
+      "description": "Estimate scholarship eligibility, award amount, and net tuition. Compare two applications using GPA, income, test score, activities, and customizable award criteria.",
+      "features": [
+        "Eligibility score with merit, need, and criteria-fit sub-scores",
+        "Estimated award split into merit and need-based portions",
+        "Two-scenario what-if comparison table",
+        "4.0, 10.0, and percentage GPA scales",
+        "15+ global currencies and CSV comparison export",
+        "100% client-side, no signup, no lead form"
+      ],
+      "searchVolume": 14000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }
