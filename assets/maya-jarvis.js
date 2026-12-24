@@ -679,6 +679,8 @@
         speakEnergy = Math.max(0.32, speakEnergy * 0.92);
         level = speakEnergy * (0.68 + 0.32 * Math.sin(wavePhase * 1.9));
       }
+      var orbEl = document.getElementById('tm-maya-orb');
+      if (orbEl) orbEl.style.setProperty('--maya-amp', Math.min(1, level).toFixed(3));
       draw3DWaveCanvas(document.getElementById('tm-maya-3dcanvas'), level, state.listening);
       draw3DWaveCanvas(document.getElementById('tm-maya-hdr-canvas'), level, state.listening);
       waveRaf = requestAnimationFrame(frame);
@@ -692,6 +694,8 @@
         cancelAnimationFrame(waveRaf);
         waveRaf = null;
       }
+      var orbEl2 = document.getElementById('tm-maya-orb');
+      if (orbEl2) orbEl2.style.removeProperty('--maya-amp');
       [document.getElementById('tm-maya-3dcanvas'), document.getElementById('tm-maya-hdr-canvas')].forEach(function (c) {
         if (c) {
           var ctx = c.getContext('2d');
