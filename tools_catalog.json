@@ -13696,6 +13696,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 614,
+      "slug": "customer-acquisition-cost-calculator",
+      "name": "Customer Acquisition Cost Calculator",
+      "category": "Business & Startup",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M23 21v-2a4 4 0 0 0-3-3.87'/><path d='M16 3.13a4 4 0 0 1 0 7.75'/></svg>",
+      "description": "Calculate Customer Acquisition Cost (CAC) — total sales and marketing spend divided by new customers acquired. Shows CAC per customer, payback period, and whether your acquisition is sustainable. 100% client-side, no signup, no uploads.",
+      "features": [
+        "CAC = total sales & marketing spend ÷ new customers acquired",
+        "CAC payback period in months",
+        "Compare CAC against customer lifetime value (LTV) ratio",
+        "Monthly breakdown of spend and customer additions",
+        "Sustainability alert if CAC is too high relative to LTV",
+        "100% client-side — no account, no uploads, no ads, works offline"
+      ],
+      "searchVolume": 55000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }

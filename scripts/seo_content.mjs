@@ -15586,6 +15586,38 @@ export const TOOL_CONTENT = {
       ['Does it work offline?', 'Yes. Once the page has loaded, all processing happens in your browser with no internet needed.'],
       ['Is this legal advice?', 'No. It is a writing aid. Review local employment norms and adjust before sending.']
     ]
+  },
+  'customer-acquisition-cost-calculator': {
+    tagline: 'Total sales & marketing spend ÷ new customers — get your CAC, payback period, and LTV:CAC ratio instantly.',
+    intro: [
+      'Customer Acquisition Cost (CAC) is one of the most important metrics for any startup or growing business. It tells you exactly how much you spend to acquire one new customer. The Customer Acquisition Cost Calculator takes your total sales and marketing spend and the number of new customers acquired, then works out your CAC, payback period, and whether your acquisition is sustainable compared to customer lifetime value.',
+      'Everything runs in your browser. No account, no uploads, no ads. Enter your monthly spend, new customers, and average revenue per customer to see your CAC and LTV:CAC ratio — a key metric investors look at. A healthy LTV:CAC ratio is typically 3:1 or higher.'
+    ],
+    features: [
+      ['CAC calculation', 'Total sales and marketing spend divided by new customers acquired gives your cost per customer.'],
+      ['Payback period', 'See how many months it takes to recover the cost of acquiring a customer.'],
+      ['LTV:CAC ratio', 'Compare acquisition cost against customer lifetime value to judge sustainability.'],
+      ['Monthly breakdown', 'Track spend and customer additions month by month to spot trends.'],
+      ['Sustainability alert', 'A clear warning appears if your CAC is too high relative to LTV.'],
+      ['Private and offline', 'All calculation happens in your browser. No sign-up, no uploads, and the page works offline once loaded.']
+    ],
+    steps: [
+      'Enter your total sales and marketing spend for the period.',
+      'Enter the number of new customers acquired in the same period.',
+      'Enter your average revenue per customer (or customer lifetime value).',
+      'Review your CAC, payback period, and LTV:CAC ratio.',
+      'Check the sustainability alert — if CAC is too high, consider lowering spend or improving conversion.',
+      'Adjust the numbers to model different scenarios and see the impact on your metrics.'
+    ],
+    faqs: [
+      ['Is the Customer Acquisition Cost Calculator free?', 'Yes. Completely free, no account, no watermark, and no daily limit.'],
+      ['Does this tool upload my business data?', 'No. All calculation is done in your browser. Your spend and customer numbers are not sent to a Tools Maya server.'],
+      ['Can I use it on my phone?', 'Yes. The layout is mobile-friendly and works in modern browsers on phones, tablets, and desktops.'],
+      ['What is a good CAC?', 'It depends on your industry and customer lifetime value. A common rule of thumb is that LTV should be at least 3x your CAC.'],
+      ['What is the payback period?', 'It is the number of months of gross profit from a customer needed to recover the cost of acquiring them. Shorter is better.'],
+      ['Does it work offline?', 'Yes. Once the page has loaded, all calculations happen in your browser with no internet needed.'],
+      ['Is this financial advice?', 'No. It is a planning aid. Verify with your finance team or advisor before making decisions.']
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
