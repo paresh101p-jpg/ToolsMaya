@@ -15524,6 +15524,37 @@ export const TOOL_CONTENT = {
       ['Does it work offline?', 'Yes. Once the page has loaded, all calculations happen in your browser with no internet needed.'],
       ['Is the letter grade official?', 'It uses a standard A–F scale. Your school or instructor may use a different scale — treat this as a planning guide.']
     ]
+  },
+  'resume-action-verb-finder': {
+    tagline: 'Swap weak resume verbs for strong action verbs — paste a bullet, get a stronger line, copy it instantly.',
+    intro: [
+      'Weak verbs like helped, worked, did, and responsible for make even great achievements sound bland. The Resume Action Verb Finder lets you paste any resume bullet, flags the weak verbs, and suggests strong action verbs — spearheaded, optimized, led, delivered — grouped by skill so you can pick the right one and copy the improved line instantly.',
+      'Everything runs in your browser. No account, no uploads, no ads. It works on bullets from entry-level to executive resumes, and once loaded it works offline too.'
+    ],
+    features: [
+      ['Weak-verb detector', 'Flags overused words like helped, worked, did, assisted, responsible for, and handled so you know exactly what to replace.'],
+      ['Strong action verbs', 'Curated suggestions grouped by skill: leadership, analytical, creative, technical, and communication.'],
+      ['Before/after comparison', 'See your original bullet next to the stronger version so the improvement is obvious.'],
+      ['One-click copy', 'Copy the rewritten bullet straight to your clipboard with a single tap.'],
+      ['Works for all levels', 'Suggestions fit entry-level, mid-career, and executive resume bullets alike.'],
+      ['Private and offline', 'All processing happens in your browser. No sign-up, no uploads, and the page works offline once loaded.']
+    ],
+    steps: [
+      'Paste a weak resume bullet into the input box (e.g. Helped the team increase sales by handling customer calls).',
+      'Review the weak verbs flagged in your bullet.',
+      'Pick a stronger action verb from the suggestions (leadership, analytical, creative, technical, or communication).',
+      'See the before/after comparison to confirm the stronger wording.',
+      'Click Copy to get the improved bullet on your clipboard.',
+      'Paste it into your resume and repeat for other bullets.'
+    ],
+    faqs: [
+      ['Is the Resume Action Verb Finder free?', 'Yes. Completely free, no account, no watermark, and no daily limit.'],
+      ['Does this tool upload my resume text?', 'No. Everything is processed in your browser. Your text is not sent to a Tools Maya server.'],
+      ['Can I use it on my phone?', 'Yes. The layout is mobile-friendly and works in modern browsers on phones, tablets, and desktops.'],
+      ['What counts as a weak verb?', 'Words like helped, worked, did, assisted, responsible for, handled, and supported — they tell what you did but not how well or with what impact.'],
+      ['Does it work offline?', 'Yes. Once the page has loaded, all processing happens in your browser with no internet needed.'],
+      ['Is this an official resume writer?', 'It is a writing aid. Review and adjust suggestions to match your voice and experience before using them.']
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [

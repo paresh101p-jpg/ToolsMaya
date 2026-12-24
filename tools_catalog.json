@@ -13652,6 +13652,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 612,
+      "slug": "resume-action-verb-finder",
+      "name": "Resume Action Verb Finder",
+      "category": "Resume & Career",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/><polyline points='14 2 14 8 20 8'/><polyline points='6 8 6 2 2 2'/><path d='M10 12h4'/><path d='M10 16h3'/></svg>",
+      "description": "Swap weak resume verbs (helped, worked, did, responsible for) for strong action verbs (spearheaded, optimized, led, delivered). Paste a bullet, pick a stronger verb, and copy the improved line. 100% client-side, no signup, no uploads.",
+      "features": [
+        "Weak-verb detector flags overused words like helped, worked, did, and responsible for",
+        "Strong action-verb suggestions grouped by skill (leadership, analytical, creative, technical, communication)",
+        "Before/after comparison so you see the improvement instantly",
+        "One-click copy of the rewritten bullet",
+        "Works on any resume bullet — entry-level to executive",
+        "100% client-side — no account, no uploads, no ads, works offline"
+      ],
+      "searchVolume": 35000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }
