@@ -13432,6 +13432,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 602,
+      "slug": "spf-reapplication-sun-safety-schedule-calculator",
+      "name": "SPF Reapplication & Sun Safety Schedule Calculator",
+      "category": "Beauty & Wellness",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41'/></svg>",
+      "description": "Build a clock-by-clock sunscreen reapplication plan from UV index, SPF, Fitzpatrick skin type, and activity level. Includes sun-safety checklist and CSV schedule.",
+      "features": [
+        "Clock-time reapplication schedule for any outdoor duration",
+        "UV risk, unprotected burn-time, and protection-window estimates",
+        "Fitzpatrick skin type I-VI and sweat/swimming adjustments",
+        "Water-resistant vs regular formula timing",
+        "Personalized sun-safety checklist and CSV export",
+        "100% client-side, educational, no account or health data upload"
+      ],
+      "searchVolume": 14000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }

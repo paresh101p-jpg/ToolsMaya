@@ -15212,6 +15212,37 @@ export const TOOL_CONTENT = {
       { q: 'Can I compare more than one item?', a: 'Yes. Up to 6 garments can be compared in the same table, with blank rows ignored.' },
       { q: 'Does it support my currency?', a: 'Yes. Pick from USD, EUR, GBP, INR, CAD, AUD, AED, SGD, and many more.' }
     ]
+  },
+  'spf-reapplication-sun-safety-schedule-calculator': {
+    tagline: 'Know exactly what time to reapply sunscreen for your UV index, skin type, and plans outdoors.',
+    intro: [
+      `Putting on sunscreen once at the beach or on a hike is not enough. This SPF Reapplication & Sun Safety Schedule Calculator turns your UV index, SPF, Fitzpatrick skin type, sweating or swimming level, and hours outdoors into a simple clock-time timeline. It tells you when the first reapplication is due and how many more you need.`,
+      `It also estimates unprotected burn time, shows the UV risk level, and builds a short checklist of practical sun-safety habits. Everything runs locally in your browser with no account and no health data upload. Use it as educational planning support alongside the directions on your sunscreen label.`
+    ],
+    features: [
+      'Clock-by-clock reapplication timeline for any outdoor duration',
+      'UV risk level and estimated unprotected burn time',
+      'Fitzpatrick skin type I-VI adjustment',
+      'Swimming, sports, and heavy-sweating interval adjustments',
+      'Water-resistant vs regular sunscreen timing',
+      'Personalized checklist plus CSV schedule download'
+    ],
+    steps: [
+      'Enter your start time, UV index, SPF, and hours outdoors.',
+      'Select your Fitzpatrick skin type, activity level, and whether your sunscreen is water-resistant.',
+      'Click Build My Schedule to get exact reapplication clock times and UV risk.',
+      'Review the sun-safety checklist for shade, clothing, sunglasses, and hydration.',
+      'Download the CSV schedule if you want to keep it on your phone.'
+    ],
+    faqs: [
+      { q: 'Is this SPF schedule calculator free?', a: 'Yes. Completely free with no signup, ads, or brand sponsorship.' },
+      { q: 'How often should sunscreen be reapplied?', a: 'General guidance is at least every 2 hours, and immediately after swimming, heavy sweating, or towel drying. Water-resistant products are labeled for 40 or 80 minutes.' },
+      { q: 'Is the burn-time estimate exact?', a: 'No. It is a rough educational estimate based on UV index and skin type. Real burn time depends on application amount, cloud cover, altitude, reflection, and individual sensitivity.' },
+      { q: 'Does it replace the sunscreen label?', a: 'No. Always follow the directions on your product label and public health guidance.' },
+      { q: 'Are my skin type and schedule uploaded?', a: 'No. All calculations happen in your browser; nothing is sent to Tools Maya.' },
+      { q: 'Can I plan for swimming or sports?', a: 'Yes. The activity and water-resistance selectors adjust the reapplication interval accordingly.' },
+      { q: 'Can I save my plan?', a: 'Yes. Use Download CSV Schedule for a clock-time plan plus the safety checklist.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
