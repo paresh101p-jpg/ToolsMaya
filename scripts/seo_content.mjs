@@ -15492,6 +15492,38 @@ export const TOOL_CONTENT = {
       ['Does it work offline?', 'Yes. Once the page has loaded, all calculations happen in your browser with no internet needed.'],
       ['Is this an official study schedule?', 'It is a planning aid. Your actual study needs may vary — use it as a starting point and adjust to what works for you.']
     ]
+  },
+  'weighted-grade-calculator': {
+    tagline: 'Enter each assessment weight and score — get your weighted final grade, letter grade, and pass/fail status instantly.',
+    intro: [
+      'Guessing your final grade from a pile of assignments, quizzes, midterms and finals is stressful. The Weighted Grade Calculator lets you enter every assessment, its weight percentage, and your score, then works out the weighted average, letter grade (A–F), and pass/fail status — plus exactly how many points you still need to hit a target grade.',
+      'Everything runs in your browser. Add or remove assessment rows, edit weights and scores on the fly, and watch the live weight-total bar so you never accidentally exceed 100%. No account, no uploads, no ads — just a clean, private grade planner that works offline once loaded.'
+    ],
+    features: [
+      ['Weighted average', 'Every assessment contributes in proportion to its weight percentage, so high-weight finals and midterms automatically count more.'],
+      ['Letter grade (A–F)', 'Your weighted score is mapped to a standard A–F letter grade with a clear pass/fail status.'],
+      ['Points needed', 'Enter a target grade and see exactly how many more points you need on remaining assessments to reach it.'],
+      ['Flexible rows', 'Add or remove assessments as needed — quizzes, assignments, labs, midterms, finals, or anything your course uses.'],
+      ['Live weight bar', 'A 0–100% bar shows total weight as you edit, warning you if weights exceed 100%.'],
+      ['Private and offline', 'All calculation happens in your browser. No sign-up, no uploads, and the page works offline once loaded.']
+    ],
+    steps: [
+      'Enter each assessment name (e.g. Assignment 1, Midterm, Final Exam).',
+      'Enter its weight percentage and the score you got or expect.',
+      'Add more rows for every assessment in the course using + Add assessment.',
+      'Watch the live weighted average, letter grade, and pass/fail status update.',
+      'Enter a target grade to see how many points you still need to reach it.',
+      'Remove or edit any row to play out what-if scenarios, then copy or print the result.'
+    ],
+    faqs: [
+      ['Is the Weighted Grade Calculator free?', 'Yes. Completely free, no account, no watermark, and no daily limit.'],
+      ['Does this tool upload my grades?', 'No. All calculation is done in your browser. Your scores and weights are not sent to a Tools Maya server.'],
+      ['Can I use it on my phone?', 'Yes. The layout is mobile-friendly and works in modern browsers on phones, tablets, and desktops.'],
+      ['How is the weighted grade calculated?', 'Each score is multiplied by its weight percentage, all results are added, then divided by the total weight to give the weighted average.'],
+      ['What does the weight bar show?', 'It shows the total of all entered weights as a percentage. If it exceeds 100%, adjust your weights so they add up to 100%.'],
+      ['Does it work offline?', 'Yes. Once the page has loaded, all calculations happen in your browser with no internet needed.'],
+      ['Is the letter grade official?', 'It uses a standard A–F scale. Your school or instructor may use a different scale — treat this as a planning guide.']
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [

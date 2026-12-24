@@ -13629,6 +13629,29 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 611,
+      "slug": "weighted-grade-calculator",
+      "name": "Weighted Grade Calculator",
+      "category": "Teachers & Classroom",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 4h-1l-3 3l-5.64-0.36L16.55 9.58 14 14l-2.31-3.21L4.87 12.88 8 17l8 3l4.87-4.12L21 15v-4z'/><path d='M4 7h8l4 4v5l4 4v-5l4 4v-5l-8-8l-4-4z'/></svg>",
+      "description": "Calculate weighted final grades by entering each assessment (assignments, quizzes, midterms, finals) with its weight percentage and score. Shows weighted average, letter grade (A–F), pass/fail status, and points still needed. 100% client-side, no signup, no uploads.",
+      "features": [
+        "Weighted average from any number of assessments with custom weight %",
+        "Letter grade (A–F) and pass/fail status for your grading scale",
+        "Points still needed to reach a target grade",
+        "Add/remove assessment rows live, with validation",
+        "Live 0–100% weight total progress bar",
+        "Printable result sheet and copyable result link, works on mobile and desktop",
+        "100% client-side — no account, no uploads, no ads"
+      ],
+      "searchVolume": 40000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }
