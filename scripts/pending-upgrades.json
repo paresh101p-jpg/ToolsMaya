@@ -303,10 +303,23 @@
         "Custom Character Profile Multipliers: Setting stats like Lucia or Jason's stamina and driving skill to alter escape odds."
       ],
       "discoveredAt": "2026-12-24T10:14:35.967Z"
+    },
+    {
+      "slug": "gta-6-name-generator",
+      "name": "GTA 6 Character Name Generator",
+      "category": "Gaming & Fun",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Alias & Nickname Generator: Generate street aliases and crew handles alongside full names",
+        "Custom Keyword Injector: Allow users to input a specific first name, street, or theme to anchor the generated results",
+        "Favorite & Export List: Save multiple generated names into a persistent list and export them as a text file"
+      ],
+      "discoveredAt": "2026-12-24T17:16:41.464Z"
     }
   ],
   "checkedToday": {
     "gta-6-money-grind-calculator": "2026-12-24",
-    "gta-6-wanted-level-calculator": "2026-12-24"
+    "gta-6-wanted-level-calculator": "2026-12-24",
+    "gta-6-name-generator": "2026-12-24"
   }
 }
