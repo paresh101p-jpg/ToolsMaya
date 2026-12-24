@@ -15618,6 +15618,38 @@ export const TOOL_CONTENT = {
       ['Does it work offline?', 'Yes. Once the page has loaded, all calculations happen in your browser with no internet needed.'],
       ['Is this financial advice?', 'No. It is a planning aid. Verify with your finance team or advisor before making decisions.']
     ]
+  },
+  'google-ads-roi-calculator': {
+    tagline: 'Enter ad spend, clicks, conversion rate, and order value — get ROAS, profit, cost per conversion, and break-even point instantly.',
+    intro: [
+      'Running Google Ads without knowing your return on ad spend is like flying blind. The Google Ads ROI Calculator lets you enter your ad spend, number of clicks, conversion rate, and average order value, then works out your ROAS (return on ad spend), cost per conversion, total profit, and break-even point — so you know exactly whether your campaign is profitable.',
+      'Everything runs in your browser. No account, no uploads, no ads. A healthy ROAS is typically 4:1 or higher, meaning you earn ₹4 (or $4) for every ₹1 spent on ads. If your campaign is below break-even, the tool flags it so you can adjust before spending more.'
+    ],
+    features: [
+      ['ROAS calculation', 'Revenue from ads divided by ad spend — the headline metric for any paid campaign.'],
+      ['Cost per conversion', 'Ad spend divided by conversions shows what each sale or lead costs you.'],
+      ['Profit and margin', 'Total profit after ad spend, with margin percentage so you see real profitability.'],
+      ['Break-even point', 'The minimum ROAS you need to avoid losing money on the campaign.'],
+      ['Profitability alert', 'A clear warning appears if your campaign is below break-even.'],
+      ['Private and offline', 'All calculation happens in your browser. No sign-up, no uploads, and the page works offline once loaded.']
+    ],
+    steps: [
+      'Enter your total Google Ads spend for the period.',
+      'Enter the number of clicks your ads received.',
+      'Enter your conversion rate (percentage of clicks that became customers).',
+      'Enter your average order value (revenue per customer).',
+      'Review your ROAS, cost per conversion, profit, and break-even point.',
+      'Check the profitability alert — if you are below break-even, lower bids, improve ad copy, or raise prices before scaling spend.'
+    ],
+    faqs: [
+      ['Is the Google Ads ROI Calculator free?', 'Yes. Completely free, no account, no watermark, and no daily limit.'],
+      ['Does this tool upload my ad data?', 'No. All calculation is done in your browser. Your spend and conversion numbers are not sent to a Tools Maya server.'],
+      ['Can I use it on my phone?', 'Yes. The layout is mobile-friendly and works in modern browsers on phones, tablets, and desktops.'],
+      ['What is a good ROAS?', 'A common benchmark is 4:1 or higher — you earn at least 4× what you spend on ads. This varies by industry and margin.'],
+      ['What is break-even ROAS?', 'It is the minimum return needed just to cover your ad spend with zero profit. Below this, you are losing money on ads.'],
+      ['Does it work offline?', 'Yes. Once the page has loaded, all calculations happen in your browser with no internet needed.'],
+      ['Is this financial advice?', 'No. It is a planning aid. Verify with your finance team or advisor before making decisions.']
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [

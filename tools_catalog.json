@@ -13718,6 +13718,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 615,
+      "slug": "google-ads-roi-calculator",
+      "name": "Google Ads ROI Calculator",
+      "category": "Marketing & SEO",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='11' width='18' height='11' rx='2' ry='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>",
+      "description": "Calculate Google Ads return on investment — enter ad spend, clicks, conversion rate, and average order value. Shows ROAS, profit, cost per conversion, and break-even point. 100% client-side, no signup, no uploads.",
+      "features": [
+        "ROAS = revenue from ads ÷ ad spend",
+        "Cost per conversion and break-even point",
+        "Profit after ad spend with margin percentage",
+        "Enter spend, clicks, conversion rate, and order value",
+        "Profitability alert if campaign is below break-even",
+        "100% client-side — no account, no uploads, no ads, works offline"
+      ],
+      "searchVolume": 48000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }
