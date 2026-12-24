@@ -15460,6 +15460,38 @@ export const TOOL_CONTENT = {
       { q: 'What is a normal adult reading speed?', a: 'Roughly 200-250 WPM for silent reading, though it varies with text difficulty and purpose.' },
       { q: 'Is it a diagnostic reading test?', a: 'No. It is a self-assessment for students and learners, not a clinical or diagnostic test.' }
     ]
+  },
+  'exam-study-time-allocator': {
+    tagline: 'Split exam study hours across subjects by weightage and difficulty — free, private, instant.',
+    intro: [
+      'Cramming without a plan is the fastest way to run out of time before an exam. The Exam Study Time Allocator takes your total available hours, your subjects, each subject’s weightage, and its difficulty, then turns them into a clear per-subject hour split and a day-by-day plan you can actually follow.',
+      'Everything runs in your browser. You choose how many hours you can study, pick your subjects, set weightage and difficulty for each, and immediately see how many hours each subject deserves. If your subjects demand more time than you have, the tool flags the overload so you can adjust before the week starts. No account, no uploads, no ads.'
+    ],
+    features: [
+      ['Weightage-based allocation', 'Hours are split in proportion to each subject’s weightage, so high-weight subjects automatically get more time.'],
+      ['Difficulty adjustment', 'Harder subjects receive a small boost so you spend extra time where you need it most.'],
+      ['Day-by-day plan', 'Hours are spread evenly across the days left until your exam, showing exactly what to study each day.'],
+      ['Overload warning', 'A clear alert appears when your subjects need more hours than your available total, so you can fix an unrealistic plan early.'],
+      ['Live progress bar', 'A 0–100% allocation bar shows how much of your available time is assigned as you edit subjects.'],
+      ['Private and offline', 'Everything is calculated in your browser. No sign-up, no uploads, and the page works offline once loaded.']
+    ],
+    steps: [
+      'Enter your total available study hours and the number of days left until the exam.',
+      'Add each subject with its exam weightage percentage and difficulty (very easy to very hard).',
+      'Review the per-subject hour split and the percentage of total time each subject receives.',
+      'Check the day-by-day plan to see what to study on each day leading up to the exam.',
+      'If an overload warning appears, adjust weightage, add hours, or remove subjects until the plan fits.',
+      'Copy the result link or print the plan to keep it handy while you study.'
+    ],
+    faqs: [
+      ['Is the Exam Study Time Allocator free?', 'Yes. It is completely free to use with no account, no watermark, and no daily limit.'],
+      ['Does this tool upload my subjects or study plan?', 'No. The allocation is calculated in your browser. Your subjects and hours are not sent to a Tools Maya server.'],
+      ['Can I use it on my phone?', 'Yes. The layout is mobile-friendly and works in modern browsers on phones, tablets, and desktops.'],
+      ['How are hours split between subjects?', 'Hours are divided in proportion to each subject’s weightage, then given a small difficulty boost so harder subjects get slightly more time.'],
+      ['What does the overload warning mean?', 'It means your subjects need more hours than your available total. Add study hours, increase days, lower weightage, or remove subjects until the plan is realistic.'],
+      ['Does it work offline?', 'Yes. Once the page has loaded, all calculations happen in your browser with no internet needed.'],
+      ['Is this an official study schedule?', 'It is a planning aid. Your actual study needs may vary — use it as a starting point and adjust to what works for you.']
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [

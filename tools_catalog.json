@@ -13607,6 +13607,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 610,
+      "slug": "exam-study-time-allocator",
+      "name": "Exam Study Time Allocator",
+      "category": "Study & Exam Prep",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2l2.9 6 6.6.6-5 4.3 1.5 6.5L12 16l-6 3.4 1.5-6.5-5-4.3 6.6-.6z'/><path d='M12 17v-6'/><path d='M3 12l7-5v10l-7-5z'/><path d='M21 12l-7 5V2l7-5z'/></svg>",
+      "description": "Split your total available study hours across subjects using weightage and difficulty, then see a day-by-day plan until the exam. 100% client-side, no signup, no uploads.",
+      "features": [
+        "Weightage-based hour allocation per subject with difficulty adjustment",
+        "Day-by-day study plan spread evenly across days until the exam",
+        "Overload warning when subjects need more hours than you have available",
+        "Live allocation progress bar and per-subject percentage of total",
+        "Printable plan and copyable result link, works on mobile and desktop",
+        "100% client-side — no account, no uploads, no ads"
+      ],
+      "searchVolume": 70000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }
