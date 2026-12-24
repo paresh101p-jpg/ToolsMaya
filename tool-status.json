@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T10:55:31.660Z",
-  "count": 4,
+  "generatedAt": "2026-12-24T11:13:08.111Z",
+  "count": 5,
   "tools": {
     "online-metronome-tempo-trainer": {
       "name": "Online Metronome & Tempo Trainer",
@@ -40,6 +40,16 @@
       "reason": "1 open issue(s)",
       "issues": [
         "MEDIUM: document.write() used in tools/meeting-cost-calculator.js"
+      ]
+    },
+    "google-ads-roi-calculator": {
+      "name": "Google Ads ROI Calculator",
+      "category": "Marketing & SEO",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Google Ads ROI Calculator"
       ]
     }
   }
