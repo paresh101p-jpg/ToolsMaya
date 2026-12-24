@@ -15026,6 +15026,37 @@ export const TOOL_CONTENT = {
       { q: 'Can I use this for a cafe, cloud kitchen, or food truck?', a: 'Yes. Any food business with menu items, plate costs, selling prices, and sales counts can use it.' },
       { q: 'Does it work on mobile and offline?', a: 'Yes. The layout is mobile-friendly, and once the page is loaded the calculator works without sending your data anywhere.' }
     ]
+  },
+  'restaurant-revpash-table-turnover-calculator': {
+    tagline: 'Know how much revenue each seat makes per hour — and where service speed or pricing is leaving money behind.',
+    intro: [
+      `A full dining room does not always mean a healthy restaurant. You might have strong covers but low average checks. Or great checks but slow table turns. RevPASH (Revenue Per Available Seat Hour) puts those pieces together. This calculator shows RevPASH, seat turnover, table turnover, revenue per seat, and gross profit after food cost so you can see how efficiently your space is working.`,
+      `It is useful for restaurants, cafes, hotel dining rooms, and food courts. Enter your normal numbers, then compare a peak or slow period side by side. The math runs in your browser, so your sales and seating data stay private. You can export a CSV report when you want to share the numbers with a manager or partner.`
+    ],
+    features: [
+      'RevPASH (Revenue Per Available Seat Hour) calculation',
+      'Seat turnover and table turnover metrics',
+      'Normal vs peak/slow period comparison table',
+      'Gross profit estimate after food cost %',
+      'Global currency selector for 15+ currencies',
+      'CSV export with live 0% to 100% progress'
+    ],
+    steps: [
+      'Select your currency and reporting period (day, week, or month).',
+      'Enter seats, tables (optional), operating hours, guests served, average check, and food cost % for your normal period.',
+      'Fill the comparison period to test a peak service, weekend, or slow season.',
+      'Click Calculate RevPASH to see revenue, turnover, and profit metrics side by side.',
+      'Download the CSV report to save or share the results.'
+    ],
+    faqs: [
+      { q: 'What is RevPASH in a restaurant?', a: 'RevPASH means Revenue Per Available Seat Hour. It shows how much revenue each seat generates for every hour you are open.' },
+      { q: 'Is this RevPASH calculator free?', a: 'Yes. It is free, with no signup and no limit.' },
+      { q: 'Does this tool upload my restaurant data?', a: 'No. All calculations run in your browser. Your covers, prices, and revenue numbers stay on your device.' },
+      { q: 'What is a good table turnover rate?', a: 'It depends on your concept. Fast casual may aim for higher turns, while fine dining usually has fewer turns with a higher average check. Use the comparison period to test realistic targets.' },
+      { q: 'Can I use this for a cafe or hotel restaurant?', a: 'Yes. Any food business with seats, operating hours, and guest counts can use it.' },
+      { q: 'Which currencies are supported?', a: 'You can choose from USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, ZAR, BRL, MXN, and more.' },
+      { q: 'Can I export the results?', a: 'Yes. You can download a CSV report with a live progress indicator.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
