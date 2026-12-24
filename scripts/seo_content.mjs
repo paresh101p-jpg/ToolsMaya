@@ -7,6 +7,22 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "bogo-deal-value-calculator": {
+    tagline: "See the real value of BOGO and multi-buy deals with effective per-item price and savings.",
+    intro: "A “Buy 1 Get 1 Free” sign feels obvious, but real shopping deals get messy fast. What if it is Buy 2 Get 1, or there is an extra 10% off the paid items? I built this BOGO & Multi-Buy Deal Value Calculator so you can check the real per-item price before you buy.\n\nEnter the regular price, the deal (buy quantity and free quantity), any extra discount, and how many items you need. The tool shows what you pay, what you save, and the effective price per item. It runs in your browser and supports common global currencies.",
+    features: ["Calculate BOGO, Buy X Get Y, and 3-for-2 style deals.","Add extra discount on paid items.","See effective per-item price, total savings, and savings percent.","Global currency support for common currencies.","Copy summary or download TXT report with 0–100% progress.","100% client-side, free, no sign-up, and no ads."],
+    steps: ["Enter the regular price per item and choose your currency.","Set the deal: how many you buy and how many you get free.","Add any extra discount and the number of items you need.","Click “Calculate Deal Value” to see the real cost and savings.","Copy the summary or download the report."],
+    faqs: [
+      {q:"Is this BOGO calculator free?",a:"Yes. It is free to use with no sign-up."},
+      {q:"Can I calculate Buy 2 Get 1 or 3 for 2 deals?",a:"Yes. Set the buy quantity and free/bonus quantity to match the deal."},
+      {q:"Can I add an extra discount?",a:"Yes. You can add an extra percentage discount on the paid items."},
+      {q:"Does it show the real per-item price?",a:"Yes. It shows the effective price per item, total paid, regular total, and savings percent."},
+      {q:"Does it support my currency?",a:"You can choose common currencies like USD, EUR, GBP, INR, CAD, AUD, JPY, and AED."},
+      {q:"Is my data uploaded?",a:"No. Everything runs in your browser."},
+      {q:"Can I save the result?",a:"Yes. You can copy the summary or download a TXT report."}
+    ]
+  },
+
   "group-gift-contribution-split-calculator": {
     tagline: "Split a group gift fairly and see who owes what, with global currency support.",
     intro: "Group gifts are thoughtful until the money part gets awkward. One person pays, another says they'll send it later, and suddenly nobody is sure what the fair split is. I built this Group Gift Contribution Split Calculator to make that moment simple.\n\nEnter the gift cost, add wrapping or delivery charges, and list everyone in the group. You can record what each person already paid, and the tool shows the fair share plus who still owes money or should get money back. It runs in your browser, so your group details stay private.",

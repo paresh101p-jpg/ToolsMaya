@@ -13218,6 +13218,26 @@
       "createdAt": "2026-12-23",
       "rankDate": "2026-12-23",
       "needsFix": false
+    },
+    {
+      "id": 592,
+      "slug": "bogo-deal-value-calculator",
+      "name": "BOGO & Multi-Buy Deal Value Calculator",
+      "category": "Shopping & Deals",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z'/><line x1='7' y1='7' x2='7.01' y2='7'/></svg>",
+      "description": "Calculate the real value of BOGO and multi-buy deals. See effective price per item, savings percent, and total cost with global currency support.",
+      "features": [
+        "BOGO / Buy X Get Y deals",
+        "Effective per-item price",
+        "Savings % and total cost",
+        "Global currency support"
+      ],
+      "searchVolume": 25000,
+      "status": "live",
+      "updatedAt": "2026-12-23",
+      "createdAt": "2026-12-23",
+      "rankDate": "2026-12-23",
+      "needsFix": false
     }
   ]
 }

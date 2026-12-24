@@ -600,11 +600,13 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Would You Rather Generator (Fun Questions)](https://toolsmaya.com/?tool=would-you-rather-generator): Generate fun Would You Rather questions for parties, friends, and family. Pick a category, get random questions, and copy them instantly.
 - [Viral Post Hook Generator (Reels, Shorts & X)](https://toolsmaya.com/?tool=viral-post-hook-generator): Generate scroll-stopping hooks for Reels, Shorts, X, and LinkedIn from your topic. Copy-ready, template-based, and 100% client-side.
 - [Group Gift Contribution Split Calculator](https://toolsmaya.com/?tool=group-gift-contribution-split-calculator): Split a group gift fairly across people, track who already paid, and see who owes or gets back. Supports global currencies and instant report export.
+- [BOGO & Multi-Buy Deal Value Calculator](https://toolsmaya.com/?tool=bogo-deal-value-calculator): Calculate the real value of BOGO and multi-buy deals. See effective price per item, savings percent, and total cost with global currency support.
 
 ## Guides
 
 - [72+ Trending 9:16 AI Image Prompts Guide | Tools Maya](https://toolsmaya.com/blog/trending-ai-image-prompts-guide): Copy-paste 72+ trending 9:16 AI image prompts for Google Flow, Gemini, and Nano Banana. Keep your real face and body proportions from any reference photo.
 - [How to Quit Your Job and Go Freelance Without Going Broke | Tools Maya](https://toolsmaya.com/blog/freelance-transition-guide-financial-roadmap): A practical step-by-step financial and operational roadmap to leave your 9-to-5, handle 1099 taxes, build client invoices, and exit professionally.
+- [BOGO & Multi-Buy Deal Value Calculator Guide | Tools Maya](https://toolsmaya.com/blog/bogo-deal-value-calculator): Calculate the real value of BOGO and multi-buy deals. See effective price per item, savings percent, and total cost with global currency support.
 - [Breaking News Banner & Live Ticker Maker Guide | Tools Maya](https://toolsmaya.com/blog/breaking-news-banner-ticker-maker): Create broadcast-style breaking news banners and animated scrolling tickers in your browser. Export PNG, SVG, or self-contained embed code — 100% private.
 - [Bulk QR Code Generator — From CSV or List Guide | Tools Maya](https://toolsmaya.com/blog/bulk-qr-code-generator): Generate QR codes in bulk from a CSV or list. Preview, download individual PNGs, or export all as a ZIP — 100% client-side, no upload. Free, private.
 - [BYO API Key Language Translator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/byo-api-language-translator): Translate text using your own API key (Google Cloud Translation or LibreTranslate-compatible endpoint). Runs from your browser only — no ToolsMaya server.

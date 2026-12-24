@@ -8387,6 +8387,20 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bogo-deal-value-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/stories/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
@@ -8399,6 +8413,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-freelance-transition-guide-financial-roadmap.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-bogo-deal-value-calculator.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/breaking-news-banner-ticker-maker</loc>
@@ -15541,6 +15562,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/es/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/es/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -18544,6 +18570,11 @@
     <loc>https://toolsmaya.com/pt/tools/group-gift-contribution-split-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/pt/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/pt/about</loc>
@@ -21551,6 +21582,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/hi/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/hi/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -24554,6 +24590,11 @@
     <loc>https://toolsmaya.com/fr/tools/group-gift-contribution-split-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fr/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fr/about</loc>
@@ -27561,6 +27602,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/de/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/de/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -30564,6 +30610,11 @@
     <loc>https://toolsmaya.com/ar/tools/group-gift-contribution-split-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ar/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ar/about</loc>
@@ -33571,6 +33622,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ja/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ja/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -36574,6 +36630,11 @@
     <loc>https://toolsmaya.com/zh/tools/group-gift-contribution-split-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/zh/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/zh/about</loc>
@@ -39581,6 +39642,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/id/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/id/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -42584,6 +42650,11 @@
     <loc>https://toolsmaya.com/ko/tools/group-gift-contribution-split-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/ko/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/ko/about</loc>
@@ -45591,6 +45662,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/ru/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/ru/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -48594,6 +48670,11 @@
     <loc>https://toolsmaya.com/tr/tools/group-gift-contribution-split-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/tr/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tr/about</loc>
@@ -51601,6 +51682,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/vi/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/vi/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -54604,6 +54690,11 @@
     <loc>https://toolsmaya.com/it/tools/group-gift-contribution-split-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/it/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/it/about</loc>
@@ -57611,6 +57702,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/pl/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/pl/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -60614,6 +60710,11 @@
     <loc>https://toolsmaya.com/nl/tools/group-gift-contribution-split-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/nl/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/nl/about</loc>
@@ -63621,6 +63722,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/sv/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/sv/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -66624,6 +66730,11 @@
     <loc>https://toolsmaya.com/da/tools/group-gift-contribution-split-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/da/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/da/about</loc>
@@ -69631,6 +69742,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/no/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/no/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -72634,6 +72750,11 @@
     <loc>https://toolsmaya.com/fi/tools/group-gift-contribution-split-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/fi/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/fi/about</loc>
@@ -75641,6 +75762,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/he/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/he/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -78644,6 +78770,11 @@
     <loc>https://toolsmaya.com/cs/tools/group-gift-contribution-split-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/cs/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/cs/about</loc>
@@ -81651,6 +81782,11 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/el/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/el/about</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
@@ -84654,6 +84790,11 @@
     <loc>https://toolsmaya.com/th/tools/group-gift-contribution-split-calculator</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://toolsmaya.com/assets/og/tool-group-gift-contribution-split-calculator.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/th/tools/bogo-deal-value-calculator</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://files.catbox.moe/jk38jz.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/th/about</loc>
