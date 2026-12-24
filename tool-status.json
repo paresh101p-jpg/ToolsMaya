@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T06:23:49.150Z",
-  "count": 5,
+  "generatedAt": "2026-12-24T06:38:05.549Z",
+  "count": 6,
   "tools": {
     "online-metronome-tempo-trainer": {
       "name": "Online Metronome & Tempo Trainer",
@@ -50,6 +50,16 @@
       "reason": "1 open issue(s)",
       "issues": [
         "CRITICAL: Tool mount threw: Scholarship Eligibility & Award Impact Calculator"
+      ]
+    },
+    "cost-per-wear-wardrobe-value-calculator": {
+      "name": "Cost Per Wear & Wardrobe Value Calculator",
+      "category": "Fashion & Style",
+      "status": "live",
+      "beta": true,
+      "reason": "1 open issue(s)",
+      "issues": [
+        "CRITICAL: Tool mount threw: Cost Per Wear & Wardrobe Value Calculator"
       ]
     }
   }
