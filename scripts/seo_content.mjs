@@ -15181,6 +15181,37 @@ export const TOOL_CONTENT = {
       { q: 'Can I use my own currency?', a: 'Yes. Choose from USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, and more.' },
       { q: 'Can I download the results?', a: 'Yes. Click Download CSV Comparison for a full breakdown with a live progress indicator.' }
     ]
+  },
+  'cost-per-wear-wardrobe-value-calculator': {
+    tagline: 'Find out whether that expensive quality piece or the cheap trend buy actually costs less every time you wear it.',
+    intro: [
+      `A $320 coat worn three times a month for five years costs far less per wear than a $45 blouse you wear once a season. This Cost Per Wear & Wardrobe Value Calculator makes that comparison obvious. Add purchase price, wears per month, care and alteration costs, and how long you plan to keep each item.`,
+      `You get the real cost per wear, the number of wears needed to hit your target, yearly wardrobe spend, and a best-value highlight across up to six garments. Adjust everything, work in your own currency, and export a CSV report. All math runs in your browser with no account or upload.`
+    ],
+    features: [
+      'Compare up to 6 garments side by side',
+      'Cost per wear includes dry cleaning, repairs, and alterations',
+      'Break-even wears needed to reach your personal target CPW',
+      'Yearly wardrobe spend and automatic best-value star',
+      '15+ currencies with editable starter presets',
+      'CSV report download with live 0% to 100% progress'
+    ],
+    steps: [
+      'Choose your currency and set a target cost per wear.',
+      'Fill in each garment name, purchase price, wears per month, care costs, and ownership months. Leave unused rows blank.',
+      'Click Calculate Value to see total investment, lifetime wears, and cost per wear for every item.',
+      'Check the break-even wears column and the starred best-value item.',
+      'Download the CSV report to compare before your next purchase.'
+    ],
+    faqs: [
+      { q: 'Is this cost per wear calculator free?', a: 'Yes. Free, no signup, no ads, and no brand sponsorship.' },
+      { q: 'Is my wardrobe and spending data uploaded?', a: 'No. Everything is computed locally in your browser and never sent to Tools Maya.' },
+      { q: 'How is cost per wear calculated?', a: 'Purchase price plus care and alterations, divided by total wears (wears per month multiplied by months owned).' },
+      { q: 'What counts as care and alterations?', a: 'Dry cleaning, laundry, shoe repairs, tailoring, or any upkeep you expect to pay during the time you own the item.' },
+      { q: 'What is break-even wears?', a: 'The number of wears needed for an item to reach your target cost per wear. Fewer wears required means better value.' },
+      { q: 'Can I compare more than one item?', a: 'Yes. Up to 6 garments can be compared in the same table, with blank rows ignored.' },
+      { q: 'Does it support my currency?', a: 'Yes. Pick from USD, EUR, GBP, INR, CAD, AUD, AED, SGD, and many more.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [

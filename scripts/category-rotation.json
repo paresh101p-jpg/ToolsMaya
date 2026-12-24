@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 130,
-  "lastCategory": "Men's Grooming",
-  "totalRuns": 340,
-  "nextIndex": 131,
+  "lastIndex": 131,
+  "lastCategory": "Fashion & Style",
+  "totalRuns": 341,
+  "nextIndex": 132,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
@@ -918,9 +918,10 @@
       "lastResult": "built"
     },
     "Fashion & Style": {
-      "toolsAdded": 1,
-      "lastPicked": "2026-12-15",
-      "lastSlug": "shoe-size-converter-us-uk-eu-cm"
+      "toolsAdded": 2,
+      "lastPicked": "2026-12-24",
+      "lastSlug": "cost-per-wear-wardrobe-value-calculator",
+      "lastResult": "built"
     },
     "Beauty & Wellness": {
       "toolsAdded": 1,
