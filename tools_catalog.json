@@ -13762,6 +13762,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 617,
+      "slug": "youtube-description-generator",
+      "name": "YouTube Description Generator",
+      "category": "YouTube Tools",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6 0.46a2.78 2.78 0 0 0-1.94 2A2.78 2.78 0 0 0 1 4.82a2.78 2.78 0 0 0 1.94 2 2.78 2.78 0 0 0 1.94-2 2.78 2.78 0 0 0-1.94-2z'/><polyline points='12 4 8 20'/></svg><line x1='12' y1='20' x2='12.01' y2='20'/></svg>",
+      "description": "Generate SEO-friendly YouTube video descriptions from your video title and topic. Includes timestamps placeholder, hashtags, and a call-to-action. 100% client-side, no signup, no uploads.",
+      "features": [
+        "Enter your video title and topic to generate a full description",
+        "SEO-friendly structure with intro, key points, and CTA",
+        "Timestamp placeholder and hashtag suggestions",
+        "Character count shown for the description",
+        "One-click copy to your clipboard",
+        "100% client-side — no account, no uploads, no ads, works offline"
+      ],
+      "searchVolume": 54000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }

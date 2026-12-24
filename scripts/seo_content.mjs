@@ -15682,6 +15682,38 @@ export const TOOL_CONTENT = {
       ['Does it work offline?', 'Yes. Once the page has loaded, all processing happens in your browser with no internet needed.'],
       ['Will these titles guarantee views?', 'No. Titles help with CTR, but views also depend on your thumbnail, content quality, and audience retention.']
     ]
+  },
+  'youtube-description-generator': {
+    tagline: 'Enter your video title and topic — get an SEO-friendly YouTube description with timestamps, hashtags, and a call-to-action.',
+    intro: [
+      'A strong YouTube description helps your video rank in search and tells viewers what to expect. The YouTube Description Generator takes your video title and topic, then drafts a complete, SEO-friendly description with an intro, key points, timestamp placeholder, suggested hashtags, and a call-to-action — ready to paste into YouTube Studio.',
+      'Everything runs in your browser. No account, no uploads, no ads. Each description shows its character count so you can keep it within YouTube’s limits. Copy it with one click and paste it straight into your video details.'
+    ],
+    features: [
+      ['Full description draft', 'Enter your video title and topic to generate a complete description structure in seconds.'],
+      ['SEO-friendly layout', 'Intro, key points, and call-to-action arranged for search visibility and viewer retention.'],
+      ['Timestamps and hashtags', 'Includes a timestamp placeholder and suggested hashtags to help the YouTube algorithm categorize your video.'],
+      ['Character count', 'See the description length so you stay within YouTube’s description limits.'],
+      ['One-click copy', 'Copy the full description to your clipboard and paste it into YouTube Studio instantly.'],
+      ['Private and offline', 'All processing happens in your browser. No sign-up, no uploads, and the page works offline once loaded.']
+    ],
+    steps: [
+      'Enter your video title in the input box.',
+      'Enter your video topic or main keyword.',
+      'Review the generated description — intro, key points, timestamps, hashtags, and call-to-action.',
+      'Edit any section so it matches your video and voice.',
+      'Check the character count to stay within YouTube’s limits.',
+      'Click Copy and paste the description into YouTube Studio when uploading or editing your video.'
+    ],
+    faqs: [
+      ['Is the YouTube Description Generator free?', 'Yes. Completely free, no account, no watermark, and no daily limit.'],
+      ['Does this tool upload my video details?', 'No. Everything is processed in your browser. Your title and topic are not sent to a Tools Maya server.'],
+      ['Can I use it on my phone?', 'Yes. The layout is mobile-friendly and works in modern browsers on phones, tablets, and desktops.'],
+      ['What makes a good YouTube description?', 'A strong hook in the first two lines, relevant keywords, timestamps for longer videos, and a clear call-to-action like subscribe or watch next.'],
+      ['Can I edit the generated description?', 'Yes. Review and adjust any section so it matches your video and your voice before publishing.'],
+      ['Does it work offline?', 'Yes. Once the page has loaded, all processing happens in your browser with no internet needed.'],
+      ['Will this guarantee more views?', 'No. Descriptions help with search and context, but views also depend on your title, thumbnail, and content quality.']
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
