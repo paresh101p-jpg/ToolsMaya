@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 2,
-  "lastCategory": "Privacy & PDF",
-  "totalRuns": 344,
-  "nextIndex": 3,
+  "lastIndex": 3,
+  "lastCategory": "Image & Media",
+  "totalRuns": 345,
+  "nextIndex": 4,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
@@ -22,10 +22,10 @@
     },
     "Image & Media": {
       "index": 3,
-      "toolsAdded": 17,
-      "lastPicked": "2026-12-20",
+      "toolsAdded": 18,
+      "lastPicked": "2026-12-24",
       "lastResult": "built",
-      "lastSlug": "image-color-palette-extractor"
+      "lastSlug": "color-blindness-simulator-palette-accessibility-checker"
     },
     "US Converters": {
       "index": 4,

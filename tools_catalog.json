@@ -13498,6 +13498,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 605,
+      "slug": "color-blindness-simulator-palette-accessibility-checker",
+      "name": "Color Blindness Simulator & Palette Accessibility Checker",
+      "category": "Image & Media",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='13' cy='13' r='8'/><path d='M13 13l4-4'/><path d='M7 7l-3-3'/><path d='M3 12h2M12 3v2'/></svg>",
+      "description": "Simulate protanopia, deuteranopia, tritanopia, and achromatopsia on hex palettes or local images. Spot confusing color pairs and export a CSV accessibility report.",
+      "features": [
+        "Four CVD simulations with adjustable 0-100% severity",
+        "Side-by-side original vs simulated hex palette swatches",
+        "Automatic confusing color-pair detection",
+        "Local image preview with simulated PNG download",
+        "CSV accessibility report with live 0-100% progress",
+        "100% client-side, no upload, no account"
+      ],
+      "searchVolume": 25000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }

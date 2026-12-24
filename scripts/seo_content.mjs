@@ -15305,6 +15305,37 @@ export const TOOL_CONTENT = {
       { q: 'Does it remove my personal metadata?', a: 'Yes, when Strip document metadata is set to Yes, title, author, producer, and creator fields are cleared.' },
       { q: 'What if the compressed file is not smaller?', a: 'Some PDFs are already optimized. The tool reports this honestly and suggests trying raster mode for image-heavy files.' }
     ]
+  },
+  'color-blindness-simulator-palette-accessibility-checker': {
+    tagline: 'Preview your colors and images through red-green and blue-yellow color vision deficiency before you publish.',
+    intro: [
+      `Roughly 1 in 12 men and 1 in 200 women have some form of color vision deficiency. A red/green status badge or a chart that looks obvious to you can become nearly identical to someone else. This Color Blindness Simulator & Palette Accessibility Checker lets you see the difference instantly, with no account and no upload.`,
+      `Paste a list of hex colors or load a local image, choose protanopia, deuteranopia, tritanopia, or achromatopsia, and tune the severity. The tool highlights palette pairs that may collapse into similar shades, shows a side-by-side simulated image, and exports a CSV report for your design review.`
+    ],
+    features: [
+      'Protanopia, deuteranopia, tritanopia, and achromatopsia simulations',
+      'Adjustable 0-100% severity for partial color vision deficiency',
+      'Side-by-side original and simulated hex swatches',
+      'Automatic detection of potentially confusing color pairs',
+      'Local image canvas preview plus simulated PNG download',
+      'CSV accessibility report with live progress and zero upload'
+    ],
+    steps: [
+      'Choose a condition and set the simulation severity.',
+      'Enter up to 16 hex colors separated by commas or spaces, or load a local image.',
+      'Review the side-by-side swatches or original vs simulated image preview.',
+      'Check the potentially confusing color pairs in the accessibility summary.',
+      'Download the CSV report or the simulated PNG for your design notes.'
+    ],
+    faqs: [
+      { q: 'Is this color blindness simulator free?', a: 'Yes. No signup, no watermark, and no limits on palette checks.' },
+      { q: 'Are my images uploaded?', a: 'No. Images are drawn and transformed locally on a canvas in your browser.' },
+      { q: 'Which conditions are simulated?', a: 'Protanopia (red-blind), deuteranopia (green-blind), tritanopia (blue-blind), and achromatopsia (monochrome), each with adjustable severity.' },
+      { q: 'How accurate is the simulation?', a: 'It is an educational approximation using Machado et al. (2009) color matrices. Real perception varies, so combine this with labels, icons, and user testing.' },
+      { q: 'How does it detect confusing pairs?', a: 'It compares the color distance between each pair before and after simulation and flags pairs that become much closer together.' },
+      { q: 'Does it check WCAG contrast?', a: 'This tool focuses on color-vision differentiation. Use the separate WCAG contrast checker for text contrast ratios.' },
+      { q: 'Can I download the simulated image?', a: 'Yes. Click Download Simulated PNG after loading an image.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [

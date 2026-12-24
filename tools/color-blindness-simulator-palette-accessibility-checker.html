@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color Blindness Simulator &amp; Palette Accessibility Checker</title>
+  <meta name="description" content="Simulate protanopia, deuteranopia, tritanopia, and achromatopsia on hex palettes or local images. Spot confusing color pairs and export a CSV accessibility." />
+  <link rel="canonical" href="https://toolsmaya.com/tools/color-blindness-simulator-palette-accessibility-checker" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tools Maya" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Color Blindness Simulator &amp; Palette Accessibility Checker" />
+  <meta property="og:description" content="Simulate protanopia, deuteranopia, tritanopia, and achromatopsia on hex palettes or local images. Spot confusing color pairs and export a CSV accessibility." />
+  <meta property="og:url" content="https://toolsmaya.com/tools/color-blindness-simulator-palette-accessibility-checker" />
+  <meta property="og:image" content="https://toolsmaya.com/assets/og/tool-color-blindness-simulator-palette-accessibility-checker.webp" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Color Blindness Simulator &amp; Palette Accessibility Checker" />
+  <meta property="og:updated_time" content="2026-12-24" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Color Blindness Simulator &amp; Palette Accessibility Checker" />
+  <meta name="twitter:description" content="Simulate protanopia, deuteranopia, tritanopia, and achromatopsia on hex palettes or local images. Spot confusing color pairs and export a CSV accessibility." />
+  <meta name="twitter:image" content="https://toolsmaya.com/assets/og/tool-color-blindness-simulator-palette-accessibility-checker.webp" />
+  <meta name="twitter:image:alt" content="Color Blindness Simulator &amp; Palette Accessibility Checker" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css?v=20261206e" />
+  <link rel="alternate" type="application/rss+xml" title="Tools Maya Blog RSS" href="https://toolsmaya.com/feed.xml" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Color Blindness Simulator & Palette Accessibility Checker","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","description":"Simulate protanopia, deuteranopia, tritanopia, and achromatopsia on hex palettes or local images. Spot confusing color pairs and export a CSV accessibility report.","url":"https://toolsmaya.com/tools/color-blindness-simulator-palette-accessibility-checker","image":"https://toolsmaya.com/assets/og/tool-color-blindness-simulator-palette-accessibility-checker.webp","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"featureList":["Four CVD simulations with adjustable 0-100% severity","Side-by-side original vs simulated hex palette swatches","Automatic confusing color-pair detection","Local image preview with simulated PNG download","CSV accessibility report with live 0-100% progress","100% client-side, no upload, no account"],"datePublished":"2026-12-24","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"Tools Maya","url":"https://toolsmaya.com/","logo":{"@type":"ImageObject","url":"https://files.catbox.moe/5y07r0.webp","width":600,"height":600}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Color Blindness Simulator & Palette Accessibility Checker","url":"https://toolsmaya.com/tools/color-blindness-simulator-palette-accessibility-checker","description":"Simulate protanopia, deuteranopia, tritanopia, and achromatopsia on hex palettes or local images. Spot confusing color pairs and export a CSV accessibility.","inLanguage":"en-US","datePublished":"2026-12-24","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Tools Maya","url":"https://toolsmaya.com/"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://toolsmaya.com/assets/og/tool-color-blindness-simulator-palette-accessibility-checker.webp","width":1200,"height":630}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolsmaya.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://toolsmaya.com/tools/"},{"@type":"ListItem","position":3,"name":"Color Blindness Simulator & Palette Accessibility Checker","item":"https://toolsmaya.com/tools/color-blindness-simulator-palette-accessibility-checker"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this color blindness simulator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No signup, no watermark, and no limits on palette checks."}},{"@type":"Question","name":"Are my images uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Images are drawn and transformed locally on a canvas in your browser."}},{"@type":"Question","name":"Which conditions are simulated?","acceptedAnswer":{"@type":"Answer","text":"Protanopia (red-blind), deuteranopia (green-blind), tritanopia (blue-blind), and achromatopsia (monochrome), each with adjustable severity."}},{"@type":"Question","name":"How accurate is the simulation?","acceptedAnswer":{"@type":"Answer","text":"It is an educational approximation using Machado et al. (2009) color matrices. Real perception varies, so combine this with labels, icons, and user testing."}}]}</script>
+  <script src="/assets/analytics.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand"><img src="/Logo/logo.png" alt="Logo" class="brand-logo" /><span class="brand-name">Tools Maya</span></a>
+      <div class="topbar-actions">
+        <a href="/tools/" class="btn-ghost" style="text-decoration:none;">All Tools</a>
+        <a href="/blog/" class="btn-ghost" style="text-decoration:none;">Guides</a>
+        <a href="/about" class="btn-ghost" style="text-decoration:none;">About</a>
+        <a href="/?tool=color-blindness-simulator-palette-accessibility-checker" class="btn-primary" style="text-decoration:none;">Open Tool</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding:26px 16px 40px;max-width:900px;">
+    <nav aria-label="Breadcrumb" style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">
+      <a href="/" style="color:inherit;">Home</a> / <a href="/tools/" style="color:inherit;">Tools</a> / <span>Color Blindness Simulator &amp; Palette Accessibility Checker</span>
+    </nav>
+
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+      <span class="cat-tab active" style="--cat-color:#ec4899;--cat-color-2:#f43f5e;display:inline-block;">Image &amp; Media</span>
+      <span style="color:var(--muted);font-size:0.85rem;">Free · No sign-up · Runs in your browser</span>
+    </div>
+
+    <h1 style="margin:6px 0 8px;font-size:1.9rem;line-height:1.2;">Color Blindness Simulator &amp; Palette Accessibility Checker</h1>
+    <p style="color:var(--muted);font-size:1rem;margin:0 0 16px;">Preview your colors and images through red-green and blue-yellow color vision deficiency before you publish.</p>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+      <a href="/?tool=color-blindness-simulator-palette-accessibility-checker" class="btn-primary" style="text-decoration:none;">Open Color Blindness Simulator &amp; Palette Accessibility Checker &rarr;</a>
+      <a href="/blog/color-blindness-simulator-palette-accessibility-checker" class="btn-ghost" style="text-decoration:none;">Read the full guide</a>
+    </div>
+
+    <figure style="margin:0 0 22px;">
+      <img src="https://toolsmaya.com/assets/og/tool-color-blindness-simulator-palette-accessibility-checker.webp" alt="Color Blindness Simulator &amp; Palette Accessibility Checker — Tools Maya" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border-outer);" />
+    </figure>
+
+    <section>
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">What Color Blindness Simulator &amp; Palette Accessibility Checker does</h2>
+      <p style="margin:0 0 10px;">Roughly 1 in 12 men and 1 in 200 women have some form of color vision deficiency. A red/green status badge or a chart that looks obvious to you can become nearly identical to someone else. This Color Blindness Simulator &amp; Palette Accessibility Checker lets you see the difference instantly, with no account and no upload.</p>
+      <p style="margin:0 0 10px;">Paste a list of hex colors or load a local image, choose protanopia, deuteranopia, tritanopia, or achromatopsia, and tune the severity. The tool highlights palette pairs that may collapse into similar shades, shows a side-by-side simulated image, and exports a CSV report for your design review.</p>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:10px;">Key features</h2>
+      <div style="display:grid;gap:10px;">
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">P</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">r</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">A</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">d</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">S</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">i</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">A</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">u</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">L</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">o</span>
+        </div>
+        <div class="tool-workspace" style="padding:14px 16px;">
+          <strong style="display:block;margin-bottom:4px;">C</strong>
+          <span style="color:var(--muted);font-size:0.9rem;">S</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">How to use it</h2>
+      <ol style="margin:0 0 0 20px;display:grid;gap:8px;">
+          <li><strong>Step 1</strong> — Choose a condition and set the simulation severity.</li>
+          <li><strong>Step 2</strong> — Enter up to 16 hex colors separated by commas or spaces, or load a local image.</li>
+          <li><strong>Step 3</strong> — Review the side-by-side swatches or original vs simulated image preview.</li>
+          <li><strong>Step 4</strong> — Check the potentially confusing color pairs in the accessibility summary.</li>
+      </ol>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">Example</h2>
+      <p style="margin:0 0 10px;">A single photo is enough to see how Color Blindness Simulator &amp; Palette Accessibility Checker behaves. Start with a file you can afford to experiment on, check the preview at 100%, then compare the file size before and after.</p>
+      <div style="overflow-x:auto;border:1px solid var(--border-outer);border-radius:10px;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+          <thead>
+            <tr><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">What you do</th><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">A realistic input</th><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">What the page shows</th></tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Start with one photo</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Load a typical file from your camera roll.</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Color Blindness Simulator &amp; Palette Accessibility Checker shows a preview and the current dimensions.</td></tr>
+            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Change one setting</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Lower the quality or pick a different output format.</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">The preview and the estimated size update immediately.</td></tr>
+            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Compare at 100%</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Zoom into text or an edge.</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">You can see whether the saving costs visible detail.</td></tr>
+            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Download and keep the original</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Save the result under a new name.</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Nothing is overwritten and you can re-export later.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="color:var(--muted);font-size:0.85rem;margin-top:8px;">Compression and conversion are always a trade-off. Check the result at full size before you replace the original, especially for product photos, text and fine detail.</p>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">Real-life example</h2>
+      <p style="margin:0 0 10px;"><strong>Realistic example using Color Blindness Simulator &amp; Palette Accessibility Checker</strong></p>
+      <p style="margin:0 0 10px;">Imagine you need to use Color Blindness Simulator &amp; Palette Accessibility Checker for a real task today. Instead of searching through multiple websites or installing an app, you open Tools Maya, enter your values, and get the answer in seconds — all without uploading anything.</p>
+      <p style="margin:0 0 10px;"><strong>Result:</strong> The page shows you the result with a clear breakdown, so you can see exactly how the number was calculated and trust the output.</p>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">Frequently asked questions</h2>
+      <div style="display:grid;gap:12px;">
+          <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
+            <strong>Is this color blindness simulator free?</strong>
+            <p style="color:var(--muted);margin-top:4px;">Yes. No signup, no watermark, and no limits on palette checks.</p>
+          </div>
+          <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
+            <strong>Are my images uploaded?</strong>
+            <p style="color:var(--muted);margin-top:4px;">No. Images are drawn and transformed locally on a canvas in your browser.</p>
+          </div>
+          <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
+            <strong>Which conditions are simulated?</strong>
+            <p style="color:var(--muted);margin-top:4px;">Protanopia (red-blind), deuteranopia (green-blind), tritanopia (blue-blind), and achromatopsia (monochrome), each with adjustable severity.</p>
+          </div>
+          <div style="border-top:1px solid var(--border-outer);padding-top:12px;">
+            <strong>How accurate is the simulation?</strong>
+            <p style="color:var(--muted);margin-top:4px;">It is an educational approximation using Machado et al. (2009) color matrices. Real perception varies, so combine this with labels, icons, and user testing.</p>
+          </div>
+      </div>
+      <p style="margin-top:12px;"><a href="/blog/color-blindness-simulator-palette-accessibility-checker">Read the complete Color Blindness Simulator &amp; Palette Accessibility Checker guide, with worked examples and tips &rarr;</a></p>
+    </section>
+
+    <section style="margin-top:30px;">
+      <h2 style="font-size:1.2rem;margin-bottom:12px;">Related tools</h2>
+      <div class="tools-grid">
+      <a href="/?tool=us-passport-photo-maker" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:#ec4899;--cat-color-2:#f43f5e;">
+        <div class="tool-card-top">
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="tool-icon-badge"><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='12' cy='10' r='3'/><path d='M7 21v-1a5 5 0 0 1 10 0v1'/></svg></span>
+            <span>Image &amp; Media</span>
+          </span>
+          <span class="badge-local">Ready</span>
+        </div>
+        <h3>Passport &amp; Visa Photo Maker</h3>
+        <p>Make passport and visa photos for 30+ countries with auto face alignment, background cleanup, biometric guide checks and multi-photo print sheets — 100% local.</p>
+        <div class="use-tool-btn"><span>View tool</span><span class="use-tool-arrow">&rarr;</span></div>
+      </a>
+      <a href="/?tool=bulk-webp-avif-converter" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:#ec4899;--cat-color-2:#f43f5e;">
+        <div class="tool-card-top">
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="tool-icon-badge"><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='8.5' cy='8.5' r='1.5'/><path d='M21 15l-5-5L5 21'/></svg></span>
+            <span>Image &amp; Media</span>
+          </span>
+          <span class="badge-local">Ready</span>
+        </div>
+        <h3>Bulk Image Compressor &amp; WebP/AVIF Converter</h3>
+        <p>Compress &amp; convert PNG/JPG images to AVIF, WebP, JPEG or PNG in bulk with resize and quality control — 100% locally.</p>
+        <div class="use-tool-btn"><span>View tool</span><span class="use-tool-arrow">&rarr;</span></div>
+      </a>
+      <a href="/?tool=qr-code-generator" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:#ec4899;--cat-color-2:#f43f5e;">
+        <div class="tool-card-top">
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="tool-icon-badge"><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><rect x='3' y='14' width='7' height='7' rx='1'/><path d='M14 14h3v3h-3zM21 14v3M14 21h3M21 21h.01'/></svg></span>
+            <span>Image &amp; Media</span>
+          </span>
+          <span class="badge-local">Ready</span>
+        </div>
+        <h3>QR Code Generator (Logo, No Expiry)</h3>
+        <p>Create QR codes for URLs, Wi-Fi, email, SMS and vCards with gradient colours, custom shapes, UTM campaign tags, social templates, contacts CSV batch and no expiry. Free and private.</p>
+        <div class="use-tool-btn"><span>View tool</span><span class="use-tool-arrow">&rarr;</span></div>
+      </a>
+      <a href="/?tool=image-resizer" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:#ec4899;--cat-color-2:#f43f5e;">
+        <div class="tool-card-top">
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="tool-icon-badge"><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2' ry='2'/><path d='M3 9h18M9 21V3'/></svg></span>
+            <span>Image &amp; Media</span>
+          </span>
+          <span class="badge-local">Ready</span>
+        </div>
+        <h3>Image Resizer</h3>
+        <p>Resize images locally on canvas — custom dimensions, percentage, quality and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.</p>
+        <div class="use-tool-btn"><span>View tool</span><span class="use-tool-arrow">&rarr;</span></div>
+      </a>
+      </div>
+    </section>
+
+    <section style="margin-top:24px;">
+      <h2 style="font-size:1.2rem;margin-bottom:12px;">Related guides</h2>
+      <div class="tools-grid">
+      <a href="/blog/us-passport-photo-maker" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:#ec4899;--cat-color-2:#f43f5e;padding:0;overflow:hidden;display:flex;flex-direction:column;">
+        <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
+          <img src="https://files.catbox.moe/p97e25.webp" alt="Passport &amp; Visa Photo Maker" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <div style="padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;">
+          <div><span class="cat-tab active" style="--cat-color:#ec4899;--cat-color-2:#f43f5e;font-size:0.75rem;padding:4px 10px;display:inline-block;">Image &amp; Media</span></div>
+          <h3 style="margin:2px 0;font-size:1.08rem;">Passport &amp; Visa Photo Maker</h3>
+          <p style="color:var(--muted);font-size:0.85rem;margin-bottom:8px;flex:1;">Make passport and visa photos for 30+ countries with auto face alignment, background cleanup, biometric guide checks and multi-photo print sheets — 100% local.</p>
+          <span class="btn-primary" style="display:inline-flex;align-items:center;justify-content:space-between;margin-top:auto;"><span>Read Guide</span><span>&rarr;</span></span>
+        </div>
+      </a>
+      <a href="/blog/bulk-webp-avif-converter" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:#ec4899;--cat-color-2:#f43f5e;padding:0;overflow:hidden;display:flex;flex-direction:column;">
+        <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
+          <img src="https://files.catbox.moe/lcmllz.webp" alt="Bulk Image Compressor &amp; WebP/AVIF Converter" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <div style="padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;">
+          <div><span class="cat-tab active" style="--cat-color:#ec4899;--cat-color-2:#f43f5e;font-size:0.75rem;padding:4px 10px;display:inline-block;">Image &amp; Media</span></div>
+          <h3 style="margin:2px 0;font-size:1.08rem;">Bulk Image Compressor &amp; WebP/AVIF Converter</h3>
+          <p style="color:var(--muted);font-size:0.85rem;margin-bottom:8px;flex:1;">Compress &amp; convert PNG/JPG images to AVIF, WebP, JPEG or PNG in bulk with resize and quality control — 100% locally.</p>
+          <span class="btn-primary" style="display:inline-flex;align-items:center;justify-content:space-between;margin-top:auto;"><span>Read Guide</span><span>&rarr;</span></span>
+        </div>
+      </a>
+      <a href="/blog/qr-code-generator" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:#ec4899;--cat-color-2:#f43f5e;padding:0;overflow:hidden;display:flex;flex-direction:column;">
+        <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
+          <img src="https://files.catbox.moe/w9b3nl.webp" alt="QR Code Generator (Logo, No Expiry)" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <div style="padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;">
+          <div><span class="cat-tab active" style="--cat-color:#ec4899;--cat-color-2:#f43f5e;font-size:0.75rem;padding:4px 10px;display:inline-block;">Image &amp; Media</span></div>
+          <h3 style="margin:2px 0;font-size:1.08rem;">QR Code Generator (Logo, No Expiry)</h3>
+          <p style="color:var(--muted);font-size:0.85rem;margin-bottom:8px;flex:1;">Create QR codes for URLs, Wi-Fi, email, SMS and vCards with gradient colours, custom shapes, UTM campaign tags, social templates, contacts CSV batch and no expiry. Free and private.</p>
+          <span class="btn-primary" style="display:inline-flex;align-items:center;justify-content:space-between;margin-top:auto;"><span>Read Guide</span><span>&rarr;</span></span>
+        </div>
+      </a>
+      <a href="/blog/image-resizer" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:#ec4899;--cat-color-2:#f43f5e;padding:0;overflow:hidden;display:flex;flex-direction:column;">
+        <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
+          <img src="https://files.catbox.moe/cdpkub.webp" alt="Image Resizer" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <div style="padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;">
+          <div><span class="cat-tab active" style="--cat-color:#ec4899;--cat-color-2:#f43f5e;font-size:0.75rem;padding:4px 10px;display:inline-block;">Image &amp; Media</span></div>
+          <h3 style="margin:2px 0;font-size:1.08rem;">Image Resizer</h3>
+          <p style="color:var(--muted);font-size:0.85rem;margin-bottom:8px;flex:1;">Resize images locally on canvas — custom dimensions, percentage, quality and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.</p>
+          <span class="btn-primary" style="display:inline-flex;align-items:center;justify-content:space-between;margin-top:auto;"><span>Read Guide</span><span>&rarr;</span></span>
+        </div>
+      </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Tools Maya. 100% local-first browser utilities.</span>
+      <nav class="footer-links">
+        <a href="/tools/">All tools</a>
+        <a href="/blog/">Guides</a>
+        <a href="/about">About</a>
+        <a href="/privacy-policy">Privacy</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
