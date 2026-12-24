@@ -15778,6 +15778,38 @@ export const TOOL_CONTENT = {
       ['Does it work offline?', 'Yes. Once the page has loaded, all processing happens in your browser with no internet needed.'],
       ['Will these captions guarantee views?', 'No. Captions help with engagement, but views also depend on your video quality, timing, and the algorithm.']
     ]
+  },
+  'blog-post-outline-generator': {
+    tagline: 'Enter your topic — get a structured blog post outline with intro, headings, key points, and conclusion in seconds.',
+    intro: [
+      'Staring at a blank page is the hardest part of blogging. The Blog Post Outline Generator helps writers and content marketers build a complete, structured outline from a topic or keyword. You get an introduction, H2 and H3 headings, key points for each section, and a conclusion — ready to expand into a full article.',
+      'Everything runs in your browser. No account, no uploads, no ads. Each section shows a word count estimate and reading time so you can plan your post length. Copy the full outline with one click and paste it into your editor to start writing.'
+    ],
+    features: [
+      ['Full outline draft', 'Enter your topic or keyword and get a complete blog post structure in seconds.'],
+      ['H2 and H3 headings', 'Outline organized with introduction, body sections, and conclusion for clear flow.'],
+      ['Key points per section', 'Bullet-point talking points under every heading so you never run out of things to write.'],
+      ['Word count and reading time', 'Estimates for each section help you plan post length and pacing.'],
+      ['One-click copy', 'Copy the full outline to your clipboard and paste it into your blog editor instantly.'],
+      ['Private and offline', 'All processing happens in your browser. No sign-up, no uploads, and the page works offline once loaded.']
+    ],
+    steps: [
+      'Enter your blog topic or main keyword in the input box.',
+      'Review the generated outline — intro, H2/H3 headings, key points, and conclusion.',
+      'Check the word count estimate and reading time for each section.',
+      'Reorder or edit any section so it matches your angle and audience.',
+      'Click Copy to copy the full outline to your clipboard.',
+      'Paste the outline into your blog editor and start writing each section.'
+    ],
+    faqs: [
+      ['Is the Blog Post Outline Generator free?', 'Yes. Completely free, no account, no watermark, and no daily limit.'],
+      ['Does this tool upload my blog topic?', 'No. Everything is processed in your browser. Your topic is not sent to a Tools Maya server.'],
+      ['Can I use it on my phone?', 'Yes. The layout is mobile-friendly and works in modern browsers on phones, tablets, and desktops.'],
+      ['What post types does it support?', 'Listicles, how-to guides, product reviews, comparisons, and opinion pieces all work well.'],
+      ['Can I edit the outline?', 'Yes. Review and adjust any section so it matches your angle, voice, and audience before writing.'],
+      ['Does it work offline?', 'Yes. Once the page has loaded, all processing happens in your browser with no internet needed.'],
+      ['Will this write the full article for me?', 'No. It generates the structure and key points — you write the actual content.']
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
