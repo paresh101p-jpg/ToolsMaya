@@ -15746,6 +15746,38 @@ export const TOOL_CONTENT = {
       ['Does it work offline?', 'Yes. Once the page has loaded, all processing happens in your browser with no internet needed.'],
       ['Will these captions guarantee likes?', 'No. Captions help with engagement, but likes also depend on your photo quality, timing, and audience.']
     ]
+  },
+  'tiktok-caption-generator': {
+    tagline: 'Enter your video topic — get several catchy TikTok captions with emojis and trending hashtags, optimized for views and engagement.',
+    intro: [
+      'A great TikTok video needs a caption that stops the scroll. The TikTok Caption Generator helps creators write caption ideas that drive likes, comments, shares, and follows. Enter your video topic, pick a vibe, and the tool drafts several ready-to-use captions with emojis and trending hashtags in seconds.',
+      'Everything runs in your browser. No account, no uploads, no ads. Each caption shows its character count so you can keep it punchy — TikTok captions work best when short and hook-driven. Copy any caption with one click and paste it straight into TikTok.'
+    ],
+    features: [
+      ['Topic-based ideas', 'Enter your video topic and get multiple caption suggestions tailored to your content.'],
+      ['Vibe picker', 'Choose funny, aesthetic, motivational, short, or question to match your video style.'],
+      ['Emojis and trending hashtags', 'Every caption comes with relevant emojis and hashtags to boost reach and engagement on the For You page.'],
+      ['Character count', 'See the length of each caption — shorter captions (around 150 characters) perform better on TikTok.'],
+      ['One-click copy', 'Copy any caption to your clipboard and paste it into TikTok instantly.'],
+      ['Private and offline', 'All processing happens in your browser. No sign-up, no uploads, and the page works offline once loaded.']
+    ],
+    steps: [
+      'Enter your video topic in the input box.',
+      'Choose a vibe: funny, aesthetic, motivational, short, or question.',
+      'Review the generated caption ideas and their character counts.',
+      'Pick the caption that best fits your video and audience.',
+      'Click Copy next to your chosen caption.',
+      'Paste the caption into TikTok when posting or editing your video.'
+    ],
+    faqs: [
+      ['Is the TikTok Caption Generator free?', 'Yes. Completely free, no account, no watermark, and no daily limit.'],
+      ['Does this tool upload my video topic?', 'No. Everything is processed in your browser. Your topic is not sent to a Tools Maya server.'],
+      ['Can I use it on my phone?', 'Yes. The layout is mobile-friendly and works in modern browsers on phones, tablets, and desktops.'],
+      ['What makes a good TikTok caption?', 'A strong hook in the first line, relevant emojis and trending hashtags, and a call-to-action like "follow for more" or "tag a friend."'],
+      ['Can I pick a vibe?', 'Yes. Choose funny, aesthetic, motivational, short, or question to match your video style.'],
+      ['Does it work offline?', 'Yes. Once the page has loaded, all processing happens in your browser with no internet needed.'],
+      ['Will these captions guarantee views?', 'No. Captions help with engagement, but views also depend on your video quality, timing, and the algorithm.']
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [

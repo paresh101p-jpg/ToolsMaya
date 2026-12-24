@@ -13806,6 +13806,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 619,
+      "slug": "tiktok-caption-generator",
+      "name": "TikTok Caption Generator",
+      "category": "TikTok & Shorts Tools",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='18' rx='2' ry='2'/><path d='M16 3v5m4 0v5m0 5v5m-12-5v-5M4 3h16m0 0h-16m16 18H4'/></svg>",
+      "description": "Generate catchy TikTok captions from your video topic. Pick a vibe (funny, aesthetic, motivational, short, or question) and get several caption options with emojis and trending hashtags. 100% client-side, no signup, no uploads.",
+      "features": [
+        "Enter your video topic and get multiple caption ideas",
+        "Choose a vibe: funny, aesthetic, motivational, short, or question",
+        "Emojis and trending hashtags included with each caption",
+        "Character count shown for each caption (ideal under 150 chars)",
+        "One-click copy of any caption to your clipboard",
+        "100% client-side — no account, no uploads, no ads, works offline"
+      ],
+      "searchVolume": 61000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }
