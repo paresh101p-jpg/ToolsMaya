@@ -103,10 +103,10 @@ export function mount(container) {
     const s = num(spend.in.value);
     const c = num(clicks.in.value);
     const cr = num(convRate.in.value);
-    const aov = num(aov.in.value);
+    const aovVal = num(aov.in.value);
 
-    const ready = s > 0 && c > 0 && cr > 0 && aov > 0;
-    const pct = (s > 0 ? 25 : 0) + (c > 0 ? 25 : 0) + (cr > 0 ? 25 : 0) + (aov > 0 ? 25 : 0);
+    const ready = s > 0 && c > 0 && cr > 0 && aovVal > 0;
+    const pct = (s > 0 ? 25 : 0) + (c > 0 ? 25 : 0) + (cr > 0 ? 25 : 0) + (aovVal > 0 ? 25 : 0);
     setProgress(pct, ready ? 'Ready — all metrics calculated' : 'Enter all four values — ' + pct + '%');
 
     out.innerHTML = '';
@@ -121,12 +121,12 @@ export function mount(container) {
     }
 
     const conversions = c * (cr / 100);
-    const revenue = conversions * aov;
+    const revenue = conversions * aovVal;
     const roas = s > 0 ? revenue / s : 0;
     const costPerConv = s > 0 && conversions > 0 ? s / conversions : 0;
     const profit = revenue - s;
     const margin = revenue > 0 ? (profit / revenue) * 100 : 0;
-    const breakEvenRoas = aov > 0 && cr > 0 ? 100 / cr : 0;
+    const breakEvenRoas = aovVal > 0 && cr > 0 ? 100 / cr : 0;
     const profitable = roas >= breakEvenRoas;
 
     const metric = (label, value, note) => {

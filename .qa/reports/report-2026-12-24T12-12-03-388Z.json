@@ -1,0 +1,20 @@
+{
+  "runId": "2026-12-24T12-12-03-388Z",
+  "mode": "incremental",
+  "commitSha": "836e2093f",
+  "totalDiscovered": 627,
+  "eligibleTested": 627,
+  "unchangedSkipped": 0,
+  "pass": 626,
+  "fail": 1,
+  "blocked": 0,
+  "needsManualReview": 0,
+  "dryRun": false,
+  "noDeploy": false,
+  "failures": [
+    {
+      "slug": "google-ads-roi-calculator",
+      "error": "Cannot access 'aov' before initialization"
+    }
+  ]
+}
