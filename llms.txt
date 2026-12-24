@@ -599,6 +599,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Chess ELO Rating Calculator (Win, Loss & Draw)](https://toolsmaya.com/?tool=chess-elo-rating-calculator): Calculate chess ELO rating change after one or more games. Enter your rating, opponent ratings, results, and K-factor to get expected score and new rating.
 - [Would You Rather Generator (Fun Questions)](https://toolsmaya.com/?tool=would-you-rather-generator): Generate fun Would You Rather questions for parties, friends, and family. Pick a category, get random questions, and copy them instantly.
 - [Viral Post Hook Generator (Reels, Shorts & X)](https://toolsmaya.com/?tool=viral-post-hook-generator): Generate scroll-stopping hooks for Reels, Shorts, X, and LinkedIn from your topic. Copy-ready, template-based, and 100% client-side.
+- [Group Gift Contribution Split Calculator](https://toolsmaya.com/?tool=group-gift-contribution-split-calculator): Split a group gift fairly across people, track who already paid, and see who owes or gets back. Supports global currencies and instant report export.
 
 ## Guides
 
@@ -613,6 +614,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Fantasy Cricket Points Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/fantasy-cricket-points-calculator): Calculate fantasy cricket points from batting, bowling, and fielding performance for T20, ODI, and Test matches. Uses editable point values with instant.
 - [Fantasy Football Points Calculator Guide | Tools Maya](https://toolsmaya.com/blog/fantasy-football-points-calculator): Calculate fantasy football points from match performance for GK, DEF, MID, and FWD. Editable scoring for goals, assists, clean sheets, cards, and saves.
 - [Gold & Silver Price Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/gold-silver-price-calculator): Calculate gold and silver prices by weight, purity, making charges, tax, and discount. Supports global currencies and countries with an instant transparent.
+- [Group Gift Contribution Split Calculator Guide | Tools Maya](https://toolsmaya.com/blog/group-gift-contribution-split-calculator): Split a group gift fairly across people, track who already paid, and see who owes or gets back. Supports global currencies and instant report export.
 - [Lo Shu Grid Numerology Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/lo-shu-grid-numerology-calculator): Generate your Lo Shu Grid from date of birth to see Driver (Moolank), Conductor (Bhagyank), Kua number, missing and repeating numbers, and plane strengths.
 - [Markdown to PDF Converter: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/markdown-to-pdf-converter): Convert Markdown to a clean PDF or HTML file in your browser. Live preview, A4/Letter sizes, custom margins, and one-click export — 100% private, no upload.
 - [Printable Calendar Maker & PDF Generator Guide | Tools Maya](https://toolsmaya.com/blog/printable-calendar-maker): Create a printable monthly or yearly calendar with custom events, country locale, and colors. Download as PDF or PNG — 100% client-side, no signup.

@@ -7,6 +7,35 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "group-gift-contribution-split-calculator": {
+    tagline: "Split a group gift fairly and see who owes what, with global currency support.",
+    intro: "Group gifts are thoughtful until the money part gets awkward. One person pays, another says they'll send it later, and suddenly nobody is sure what the fair split is. I built this Group Gift Contribution Split Calculator to make that moment simple.\n\nEnter the gift cost, add wrapping or delivery charges, and list everyone in the group. You can record what each person already paid, and the tool shows the fair share plus who still owes money or should get money back. It runs in your browser, so your group details stay private.",
+    features: [
+      "Split a gift cost evenly across any number of people.",
+      "Add extra costs like wrapping, card, or delivery.",
+      "Track who already paid and see balances owed or refundable.",
+      "Global currency support for USD, EUR, GBP, INR, CAD, AUD, and more.",
+      "Copy a summary or download a TXT report with 0–100% progress.",
+      "100% client-side, free, no sign-up, and no ads."
+    ],
+    steps: [
+      "Enter the gift name, total cost, extra costs, and currency.",
+      "Add each person in the group.",
+      "If someone already paid, enter the amount they paid.",
+      "Click “Calculate Split” to see each person's fair share and balance.",
+      "Copy the summary or download the report to share with the group."
+    ],
+    faqs: [
+      {q:"Is this group gift split calculator free?",a:"Yes. It is free to use with no sign-up and no limits."},
+      {q:"Does it support different currencies?",a:"Yes. You can choose common currencies like USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, and SAR."},
+      {q:"Can I include wrapping or delivery costs?",a:"Yes. Add any extra costs in the extra costs field and they will be included in the total split."},
+      {q:"What if someone already paid?",a:"Enter the amount they already paid. The calculator shows whether they are settled, still owe money, or should get money back."},
+      {q:"Does this tool upload our group details?",a:"No. Everything runs in your browser. Your names and amounts stay on your device."},
+      {q:"Can I share the result?",a:"Yes. You can copy the summary or download a TXT report."},
+      {q:"Can I use this for non-gift group expenses?",a:"Yes. It works for any simple group split where everyone shares the total equally."}
+    ]
+  },
+
   "viral-post-hook-generator": {
     tagline: "Generate scroll-stopping hooks for Reels, Shorts, X, and LinkedIn from your topic.",
     intro: "A good post can die in the first line. I built this Viral Post Hook Generator to help you get past that blank-screen moment. Type your topic, pick a platform, and you get ready-to-use hook ideas you can tweak in your own voice.\n\nThis tool is template-based and runs fully in your browser. No AI API key, no sign-up, and no uploads. It is great for creators, small businesses, and anyone who wants a quick starting point for Reels, Shorts, X posts, or LinkedIn.",
