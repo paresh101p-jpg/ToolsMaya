@@ -13476,6 +13476,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 604,
+      "slug": "local-pdf-compressor-size-analyzer",
+      "name": "Local PDF Compressor & Size Analyzer (Zero Upload)",
+      "category": "Privacy & PDF",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z'/><path d='M14 2v6h6M9 15h6M12 12v6'/></svg>",
+      "description": "Analyze PDF size, pages, images, and metadata, then compress locally with lossless optimization or adjustable DPI/JPEG raster mode. Zero upload.",
+      "features": [
+        "Local PDF size analyzer: pages, embedded images, metadata, encryption",
+        "Lossless object-stream optimization preserving selectable text",
+        "Raster JPEG compression with 72-200 DPI and quality control",
+        "Optional metadata stripping for privacy",
+        "Before/after size, savings percentage, and live 0-100% progress",
+        "100% client-side with vendored pdf-lib and pdf.js, no upload"
+      ],
+      "searchVolume": 90000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }

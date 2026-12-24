@@ -15274,6 +15274,37 @@ export const TOOL_CONTENT = {
       { q: 'What if my income is above 400% FPL?', a: 'Standard premium tax credit ended in 2025 under current law, but you may still qualify if the benchmark premium exceeds 8.5% of income. Check current-year rules on Healthcare.gov.' },
       { q: 'Can married couples filing separately get a subsidy?', a: 'Generally no. The tool flags this common disqualifier.' }
     ]
+  },
+  'local-pdf-compressor-size-analyzer': {
+    tagline: 'See why your PDF is big and shrink it privately in your browser — no upload, no file-size paywall.',
+    intro: [
+      `Most online PDF compressors ask you to upload a private document to someone else's server, then gate the download behind a subscription. This Local PDF Compressor & Size Analyzer keeps everything on your device. It first shows what is inside your file: page count, embedded images, metadata entries, and encryption status.`,
+      `Then choose lossless optimization to rewrite object streams and strip metadata while keeping selectable text, or raster compression with adjustable DPI and JPEG quality for the smallest possible file from scans and image-heavy PDFs. You see exact before-and-after sizes and savings before downloading.`
+    ],
+    features: [
+      'Local PDF analysis: pages, embedded images, metadata, and encryption',
+      'Lossless optimization that keeps text selectable and searchable',
+      'Raster JPEG mode with 72, 96, 120, 150, and 200 DPI options',
+      'Four JPEG quality presets for balancing clarity and size',
+      'Optional metadata stripping and live 0% to 100% progress',
+      'Zero upload, no account, no watermark, no file-size paywall'
+    ],
+    steps: [
+      'Choose a PDF from your device using the file picker.',
+      'Review the local analysis: size, pages, embedded images, and metadata entries.',
+      'Pick Lossless optimize for text-based PDFs or Raster compress for scans and image-heavy files.',
+      'Set DPI, JPEG quality, and metadata stripping, then click Compress PDF.',
+      'Check the before/after size and savings, then click Download Compressed PDF.'
+    ],
+    faqs: [
+      { q: 'Is my PDF uploaded to a server?', a: 'No. The file is read and processed entirely in your browser using local vendored pdf-lib and pdf.js engines.' },
+      { q: 'Is it really free with no page or size limit?', a: 'Yes. There is no signup, watermark, or paywall. Very large raster jobs may be limited by your device memory, and raster mode caps at 40 pages per run.' },
+      { q: 'What is lossless optimization?', a: 'It rewrites the PDF using compressed object streams and optionally strips metadata without changing visible content or making text unselectable.' },
+      { q: 'When should I use raster compression?', a: 'Use it for scanned documents and image-heavy PDFs where re-encoding page images at a lower DPI/JPEG quality produces much smaller files.' },
+      { q: 'Does raster mode keep text selectable?', a: 'No. Raster mode flattens each page to a JPEG image. Use lossless mode if you need to copy or search text.' },
+      { q: 'Does it remove my personal metadata?', a: 'Yes, when Strip document metadata is set to Yes, title, author, producer, and creator fields are cleared.' },
+      { q: 'What if the compressed file is not smaller?', a: 'Some PDFs are already optimized. The tool reports this honestly and suggests trying raster mode for image-heavy files.' }
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [
