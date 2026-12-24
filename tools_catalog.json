@@ -13238,6 +13238,26 @@
       "createdAt": "2026-12-23",
       "rankDate": "2026-12-23",
       "needsFix": false
+    },
+    {
+      "id": 593,
+      "slug": "coupon-stack-savings-calculator",
+      "name": "Coupon Stack Savings Calculator (Percent + Flat + Shipping)",
+      "category": "Coupons & Price Tools",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8'/><path d='M2 7h20v5H2z'/><path d='M12 22V7'/></svg>",
+      "description": "Compare percent-off, flat-off, and shipping coupon combos to find the best final price and savings. Global currency support, 100% client-side.",
+      "features": [
+        "Percent + flat coupon stacking",
+        "Free-shipping threshold",
+        "Best final price comparison",
+        "Global currency support"
+      ],
+      "searchVolume": 20000,
+      "status": "live",
+      "updatedAt": "2026-12-23",
+      "createdAt": "2026-12-23",
+      "rankDate": "2026-12-23",
+      "needsFix": false
     }
   ]
 }

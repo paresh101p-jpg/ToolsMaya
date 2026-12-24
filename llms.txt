@@ -601,6 +601,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Viral Post Hook Generator (Reels, Shorts & X)](https://toolsmaya.com/?tool=viral-post-hook-generator): Generate scroll-stopping hooks for Reels, Shorts, X, and LinkedIn from your topic. Copy-ready, template-based, and 100% client-side.
 - [Group Gift Contribution Split Calculator](https://toolsmaya.com/?tool=group-gift-contribution-split-calculator): Split a group gift fairly across people, track who already paid, and see who owes or gets back. Supports global currencies and instant report export.
 - [BOGO & Multi-Buy Deal Value Calculator](https://toolsmaya.com/?tool=bogo-deal-value-calculator): Calculate the real value of BOGO and multi-buy deals. See effective price per item, savings percent, and total cost with global currency support.
+- [Coupon Stack Savings Calculator (Percent + Flat + Shipping)](https://toolsmaya.com/?tool=coupon-stack-savings-calculator): Compare percent-off, flat-off, and shipping coupon combos to find the best final price and savings. Global currency support, 100% client-side.
 
 ## Guides
 
@@ -611,6 +612,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [Bulk QR Code Generator — From CSV or List Guide | Tools Maya](https://toolsmaya.com/blog/bulk-qr-code-generator): Generate QR codes in bulk from a CSV or list. Preview, download individual PNGs, or export all as a ZIP — 100% client-side, no upload. Free, private.
 - [BYO API Key Language Translator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/byo-api-language-translator): Translate text using your own API key (Google Cloud Translation or LibreTranslate-compatible endpoint). Runs from your browser only — no ToolsMaya server.
 - [Chess ELO Rating Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/chess-elo-rating-calculator): Calculate chess ELO rating change after one or more games. Enter your rating, opponent ratings, results, and K-factor to get expected score and new rating.
+- [Coupon Stack Savings Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/coupon-stack-savings-calculator): Compare percent-off, flat-off, and shipping coupon combos to find the best final price and savings. Global currency support, 100% client-side.
 - [CSV Merger & Combiner — Merge Multiple CSV Files Guide](https://toolsmaya.com/blog/csv-merger-combiner): Merge multiple CSV files into one clean CSV in your browser. Match columns by header, remove duplicates, and download the combined file — 100% private.
 - [Easter Date Calculator & Holy Week Countdown Guide | Tools](https://toolsmaya.com/blog/easter-date-calculator): Find Easter Sunday and Holy Week dates for any year (1900–2100) with a live countdown, key observances, and a downloadable PNG summary — 100% client-side.
 - [Fantasy Cricket Points Calculator: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/fantasy-cricket-points-calculator): Calculate fantasy cricket points from batting, bowling, and fielding performance for T20, ODI, and Test matches. Uses editable point values with instant.

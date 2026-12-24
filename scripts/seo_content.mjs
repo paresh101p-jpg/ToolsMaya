@@ -7,6 +7,22 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "coupon-stack-savings-calculator": {
+    tagline: "Compare coupon combos and find the best final price after percent, flat, and shipping savings.",
+    intro: "Coupons look simple until you have two of them. Should you apply 15% off first or the flat $10 off? Does free shipping beat a bigger discount? I built this Coupon Stack Savings Calculator so you can test the common combinations before checkout.\n\nEnter your cart total, percent coupon, flat coupon, shipping cost, and free-shipping threshold. The tool compares the options and shows the best final price and savings. It runs in your browser and supports common global currencies.",
+    features: ["Compare percent-off and flat-off coupon combinations.","Include shipping cost and free-shipping threshold.","See the best final price and total savings instantly.","Global currency support for common currencies.","Copy summary or download TXT report with 0–100% progress.","100% client-side, free, no sign-up, and no ads."],
+    steps: ["Enter your cart total and currency.","Add your percent coupon, flat coupon, and shipping details.","Click “Calculate Savings”.","Review which coupon order gives the best final price.","Copy or download the summary."],
+    faqs: [
+      {q:"Is this coupon calculator free?",a:"Yes. It is free with no sign-up."},
+      {q:"Can it compare coupon order?",a:"Yes. It compares common combinations like percent-then-flat and flat-then-percent."},
+      {q:"Does it include shipping?",a:"Yes. You can add shipping cost and a free-shipping threshold."},
+      {q:"Does it support different currencies?",a:"Yes. You can choose common global currencies."},
+      {q:"Is my cart data uploaded?",a:"No. Everything runs in your browser."},
+      {q:"Can I save the result?",a:"Yes. You can copy the summary or download a TXT report."},
+      {q:"Will every store allow coupon stacking?",a:"No. Store rules vary. This tool helps you compare the math; always check the store's coupon policy at checkout."}
+    ]
+  },
+
   "bogo-deal-value-calculator": {
     tagline: "See the real value of BOGO and multi-buy deals with effective per-item price and savings.",
     intro: "A “Buy 1 Get 1 Free” sign feels obvious, but real shopping deals get messy fast. What if it is Buy 2 Get 1, or there is an extra 10% off the paid items? I built this BOGO & Multi-Buy Deal Value Calculator so you can check the real per-item price before you buy.\n\nEnter the regular price, the deal (buy quantity and free quantity), any extra discount, and how many items you need. The tool shows what you pay, what you save, and the effective price per item. It runs in your browser and supports common global currencies.",
