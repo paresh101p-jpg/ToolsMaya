@@ -117,7 +117,7 @@ const headBlock = ({ title, desc, url, image, type = 'website', date }) => {
   <meta name="author" content="Tools Maya" />`
     : '';
   return `<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-  <script src="/assets/analytics.js" defer></script>
+  <script src="/assets/analytics.js?v=20261224" defer></script>
   <meta property="og:type" content="${type}" />
   <meta property="og:site_name" content="Tools Maya" />
   <meta property="og:locale" content="en_US" />
@@ -709,7 +709,7 @@ ${tools.map((t) => `        <li><a href="/?tool=${t.slug}">${esc(t.name)}</a> â€
   <meta property="og:image" content="${SITE_URL}https://files.catbox.moe/sgz04i.webp" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css?v=20261206e" />
-  <script src="/assets/analytics.js" defer></script>
+  <script src="/assets/analytics.js?v=20261224" defer></script>
 </head>
 <body>
   <header class="topbar">
