@@ -15650,6 +15650,38 @@ export const TOOL_CONTENT = {
       ['Does it work offline?', 'Yes. Once the page has loaded, all calculations happen in your browser with no internet needed.'],
       ['Is this financial advice?', 'No. It is a planning aid. Verify with your finance team or advisor before making decisions.']
     ]
+  },
+  'youtube-title-generator': {
+    tagline: 'Enter your video topic — get several catchy, click-worthy YouTube title ideas optimized for CTR and search.',
+    intro: [
+      'A great YouTube video starts with a great title. The YouTube Title Generator helps creators brainstorm title ideas that attract clicks and perform well in search. Enter your topic or keyword, pick a tone, and the tool drafts several ready-to-use titles in seconds.',
+      'Everything runs in your browser. No account, no uploads, no ads. Each title shows its character count so you can keep it under YouTube’s ideal ~60 characters. Copy any title with one click and paste it straight into YouTube Studio.'
+    ],
+    features: [
+      ['Topic-based ideas', 'Enter your video topic or keyword and get multiple title suggestions tailored to your content.'],
+      ['Tone picker', 'Choose clickbait, listicle, how-to, question, or comparison to match your video style.'],
+      ['CTR and search optimized', 'Titles are written to maximize click-through rate and YouTube search visibility.'],
+      ['Character count', 'See the length of each title — shorter titles (around 60 characters) tend to perform better.'],
+      ['One-click copy', 'Copy any title to your clipboard and paste it into YouTube Studio instantly.'],
+      ['Private and offline', 'All processing happens in your browser. No sign-up, no uploads, and the page works offline once loaded.']
+    ],
+    steps: [
+      'Enter your video topic or main keyword in the input box.',
+      'Choose a tone: clickbait, listicle, how-to, question, or comparison.',
+      'Review the generated title ideas and their character counts.',
+      'Pick the title that best fits your video and audience.',
+      'Click Copy next to your chosen title.',
+      'Paste the title into YouTube Studio when uploading or editing your video.'
+    ],
+    faqs: [
+      ['Is the YouTube Title Generator free?', 'Yes. Completely free, no account, no watermark, and no daily limit.'],
+      ['Does this tool upload my video topic?', 'No. Everything is processed in your browser. Your topic is not sent to a Tools Maya server.'],
+      ['Can I use it on my phone?', 'Yes. The layout is mobile-friendly and works in modern browsers on phones, tablets, and desktops.'],
+      ['What makes a good YouTube title?', 'Clear, benefit-driven, and under ~60 characters. It should spark curiosity without being misleading.'],
+      ['Can I pick a tone?', 'Yes. Choose clickbait, listicle, how-to, question, or comparison to match your video style.'],
+      ['Does it work offline?', 'Yes. Once the page has loaded, all processing happens in your browser with no internet needed.'],
+      ['Will these titles guarantee views?', 'No. Titles help with CTR, but views also depend on your thumbnail, content quality, and audience retention.']
+    ]
   }
 };
 /* Core pages that get the same head/OG treatment but are not tools. */export const CORE_PAGES = [

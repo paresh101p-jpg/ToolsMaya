@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 14,
-  "lastCategory": "Marketing & SEO",
-  "totalRuns": 355,
-  "nextIndex": 15,
+  "lastIndex": 15,
+  "lastCategory": "Social Media & Creators",
+  "totalRuns": 356,
+  "nextIndex": 16,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
@@ -106,13 +106,10 @@
     },
     "Social Media & Creators": {
       "index": 15,
-      "toolsAdded": 1,
-      "lastPicked": "2026-12-20",
+      "toolsAdded": 2,
+      "lastPicked": "2026-12-24",
       "lastResult": "built",
-      "lastSlug": "social-engagement-rate-calculator",
-      "lastIndex": 15,
-      "lastCategory": "Social Media & Creators",
-      "totalRuns": 99
+      "lastSlug": "youtube-title-generator"
     },
     "YouTube Tools": {
       "index": 16,

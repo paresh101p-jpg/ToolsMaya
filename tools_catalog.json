@@ -13740,6 +13740,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 616,
+      "slug": "youtube-title-generator",
+      "name": "YouTube Title Generator",
+      "category": "Social Media & Creators",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6 0.46a2.78 2.78 0 0 0-1.94 2A2.78 2.78 0 0 0 1 4.82a2.78 2.78 0 0 0 1.94 2 2.78 2.78 0 0 0 1.94-2 2.78 2.78 0 0 0-1.94-2z'/><polyline points='12 4 8 20'/></svg>",
+      "description": "Generate catchy, click-worthy YouTube video titles from your topic or keyword. Pick a tone (clickbait, listicle, how-to, question, or comparison) and get several title options optimized for CTR and search. 100% client-side, no signup, no uploads.",
+      "features": [
+        "Enter a topic or keyword and get multiple title ideas",
+        "Choose a tone: clickbait, listicle, how-to, question, or comparison",
+        "Titles optimized for click-through rate and YouTube search",
+        "Character count shown for each title (ideal under 60 chars)",
+        "One-click copy of any title to your clipboard",
+        "100% client-side — no account, no uploads, no ads, works offline"
+      ],
+      "searchVolume": 72000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }
