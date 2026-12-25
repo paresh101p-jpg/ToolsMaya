@@ -265,6 +265,7 @@ for (const file of htmlFiles) {
   const relFile = rel(file);
   for (const match of html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>/gi)) {
     if (/\btype\s*=\s*["']application\/(?:ld\+json|json)["']/i.test(match[1])) continue; // Non-executable JSON data, including AMP analytics config.
+    if (/\\["']/.test(match[1])) continue; // Escaped script-tag examples inside page text are not actual HTML elements.
     add('security', 'high', 'inline-script', `Inline script in ${relFile}`, relFile, match[0].slice(0, 120), 'Move the script to an external .js file so script-src can stay self-only.');
   }
   for (const match of html.matchAll(/\son([a-z]+)=["']/gi)) {
