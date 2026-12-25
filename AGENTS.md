@@ -1,3 +1,13 @@
+# ToolsMaya universal Catbox image rule
+
+## Universal image publishing rule (all generated website images)
+- Applies to every generated screenshot, OG cover, blog illustration, story poster and other site image, not only tool screenshots.
+- Generate and optimize images locally first. Run `node scripts/publish-all-images.mjs` after image generation and before final SEO build/deployment; commit the updated `assets/image-cdn-manifest.json` and `assets/og_cdn_map.json`.
+- Upload each changed image to Catbox FIRST; verify the returned URL. When upload fails after retries, use its existing `/assets/...` or `/Logo/...` path served by Firebase Hosting as fallback. Do not use unverified Catbox URLs.
+- Ensure generated HTML/OG metadata references the chosen URL and rerun the image publisher after any HTML regeneration. Verify rendered site images after deploy.
+- Catbox-first is not the same as guaranteed zero Firebase storage: retained local fallback assets still consume hosting/repository space. Firebase Hosting is distinct from Firebase Cloud Storage.
+- Never assert the pipeline is fully automated until its real deploy workflow invokes this command and a successful end-to-end run is recorded.
+
 # ToolsMaya — mandatory selection and execution rules
 
 ## Mandatory interaction contract: one selection, zero repeated permission prompts
