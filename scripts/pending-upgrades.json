@@ -353,10 +353,24 @@
         "Activity / Mission Grinding ROI Calculator: Compare efficiency of different in-game activities (heists, deathmatches, deliveries) to calculate required runs to reach target level"
       ],
       "discoveredAt": "2026-12-25T10:24:10.379Z"
+    },
+    {
+      "slug": "gta-6-stat-build-planner",
+      "name": "GTA 6 Character Stat Planner",
+      "category": "Gaming & Fun",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Mission Synergy Matcher: Suggests specific storyline missions or heists best suited for the current stat distribution",
+        "Stat Progression Milestones: Visualizes how long it takes to max out each stat through in-game activities",
+        "Comparison Mode: Side-by-side comparison of two different character stat builds",
+        "Export to Image: Generates a downloadable stat card graphic optimized for social media sharing"
+      ],
+      "discoveredAt": "2026-12-25T17:42:12.791Z"
     }
   ],
   "checkedToday": {
     "gta-6-money-grind-calculator": "2026-12-25",
-    "gta-6-rp-level-calculator": "2026-12-25"
+    "gta-6-rp-level-calculator": "2026-12-25",
+    "gta-6-stat-build-planner": "2026-12-25"
   }
 }
