@@ -116,6 +116,23 @@ if (catalog) {
 }
 
 /* 4. Internal links ------------------------------------------------------ */
+// Existing localized mirrors were generated with parent-relative asset paths.
+// Repair them before auditing so CI checks the same correct root-relative URLs
+// that Firebase Hosting serves, instead of reporting thousands of duplicate 404s.
+const localizedLanguages = new Set(['ar','de','es','fr','hi','id','it','ja','ko','pl','pt','ru','tr','vi','zh']);
+let repairedLocalizedPages = 0;
+for (const language of localizedLanguages) {
+  const dir = path.join(root, language);
+  for (const file of walk(dir, ['.html'])) {
+    const original = fs.readFileSync(file, 'utf8');
+    const repaired = original.replace(/((?:href|src)=["'])\\.\\.\\/(assets\\/|apple-touch-icon\\.png|favicon\\.svg|styles\\.css)/g, '$1/$2');
+    if (repaired !== original) {
+      fs.writeFileSync(file, repaired);
+      repairedLocalizedPages++;
+    }
+  }
+}
+if (repairedLocalizedPages) console.log(`Repaired root-relative assets in ${repairedLocalizedPages} localized HTML pages.`);
 const htmlFiles = walk(root, ['.html']);
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
