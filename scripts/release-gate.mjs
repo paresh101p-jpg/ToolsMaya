@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 import { readEditorial, renderEditorialBody } from './editorial-content.mjs';
 import {checkStoryPage, validateStory} from './story-content.mjs';
+import {checkQuality,checkPublicScope,checkLandingPage} from './release-quality.mjs';
 
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:64*1024*1024});
 const read=p=>fs.readFileSync(p,'utf8');
@@ -16,6 +17,7 @@ const slugOK=s=>/^[a-z0-9-]+$/.test(s);
 const mapCatalog=tools=>{const m=new Map();for(const t of tools){if(!slugOK(t.slug)||m.has(t.slug))throw Error('Invalid/duplicate catalog slug: '+t.slug);m.set(t.slug,t);}return m;};
 const same=(a,b)=>{try{assert.deepEqual(a,b);return true;}catch{return false;}};
 export function affectedTools(before,after,changed,managed=[]){
+  checkPublicScope(before,after,changed);
   const old=mapCatalog(before), now=mapCatalog(after), targets=new Set();
   for(const [s,t] of now)if(live(t)&&!same(t,old.get(s)))targets.add(s);
   for(const [s,t] of old)if(live(t)&&!live(now.get(s)))throw Error('Live tool removed or disabled: '+s+' (requires explicit migration review)');
@@ -45,6 +47,13 @@ function scope(base,allManaged){
   if(!base)throw Error('Specify --base <trusted previous commit> or --managed');
   const before=catalog(git('show',base+':tools_catalog.json'));
   const changed=[...new Set([...git('diff','--name-only','-z',base,'--').split('\0'),...git('ls-files','--others','--exclude-standard','-z').split('\0')].filter(Boolean))];
+  // Package scripts-only changes do not change the installed dependency graph.
+  // A lockfile or any other manifest change remains full-runtime scope.
+  if(changed.includes('package.json')){
+    const oldPkg=JSON.parse(git('show',base+':package.json')),newPkg=JSON.parse(read('package.json'));
+    delete oldPkg.scripts;delete newPkg.scripts;
+    if(same(oldPkg,newPkg))changed.splice(changed.indexOf('package.json'),1);
+  }
   // index.html is regenerated for normal SEO changes; a script-list change is shared runtime.
   if(changed.includes('index.html')){
     const scripts=s=>[...s.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)].map(m=>m[1].split('?')[0]);
@@ -95,6 +104,8 @@ export function checkEditorialPage(slug,article,urls){
   const schema=[...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
   const entry=schema.find(s=>s['@type']==='Article');
   assert.ok(entry&&entry.headline===article.headline,'Article schema/headline mismatch: '+slug);
+  assert.equal(String(entry.datePublished||'').slice(0,10),article.published,'Published date mismatch: '+slug);
+  assert.equal(String(entry.dateModified||'').slice(0,10),article.updated,'Modified date mismatch: '+slug);
   if(article.faqs.length){const faq=schema.find(s=>s['@type']==='FAQPage');assert.deepEqual(faq?.mainEntity?.map(q=>[q.name,q.acceptedAnswer?.text]),article.faqs,'FAQ schema mismatch');}
   assert.ok(html.includes('/?tool='+slug),'Tool link missing: '+slug);
   assert.ok(urls.includes(canonical)&&urls.includes('https://toolsmaya.com/tools/'+slug),'Sitemap missing tool/blog: '+slug);
@@ -152,6 +163,11 @@ async function runContentBrowser(browser,slug,a,baseURL){
         const actual=await page.evaluate(async url=>{const i=new Image();i.src=url;await i.decode();return {width:i.naturalWidth,height:i.naturalHeight};},img.src);
         assert.deepEqual(actual,{width:img.width,height:img.height},'Story image not decodable '+img.src);
       }
+      const tr=await page.goto(baseURL+'/tools/'+slug,{waitUntil:'domcontentloaded'});
+      assert.ok(tr?.ok(),'Tool landing route failed');
+      assert.ok(await page.locator('h1').first().isVisible(),'Tool landing heading not visible');
+      assert.ok(await page.locator('a[href="/?tool='+slug+'"]').first().isVisible(),'Tool landing open link not visible');
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,'Tool landing overflows viewport');
       const sr=await page.goto(baseURL+'/stories/'+slug,{waitUntil:'domcontentloaded'});
       assert.ok(sr?.ok(),'Story route failed');
       await page.locator('amp-story').waitFor({state:'attached'});
@@ -174,6 +190,28 @@ async function main(){
   for(const slug of slugs){
     execFileSync(process.execPath,['--check','tools/'+slug+'.js'],{stdio:'inherit'});
     const article=readEditorial(slug,{required:true});
+    const chosen=checkQuality(slug,article);
+    if(i>=0&&args[i+1]){
+      const base=args[i+1],prior=catalog(git('show',base+':tools_catalog.json'));
+      const wasLive=prior.some(t=>t.slug===slug&&live(t));
+      // A previously approved record is reusable only when the editorial itself is unchanged.
+      let previousEditor=null,previousBlog=null;
+      try{previousEditor=JSON.parse(git('show',base+':scripts/editorial/'+slug+'.json'));}catch{}
+      try{previousBlog=git('show',base+':blog/'+slug+'.html');}catch{}
+      if(!previousEditor||!same(previousEditor,article)){
+        assert.equal(chosen.mode==='new',!wasLive,'Approved mode disagrees with existing tool status '+slug);
+        if(previousEditor){
+          assert.equal(article.published,previousEditor.published,'Original publication date changed '+slug);
+          const oldContent={sections:previousEditor.sections,faqs:previousEditor.faqs,example:previousEditor.example,landing:previousEditor.landing,story:previousEditor.story,sourceSha256:previousEditor.sourceSha256};
+          const newContent={sections:article.sections,faqs:article.faqs,example:article.example,landing:article.landing,story:article.story,sourceSha256:article.sourceSha256};
+          if(article.updated!==previousEditor.updated)assert.ok(!same(oldContent,newContent),'Fake date refresh: no meaningful content/source change '+slug);
+        }else if(previousBlog&&wasLive){
+          const oldDate=previousBlog.match(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/)?.[1];
+          if(oldDate)assert.equal(article.published,oldDate,'Retain original legacy publication date '+slug);
+        }
+      }
+    }
+    checkLandingPage(slug,article);
     checkEditorialPage(slug,article,urls);
     storyFiles.push(checkStoryPage(slug,article,urls));
     const spec='scripts/release-tests/'+slug+'.mjs';

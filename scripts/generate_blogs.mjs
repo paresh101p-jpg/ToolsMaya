@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { buildContent, kitFor, cleanEnd } from './tool_content.mjs';
 import { readEditorial, renderEditorialBody } from './editorial-content.mjs';
+import {checkQuality} from './release-quality.mjs';
 
 /*
  * Builds the long-form guide for every live tool: /blog/<slug>
@@ -12,7 +13,7 @@ import { readEditorial, renderEditorialBody } from './editorial-content.mjs';
  * hand-written entries in seo_content.mjs, so pages stay specific to the tool.
  *
  * Rebuild one guide:  node scripts/generate_blogs.mjs --slug=<slug> --force
- * Rebuild all:        node scripts/generate_blogs.mjs --force
+ * Bulk generation is disabled; publish only an approved authored guide.
  */
 const catalog = JSON.parse(fs.readFileSync('tools_catalog.json', 'utf8'));
 const blogDir = path.resolve('blog');
@@ -23,6 +24,7 @@ const today = new Date().toISOString().split('T')[0];
 
 const slugFlag = process.argv.find((arg) => arg.startsWith('--slug='));
 const targetSlug = slugFlag ? slugFlag.slice('--slug='.length) : null;
+if(!targetSlug){console.error('BLOCKED: use /toolsmaya and generate a single approved --slug=<slug> guide. Bulk generation is disabled.');process.exit(1);}
 const force = process.argv.includes('--force');
 const targetTools = targetSlug ? liveTools.filter((t) => t.slug === targetSlug) : liveTools;
 if (targetSlug && targetTools.length === 0) {
@@ -116,7 +118,8 @@ for (const tool of targetTools) {
 
   const c = buildContent(tool);
   const kit = kitFor(tool);
-  const editorial = readEditorial(tool.slug);
+  const editorial = readEditorial(tool.slug,{required:true});
+  checkQuality(tool.slug,editorial);
   const title = editorial?.title || makeTitle(tool.name);
   const description = editorial?.description || makeDescription(tool);
   const headline = editorial?.headline || `${tool.name}: Complete Guide, Benefits & Best Practices`;

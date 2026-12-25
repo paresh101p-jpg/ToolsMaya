@@ -36,12 +36,13 @@ jobs:
           EXTRA=()
           if [ "${GITHUB_EVENT_NAME}" = workflow_dispatch ]; then EXTRA=(--managed); fi
           SCOPE="$(node scripts/release-gate.mjs --base "$BASE" "${EXTRA[@]}" --list)"
-          if [ "$SCOPE" != '[]' ] || git diff --name-only "$BASE" HEAD | grep -E '^scripts/(release-gate[^/]*\.mjs|editorial-content\.mjs|story-content\.mjs|generate_blogs\.mjs|generate_stories\.mjs|generate_tool_pages\.mjs|site-quality\.mjs|build_seo\.mjs)$|^(index\.html|about\.html|blog/index\.html|stories/index\.html)$'; then
+          if [ "$SCOPE" != '[]' ] || git diff --name-only "$BASE" HEAD | grep -E '^scripts/(release-gate[^/]*\.mjs|release-quality\.mjs|release-fixture-research\.mjs|opportunity-[^/]*\.mjs|editorial-content\.mjs|story-content\.mjs|generate_blogs\.mjs|generate_stories\.mjs|generate_tool_pages\.mjs|site-quality\.mjs|build_seo\.mjs)$|^(index\.html|about\.html|blog/index\.html|stories/index\.html)$'; then
             npm ci
             npm install --no-save --package-lock=false playwright@1.62.1 amphtml-validator@1.0.38
             npx playwright install --with-deps chromium
             node scripts/release-gate-browser-selftest.mjs
             node scripts/site-quality.mjs
+            node scripts/legacy-quality-audit.mjs
             node scripts/release-gate.mjs --base "$BASE" "${EXTRA[@]}"
             if [ "$SCOPE" != '[]' ]; then node scripts/verify_seo.mjs; fi
           else

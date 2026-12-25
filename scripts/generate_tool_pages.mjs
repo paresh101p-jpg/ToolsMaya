@@ -12,6 +12,8 @@
 import fs from 'fs';
 import path from 'path';
 import { buildContent, landingTitle, metaFor } from './tool_content.mjs';
+import {readEditorial} from './editorial-content.mjs';
+import {validateLanding,renderLandingDetails} from './release-quality.mjs';
 
 const SITE = 'https://toolsmaya.com';
 const GA_ID = 'G-LGFWSSTLJ3';
@@ -95,9 +97,11 @@ function relatedGuideCards(items) {
 }
 
 function pageHtml(tool) {
-  const c = buildContent(tool);
-  const title = landingTitle(tool);
-  const desc = metaFor(tool);
+  const a=readEditorial(tool.slug,{required:true});
+  const l=validateLanding(a);
+  const c=buildContent(tool);c.faqs=a.faqs;
+  const title=l.title;
+  const desc=l.description;
   const url = `${SITE}/tools/${tool.slug}`;
   const image = tool.imageUrl || `${SITE}/assets/og/tool-${tool.slug}.webp`;
   const [c1, c2] = CAT_COLORS[tool.category] || ['#6366f1', '#ec4899'];
@@ -145,15 +149,6 @@ function pageHtml(tool) {
         { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE}/tools/` },
         { '@type': 'ListItem', position: 3, name: tool.name, item: url }
       ]
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: c.faqs.slice(0, 4).map(([q, a]) => ({
-        '@type': 'Question',
-        name: q,
-        acceptedAnswer: { '@type': 'Answer', text: a }
-      }))
     }
   ]
     .map(jsonld)
@@ -240,11 +235,11 @@ function pageHtml(tool) {
 
     <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
       <span class="cat-tab active" style="--cat-color:${c1};--cat-color-2:${c2};display:inline-block;">${esc(tool.category)}</span>
-      <span style="color:var(--muted);font-size:0.85rem;">Free · No sign-up · Runs in your browser</span>
+      <span style="color:var(--muted);font-size:0.85rem;">Browser utility</span>
     </div>
 
     <h1 style="margin:6px 0 8px;font-size:1.9rem;line-height:1.2;">${esc(tool.name)}</h1>
-    <p style="color:var(--muted);font-size:1rem;margin:0 0 16px;">${esc(c.tagline)}</p>
+    <p style="color:var(--muted);font-size:1rem;margin:0 0 16px;">${esc(l.tagline)}</p>
 
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
       <a href="/?tool=${tool.slug}" class="btn-primary" style="text-decoration:none;">Open ${esc(tool.name)} &rarr;</a>
@@ -255,59 +250,7 @@ function pageHtml(tool) {
       <img src="${image}" alt="${esc(tool.name)} — Tools Maya" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border-outer);" />
     </figure>
 
-    <section>
-      <h2 style="font-size:1.2rem;margin-bottom:8px;">What ${esc(tool.name)} does</h2>
-      ${c.intro.map((p) => `<p style="margin:0 0 10px;">${esc(p)}</p>`).join('\n      ')}
-    </section>
-
-    <section style="margin-top:24px;">
-      <h2 style="font-size:1.2rem;margin-bottom:10px;">Key features</h2>
-      <div style="display:grid;gap:10px;">
-        ${featureCards}
-      </div>
-    </section>
-
-    <section style="margin-top:24px;">
-      <h2 style="font-size:1.2rem;margin-bottom:8px;">How to use it</h2>
-      <ol style="margin:0 0 0 20px;display:grid;gap:8px;">
-          ${stepItems}
-      </ol>
-    </section>
-
-    <section style="margin-top:24px;">
-      <h2 style="font-size:1.2rem;margin-bottom:8px;">Example</h2>
-      <p style="margin:0 0 10px;">${esc(c.exampleIntro)}</p>
-      <div style="overflow-x:auto;border:1px solid var(--border-outer);border-radius:10px;">
-        <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
-          <thead>
-            <tr>${c.sample.headers.map((h) => `<th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">${esc(h)}</th>`).join('')}</tr>
-          </thead>
-          <tbody>
-            ${c.sample.rows
-              .map(
-                (r) => `<tr>${r.map((cell) => `<td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">${esc(cell)}</td>`).join('')}</tr>`
-              )
-              .join('\n            ')}
-          </tbody>
-        </table>
-      </div>
-      <p style="color:var(--muted);font-size:0.85rem;margin-top:8px;">${esc(c.exampleNote)}</p>
-    </section>
-
-    <section style="margin-top:24px;">
-      <h2 style="font-size:1.2rem;margin-bottom:8px;">Real-life example</h2>
-      <p style="margin:0 0 10px;"><strong>${esc(c.caseStudy.title)}</strong></p>
-      <p style="margin:0 0 10px;">${esc(c.caseStudy.scenario)}</p>
-      <p style="margin:0 0 10px;"><strong>Result:</strong> ${esc(c.caseStudy.result)}</p>
-    </section>
-
-    <section style="margin-top:24px;">
-      <h2 style="font-size:1.2rem;margin-bottom:8px;">Frequently asked questions</h2>
-      <div style="display:grid;gap:12px;">
-          ${faqHtml}
-      </div>
-      <p style="margin-top:12px;"><a href="/blog/${tool.slug}">Read the complete ${esc(tool.name)} guide, with worked examples and tips &rarr;</a></p>
-    </section>
+    ${renderLandingDetails(a)}
 
     <section style="margin-top:30px;">
       <h2 style="font-size:1.2rem;margin-bottom:12px;">Related tools</h2>
@@ -326,7 +269,7 @@ ${relatedGuideCards(related)}
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>&copy; 2026 Tools Maya. 100% local-first browser utilities.</span>
+      <span>&copy; 2026 Tools Maya.</span>
       <nav class="footer-links">
         <a href="/tools/">All tools</a>
         <a href="/blog/">Guides</a>
@@ -405,7 +348,7 @@ ${tools
   </header>
   <main class="container" style="padding:28px 16px 40px;max-width:960px;">
     <h1 style="font-size:1.9rem;margin:0 0 8px;">Every Tools Maya tool, in one place</h1>
-    <p style="color:var(--muted);max-width:70ch;">Free browser utilities for PDFs, images, US finance and tax, unit conversion, developer work and GTA 6 planning. Every tool runs on your own device, with no uploads and no account.</p>
+    <p style="color:var(--muted);max-width:70ch;">Free browser utilities for PDFs, images, US finance and tax, unit conversion, developer work and GTA 6 planning. Check each tool’s privacy and service requirements before entering sensitive data.</p>
 ${sections}
   </main>
   <footer class="site-footer">
@@ -423,7 +366,7 @@ fs.mkdirSync('tools', { recursive: true });
 let count = 0;
 const targetSlug=process.argv.find(a=>a.startsWith('--slug='))?.slice(7);
 if(targetSlug&&!liveTools.some(t=>t.slug===targetSlug))throw Error('Unknown tool '+targetSlug);
-for (const tool of targetSlug?liveTools.filter(t=>t.slug===targetSlug):liveTools) {
+for (const tool of targetSlug?liveTools.filter(t=>t.slug===targetSlug):[]) {
   fs.writeFileSync(path.join('tools', `${tool.slug}.html`), pageHtml(tool), 'utf8');
   count += 1;
 }

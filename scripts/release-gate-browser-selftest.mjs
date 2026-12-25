@@ -6,8 +6,10 @@ import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { renderEditorialBody } from './editorial-content.mjs';
+import {renderLandingDetails} from './release-quality.mjs';
 import {buildEditorialStory} from './story-content.mjs';
 import {chromium} from 'playwright';
+import {fixtureSelection,fixtureReview,fixtureLanding} from './release-fixture-research.mjs';
 const root=fs.mkdtempSync(path.join(os.tmpdir(),'toolsmaya-release-fixture-'));
 const gate=fileURLToPath(new URL('./release-gate.mjs',import.meta.url));
 const put=(p,s)=>{const full=path.join(root,p);fs.mkdirSync(path.dirname(full),{recursive:true});fs.writeFileSync(full,s);};
@@ -21,7 +23,8 @@ try{
   const source="const n=document.querySelector('#n'),o=document.querySelector('#result');document.querySelector('#calc').onclick=()=>{o.textContent=n.value===''?'Invalid':String(Number(n.value)*2)};document.querySelector('#reset').onclick=()=>{n.value='';o.textContent=''};";
   put('tools/double.js',source);
   put('tools_catalog.json',JSON.stringify({tools:[{slug:'double',status:'live',name:'Double'}]}));
-  const a={title:'How to double a number',description:'A useful guide to doubling numbers.',headline:'Double a number',published:'2026-01-01',updated:'2026-01-01',sourceSha256:crypto.createHash('sha256').update(source).digest('hex'),sections:['Input','Output','Limits'].map(heading=>({heading,paragraphs:['Fixture text.']})),faqs:[],sources:[{label:'Reference',url:'https://example.com'}],example:{input:'3',expected:'6'},research:{keyword:'double',market:'US',ideaSource:'https://example.com',checkedAt:'2026-01-01',volume:null}};
+  const a={title:'How to double a number',description:'A useful guide to doubling numbers.',headline:'Double a number',published:'2026-01-01',updated:'2026-01-01',sourceSha256:crypto.createHash('sha256').update(source).digest('hex'),sections:['Input','Output','Limits'].map(heading=>({heading,paragraphs:['Fixture text for '+heading+'.']})),faqs:[],sources:[{label:'Reference',url:'https://example.com'}],example:{input:'3',expected:'6'},research:{keyword:'double',market:'US',ideaSource:'https://example.com',checkedAt:'2026-01-01',volume:null}};
+  a.research.selection=fixtureSelection();a.qualityReview=fixtureReview;a.landing=fixtureLanding;
   const assets=path.join(root,'assets/story/double');fs.mkdirSync(assets,{recursive:true});
   const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{})});
   try{
@@ -42,7 +45,8 @@ try{
   put('scripts/editorial/double.json',JSON.stringify(a));
   const cwd=process.cwd();try{process.chdir(root);put('stories/double.html',buildEditorialStory('double',a));}finally{process.chdir(cwd);}
   put('stories/index.html','<a href="/stories/double">Story</a>');
-  put('blog/double.html','<!doctype html><html><head><title>'+a.title+'</title><meta name="description" content="'+a.description+'"><link rel="canonical" href="https://toolsmaya.com/blog/double"><meta property="og:url" content="https://toolsmaya.com/blog/double"><script type="application/ld+json">'+JSON.stringify({'@type':'Article',headline:a.headline})+'</script></head><body><h1>'+a.headline+'</h1><figure data-seo-hero></figure><a href="/?tool=double">Tool</a><a href="/stories/double">Story</a>'+renderEditorialBody(a)+'</body></html>');
+  put('tools/double.html','<!doctype html><html><head><title>'+a.landing.title+'</title><meta name="description" content="'+a.landing.description+'"><link rel="canonical" href="https://toolsmaya.com/tools/double"></head><body><h1>Double</h1><a href="/?tool=double">Tool</a><a href="/blog/double">Guide</a>'+renderLandingDetails(a)+'</body></html>');
+  put('blog/double.html','<!doctype html><html><head><title>'+a.title+'</title><meta name="description" content="'+a.description+'"><link rel="canonical" href="https://toolsmaya.com/blog/double"><meta property="og:url" content="https://toolsmaya.com/blog/double"><script type="application/ld+json">'+JSON.stringify({'@type':'Article',headline:a.headline,datePublished:a.published,dateModified:a.updated})+'</script></head><body><h1>'+a.headline+'</h1><figure data-seo-hero></figure><a href="/?tool=double">Tool</a><a href="/stories/double">Story</a>'+renderEditorialBody(a)+'</body></html>');
   put('sitemap.xml','<urlset><url><loc>https://toolsmaya.com/blog/double</loc></url><url><loc>https://toolsmaya.com/tools/double</loc></url><url><loc>https://toolsmaya.com/stories/double</loc></url></urlset>');
   const spec=`export const cases=[
     {kind:'normal',name:'normal',async run({page,check}){await page.locator('#n').fill('3');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'6');}},
