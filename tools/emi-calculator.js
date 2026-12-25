@@ -12,7 +12,11 @@ const selectStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var
 // Currency & number formatting: Indian (lakhs/crores) or International.
 const CURRENCIES = {
   inr: { symbol: '\u20b9', locale: 'en-IN', fractionalDigits: 0, grouping: 'indian' },
-  usd: { symbol: '$', locale: 'en-US', fractionalDigits: 2, grouping: 'international' }
+  usd: { symbol: '$', locale: 'en-US', fractionalDigits: 2, grouping: 'international' },
+  eur: { symbol: '\u20ac', locale: 'de-DE', fractionalDigits: 2, grouping: 'international' },
+  gbp: { symbol: '\u00a3', locale: 'en-GB', fractionalDigits: 2, grouping: 'international' },
+  cad: { symbol: 'CA$', locale: 'en-CA', fractionalDigits: 2, grouping: 'international' },
+  aud: { symbol: 'A$', locale: 'en-AU', fractionalDigits: 2, grouping: 'international' }
 };
 
 function formatNumber(n, cfg) {
@@ -65,6 +69,10 @@ export function mount(container) {
             <select id="emi-currency" style="${selectStyle}">
               <option value="inr">Indian Rupee (\u20b9) — Lakhs/Crores</option>
               <option value="usd">US Dollar ($)</option>
+              <option value="eur">Euro (\u20ac)</option>
+              <option value="gbp">British Pound (\u00a3)</option>
+              <option value="cad">Canadian Dollar (CA$)</option>
+              <option value="aud">Australian Dollar (A$)</option>
             </select>
           </div>
           <div>
@@ -173,6 +181,30 @@ export function mount(container) {
           <button id="btn-share" class="btn-ghost btn-sm">Share Link</button>
           <button id="btn-print" class="btn-ghost btn-sm">Print</button>
           <button id="btn-reset" class="btn-ghost btn-sm">Clear</button>
+        </div>
+      </section>
+
+      <!-- Bi-Weekly Payment Comparison -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <h3 style="margin:0 0 8px;font-size:1.05rem;">Bi-Weekly Payment Comparison</h3>
+        <p style="margin:0 0 12px;font-size:0.82rem;color:var(--muted);">Pay half of your standard monthly EMI every 2 weeks (26 payments per year, equal to 13 monthly payments) to shorten your loan and cut total interest.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;min-width:0;">
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
+            <div style="font-size:0.8rem;color:var(--muted);">Bi-Weekly Payment</div>
+            <div style="font-size:1.25rem;font-weight:700;color:#10b981;" id="res-biweekly-payment">--</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
+            <div style="font-size:0.8rem;color:var(--muted);">Bi-Weekly Interest Saved</div>
+            <div style="font-size:1.25rem;font-weight:700;color:#10b981;" id="res-biweekly-saved">--</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
+            <div style="font-size:0.8rem;color:var(--muted);">Bi-Weekly Payoff Time</div>
+            <div style="font-size:1.25rem;font-weight:700;" id="res-biweekly-payoff">--</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
+            <div style="font-size:0.8rem;color:var(--muted);">Months Saved (Approx.)</div>
+            <div style="font-size:1.25rem;font-weight:700;color:#10b981;" id="res-biweekly-months-saved">--</div>
+          </div>
         </div>
       </section>
 
@@ -320,6 +352,29 @@ export function mount(container) {
     return { emi, totalInterest, totalPaid, months: monthsUsed.length };
   }
 
+  // Compute accelerated bi-weekly schedule (half of monthly EMI paid every 2 weeks, 26x/year)
+  function computeBiweekly(principal, annualRate, years) {
+    const base = computeBase(principal, annualRate, years);
+    const biweeklyPayment = base.emi / 2;
+    const biweeklyRate = annualRate / 100 / 26;
+    const maxPeriods = years * 26 * 2;
+    let remaining = principal;
+    let totalInterest = 0;
+    let periods = 0;
+    while (remaining > 0.005 && periods < maxPeriods) {
+      periods++;
+      const interest = remaining * biweeklyRate;
+      const principalPaid = Math.min(remaining, Math.max(0, biweeklyPayment - interest));
+      if (principalPaid <= 0) break;
+      totalInterest += interest;
+      remaining = Math.max(0, remaining - principalPaid);
+    }
+    const approxMonths = Math.round((periods * 12) / 26);
+    const monthsSaved = Math.max(0, base.months - approxMonths);
+    const interestSaved = Math.max(0, base.totalInterest - totalInterest);
+    return { biweeklyPayment, totalInterest, interestSaved, periods, approxMonths, monthsSaved };
+  }
+
   function compute(p) {
     const principal = Number(p.principal) || 0;
     const annualRate = Number(p.annualRate) || 0;
@@ -413,12 +468,13 @@ export function mount(container) {
 
     const interestSaved = Math.max(0, base.totalInterest - actualTotalInterest);
     const tenureReduced = Math.max(0, base.months - actualMonths);
+    const biweekly = computeBiweekly(principal, annualRate, years);
 
     return {
       valid: true, emi: baseEmi, interest: actualTotalInterest, total: actualTotalPaid,
       months: actualMonths, schedule, message: '',
       baseTotalInterest: base.totalInterest, baseMonths: base.months,
-      interestSaved, tenureReduced, currency, cfg: currency
+      interestSaved, tenureReduced, biweekly, currency, cfg: currency
     };
   }
 
@@ -431,6 +487,10 @@ export function mount(container) {
       q('#res-months').textContent = '--';
       q('#res-interest-saved').textContent = cfg.symbol + '--';
       q('#res-tenure-reduced').textContent = '--';
+      q('#res-biweekly-payment').textContent = cfg.symbol + '--';
+      q('#res-biweekly-saved').textContent = cfg.symbol + '--';
+      q('#res-biweekly-payoff').textContent = '--';
+      q('#res-biweekly-months-saved').textContent = '--';
       status.style.color = '#ef4444';
       status.textContent = r.message;
       q('#emi-amort-table').innerHTML = '';
@@ -443,6 +503,12 @@ export function mount(container) {
     q('#res-months').textContent = r.months;
     q('#res-interest-saved').textContent = moneyShort(r.interestSaved, cfg);
     q('#res-tenure-reduced').textContent = r.tenureReduced;
+    if (r.biweekly) {
+      q('#res-biweekly-payment').textContent = moneyShort(r.biweekly.biweeklyPayment, cfg);
+      q('#res-biweekly-saved').textContent = moneyShort(r.biweekly.interestSaved, cfg);
+      q('#res-biweekly-payoff').textContent = r.biweekly.approxMonths + ' mo (' + r.biweekly.periods + ' pmts)';
+      q('#res-biweekly-months-saved').textContent = r.biweekly.monthsSaved;
+    }
     status.style.color = 'var(--badge-text, #065f46)';
     status.textContent = 'Monthly EMI (Year 1): ' + moneyShort(r.emi, cfg) + ' · Total interest: ' + moneyShort(r.interest, cfg) + ' · Payable over ' + r.months + ' months';
 

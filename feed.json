@@ -105,6 +105,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/emi-calculator",
+      "url": "https://toolsmaya.com/blog/emi-calculator",
+      "title": "Loan EMI Calculator with Bi-Weekly Payoff & Global Currencies | Tools Maya",
+      "summary": "Calculate monthly EMI, total interest, amortization schedules, and bi-weekly payment savings locally in INR, USD, EUR, GBP, CAD, or AUD with zero uploads.",
+      "image": "https://files.catbox.moe/iqmvnt.webp",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-25T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/aca-premium-tax-credit-health-subsidy-estimator",
       "url": "https://toolsmaya.com/blog/aca-premium-tax-credit-health-subsidy-estimator",
       "title": "ACA Premium Tax Credit & Health Subsidy Estimator Guide",
@@ -11238,24 +11256,6 @@
       "date_modified": "2026-12-06T09:00:00Z",
       "tags": [
         "Developer & Security"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/emi-calculator",
-      "url": "https://toolsmaya.com/blog/emi-calculator",
-      "title": "Loan EMI Calculator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Calculate loan EMI (Equated Monthly Installment), total interest, total payable, and amortization schedule — home, car, personal loan — 100% local.",
-      "image": "https://files.catbox.moe/iqmvnt.webp",
-      "date_published": "2026-12-06T09:00:00Z",
-      "date_modified": "2026-12-06T09:00:00Z",
-      "tags": [
-        "General Utilities"
       ],
       "authors": [
         {
