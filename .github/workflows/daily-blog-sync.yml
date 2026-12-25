@@ -16,6 +16,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
+      - name: Legacy content quality inventory (read-only)
+        run: node scripts/legacy-quality-audit.mjs
       - name: Verify published discoverability (read-only)
         run: node scripts/verify_seo.mjs
       - name: Existing site audit (diagnostics only)

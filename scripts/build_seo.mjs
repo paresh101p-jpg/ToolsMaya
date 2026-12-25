@@ -103,17 +103,19 @@ function readBlogs() {
         (html.match(/Last updated:\s*(\d{4}-\d{2}-\d{2})/) || [])[1] ||
         (catalog.tools.find((t) => t.slug === slug) || {}).updatedAt ||
         TODAY;
-      return { slug, title, h1, desc, category, date, file };
+      const articleSchema=[...head.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>{try{return JSON.parse(m[1]);}catch{return null;}}).find(x=>x?.['@type']==='Article');
+      const published=String(articleSchema?.datePublished||date).slice(0,10);
+      return { slug, title, h1, desc, category, date, published:/^\d{4}-\d{2}-\d{2}$/.test(published)?published:date, file };
     })
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title)));
 }
 
 
-const headBlock = ({ title, desc, url, image, type = 'website', date }) => {
+const headBlock = ({ title, desc, url, image, type = 'website', date, published = date }) => {
   const img = image.startsWith('http') ? image : `${SITE}/${image}`;
   const articleTimes = type === 'article' && date
     ? `
-  <meta property="article:published_time" content="${date}T09:00:00Z" />
+  <meta property="article:published_time" content="${published}T09:00:00Z" />
   <meta property="article:modified_time" content="${date}T09:00:00Z" />
   <meta name="author" content="Tools Maya" />`
     : '';
@@ -399,7 +401,7 @@ function patchBlogBody(blog) {
     url: `${SITE}/blog/${blog.slug}`,
     image: imageUrl,
     type: 'article',
-    date: blog.date
+    date: blog.date, published: blog.published
   });
   patchJsonLd(file, {
     image: imageUrl,
@@ -533,7 +535,7 @@ function writeFeeds(blogs) {
   const items = blogs.map((b) => ({
     ...b,
     url: `${SITE}/blog/${b.slug}`,
-    image: `${SITE}/${OG_DIR}/tool-${b.slug}.png`
+    image: ogUrlFor(b.slug)
   }));
 
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
@@ -548,7 +550,7 @@ function writeFeeds(blogs) {
   <generator>Tools Maya build_seo.mjs</generator>
   <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml" />
   <image>
-    <url>${SITE}/https://files.catbox.moe/brq1qj.webp</url>
+    <url>https://files.catbox.moe/brq1qj.webp</url>
     <title>Tools Maya Blog</title>
     <link>${SITE}/blog/</link>
   </image>
@@ -558,11 +560,11 @@ ${items
     <title>${esc(b.title)}</title>
     <link>${b.url}</link>
     <guid isPermaLink="true">${b.url}</guid>
-    <pubDate>${fmtDate(b.date)}</pubDate>
+    <pubDate>${fmtDate(b.published)}</pubDate>
     <dc:creator>Tools Maya</dc:creator>
     <category>${esc(b.category)}</category>
     <description>${esc(b.desc)}</description>
-    <media:content url="${b.image}" medium="image" type="image/png" width="1200" height="630" />
+    <media:content url="${b.image}" medium="image" width="1200" height="630" />
     <media:thumbnail url="${b.image}" width="1200" height="630" />
   </item>`
   )
@@ -589,7 +591,7 @@ ${items
       title: b.title,
       summary: b.desc,
       image: b.image,
-      date_published: `${b.date}T09:00:00Z`,
+      date_published: `${b.published}T09:00:00Z`,
       date_modified: `${b.date}T09:00:00Z`,
       tags: [b.category],
       authors: [{ name: 'Tools Maya', url: `${SITE}/` }]
@@ -823,7 +825,7 @@ ${items}
 const blogs = readBlogs();
 writeBlogIndex(blogs);
 const targetSlug=process.argv.find(a=>a.startsWith('--slug='))?.slice(7);
-for (const blog of blogs) if(!targetSlug||blog.slug===targetSlug)patchBlogBody(blog);
+for (const blog of blogs) if(targetSlug&&blog.slug===targetSlug)patchBlogBody(blog);
 patchCorePages();
 patchHomeNoJs(blogs);
 writeSitemap(blogs);
