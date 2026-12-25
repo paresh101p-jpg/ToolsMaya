@@ -120,7 +120,7 @@ export function validateCases(cases){
   for(const c of cases)assert.ok(typeof c.name==='string'&&c.name.trim()&&typeof c.run==='function','Invalid case definition');
   assert.equal(new Set(cases.map(c=>c.name)).size,cases.length,'Duplicate case names');
 }
-async function runBrowser(browser,slug,cases,baseURL){
+export async function runBrowser(browser,slug,cases,baseURL){
   let n=0;
   for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
     for(const c of cases){
