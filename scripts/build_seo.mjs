@@ -18,6 +18,7 @@ import fs from 'fs';
 import path from 'path';
 import { CORE_PAGES } from './seo_content.mjs';
 import {readEditorial} from './editorial-content.mjs';
+import {imageChoices} from './og-resolver.mjs';
 
 const ROOT = process.cwd();
 const SITE = 'https://toolsmaya.com';
@@ -32,7 +33,7 @@ const liveTools = catalog.tools.filter((t) => t.status === 'live');
 const ogCatbox = fs.existsSync('scripts/og-catbox-map.json') ? JSON.parse(fs.readFileSync('scripts/og-catbox-map.json','utf8')) : {};
 const ogUrlFor = (slug) => {
   const t = liveTools.find(x=>x.slug===slug);
-  return (t && t.imageUrl) || ogCatbox[slug] || `${SITE}/${OG_DIR}/tool-${slug}.webp`;
+  return imageChoices(slug,t?.imageUrl).meta;
 };
 
 // Every tool gets its own indexable page (/tools/<slug>) before the sitemap and
@@ -158,7 +159,7 @@ function writeBlogIndex(blogs) {
       const [c1, c2] = BLOG_CAT_COLORS[b.category] || ['#6366f1', '#ec4899'];
       return `<a href="${b.slug}" class="tool-card" style="text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};padding:0;overflow:hidden;display:flex;flex-direction:column;">
         <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
-          <img src="${(liveTools.find(t=>t.slug===b.slug)?.imageUrl) || ogCatbox[b.slug] || `../${OG_DIR}/tool-${b.slug}.webp`}" alt="${esc(b.h1)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <img src="${esc(imageChoices(b.slug,liveTools.find(t=>t.slug===b.slug)?.imageUrl).display)}" alt="${esc(b.h1)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />
         </div>
         <div style="padding:14px;display:flex;flex-direction:column;gap:6px;flex:1;">
           <div>
@@ -496,7 +497,7 @@ function writeSitemap(blogs) {
 
   for (const b of blogs) {
     const blogTool = liveTools.find((t) => t.slug === b.slug);
-    const blogImage = (blogTool && blogTool.imageUrl) ? blogTool.imageUrl : `${SITE}/${OG_DIR}/tool-${b.slug}.webp`;
+    const blogImage = imageChoices(b.slug,blogTool?.imageUrl).meta;
     urls.push({
       loc: `${SITE}/blog/${b.slug}`,
       lastmod: b.date,

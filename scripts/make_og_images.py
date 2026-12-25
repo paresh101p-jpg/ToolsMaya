@@ -15,7 +15,7 @@ import json
 import re
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "og"
@@ -27,6 +27,9 @@ if FONT_DIR.exists():
     BOLD = FONT_DIR / "SourceSansPro-Bold.ttf"
     SEMI = FONT_DIR / "SourceSansPro-SemiBold.ttf"
     REG = FONT_DIR / "SourceSansPro-Regular.ttf"
+elif Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf").exists():
+    BOLD = SEMI = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+    REG = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
 else:
     WIN_FONTS = Path(r"C:\Windows\Fonts")
     BOLD = WIN_FONTS / "segoeuib.ttf"
@@ -149,7 +152,7 @@ def load_logo_tile(tile):
         return None
 
 
-def render(path, title, category, kicker):
+def render(path, title, category, kicker, screenshot=None):
     accent = ACCENTS.get(category, ACCENTS["Tools Maya"])
     rgb = hex_to_rgb(accent)
     img = background(accent)
@@ -188,14 +191,21 @@ def render(path, title, category, kicker):
     draw.text((pad + 17, chip_y + 7), chip_text, font=chip_font, fill=accent)
 
     # title
-    title_font = font(BOLD, 62)
-    max_text_w = W - pad * 2 - 120
+    title_font = font(BOLD, 48 if screenshot else 62)
+    max_text_w = 500 if screenshot else W - pad * 2 - 120
     lines = wrap(draw, title, title_font, max_text_w, 3)
-    line_h = 74
+    line_h = 58 if screenshot else 74
     start_y = chip_y + 66
     for i, line in enumerate(lines):
         draw.text((pad, start_y + i * line_h), line, font=title_font, fill="#f8fafc")
 
+    if screenshot:
+        # Real browser capture, no synthetic UI or AI generated artwork.
+        with Image.open(screenshot) as capture:
+            tile_image = ImageOps.contain(capture.convert("RGB"), (520, 350), Image.Resampling.LANCZOS)
+            x, y = 645 + (500-tile_image.width)//2, 108 + (350-tile_image.height)//2
+            draw.rounded_rectangle((625, 88, 1150, 478), radius=20, fill="#f8fafc")
+            img.paste(tile_image, (x, y))
     # divider + footer
     footer_y = H - pad - 26
     draw.line([(pad, footer_y - 34), (pad + 96, footer_y - 34)], fill=rgb, width=4)
@@ -207,7 +217,7 @@ def render(path, title, category, kicker):
         font=font(SEMI, 24),
         fill="#cbd5e1",
     )
-    tagline = "100% local  ·  no uploads  ·  free"
+    tagline = "Practical tools and guides"
     tw = draw.textlength(tagline, font=small)
     draw.text((W - pad - tw, footer_y), tagline, font=small, fill="#8fa3bf")
 
@@ -221,7 +231,7 @@ _catbox_down = False
 def try_upload_catbox(path):
     """Try uploading WebP to Catbox CDN; if it fails once, skip remaining uploads in this run."""
     global _catbox_down
-    if _catbox_down:
+    if "--local-only" in __import__("sys").argv or _catbox_down:
         return
     import urllib.request, uuid
     map_file = ROOT / "assets" / "og_cdn_map.json"
@@ -298,6 +308,8 @@ def make_logo():
 def main():
     argv = __import__("sys").argv
     force = "--force" in argv
+    screenshot = next((Path(a.split("=",1)[1]) for a in argv if a.startswith("--screenshot=")), None)
+    if screenshot and (not screenshot.is_file() or not any(a.startswith("--slug=") for a in argv)): raise SystemExit("Use a real existing screenshot with --slug")
     slug = None
     for arg in argv:
         if arg.startswith("--slug="):
@@ -305,6 +317,22 @@ def main():
 
     catalog = json.loads((ROOT / "tools_catalog.json").read_text(encoding="utf-8"))
     tools = {t["slug"]: t for t in catalog["tools"] if t["status"] == "live"}
+
+    if "--repair-missing" in argv:
+        # Repair existing missing local blog images only; no Catbox requests in CI.
+        if not (OUT / "blog-cover-fallback.webp").exists():
+            render(OUT / "blog-cover-fallback.webp", "Tools Maya Guides", "Tools Maya", "Blog")
+        for blog in sorted((ROOT / "blog").glob("*.html")):
+            if blog.name == "index.html": continue
+            key=blog.stem
+            if (OUT / f"tool-{key}.webp").exists() or (OUT / f"{key}.webp").exists(): continue
+            source=blog.read_text(encoding="utf-8")
+            match=re.search(r"<h1[^>]*>(.*?)</h1>",source,re.S) or re.search(r"<title>(.*?)</title>",source,re.S)
+            if not match: continue
+            title=clean(re.sub(r"<[^>]+>","",match.group(1)))
+            tool=tools.get(key,{})
+            render(OUT / f"{key}.webp",tool.get("name",title),tool.get("category","Tools Maya"),"Guide")
+        return
 
     if slug is None or slug == "home":
         if force or not (OUT / "home.webp").exists():
@@ -329,7 +357,7 @@ def main():
     if slug is None:
         for tool_slug, tool in tools.items():
             out_path = OUT / f"tool-{tool_slug}.webp"
-            if force or not out_path.exists():
+            if force or screenshot or not out_path.exists():
                 render(
                     out_path,
                     tool["name"],
@@ -361,12 +389,13 @@ def main():
         if slug in tools:
             tool = tools[slug]
             out_path = OUT / f"tool-{slug}.webp"
-            if force or not out_path.exists():
+            if force or screenshot or not out_path.exists():
                 render(
                     out_path,
                     tool["name"],
                     tool["category"],
                     tool["category"],
+                    screenshot=screenshot,
                 )
         else:
             blog_path = ROOT / "blog" / f"{slug}.html"
@@ -382,6 +411,7 @@ def main():
                     title,
                     clean(cat_match.group(1)) if cat_match else "Tools Maya",
                     "Free guide",
+                    screenshot=screenshot,
                 )
 
 
