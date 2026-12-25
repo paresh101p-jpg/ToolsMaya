@@ -13960,6 +13960,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 626,
+      "slug": "accounts-receivable-aging-calculator",
+      "name": "Accounts Receivable Aging Calculator",
+      "category": "Accounting & Bookkeeping",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/><path d='M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01'/></svg>",
+      "description": "Create an accounts receivable aging report with Current, 1-30, 31-60, 61-90, and 90+ day buckets. Track unpaid invoices, overdue totals, and percentages in global currencies. 100% client-side.",
+      "features": [
+        "Build AR aging report with Current, 1-30, 31-60, 61-90, 90+ day buckets",
+        "Add multiple invoices with customer, invoice number, amount, and due date",
+        "Auto-calculates days overdue and bucket totals with % of receivables",
+        "Global currency support (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, BRL, MXN, ZAR)",
+        "Live 0–100% progress, copy summary, and download CSV report",
+        "100% client-side, no signup, no uploads, no ads"
+      ],
+      "searchVolume": 9000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "lastIndex": 24,
-  "lastCategory": "Freelancers & Agencies",
-  "totalRuns": 365,
-  "nextIndex": 25,
+  "lastIndex": 25,
+  "lastCategory": "Accounting & Bookkeeping",
+  "totalRuns": 366,
+  "nextIndex": 26,
   "note": "Rotation for NEW TOOL discovery. Move one-by-one through tools_catalog.json categories (skip All). Update lastIndex/lastCategory/nextIndex after each run.",
   "categories": {
     "US Finance & Tax": {
@@ -176,10 +176,10 @@
     },
     "Accounting & Bookkeeping": {
       "index": 25,
-      "toolsAdded": 3,
-      "lastPicked": "2026-12-20",
+      "toolsAdded": 4,
+      "lastPicked": "2026-12-24",
       "lastResult": "built",
-      "lastSlug": "ebitda-profit-calculator"
+      "lastSlug": "accounts-receivable-aging-calculator"
     },
     "Invoice & Billing": {
       "index": 26,

@@ -7,6 +7,35 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "accounts-receivable-aging-calculator": {
+    tagline: "See which invoices are current, late, and how late — in one clear AR aging report.",
+    intro: "When unpaid invoices pile up, cash flow gets tight fast. I built this Accounts Receivable Aging Calculator for small business owners, freelancers, and bookkeepers who need a quick aging report without opening heavy accounting software.\n\nAdd your invoices with customer name, amount, and due date, then pick an “as of” date. The tool sorts everything into Current, 1–30, 31–60, 61–90, and 90+ day buckets and shows totals and percentages. It runs in your browser and supports global currencies, so your customer data stays private.",
+    features: [
+      "Build an AR aging report with Current, 1–30, 31–60, 61–90, and 90+ day buckets.",
+      "Add multiple invoices with customer, invoice number, amount, and due date.",
+      "Auto-calculate days overdue, bucket totals, and percent of total receivables.",
+      "Supports 15+ global currencies including USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, BRL, MXN, and ZAR.",
+      "Copy a summary or download a CSV aging report.",
+      "Live 0–100% progress, 100% client-side, no sign-up, no uploads, no ads."
+    ],
+    steps: [
+      "Choose your currency and set the “As of” date for the report.",
+      "Add each unpaid invoice (customer, invoice number, amount, due date).",
+      "Click “Calculate Aging” to sort invoices into aging buckets.",
+      "Review bucket totals, overdue amount, and percent of receivables.",
+      "Copy the summary or download the CSV report for your records."
+    ],
+    faqs: [
+      {q:"Is this accounts receivable aging calculator free?",a:"Yes. It is free to use with no sign-up, no limits, and no ads."},
+      {q:"What is an AR aging report?",a:"An accounts receivable aging report groups unpaid invoices by how long they have been overdue (for example Current, 1–30, 31–60, 61–90, and 90+ days). It helps you see collection risk and cash flow pressure."},
+      {q:"Can I add multiple invoices?",a:"Yes. You can add as many invoice rows as you need, then calculate the aging report in one click."},
+      {q:"Does it support my currency?",a:"Yes. It supports 15+ global currencies including USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, CNY, SAR, BRL, MXN, and ZAR."},
+      {q:"Is my customer and invoice data uploaded?",a:"No. Everything runs in your browser. Your invoice data stays on your device."},
+      {q:"Can I export the aging report?",a:"Yes. You can copy a summary to your clipboard or download a CSV report."},
+      {q:"How are aging buckets calculated?",a:"The tool compares each invoice due date with your selected “As of” date. Invoices not past due are Current; overdue invoices fall into 1–30, 31–60, 61–90, or 90+ day buckets based on days past due."}
+    ]
+  },
+
   "freelance-late-payment-fee-interest-calculator": {
     tagline: "Calculate late fees and interest on overdue freelance invoices in seconds.",
     intro: "Chasing a late invoice is awkward enough without guessing the numbers. I built this Freelance Late Payment Fee & Interest Calculator so freelancers and agencies can quickly figure out what a client owes after the due date.\n\nEnter the invoice amount, due date, payment date, grace period, flat fee, percentage fee, and annual interest. You’ll see days overdue, extra charges, and the total due now. It supports global currencies, runs in your browser, and keeps your invoice details private.",
