@@ -19,7 +19,7 @@ function money(n) {
 export function mount(container) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  const maxDate = today.toISOString().split('T')[0];
+  const maxDate = `${today.getFullYear()}-${fmt(today.getMonth() + 1)}-${fmt(today.getDate())}`;
 
   container.innerHTML = `
     <div style="display:grid;gap:16px;width:100%;min-width:0;">
@@ -217,7 +217,21 @@ export function mount(container) {
   function parseDate(s) {
     if (!s) return null;
     const parts = s.split('-');
-    return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    if (parts.length !== 3) return null;
+    const y = Number(parts[0]), m = Number(parts[1]), d = Number(parts[2]);
+    if (!Number.isInteger(y) || !Number.isInteger(m) || !Number.isInteger(d)) return null;
+    const dt = new Date(y, m - 1, d);
+    dt.setHours(0, 0, 0, 0);
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+
+  function utcDayNumber(d) {
+    return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
+  }
+
+  function formatLocalISO(d) {
+    return `${d.getFullYear()}-${fmt(d.getMonth() + 1)}-${fmt(d.getDate())}`;
   }
 
   function ageFromBirthdate(birth, asOf) {
@@ -244,7 +258,7 @@ export function mount(container) {
       months += 12;
     }
 
-    const totalDays = Math.floor((end - start) / (1000 * 60 * 60 * 24));
+    const totalDays = Math.round(utcDayNumber(end) - utcDayNumber(start));
     const totalHours = totalDays * 24;
     const totalMinutes = totalHours * 60;
     const totalSeconds = totalMinutes * 60;
@@ -296,7 +310,7 @@ export function mount(container) {
     const bDay = birth.getDate();
     const next = new Date(now.getFullYear(), bMonth, bDay);
     if (next < now) next.setFullYear(now.getFullYear() + 1);
-    return Math.floor((next - now) / (1000 * 60 * 60 * 24));
+    return Math.round(utcDayNumber(next) - utcDayNumber(now));
   }
 
   function countWorkdays(from, to, excludeWeekends) {
@@ -319,21 +333,24 @@ export function mount(container) {
   }
 
   function dateDiff(from, to, excludeWeekends) {
-    const start = new Date(from);
+    const start = from instanceof Date ? new Date(from) : parseDate(from);
+    const end = to instanceof Date ? new Date(to) : parseDate(to);
+    if (!start || !end) {
+      return { valid: false, message: 'Please enter valid dates.' };
+    }
     start.setHours(0, 0, 0, 0);
-    const end = new Date(to);
     end.setHours(0, 0, 0, 0);
 
     if (start > end) {
       return { valid: false, message: 'From date cannot be after To date.' };
     }
 
-    const totalDays = Math.floor((end - start) / (1000 * 60 * 60 * 24));
+    const totalDays = Math.round(utcDayNumber(end) - utcDayNumber(start));
     const weeks = Math.floor(totalDays / 7);
     const monthsApprox = Math.floor(totalDays / 30.4375);
     const yearsApprox = Math.floor(totalDays / 365.25);
 
-    const wd = countWorkdays(from, to, excludeWeekends);
+    const wd = countWorkdays(start, end, excludeWeekends);
 
     return {
       valid: true,
@@ -377,6 +394,7 @@ export function mount(container) {
   }
 
   function renderAgeResult(r, birthDate, asOfDate) {
+    hasValidResult = true;
     q('#res-years').textContent = r.years;
     q('#res-months').textContent = r.months;
     q('#res-days').textContent = r.days;
@@ -389,7 +407,7 @@ export function mount(container) {
     const bornDay = dayName(birthDate);
     const zodiac = zodiacSign(birthDate.getMonth() + 1, birthDate.getDate());
 
-    const asOfLabel = asOfDate ? ' as of ' + asOfDate.toISOString().split('T')[0] : '';
+    const asOfLabel = asOfDate ? ' as of ' + formatLocalISO(asOfDate) : '';
     status.style.color = 'var(--badge-text, #065f46)';
     status.textContent =
       r.years + ' years, ' + r.months + ' months, ' + r.days + ' days old' + asOfLabel +
@@ -405,6 +423,7 @@ export function mount(container) {
   }
 
   function renderDiffResult(r, excludeWeekends) {
+    hasValidResult = true;
     q('#res-diff-days').textContent = r.totalDays.toLocaleString();
     q('#res-weeks').textContent = r.weeks.toLocaleString();
     q(resWorkdaysId()).textContent = r.workdays.toLocaleString();
@@ -426,6 +445,7 @@ export function mount(container) {
   }
 
   function renderCompareResult(a, b) {
+    hasValidResult = true;
     q('#res-cmp-label-a').textContent = q('#ac-name-a').value || 'Person A';
     q('#res-cmp-label-b').textContent = q('#ac-name-b').value || 'Person B';
     q('#res-cmp-age-a').textContent = formatAge(a.years, a.months, a.days);
@@ -437,14 +457,18 @@ export function mount(container) {
     const rem = diffDays - diffYears * 365.25;
     const diffMonths = Math.floor(rem / 30.4375);
     const diffDaysRem = Math.floor(rem - diffMonths * 30.4375);
+    const nameA = q('#ac-name-a').value.trim() || 'Person A';
+    const nameB = q('#ac-name-b').value.trim() || 'Person B';
+    const olderName = a.totalDays === b.totalDays ? 'Same age' : (older === 'A' ? nameA : nameB);
     q('#res-cmp-diff').textContent = formatAge(diffYears, diffMonths, diffDaysRem);
-    q('#res-cmp-older').textContent = q('#ac-name-' + older.toLowerCase()).value || ('Person ' + older);
+    q('#res-cmp-older').textContent = olderName;
     q('#res-cmp-days-apart').textContent = diffDays.toLocaleString();
     status.style.color = 'var(--badge-text, #065f46)';
-    status.textContent =
-      (q('#ac-name-a').value || 'Person A') + ' is ' + formatAge(a.years, a.months, a.days) + ' old · ' +
-      (q('#ac-name-b').value || 'Person B') + ' is ' + formatAge(b.years, b.months, b.days) + ' old · ' +
-      'Person ' + older + ' is older by ' + diffDays.toLocaleString() + ' days.';
+    status.textContent = a.totalDays === b.totalDays
+      ? nameA + ' and ' + nameB + ' are the same age (' + formatAge(a.years, a.months, a.days) + ').'
+      : nameA + ' is ' + formatAge(a.years, a.months, a.days) + ' old · ' +
+        nameB + ' is ' + formatAge(b.years, b.months, b.days) + ' old · ' +
+        olderName + ' is older by ' + diffDays.toLocaleString() + ' days.';
   }
 
   function runAll() {
@@ -516,7 +540,9 @@ export function mount(container) {
     }
   }
 
+  let hasValidResult = false;
   function clearResults() {
+    hasValidResult = false;
     [q('#res-years'), q('#res-months'), q('#res-days'), q('#res-total-days'),
      q('#res-hours'), q('#res-minutes'), q('#res-seconds'),
      q('#res-diff-days'), q('#res-weeks'), q(resWorkdaysId()), q(resWeekendsId()),
@@ -532,6 +558,11 @@ export function mount(container) {
   });
 
   q('#btn-copy').addEventListener('click', () => {
+    if (!hasValidResult) {
+      status.style.color = '#ef4444';
+      status.textContent = 'Enter valid dates before copying results.';
+      return;
+    }
     let txt = '';
     if (mode === 'age') {
       txt = 'Age: ' + q('#res-years').textContent + 'y ' + q('#res-months').textContent + 'm ' + q('#res-days').textContent + 'd · ' +
