@@ -123,6 +123,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/paycheck-calculator",
+      "url": "https://toolsmaya.com/blog/paycheck-calculator",
+      "title": "Paycheck & Take-Home Pay Calculator (2026) | Tools Maya",
+      "summary": "Estimate 2026 US, UK, AU, and India take-home pay after federal, state, and payroll taxes. Compare two offers side by side and export a CSV summary.",
+      "image": "https://toolsmaya.com/assets/og/tool-paycheck-calculator.webp?v=2cc835e3a8ea",
+      "date_published": "2026-12-05T09:00:00Z",
+      "date_modified": "2026-12-25T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/aca-premium-tax-credit-health-subsidy-estimator",
       "url": "https://toolsmaya.com/blog/aca-premium-tax-credit-health-subsidy-estimator",
       "title": "ACA Premium Tax Credit & Health Subsidy Estimator Guide",
@@ -11436,24 +11454,6 @@
       "date_modified": "2026-12-05T09:00:00Z",
       "tags": [
         "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/paycheck-calculator",
-      "url": "https://toolsmaya.com/blog/paycheck-calculator",
-      "title": "Paycheck & Take-Home Pay Calculator Guide | Tools Maya",
-      "summary": "Estimate take-home pay in the US, UK, Australia and India. See federal, state and payroll taxes, 401(k), FICA and net pay per paycheck — free.",
-      "image": "https://files.catbox.moe/gsmqx1.webp",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
       ],
       "authors": [
         {
