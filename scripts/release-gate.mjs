@@ -1,0 +1,161 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
+import assert from 'node:assert/strict';
+import { readEditorial, renderEditorialBody } from './editorial-content.mjs';
+
+const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:64*1024*1024});
+const read=p=>fs.readFileSync(p,'utf8');
+const catalog=s=>{const x=JSON.parse(s); if(!Array.isArray(x.tools)) throw Error('Invalid tools catalog');return x.tools;};
+const live=x=>x?.status==='live';
+const slugOK=s=>/^[a-z0-9-]+$/.test(s);
+const mapCatalog=tools=>{const m=new Map();for(const t of tools){if(!slugOK(t.slug)||m.has(t.slug))throw Error('Invalid/duplicate catalog slug: '+t.slug);m.set(t.slug,t);}return m;};
+const same=(a,b)=>{try{assert.deepEqual(a,b);return true;}catch{return false;}};
+export function affectedTools(before,after,changed,managed=[]){
+  const old=mapCatalog(before), now=mapCatalog(after), targets=new Set();
+  for(const [s,t] of now)if(live(t)&&!same(t,old.get(s)))targets.add(s);
+  for(const [s,t] of old)if(live(t)&&!live(now.get(s)))throw Error('Live tool removed or disabled: '+s+' (requires explicit migration review)');
+  let shared=false;
+  for(const f of changed){
+    const tool=f.match(/^tools\/([a-z0-9-]+)\.js$/);
+    const editor=f.match(/^scripts\/editorial\/([a-z0-9-]+)\.json$/);
+    const spec=f.match(/^scripts\/release-tests\/([a-z0-9-]+)\.mjs$/);
+    const blog=f.match(/^blog\/([a-z0-9-]+)\.html$/);
+    if(tool){
+      if(live(now.get(tool[1]))) targets.add(tool[1]);
+      else if(!now.has(tool[1])) shared=true; // possible helper; don't silently ignore
+    }else if(editor||spec){const s=(editor||spec)[1];if(live(now.get(s)))targets.add(s);}
+    else if(blog&&managed.includes(blog[1])&&live(now.get(blog[1]))) targets.add(blog[1]);
+    else if(/^tools\/.+\.(?:js|mjs|wasm|css)$/.test(f)||/^(?:app\.js|styles\.css|sw\.js|ai-provider\.js|package(?:-lock)?\.json|firebase\.json)$/.test(f)||/^assets\/.+\.(?:js|mjs|wasm|css)$/.test(f)||/^scripts\/release-tests\/(?![^/]+\.mjs$).+/.test(f))shared=true;
+  }
+  if(shared)for(const [s,t] of now)if(live(t))targets.add(s);
+  return [...targets].sort();
+}
+function scope(base,allManaged){
+  const after=catalog(read('tools_catalog.json'));
+  const managed=fs.existsSync('scripts/editorial')?fs.readdirSync('scripts/editorial').filter(x=>x.endsWith('.json')).map(x=>x.slice(0,-5)):[];
+  if(allManaged && !base)return managed.filter(s=>after.some(t=>t.slug===s&&live(t)));
+  if(!base)throw Error('Specify --base <trusted previous commit> or --managed');
+  const before=catalog(git('show',base+':tools_catalog.json'));
+  const changed=[...new Set([...git('diff','--name-only','-z',base,'--').split('\0'),...git('ls-files','--others','--exclude-standard','-z').split('\0')].filter(Boolean))];
+  // index.html is regenerated for normal SEO changes; a script-list change is shared runtime.
+  if(changed.includes('index.html')){
+    const scripts=s=>[...s.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)].map(m=>m[1].split('?')[0]);
+    if(!same(scripts(git('show',base+':index.html')),scripts(read('index.html'))))changed.push('app.js');
+  }
+  return [...new Set([...affectedTools(before,after,changed,managed),...(allManaged?managed.filter(s=>after.some(t=>t.slug===s&&live(t))):[])])].sort();
+}
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.wasm':'application/wasm','.woff2':'font/woff2','.xml':'application/xml'};
+export async function startServer(){
+  const root=process.cwd();
+  const server=http.createServer((req,res)=>{
+    try{
+      let url=new URL(req.url,'http://localhost');
+      let name=decodeURIComponent(url.pathname).replace(/^\/+/, '');
+      if(name.split('/').some(p=>p==='..'||p.startsWith('.'))||/^(scripts|node_modules)(\/|$)/.test(name))throw Error('Not public');
+      let candidates=name?[name,name+'.html',path.join(name,'index.html')]:['index.html'];
+      const f=candidates.map(n=>path.resolve(root,n)).find(p=>p.startsWith(root+path.sep)&&fs.existsSync(p)&&fs.statSync(p).isFile()&&fs.realpathSync(p).startsWith(root+path.sep));
+      if(!f){res.writeHead(404);res.end('Not found');return;}
+      res.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream','Cache-Control':'no-store'});
+      fs.createReadStream(f).pipe(res);
+    }catch{res.writeHead(404);res.end('Not found');}
+  });
+  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
+  return {server,baseURL:'http://127.0.0.1:'+server.address().port};
+}
+const titleOf=s=>(s.match(/<title>([\s\S]*?)<\/title>/i)||[])[1]?.trim();
+function sitemapUrls(){
+  const root=read('sitemap.xml');
+  const locs=s=>[...s.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+  if(root.includes('<sitemapindex'))return locs(root).flatMap(u=>{const p=new URL(u);if(p.origin!=='https://toolsmaya.com'||!/^\/sitemap[\w-]*\.xml$/.test(p.pathname))throw Error('Invalid sitemap reference: '+u);return locs(read(p.pathname.slice(1)));});
+  return locs(root);
+}
+export function checkEditorialPage(slug,article,urls){
+  const file='blog/'+slug+'.html';const html=read(file);
+  const canonical='https://toolsmaya.com/blog/'+slug;
+  assert.ok(html.includes(renderEditorialBody(article)),'Missing/stale rendered editorial body: '+slug);
+  const count=(re)=>[...html.matchAll(re)].length;
+  assert.equal(count(/<link\s+rel="canonical"\s+href="/g),1,'Canonical count: '+slug);
+  assert.ok(html.includes('rel="canonical" href="'+canonical+'"'),'Incorrect canonical: '+slug);
+  assert.ok(html.includes('property="og:url" content="'+canonical+'"'),'Incorrect OG URL: '+slug);
+  assert.equal(count(/<h1(?:\s|>)/gi),1,'H1 count: '+slug);
+  assert.ok(!/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(html),'Article noindex: '+slug);
+  const decoded=s=>s?.replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+  assert.equal(decoded(titleOf(html)),article.title,'Stale title: '+slug);
+  const desc=html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1];
+  assert.equal(decoded(desc),article.description,'Stale description: '+slug);
+  assert.ok(html.includes('data-seo-hero'),'Missing hero: '+slug);
+  const schema=[...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+  const entry=schema.find(s=>s['@type']==='Article');
+  assert.ok(entry&&entry.headline===article.headline,'Article schema/headline mismatch: '+slug);
+  if(article.faqs.length){const faq=schema.find(s=>s['@type']==='FAQPage');assert.deepEqual(faq?.mainEntity?.map(q=>[q.name,q.acceptedAnswer?.text]),article.faqs,'FAQ schema mismatch');}
+  assert.ok(html.includes('/?tool='+slug),'Tool link missing: '+slug);
+  assert.ok(urls.includes(canonical)&&urls.includes('https://toolsmaya.com/tools/'+slug),'Sitemap missing tool/blog: '+slug);
+  assert.ok(!urls.includes(canonical+'.html'),'Noncanonical sitemap URL: '+slug);
+  for(const f of fs.readdirSync('blog').filter(x=>x.endsWith('.html')&&x!==slug+'.html'))assert.notEqual(titleOf(read('blog/'+f)),titleOf(html),'Duplicate article title: '+f);
+}
+const required=['normal','invalid','boundary','repeat'];
+export function validateCases(cases){
+  assert.ok(Array.isArray(cases)&&cases.length>=4,'Browser spec requires at least 4 cases');
+  for(const name of required)assert.ok(cases.some(c=>c?.kind===name),'Missing '+name+' case');
+  for(const c of cases)assert.ok(typeof c.name==='string'&&c.name.trim()&&typeof c.run==='function','Invalid case definition');
+  assert.equal(new Set(cases.map(c=>c.name)).size,cases.length,'Duplicate case names');
+}
+async function runBrowser(browser,slug,cases,baseURL){
+  let n=0;
+  for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
+    for(const c of cases){
+      const context=await browser.newContext({viewport,acceptDownloads:true,serviceWorkers:'block'});
+      const page=await context.newPage();
+      page.setDefaultTimeout(12000);page.setDefaultNavigationTimeout(30000);
+      const errors=[];
+      page.on('pageerror',e=>errors.push(e.message));
+      page.on('response',r=>{if(r.url().startsWith(baseURL+'/')&&r.status()>=400)errors.push('HTTP '+r.status()+' '+r.url());});
+      let checks=0;
+      const check=(actual,expected,message)=>{assert.deepEqual(actual,expected,message);checks++;};
+      try{
+        const r=await page.goto(baseURL+'/?tool='+slug,{waitUntil:'domcontentloaded'});
+        assert.ok(r?.ok(),'Tool route failed');
+        await c.run({page,context,check,assert,baseURL,slug,viewport});
+        assert.ok(checks>0,'Case must verify expected output via check(): '+c.name);
+        assert.deepEqual(errors,[],'Browser runtime/network errors');
+        const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
+        assert.equal(overflow,false,'Page overflows viewport');
+        n++;console.log('PASS '+slug+' '+viewport.width+'px '+c.name+' ('+checks+' assertions)');
+      }finally{await context.close();}
+    }
+  }
+  return n;
+}
+async function main(){
+  const args=process.argv.slice(2);
+  if(args.includes('--self-test')){await import('./release-gate-selftest.mjs');return;}
+  const i=args.indexOf('--base');
+  if(!args.includes('--managed')&&(i<0||!args[i+1]))throw Error('Usage: node scripts/release-gate.mjs --base <commit> | --managed');
+  const slugs=scope(args[i+1],args.includes('--managed'));
+  if(args.includes('--list')){console.log(JSON.stringify(slugs));return;}
+  if(!slugs.length){console.log('No affected live tools in scope; no functional test claimed.');return;}
+  const urls=sitemapUrls();const tests=[];
+  for(const slug of slugs){
+    execFileSync(process.execPath,['--check','tools/'+slug+'.js'],{stdio:'inherit'});
+    const article=readEditorial(slug,{required:true});
+    checkEditorialPage(slug,article,urls);
+    const spec='scripts/release-tests/'+slug+'.mjs';
+    if(!fs.existsSync(spec))throw Error('BLOCKED: missing real-browser test contract '+spec);
+    const {cases}=await import(pathToFileURL(path.resolve(spec)).href);
+    validateCases(cases);tests.push({slug,cases});
+  }
+  const {chromium}=await import('playwright');
+  const {server,baseURL}=await startServer();
+  let browser;
+  try{
+    browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{})});
+    let passed=0;
+    for(const t of tests)passed+=await runBrowser(browser,t.slug,t.cases,baseURL);
+    console.log('Release gate PASS: '+slugs.length+' affected tools, '+passed+' real-browser cases; scoped editorial and SEO checks passed.');
+  }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href)main().catch(e=>{console.error('Release gate BLOCKED/FAIL:',e);process.exitCode=1;});

@@ -23,8 +23,8 @@ jobs:
 
       - name: Install Playwright
         run: |
-          npm install --no-save playwright
-          npx playwright install chromium
+          npm install --no-save --package-lock=false playwright@1.55.0
+          npx playwright install --with-deps chromium
 
       - name: Run Functional E2E Tool Tests
         run: node scripts/test_all_tools.mjs
@@ -39,6 +39,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/ui-audit-autofix.mjs
 
+      - name: Require real functional release checks after repairs
+        run: |
+          node scripts/build_lite_catalog.mjs
+          node scripts/release-gate.mjs --base HEAD
       - name: Check for changes
         id: git-check
         run: |

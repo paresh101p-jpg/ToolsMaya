@@ -1,0 +1,39 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { renderEditorialBody } from './editorial-content.mjs';
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'toolsmaya-release-fixture-'));
+const gate=fileURLToPath(new URL('./release-gate.mjs',import.meta.url));
+const put=(p,s)=>{const full=path.join(root,p);fs.mkdirSync(path.dirname(full),{recursive:true});fs.writeFileSync(full,s);};
+const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});
+const run=()=>spawnSync(process.execPath,[gate,'--base','HEAD'],{cwd:root,encoding:'utf8',timeout:120000});
+try{
+  git('init','-q');git('config','user.email','fixture@example.com');git('config','user.name','Fixture');
+  put('tools_catalog.json','{"tools":[]}');
+  put('index.html','<!doctype html><html><body><input id="n" type="number"><button id="calc">Double</button><button id="reset">Reset</button><output id="result"></output><script type="module" src="/tools/double.js"></script></body></html>');
+  git('add','tools_catalog.json','index.html');git('commit','-qm','baseline');
+  const source="const n=document.querySelector('#n'),o=document.querySelector('#result');document.querySelector('#calc').onclick=()=>{o.textContent=n.value===''?'Invalid':String(Number(n.value)*2)};document.querySelector('#reset').onclick=()=>{n.value='';o.textContent=''};";
+  put('tools/double.js',source);
+  put('tools_catalog.json',JSON.stringify({tools:[{slug:'double',status:'live',name:'Double'}]}));
+  const a={title:'How to double a number',description:'A useful guide to doubling numbers.',headline:'Double a number',published:'2026-01-01',updated:'2026-01-01',sourceSha256:crypto.createHash('sha256').update(source).digest('hex'),sections:['Input','Output','Limits'].map(heading=>({heading,paragraphs:['Fixture text.']})),faqs:[],sources:[{label:'Reference',url:'https://example.com'}],example:{input:'3',expected:'6'},research:{keyword:'double',market:'US',ideaSource:'https://example.com',checkedAt:'2026-01-01',volume:null}};
+  put('scripts/editorial/double.json',JSON.stringify(a));
+  put('blog/double.html','<!doctype html><html><head><title>'+a.title+'</title><meta name="description" content="'+a.description+'"><link rel="canonical" href="https://toolsmaya.com/blog/double"><meta property="og:url" content="https://toolsmaya.com/blog/double"><script type="application/ld+json">'+JSON.stringify({'@type':'Article',headline:a.headline})+'</script></head><body><h1>'+a.headline+'</h1><figure data-seo-hero></figure><a href="/?tool=double">Tool</a>'+renderEditorialBody(a)+'</body></html>');
+  put('sitemap.xml','<urlset><url><loc>https://toolsmaya.com/blog/double</loc></url><url><loc>https://toolsmaya.com/tools/double</loc></url></urlset>');
+  const spec=`export const cases=[
+    {kind:'normal',name:'normal',async run({page,check}){await page.locator('#n').fill('3');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'6');}},
+    {kind:'invalid',name:'invalid',async run({page,check}){await page.locator('#calc').click();check(await page.locator('#result').innerText(),'Invalid');}},
+    {kind:'boundary',name:'boundary',async run({page,check}){await page.locator('#n').fill('0');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'0');}},
+    {kind:'repeat',name:'repeat',async run({page,check}){await page.locator('#n').fill('4');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'8');await page.locator('#reset').click();check(await page.locator('#result').innerText(),'');await page.locator('#n').fill('-2');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'-4');}}
+  ];`;
+  put('scripts/release-tests/double.mjs',spec);
+  const positive=run();assert.equal(positive.status,0,positive.stdout+'\n'+positive.stderr);assert.match(positive.stdout,/8 real-browser cases/);
+  put('scripts/release-tests/double.mjs',spec.replace("innerText(),'6'","innerText(),'999'"));
+  const negative=run();assert.equal(negative.status,1);assert.match(negative.stderr,/999/);
+  fs.unlinkSync(path.join(root,'scripts/release-tests/double.mjs'));
+  const missing=run();assert.equal(missing.status,1);assert.match(missing.stderr,/missing real-browser test contract/);
+  console.log('Browser fixture PASS: 8 desktop/mobile cases; wrong expected output and missing spec both blocked.');
+}finally{fs.rmSync(root,{recursive:true,force:true});}

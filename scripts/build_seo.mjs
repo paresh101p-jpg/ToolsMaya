@@ -364,7 +364,7 @@ function patchJsonLd(file, { image, url, title, desc, date, toolSlug }) {
         };
       }
 
-      return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+      return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
     }
   );
   fs.writeFileSync(file, html);

@@ -4,13 +4,54 @@ on:
   push:
     branches:
       - master
+  pull_request:
+    branches: [master]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
+  validate:
+    name: ToolsMaya release validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build_lite_catalog.mjs
+      - name: Validate changes
+        env:
+          RELEASE_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          BASE="${RELEASE_BASE:-}"
+          if [ -z "$BASE" ] || [[ "$BASE" =~ ^0+$ ]]; then BASE="$(git rev-parse HEAD^)"; fi
+          node scripts/release-gate.mjs --self-test
+          EXTRA=()
+          if [ "${GITHUB_EVENT_NAME}" = workflow_dispatch ]; then EXTRA=(--managed); fi
+          SCOPE="$(node scripts/release-gate.mjs --base "$BASE" "${EXTRA[@]}" --list)"
+          if [ "$SCOPE" != '[]' ] || git diff --name-only "$BASE" HEAD | grep -E '^scripts/(release-gate[^/]*\.mjs|editorial-content\.mjs|generate_blogs\.mjs|build_seo\.mjs)$'; then
+            npm ci
+            npm install --no-save --package-lock=false playwright@1.55.0
+            npx playwright install --with-deps chromium
+            node scripts/release-gate-browser-selftest.mjs
+            node scripts/release-gate.mjs --base "$BASE" "${EXTRA[@]}"
+            if [ "$SCOPE" != '[]' ]; then node scripts/verify_seo.mjs; fi
+          else
+            echo "No changed live tools; gate self-tests passed."
+          fi
+
   deploy:
+    needs: validate
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

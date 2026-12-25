@@ -54,12 +54,13 @@ async function main() {
   const commitSha = getGitHeadSha(rootDir);
   const runId = new Date().toISOString().replace(/[:.]/g, '-');
 
-  let pass = 0, fail = 0, blocked = 0, manual = 0;
+  let pass = 0, smokePass = 0, fail = 0, blocked = 0, manual = 0;
   const failures = [];
 
   for (const tool of eligible) {
     const res = await runDirectToolTest(tool, rootDir);
     if (res.status === 'PASS') pass++;
+    else if (res.status === 'SMOKE PASS') smokePass++;
     else if (res.status === 'FAIL') { fail++; failures.push({ slug: tool.slug, error: res.error }); }
     else if (res.status === 'BLOCKED') blocked++;
     else manual++;
@@ -96,6 +97,7 @@ async function main() {
     eligibleTested: eligible.length,
     unchangedSkipped: skipped,
     pass,
+    smokePass,
     fail,
     blocked,
     needsManualReview: manual,
@@ -113,15 +115,15 @@ async function main() {
       `- **Mode**: \`${args.mode}\``,
       `- **Total Discovered**: ${allTools.length}`,
       `- **Tested**: ${eligible.length} (Skipped unchanged PASS: ${skipped})`,
-      `- **Results**: PASS=${pass}, FAIL=${fail}, BLOCKED=${blocked}, MANUAL=${manual}`,
-      failures.length ? `\n## Failures\n${failures.map(f => `- \`${f.slug}\`: ${f.error}`).join('\n')}` : '\nAll tested tools passed!'
+      `- **Results**: FUNCTIONAL PASS=${pass}, SMOKE PASS=${smokePass}, FAIL=${fail}, BLOCKED=${blocked}, MANUAL=${manual}`,
+      failures.length ? `\n## Failures\n${failures.map(f => `- \`${f.slug}\`: ${f.error}`).join('\n')}` : '\nSmoke checks only; functional release gate still required.'
     ].join('\n');
     fs.writeFileSync(path.join(reportsDir, `report-${runId}.md`), md + '\n', 'utf8');
     fs.writeFileSync(path.join(reportsDir, `report-${runId}.json`), JSON.stringify(summary, null, 2) + '\n', 'utf8');
   }
 
   console.log(JSON.stringify(summary, null, 2));
-  process.exit(fail > 0 ? 1 : 0);
+  process.exit(fail > 0 ? 1 : 2); // smoke-only cannot authorize release
 }
 
 main().catch(err => {
