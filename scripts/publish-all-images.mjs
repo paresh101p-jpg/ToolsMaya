@@ -7,6 +7,8 @@ const ROOT=process.cwd(), mapFile='assets/image-cdn-manifest.json';
 const exts=/\.(png|jpe?g|webp|gif|avif)$/i;
 const dirs=['assets','Logo'];
 const files=[];
+// Bound optional CDN work so it cannot hold Firebase deployment hostage.
+const uploadDeadline=Date.now()+90_000;
 function walk(dir){
  if(!fs.existsSync(dir))return;
  for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
@@ -24,7 +26,7 @@ async function upload(file){
  form.append('reqtype','fileupload');
  if(process.env.CATBOX_USERHASH)form.append('userhash',process.env.CATBOX_USERHASH);
  form.append('fileToUpload',new Blob([fs.readFileSync(file)]),path.basename(file));
- const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),25000);
+ const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),6000);
  try{
   const r=await fetch('https://catbox.moe/user/api.php',{method:'POST',body:form,signal:ctrl.signal});
   const url=(await r.text()).trim();
@@ -39,7 +41,8 @@ let catbox=0,fallback=0;
 for(const file of files){
  const hash=sha(file),old=manifest[file];
  let url=old?.sha256===hash&&old?.status==='catbox'?old.url:null;
- if(!url)for(let i=0;i<3;i++)try{url=await upload(file);break;}catch(e){console.warn(file+': Catbox attempt '+(i+1)+' failed: '+e.message);}
+ if(!url&&Date.now()<uploadDeadline)try{url=await upload(file);}catch(e){console.warn(file+': Catbox upload failed: '+e.message);}
+ if(!url&&Date.now()>=uploadDeadline&&!globalThis.catboxDeadlineLogged){console.warn('Catbox time budget exhausted; remaining images will use Firebase fallback.');globalThis.catboxDeadlineLogged=true;}
  const local='/'+file;
  manifest[file]={sha256:hash,url:url||local,fallback:local,status:url?'catbox':'local-fallback'};
  if(url)catbox++;else fallback++;
