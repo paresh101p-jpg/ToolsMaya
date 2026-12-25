@@ -1,0 +1,29 @@
+# Tool-specific browser release tests
+
+For each new or updated live tool create scripts/release-tests/<slug>.mjs. Export an array named cases with at least these four distinct kinds: normal, invalid, boundary, repeat. Every case runs twice, at desktop and mobile viewport, against the real local application route. Add more cases for all primary features, downloads, files, formats and privacy. Tests must derive expected results independently, not read the implementation output and compare it with itself.
+
+Example contract (illustrative selectors, not a real test):
+
+```js
+export const cases = [
+  {kind:'normal', name:'2 + 3 produces 5', async run({page,check}) {
+    await page.locator('#first').fill('2');
+    await page.locator('#second').fill('3');
+    await page.locator('#calculate').click();
+    check((await page.locator('#result').innerText()).trim(), '5', 'correct result');
+  }},
+  // Add actual invalid, boundary and repeat/reset cases with expected outputs.
+];
+```
+
+The harness passes page, context, check(actual,expected,message), Node assert, baseURL, slug and viewport. Use check for independent output assertions. Do not catch failures, skip unsupported cases, intercept the feature under test, or use trivial assertions to bypass the gate. Use Playwright download.path() to inspect actual file contents/metadata. Include explicit file fixtures and verify output validity. The server implements clean URLs, not all Firebase headers/rewrites; verify live hosting separately.
+
+From repository root:
+- npm ci
+- npm install --no-save --package-lock=false playwright@1.62.1
+- npx playwright install chromium
+- node scripts/build_lite_catalog.mjs
+- node scripts/release-gate.mjs --base origin/master
+- node scripts/verify_seo.mjs
+
+The base comparison includes working-tree and untracked changes. Shared runtime changes require coverage for all live tools (legacy tools are not silently counted as passed). Missing coverage blocks release; migrate their tests instead of disabling checks. Run --managed to check all already migrated tools. --self-test checks the gate itself, not production tools. Automated checks cannot judge every editorial or testing claim; inspect real evidence as the master skill requires.

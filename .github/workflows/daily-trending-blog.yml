@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   trending-blog:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -35,6 +35,16 @@ jobs:
           node scripts/daily_trending_blog.mjs
           node scripts/generate_i18n.mjs
 
+      - name: Gate changed tool functionality and editorial content
+        run: |
+          set -euo pipefail
+          SCOPE="$(node scripts/release-gate.mjs --base HEAD --list)"
+          if [ "$SCOPE" != '[]' ]; then
+            npm install --no-save --package-lock=false playwright@1.62.1
+            npx playwright install --with-deps chromium
+            node scripts/release-gate.mjs --base HEAD
+            node scripts/verify_seo.mjs
+          fi
       - name: Commit & Push New Blog
         run: |
           git config user.name "github-actions[bot]"
@@ -42,6 +52,9 @@ jobs:
           git add blog/ assets/og/ es/ pt/ hi/ fr/ de/ ar/ ja/ zh/ id/ ko/ ru/ tr/ vi/ it/ pl/ nl/ sv/ da/ no/ fi/ he/ cs/ el/ th/ scripts/trending-blogs-state.json
           git diff --cached --quiet || git commit -m "Auto-publish daily trending blog (25 languages)"
           git pull --rebase --autostash origin master
+          if [ "$(node scripts/release-gate.mjs --base origin/master --list)" != '[]' ]; then
+            node scripts/release-gate.mjs --base origin/master
+          fi
           git push
 
       - name: Deploy to Firebase Hosting

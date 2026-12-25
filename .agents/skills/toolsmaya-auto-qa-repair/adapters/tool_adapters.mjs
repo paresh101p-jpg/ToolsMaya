@@ -172,8 +172,8 @@ export async function runDirectToolTest(tool, rootDir = process.cwd()) {
     }
 
     return {
-      status: 'PASS',
-      method: 'direct-jsdom',
+      status: 'SMOKE PASS',
+      method: 'direct-jsdom-smoke-only',
       casesExecuted: 1 + interactions,
       error: null
     };

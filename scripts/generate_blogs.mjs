@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { buildContent, kitFor, cleanEnd } from './tool_content.mjs';
+import { readEditorial, renderEditorialBody } from './editorial-content.mjs';
 
 /*
  * Builds the long-form guide for every live tool: /blog/<slug>
@@ -37,6 +38,7 @@ const esc = (v = '') =>
     .replace(/"/g, '&quot;');
 
 const SITE = 'https://toolsmaya.com';
+const schemaJSON = value => JSON.stringify(value).replace(/</g, '\\u003c');
 
 function makeTitle(name) {
   const short = name.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
@@ -114,8 +116,11 @@ for (const tool of targetTools) {
 
   const c = buildContent(tool);
   const kit = kitFor(tool);
-  const title = makeTitle(tool.name);
-  const description = makeDescription(tool);
+  const editorial = readEditorial(tool.slug);
+  const title = editorial?.title || makeTitle(tool.name);
+  const description = editorial?.description || makeDescription(tool);
+  const headline = editorial?.headline || `${tool.name}: Complete Guide, Benefits & Best Practices`;
+  if (editorial) c.faqs = editorial.faqs;
 
   const related = (() => {
     const others = liveTools.filter((t) => t.slug !== tool.slug);
@@ -174,10 +179,10 @@ for (const tool of targetTools) {
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: `${tool.name}: Complete Guide, Benefits & Best Practices`,
+    headline,
     image: [tool.imageUrl || `${SITE}/assets/og/tool-${tool.slug}.webp`],
-    datePublished: tool.updatedAt || today,
-    dateModified: today,
+    datePublished: editorial?.published || tool.updatedAt || today,
+    dateModified: editorial?.updated || today,
     inLanguage: 'en-US',
     author: { '@type': 'Organization', name: 'Tools Maya', url: `${SITE}/` },
     publisher: {
@@ -258,10 +263,10 @@ for (const tool of targetTools) {
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/styles.css" />
-  <script type="application/ld+json">${JSON.stringify(articleSchema)}</script>
-  <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
-  <script type="application/ld+json">${JSON.stringify(appSchema)}</script>
-  <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
+  <script type="application/ld+json">${schemaJSON(articleSchema)}</script>
+  ${!editorial || editorial.faqs.length ? `<script type="application/ld+json">${schemaJSON(faqSchema)}</script>` : ""}
+  <script type="application/ld+json">${schemaJSON(appSchema)}</script>
+  <script type="application/ld+json">${schemaJSON(breadcrumbSchema)}</script>
   <style>
     @media (max-width: 768px) {
       article, .tool-workspace, main.container {
@@ -308,11 +313,12 @@ for (const tool of targetTools) {
     <article class="tool-workspace" style="display:grid;gap:18px;">
       <div>
         <span class="badge-local">${esc(tool.category)}</span>
-        <h1 style="margin:12px 0 6px;font-size:1.8rem;">${esc(tool.name)}: Complete Guide, Benefits &amp; Best Practices</h1>
-        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Last updated: ${c.updated} &middot; 100% local-first browser utility</p>
+        <h1 style="margin:12px 0 6px;font-size:1.8rem;">${esc(headline)}</h1>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Last updated: ${editorial?.updated || c.updated} &middot; ${editorial ? 'By Maya · Tools Maya editorial voice' : '100% local-first browser utility'}</p>
         <a href="/?tool=${tool.slug}" class="btn-primary" style="display:inline-block;text-decoration:none;" data-open-tool="${tool.slug}">Open ${esc(tool.name)} &rarr;</a>
       </div>
 
+      ${editorial ? renderEditorialBody(editorial) : `
       <section>
         <h2>1. What does ${esc(tool.name)} do?</h2>
         ${c.intro.map((p) => `<p style="margin:8px 0 0;">${esc(p)}</p>`).join('\n        ')}
@@ -402,6 +408,8 @@ for (const tool of targetTools) {
           ${faqsHtml}
         </div>
       </section>
+
+      `}
 
       <section style="margin-top:20px;padding:18px;border-radius:14px;background:linear-gradient(135deg,rgba(99,102,241,0.18),rgba(14,165,233,0.15));border:1px solid rgba(125,211,252,0.35);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
         <div>
