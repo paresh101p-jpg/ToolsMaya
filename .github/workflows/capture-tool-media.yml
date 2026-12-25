@@ -6,6 +6,7 @@ on:
       - 'maya/**'
     paths:
       - '.github/workflows/capture-tool-media.yml'
+      - 'scripts/release-tests/image-compressor.mjs'
   workflow_dispatch:
     inputs:
       slug:

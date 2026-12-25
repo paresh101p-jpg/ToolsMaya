@@ -29,7 +29,7 @@ export const cases = [
       await page.locator('#ic-format').selectOption('image/jpeg');
       await page.locator('.ic-kb-preset[data-kb="50"]').click();
       check(await page.locator('#ic-target-kb').inputValue(), '50', '50 KB preset sets target input');
-      await capture?.('input', page.locator('#tool-workspace'));
+      await capture?.('input', page.locator('#ic-target-kb').locator('xpath=ancestor::section[1]'));
       await page.locator('#ic-compress').click();
       await page.waitForFunction(() => !document.querySelector('#ic-download-one')?.disabled);
       const note = (await page.locator('#ic-note').innerText()).trim();
@@ -41,7 +41,7 @@ export const cases = [
         check(bytes <= 50 * 1024, true, 'output bytes <= 50 KB');
       }
       check(src.startsWith('data:image/jpeg;base64,'), true, 'output format is JPEG data URL');
-      await capture?.('result', page.locator('#tool-workspace'));
+      await capture?.('result', page.locator('#ic-ba').locator('xpath=ancestor::section[1]'));
     }
   },
   {
