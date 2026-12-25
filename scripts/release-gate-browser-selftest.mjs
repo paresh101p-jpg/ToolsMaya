@@ -49,13 +49,18 @@ try{
   put('blog/double.html','<!doctype html><html><head><title>'+a.title+'</title><meta name="description" content="'+a.description+'"><link rel="canonical" href="https://toolsmaya.com/blog/double"><meta property="og:url" content="https://toolsmaya.com/blog/double"><script type="application/ld+json">'+JSON.stringify({'@type':'Article',headline:a.headline,datePublished:a.published,dateModified:a.updated})+'</script></head><body><h1>'+a.headline+'</h1><figure data-seo-hero></figure><a href="/?tool=double">Tool</a><a href="/stories/double">Story</a>'+renderEditorialBody(a)+'</body></html>');
   put('sitemap.xml','<urlset><url><loc>https://toolsmaya.com/blog/double</loc></url><url><loc>https://toolsmaya.com/tools/double</loc></url><url><loc>https://toolsmaya.com/stories/double</loc></url></urlset>');
   const spec=`export const cases=[
-    {kind:'normal',name:'normal',async run({page,check}){await page.locator('#n').fill('3');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'6');}},
+    {kind:'normal',name:'normal',async run({page,check,capture}){await page.locator('#n').fill('3');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'6');await capture?.('verified',page.locator('#result'));}},
     {kind:'invalid',name:'invalid',async run({page,check}){await page.locator('#calc').click();check(await page.locator('#result').innerText(),'Invalid');}},
     {kind:'boundary',name:'boundary',async run({page,check}){await page.locator('#n').fill('0');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'0');}},
     {kind:'repeat',name:'repeat',async run({page,check}){await page.locator('#n').fill('4');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'8');await page.locator('#reset').click();check(await page.locator('#result').innerText(),'');await page.locator('#n').fill('-2');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'-4');}}
   ];`;
   put('scripts/release-tests/double.mjs',spec);
   const positive=run();assert.equal(positive.status,0,positive.stdout+'\n'+positive.stderr);assert.match(positive.stdout,/8 real-browser cases/);assert.match(positive.stdout,/AMP PASS/);assert.match(positive.stdout,/CONTENT PASS double 390px/);
+  const captureScript=fileURLToPath(new URL('./capture-tool-media.mjs',import.meta.url));
+  const captured=spawnSync(process.execPath,[captureScript,'--slug=double','--case=normal'],{cwd:root,encoding:'utf8',timeout:120000});
+  assert.equal(captured.status,0,captured.stdout+'\n'+captured.stderr);
+  for(const width of [1280,390])assert.ok(fs.existsSync(path.join(assets,'verified-'+width+'.png')));
+  console.log('Screenshot capture PASS: verified expected result, desktop/mobile PNG files');
   const story=fs.readFileSync(path.join(root,'stories/double.html'),'utf8');
   put('stories/double.html',story.replace('The answer is 6.','The answer is 7.'));
   const stale=run();assert.equal(stale.status,1);assert.match(stale.stderr,/Stale story HTML/);

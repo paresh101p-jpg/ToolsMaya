@@ -1,0 +1,68 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+import {startServer} from './release-gate.mjs';
+const dirs=fs.existsSync('blog/page')?fs.readdirSync('blog/page').filter(n=>/^\d+$/.test(n)).map(Number).sort((a,b)=>a-b):[];
+const pages=[1,...dirs];
+const route=n=>n===1?'/blog/':'/blog/page/'+n+'/';
+const all=new Set();
+for(const n of pages){
+ const f=n===1?'blog/index.html':'blog/page/'+n+'/index.html',html=fs.readFileSync(f,'utf8');
+ const slugs=[...html.matchAll(/<a href="\/blog\/([a-z0-9-]+)" class="tool-card"/g)].map(m=>m[1]);
+ assert.ok(slugs.length>0&&slugs.length<=20,'Invalid card count '+f);
+ if(n!==pages.at(-1))assert.equal(slugs.length,20);
+ for(const s of slugs){assert.ok(!all.has(s),'Repeated guide '+s);all.add(s);}
+ assert.ok(html.includes('rel="canonical" href="https://toolsmaya.com'+route(n)+'"'),'Wrong pagination canonical '+f);
+ if(n>1){assert.ok(html.includes('<title>Tools Maya Blog — Page '+n+'</title>'));const og=html.match(/property="og:url" content="([^"]+)"/);if(og)assert.equal(og[1],'https://toolsmaya.com'+route(n));}
+ for(const m of html.matchAll(/<img\b[^>]*\bsrc="(\/assets\/og\/[^"]+)"/g)){assert.ok(fs.existsSync(m[1].slice(1).split('?')[0]),'Broken local image '+m[1]);}
+}
+const expected=fs.readdirSync('blog').filter(f=>f.endsWith('.html')&&f!=='index.html').length;
+assert.equal(all.size,expected,'Blog archive omitted guide');
+const {server,baseURL}=await startServer();let browser;
+try {
+ browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{})});
+ for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
+  const context=await browser.newContext({viewport,serviceWorkers:'block'});
+  const page=await context.newPage();page.setDefaultTimeout(15000);
+  await page.route('**/*',r=>r.request().url().startsWith(baseURL+'/')?r.continue():r.abort());
+  const routes=['/','/about','/contact','/privacy-policy','/tools/','/tools/fraction-to-decimal','/blog/','/blog/fraction-to-decimal','/stories/',route(2),route(pages.at(-1))];
+  let footer;
+  for(const r of routes){
+   assert.ok((await page.goto(baseURL+r,{waitUntil:'domcontentloaded'}))?.ok(),'Missing route '+r);
+   await page.locator('body > header.topbar').waitFor({state:'visible'});await page.locator('body > footer.site-footer').waitFor({state:'attached'});
+   const info=await page.evaluate(()=>({position:getComputedStyle(document.querySelector('body > header.topbar')).position,overflow:document.documentElement.scrollWidth>innerWidth+2,links:[...document.querySelectorAll('body > footer.site-footer a')].map(a=>a.getAttribute('href'))}));
+   assert.equal(info.position,'sticky',r);assert.equal(info.overflow,false,r+' overflow');
+   if(!footer)footer=info.links;else assert.deepEqual(info.links,footer,'Footer differs '+r);
+   if(r!=='/'){
+    assert.equal(await page.locator('header.topbar a[href="/blog/"]').count(),1);
+    await page.evaluate(()=>window.scrollTo(0,Math.min(800,document.documentElement.scrollHeight-innerHeight)));
+    await page.waitForTimeout(100);
+    const box=await page.locator('header.topbar').boundingBox();
+    assert.ok(box&&box.y>=-1&&box.y<=20,'Header not sticking '+r+' '+JSON.stringify(box));
+   }
+   if(r===route(1)||r===route(2)||r===route(pages.at(-1))){
+    const cards=page.locator('main .tools-grid > a.tool-card');
+    const n=await cards.count();assert.ok(n>0&&n<=20);
+    if(r!==route(pages.at(-1)))assert.equal(n,20);
+    await page.evaluate(()=>document.querySelectorAll('main .tools-grid img').forEach(i=>{i.loading='eager';}));
+    await page.waitForFunction(()=>[...document.querySelectorAll('main .tools-grid img')].every(i=>i.complete&&i.naturalWidth>0),{},{timeout:20000});
+    const decode=await page.evaluate(async()=>Promise.all([...document.querySelectorAll('main .tools-grid img')].map(async i=>{try{await i.decode();return i.naturalWidth>0;}catch{return false;}})));
+    assert.ok(decode.every(Boolean),'Blog thumbnails failed to decode '+r);
+   }
+   console.log('SHELL PASS '+r+' '+viewport.width+'px');
+  }
+  await page.goto(baseURL+'/blog/',{waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('.tm-blog-pages [aria-current="page"]').innerText(),'1');
+  await page.locator('.tm-blog-pages a[rel="next"]').click();
+  await page.waitForURL('**/blog/page/2/');
+  assert.equal(await page.locator('.tm-blog-pages [aria-current="page"]').innerText(),'2');
+  await page.locator('.tm-blog-pages a[rel="prev"]').click();
+  await page.waitForURL('**/blog/');
+  await page.locator('#theme-toggle').click();
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  await page.locator('#theme-toggle').click();
+  assert.equal(await page.locator('html').getAttribute('data-theme'),null);
+  await context.close();
+ }
+ console.log('Hosting presentation PASS: '+all.size+' unique blog links, '+pages.length+' paginated routes, shared sticky header/footer, real image decode and navigation.');
+}finally{await browser?.close();await new Promise(r=>server.close(r));}
