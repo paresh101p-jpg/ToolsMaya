@@ -1,0 +1,60 @@
+name: Google SEO API connection check (no deployment)
+on:
+  push:
+    branches: [seo-api-check-20261225]
+    paths: ['.github/workflows/google-seo-connection-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Check credentials without printing them or user data
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          CRUX_API_KEY: ${{ secrets.CRUX_API_KEY }}
+        run: |
+          node --input-type=module <<'JS'
+          import { google } from 'googleapis';
+          let stage = 'credentials';
+          try {
+            const raw=process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
+            if(!raw) throw new Error('missing');
+            let c;
+            try { c=JSON.parse(raw); } catch { console.log('GSC credential JSON invalid'); throw new Error('invalid'); }
+            console.log('GSC format='+Boolean(c.type==='service_account' && c.client_email && c.private_key));
+            console.log('Matches service account already authorized in GSC='+Boolean(c.client_email==='firebase-adminsdk-fbsvc@krishna-vibez.iam.gserviceaccount.com'));
+            stage='oauth';
+            const auth=new google.auth.GoogleAuth({credentials:c,scopes:['https://www.googleapis.com/auth/webmasters']});
+            const client=await auth.getClient();
+            await client.getAccessToken();
+            console.log('GSC OAuth token obtained successfully');
+            stage='sites.list';
+            const api=google.webmasters({version:'v3',auth});
+            const list=await api.sites.list();
+            const match=(list.data.siteEntry||[]).find(x=>x.siteUrl==='sc-domain:toolsmaya.com');
+            console.log('GSC domain property authorized='+Boolean(match && match.permissionLevel!=='siteUnverifiedUser'));
+            if(!match) throw new Error('property missing');
+            stage='searchanalytics.query';
+            await api.searchanalytics.query({siteUrl:'sc-domain:toolsmaya.com',requestBody:{startDate:'2026-12-01',endDate:'2026-12-20',rowLimit:1}});
+            console.log('GSC search analytics succeeded');
+            stage='URL inspection';
+            await google.searchconsole({version:'v1',auth}).urlInspection.index.inspect({requestBody:{siteUrl:'sc-domain:toolsmaya.com',inspectionUrl:'https://toolsmaya.com/'}});
+            console.log('GSC URL inspection succeeded');
+          } catch(e) {
+            const status=e?.response?.status;
+            const body=e?.response?.data;
+            const reasons=[...(Array.isArray(body?.error?.errors)?body.error.errors:[]),...(Array.isArray(body?.error?.details)?body.error.details:[])].map(x=>x.reason).filter(x=>typeof x==='string'&&/^[A-Za-z_]{1,60}$/.test(x));
+            const oauthError=typeof body?.error==='string'&&/^[A-Za-z_]{1,60}$/.test(body.error)?body.error:'';
+            console.log('GSC failed at '+stage+'; HTTP '+(Number.isInteger(status)?status:'none')+'; reasons '+JSON.stringify(reasons)+'; OAuth '+oauthError);
+          }
+          console.log('CrUX API key configured='+Boolean(process.env.CRUX_API_KEY));
+          JS
