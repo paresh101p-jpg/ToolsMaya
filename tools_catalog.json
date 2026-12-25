@@ -1278,10 +1278,11 @@
       "slug": "image-compressor",
       "name": "Image Compressor",
       "category": "Image & Media",
-      "description": "Compress images locally on canvas — adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.",
+      "description": "Compress images locally on canvas — target max file size (KB) mode, adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.",
       "status": "live",
-      "updatedAt": "2026-12-17",
+      "updatedAt": "2026-12-25",
       "features": [
+        "Target max file size (KB) binary-search mode for JPG and WEBP with 50/100/200/500 KB presets.",
         "Reduce file size with a quality slider (JPG/WEBP) or dimension downscale (PNG).",
         "Optional max width/height to shrink large images before compression.",
         "Per-image preview showing original vs compressed size and percent saved.",

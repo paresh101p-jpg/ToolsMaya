@@ -53,6 +53,18 @@ export function mount(container) {
             <input type="color" id="ic-bgcolor" value="#ffffff" style="width:100%;height:42px;margin-top:8px;border:1px solid var(--border-outer);border-radius:10px;background:var(--bg);padding:2px;cursor:pointer;"/>
           </div>
         </div>
+        <div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end;">
+          <div>
+            <label for="ic-target-kb" style="font-size:0.8rem;opacity:0.8;">Target max size (KB, optional — JPG/WEBP)</label>
+            <input type="number" id="ic-target-kb" min="5" step="5" placeholder="e.g. 100 (leave blank for manual quality)" style="${inputStyle}"/>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;padding-bottom:2px;">
+            <button type="button" class="ic-kb-preset" data-kb="50" style="${smallBtn}">50 KB</button>
+            <button type="button" class="ic-kb-preset" data-kb="100" style="${smallBtn}">100 KB</button>
+            <button type="button" class="ic-kb-preset" data-kb="200" style="${smallBtn}">200 KB</button>
+            <button type="button" class="ic-kb-preset" data-kb="500" style="${smallBtn}">500 KB</button>
+          </div>
+        </div>
         <div style="margin-top:10px;">
           <label style="font-size:0.8rem;opacity:0.8;">File name rule (optional)</label>
           <input type="text" id="ic-namerule" placeholder="e.g. prefix: my_  OR suffix: _small  OR pattern: {name}_opt" style="${inputStyle}"/>
@@ -252,6 +264,11 @@ export function mount(container) {
     return { w: Math.max(1, Math.round(tw)), h: Math.max(1, Math.round(th)) };
   }
 
+  function dataUrlBytes(dataUrl) {
+    const b64 = (dataUrl.split(',')[1] || '');
+    return Math.ceil((b64.length * 3) / 4);
+  }
+
   async function compressOne(f) {
     const { w, h } = computeTarget(f);
     const canvas = document.createElement('canvas');
@@ -264,12 +281,58 @@ export function mount(container) {
       ctx.fillRect(0, 0, w, h);
     }
     ctx.drawImage(f.imgEl, 0, 0, f.w, f.h, 0, 0, w, h);
+
+    const targetKbVal = parseFloat($('ic-target-kb').value);
+    const useTarget = Number.isFinite(targetKbVal) && targetKbVal >= 5 && format !== 'image/png';
+    if (useTarget) {
+      const targetBytes = Math.round(targetKbVal * 1024);
+      let lo = 0.05;
+      let hi = 0.95;
+      let bestFit = null;
+      let smallest = null;
+      for (let i = 0; i < 10; i++) {
+        const mid = (lo + hi) / 2;
+        const dataUrl = canvas.toDataURL(format, mid);
+        const csize = dataUrlBytes(dataUrl);
+        if (!smallest || csize < smallest.csize) {
+          smallest = { dataUrl, csize, usedQuality: mid };
+        }
+        if (csize <= targetBytes) {
+          bestFit = { dataUrl, csize, usedQuality: mid };
+          lo = mid;
+        } else {
+          hi = mid;
+        }
+      }
+      const chosen = bestFit || smallest;
+      return {
+        ...f,
+        compressedUrl: chosen.dataUrl,
+        cw: w,
+        ch: h,
+        cformat: format,
+        csize: chosen.csize,
+        usedQuality: chosen.usedQuality,
+        targetKb: targetKbVal,
+        targetMet: Boolean(bestFit)
+      };
+    }
+
     const quality = parseFloat($('ic-quality').value);
     const q = format === 'image/png' ? undefined : quality;
     const dataUrl = canvas.toDataURL(format, q);
-    const b64 = dataUrl.split(',')[1] || '';
-    const csize = Math.ceil((b64.length * 3) / 4);
-    return { ...f, compressedUrl: dataUrl, cw: w, ch: h, cformat: format, csize };
+    const csize = dataUrlBytes(dataUrl);
+    return {
+      ...f,
+      compressedUrl: dataUrl,
+      cw: w,
+      ch: h,
+      cformat: format,
+      csize,
+      usedQuality: q,
+      targetKb: 0,
+      targetMet: true
+    };
   }
 
   $('ic-format').addEventListener('change', () => {
@@ -318,8 +381,23 @@ export function mount(container) {
     updateSlider();
     $('ic-compress').disabled = false;
     $('ic-compress').textContent = 'Compress';
-    $('ic-note').textContent = `${files.filter((f) => f.compressedUrl).length} image(s) compressed. Select a card to compare before/after.`;
-    $('ic-note').style.color = 'var(--success)';
+    const okCount = files.filter((f) => f.compressedUrl).length;
+    const targetKbVal = parseFloat($('ic-target-kb').value);
+    const format = $('ic-format').value;
+    const missedTarget = files.filter((f) => f.compressedUrl && f.targetKb > 0 && !f.targetMet);
+    if (Number.isFinite(targetKbVal) && targetKbVal >= 5 && format === 'image/png') {
+      $('ic-note').textContent = `${okCount} PNG(s) compressed. Note: PNG is lossless and ignores Target KB — switch to JPG or WEBP to hit a size cap.`;
+      $('ic-note').style.color = 'var(--warning, #d97706)';
+    } else if (missedTarget.length > 0) {
+      $('ic-note').textContent = `${okCount} image(s) compressed. ${missedTarget.length} could not reach ${targetKbVal} KB at lowest quality — lower max width/height to shrink further.`;
+      $('ic-note').style.color = 'var(--warning, #d97706)';
+    } else if (Number.isFinite(targetKbVal) && targetKbVal >= 5) {
+      $('ic-note').textContent = `${okCount} image(s) compressed under ${targetKbVal} KB. Select a card to compare before/after.`;
+      $('ic-note').style.color = 'var(--success)';
+    } else {
+      $('ic-note').textContent = `${okCount} image(s) compressed. Select a card to compare before/after.`;
+      $('ic-note').style.color = 'var(--success)';
+    }
   });
 
   function downloadUrl(url, name) {
@@ -394,6 +472,12 @@ export function mount(container) {
 
   $('ic-quality').addEventListener('input', () => {
     $('ic-quality-label').textContent = Math.round(parseFloat($('ic-quality').value) * 100) + '%';
+  });
+
+  container.querySelectorAll('.ic-kb-preset').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      $('ic-target-kb').value = btn.dataset.kb || '';
+    });
   });
 
   window.addEventListener('resize', () => {
