@@ -133,7 +133,7 @@ export const cases = [
       for(let i=0;i<4;i++) await grades.nth(i).selectOption(['93','73','0','83'][i]);
       check(await page.locator('#gpa-value').innerText(),'67.2%','571 / 8.5');
       check(await page.locator('#gpa-us').innerText(),'2.35','convert each class then weight: 20 / 8.5');
-      check((await page.locator('#gpa-us-label').innerText()).includes('Estimated'),true,'conversion labeled as estimate');
+      check((await page.locator('#gpa-us-label').innerText()).toLowerCase().includes('estimated'),true,'conversion labeled as estimate');
       check((await page.locator('#gpa-msg').innerText()).includes('school policy'),true,'policy limitation visible');
     }
   },
