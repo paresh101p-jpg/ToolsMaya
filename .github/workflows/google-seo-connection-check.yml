@@ -58,4 +58,27 @@ jobs:
             console.log('GSC failed at '+stage+'; HTTP '+(Number.isInteger(status)?status:'none')+'; reasons '+JSON.stringify(reasons)+'; OAuth '+oauthError);
           }
           console.log('CrUX API key configured='+Boolean(process.env.CRUX_API_KEY));
+          if (process.env.CRUX_API_KEY) {
+            try {
+              const response = await fetch('https://chromeuxreport.googleapis.com/v1/records:queryRecord?key='+encodeURIComponent(process.env.CRUX_API_KEY), {
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({origin:'https://toolsmaya.com',formFactor:'PHONE'})
+              });
+              const data=await response.json();
+              if (response.ok) {
+                console.log('CrUX real API request=PASS; record available=true');
+              } else {
+                const reason=String(data?.error?.status||'UNKNOWN').replace(/[^A-Z_]/g,'').slice(0,60);
+                console.log('CrUX real API request=FAIL; HTTP '+response.status+'; status '+reason);
+                process.exitCode=1;
+              }
+            } catch (e) {
+              console.log('CrUX real API request=FAIL; network error');
+              process.exitCode=1;
+            }
+          } else {
+            console.log('CrUX real API request=FAIL; key missing');
+            process.exitCode=1;
+          }
           JS
