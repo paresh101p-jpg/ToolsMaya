@@ -100,6 +100,17 @@ jobs:
               raise SystemExit(f'BLOCKED: screenshot set {total:,} bytes exceeds 1.8 MiB')
           print(f'PASS: optimized screenshots total {total:,} bytes')
           PY
+      - name: Upload screenshots to Catbox with local fallback
+        env:
+          SLUG: ${{ inputs.slug || 'image-compressor' }}
+          CATBOX_USERHASH: ${{ secrets.CATBOX_USERHASH }}
+        run: |
+          node scripts/publish-story-media.mjs --slug="$SLUG"
+      - name: Record Catbox URLs and fallback paths
+        env:
+          SLUG: ${{ inputs.slug || 'image-compressor' }}
+        run: |
+          cat "assets/story/$SLUG/media-urls.json"
       - name: Upload captured media artifact
         uses: actions/upload-artifact@v4
         with:
@@ -107,4 +118,5 @@ jobs:
           path: |
             assets/story/${{ inputs.slug || 'image-compressor' }}/*.png
             ${{ runner.temp }}/capture-meta.json
+            assets/story/${{ inputs.slug || 'image-compressor' }}/media-urls.json
           retention-days: 7
