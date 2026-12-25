@@ -390,7 +390,26 @@ if (process.argv.includes('--json')) {
   console.log(`Functional tests: ${functionalTests.summary.tested} tested, ${functionalTests.summary.mounted} mounted, ${functionalTests.summary.failures} failure(s)`);
   console.log(`Beta tools: ${toolStatus.count}${toolStatus.count ? ` — ${Object.keys(toolStatus.tools).join(', ')}` : ''}`);
   if (!open.length) console.log('✅ No open bugs.');
+  // Keep CI logs actionable: report repeated broken image references as groups.
+  // Every finding remains in the JSON tracker and still counts toward CI failure.
+  const brokenImages = open.filter((b) => b.rule === 'broken-link' && /\.(?:png|jpe?g|webp|svg|gif|avif)(?:[?#]|$)/i.test(b.title));
+  const imageGroups = new Map();
+  for (const bug of brokenImages) {
+    const url = bug.title.match(/Broken link "([^"]+)"/)?.[1] || bug.title;
+    const group = imageGroups.get(url) || { count: 0, examples: [] };
+    group.count++;
+    if (group.examples.length < 2) group.examples.push(bug.file);
+    imageGroups.set(url, group);
+  }
+  if (brokenImages.length) {
+    console.log(`Broken image references: ${brokenImages.length} across ${imageGroups.size} distinct URLs (not ${brokenImages.length} distinct images).`);
+    for (const [url, group] of [...imageGroups].sort((a, b) => b[1].count - a[1].count).slice(0, 30)) {
+      console.log(`🟡 [IMAGE] ${url} — ${group.count} pages; examples: ${group.examples.join(', ')}`);
+    }
+    if (imageGroups.size > 30) console.log(`... ${imageGroups.size - 30} more image URLs in .github/bug_tracker.json`);
+  }
   for (const bug of open) {
+    if (brokenImages.includes(bug)) continue;
     console.log(`${icon[bug.severity] || '•'} [${bug.type.toUpperCase()}] ${bug.title} — ${bug.file}`);
   }
   const fixed = tracker.bugs.filter((b) => b.status === 'fixed').length;
