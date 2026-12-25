@@ -1,0 +1,392 @@
+{
+  "title": "Concrete Calculator — Slab, Footing, Post Hole & Stairs | Tools Maya",
+  "description": "Estimate cubic yards, concrete bags, rebar, weight, and cost for slabs, footings, columns, stairs, post holes, and curbs in US or metric units with zero uploads.",
+  "headline": "How to Estimate Concrete Volume, Bags, and Cost Without Coming Up Short",
+  "published": "2026-12-05",
+  "updated": "2026-12-25",
+  "sourceSha256": "6f5d02a78c18623b095db3d44b22240ded7022c21b695b41a80e7ee0c990d3f9",
+  "sections": [
+    {
+      "heading": "Why small measurement mistakes turn into short pours",
+      "paragraphs": [
+        "Ordering too little concrete mid-pour leaves cold joints and forces a rushed trip back to the hardware store. The most common cause is mixing units — multiplying feet by inches without dividing by 12 — or forgetting to account for ground unevenness, form flex, and leftover mix in the wheelbarrow.",
+        "This calculator converts every thickness, depth, rise, and run into consistent units before adding your chosen waste margin. Switching between US imperial (feet/inches, cubic yards) and metric (metres/centimetres, cubic metres) now converts inches accurately using 2.54 cm per inch instead of dividing by 12."
+      ]
+    },
+    {
+      "heading": "Choosing the right shape: slabs, footings, post holes, and stairs",
+      "paragraphs": [
+        "A 10×10 ft patio at 4 in thick uses 33.33 ft³ of concrete before waste; adding 10% overage brings the total to 36.67 ft³ (1.36 yd³), which rounds up to 62 bags of 80 lb pre-mixed concrete. At $6 per bag that is $372.00 before tax and tools.",
+        "Footings and fence post holes are easy to mix up when a tool shares the same depth field. In this updated version, Footing / strip keeps its own Depth (in) field defaulting to 8 in, while Post hole / fence post uses a separate Hole depth (in) field defaulting to 24 in and subtracts the wood post displacement from each cylinder while reporting gravel base separately."
+      ]
+    },
+    {
+      "heading": "Bagged mix vs. ready-mix delivery",
+      "paragraphs": [
+        "For small repairs, post holes, and pads under about 1 cubic yard, bagged mix keeps costs predictable and avoids short-load truck fees. Once a project climbs past 1.5 to 2 cubic yards, hauling 70 to 100+ heavy 80 lb bags quickly becomes exhausting, and ready-mix delivery usually wins on time and consistency.",
+        "Enter your local supplier's price per cubic yard and optional minimum-load fee. When your total volume falls below the typical minimum threshold (3 yd³ imperial or 2.3 m³ metric), the breakdown adds the short-load fee automatically so you can compare true delivered cost against bags."
+      ]
+    },
+    {
+      "heading": "Common mistakes, validation, and limits",
+      "paragraphs": [
+        "Leaving a required dimension blank, entering a negative thickness, or setting waste above 50% now clears stale results instead of silently turning bad inputs into zero. Fix the highlighted field in the status line to recalculate.",
+        "Bag yields are typical estimates (0.60 ft³ for 80 lb, 0.45 ft³ for 60 lb, 0.30 ft³ for 40 lb). Always check the yield printed on the specific brand you buy, and treat the rebar grid estimate as a material takeoff guide rather than a stamped structural engineering plan."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "How many 80 lb bags of concrete are in a cubic yard?",
+      "At a typical yield of 0.60 ft³ per 80 lb bag, one cubic yard (27 ft³) takes 45 bags. Always add 5–10% extra for waste and uneven sub-base."
+    ],
+    [
+      "Why do footing and post hole shapes have different default depths?",
+      "Footing strips typically start around 8 in deep, while fence post holes are commonly 24 in or deeper. Each shape now maintains its own independent depth field so switching shapes never overwrites your measurement."
+    ],
+    [
+      "How much concrete should I add for waste?",
+      "Use 10% for standard slabs and patios on a well-leveled sub-base, or 10–15% for irregular trenches, footings, and stairs."
+    ],
+    [
+      "Does switching from imperial to metric preserve my dimensions accurately?",
+      "Yes. Lengths convert at 3.28084 ft per metre and small dimensions (thickness, depth, diameter, rise, run) convert at 2.54 cm per inch."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "Quikrete — Concrete Calculator & Bag Yield Reference",
+      "url": "https://www.quikrete.com/calculator/main.asp"
+    },
+    {
+      "label": "National Ready Mixed Concrete Association (NRMCA) — Resources",
+      "url": "https://www.nrmca.org/"
+    }
+  ],
+  "example": {
+    "input": "10×10 ft slab, 4 in thick, 10% waste, 80 lb bags at $6.00 each",
+    "expected": "1.36 yd³ total concrete, 62 bags (rounded up), $372.00 bag cost"
+  },
+  "landing": {
+    "title": "Concrete Calculator — Free Volume, Bag & Cost Estimator | Tools Maya",
+    "description": "Calculate concrete cubic yards, bags, weight, rebar, and ready-mix cost for slabs, footings, columns, stairs, post holes, and curbs locally in your browser.",
+    "tagline": "Fast, private concrete volume, bag count, rebar, and cost estimates for US and metric pours.",
+    "intro": [
+      "Plan patios, footings, columns, stairs, fence post holes, and curbs with consistent unit conversion, waste overage, and side-by-side bag vs. ready-mix cost estimates."
+    ],
+    "features": [
+      ["Seven project shapes", "Slab, footing, round column, square column, stairs, post hole, and curb/gutter."],
+      ["Independent depth fields", "Footing strips default to 8 in Depth while post holes keep their own 24 in Hole depth."],
+      ["Accurate metric toggle", "Converts inches at 2.54 cm per inch and feet at 3.28084 ft per metre."],
+      ["Rebar & short-load fee", "Calculates slab/footing rebar grids and flags ready-mix delivery minimums."],
+      ["Input validation", "Clears stale outputs on empty, negative, or out-of-range values."]
+    ],
+    "steps": [
+      ["Pick units", "Choose Feet / inches or Metres / cm."],
+      ["Choose a shape", "Select slab, footing, column, stairs, post hole, or curb."],
+      ["Enter measurements", "Fill dimensions, waste percentage, bag size, and local prices."],
+      ["Review totals", "Check cubic yards, rounded-up bags, weight, and rebar takeoff."],
+      ["Copy summary", "Use one-click copy for supplier quotes or project notes."]
+    ],
+    "limitations": "Bag yields and ready-mix minimum-load thresholds are typical industry defaults; confirm exact yield on the bag label and local engineering codes for load-bearing structures."
+  },
+  "research": {
+    "keyword": "concrete calculator",
+    "market": "US",
+    "ideaSource": "https://toolsmaya.com/?tool=concrete-calculator",
+    "volume": null,
+    "provider": "Not verified",
+    "checkedAt": "2026-12-25",
+    "selection": {
+      "chosenSlug": "concrete-calculator",
+      "approvedAt": "2026-12-25",
+      "approval": "approved",
+      "candidates": [
+        {
+          "mode": "repair",
+          "slug": "concrete-calculator",
+          "critical": true,
+          "reproduction": "tools/concrete-calculator.js had duplicate FIELD_DEFS keys (depth overwritten from 8 to 24 in labeled 'Hole depth', thickness overwritten to 'Slab thickness'), setUnits divided inches by 12 instead of multiplying by 2.54 for cm, stairs formula displayed width divided by 12, and invalid/negative inputs silently became 0.",
+          "problem": "Duplicate FIELD_DEFS keys caused footing depth to default to 24 in labeled Hole depth, imperial-to-metric inch conversion was off by ~30x, and invalid inputs silently coerced to zero.",
+          "change": "Separate holeDepth from depth, fix inch-to-cm conversion to 2.54, fix stairs formula width display, add input validation that clears stale outputs, and add 6 Playwright release tests with real captured media.",
+          "benefit": "Contractors and DIYers get accurate footing/posthole defaults, correct metric conversions, clear error recovery, and verified calculations.",
+          "acceptance": "10x10x4in slab with 10% waste outputs 1.36 yd³ and 62 bags ($372.00); footing shows Depth (in) default 8; invalid/negative inputs clear outputs; metric conversion converts 4 in to 10.16 cm.",
+          "keyword": "concrete calculator",
+          "evidence": [
+            {
+              "kind": "bug",
+              "url": "https://toolsmaya.com/?tool=concrete-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Duplicate FIELD_DEFS depth/thickness keys and incorrect inch-to-cm conversion in tools/concrete-calculator.js"
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/concrete-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Legacy tool lacked release tests, current editorial digest, and verified story assets"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=concrete-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Pure client-side math fix with deterministic expected outputs"
+            }
+          ],
+          "scores": { "demand": 0, "gap": 0, "search": 0, "distinct": 0, "feasibility": 0, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "age-calculator",
+          "problem": "Missing browser release tests and current editorial digest.",
+          "change": "Add release tests and verified editorial content.",
+          "benefit": "Improves reliability of date difference calculations.",
+          "acceptance": "All date modes pass 6+ Playwright checks.",
+          "keyword": "age calculator",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/?tool=age-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Listed on legacy-migration.mjs shortlist missing browser-test, current-editorial, verified-story-assets"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/blog/age-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Client-side date utility"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=age-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "No server upload"
+            }
+          ],
+          "scores": { "demand": 0, "gap": 0, "search": 0, "distinct": 0, "feasibility": 0, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "archery-calculator",
+          "problem": "Missing browser release tests and current editorial digest.",
+          "change": "Add release tests and verified editorial content.",
+          "benefit": "Verified scoring calculations across target formats.",
+          "acceptance": "Passes 6+ Playwright checks.",
+          "keyword": "archery score calculator",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/?tool=archery-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Listed on legacy-migration.mjs shortlist"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/blog/archery-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Client-side scoring math"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=archery-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Runs locally in browser"
+            }
+          ],
+          "scores": { "demand": 0, "gap": 0, "search": 0, "distinct": 0, "feasibility": 0, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "gravel-mulch-calculator",
+          "problem": "DIYers planning patio bases need gravel/mulch coverage alongside concrete pours.",
+          "change": "New coverage estimator for gravel, crushed stone, and mulch.",
+          "benefit": "Estimates cubic yards and bags for sub-base materials.",
+          "acceptance": "Passes 6+ Playwright checks.",
+          "keyword": "gravel calculator",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://www.quikrete.com/calculator/main.asp",
+              "checkedAt": "2026-12-25",
+              "observed": "Separate material calculators exist on supplier sites"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=concrete-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Similar client-side volume math"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "Client-side only"
+            }
+          ],
+          "scores": { "demand": 0, "gap": 0, "search": 0, "distinct": 0, "feasibility": 0, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "deck-joist-spacing-calculator",
+          "problem": "Homeowners building decks need joist count and spacing estimates.",
+          "change": "New client-side deck framing estimator.",
+          "benefit": "Quick joist and beam layout count.",
+          "acceptance": "Passes 6+ Playwright checks.",
+          "keyword": "deck joist calculator",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://www.nrmca.org/",
+              "checkedAt": "2026-12-25",
+              "observed": "Not prioritized over verified concrete-calculator bug"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "Client-side geometry math"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "Client-side only"
+            }
+          ],
+          "scores": { "demand": 0, "gap": 0, "search": 0, "distinct": 0, "feasibility": 0, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "fence-picket-material-calculator",
+          "problem": "After calculating fence post concrete, owners need picket and rail counts.",
+          "change": "New fence material takeoff calculator.",
+          "benefit": "Estimates posts, rails, and pickets.",
+          "acceptance": "Passes 6+ Playwright checks.",
+          "keyword": "fence picket calculator",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://www.quikrete.com/calculator/main.asp",
+              "checkedAt": "2026-12-25",
+              "observed": "Companion project need not prioritized over critical bug fix"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "Client-side arithmetic"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "Client-side only"
+            }
+          ],
+          "scores": { "demand": 0, "gap": 0, "search": 0, "distinct": 0, "feasibility": 0, "privacy": 0, "maintenance": 0 }
+        }
+      ]
+    }
+  },
+  "qualityReview": {
+    "userProblem": "Incorrect footing depth defaults, broken imperial-to-metric inch conversion, stairs formula display bug, and silent zero coercion on invalid inputs.",
+    "originalValue": "Separates footing depth from post hole depth, fixes 2.54 cm/in conversion, fixes stairs formula display, and clears stale outputs on invalid input.",
+    "limitations": "Bag yields and minimum-load delivery fees are editable industry defaults, not structural engineering specifications.",
+    "intentDifference": "Guide teaches readers how to avoid short pours, choose bagged vs. ready-mix, and verify inputs; landing page summarizes features and steps.",
+    "testEvidence": "6 Playwright browser cases in scripts/release-tests/concrete-calculator.mjs including 2 invalid-input/recovery cases and real Chromium screenshot capture run 51820565063.",
+    "verifiedClaims": [
+      {
+        "claim": "10×10 ft slab at 4 in with 10% waste requires 1.36 yd³ and 62 bags (80 lb) at $372.00.",
+        "evidence": "Verified in node unit check and GitHub CI capture run 51820565063."
+      },
+      {
+        "claim": "Footing Depth (in) defaults to 8 in and post hole Hole depth (in) defaults to 24 in independently.",
+        "evidence": "Verified in tools/concrete-calculator.js FIELD_DEFS and release test."
+      }
+    ],
+    "readerReview": {
+      "problem": "Mixing units or trusting stale defaults leads to ordering too little concrete mid-pour.",
+      "practicalAction": "Enter exact dimensions in US or metric, add 10% waste, compare 80 lb bags vs. ready-mix delivery with short-load fee.",
+      "limitations": "Default yields are typical pre-mixed estimates; verify bag labels and local codes.",
+      "troubleshooting": "If results show dashes (—), check the status line for empty, negative, or out-of-range (>50% waste) inputs.",
+      "sources": [
+        {
+          "url": "https://www.quikrete.com/calculator/main.asp",
+          "claim": "Typical pre-mixed bag yield reference for 80 lb, 60 lb, and 40 lb bags."
+        },
+        {
+          "url": "https://www.nrmca.org/",
+          "claim": "Ready-mix concrete industry guidance and volume planning context."
+        }
+      ],
+      "testCases": [
+        "10x10 ft slab at 4 in with 10 percent waste calculates exact volume and bags",
+        "footing shape shows Depth (in) with default 8 and calculates exact strip volume",
+        "empty dimension input clears stale outputs and recovers on valid input",
+        "negative depth and out-of-range waste show validation errors and recover",
+        "posthole subtracts post displacement and stairs formula shows width in ft",
+        "imperial to metric unit toggle converts inches to centimetres accurately"
+      ]
+    }
+  },
+  "story": {
+    "title": "Concrete Volume & Bag Calculator Guide",
+    "description": "Visual walkthrough showing how to estimate concrete cubic yards, 80 lb bags, and cost accurately in US or metric units.",
+    "poster": {
+      "src": "/assets/story/concrete-calculator/poster-portrait.png",
+      "alt": "Tools Maya Concrete Calculator preview rendered on a portrait card",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "Avoid running short on concrete mid-pour",
+        "body": "Mixing feet and inches or trusting stale defaults leads to cold joints. Calculate exact volume and waste first.",
+        "image": {
+          "src": "/assets/story/concrete-calculator/result-390.png",
+          "alt": "Tools Maya Concrete Calculator result card on mobile",
+          "width": 312,
+          "height": 633
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Enter slab dimensions",
+        "body": "Tested input: 10×10 ft slab, 4 in thick, 10% waste, 80 lb bags at $6.00 each.",
+        "image": {
+          "src": "/assets/story/concrete-calculator/input-1280.png",
+          "alt": "Concrete Calculator input form with 10x10 ft slab at 4 in thickness and 10% waste",
+          "width": 1042,
+          "height": 451
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "See exact volume and bags",
+        "body": "Result: 1.36 yd³ total concrete, 62 bags (rounded up), $372.00 bag cost.",
+        "image": {
+          "src": "/assets/story/concrete-calculator/result-1280.png",
+          "alt": "Concrete Calculator result showing 1.36 yd³, 62 bags, and $372.00 bag cost",
+          "width": 1042,
+          "height": 354
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Separate footing and post hole depths",
+        "body": "Footing strips default to 8 in Depth while post holes keep their own 24 in Hole depth. Switch to metric with exact 2.54 cm/in conversion.",
+        "image": {
+          "src": "/assets/story/concrete-calculator/input-390.png",
+          "alt": "Concrete Calculator mobile inputs and shape selector",
+          "width": 312,
+          "height": 1155
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Try the Concrete Calculator",
+        "body": "Estimate slabs, footings, columns, stairs, post holes, and curbs locally on Tools Maya."
+      }
+    ]
+  }
+}
