@@ -128,7 +128,9 @@ export function mount(container) {
   }
 
   function playClick(isAccent) {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return; // Audio is unavailable in headless tests or unsupported browsers.
+    if (!audioCtx) audioCtx = new AudioContextClass();
     if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
     const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
