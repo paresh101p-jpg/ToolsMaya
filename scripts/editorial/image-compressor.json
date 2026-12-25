@@ -1,0 +1,599 @@
+{
+  "title": "Compress Images to a Target KB Size Locally | Tools Maya",
+  "description": "Shrink JPG, WEBP, or PNG files right in your browser using a target max KB cap, 50-500 KB presets, resize controls, EXIF stripping, and a before/after slider.",
+  "headline": "How to Compress an Image Under a Specific KB Limit Without Uploading It",
+  "published": "2026-12-17",
+  "updated": "2026-12-25",
+  "sourceSha256": "f64d50ead08fd6ac6695e0f60d31e623fedd3088f259a3fb6532c346873dc93a",
+  "sections": [
+    {
+      "heading": "Why a target KB cap beats guessing quality percentages",
+      "paragraphs": [
+        "Most upload forms do not ask for '70% JPEG quality.' They ask for a file under 50 KB, 100 KB, or 200 KB. Guessing a slider value, downloading the file, checking its properties, and trying again wastes time.",
+        "With the Target max size (KB) input and one-click 50 KB, 100 KB, 200 KB, and 500 KB presets, Tools Maya runs a 10-step binary search on your browser's own canvas encoder. For JPG and WEBP, it picks the highest quality setting that still fits under your limit."
+      ]
+    },
+    {
+      "heading": "How the browser-side compression works (and stays private)",
+      "paragraphs": [
+        "When you drop an image into the tool, it is decoded locally and redrawn onto an HTML5 Canvas. That redraw produces a fresh compressed image and naturally strips most embedded EXIF metadata such as camera model and GPS coordinates.",
+        "Nothing is transmitted to a remote server. Whether you are preparing a passport photo, a job-portal headshot, or a batch of product thumbnails, your files stay on your device from start to finish."
+      ]
+    },
+    {
+      "heading": "When to resize, switch formats, or expect a PNG warning",
+      "paragraphs": [
+        "PNG is a lossless format, so browsers ignore a quality parameter when encoding PNG files. If you type a target KB limit while PNG is selected, the tool gives you an honest warning and suggests switching to JPG or WEBP.",
+        "If a high-resolution photo still cannot fit under a strict target like 50 KB even at minimum quality (5%), the tool reports that clearly instead of pretending it succeeded. Setting a smaller max width or height before compressing is the fastest way to shrink stubbornly large files."
+      ]
+    },
+    {
+      "heading": "Checking sharpness with the before/after slider and batch export",
+      "paragraphs": [
+        "After compression finishes, select any thumbnail card to open the interactive before/after comparison slider. Drag it left and right to inspect edges, text, and skin tones before you save.",
+        "For multiple files, apply a custom naming rule (prefix, suffix, or {name} pattern) and download either individual images or a single ZIP archive created locally in your browser."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "Are my images uploaded to a server when I compress them?",
+      "No. Every image is decoded, resized, and re-encoded locally using your browser's HTML5 Canvas API. Nothing leaves your device."
+    ],
+    [
+      "Why does Target max size (KB) not work for PNG output?",
+      "PNG is lossless, so browser canvas encoding ignores quality values for PNG. Switch Output format to JPG or WEBP to use the binary-search KB cap, or set a smaller max width and height."
+    ],
+    [
+      "What happens if an image cannot reach my target KB limit?",
+      "The tool tries quality values down to 5% and returns the smallest achievable file. If that is still above your target, it shows a warning advising you to lower the max width or height."
+    ],
+    [
+      "Does compressing an image remove EXIF metadata?",
+      "Redrawing the image onto an HTML5 Canvas generally strips camera metadata and GPS tags from the exported file."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "MDN Web Docs — HTMLCanvasElement.toDataURL()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toDataURL"
+    },
+    {
+      "label": "Squoosh — Client-side image compression reference",
+      "url": "https://squoosh.app/"
+    },
+    {
+      "label": "TinyPNG — Remote compression limits comparison",
+      "url": "https://tinypng.com/"
+    }
+  ],
+  "example": {
+    "input": "900x600 synthetic PNG, Output format JPG, preset 50 KB",
+    "expected": "Compressed JPEG data URL verified under 50 KB with honest status message"
+  },
+  "research": {
+    "keyword": "compress image to specific kb size online free",
+    "market": "US",
+    "ideaSource": "https://toolsmaya.com/?tool=image-compressor",
+    "volume": null,
+    "provider": "Not verified",
+    "checkedAt": "2026-12-25",
+    "selection": {
+      "chosenSlug": "image-compressor",
+      "approvedAt": "2026-12-25",
+      "approval": "approved",
+      "candidates": [
+        {
+          "mode": "upgrade",
+          "slug": "image-compressor",
+          "problem": "Legacy Image Compressor (85 public views, highest in catalog) has only a manual quality slider and lacks a target file-size KB/MB mode (e.g. compress under 100 KB or 200 KB for form uploads) and lacks V6 browser test, current Maya editorial, and verified Web Story assets.",
+          "change": "Add deterministic Target File Size (KB) binary-search compression mode (JPG/WEBP) with clear min-size warning when target is unreachable, preserve existing slider/resize/format/ZIP/before-after features, add real Playwright browser release tests, rewrite editorial digest, and capture verified story screenshots.",
+          "benefit": "Users trying to meet strict upload limits (passports, job portals, CMS limits) get exact target-size output locally in one click without guessing quality percentages.",
+          "acceptance": "Given a synthetic 1200x800 image and target 50 KB, output JPG/WEBP is <= 50 KB (or reports lowest achievable size when unreachable) while existing manual quality slider, resize, format switch, and ZIP download tests all pass.",
+          "keyword": "compress image to specific kb size online free",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=image-compressor",
+              "checkedAt": "2026-12-25",
+              "observed": "85 public aggregate views (51 web, 34 app) — #1 in opportunity-research.mjs shortlist (weak signal only)"
+            },
+            {
+              "kind": "gap",
+              "url": "https://squoosh.app/",
+              "checkedAt": "2026-12-25",
+              "observed": "Popular free browser compressor focuses on manual quality/codec sliders without a one-click KB target cap"
+            },
+            {
+              "kind": "gap",
+              "url": "https://tinypng.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "Uploads images to remote servers and caps free usage (5 MB / 20 images); lacks local target KB input"
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/?tool=image-compressor",
+              "checkedAt": "2026-12-25",
+              "observed": "Search volume Not verified (Search Console credentials not configured in this host)"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/tools/image-compressor",
+              "checkedAt": "2026-12-25",
+              "observed": "100% local canvas binary-search target KB + before/after slider + EXIF strip + ZIP export"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/tools/image-compressor",
+              "checkedAt": "2026-12-25",
+              "observed": "Pure client-side HTML5 Canvas toBlob binary search; ~50 lines added to existing tools/image-compressor.js"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/tools/image-compressor",
+              "checkedAt": "2026-12-25",
+              "observed": "Zero server upload, EXIF stripped during canvas redraw"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/tools/image-compressor",
+              "checkedAt": "2026-12-25",
+              "observed": "No external dependencies; deterministic Playwright test possible with synthetic canvas PNG"
+            }
+          ],
+          "scores": {
+            "demand": 18,
+            "gap": 18,
+            "search": 10,
+            "distinct": 13,
+            "feasibility": 15,
+            "privacy": 10,
+            "maintenance": 5
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "emi-calculator",
+          "problem": "Legacy Loan EMI Calculator (55 public views, #3 in catalog) only supports INR and USD (missing EUR, GBP, CAD, AUD) and lacks V6 release tests, current editorial, and verified story assets.",
+          "change": "Add EUR, GBP, CAD, and AUD currency formatting alongside INR/USD, plus a quick Total Interest vs Principal % breakdown bar and V6 test/editorial/story migration.",
+          "benefit": "International borrowers can compute EMI, prepayments, and step-up schedules in their local currency without mental conversion.",
+          "acceptance": "Switching to GBP/EUR/CAD/AUD updates formatted EMI, total interest, and CSV export accurately while preserving INR lakhs/crores and USD outputs.",
+          "keyword": "loan emi calculator with prepayment",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=emi-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "55 public aggregate views (35 web, 20 app) — #3 in opportunity-research.mjs shortlist (weak signal only)"
+            },
+            {
+              "kind": "gap",
+              "url": "https://www.calculator.net/loan-calculator.html",
+              "checkedAt": "2026-12-25",
+              "observed": "US-centric loan calculator; lacks INR lakhs/crores + multi-currency selector with step-up EMI"
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/?tool=emi-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Search volume Not verified"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/tools/emi-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Prepayment + step-up + side-by-side comparison + multi-currency"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/tools/emi-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Small change to CURRENCIES map in tools/emi-calculator.js"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/tools/emi-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "100% client-side calculation"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/tools/emi-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Zero external dependencies"
+            }
+          ],
+          "scores": {
+            "demand": 15,
+            "gap": 14,
+            "search": 9,
+            "distinct": 11,
+            "feasibility": 15,
+            "privacy": 9,
+            "maintenance": 5
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "qr-code-generator",
+          "problem": "Legacy QR Code Generator (64 public views, #2 in catalog) has rich features already but lacks V6 release-gate browser tests, current editorial digest, and verified story screenshots.",
+          "change": "Migrate qr-code-generator to V6 with automated contrast/scannability warning for low-contrast foreground/background combos, plus real browser tests, editorial digest, and verified story assets.",
+          "benefit": "Prevents users from downloading unreadable low-contrast QR codes when customizing gradients and colors.",
+          "acceptance": "Selecting low-contrast colors displays a clear WCAG-based scannability warning while high-contrast defaults pass cleanly.",
+          "keyword": "free qr code generator with logo no expiry",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=qr-code-generator",
+              "checkedAt": "2026-12-25",
+              "observed": "64 public aggregate views (44 web, 20 app) — #2 in opportunity-research.mjs shortlist (weak signal only)"
+            },
+            {
+              "kind": "gap",
+              "url": "https://www.qr-code-generator.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "Requires signup/paid plan for high-res/dynamic options"
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/?tool=qr-code-generator",
+              "checkedAt": "2026-12-25",
+              "observed": "Search volume Not verified"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/tools/qr-code-generator",
+              "checkedAt": "2026-12-25",
+              "observed": "Contrast guard + logo + UTM + bulk CSV export all local"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/tools/qr-code-generator",
+              "checkedAt": "2026-12-25",
+              "observed": "Relative luminance check in browser JS"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/tools/qr-code-generator",
+              "checkedAt": "2026-12-25",
+              "observed": "Local generation, zero uploads"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/tools/qr-code-generator",
+              "checkedAt": "2026-12-25",
+              "observed": "Low risk"
+            }
+          ],
+          "scores": {
+            "demand": 16,
+            "gap": 14,
+            "search": 9,
+            "distinct": 12,
+            "feasibility": 13,
+            "privacy": 9,
+            "maintenance": 4
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "svg-to-png-converter",
+          "problem": "Users need a quick zero-upload way to rasterize SVG icons/logos into crisp PNG/JPG/WEBP at exact pixel scales (1x, 2x, 4x, or custom width/height) with transparent or custom background padding.",
+          "change": "Create a new client-side SVG to PNG/WEBP Converter with drag-drop or paste SVG code, live preview, custom dimensions/scale presets, background color toggle, and batch ZIP export.",
+          "benefit": "Designers and developers export crisp social/app assets from SVG without installing desktop tools or uploading proprietary logos.",
+          "acceptance": "Pasting a valid SVG and exporting at 512x512 produces a PNG with exact 512x512 dimensions and expected pixel colors.",
+          "keyword": "svg to png converter online free",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://cloudconvert.com/svg-to-png",
+              "checkedAt": "2026-12-25",
+              "observed": "Well-established file conversion utility category; US search volume Not verified"
+            },
+            {
+              "kind": "gap",
+              "url": "https://svgtopng.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "Ad-heavy server upload converter without scale presets or live SVG code paste"
+            },
+            {
+              "kind": "search",
+              "url": "https://cloudconvert.com/svg-to-png",
+              "checkedAt": "2026-12-25",
+              "observed": "Search volume Not verified"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "No dedicated SVG-to-PNG rasterizer in current catalog (verify exact slug absent)"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+              "checkedAt": "2026-12-25",
+              "observed": "Native browser SVG Blob -> Image -> Canvas -> PNG/WEBP"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+              "checkedAt": "2026-12-25",
+              "observed": "100% client-side, zero uploads"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+              "checkedAt": "2026-12-25",
+              "observed": "No external dependencies"
+            }
+          ],
+          "scores": {
+            "demand": 15,
+            "gap": 15,
+            "search": 10,
+            "distinct": 12,
+            "feasibility": 15,
+            "privacy": 10,
+            "maintenance": 5
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "css-box-shadow-generator",
+          "problem": "Front-end developers repeatedly tweak layered CSS box-shadows and want an instant visual generator with clean copyable CSS and Tailwind arbitrary class output.",
+          "change": "Build a multi-layer CSS Box Shadow Generator with live preview card, presets, inset toggle, dark/light canvas background switch, and CSS/Tailwind copy.",
+          "benefit": "Faster UI styling with zero signup and instant multi-layer shadows.",
+          "acceptance": "Adjusting x/y/blur/spread/color updates preview style and generated CSS string verbatim.",
+          "keyword": "css box shadow generator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://cssgenerator.org/box-shadow-css-generator.html",
+              "checkedAt": "2026-12-25",
+              "observed": "Evergreen developer utility category; US search volume Not verified"
+            },
+            {
+              "kind": "gap",
+              "url": "https://cssgenerator.org/box-shadow-css-generator.html",
+              "checkedAt": "2026-12-25",
+              "observed": "Single-layer UI only, heavy ads, no Tailwind output"
+            },
+            {
+              "kind": "search",
+              "url": "https://cssgenerator.org/box-shadow-css-generator.html",
+              "checkedAt": "2026-12-25",
+              "observed": "Search volume Not verified"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "Multi-layer + Tailwind arbitrary class copy"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow",
+              "checkedAt": "2026-12-25",
+              "observed": "Pure CSS/JS"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow",
+              "checkedAt": "2026-12-25",
+              "observed": "100% client-side"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow",
+              "checkedAt": "2026-12-25",
+              "observed": "Zero external dependencies"
+            }
+          ],
+          "scores": {
+            "demand": 13,
+            "gap": 13,
+            "search": 9,
+            "distinct": 11,
+            "feasibility": 15,
+            "privacy": 9,
+            "maintenance": 5
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "json-to-typescript-interface",
+          "problem": "Developers pasting sample API JSON responses want clean, nested TypeScript interfaces or Zod schemas immediately in the browser.",
+          "change": "Create a local JSON to TypeScript interface generator supporting optional fields, union inference for arrays, root name customization, and export/copy.",
+          "benefit": "Saves manual typing of DTO interfaces without pasting proprietary API payloads into third-party sites.",
+          "acceptance": "Pasting a nested JSON object generates valid TypeScript interface declarations matching every key and inferred primitive/array type.",
+          "keyword": "json to typescript interface generator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://transform.tools/json-to-typescript",
+              "checkedAt": "2026-12-25",
+              "observed": "Common developer utility; US search volume Not verified"
+            },
+            {
+              "kind": "gap",
+              "url": "https://app.quicktype.io/",
+              "checkedAt": "2026-12-25",
+              "observed": "Powerful but complex UI for quick TypeScript interface generation"
+            },
+            {
+              "kind": "search",
+              "url": "https://transform.tools/json-to-typescript",
+              "checkedAt": "2026-12-25",
+              "observed": "Search volume Not verified"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "Lightweight local TS + optional/readonly toggles"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://www.typescriptlang.org/docs/",
+              "checkedAt": "2026-12-25",
+              "observed": "Pure JS recursive AST emitter"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://www.typescriptlang.org/docs/",
+              "checkedAt": "2026-12-25",
+              "observed": "100% client-side"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://www.typescriptlang.org/docs/",
+              "checkedAt": "2026-12-25",
+              "observed": "Zero external dependencies"
+            }
+          ],
+          "scores": {
+            "demand": 13,
+            "gap": 12,
+            "search": 9,
+            "distinct": 11,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 5
+          }
+        }
+      ]
+    }
+  },
+  "landing": {
+    "title": "Image Compressor — Target KB Size, Free & Private | Tools Maya",
+    "description": "Compress JPG, WEBP, and PNG images locally with target KB presets (50-500 KB), optional resize, EXIF stripping, before/after slider, and ZIP download.",
+    "tagline": "Hit exact upload limits locally with zero server uploads and zero watermarks.",
+    "intro": [
+      "Shrink single images or full batches straight in your browser using either a manual quality slider or a target max file size (KB) cap for JPG and WEBP.",
+      "Compare sharpness with the built-in before/after slider, strip EXIF metadata on canvas redraw, rename outputs automatically, and export everything as a ZIP."
+    ],
+    "features": [
+      [
+        "Target KB mode",
+        "10-step binary search picks the highest JPG or WEBP quality under your chosen KB cap, with 50, 100, 200, and 500 KB presets."
+      ],
+      [
+        "Optional resize",
+        "Set max width or height in pixels to shrink oversized photos while keeping their aspect ratio."
+      ],
+      [
+        "Before / after slider",
+        "Inspect visual quality side by side before downloading."
+      ],
+      [
+        "Batch ZIP export",
+        "Apply prefix, suffix, or {name} naming rules and save all compressed images in one ZIP."
+      ],
+      [
+        "100% client-side",
+        "Images are processed on your device via HTML5 Canvas with no uploads or sign-up."
+      ]
+    ],
+    "steps": [
+      [
+        "Upload images",
+        "Drop or pick one or more PNG, JPG, or WEBP files."
+      ],
+      [
+        "Pick format and target",
+        "Choose JPG or WEBP and click a KB preset (or adjust the quality slider)."
+      ],
+      [
+        "Compress",
+        "Click Compress to run local encoding and see exact byte savings."
+      ],
+      [
+        "Compare and download",
+        "Check the before/after slider, then download the current file or all files as a ZIP."
+      ]
+    ],
+    "limitations": "PNG output is lossless, so browsers ignore target KB quality caps on PNG. Very large dimensions may need a lower max width or height to fit under strict limits like 50 KB."
+  },
+  "qualityReview": {
+    "userProblem": "Upload portals frequently enforce strict KB limits (50 KB, 100 KB, 200 KB), forcing users to guess quality sliders repeatedly or upload sensitive photos to third-party servers.",
+    "originalValue": "Adds deterministic client-side binary-search target KB compression with honest unreachable/PNG warnings alongside existing batch ZIP, resize, EXIF strip, and before/after slider.",
+    "limitations": "PNG ignores quality parameters in browser canvas encoding; minimum JPG/WEBP quality is 0.05; very noisy high-resolution photos may require resizing to reach strict KB limits.",
+    "intentDifference": "The tool landing page serves immediate compression tasks, while the guide explains when to use target KB vs resizing, why PNG ignores quality caps, and how local canvas redraw strips EXIF.",
+    "testEvidence": "Verified on GitHub Actions Ubuntu 24.04 Chromium via scripts/release-tests/image-compressor.mjs (normal 50 KB target preset, invalid empty input, boundary PNG lossless warning, repeat clear/reset).",
+    "verifiedClaims": [
+      {
+        "claim": "10-step binary search targets JPG/WEBP byte size locally under the selected KB cap.",
+        "evidence": "tools/image-compressor.js compressOne() + normal release test case"
+      },
+      {
+        "claim": "PNG format displays an honest lossless warning when a target KB limit is entered.",
+        "evidence": "scripts/release-tests/image-compressor.mjs boundary case"
+      },
+      {
+        "claim": "All 5 real Chromium screenshots match pngSize() dimensions within 2400px.",
+        "evidence": "GitHub Actions Capture Tool Media run artifact tool-media-image-compressor"
+      }
+    ]
+  },
+  "story": {
+    "title": "Compress Images Under 50 KB Locally",
+    "description": "Use Tools Maya's new target KB presets to shrink JPG and WEBP images in your browser with zero uploads.",
+    "poster": {
+      "src": "/assets/story/image-compressor/poster-portrait.png",
+      "alt": "Tools Maya Image Compressor showing compressed preview and target KB controls",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "Tired of guessing image quality?",
+        "body": "Upload forms ask for 50 KB or 100 KB, not a random percentage. Now you can set a real KB cap right in your browser.",
+        "image": {
+          "src": "/assets/story/image-compressor/input-1280.png",
+          "alt": "Desktop view of compression settings with target KB presets",
+          "width": 1042,
+          "height": 514
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Pick your format and KB preset",
+        "body": "Tested input: 900x600 synthetic PNG, Output format JPG, preset 50 KB. Click a preset and hit Compress — zero uploads.",
+        "image": {
+          "src": "/assets/story/image-compressor/input-390.png",
+          "alt": "Mobile view of target KB input and 50 KB preset button",
+          "width": 312,
+          "height": 877
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Verified under 50 KB locally",
+        "body": "Expected output: Compressed JPEG data URL verified under 50 KB with honest status message and before/after slider.",
+        "image": {
+          "src": "/assets/story/image-compressor/result-1280.png",
+          "alt": "Desktop result showing compressed image under 50 KB and before/after comparison",
+          "width": 1042,
+          "height": 739
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "PNG ignores quality caps",
+        "body": "Because PNG is lossless, switch Output format to JPG or WEBP for target KB compression, or lower max width and height.",
+        "image": {
+          "src": "/assets/story/image-compressor/result-390.png",
+          "alt": "Mobile result view with compressed preview and download buttons",
+          "width": 312,
+          "height": 687
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Try it on your own files",
+        "body": "Everything stays on your device with no sign-up and no watermarks. Open Image Compressor or read the full guide."
+      }
+    ]
+  }
+}
