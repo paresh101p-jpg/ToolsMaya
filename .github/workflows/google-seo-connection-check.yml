@@ -31,7 +31,8 @@ jobs:
             let c;
             try { c=JSON.parse(raw); } catch { console.log('GSC credential JSON invalid'); throw new Error('invalid'); }
             console.log('GSC format='+Boolean(c.type==='service_account' && c.client_email && c.private_key));
-            console.log('Matches service account already authorized in GSC='+Boolean(c.client_email==='firebase-adminsdk-fbsvc@krishna-vibez.iam.gserviceaccount.com'));
+            console.log('GSC credential project matches ToolsMaya='+Boolean(c.project_id==='toolsmaya-web-46cb8'));
+            console.log('Matches service account already authorized in GSC='+Boolean(c.client_email==='firebase-adminsdk-fbsvc@toolsmaya-web-46cb8.iam.gserviceaccount.com'));
             stage='oauth';
             const auth=new google.auth.GoogleAuth({credentials:c,scopes:['https://www.googleapis.com/auth/webmasters']});
             const client=await auth.getClient();
