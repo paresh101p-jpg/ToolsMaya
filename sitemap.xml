@@ -968,17 +968,17 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/gpa-grade-calculator</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://files.catbox.moe/eejr5y.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/stories/gpa-grade-calculator</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/story/gpa-grade-calculator/poster-portrait.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/hash-checksum-generator</loc>
@@ -8940,6 +8940,13 @@
     <image:image><image:loc>https://files.catbox.moe/w9b3nl.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/gpa-grade-calculator</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-gpa-grade-calculator.webp?v=6aea3fafd168</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/how-to-calculate-debt-to-income-ratio</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -13362,12 +13369,5 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://files.catbox.moe/uper84.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/gpa-grade-calculator</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://files.catbox.moe/eejr5y.webp</image:loc></image:image>
   </url>
 </urlset>

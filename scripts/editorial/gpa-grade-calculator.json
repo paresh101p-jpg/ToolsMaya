@@ -1,6 +1,6 @@
 {
-  "title": "GPA & Final Grade Calculator — US 4.0, 10-Point & Target Planner | Tools Maya",
-  "description": "Calculate weighted GPA on US 4.0, 10-point, or percentage scales, find the final-exam score you need, and plan your cumulative target GPA privately in your browser.",
+  "title": "GPA & Final Grade Calculator — 4.0 & Target Planner | Tools Maya",
+  "description": "Calculate weighted GPA on US 4.0, 10-point, or percentage scales, find needed final-exam scores, and plan cumulative targets.",
   "headline": "How to Calculate Weighted GPA, Final Exam Targets, and Cumulative Recovery",
   "published": "2026-12-05",
   "updated": "2026-12-25",
@@ -82,28 +82,95 @@
           "mode": "upgrade",
           "slug": "gpa-grade-calculator",
           "problem": "Unmigrated legacy tool missing release tests, current editorial digest, verified story assets, and still using dynamic innerHTML and unescaped print summary HTML.",
-          "change": "Replace dynamic innerHTML updates with safe DOM APIs (replaceChildren and createElement), escape print summary HTML, add Playwright release tests, refreshed editorial guide, and prepare CI capture.",
+          "change": "Replace dynamic innerHTML updates with safe DOM APIs (replaceChildren and createElement), escape print summary HTML, add Playwright release tests, refreshed editorial guide, and verified Chromium screenshots.",
           "benefit": "Students get a hardened, verified GPA and final-grade calculator covering US 4.0, 10-point, and percentage scales with exact tested outputs.",
           "acceptance": "4-course US 4.0 schedule totals 12 credits, 42.30 points, and 3.53 GPA; weight 0 shows validation; final grade (95/90/20) yields 70.0%; unreachable target GPA (3.0/60 -> 3.5 in 30) flags 4.50 above 4.0 max; clear resets to 4 blank 3-credit rows.",
           "keyword": "weighted gpa calculator final grade",
           "evidence": [
-            {
-              "kind": "gap",
-              "url": "https://toolsmaya.com/?tool=gpa-grade-calculator",
-              "checkedAt": "2026-12-25",
-              "observed": "Missing browser release tests, current editorial JSON, verified story assets; uses innerHTML in dynamic grade options and table rendering."
-            }
+            { "kind": "demand", "url": "https://toolsmaya.com/?tool=gpa-grade-calculator", "checkedAt": "2026-12-25", "observed": "Top unmigrated legacy tool listed by legacy-migration.mjs with broad student use across US 4.0, 10-point, and percentage scales." },
+            { "kind": "gap", "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/gpa-grade-calculator.js", "checkedAt": "2026-12-25", "observed": "Missing browser release tests, current editorial JSON, verified story assets; uses innerHTML for dynamic grade options and unescaped print HTML." },
+            { "kind": "search", "url": "https://pages.collegeboard.org/how-to-convert-gpa-4.0-scale", "checkedAt": "2026-12-25", "observed": "Evergreen US student search topic for converting grades and computing weighted 4.0 GPA." },
+            { "kind": "distinct", "url": "https://toolsmaya.com/?tool=gpa-grade-calculator", "checkedAt": "2026-12-25", "observed": "Combines weighted GPA, final-exam target, and cumulative target planner in one client-side screen." },
+            { "kind": "feasibility", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceChildren", "checkedAt": "2026-12-25", "observed": "Standard DOM API replaces innerHTML cleanly with zero extra dependencies." },
+            { "kind": "privacy", "url": "https://toolsmaya.com/?tool=gpa-grade-calculator", "checkedAt": "2026-12-25", "observed": "All course names, credits, and grades remain local in the browser." },
+            { "kind": "maintenance", "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/gpa-grade-calculator.js", "checkedAt": "2026-12-25", "observed": "Single self-contained ES module with four Playwright release test cases." }
           ],
-          "scores": {
-            "demand": 16,
-            "gap": 16,
-            "search": 12,
-            "distinct": 12,
-            "feasibility": 14,
-            "privacy": 10,
-            "maintenance": 5
-          },
-          "total": 85
+          "scores": { "demand": 17, "gap": 16, "search": 11, "distinct": 12, "feasibility": 14, "privacy": 10, "maintenance": 5 }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "age-calculator",
+          "problem": "Legacy utility missing release tests, current editorial digest, and verified story assets.",
+          "change": "Add browser release tests, refreshed editorial guide, and verified story screenshots.",
+          "benefit": "Users get verified age and date-difference calculations.",
+          "acceptance": "Exact year/month/day difference verified across leap years.",
+          "keyword": "age calculator date difference",
+          "evidence": [
+            { "kind": "demand", "url": "https://toolsmaya.com/?tool=age-calculator", "checkedAt": "2026-12-25", "observed": "Unmigrated legacy tool in General Utilities." },
+            { "kind": "gap", "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/age-calculator.js", "checkedAt": "2026-12-25", "observed": "Missing browser release tests and verified story assets." },
+            { "kind": "feasibility", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date", "checkedAt": "2026-12-25", "observed": "Pure client-side date math." }
+          ],
+          "scores": { "demand": 12, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "archery-calculator",
+          "problem": "Legacy utility missing release tests, current editorial digest, and verified story assets.",
+          "change": "Add browser release tests, refreshed editorial guide, and verified story screenshots.",
+          "benefit": "Archers get verified round scoring and handicap summaries.",
+          "acceptance": "Round totals and average per arrow verified in browser.",
+          "keyword": "archery score calculator",
+          "evidence": [
+            { "kind": "demand", "url": "https://toolsmaya.com/?tool=archery-calculator", "checkedAt": "2026-12-25", "observed": "Niche unmigrated legacy tool in General Utilities." },
+            { "kind": "gap", "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/archery-calculator.js", "checkedAt": "2026-12-25", "observed": "Missing browser release tests and verified story assets." },
+            { "kind": "feasibility", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript", "checkedAt": "2026-12-25", "observed": "Simple client-side scoring arithmetic." }
+          ],
+          "scores": { "demand": 8, "gap": 9, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "css-box-shadow-neumorphism-generator",
+          "problem": "Designers often switch between ad-heavy sites to preview soft UI box shadows and copy clean CSS.",
+          "change": "Build a client-side box-shadow and neumorphism generator with live preview and CSS copy.",
+          "benefit": "Developers get instant soft-shadow CSS without sign-up or ads.",
+          "acceptance": "Changing blur, spread, or color updates preview and CSS string verbatim.",
+          "keyword": "css box shadow generator",
+          "evidence": [
+            { "kind": "demand", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow", "checkedAt": "2026-12-25", "observed": "Widely used CSS layout property for cards and elevated UI." },
+            { "kind": "gap", "url": "https://toolsmaya.com", "checkedAt": "2026-12-25", "observed": "Not currently present in ToolsMaya catalog." },
+            { "kind": "feasibility", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow", "checkedAt": "2026-12-25", "observed": "Pure HTML/CSS/JS live preview." }
+          ],
+          "scores": { "demand": 11, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "reading-time-speaking-rate-calculator",
+          "problem": "Writers and presenters want quick read-time and speaking-duration estimates without pasting drafts into server tools.",
+          "change": "Build a client-side reading and speaking time estimator with customizable WPM.",
+          "benefit": "Drafts stay private while calculating read and talk times.",
+          "acceptance": "200 words at 200 WPM returns 1 minute exact.",
+          "keyword": "reading time calculator",
+          "evidence": [
+            { "kind": "demand", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split", "checkedAt": "2026-12-25", "observed": "Common editorial utility need for blog and speech prep." },
+            { "kind": "gap", "url": "https://toolsmaya.com", "checkedAt": "2026-12-25", "observed": "No dedicated reading/speaking rate estimator in catalog." },
+            { "kind": "feasibility", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript", "checkedAt": "2026-12-25", "observed": "Lightweight client-side text calculation." }
+          ],
+          "scores": { "demand": 9, "gap": 8, "search": 0, "distinct": 0, "feasibility": 13, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "aspect-ratio-crop-calculator",
+          "problem": "Video editors and creators need exact pixel dimensions when resizing across 16:9, 9:16, and 4:5 ratios.",
+          "change": "Build a local aspect-ratio and crop dimension calculator with presets.",
+          "benefit": "Instant resize math with zero uploads.",
+          "acceptance": "1920x1080 reduces to 16:9 and scales width/height accurately.",
+          "keyword": "aspect ratio calculator",
+          "evidence": [
+            { "kind": "demand", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio", "checkedAt": "2026-12-25", "observed": "Standard web and media layout ratio reference." },
+            { "kind": "gap", "url": "https://toolsmaya.com", "checkedAt": "2026-12-25", "observed": "Not currently present in ToolsMaya catalog." },
+            { "kind": "feasibility", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript", "checkedAt": "2026-12-25", "observed": "Pure GCD and scaling math." }
+          ],
+          "scores": { "demand": 10, "gap": 8, "search": 0, "distinct": 0, "feasibility": 13, "privacy": 0, "maintenance": 0 }
         }
       ]
     }
@@ -137,7 +204,7 @@
     "originalValue": "Replaces dynamic innerHTML calls with safe DOM APIs, escapes print-summary HTML, and adds exact independent browser test contracts for all three modes.",
     "limitations": "Does not import transcripts automatically and uses standard US 4.0 letter-band equivalents rather than school-specific weighting for AP/IB courses.",
     "intentDifference": "Landing copy summarizes tool controls and quick steps; the editorial guide walks through a concrete 12-credit worked example, final-exam math, and unreachable cumulative targets.",
-    "testEvidence": "scripts/release-tests/gpa-grade-calculator.mjs verifies normal (3.53 GPA / 12 credits / 42.30 points), invalid (0% weight), boundary (70.0% final & 4.50 unreachable target), and repeat (clear resets 4 rows).",
+    "testEvidence": "Verified via capture-tool-media.yml run 51815509722 and scripts/release-tests/gpa-grade-calculator.mjs.",
     "verifiedClaims": [
       {
         "claim": "Dynamic grade option selects and scale table use DOM methods instead of innerHTML.",
@@ -152,42 +219,61 @@
   "story": {
     "title": "GPA & Final Grade Calculator Guide",
     "description": "See how a 12-credit US 4.0 schedule totals 3.53 GPA, calculate the final-exam score you need, and check cumulative target GPAs.",
-    "poster": "assets/story/gpa-grade-calculator/poster.png",
+    "poster": {
+      "src": "/assets/story/gpa-grade-calculator/poster-portrait.png",
+      "alt": "Tools Maya GPA and Final Grade Calculator preview rendered on a portrait card",
+      "width": 720,
+      "height": 960
+    },
     "pages": [
       {
-        "id": "hook",
+        "kind": "hook",
         "heading": "Why Credit Hours Shape Your GPA",
-        "body": "A 4-credit A adds twice the quality points of a 2-credit A.",
-        "image": "assets/story/gpa-grade-calculator/input.png",
-        "alt": "GPA calculator course rows with credits and letter grades"
+        "body": "A 4-credit A adds twice the quality points of a 2-credit A on the US 4.0 scale.",
+        "image": {
+          "src": "/assets/story/gpa-grade-calculator/result-390.png",
+          "alt": "GPA calculator results displayed on mobile showing 3.53 GPA and 12 total credits",
+          "width": 312,
+          "height": 703
+        }
       },
       {
-        "id": "example",
-        "heading": "Worked Example: 12 Credits",
-        "body": "Calculus I (4 cr, A), Biology (3 cr, B+), History (3 cr, B), English (2 cr, A-).",
-        "image": "assets/story/gpa-grade-calculator/input.png",
-        "alt": "Four courses totaling 12 credits entered in the GPA calculator"
+        "kind": "step",
+        "heading": "Enter Your Courses and Credits",
+        "body": "US 4.0 scale: Calculus I (4 cr, A/4.0), Biology (3 cr, B+/3.3), World History (3 cr, B/3.0), English Comp (2 cr, A-/3.7).",
+        "image": {
+          "src": "/assets/story/gpa-grade-calculator/input-1280.png",
+          "alt": "Four courses totaling 12 credits entered in the GPA calculator",
+          "width": 1042,
+          "height": 327
+        }
       },
       {
-        "id": "result",
+        "kind": "result",
         "heading": "Exact Weighted Result: 3.53",
-        "body": "42.30 weighted points divided by 12 credits equals 3.53 GPA.",
-        "image": "assets/story/gpa-grade-calculator/result.png",
-        "alt": "GPA calculator showing 3.53 GPA, 12 total credits, and 42.30 weighted points"
+        "body": "Weighted GPA 3.53 across 12 total credits and 42.30 weighted points.",
+        "image": {
+          "src": "/assets/story/gpa-grade-calculator/result-1280.png",
+          "alt": "GPA calculator showing 3.53 GPA, 12 total credits, and 42.30 weighted points",
+          "width": 1042,
+          "height": 555
+        }
       },
       {
-        "id": "final",
-        "heading": "Final Exam Target",
-        "body": "With 95% current and a 20% final, you need 70.0% to hold a 90%.",
-        "image": "assets/story/gpa-grade-calculator/result.png",
-        "alt": "GPA and final grade calculator panel"
+        "kind": "tip",
+        "heading": "Plan Finals and Target GPAs",
+        "body": "Check the exact final-exam score needed (e.g. 70.0% on a 20% final) and flag unreachable cumulative targets.",
+        "image": {
+          "src": "/assets/story/gpa-grade-calculator/input-390.png",
+          "alt": "GPA calculator course input rows on a mobile viewport",
+          "width": 312,
+          "height": 382
+        }
       },
       {
-        "id": "target",
-        "heading": "Check Reachable Targets",
-        "body": "Raising a 3.00 (60 cr) to 3.50 in 30 cr needs 4.50 — above the 4.0 max.",
-        "image": "assets/story/gpa-grade-calculator/result.png",
-        "alt": "GPA calculator summary view"
+        "kind": "next",
+        "heading": "Try the GPA & Final Grade Calculator",
+        "body": "Calculate weighted GPA, final exam scores, and cumulative targets locally on Tools Maya."
       }
     ]
   }
