@@ -67,10 +67,10 @@ Never claim a test was run unless its actual result is recorded. Never report th
 
 
 ## Catbox-first screenshot publishing (user preference)
-- After real Chromium screenshots and compression, run `node scripts/publish-story-media.mjs --slug=<tool-slug>` with optional `CATBOX_USERHASH` secret.
+- After real Chromium screenshots, compression and page generation, run `node scripts/publish-story-media.mjs --slug=<tool-slug>` once with optional `CATBOX_USERHASH` secret.
 - Verify the returned Catbox URL is an image. Make at most ONE Catbox attempt per publishing run: if it fails or times out, stop all further Catbox attempts and use the original `/assets/story/<slug>/<file>` Firebase Hosting paths for remaining images. Never block deployment on Catbox.
 - Preserve original files as fallback until release; capture artifacts are temporary and the release must commit fallback files and generated URL manifest. Do not claim Catbox images persist forever.
-- Run the media publisher again AFTER blog/story/landing generation and BEFORE final SEO tests and commit so generated pages pick up Catbox URLs. Verify the published page and image URLs after deployment.
+- Run the media publisher once AFTER blog/story/landing generation and BEFORE final SEO tests and commit. Do not rerun it in the same release after a Catbox failure; keep Firebase local paths. Verify published page and image URLs after deployment.
 - Existing Catbox URLs that later become unavailable require an independent uptime check and a new site deploy to switch references to local files; a build-time fallback alone cannot detect later outages.
 
 ## Currency and browser capability regression gates
