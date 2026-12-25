@@ -12,6 +12,27 @@ permissions:
   contents: read
 
 jobs:
+  quality-gate:
+    name: Required Quality Gate before Firebase
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Functional tool tests
+        run: npm test
+      - name: SEO verification
+        run: npm run seo
+      - name: Site audit (critical/high findings fail)
+        run: node scripts/audit_site.mjs --ci
+      - name: Editorial and concrete regression verification
+        run: node scripts/quality_gate.mjs
+
   validate:
     name: ToolsMaya release validation
     runs-on: ubuntu-24.04
@@ -63,7 +84,7 @@ jobs:
 
 
   deploy:
-    needs: validate
+    needs: [validate, quality-gate]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
     permissions:
       contents: write
@@ -141,7 +162,7 @@ jobs:
 
   release-status:
     name: Report master release outcome
-    needs: [validate, deploy]
+    needs: [quality-gate, validate, deploy]
     if: ${{ always() && github.ref == 'refs/heads/master' && github.event_name != 'pull_request' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
