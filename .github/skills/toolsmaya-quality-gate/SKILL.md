@@ -1,0 +1,54 @@
+---
+name: toolsmaya-quality-gate
+description: Mandatory release and editorial quality gate for ToolsMaya tools, guides and stories.
+---
+
+# ToolsMaya release skill — fail closed
+
+## Goal
+Build or repair a useful US-focused tool, verify it in real browsers, publish a helpful original English guide, and deploy ONLY after all gates are proven green. A generated file, passing build, or successful commit is NOT evidence of a passing browser test.
+
+## Workflow (strict order)
+1. Research a real user problem, competing tools and sources. Do not invent search volume; use "unverified" where no reliable provider exists. Record candidate, source URLs, intended benefit and measurable acceptance criteria.
+2. Before modifying code, capture existing behavior and reproduce reported bugs. Identify affected input fields, unit systems, formulas, boundaries, and accessibility requirements.
+3. Implement the smallest maintainable fix. Remove duplicate definitions, stale instructions and contradictory prompts; preserve existing functionality.
+4. Add deterministic unit and integration tests for every supported mode. Include known-answer fixtures, unit conversions, zero/negative/blank/huge values, switching modes, stale-result clearing, and regression tests for reported bugs.
+5. Run Playwright or equivalent actual-browser tests at desktop (1280px) and mobile (390px), including taps, typing, shape switches, screenshots, no horizontal overflow, console errors and expected numeric results. Screenshots alone are NOT passing tests.
+6. Write a reader-first article from verified behavior and sources, then run editorial QA (below). Rebuild derived HTML, schema, feeds and sitemap from the approved source, not by manually patching generated files.
+7. Run SEO and site checks: unique title and description, canonical, working internal links, valid structured data, accessible images, correct published/modified dates, no unsupported claims, no broken assets, no misleading FAQ.
+8. Execute all repository build, test, lint and deployment checks actually configured for this repository. Capture command, exit code, commit SHA, test count, failures and artifact URLs in a release report.
+9. Only after all required checks pass, merge and deploy. Verify production URL, mobile behavior and guide after deploy. If any check is unavailable, skipped, flaky or failed, status is BLOCKED — not PASS.
+10. On failure, repair and rerun the affected tests PLUS the complete release suite. Never bypass a gate to meet a schedule.
+
+## Mandatory editorial QA
+- Write for a real reader trying to solve a problem; answer intent early, use plain US English and practical worked examples.
+- Explain assumptions, units, rounding, price variability and when a professional or local code is needed.
+- Do not describe internal code changes, field IDs, implementation details, release notes or "in this updated version" in evergreen guide prose.
+- Avoid formulaic intros, repetitive filler, generic hype, fake first-person experience, invented expertise, invented quotes and invented citations.
+- Include original value: a verified example, decision guidance, pitfalls, limitations and source links relevant to specific factual claims.
+- Validate every numerical example independently against the actual tool and documented assumptions. Verify linked references and attribution.
+- Editorial review should judge usefulness, clarity and authenticity; AI-detector scores are not a reliable proof of human authorship.
+- If factual, readability or authenticity checks fail, revise and rerun the article build and tests.
+- For construction examples, distinguish illustrative input defaults from safe engineering dimensions; refer to local code, frost depth and soil/site requirements where applicable.
+
+## Concrete Calculator regression requirements
+- Slab 10 x 10 ft x 4 in, 10% overage: 36.6667 ft3 = 1.358 yd3, 62 bags at 0.60 ft3 each, $372 at $6/bag.
+- Footing Depth and Post Hole Hole depth must remain separate; switching shapes must not silently overwrite user input.
+- 4 inches converts to 10.16 cm, and round-trip conversion stays within documented rounding tolerance.
+- Invalid or empty dimensions must produce a visible validation error and clear stale output.
+- Test stairs, round/square columns, post displacement, rebar and short-load fees with independent fixtures.
+
+## Required release evidence
+Write a per-release report with:
+- commit SHA, tool slug, article path and target production URLs
+- exact test commands, environment, browser/device sizes, pass/fail counts
+- known-answer numeric fixtures and results
+- editorial review: facts, references, readability, examples, safety limitations
+- SEO checks, deployment result and post-deploy smoke tests
+- verdict PASS or BLOCKED, with failures and reproduction steps
+
+## Non-negotiable
+NO TEST = NO PUBLISH.
+NO EDITORIAL REVIEW = NO PUBLISH.
+NO VERIFIED DEPLOYMENT = NO CLAIM OF LIVE SUCCESS.
+Never claim a test was run unless its actual result is recorded. Never report that a skill document alone enforces GitHub branch protection; enforcement requires a separately configured required CI check and repository branch/ruleset settings.
