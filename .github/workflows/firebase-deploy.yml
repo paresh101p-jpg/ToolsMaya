@@ -93,6 +93,13 @@ jobs:
           python scripts/make_og_images.py --repair-missing --local-only
           node scripts/prepare-hosting.mjs
 
+      - name: Catbox-first image publishing and Firebase fallback
+        env:
+          CATBOX_USERHASH: ${{ secrets.CATBOX_USERHASH }}
+        run: |
+          node scripts/publish-all-images.mjs
+          echo "Verified Catbox images excluded from Firebase Hosting; failed uploads retain local paths."
+
       - name: Prepare public release proof
         run: node scripts/maya-live-verify.mjs --prepare --sha="$GITHUB_SHA" --scope="$RELEASE_SCOPE"
 
