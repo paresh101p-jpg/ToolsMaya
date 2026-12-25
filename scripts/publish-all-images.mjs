@@ -37,11 +37,11 @@ async function upload(file){
   return url;
  }finally{clearTimeout(timer);}
 }
-let catbox=0,fallback=0;
+let catbox=0,fallback=0,catboxUnavailable=false;
 for(const file of files){
  const hash=sha(file),old=manifest[file];
  let url=old?.sha256===hash&&old?.status==='catbox'?old.url:null;
- if(!url&&Date.now()<uploadDeadline)try{url=await upload(file);}catch(e){console.warn(file+': Catbox upload failed: '+e.message);}
+ if(!url&&!catboxUnavailable&&Date.now()<uploadDeadline)try{url=await upload(file);}catch(e){catboxUnavailable=true;console.warn(file+': Catbox failed ('+e.message+'); skipping all remaining Catbox uploads and using Firebase fallback.');}
  if(!url&&Date.now()>=uploadDeadline&&!globalThis.catboxDeadlineLogged){console.warn('Catbox time budget exhausted; remaining images will use Firebase fallback.');globalThis.catboxDeadlineLogged=true;}
  const local='/'+file;
  manifest[file]={sha256:hash,url:url||local,fallback:local,status:url?'catbox':'local-fallback'};
