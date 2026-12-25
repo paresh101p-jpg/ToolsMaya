@@ -6,6 +6,8 @@ import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { renderEditorialBody } from './editorial-content.mjs';
+import {buildEditorialStory} from './story-content.mjs';
+import {chromium} from 'playwright';
 const root=fs.mkdtempSync(path.join(os.tmpdir(),'toolsmaya-release-fixture-'));
 const gate=fileURLToPath(new URL('./release-gate.mjs',import.meta.url));
 const put=(p,s)=>{const full=path.join(root,p);fs.mkdirSync(path.dirname(full),{recursive:true});fs.writeFileSync(full,s);};
@@ -20,9 +22,28 @@ try{
   put('tools/double.js',source);
   put('tools_catalog.json',JSON.stringify({tools:[{slug:'double',status:'live',name:'Double'}]}));
   const a={title:'How to double a number',description:'A useful guide to doubling numbers.',headline:'Double a number',published:'2026-01-01',updated:'2026-01-01',sourceSha256:crypto.createHash('sha256').update(source).digest('hex'),sections:['Input','Output','Limits'].map(heading=>({heading,paragraphs:['Fixture text.']})),faqs:[],sources:[{label:'Reference',url:'https://example.com'}],example:{input:'3',expected:'6'},research:{keyword:'double',market:'US',ideaSource:'https://example.com',checkedAt:'2026-01-01',volume:null}};
+  const assets=path.join(root,'assets/story/double');fs.mkdirSync(assets,{recursive:true});
+  const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{})});
+  try{
+    const page=await browser.newPage({viewport:{width:640,height:854}});
+    for(const name of ['poster','input','result','tip']){
+      await page.setContent('<h1>'+name+'</h1><p>Fixture visual for a doubling calculator</p>');
+      await page.screenshot({path:path.join(assets,name+'.png')});
+    }
+  }finally{await browser.close();}
+  const image=name=>({src:'/assets/story/double/'+name+'.png',alt:name+' visual',width:640,height:854});
+  a.story={title:'Double a number visually',description:'A short visual walkthrough of a doubling calculator.',poster:image('poster'),pages:[
+    {kind:'hook',heading:'Need twice a number?',body:'Here is the calculator.',image:image('poster')},
+    {kind:'step',heading:'Enter the value',body:'Type 3 in the input.',image:image('input')},
+    {kind:'result',heading:'Read the answer',body:'The answer is 6.',image:image('result')},
+    {kind:'tip',heading:'Try a different number',body:'The reset button clears the result.',image:image('tip')},
+    {kind:'next',heading:'Try it yourself',body:'Open the tool or full guide.'}
+  ]};
   put('scripts/editorial/double.json',JSON.stringify(a));
-  put('blog/double.html','<!doctype html><html><head><title>'+a.title+'</title><meta name="description" content="'+a.description+'"><link rel="canonical" href="https://toolsmaya.com/blog/double"><meta property="og:url" content="https://toolsmaya.com/blog/double"><script type="application/ld+json">'+JSON.stringify({'@type':'Article',headline:a.headline})+'</script></head><body><h1>'+a.headline+'</h1><figure data-seo-hero></figure><a href="/?tool=double">Tool</a>'+renderEditorialBody(a)+'</body></html>');
-  put('sitemap.xml','<urlset><url><loc>https://toolsmaya.com/blog/double</loc></url><url><loc>https://toolsmaya.com/tools/double</loc></url></urlset>');
+  const cwd=process.cwd();try{process.chdir(root);put('stories/double.html',buildEditorialStory('double',a));}finally{process.chdir(cwd);}
+  put('stories/index.html','<a href="/stories/double">Story</a>');
+  put('blog/double.html','<!doctype html><html><head><title>'+a.title+'</title><meta name="description" content="'+a.description+'"><link rel="canonical" href="https://toolsmaya.com/blog/double"><meta property="og:url" content="https://toolsmaya.com/blog/double"><script type="application/ld+json">'+JSON.stringify({'@type':'Article',headline:a.headline})+'</script></head><body><h1>'+a.headline+'</h1><figure data-seo-hero></figure><a href="/?tool=double">Tool</a><a href="/stories/double">Story</a>'+renderEditorialBody(a)+'</body></html>');
+  put('sitemap.xml','<urlset><url><loc>https://toolsmaya.com/blog/double</loc></url><url><loc>https://toolsmaya.com/tools/double</loc></url><url><loc>https://toolsmaya.com/stories/double</loc></url></urlset>');
   const spec=`export const cases=[
     {kind:'normal',name:'normal',async run({page,check}){await page.locator('#n').fill('3');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'6');}},
     {kind:'invalid',name:'invalid',async run({page,check}){await page.locator('#calc').click();check(await page.locator('#result').innerText(),'Invalid');}},
@@ -30,7 +51,11 @@ try{
     {kind:'repeat',name:'repeat',async run({page,check}){await page.locator('#n').fill('4');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'8');await page.locator('#reset').click();check(await page.locator('#result').innerText(),'');await page.locator('#n').fill('-2');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'-4');}}
   ];`;
   put('scripts/release-tests/double.mjs',spec);
-  const positive=run();assert.equal(positive.status,0,positive.stdout+'\n'+positive.stderr);assert.match(positive.stdout,/8 real-browser cases/);
+  const positive=run();assert.equal(positive.status,0,positive.stdout+'\n'+positive.stderr);assert.match(positive.stdout,/8 real-browser cases/);assert.match(positive.stdout,/AMP PASS/);assert.match(positive.stdout,/CONTENT PASS double 390px/);
+  const story=fs.readFileSync(path.join(root,'stories/double.html'),'utf8');
+  put('stories/double.html',story.replace('The answer is 6.','The answer is 7.'));
+  const stale=run();assert.equal(stale.status,1);assert.match(stale.stderr,/Stale story HTML/);
+  put('stories/double.html',story);
   put('scripts/release-tests/double.mjs',spec.replace("innerText(),'6'","innerText(),'999'"));
   const negative=run();assert.equal(negative.status,1);assert.match(negative.stderr,/999/);
   fs.unlinkSync(path.join(root,'scripts/release-tests/double.mjs'));

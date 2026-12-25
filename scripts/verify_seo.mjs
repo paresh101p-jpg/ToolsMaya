@@ -90,7 +90,8 @@ if (locs.some((l) => !l.startsWith(SITE))) errors.push('sitemap.xml: non-absolut
 // 1 home + 1 blog index + 1 tools index + 6 core pages (about, contact,
 // privacy, terms, disclaimer, faq) + one URL per guide and per tool page.
 const toolCount = fs.readdirSync('tools').filter((f) => f.endsWith('.html') && f !== 'index.html').length;
-const expectedSitemap = guideCount + toolCount + 9;
+const storyCount=fs.existsSync("stories")?fs.readdirSync("stories").filter(f=>f.endsWith(".html")&&f!=="index.html").length:0;
+const expectedSitemap = guideCount + toolCount + storyCount + 10;
 if (locs.length !== expectedSitemap) warns.push(`sitemap.xml: ${locs.length} URLs (expected ${expectedSitemap})`);
 
 const sitemapFile = (loc) => {

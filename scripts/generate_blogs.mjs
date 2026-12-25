@@ -414,9 +414,9 @@ for (const tool of targetTools) {
       <section style="margin-top:20px;padding:18px;border-radius:14px;background:linear-gradient(135deg,rgba(99,102,241,0.18),rgba(14,165,233,0.15));border:1px solid rgba(125,211,252,0.35);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
         <div>
           <strong style="font-size:1.05rem;display:block;margin-bottom:4px;">📱 View Interactive Web Story</strong>
-          <span style="font-size:0.9rem;opacity:0.85;">Swipe through an 8-slide visual summary of ${esc(tool.name)}.</span>
+          <span style="font-size:0.9rem;opacity:0.85;">Explore a visual walkthrough of ${esc(tool.name)}.</span>
         </div>
-        <a href="/stories/${esc(tool.slug)}.html" style="padding:10px 18px;border-radius:999px;background:#3b82f6;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;">Open Web Story →</a>
+        <a href="/stories/${esc(tool.slug)}" style="padding:10px 18px;border-radius:999px;background:#3b82f6;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;">Open Web Story →</a>
       </section>
     </article>
 

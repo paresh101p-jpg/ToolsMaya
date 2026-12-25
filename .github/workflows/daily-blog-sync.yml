@@ -1,73 +1,23 @@
-name: Daily KiloTools Blog Sync
-
+name: Daily SEO and Content Health
 on:
   schedule:
     - cron: '0 2 * * *'
   workflow_dispatch:
-
 permissions:
-  contents: write
-
-concurrency:
-  group: ${{ github.workflow }}
-  cancel-in-progress: false
-
+  contents: read
 jobs:
-  sync-blogs:
+  audit:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@v4
         with:
-          node-version: '24'
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: npm ci
-      - run: node scripts/build_lite_catalog.mjs
-      - run: node scripts/generate_blogs.mjs
-      - run: node scripts/translate_catalog_15.mjs
-      - run: node scripts/generate_i18n.mjs
-      - run: node scripts/verify_seo.mjs
-      - run: node scripts/audit_site.mjs
-      - name: Gate changed tool functionality and editorial content
-        run: |
-          set -euo pipefail
-          SCOPE="$(node scripts/release-gate.mjs --base HEAD --list)"
-          if [ "$SCOPE" != '[]' ]; then
-            npm install --no-save --package-lock=false playwright@1.62.1
-            npx playwright install --with-deps chromium
-            node scripts/release-gate.mjs --base HEAD
-            node scripts/verify_seo.mjs
-          fi
-      - name: Commit updated blogs, SEO files and bug tracker
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add blog/ tools/ i18n/ es/ pt/ hi/ fr/ de/ ar/ ja/ zh/ id/ ko/ ru/ tr/ vi/ it/ pl/ nl/ sv/ da/ no/ fi/ he/ cs/ el/ th/ sitemap.html .github/bug_tracker.json tool-status.json tools_catalog_lite.json sitemap.xml feed.xml feed.json llms.txt llms-full.txt index.html app.js styles.css
-          git diff --cached --quiet || git commit -m "Auto-update tool blogs, SEO files and bug tracker"
-          git pull --rebase --autostash origin master
-          SCOPE="$(node scripts/release-gate.mjs --base origin/master --list)" || exit 1
-          if [ "$SCOPE" != '[]' ]; then
-            node scripts/build_lite_catalog.mjs
-            node scripts/release-gate.mjs --base origin/master
-            node scripts/verify_seo.mjs
-          fi
-          git push
-      - name: Deploy to Firebase Hosting
-        uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_KRISHNA_VIBEZ }}
-          channelId: live
-          projectId: toolsmaya-web-46cb8
-
-      - name: Submit URLs to IndexNow (Bing, Yandex, Seznam, Naver)
-        run: node scripts/ping_indexnow.mjs
-
-      - name: Submit URLs to Google Indexing API
-        env:
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-        run: node scripts/submit_google_indexing.mjs
-
-      - name: Commit submitted Google Indexing & IndexNow URLs
-        run: |
-          git add scripts/submitted-urls.json scripts/indexnow-submitted.json
-          git diff --cached --quiet || (git commit -m "chore: update submitted Google Indexing & IndexNow URLs [skip ci]" && git pull --rebase --autostash origin master && (git push || (git pull --rebase --autostash origin master && git push)))
+      - name: Verify published discoverability (read-only)
+        run: node scripts/verify_seo.mjs
+      - name: Existing site audit (diagnostics only)
+        if: always()
+        run: node scripts/audit_site.mjs

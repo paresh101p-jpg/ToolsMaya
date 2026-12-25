@@ -20,10 +20,13 @@ The harness passes page, context, check(actual,expected,message), Node assert, b
 
 From repository root:
 - npm ci
-- npm install --no-save --package-lock=false playwright@1.62.1
+- npm install --no-save --package-lock=false playwright@1.62.1 amphtml-validator@1.0.38
 - npx playwright install chromium
 - node scripts/build_lite_catalog.mjs
 - node scripts/release-gate.mjs --base origin/master
 - node scripts/verify_seo.mjs
+- node scripts/site-quality.mjs
 
 The base comparison includes working-tree and untracked changes. Shared runtime changes require coverage for all live tools (legacy tools are not silently counted as passed). Missing coverage blocks release; migrate their tests instead of disabling checks. Run --managed to check all already migrated tools. --self-test checks the gate itself, not production tools. Automated checks cannot judge every editorial or testing claim; inspect real evidence as the master skill requires.
+
+V4 requires editorial story content and PNG assets according to scripts/story-content.mjs; run the story generator for the selected slug before the blog/SEO generator. CI checks real AMP validation, exact rendered story, local image dimensions/decoding, blog/story links and mobile/desktop blog layout. Inspect story navigation with AMP loaded as well (structural browser checks alone do not prove this).

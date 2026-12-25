@@ -17,6 +17,7 @@
 import fs from 'fs';
 import path from 'path';
 import { CORE_PAGES } from './seo_content.mjs';
+import {readEditorial} from './editorial-content.mjs';
 
 const ROOT = process.cwd();
 const SITE = 'https://toolsmaya.com';
@@ -445,12 +446,15 @@ function patchCorePages() {
   for (const page of CORE_PAGES) {
     if (!fs.existsSync(page.file)) continue;
     ensureCoreJsonLd(page);
-    patchHead(page.file, { ...page, image: `${OG_DIR}/${page.image}` });
+    const raw=fs.readFileSync(page.file,'utf8');
+    const title=decode(raw.match(/<title>([\s\S]*?)<\/title>/)?.[1]||page.title);
+    const desc=decode(raw.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1]||page.desc);
+    patchHead(page.file, { ...page, title, desc, image: `${OG_DIR}/${page.image}` });
     patchJsonLd(page.file, {
       image: `${SITE}/${OG_DIR}/${page.image}`,
       url: page.url,
-      title: page.title,
-      desc: page.desc,
+      title,
+      desc,
       date: TODAY
     });
   }
@@ -484,7 +488,7 @@ function writeSitemap(blogs) {
       lastmod: tool.updatedAt || TODAY,
       changefreq: 'monthly',
       priority: '0.6',
-      image: `${SITE}/assets/og-default.png`
+      image: readEditorial(tool.slug)?.story?.poster?.src ? SITE+readEditorial(tool.slug).story.poster.src : `${SITE}/assets/og-default.png`
     });
   }
 
@@ -818,7 +822,8 @@ ${items}
 
 const blogs = readBlogs();
 writeBlogIndex(blogs);
-for (const blog of blogs) patchBlogBody(blog);
+const targetSlug=process.argv.find(a=>a.startsWith('--slug='))?.slice(7);
+for (const blog of blogs) if(!targetSlug||blog.slug===targetSlug)patchBlogBody(blog);
 patchCorePages();
 patchHomeNoJs(blogs);
 writeSitemap(blogs);

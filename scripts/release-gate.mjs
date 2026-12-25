@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 import { readEditorial, renderEditorialBody } from './editorial-content.mjs';
+import {checkStoryPage, validateStory} from './story-content.mjs';
 
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:64*1024*1024});
 const read=p=>fs.readFileSync(p,'utf8');
@@ -24,11 +25,14 @@ export function affectedTools(before,after,changed,managed=[]){
     const editor=f.match(/^scripts\/editorial\/([a-z0-9-]+)\.json$/);
     const spec=f.match(/^scripts\/release-tests\/([a-z0-9-]+)\.mjs$/);
     const blog=f.match(/^blog\/([a-z0-9-]+)\.html$/);
+    const story=f.match(/^stories\/([a-z0-9-]+)\.html$/);
+    const visual=f.match(/^assets\/story\/([a-z0-9-]+)\//);
+    const toolPage=f.match(/^tools\/([a-z0-9-]+)\.html$/);
     if(tool){
       if(live(now.get(tool[1]))) targets.add(tool[1]);
       else if(!now.has(tool[1])) shared=true; // possible helper; don't silently ignore
     }else if(editor||spec){const s=(editor||spec)[1];if(live(now.get(s)))targets.add(s);}
-    else if(blog&&managed.includes(blog[1])&&live(now.get(blog[1]))) targets.add(blog[1]);
+    else if(blog||story||visual||toolPage){const s=(blog||story||visual||toolPage)[1];if(live(now.get(s)))targets.add(s);}
     else if(/^tools\/.+\.(?:js|mjs|wasm|css)$/.test(f)||/^(?:app\.js|styles\.css|sw\.js|ai-provider\.js|package(?:-lock)?\.json|firebase\.json)$/.test(f)||/^assets\/.+\.(?:js|mjs|wasm|css)$/.test(f)||(/^scripts\/release-tests\/(?![^/]+\.mjs$).+/.test(f)&&f!=='scripts/release-tests/README.md'))shared=true;
   }
   if(shared)for(const [s,t] of now)if(live(t))targets.add(s);
@@ -94,6 +98,7 @@ export function checkEditorialPage(slug,article,urls){
   if(article.faqs.length){const faq=schema.find(s=>s['@type']==='FAQPage');assert.deepEqual(faq?.mainEntity?.map(q=>[q.name,q.acceptedAnswer?.text]),article.faqs,'FAQ schema mismatch');}
   assert.ok(html.includes('/?tool='+slug),'Tool link missing: '+slug);
   assert.ok(urls.includes(canonical)&&urls.includes('https://toolsmaya.com/tools/'+slug),'Sitemap missing tool/blog: '+slug);
+  assert.ok(html.includes('/stories/'+slug),'Missing story link in blog: '+slug);
   assert.ok(!urls.includes(canonical+'.html'),'Noncanonical sitemap URL: '+slug);
   for(const f of fs.readdirSync('blog').filter(x=>x.endsWith('.html')&&x!==slug+'.html'))assert.notEqual(titleOf(read('blog/'+f)),titleOf(html),'Duplicate article title: '+f);
 }
@@ -130,6 +135,33 @@ async function runBrowser(browser,slug,cases,baseURL){
   }
   return n;
 }
+async function runContentBrowser(browser,slug,a,baseURL){
+  for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
+    const context=await browser.newContext({viewport,serviceWorkers:'block'});
+    const page=await context.newPage();
+    try{
+      const r=await page.goto(baseURL+'/blog/'+slug,{waitUntil:'domcontentloaded'});
+      assert.ok(r?.ok(),'Blog route failed');
+      assert.equal(await page.locator('h1').count(),1);
+      assert.ok(await page.locator('h1').isVisible(),'Blog heading not visible');
+      assert.ok(await page.locator('a[href="/?tool='+slug+'"]').first().isVisible(),'Blog tool link not visible');
+      assert.ok(await page.locator('a[href="/stories/'+slug+'"]').first().isVisible(),'Blog story link not visible');
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,'Blog overflows viewport');
+      const story=validateStory(slug,a);
+      for(const img of [story.poster,...story.pages.flatMap(p=>p.image?[p.image]:[])]){
+        const actual=await page.evaluate(async url=>{const i=new Image();i.src=url;await i.decode();return {width:i.naturalWidth,height:i.naturalHeight};},img.src);
+        assert.deepEqual(actual,{width:img.width,height:img.height},'Story image not decodable '+img.src);
+      }
+      const sr=await page.goto(baseURL+'/stories/'+slug,{waitUntil:'domcontentloaded'});
+      assert.ok(sr?.ok(),'Story route failed');
+      await page.locator('amp-story').waitFor({state:'attached'});
+      assert.equal(await page.locator('amp-story-page').count(),story.pages.length,'Story panel count');
+      assert.equal(await page.locator('amp-story a[href="https://toolsmaya.com/blog/'+slug+'"]').count(),1,'Story blog link missing');
+      assert.equal(await page.locator('amp-story a[href="https://toolsmaya.com/?tool='+slug+'"]').count(),1,'Story tool link missing');
+      console.log('CONTENT PASS '+slug+' '+viewport.width+'px (blog UI, story route, images, links; AMP separately)');
+    }finally{await context.close();}
+  }
+}
 async function main(){
   const args=process.argv.slice(2);
   if(args.includes('--self-test')){await import('./release-gate-selftest.mjs');return;}
@@ -138,23 +170,27 @@ async function main(){
   const slugs=scope(args[i+1],args.includes('--managed'));
   if(args.includes('--list')){console.log(JSON.stringify(slugs));return;}
   if(!slugs.length){console.log('No affected live tools in scope; no functional test claimed.');return;}
-  const urls=sitemapUrls();const tests=[];
+  const urls=sitemapUrls();const tests=[];const storyFiles=[];
   for(const slug of slugs){
     execFileSync(process.execPath,['--check','tools/'+slug+'.js'],{stdio:'inherit'});
     const article=readEditorial(slug,{required:true});
     checkEditorialPage(slug,article,urls);
+    storyFiles.push(checkStoryPage(slug,article,urls));
     const spec='scripts/release-tests/'+slug+'.mjs';
     if(!fs.existsSync(spec))throw Error('BLOCKED: missing real-browser test contract '+spec);
     const {cases}=await import(pathToFileURL(path.resolve(spec)).href);
-    validateCases(cases);tests.push({slug,cases});
+    validateCases(cases);tests.push({slug,cases,article});
   }
+  const validator=(await import('amphtml-validator')).default;
+  const amp=await validator.getInstance();
+  for(const f of storyFiles){const r=amp.validateString(read(f));assert.equal(r.status,'PASS',f+' AMP validation: '+JSON.stringify(r.errors));console.log('AMP PASS '+f);}
   const {chromium}=await import('playwright');
   const {server,baseURL}=await startServer();
   let browser;
   try{
     browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{})});
     let passed=0;
-    for(const t of tests)passed+=await runBrowser(browser,t.slug,t.cases,baseURL);
+    for(const t of tests){passed+=await runBrowser(browser,t.slug,t.cases,baseURL);await runContentBrowser(browser,t.slug,t.article,baseURL);}
     console.log('Release gate PASS: '+slugs.length+' affected tools, '+passed+' real-browser cases; scoped editorial and SEO checks passed.');
   }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
 }
