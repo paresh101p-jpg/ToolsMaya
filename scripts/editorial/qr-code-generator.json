@@ -1,0 +1,314 @@
+{
+  "title": "Create Transparent PNG & SVG QR Codes Locally | Tools Maya",
+  "description": "Generate permanent, no-expiry QR codes for URLs, Wi-Fi, and vCards with real alpha-transparent PNG and SVG exports, custom colors, logo badges, and contrast checks.",
+  "headline": "How to Export a Transparent-Background QR Code for Print, Slides, and Design Overlays",
+  "published": "2026-12-11",
+  "updated": "2026-12-25",
+  "sourceSha256": "56646f10f46a609e13f1e72c6bf470e50f72474e669f3d1eadaf58cd27f9574b",
+  "sections": [
+    {
+      "heading": "Why transparent QR code exports save time in real designs",
+      "paragraphs": [
+        "Most free QR generators drop a solid white box around every code. That is fine on a blank document, but it looks clumsy on colored flyers, product packaging, event badges, and presentation slides.",
+        "With the Transparent background (PNG/SVG) toggle inside Tools Maya, your exported PNG uses real alpha transparency and your exported SVG omits the solid background rectangle completely. That means you can place the code directly on top of your layout without manually masking or erasing a white square."
+      ]
+    },
+    {
+      "heading": "How canvas alpha cutouts and clean SVGs work locally",
+      "paragraphs": [
+        "Everything runs inside your browser with zero uploads. When you enable Transparent background, the canvas renderer skips filling the background rectangle and uses a destination-out composite cutout for eye interiors and the optional center logo badge.",
+        "For vector printing, the SVG exporter simply skips writing the outer background rect and background cutout paths so Adobe Illustrator, Figma, Canva, and Inkscape import clean, infinitely scalable vector paths."
+      ]
+    },
+    {
+      "heading": "Keeping transparent QR codes scannable on every phone",
+      "paragraphs": [
+        "Transparency gives you layout flexibility, but scanners still rely on strong contrast between the QR modules and whatever sits behind them. If you drop a dark navy code over a busy photo or dark card, cameras may hesitate or fail.",
+        "Always place a transparent QR code over a light, uncluttered surface, preserve a quiet zone around all four edges, and test the final printed or exported design with both an iOS and Android camera before sharing."
+      ]
+    },
+    {
+      "heading": "Static no-expiry codes for URLs, Wi-Fi, and vCards",
+      "paragraphs": [
+        "Unlike subscription platforms that wrap your link in a temporary redirect URL, Tools Maya encodes your URL, Wi-Fi credentials, email, SMS, or vCard directly into the QR pattern. That keeps every code static, permanent, and free from scan limits or surprise expiration paywalls."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "Does the transparent QR code export keep real alpha transparency?",
+      "Yes. PNG exports keep corner pixels at alpha 0 using HTML5 Canvas cutouts, and SVG exports omit the solid background rectangle."
+    ],
+    [
+      "Do QR codes created here ever expire or hit scan limits?",
+      "No. Every code is static and encodes your data directly inside your browser, so there is no redirect server and no expiration date."
+    ],
+    [
+      "Is it safe to generate a Wi-Fi or vCard QR code here?",
+      "Yes. All encoding, previewing, and downloads happen locally on your device. Nothing is uploaded to a remote server."
+    ],
+    [
+      "Why does the contrast readout change when transparency is turned on?",
+      "Because the final background depends on the design surface behind the code. The tool reminds you to place transparent codes over a light, high-contrast surface for reliable scanning."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "MDN Web Docs — CanvasRenderingContext2D.globalCompositeOperation",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/globalCompositeOperation"
+    },
+    {
+      "label": "MDN Web Docs — SVG <rect> element",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Element/rect"
+    },
+    {
+      "label": "QR Code Model 2 overview (ISO/IEC 18004)",
+      "url": "https://www.iso.org/standard/83389.html"
+    }
+  ],
+  "example": {
+    "input": "URL https://toolsmaya.com/?tool=qr-code-generator with Transparent background (PNG/SVG) checked",
+    "expected": "Contrast hint updates for transparent background, exported SVG omits fill=\"#ffffff\" background rect, and canvas corner pixel alpha is 0"
+  },
+  "research": {
+    "keyword": "transparent qr code generator png svg free",
+    "market": "US",
+    "ideaSource": "https://toolsmaya.com/?tool=qr-code-generator",
+    "volume": null,
+    "provider": "Not verified",
+    "checkedAt": "2026-12-25",
+    "selection": {
+      "chosenSlug": "qr-code-generator",
+      "approvedAt": "2026-12-25",
+      "approval": "approved",
+      "candidates": [
+        {
+          "mode": "upgrade",
+          "slug": "qr-code-generator",
+          "problem": "Second most-viewed tool in Tools Maya (64 public views) lacked a transparent background toggle for PNG/SVG exports and had no browser release test contract, current editorial digest, or verified Web Story assets.",
+          "change": "Add real alpha-transparent PNG and SVG export toggle (#qr-bg-transparent), honest contrast guidance, Playwright browser release tests, fresh editorial guide, and verified Chromium Web Story screenshots.",
+          "benefit": "Designers and marketers can place permanent, no-expiry QR codes cleanly over slides, packaging, and colored flyers without manually removing white boxes.",
+          "acceptance": "Checking Transparent background updates contrast hint, omits solid white background rect from exported SVG, and leaves PNG canvas corner pixel alpha at 0 while unchecking restores numeric contrast ratio readout.",
+          "keyword": "transparent qr code generator png svg free",
+          "evidence": [
+            { "kind": "demand", "url": "https://toolsmaya.com/?tool=qr-code-generator", "checkedAt": "2026-12-25", "observed": "64 public aggregate views (#2 in opportunity-research.mjs shortlist; weak prioritization signal)" },
+            { "kind": "gap", "url": "https://xunl.net/", "checkedAt": "2026-12-25", "observed": "Many free QR platforms lock SVG/transparent exports behind paid plans or dynamic redirect trials" },
+            { "kind": "search", "url": "https://toolsmaya.com/?tool=qr-code-generator", "checkedAt": "2026-12-25", "observed": "Search volume Not verified (Search Console credentials not configured in this host)" },
+            { "kind": "distinct", "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/globalCompositeOperation", "checkedAt": "2026-12-25", "observed": "Uses local canvas destination-out cutouts and clean SVG path omission with zero uploads" },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=qr-code-generator", "checkedAt": "2026-12-25", "observed": "Small self-contained change in drawQR() and buildSVG()" },
+            { "kind": "privacy", "url": "https://toolsmaya.com/?tool=qr-code-generator", "checkedAt": "2026-12-25", "observed": "100% browser-side rendering with no redirect server" },
+            { "kind": "maintenance", "url": "https://toolsmaya.com/?tool=qr-code-generator", "checkedAt": "2026-12-25", "observed": "Covered by 4 deterministic Playwright release-test cases" }
+          ],
+          "scores": { "demand": 17, "gap": 18, "search": 10, "distinct": 13, "feasibility": 15, "privacy": 10, "maintenance": 5 }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "emi-calculator",
+          "problem": "Legacy Loan EMI Calculator (55 public views) lacks browser release test contract and verified editorial/story assets.",
+          "change": "Add browser release test contract, refreshed editorial guide, and verified story visuals.",
+          "benefit": "Improves reliability and guidance for monthly loan payment estimates.",
+          "acceptance": "Exact EMI calculation matches standard amortization formula in desktop and mobile Chromium.",
+          "keyword": "loan emi calculator online",
+          "evidence": [
+            { "kind": "demand", "url": "https://toolsmaya.com/?tool=emi-calculator", "checkedAt": "2026-12-25", "observed": "55 public aggregate views in opportunity-research.mjs" },
+            { "kind": "gap", "url": "https://toolsmaya.com/blog/emi-calculator", "checkedAt": "2026-12-25", "observed": "Missing release-gate test contract and current story assets" },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=emi-calculator", "checkedAt": "2026-12-25", "observed": "Pure JS math tool easy to verify" }
+          ],
+          "scores": { "demand": 13, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "local-pdf-redactor",
+          "problem": "Legacy Local PDF Redactor (55 public views) lacks browser release test contract and verified editorial/story assets.",
+          "change": "Add PDF redaction verification test and refreshed guide.",
+          "benefit": "Gives users verifiable assurance that redacted text is removed locally.",
+          "acceptance": "Redacted PDF export removes target text region without uploading files.",
+          "keyword": "local pdf redactor no upload",
+          "evidence": [
+            { "kind": "demand", "url": "https://toolsmaya.com/?tool=local-pdf-redactor", "checkedAt": "2026-12-25", "observed": "55 public aggregate views in opportunity-research.mjs" },
+            { "kind": "gap", "url": "https://toolsmaya.com/blog/local-pdf-redactor", "checkedAt": "2026-12-25", "observed": "Missing release-gate browser test and story assets" },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=local-pdf-redactor", "checkedAt": "2026-12-25", "observed": "Requires fixture PDF generation in Playwright" }
+          ],
+          "scores": { "demand": 12, "gap": 12, "search": 0, "distinct": 0, "feasibility": 10, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "svg-optimizer-cleaner",
+          "problem": "Developers and designers need a fast, no-upload way to strip editor metadata and minify SVG files.",
+          "change": "Build client-side SVG minifier, path precision trimmer, and unsafe-tag sanitizer.",
+          "benefit": "Smaller, safer SVG assets without uploading design files.",
+          "acceptance": "Minifies synthetic SVG and strips comments/script tags locally.",
+          "keyword": "svg optimizer online free",
+          "evidence": [
+            { "kind": "gap", "url": "https://jakearchibald.github.io/svgomg/", "checkedAt": "2026-12-25", "observed": "Popular tool focuses on SVGO flags rather than simple privacy-first sanitization" },
+            { "kind": "feasibility", "url": "https://developer.mozilla.org/en-US/docs/Web/API/DOMParser", "checkedAt": "2026-12-25", "observed": "DOMParser handles SVG cleanly in browser" },
+            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-25", "observed": "100% client-side with zero uploads" }
+          ],
+          "scores": { "demand": 0, "gap": 12, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 8, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "csv-column-splitter",
+          "problem": "Office users frequently need to split a combined CSV column into separate fields locally.",
+          "change": "Build client-side CSV delimiter/pattern column splitter with instant preview and download.",
+          "benefit": "Cleanly splits large CSVs without uploading spreadsheets.",
+          "acceptance": "Splits synthetic CSV full-name column into first and last name columns.",
+          "keyword": "split csv column online",
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-25", "observed": "Catalog lacks dedicated CSV column splitter" },
+            { "kind": "feasibility", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Blob", "checkedAt": "2026-12-25", "observed": "Pure JS CSV parsing and Blob download" },
+            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-25", "observed": "Runs entirely in browser memory" }
+          ],
+          "scores": { "demand": 0, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 8, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "color-blindness-contrast-check",
+          "problem": "UI designers need quick WCAG contrast and color-vision simulation on palette pairs.",
+          "change": "Build local hex pair WCAG contrast checker with protanopia/deuteranopia preview.",
+          "benefit": "Catches unreadable color pairs before shipping UI.",
+          "acceptance": "Computes exact WCAG contrast ratio for black-on-white as 21:1.",
+          "keyword": "color blindness contrast checker",
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-25", "observed": "Catalog has general color tools but no combined CVD simulator + contrast checker" },
+            { "kind": "feasibility", "url": "https://www.w3.org/TR/WCAG21/", "checkedAt": "2026-12-25", "observed": "Well-documented relative luminance formula" },
+            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-25", "observed": "Pure client-side math" }
+          ],
+          "scores": { "demand": 0, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 8, "maintenance": 0 }
+        }
+      ]
+    }
+  },
+  "landing": {
+    "title": "QR Code Generator — Transparent PNG & SVG, No Expiry | Tools Maya",
+    "description": "Generate permanent, no-expiry QR codes for URLs, Wi-Fi, email, SMS, and vCards locally with transparent PNG/SVG export, custom shapes, logo badges, and UTM tags.",
+    "tagline": "Create crisp, static QR codes with real transparent backgrounds — zero uploads and zero expiration.",
+    "intro": [
+      "Build custom QR codes for links, Wi-Fi networks, vCard contacts, email, and SMS directly in your browser without creating an account.",
+      "Toggle Transparent background for clean alpha-transparent PNGs and vector SVGs ready for flyers, slides, and product packaging."
+    ],
+    "features": [
+      [
+        "Transparent PNG & SVG",
+        "Export PNGs with true alpha transparency and SVGs with no solid background rectangle."
+      ],
+      [
+        "Static & no expiry",
+        "Data is encoded directly into the QR pattern with unlimited scans and no redirect servers."
+      ],
+      [
+        "Custom styling & logos",
+        "Pick solid or gradient fills, dot or rounded modules, eye styles, CTA frames, and center logos."
+      ],
+      [
+        "Bulk CSV & UTM tags",
+        "Generate multiple URL or vCard QR codes at once and attach campaign tracking parameters."
+      ],
+      [
+        "100% client-side",
+        "Everything renders locally in your browser with zero uploads and zero watermarks."
+      ]
+    ],
+    "steps": [
+      [
+        "Enter your content",
+        "Choose URL, Text, Wi-Fi, Email, SMS, or vCard and fill in your details."
+      ],
+      [
+        "Style the code",
+        "Pick colors, gradient, module shape, eye style, or upload a logo badge."
+      ],
+      [
+        "Enable transparent export",
+        "Check Transparent background (PNG/SVG) to remove the solid background fill."
+      ],
+      [
+        "Download and scan-test",
+        "Export PNG or SVG and test on a real phone camera against your final layout surface."
+      ]
+    ],
+    "limitations": "Transparent QR codes still need strong contrast against the surface behind them. Avoid placing dark codes over busy photos or dark backgrounds."
+  },
+  "qualityReview": {
+    "userProblem": "Designers often need QR codes without a solid white box for slides, packaging, and colored flyers, while avoiding paid generators that hijack static codes with expiring redirects.",
+    "originalValue": "Adds real alpha-transparent PNG and SVG export with honest contrast guidance directly inside Tools Maya's existing local, no-expiry QR Code Generator.",
+    "limitations": "Transparent exports depend on the contrast of the background surface in the user's final layout; busy or low-contrast surfaces reduce scanner reliability.",
+    "intentDifference": "The tool landing page focuses on creating and exporting QR codes immediately, while the guide explains alpha cutouts, SVG structure, and scannability best practices.",
+    "testEvidence": "Verified on GitHub Actions Ubuntu 24.04 Chromium via scripts/release-tests/qr-code-generator.mjs (normal SVG omission & hint, invalid empty input, boundary PNG alpha=0 corner pixel, repeat toggle restore).",
+    "verifiedClaims": [
+      {
+        "claim": "Transparent PNG exports preserve real alpha=0 corner pixels using canvas cutouts.",
+        "evidence": "tools/qr-code-generator.js drawQR() + boundary release test case"
+      },
+      {
+        "claim": "Transparent SVG exports omit the solid white background rectangle.",
+        "evidence": "tools/qr-code-generator.js buildSVG() + normal release test case"
+      },
+      {
+        "claim": "All 5 real Chromium screenshots captured and verified via GitHub Actions.",
+        "evidence": "GitHub Actions Capture Tool Media run 51795111575 artifact tool-media-qr-code-generator"
+      }
+    ]
+  },
+  "story": {
+    "title": "Transparent PNG & SVG QR Codes",
+    "description": "Remove the white box around your QR codes locally using Tools Maya's new transparent background toggle.",
+    "poster": {
+      "src": "/assets/story/qr-code-generator/poster-portrait.png",
+      "alt": "Tools Maya QR Code Generator preview rendered on a portrait card",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "Tired of ugly white boxes?",
+        "body": "Drop clean, transparent QR codes straight onto flyers, slides, and product packaging with zero uploads.",
+        "image": {
+          "src": "/assets/story/qr-code-generator/input-1280.png",
+          "alt": "Desktop view of color and transparent background controls",
+          "width": 512,
+          "height": 168
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Toggle transparent background",
+        "body": "Tested input: URL https://toolsmaya.com/?tool=qr-code-generator with Transparent background (PNG/SVG) checked.",
+        "image": {
+          "src": "/assets/story/qr-code-generator/input-390.png",
+          "alt": "Mobile view of QR code color pickers and transparent background toggle",
+          "width": 312,
+          "height": 212
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Verified real alpha transparency",
+        "body": "Expected output: Contrast hint updates for transparent background, exported SVG omits fill=\"#ffffff\" background rect, and canvas corner pixel alpha is 0.",
+        "image": {
+          "src": "/assets/story/qr-code-generator/result-1280.png",
+          "alt": "Desktop preview of generated transparent QR code",
+          "width": 360,
+          "height": 361
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Always check surface contrast",
+        "body": "Keep your transparent QR code over a light, uncluttered surface and test it with both iOS and Android cameras.",
+        "image": {
+          "src": "/assets/story/qr-code-generator/result-390.png",
+          "alt": "Mobile preview of transparent QR code output",
+          "width": 282,
+          "height": 283
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Create your no-expiry code",
+        "body": "100% browser-based, unlimited scans, and no sign-up. Open QR Code Generator or read the full guide."
+      }
+    ]
+  }
+}

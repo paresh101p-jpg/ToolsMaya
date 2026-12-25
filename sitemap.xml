@@ -222,7 +222,7 @@
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/story/qr-code-generator/poster-portrait.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/us-sales-tax-calculator</loc>
@@ -8933,6 +8933,13 @@
     <image:image><image:loc>https://files.catbox.moe/ilwu20.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/qr-code-generator</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://files.catbox.moe/w9b3nl.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/how-to-calculate-debt-to-income-ratio</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -12144,13 +12151,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://files.catbox.moe/p97e25.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/qr-code-generator</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://files.catbox.moe/w9b3nl.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/roblox-outfit-cost-calculator</loc>
