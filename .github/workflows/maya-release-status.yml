@@ -1,0 +1,70 @@
+name: Maya GitHub release status
+
+# Trusted master workflow: no candidate checkout and no model/API billing.
+on:
+  workflow_run:
+    workflows: ["Deploy to Firebase Hosting"]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: write
+  pull-requests: write
+
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Report exact release outcome and retry only infrastructure failures
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const {owner,repo}=context.repo;
+            if(owner!=='paresh101p-jpg'||repo!=='ToolsMaya')return;
+            const run=context.payload.workflow_run;
+            const sha=run.head_sha;
+            if(!/^[0-9a-f]{40}$/.test(sha))return;
+            const allowed=p=>p.base?.ref==='master'&&p.base?.repo?.full_name===owner+'/'+repo&&p.head?.repo?.full_name===owner+'/'+repo&&p.head?.ref?.startsWith('maya/')&&p.user?.login===owner&&!p.draft;
+            let pr, phase;
+            if(run.event==='pull_request'&&run.head_branch?.startsWith('maya/')){
+              const {data}=await github.rest.pulls.list({owner,repo,state:'open',head:owner+':'+run.head_branch,per_page:30});
+              pr=data.find(p=>allowed(p)&&p.head.sha===sha);
+              phase='validation';
+              if(!pr||run.conclusion==='success')return;
+            }else if(['workflow_dispatch','push'].includes(run.event)&&run.head_branch==='master'){
+              const {data}=await github.rest.pulls.list({owner,repo,state:'closed',base:'master',sort:'updated',direction:'desc',per_page:100});
+              pr=data.find(p=>allowed(p)&&p.merged_at&&p.merge_commit_sha===sha);
+              phase='deployment';
+              if(!pr)return;
+            }else return;
+            const {data:fresh}=await github.rest.pulls.get({owner,repo,pull_number:pr.number});
+            if(!allowed(fresh))return;
+            if(phase==='validation'&&(fresh.state!=='open'||fresh.head.sha!==sha))return;
+            if(phase==='deployment'&&(!fresh.merged||fresh.merge_commit_sha!==sha))return;
+            const {data:jobs}=await github.rest.actions.listJobsForWorkflowRun({owner,repo,run_id:run.id,per_page:100});
+            const deploy=jobs.jobs.find(j=>j.name==='deploy');
+            const step=name=>deploy?.steps?.find(s=>s.name===name)?.conclusion;
+            const marker='<!-- toolsmaya-release-status:'+run.id+':'+run.run_attempt+' -->';
+            const comments=await github.paginate(github.rest.issues.listComments,{owner,repo,issue_number:pr.number,per_page:100});
+            if(comments.some(c=>c.user?.login==='github-actions[bot]'&&c.body?.includes(marker)))return;
+            let status,detail;
+            if(phase==='validation'){
+              // A failed real assertion is not an infrastructure error and is never retried blindly.
+              let retried=false;
+              if(run.run_attempt===1&&['timed_out','startup_failure'].includes(run.conclusion)){
+                try{await github.request('POST /repos/{owner}/{repo}/actions/runs/{run_id}/rerun',{owner,repo,run_id:run.id});retried=true;}
+                catch(e){core.warning('Infrastructure retry was unavailable');}
+              }
+              status=retried?'RETRYING on GitHub':'BLOCKED — not published';
+              detail=retried?'A temporary runner failure has been retried once. The same test gates still apply.':'The required CI did not pass. Maya should read the linked logs, correct the verified cause within the approved scope and rerun its release helper. No bypass or manual merge.';
+            }else if(run.conclusion==='success'&&deploy?.conclusion==='success'&&step('Verify live release')==='success'){
+              status='PASS — deployed and live-verified';
+              detail='Firebase deployment, exact public files and the selected live functional tests passed. No ChatGPT task or subscription was used.';
+            }else{
+              status=step('Deploy to Firebase Hosting')==='success'?'DEPLOYED — live or final checks not verified':'BLOCKED — deployment not verified';
+              detail='Inspect the exact GitHub run. Publishing success is not claimed when the live gate or final checks fail.';
+            }
+            const body=marker+'\n@'+owner+' **ToolsMaya: '+status+'**\n\n'+detail+'\n\nCommit: '+sha+'\n\n[GitHub run and logs]('+run.html_url+')';
+            await github.rest.issues.createComment({owner,repo,issue_number:pr.number,body});

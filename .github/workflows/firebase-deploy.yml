@@ -16,6 +16,8 @@ jobs:
     name: ToolsMaya release validation
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    outputs:
+      release_scope: ${{ steps.release-scope.outputs.slugs }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,6 +28,7 @@ jobs:
           node-version: '22'
       - run: node scripts/build_lite_catalog.mjs
       - name: Validate changes
+        id: release-scope
         env:
           RELEASE_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
         run: |
@@ -33,10 +36,13 @@ jobs:
           BASE="${RELEASE_BASE:-}"
           if [ -z "$BASE" ] || [[ "$BASE" =~ ^0+$ ]]; then BASE="$(git rev-parse HEAD^)"; fi
           node scripts/maya-capture-ci.mjs --self-test
+          node scripts/maya-release-ci.mjs --self-test
+          node scripts/maya-live-verify.mjs --self-test
           node scripts/release-gate.mjs --self-test
           EXTRA=()
           if [ "${GITHUB_EVENT_NAME}" = workflow_dispatch ]; then EXTRA=(--managed); fi
           SCOPE="$(node scripts/release-gate.mjs --base "$BASE" "${EXTRA[@]}" --list)"
+          printf 'slugs=%s\n' "$SCOPE" >> "$GITHUB_OUTPUT"
           npm ci
           npm install --no-save --package-lock=false playwright@1.62.1 amphtml-validator@1.0.38
           npx playwright install --with-deps chromium
@@ -62,6 +68,9 @@ jobs:
     permissions:
       contents: write
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      RELEASE_SCOPE: ${{ needs.validate.outputs.release_scope }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -84,6 +93,9 @@ jobs:
           python scripts/make_og_images.py --repair-missing --local-only
           node scripts/prepare-hosting.mjs
 
+      - name: Prepare public release proof
+        run: node scripts/maya-live-verify.mjs --prepare --sha="$GITHUB_SHA" --scope="$RELEASE_SCOPE"
+
       - name: Deploy to Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
@@ -91,6 +103,13 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           channelId: live
           projectId: toolsmaya-web-46cb8
+
+      - name: Verify live release
+        run: |
+          npm ci
+          npm install --no-save --package-lock=false playwright@1.62.1 amphtml-validator@1.0.38
+          npx playwright install --with-deps chromium
+          node scripts/maya-live-verify.mjs --verify --sha="$GITHUB_SHA" --scope="$RELEASE_SCOPE"
 
       - name: Google Search Console sitemap and UX status (free, optional credentials)
         env:
