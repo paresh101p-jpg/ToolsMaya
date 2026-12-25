@@ -72,3 +72,14 @@ Never claim a test was run unless its actual result is recorded. Never report th
 - Preserve original files as fallback until release; capture artifacts are temporary and the release must commit fallback files and generated URL manifest. Do not claim Catbox images persist forever.
 - Run the media publisher again AFTER blog/story/landing generation and BEFORE final SEO tests and commit so generated pages pick up Catbox URLs. Verify the published page and image URLs after deployment.
 - Existing Catbox URLs that later become unavailable require an independent uptime check and a new site deploy to switch references to local files; a build-time fallback alone cannot detect later outages.
+
+## Currency and browser capability regression gates
+- For the Paycheck Calculator, assert numeric net-pay values AND locale-specific currency display separately. Australia uses `A$` (not `$`), US uses `$`, UK uses `£`, India uses `₹`; do not change correct calculation logic to satisfy an incorrect string expectation.
+- On failed numeric assertions, print expected and actual values in GitHub Actions logs so failures can be diagnosed without guesswork. Fix a wrong test fixture only after independently verifying the tool output.
+- For the Metronome, test a browser with Web Audio and a headless environment without `AudioContext`/`webkitAudioContext`. Missing Web Audio must not crash input or button interactions; actual audio playback must be validated in a capable browser.
+- After fixes, check the latest commit's Quality Gate AND Firebase deployment runs. Report `PASS` only when completed successfully; queued/in-progress are not proof. Include live verification, and don't leave failed checks unresolved.
+
+## Catbox-first deployment verification
+- The Firebase deploy workflow invokes `node scripts/publish-all-images.mjs` after hosting preparation. Check its logs for uploaded, cached and local-fallback counts, and verify that remote images are actually reachable.
+- Never exclude a local image from Firebase Hosting while any public HTML, CSS, JS, JSON or XML can still reference it. A successful uploader exit alone does not prove all images are on Catbox.
+- Preserve local image fallback for failed uploads and verify deployed page assets after Firebase live deployment. Report exact image counts only when the workflow logs or release manifest substantiate them.
