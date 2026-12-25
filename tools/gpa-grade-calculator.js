@@ -241,10 +241,25 @@ export function mount(container) {
 
   const scaleInfo = () => SCALES[scaleSelect.value] || SCALES.us4;
 
-  const gradeOptions = (scale, selected) =>
-    GRADE_TABLES[scale]
-      .map((g) => `<option value="${g.points}"${String(g.points) === String(selected) ? ' selected' : ''}>${g.label} · ${g.points}${scale === 'pct' ? '%' : ''}</option>`)
-      .join('');
+  const escapeHtml = (value) =>
+    String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+  const fillGradeOptions = (select, scale, selected) => {
+    const frag = document.createDocumentFragment();
+    GRADE_TABLES[scale].forEach((g) => {
+      const opt = document.createElement('option');
+      opt.value = String(g.points);
+      opt.textContent = `${g.label} · ${g.points}${scale === 'pct' ? '%' : ''}`;
+      if (String(g.points) === String(selected)) opt.selected = true;
+      frag.appendChild(opt);
+    });
+    select.replaceChildren(frag);
+  };
 
   const addRow = (course = '', credits = '3', grade = '') => {
     const scale = scaleSelect.value;
@@ -274,7 +289,7 @@ export function mount(container) {
     const gradeSel = document.createElement('select');
     gradeSel.className = 'gpa-grade';
     gradeSel.setAttribute('aria-label', 'Course grade');
-    gradeSel.innerHTML = gradeOptions(scale, selected);
+    fillGradeOptions(gradeSel, scale, selected);
     gradeSel.style.cssText = `${inputStyle}margin-top:0;`;
 
     const remove = document.createElement('button');
@@ -295,7 +310,7 @@ export function mount(container) {
     container.querySelectorAll('.gpa-grade').forEach((select) => {
       const previous = select.value;
       const stillValid = table.some((g) => String(g.points) === previous);
-      select.innerHTML = gradeOptions(scale, stillValid ? previous : String(table[1].points));
+      fillGradeOptions(select, scale, stillValid ? previous : String(table[1].points));
     });
     calcGpa();
   };
@@ -358,7 +373,7 @@ export function mount(container) {
     message.style.color = 'var(--muted)';
 
     const body = q('#gpa-scale-body');
-    body.innerHTML = '';
+    body.replaceChildren();
     table.forEach((g) => {
       const tr = document.createElement('tr');
       [g.label, String(g.points) + (scale === 'pct' ? '%' : ''), fmt(usEquivalent(g.points, scale), 1)].forEach((text, i) => {
@@ -447,9 +462,11 @@ export function mount(container) {
 
   const printSummary = (title, text) => {
     if (!text) return;
-    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Print — Tools Maya ${title}</title>
+    const safeTitle = escapeHtml(title);
+    const safeText = escapeHtml(text);
+    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Print — Tools Maya ${safeTitle}</title>
 <style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px;color:#111;}h2{margin:0 0 10px;font-size:1.1rem;}pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;border:1px solid #e5e7eb;border-radius:8px;padding:14px;background:#f8fafc;font-size:0.92rem;}p{font-size:0.82rem;color:#475569;}@media print{body{padding:0;}pre{border:none;background:transparent;}}</style></head>
-<body><h2>Tools Maya — ${title}</h2><pre>${text}</pre><p>Calculated locally in the browser — nothing is saved or shared.</p><script>window.print();setTimeout(()=>window.close(),500);</script></body></html>`;
+<body><h2>Tools Maya — ${safeTitle}</h2><pre>${safeText}</pre><p>Calculated locally in the browser — nothing is saved or shared.</p><script>window.print();setTimeout(()=>window.close(),500);</script></body></html>`;
     const blob = new Blob([html], { type: 'text/html' });
     const url = URL.createObjectURL(blob);
     const win = window.open(url, '', 'width=620,height=420');
@@ -499,7 +516,7 @@ export function mount(container) {
   });
   q('#gpa-add').addEventListener('click', () => addRow());
   q('#gpa-clear').addEventListener('click', () => {
-    rowsWrap.innerHTML = '';
+    rowsWrap.replaceChildren();
     ['', '', '', ''].forEach(() => addRow());
     calcGpa();
   });

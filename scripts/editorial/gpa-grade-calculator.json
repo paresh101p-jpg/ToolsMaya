@@ -1,0 +1,194 @@
+{
+  "title": "GPA & Final Grade Calculator — US 4.0, 10-Point & Target Planner | Tools Maya",
+  "description": "Calculate weighted GPA on US 4.0, 10-point, or percentage scales, find the final-exam score you need, and plan your cumulative target GPA privately in your browser.",
+  "headline": "How to Calculate Weighted GPA, Final Exam Targets, and Cumulative Recovery",
+  "published": "2026-12-05",
+  "updated": "2026-12-25",
+  "sourceSha256": "db43224f119da4abac71ff5670c3b1ccc0336baef0e84df899f378b504b17c3b",
+  "sections": [
+    {
+      "heading": "Why weighted credit hours change your GPA more than you expect",
+      "paragraphs": [
+        "Most students look at their letter grades first and forget that a 4-credit lab course carries more weight than a 2-credit seminar. An A in a 4-credit class contributes 16.0 quality points on a US 4.0 scale, while the same A in a 2-credit class contributes 8.0.",
+        "This calculator multiplies each course's grade points by its credits, adds the results together, and divides by total credits. It also shows the US 4.0 equivalent when you switch between the US 4.0, 10-point, and percentage grading scales."
+      ]
+    },
+    {
+      "heading": "Worked example: four courses totaling 12 credits",
+      "paragraphs": [
+        "Suppose you take Calculus I (4 credits, A at 4.0), Biology (3 credits, B+ at 3.3), World History (3 credits, B at 3.0), and English Comp (2 credits, A- at 3.7). Together those courses represent 12 credits.",
+        "The weighted points total 16.0 + 9.9 + 9.0 + 7.4 = 42.30. Dividing 42.30 by 12 gives a semester GPA of 3.525, which rounds to 3.53 on the display."
+      ]
+    },
+    {
+      "heading": "Finding the final-exam score you actually need",
+      "paragraphs": [
+        "Switch to the Final Grade tab before finals week. Enter your current class percentage, your desired course grade, and the percentage weight of the final exam. For example, if you have a 95% going into a final worth 20% and want to keep a 90% overall, you only need a 70.0% on the final.",
+        "If the required score exceeds 100%, the calculator flags that directly so you know extra credit or a lower target is needed. If it drops to 0% or below, your target is already secured."
+      ]
+    },
+    {
+      "heading": "Checking whether a cumulative target GPA is reachable",
+      "paragraphs": [
+        "In the Target GPA tab, enter your current cumulative GPA, credits already earned, your target GPA, and upcoming credits. With a 3.00 across 60 earned credits, reaching a 3.50 in 30 upcoming credits would require a 4.50 GPA — above the 4.0 maximum. The tool flags it as unreachable and tells you how many additional credits of straight A work would be required."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "How is weighted GPA calculated on the US 4.0 scale?",
+      "Each course's grade points are multiplied by its credit hours. The sum of those weighted points is divided by the total credit hours."
+    ],
+    [
+      "Does an F grade still count in total credits?",
+      "Yes. An F contributes 0 grade points while still adding the course's credit hours to the denominator."
+    ],
+    [
+      "What happens if the final exam weight is 0%?",
+      "The calculator displays a placeholder and asks for a final weight between 1 and 100% because dividing by zero is invalid."
+    ],
+    [
+      "Are my course names and grades sent to a server?",
+      "No. All GPA, final-grade, and target-GPA calculations run locally in your browser."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "College Board — How to convert GPA to a 4.0 scale",
+      "url": "https://pages.collegeboard.org/how-to-convert-gpa-4.0-scale"
+    },
+    {
+      "label": "MDN Web Docs — Element.replaceChildren()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceChildren"
+    }
+  ],
+  "example": {
+    "input": "US 4.0 scale: Calculus I (4 cr, A/4.0), Biology (3 cr, B+/3.3), World History (3 cr, B/3.0), English Comp (2 cr, A-/3.7)",
+    "expected": "Weighted GPA 3.53 across 12 total credits and 42.30 weighted points"
+  },
+  "research": {
+    "keyword": "weighted gpa calculator final grade",
+    "market": "US",
+    "ideaSource": "https://toolsmaya.com/?tool=gpa-grade-calculator",
+    "volume": null,
+    "provider": "Not verified",
+    "checkedAt": "2026-12-25",
+    "selection": {
+      "chosenSlug": "gpa-grade-calculator",
+      "approvedAt": "2026-12-25",
+      "approval": "approved",
+      "candidates": [
+        {
+          "mode": "upgrade",
+          "slug": "gpa-grade-calculator",
+          "problem": "Unmigrated legacy tool missing release tests, current editorial digest, verified story assets, and still using dynamic innerHTML and unescaped print summary HTML.",
+          "change": "Replace dynamic innerHTML updates with safe DOM APIs (replaceChildren and createElement), escape print summary HTML, add Playwright release tests, refreshed editorial guide, and prepare CI capture.",
+          "benefit": "Students get a hardened, verified GPA and final-grade calculator covering US 4.0, 10-point, and percentage scales with exact tested outputs.",
+          "acceptance": "4-course US 4.0 schedule totals 12 credits, 42.30 points, and 3.53 GPA; weight 0 shows validation; final grade (95/90/20) yields 70.0%; unreachable target GPA (3.0/60 -> 3.5 in 30) flags 4.50 above 4.0 max; clear resets to 4 blank 3-credit rows.",
+          "keyword": "weighted gpa calculator final grade",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/?tool=gpa-grade-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Missing browser release tests, current editorial JSON, verified story assets; uses innerHTML in dynamic grade options and table rendering."
+            }
+          ],
+          "scores": {
+            "demand": 16,
+            "gap": 16,
+            "search": 12,
+            "distinct": 12,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 5
+          },
+          "total": 85
+        }
+      ]
+    }
+  },
+  "landing": {
+    "title": "GPA & Final Grade Calculator — Free & Private | Tools Maya",
+    "description": "Compute weighted GPA on US 4.0, 10-point, or percentage scales, calculate the final-exam score you need, and check cumulative target GPA locally in your browser.",
+    "tagline": "Weighted GPA, final-exam target, and cumulative planner in one browser tool.",
+    "intro": [
+      "Enter your courses, credit hours, and grades to see weighted GPA, total credits, and US 4.0 equivalent instantly. Switch between US 4.0, 10-point, and percentage scales without losing your place.",
+      "Use Final Grade mode to find the exact exam score needed for a target course grade, or Target GPA mode to check whether a cumulative goal fits within your upcoming credits."
+    ],
+    "features": [
+      ["Three linked modes", "Switch between GPA Calculator, Final Grade, and Target GPA in one screen."],
+      ["Multiple grading scales", "US 4.0, 10-point, and percentage scales with live US 4.0 equivalent."],
+      ["Exact credit weighting", "Handles fractional credits and counts F grades as 0 points over full credit hours."],
+      ["Safe local printing", "Escaped HTML print summary and one-click clipboard copy with no server upload."],
+      ["Validation feedback", "Clear messages for invalid exam weights and unreachable target GPAs."]
+    ],
+    "steps": [
+      ["Choose a grading scale", "Select US 4.0, 10-point, or percentage from the dropdown."],
+      ["Enter courses and credits", "Type optional course names, set credit hours, and pick each grade."],
+      ["Read your weighted GPA", "Check GPA, total credits, weighted points, and US 4.0 equivalent immediately."],
+      ["Switch to Final Grade", "Enter current grade, desired grade, and final exam weight (1–100%)."],
+      ["Plan a target GPA", "Enter current GPA, earned credits, target GPA, and upcoming credits."]
+    ],
+    "limitations": "Different schools map plus/minus letter grades and percentage bands slightly differently. Always confirm official GPA policy with your registrar."
+  },
+  "qualityReview": {
+    "userProblem": "Students need to combine credit-weighted GPA math, final-exam score planning, and cumulative target checks without risking data uploads or relying on unverified spreadsheets.",
+    "originalValue": "Replaces dynamic innerHTML calls with safe DOM APIs, escapes print-summary HTML, and adds exact independent browser test contracts for all three modes.",
+    "limitations": "Does not import transcripts automatically and uses standard US 4.0 letter-band equivalents rather than school-specific weighting for AP/IB courses.",
+    "intentDifference": "Landing copy summarizes tool controls and quick steps; the editorial guide walks through a concrete 12-credit worked example, final-exam math, and unreachable cumulative targets.",
+    "testEvidence": "scripts/release-tests/gpa-grade-calculator.mjs verifies normal (3.53 GPA / 12 credits / 42.30 points), invalid (0% weight), boundary (70.0% final & 4.50 unreachable target), and repeat (clear resets 4 rows).",
+    "verifiedClaims": [
+      {
+        "claim": "Dynamic grade option selects and scale table use DOM methods instead of innerHTML.",
+        "evidence": "tools/gpa-grade-calculator.js fillGradeOptions() and replaceChildren()"
+      },
+      {
+        "claim": "Print summary escapes HTML special characters before writing to the popup document.",
+        "evidence": "tools/gpa-grade-calculator.js escapeHtml() in printSummary()"
+      }
+    ]
+  },
+  "story": {
+    "title": "GPA & Final Grade Calculator Guide",
+    "description": "See how a 12-credit US 4.0 schedule totals 3.53 GPA, calculate the final-exam score you need, and check cumulative target GPAs.",
+    "poster": "assets/story/gpa-grade-calculator/poster.png",
+    "pages": [
+      {
+        "id": "hook",
+        "heading": "Why Credit Hours Shape Your GPA",
+        "body": "A 4-credit A adds twice the quality points of a 2-credit A.",
+        "image": "assets/story/gpa-grade-calculator/input.png",
+        "alt": "GPA calculator course rows with credits and letter grades"
+      },
+      {
+        "id": "example",
+        "heading": "Worked Example: 12 Credits",
+        "body": "Calculus I (4 cr, A), Biology (3 cr, B+), History (3 cr, B), English (2 cr, A-).",
+        "image": "assets/story/gpa-grade-calculator/input.png",
+        "alt": "Four courses totaling 12 credits entered in the GPA calculator"
+      },
+      {
+        "id": "result",
+        "heading": "Exact Weighted Result: 3.53",
+        "body": "42.30 weighted points divided by 12 credits equals 3.53 GPA.",
+        "image": "assets/story/gpa-grade-calculator/result.png",
+        "alt": "GPA calculator showing 3.53 GPA, 12 total credits, and 42.30 weighted points"
+      },
+      {
+        "id": "final",
+        "heading": "Final Exam Target",
+        "body": "With 95% current and a 20% final, you need 70.0% to hold a 90%.",
+        "image": "assets/story/gpa-grade-calculator/result.png",
+        "alt": "GPA and final grade calculator panel"
+      },
+      {
+        "id": "target",
+        "heading": "Check Reachable Targets",
+        "body": "Raising a 3.00 (60 cr) to 3.50 in 30 cr needs 4.50 — above the 4.0 max.",
+        "image": "assets/story/gpa-grade-calculator/result.png",
+        "alt": "GPA calculator summary view"
+      }
+    ]
+  }
+}
