@@ -125,7 +125,7 @@ for (const language of localizedLanguages) {
   const dir = path.join(root, language);
   for (const file of walk(dir, ['.html'])) {
     const original = fs.readFileSync(file, 'utf8');
-    const repaired = original.replace(/((?:href|src)=["'])\\.\\.\\/(assets\\/|apple-touch-icon\\.png|favicon\\.svg|styles\\.css)/g, '$1/$2');
+    const repaired = original.replace(/((?:href|src)=["'])\.\.\/(assets\/|apple-touch-icon\.png|favicon\.svg|styles\.css)/g, '$1/$2');
     if (repaired !== original) {
       fs.writeFileSync(file, repaired);
       repairedLocalizedPages++;
