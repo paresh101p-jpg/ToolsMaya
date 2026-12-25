@@ -341,9 +341,22 @@
         "Vehicle/Asset Wishlist Builder: Select specific in-game cars and businesses to automatically sum up total target money"
       ],
       "discoveredAt": "2026-12-25T02:32:03.460Z"
+    },
+    {
+      "slug": "gta-6-rp-level-calculator",
+      "name": "GTA 6 RP Level Calculator",
+      "category": "Gaming & Fun",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "RP Boost / Event Multiplier Tracker: Account for double/triple RP events or clothing bonuses to adjust hour estimates dynamically",
+        "Custom Milestone Breakdown: Step-by-step milestone timeline showing exact calendar dates to reach specific intermediate levels (e.g., level 50, 100, 200)",
+        "Activity / Mission Grinding ROI Calculator: Compare efficiency of different in-game activities (heists, deathmatches, deliveries) to calculate required runs to reach target level"
+      ],
+      "discoveredAt": "2026-12-25T10:24:10.379Z"
     }
   ],
   "checkedToday": {
-    "gta-6-money-grind-calculator": "2026-12-25"
+    "gta-6-money-grind-calculator": "2026-12-25",
+    "gta-6-rp-level-calculator": "2026-12-25"
   }
 }
