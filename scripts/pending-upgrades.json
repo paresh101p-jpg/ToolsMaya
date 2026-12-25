@@ -328,12 +328,22 @@
         "Frame and Cover Customization: Add decorative license plate frames, dealership surrounds, and tinted protective covers common in GTA vehicle customization."
       ],
       "discoveredAt": "2026-12-24T22:00:19.470Z"
+    },
+    {
+      "slug": "gta-6-money-grind-calculator",
+      "name": "GTA 6 Money Grind Calculator",
+      "category": "Gaming & Fun",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Hourly Wage Equivalent: Calculate real-world time value or in-game earnings per hour based on session length",
+        "Inflation & DLC Budget Planner: Account for future vehicle and property price inflation updates",
+        "Grind Fatigue & Break Scheduler: Built-in timer for healthy gaming intervals during long sessions",
+        "Vehicle/Asset Wishlist Builder: Select specific in-game cars and businesses to automatically sum up total target money"
+      ],
+      "discoveredAt": "2026-12-25T02:32:03.460Z"
     }
   ],
   "checkedToday": {
-    "gta-6-money-grind-calculator": "2026-12-24",
-    "gta-6-wanted-level-calculator": "2026-12-24",
-    "gta-6-name-generator": "2026-12-24",
-    "gta-6-license-plate-maker": "2026-12-24"
+    "gta-6-money-grind-calculator": "2026-12-25"
   }
 }
