@@ -14,6 +14,7 @@ import html
 import json
 import re
 from pathlib import Path
+from functools import lru_cache
 
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 
@@ -67,10 +68,12 @@ def hex_to_rgb(value):
     return tuple(int(value[i : i + 2], 16) for i in (0, 2, 4))
 
 
+@lru_cache(maxsize=64)
 def font(path, size):
     return ImageFont.truetype(str(path), size)
 
 
+@lru_cache(maxsize=32)
 def background(accent):
     img = Image.new("RGB", (W, H), BASE_TOP)
     draw = ImageDraw.Draw(img)
@@ -142,6 +145,7 @@ def wrap(draw, text, fnt, max_width, max_lines):
 LOGO_PATH = ROOT / "Logo" / "logo.png"
 
 
+@lru_cache(maxsize=4)
 def load_logo_tile(tile):
     """Load the real Maya logo and resize it to a square tile."""
     try:
@@ -155,7 +159,7 @@ def load_logo_tile(tile):
 def render(path, title, category, kicker, screenshot=None):
     accent = ACCENTS.get(category, ACCENTS["Tools Maya"])
     rgb = hex_to_rgb(accent)
-    img = background(accent)
+    img = background(accent).copy()
     draw = ImageDraw.Draw(img)
 
     pad = 72
@@ -221,7 +225,7 @@ def render(path, title, category, kicker, screenshot=None):
     tw = draw.textlength(tagline, font=small)
     draw.text((W - pad - tw, footer_y), tagline, font=small, fill="#8fa3bf")
 
-    img.convert("RGB").save(path, "WEBP", quality=82, method=4)
+    img.convert("RGB").save(path, "WEBP", quality=82, method=3 if "--repair-missing" in __import__("sys").argv else 4)
     print(f"wrote {path.relative_to(ROOT)}")
     try_upload_catbox(path)
 

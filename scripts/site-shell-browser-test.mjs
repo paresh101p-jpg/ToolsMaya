@@ -13,6 +13,7 @@ for(const n of pages){
  if(n!==pages.at(-1))assert.equal(slugs.length,20);
  for(const s of slugs){assert.ok(!all.has(s),'Repeated guide '+s);all.add(s);}
  assert.ok(html.includes('rel="canonical" href="https://toolsmaya.com'+route(n)+'"'),'Wrong pagination canonical '+f);
+ if(n>1){assert.ok(html.includes('<title>Tools Maya Blog — Page '+n+'</title>'));const og=html.match(/property="og:url" content="([^"]+)"/);if(og)assert.equal(og[1],'https://toolsmaya.com'+route(n));}
  for(const m of html.matchAll(/<img\b[^>]*\bsrc="(\/assets\/og\/[^"]+)"/g)){assert.ok(fs.existsSync(m[1].slice(1).split('?')[0]),'Broken local image '+m[1]);}
 }
 const expected=fs.readdirSync('blog').filter(f=>f.endsWith('.html')&&f!=='index.html').length;
@@ -43,7 +44,9 @@ try {
     const cards=page.locator('main .tools-grid > a.tool-card');
     const n=await cards.count();assert.ok(n>0&&n<=20);
     if(r!==route(pages.at(-1)))assert.equal(n,20);
-    const decode=await page.evaluate(async()=>Promise.all([...document.querySelectorAll('main .tools-grid img')].map(async i=>{i.loading='eager';try{await i.decode();return i.naturalWidth>0;}catch{return false;}})));
+    await page.evaluate(()=>document.querySelectorAll('main .tools-grid img').forEach(i=>{i.loading='eager';}));
+    await page.waitForFunction(()=>[...document.querySelectorAll('main .tools-grid img')].every(i=>i.complete&&i.naturalWidth>0),{},{timeout:20000});
+    const decode=await page.evaluate(async()=>Promise.all([...document.querySelectorAll('main .tools-grid img')].map(async i=>{try{await i.decode();return i.naturalWidth>0;}catch{return false;}})));
     assert.ok(decode.every(Boolean),'Blog thumbnails failed to decode '+r);
    }
    console.log('SHELL PASS '+r+' '+viewport.width+'px');

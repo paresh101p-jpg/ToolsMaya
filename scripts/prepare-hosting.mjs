@@ -34,6 +34,8 @@ write(clientPath.slice(1),client);
 const style=`<style id="tm-shared-chrome-css">
 ${navCSS}
 ${footerCSS}
+/* overflow:hidden on mobile creates a scroll container and breaks sticky. */
+html,body{overflow-x:clip!important;overflow-y:visible!important;max-width:100%}
 body > header.topbar {position:sticky!important;top:10px!important;z-index:100!important;animation:none!important}
 body > footer.site-footer {color:var(--muted);width:100%}
 body > footer.site-footer nav a{color:var(--muted);text-decoration:none}
@@ -112,9 +114,16 @@ function paginate(){
   if(!html.includes('class="tm-blog-pages"'))throw Error('Pagination insertion failed');
   // Separate canonical, visible item list and title for each crawlable archive.
   html=html.replace(/<link rel="canonical" href="[^"]+"\s*\/?\s*>/,'<link rel="canonical" href="'+SITE+pageURL(n)+'" />');
-  if(n>1)html=html.replace(/<title>[\s\S]*?<\/title>/,'<title>Tools Maya Blog — Page '+n+'</title>');
+  if(n>1){
+   const title='Tools Maya Blog — Page '+n,desc='Browse Tools Maya guides, page '+n+' of '+total+'. Discover practical tutorials for browser utilities and find the tools you need.';
+   html=html.replace(/<title>[\s\S]*?<\/title>/,'<title>'+title+'</title>')
+    .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/i,(_,a,b)=>a+esc(desc)+b)
+    .replace(/(<meta\s+property="og:url"\s+content=")[^"]*(")/i,(_,a,b)=>a+SITE+pageURL(n)+b)
+    .replace(/(<meta\s+(?:property="og:title"|name="twitter:title")\s+content=")[^"]*(")/gi,(_,a,b)=>a+esc(title)+b)
+    .replace(/(<meta\s+(?:property="og:description"|name="twitter:description")\s+content=")[^"]*(")/gi,(_,a,b)=>a+esc(desc)+b);
+  }
   html=html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g,(full,a,b,c)=>{
-   try{let o=JSON.parse(b);if(o['@type']==='CollectionPage'){o.url=SITE+pageURL(n);o.mainEntity.itemListElement=o.mainEntity.itemListElement.slice((n-1)*20,n*20);}return a+JSON.stringify(o).replace(/</g,'\\u003c')+c;}catch{return full;}
+   try{let o=JSON.parse(b);if(o['@type']==='CollectionPage'){o.url=SITE+pageURL(n);if(n>1){o.name='Tools Maya Blog — Page '+n;o.description='Tools Maya guide archive, page '+n+' of '+total;}o.mainEntity.itemListElement=o.mainEntity.itemListElement.slice((n-1)*20,n*20);}return a+JSON.stringify(o).replace(/</g,'\\u003c')+c;}catch{return full;}
   });
   write(file,transform(html,file));
  }
@@ -126,3 +135,12 @@ const files=[...entries('.'),...entries('blog').filter(f=>f!=='blog/index.html')
 let patched=0;
 for(const f of files){let html=read(f),next=transform(html,f);if(/^blog\/[a-z0-9-]+\.html$/.test(f)&&f!=='blog/index.html')next=articleImages(next,path.basename(f,'.html'));if(next!==html){write(f,next);patched++;}}
 console.log('SHARED CHROME PASS: '+patched+' English pages; all AMP story source untouched.');
+
+for(const f of [...fs.readdirSync('.').filter(f=>/^sitemap[\w-]*\.xml$/.test(f)),...['feed.xml','feed.json'].filter(f=>fs.existsSync(f))]){
+ const original=read(f);
+ const repaired=original.replace(/https:\/\/toolsmaya\.com\/assets\/og\/tool-([a-z0-9-]+)\.webp(?![?a-z0-9])/g,(url,slug)=>{
+  if(fs.existsSync('assets/og/tool-'+slug+'.webp'))return url;
+  return imageChoices(slug,bySlug.get(slug)?.imageUrl).meta;
+ });
+ if(repaired!==original)write(f,repaired);
+}
