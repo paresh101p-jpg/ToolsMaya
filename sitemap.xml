@@ -380,17 +380,17 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/emi-calculator</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://files.catbox.moe/iqmvnt.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/stories/emi-calculator</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/story/emi-calculator/poster-portrait.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/jwt-decoder</loc>
@@ -8954,6 +8954,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/og/blog-cover-fallback.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/emi-calculator</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://files.catbox.moe/iqmvnt.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/aca-premium-tax-credit-health-subsidy-estimator</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
@@ -13285,13 +13292,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://files.catbox.moe/byvio5.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/emi-calculator</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://files.catbox.moe/iqmvnt.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/mortgage-hoa-simulator</loc>

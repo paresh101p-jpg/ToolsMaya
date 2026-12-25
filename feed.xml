@@ -70,6 +70,17 @@
     <media:thumbnail url="https://toolsmaya.com/assets/og/blog-cover-fallback.webp" width="1200" height="630" />
   </item>
   <item>
+    <title>Loan EMI Calculator with Bi-Weekly Payoff &amp; Global Currencies | Tools Maya</title>
+    <link>https://toolsmaya.com/blog/emi-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/emi-calculator</guid>
+    <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>General Utilities</category>
+    <description>Calculate monthly EMI, total interest, amortization schedules, and bi-weekly payment savings locally in INR, USD, EUR, GBP, CAD, or AUD with zero uploads.</description>
+    <media:content url="https://files.catbox.moe/iqmvnt.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/iqmvnt.webp" width="1200" height="630" />
+  </item>
+  <item>
     <title>ACA Premium Tax Credit &amp; Health Subsidy Estimator Guide</title>
     <link>https://toolsmaya.com/blog/aca-premium-tax-credit-health-subsidy-estimator</link>
     <guid isPermaLink="true">https://toolsmaya.com/blog/aca-premium-tax-credit-health-subsidy-estimator</guid>
@@ -6877,17 +6888,6 @@
     <description>Decode and inspect JWT header and payload claims (exp, iat, sub, role, permissions) with expiry countdown, per-claim copy, signature verification (HMAC.</description>
     <media:content url="https://files.catbox.moe/byvio5.webp" medium="image" width="1200" height="630" />
     <media:thumbnail url="https://files.catbox.moe/byvio5.webp" width="1200" height="630" />
-  </item>
-  <item>
-    <title>Loan EMI Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://toolsmaya.com/blog/emi-calculator</link>
-    <guid isPermaLink="true">https://toolsmaya.com/blog/emi-calculator</guid>
-    <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
-    <dc:creator>Tools Maya</dc:creator>
-    <category>General Utilities</category>
-    <description>Calculate loan EMI (Equated Monthly Installment), total interest, total payable, and amortization schedule — home, car, personal loan — 100% local.</description>
-    <media:content url="https://files.catbox.moe/iqmvnt.webp" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://files.catbox.moe/iqmvnt.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Mortgage &amp; HOA Payment Simulator: Free Tool, Examples &amp; FAQ</title>

@@ -628,12 +628,13 @@
       "category": "General Utilities",
       "description": "Calculate loan EMI (Equated Monthly Installment), total interest, total payable, and amortization schedule — home, car, personal loan — 100% local, no uploads.",
       "status": "live",
-      "updatedAt": "2026-12-06",
+      "updatedAt": "2026-12-25",
       "features": [
         "Monthly EMI, total interest and total payable with amortization schedule.",
+        "Bi-weekly payment comparison: half monthly EMI x 26/year with interest saved and payoff months.",
         "Prepayment / extra payment: one-time or recurring to reduce tenure and interest.",
         "Step-up EMI: escalating payments to match projected income growth.",
-        "Currency & number formatting: INR lakhs/crores or USD.",
+        "Currency & number formatting: INR lakhs/crores, USD, EUR, GBP, CAD and AUD.",
         "Export & share: download amortization CSV or copy shareable report link.",
         "Loan comparison: side-by-side two loan offers with difference column.",
         "Runs 100% in your browser — no uploads, no sign-up."

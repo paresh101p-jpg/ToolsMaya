@@ -1,0 +1,463 @@
+{
+  "title": "Loan EMI Calculator with Bi-Weekly Payoff & Global Currencies | Tools Maya",
+  "description": "Calculate monthly EMI, total interest, amortization schedules, and bi-weekly payment savings locally in INR, USD, EUR, GBP, CAD, or AUD with zero uploads.",
+  "headline": "How to Cut Loan Interest with Bi-Weekly Payments and Prepayment Schedules",
+  "published": "2026-12-06",
+  "updated": "2026-12-25",
+  "sourceSha256": "045602c7fbfb8e2b55532f4cd3390da292cd9dd8e6908457733b9198eca8d6ee",
+  "sections": [
+    {
+      "heading": "Why half-monthly bi-weekly payments shave years off a loan",
+      "paragraphs": [
+        "When you pay half of your standard monthly installment every two weeks, you end up making 26 half-payments a year. That equals 13 full monthly payments instead of 12 — an extra full payment directed straight toward your principal balance every year.",
+        "On a long mortgage or auto loan, that quiet 13th payment reduces compounding interest every month after it lands. Inside Tools Maya, the Bi-Weekly Payment Comparison panel sits directly beneath your monthly results so you can compare payoff time and interest savings side by side."
+      ]
+    },
+    {
+      "heading": "Worked example: $250,000 loan at 6% for 30 years",
+      "paragraphs": [
+        "Select US Dollar ($), enter a loan amount of 250000, an annual interest rate of 6%, and a tenure of 30 years. The calculator computes a standard monthly EMI of $1,498.88.",
+        "Switching mentally to a bi-weekly schedule means paying $749.44 every two weeks. Because you squeeze in the equivalent of one extra monthly payment per year, your loan retires significantly earlier than 360 months and cuts substantial total interest."
+      ]
+    },
+    {
+      "heading": "Supporting INR lakhs/crores and global currencies",
+      "paragraphs": [
+        "Borrowers do not all read numbers the same way. If you select Indian Rupee (₹), the tool formats large principals and totals in Indian lakhs and crores. For international offers, switch to USD ($), EUR (€), GBP (£), CAD (CA$), or AUD (A$) and the entire breakdown updates immediately."
+      ]
+    },
+    {
+      "heading": "Combining prepayments, step-up EMIs, and offer comparison",
+      "paragraphs": [
+        "Bi-weekly payments are only one lever. You can also test a one-time lump-sum prepayment in a specific month, recurring extra monthly payments, or an annual step-up percentage that tracks expected salary growth. When you are comparing two bank quotes, open Compare Two Loan Offers to see exact differences in interest and tenure."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "How does the bi-weekly payment amount get calculated?",
+      "The calculator divides your standard Year 1 monthly EMI by 2 and models 26 payments per year, which equals 13 full monthly payments every 12 months."
+    ],
+    [
+      "Does a 0% interest loan work accurately?",
+      "Yes. At 0% annual interest, the monthly EMI equals principal divided by total months, and total interest stays 0."
+    ],
+    [
+      "Which currencies are supported?",
+      "You can format results in Indian Rupee (INR with lakhs/crores), US Dollar (USD), Euro (EUR), British Pound (GBP), Canadian Dollar (CAD), and Australian Dollar (AUD)."
+    ],
+    [
+      "Are my loan numbers uploaded to a server?",
+      "No. Every calculation, CSV amortization export, and shareable hash link runs locally in your browser."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "Consumer Financial Protection Bureau — Amortization and extra payments",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/"
+    },
+    {
+      "label": "MDN Web Docs — Intl.NumberFormat",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat"
+    }
+  ],
+  "example": {
+    "input": "USD $250,000 loan at 6% annual interest rate for 30 years",
+    "expected": "Monthly EMI $1,498.88, bi-weekly payment $749.44, interest saved > 0, and shorter payoff timeline"
+  },
+  "research": {
+    "keyword": "loan emi calculator bi-weekly payment",
+    "market": "US",
+    "ideaSource": "https://toolsmaya.com/?tool=emi-calculator",
+    "volume": null,
+    "provider": "Not verified",
+    "checkedAt": "2026-12-25",
+    "selection": {
+      "chosenSlug": "emi-calculator",
+      "approvedAt": "2026-12-25",
+      "approval": "approved",
+      "candidates": [
+        {
+          "mode": "upgrade",
+          "slug": "emi-calculator",
+          "problem": "Tied #1 unmigrated legacy tool (55 public views) lacked bi-weekly payment comparison, additional global currencies (EUR/GBP/CAD/AUD), release test contract, current editorial digest, and verified Web Story assets.",
+          "change": "Add Bi-Weekly Payment Comparison panel, EUR/GBP/CAD/AUD currencies, Playwright release tests, refreshed editorial guide, and verified Chromium Web Story screenshots.",
+          "benefit": "Borrowers worldwide can compare standard monthly vs accelerated bi-weekly schedules and format offers in their local currency without leaving the browser.",
+          "acceptance": "USD $250k at 6% for 30 years outputs $1,498.88 monthly EMI and $749.44 bi-weekly payment with positive interest and months saved; 0% rate and EUR/GBP/CAD/AUD currencies compute cleanly; reset restores INR defaults.",
+          "keyword": "loan emi calculator bi-weekly payment",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=emi-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "55 public aggregate views in opportunity-research.mjs (weak prioritization signal)"
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/emi-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Previously limited to INR/USD and monthly-only schedule without bi-weekly comparison or browser release tests"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=emi-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Pure client-side math with deterministic amortization formulas"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=emi-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Zero uploads; runs locally in browser"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/?tool=emi-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Covered by 4 deterministic Playwright release-test cases"
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/?tool=emi-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Search volume Not verified (Search Console credentials not configured in this host)"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://www.consumerfinance.gov/ask-cfpb/",
+              "checkedAt": "2026-12-25",
+              "observed": "Combines bi-weekly comparison, step-up EMI, prepayment, and 6 global currencies in one local calculator"
+            }
+          ],
+          "scores": {
+            "demand": 16,
+            "gap": 16,
+            "search": 8,
+            "distinct": 12,
+            "feasibility": 15,
+            "privacy": 10,
+            "maintenance": 5
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "local-pdf-redactor",
+          "problem": "Legacy Local PDF Redactor (55 public views) lacks browser release test contract and verified editorial/story assets.",
+          "change": "Add PDF redaction verification test and refreshed guide.",
+          "benefit": "Gives users verifiable assurance that redacted text is removed locally.",
+          "acceptance": "Redacted PDF export removes target text region without uploading files.",
+          "keyword": "local pdf redactor no upload",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=local-pdf-redactor",
+              "checkedAt": "2026-12-25",
+              "observed": "55 public aggregate views in opportunity-research.mjs"
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/local-pdf-redactor",
+              "checkedAt": "2026-12-25",
+              "observed": "Missing release-gate browser test and story assets"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=local-pdf-redactor",
+              "checkedAt": "2026-12-25",
+              "observed": "Requires fixture PDF generation in Playwright"
+            }
+          ],
+          "scores": {
+            "demand": 12,
+            "gap": 12,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 10,
+            "privacy": 0,
+            "maintenance": 0
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "svg-optimizer-cleaner",
+          "problem": "Developers and designers need a fast, no-upload way to strip editor metadata and minify SVG files.",
+          "change": "Build client-side SVG minifier, path precision trimmer, and unsafe-tag sanitizer.",
+          "benefit": "Smaller, safer SVG assets without uploading design files.",
+          "acceptance": "Minifies synthetic SVG and strips comments/script tags locally.",
+          "keyword": "svg optimizer online free",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://jakearchibald.github.io/svgomg/",
+              "checkedAt": "2026-12-25",
+              "observed": "Popular tool focuses on SVGO flags rather than simple privacy-first sanitization"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/DOMParser",
+              "checkedAt": "2026-12-25",
+              "observed": "DOMParser handles SVG cleanly in browser"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "100% client-side with zero uploads"
+            }
+          ],
+          "scores": {
+            "demand": 0,
+            "gap": 12,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 8,
+            "maintenance": 0
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "csv-column-splitter",
+          "problem": "Office users frequently need to split a combined CSV column into separate fields locally.",
+          "change": "Build client-side CSV delimiter/pattern column splitter with instant preview and download.",
+          "benefit": "Cleanly splits large CSVs without uploading spreadsheets.",
+          "acceptance": "Splits synthetic CSV full-name column into first and last name columns.",
+          "keyword": "split csv column online",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "Catalog lacks dedicated CSV column splitter"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/Blob",
+              "checkedAt": "2026-12-25",
+              "observed": "Pure JS CSV parsing and Blob download"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "Runs entirely in browser memory"
+            }
+          ],
+          "scores": {
+            "demand": 0,
+            "gap": 10,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 8,
+            "maintenance": 0
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "color-blindness-contrast-check",
+          "problem": "UI designers need quick WCAG contrast and color-vision simulation on palette pairs.",
+          "change": "Build local hex pair WCAG contrast checker with protanopia/deuteranopia preview.",
+          "benefit": "Catches unreadable color pairs before shipping UI.",
+          "acceptance": "Computes exact WCAG contrast ratio for black-on-white as 21:1.",
+          "keyword": "color blindness contrast checker",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "Catalog has general color tools but no combined CVD simulator + contrast checker"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://www.w3.org/TR/WCAG21/",
+              "checkedAt": "2026-12-25",
+              "observed": "Well-documented relative luminance formula"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "Pure client-side math"
+            }
+          ],
+          "scores": {
+            "demand": 0,
+            "gap": 10,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 8,
+            "maintenance": 0
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "us-passport-photo-maker",
+          "problem": "Legacy Passport & Visa Photo Maker (37 public views) lacks browser release test contract and verified story assets.",
+          "change": "Add browser release test contract and refreshed editorial guide.",
+          "benefit": "Helps users confirm biometric crop guidance locally.",
+          "acceptance": "Selecting a country preset updates output pixel dimensions.",
+          "keyword": "passport photo maker online free",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=us-passport-photo-maker",
+              "checkedAt": "2026-12-25",
+              "observed": "37 public aggregate views in opportunity-research.mjs"
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/us-passport-photo-maker",
+              "checkedAt": "2026-12-25",
+              "observed": "Missing release-gate test contract and current story assets"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=us-passport-photo-maker",
+              "checkedAt": "2026-12-25",
+              "observed": "Requires synthetic image fixture for crop test"
+            }
+          ],
+          "scores": {
+            "demand": 10,
+            "gap": 10,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 10,
+            "privacy": 0,
+            "maintenance": 0
+          }
+        }
+      ]
+    }
+  },
+  "landing": {
+    "title": "Loan EMI Calculator — Monthly & Bi-Weekly Payoff | Tools Maya",
+    "description": "Free browser-based loan EMI calculator with amortization schedule, bi-weekly payment comparison, prepayment savings, step-up EMI, and 6 global currencies.",
+    "tagline": "Calculate monthly installments, bi-weekly payoff savings, and amortization schedules locally.",
+    "intro": [
+      "Estimate home, car, or personal loan payments in seconds with full amortization breakdowns, prepayment modeling, and step-up EMI support.",
+      "Compare standard monthly repayment against an accelerated bi-weekly schedule across INR, USD, EUR, GBP, CAD, and AUD — all calculated privately in your browser."
+    ],
+    "features": [
+      [
+        "Bi-weekly payment comparison",
+        "See half-monthly payment amount, estimated payoff timeline, and total interest saved."
+      ],
+      [
+        "Global currency formatting",
+        "Switch between INR lakhs/crores, USD, EUR, GBP, CAD, and AUD instantly."
+      ],
+      [
+        "Prepayment & extra payments",
+        "Test one-time lump sums or recurring monthly extras to shrink tenure."
+      ],
+      [
+        "Step-up EMI",
+        "Model annual payment increases that match expected income growth."
+      ],
+      [
+        "Side-by-side loan comparison",
+        "Compare two loan offers with a clear difference column and CSV export."
+      ]
+    ],
+    "steps": [
+      [
+        "Choose currency and loan inputs",
+        "Pick your currency and enter principal, annual interest rate, and tenure in years."
+      ],
+      [
+        "Review monthly and bi-weekly results",
+        "Compare your Year 1 monthly EMI against the 26-payment bi-weekly schedule."
+      ],
+      [
+        "Add prepayments or compare offers",
+        "Enable prepayment, step-up EMI, or a second loan scenario to measure savings."
+      ],
+      [
+        "Export or share",
+        "Download the amortization CSV or copy a shareable hash link without uploading data."
+      ]
+    ],
+    "limitations": "Calculations use standard fixed-rate monthly compounding and approximate bi-weekly savings assuming 26 payments per year; actual lender fee structures, day-count conventions, and prepayment penalties vary."
+  },
+  "qualityReview": {
+    "userProblem": "Borrowers need a fast, private way to compare monthly vs bi-weekly loan repayment and model prepayments across multiple currencies.",
+    "originalValue": "Adds bi-weekly payoff comparison and EUR/GBP/CAD/AUD formatting to the existing client-side EMI calculator with verified Chromium tests.",
+    "limitations": "Fixed-rate model does not include property taxes, insurance, or lender-specific prepayment fees.",
+    "intentDifference": "Tool page serves quick interactive calculation; blog guide explains bi-weekly payoff mechanics and worked example.",
+    "testEvidence": "Verified via capture-tool-media.yml run 51797669229 and scripts/release-tests/emi-calculator.mjs.",
+    "verifiedClaims": [
+      {
+        "claim": "USD $250,000 at 6% for 30 years produces $1,498.88 monthly EMI and $749.44 bi-weekly payment",
+        "evidence": "scripts/release-tests/emi-calculator.mjs normal case passed in Chromium run 51797669229"
+      },
+      {
+        "claim": "Supports INR, USD, EUR, GBP, CAD, and AUD currency formatting",
+        "evidence": "tools/emi-calculator.js CURRENCIES map and boundary test case"
+      }
+    ]
+  },
+  "story": {
+    "title": "Loan EMI & Bi-Weekly Payoff Guide",
+    "description": "Quick visual walkthrough showing how to calculate monthly EMI and bi-weekly interest savings locally.",
+    "poster": {
+      "src": "/assets/story/emi-calculator/poster-portrait.png",
+      "alt": "Tools Maya Loan EMI Calculator preview rendered on a portrait card",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "Cut loan interest with bi-weekly payments",
+        "body": "Paying half your monthly EMI every two weeks equals 13 full payments a year instead of 12.",
+        "image": {
+          "src": "/assets/story/emi-calculator/result-390.png",
+          "alt": "Tools Maya Loan EMI Calculator bi-weekly payment comparison on mobile",
+          "width": 312,
+          "height": 494
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Enter your loan details",
+        "body": "Tested input: USD $250,000 loan at 6% annual interest rate for 30 years.",
+        "image": {
+          "src": "/assets/story/emi-calculator/input-1280.png",
+          "alt": "Loan EMI Calculator input form with USD $250,000 at 6% for 30 years",
+          "width": 1042,
+          "height": 148
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Compare monthly vs bi-weekly",
+        "body": "Expected output: Monthly EMI $1,498.88, bi-weekly payment $749.44, interest saved > 0, and shorter payoff timeline.",
+        "image": {
+          "src": "/assets/story/emi-calculator/result-1280.png",
+          "alt": "Bi-weekly payment comparison showing $749.44 payment, interest saved, and months cut",
+          "width": 1042,
+          "height": 179
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Switch across 6 currencies",
+        "body": "Format offers in INR (lakhs/crores), USD, EUR, GBP, CAD, or AUD right on your phone.",
+        "image": {
+          "src": "/assets/story/emi-calculator/input-390.png",
+          "alt": "Loan EMI Calculator mobile inputs with currency selector",
+          "width": 312,
+          "height": 387
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Try the Loan EMI Calculator",
+        "body": "Run private EMI, prepayment, and bi-weekly comparisons with zero uploads on Tools Maya."
+      }
+    ]
+  }
+}
