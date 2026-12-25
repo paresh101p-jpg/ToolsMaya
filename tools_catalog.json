@@ -1490,13 +1490,13 @@
       "category": "US Finance & Tax",
       "description": "Estimate take-home pay in the US, UK, Australia and India. See federal, state and payroll taxes, 401(k), FICA and net pay per paycheck — free.",
       "status": "live",
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-25",
       "features": [
         "US 2026 federal brackets, FICA and state tax — California and New York use published brackets.",
         "UK PAYE and National Insurance, Australia ATO brackets and Medicare, India new regime with 87A rebate.",
         "401(k) or pension, pre-tax and post-tax deductions, annual bonus and overtime premium.",
-        "Annual, monthly, semi-monthly, bi-weekly and weekly take-home pay breakdown.",
-        "Per-line tax table and visual chart, copy-to-clipboard and print-ready summary.",
+        "Annual, monthly, semi-monthly, bi-weekly and weekly take-home pay breakdown with side-by-side scenario comparison.",
+        "Per-line tax table, visual chart, copy-to-clipboard, downloadable CSV paystub summary and print-ready view.",
         "100% client-side with no sign-up, no ads and no salary data leaving the browser."
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='5' width='20' height='14' rx='3'/><path d='M2 10h20'/><circle cx='17' cy='15' r='1'/><path d='M6 15h4'/></svg>",

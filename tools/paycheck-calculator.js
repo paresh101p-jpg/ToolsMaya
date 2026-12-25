@@ -177,7 +177,7 @@ export function mount(container) {
           <label style="${labelStyle}">Hours per week (optional)
             <input id="pc-hours" type="number" min="0" max="168" step="1" value="40" inputmode="decimal" style="${inputStyle}" />
           </label>
-          <label style="${labelStyle}" style="display:flex;align-items:center;gap:8px;">
+          <label style="${labelStyle};display:flex;align-items:center;gap:8px;">
             <input id="pc-hourly-mode" type="checkbox" style="width:16px;height:16px;margin:0;" />
             <span>Paid by the hour? (annual = hourly × hours/week × 52)</span>
           </label>
@@ -291,6 +291,7 @@ export function mount(container) {
 
       <div style="display:flex;flex-wrap:wrap;gap:6px;">
         <button id="pc-copy" class="btn-ghost btn-sm" type="button">Copy result</button>
+        <button id="pc-csv" class="btn-ghost btn-sm" type="button">Download CSV</button>
         <button id="pc-print" class="btn-ghost btn-sm" type="button">Print</button>
         <button id="pc-reset" class="btn-ghost btn-sm" type="button">Reset</button>
       </div>
@@ -840,7 +841,7 @@ export function mount(container) {
         td.style.cssText = 'padding:6px 8px;border-bottom:1px solid var(--border-outer);text-align:right;white-space:nowrap;font-size:0.85rem;';
         return td;
       };
-      const diff = row.pct ? (b.av - a.av) : (b.av - a.av);
+      const diff = row.bv - row.av;
       const diffLabel = row.pct ? `${(diff).toFixed(1)} pp` : moneyA(Math.abs(diff)) + (diff >= 0 ? ' more' : ' less');
       tr.append(label, cell(row.av, row.pct), cell(row.bv, row.pct), (() => {
         const td = document.createElement('td');
@@ -948,7 +949,36 @@ Effective tax rate: ${pct(result.effective)}</pre><p>Calculated locally in the b
     calc();
   });
   filingSelect.addEventListener('change', calc);
+  const exportCsv = () => {
+    if (!lastResult) return;
+    const { result, country, per, freq } = lastResult;
+    const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const rows = [
+      ['Line', 'Per year', `Per ${freq.label.toLowerCase()}`, '% of gross'],
+      ...result.lines.map((line) => [
+        line.label,
+        line.amount.toFixed(2),
+        (line.amount / per).toFixed(2),
+        result.gross > 0 ? `${((line.amount / result.gross) * 100).toFixed(1)}%` : '0.0%'
+      ]),
+      ['Take-home pay', result.net.toFixed(2), (result.net / per).toFixed(2), result.gross > 0 ? `${((result.net / result.gross) * 100).toFixed(1)}%` : '0.0%'],
+      ['Total tax & deductions', result.totalTax.toFixed(2), (result.totalTax / per).toFixed(2), `${result.effective.toFixed(1)}%`]
+    ];
+    const csv = rows.map((r) => r.map(esc).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `paycheck-summary-${country.toLowerCase()}-${freq.id}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    msg.textContent = `Downloaded ${a.download} locally.`;
+  };
+
   q('#pc-copy').addEventListener('click', (event) => copySummary(event.currentTarget));
+  q('#pc-csv').addEventListener('click', exportCsv);
   q('#pc-print').addEventListener('click', printSummary);
   q('#pc-reset').addEventListener('click', reset);
 

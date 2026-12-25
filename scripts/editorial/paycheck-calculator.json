@@ -1,0 +1,218 @@
+{
+  "title": "Paycheck & Take-Home Pay Calculator (2026 US, UK, AU, IN) | Tools Maya",
+  "description": "Estimate your real take-home pay after 2026 US federal, FICA and state taxes, or UK PAYE, Australia ATO and India new regime taxes. Compare offers and download a CSV paystub summary.",
+  "headline": "How to Estimate Your 2026 Take-Home Pay and Compare Two Job Offers Side by Side",
+  "published": "2026-12-05",
+  "updated": "2026-12-25",
+  "sourceSha256": "87180a1ed877f3d02ce033b5861be440ac1bb3adcdaeee1c71e911b5843e3af7",
+  "sections": [
+    {
+      "heading": "Why your gross salary never matches your bank deposit",
+      "paragraphs": [
+        "A $100,000 offer sounds clean on paper, but what actually hits your checking account each month depends on your filing status, state income tax, Social Security and Medicare withholdings, and any pre-tax benefits like a 401(k) or health insurance premium.",
+        "This updated Paycheck & Take-Home Pay Calculator runs every bracket locally in your browser. It covers 2026 US federal brackets (IRS Rev. Proc. 2025-32), all 50 US states plus DC, UK 2025/26 PAYE and National Insurance, Australia 2025/26 ATO brackets with the Medicare levy, and India's FY 2025-26 new tax regime."
+      ]
+    },
+    {
+      "heading": "Worked example: $100,000 single filer in Texas vs a $120,000 offer",
+      "paragraphs": [
+        "Choose United States (2026), set Pay frequency to Monthly, enter 100000 as your Gross annual salary, keep Filing status as Single, and select Texas (no state income tax). The tool breaks down federal income tax after the $16,100 standard deduction, 6.2% Social Security tax, and 1.45% Medicare tax.",
+        "Open Compare with another scenario and enter 120000 for Scenario B. Previously a bug in the difference column rendered NaN for comparisons; that calculation is now fixed so you see the exact dollar and percentage-point gap between the two offers. Click Download CSV to save a clean paystub summary table locally."
+      ]
+    },
+    {
+      "heading": "Hourly pay, overtime, and pre-tax deductions",
+      "paragraphs": [
+        "If you are paid by the hour, toggle Paid by the hour? to calculate annual gross pay from your hourly rate, weekly hours, and optional overtime. You can also enter year-to-date earnings to account for the 2026 Social Security wage cap ($184,500) and Additional Medicare threshold ($200,000 single / $250,000 married filing jointly)."
+      ]
+    },
+    {
+      "heading": "Limitations to keep in mind before budgeting",
+      "paragraphs": [
+        "California and New York use published graduated brackets, while other graduated states rely on the effective rate you enter. Local city taxes are applied directly on top of gross pay. Tax credits, itemized deductions, state disability insurance, Scottish tax bands, HELP/HECS repayments, and India's old tax regime are not modeled, so treat the result as a planning estimate rather than formal tax advice."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "Which tax years does the paycheck calculator use?",
+      "It uses 2026 US federal brackets and FICA limits (IRS Rev. Proc. 2025-32), 2025/26 UK PAYE and National Insurance thresholds, 2025/26 Australia ATO brackets and Medicare levy, and India's FY 2025-26 new tax regime."
+    ],
+    [
+      "Can I compare two job offers or states side by side?",
+      "Yes. Open the Compare with another scenario panel beneath the action buttons to enter a second gross salary, bonus, pay frequency, state, or filing status and see the exact difference."
+    ],
+    [
+      "Can I export my paycheck breakdown to a spreadsheet?",
+      "Yes. Click Download CSV to save your annual and per-period tax and take-home lines as a local CSV file without uploading anything."
+    ],
+    [
+      "Are my salary numbers sent to a server?",
+      "No. Every bracket calculation, comparison table, CSV download, and print view happens locally inside your browser."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "IRS — Rev. Proc. 2025-32 (2026 federal tax brackets & standard deductions)",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+      "label": "Social Security Administration — Contribution and Benefit Base",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+      "label": "GOV.UK — Income Tax rates and Personal Allowances",
+      "url": "https://www.gov.uk/income-tax-rates"
+    }
+  ],
+  "example": {
+    "input": "US, Monthly, $100,000 gross annual salary, Single, Texas (compared with $120,000 Scenario B)",
+    "expected": "Formatted USD monthly/annual take-home pay, effective tax rate %, directional Scenario B comparison without NaN, and downloadable CSV summary"
+  },
+  "research": {
+    "keyword": "2026 paycheck take home pay calculator",
+    "market": "US",
+    "ideaSource": "https://toolsmaya.com/?tool=paycheck-calculator",
+    "volume": null,
+    "provider": "Not verified",
+    "checkedAt": "2026-12-25",
+    "selection": {
+      "chosenSlug": "paycheck-calculator",
+      "approvedAt": "2026-12-25",
+      "approval": "approved",
+      "candidates": [
+        {
+          "mode": "upgrade",
+          "slug": "paycheck-calculator",
+          "problem": "Legacy top-priority US Finance & Tax tool lacked browser-test contract, current editorial digest, verified story assets, and CSV export, and had a NaN bug in the Compare scenario difference column plus a duplicate style attribute.",
+          "change": "Fix compare-table NaN bug (row.bv - row.av), fix duplicate style attribute, add downloadable CSV paystub summary, add Playwright release tests, refreshed editorial guide, and verified Chromium Web Story screenshots.",
+          "benefit": "Users get an accurate side-by-side offer comparison without NaN, a spreadsheet-ready CSV summary, and verified cross-country paycheck math in one local tool.",
+          "acceptance": "US $100k Single TX monthly computes cleanly without NaN, Scenario B $120k shows directional difference without NaN, zero gross produces $0.00, UK/AU/IN modes render £/A$/₹, Reset restores defaults and Download CSV button is visible.",
+          "keyword": "2026 paycheck take home pay calculator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=paycheck-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Top 3 shortlist item in legacy-migration.mjs (remaining 629 legacy tools)"
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/paycheck-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Compare scenario difference column used undefined b.av - a.av causing NaN; missing CSV export and release tests"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=paycheck-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Pure client-side deterministic tax bracket math"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=paycheck-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Zero server uploads; runs locally in browser"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/?tool=paycheck-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Covered by 4 deterministic Playwright release-test cases"
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/?tool=paycheck-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Search volume Not verified (no paid keyword API connected)"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+              "checkedAt": "2026-12-25",
+              "observed": "Covers 4 countries (US 2026, UK, AU, IN) with scenario comparison and CSV export in one local page"
+            }
+          ],
+          "scores": {
+            "demand": 15,
+            "gap": 18,
+            "search": 8,
+            "distinct": 12,
+            "feasibility": 15,
+            "privacy": 10,
+            "maintenance": 5
+          }
+        }
+      ]
+    }
+  },
+  "landing": {
+    "title": "Paycheck & Take-Home Pay Calculator — Free & Local | Tools Maya",
+    "description": "Calculate net take-home pay for the US (2026), UK, Australia and India. Compare two salary scenarios side by side and download a CSV summary.",
+    "tagline": "Estimate real take-home pay across 4 countries with scenario comparison and CSV export.",
+    "intro": [
+      "Enter your annual salary or hourly rate to see exactly how much reaches your bank account after federal, state, and payroll taxes.",
+      "Compare two job offers side by side, check pre-tax 401(k) effects, and export your breakdown as a CSV paystub summary — all inside your browser."
+    ],
+    "features": [
+      ["2026 US tax brackets", "IRS Rev. Proc. 2025-32 federal brackets, FICA caps, and all 50 states plus DC."],
+      ["4 countries supported", "Switch instantly between US (USD), UK (GBP), Australia (AUD), and India (INR)."],
+      ["Offer comparison", "Compare two salaries, bonuses, pay frequencies, or states without NaN errors."],
+      ["CSV paystub export", "Download annual and per-period tax lines to a local spreadsheet file."],
+      ["Hourly & overtime mode", "Convert hourly rate, weekly hours, and overtime into annual and per-period net pay."],
+      ["Local calculation", "No sign-up, no ads, and no salary figures leave your device."]
+    ],
+    "steps": [
+      ["Select country and frequency", "Choose US, UK, AU, or IN and pick annual, monthly, semi-monthly, bi-weekly, or weekly pay."],
+      ["Enter gross pay", "Type your annual salary (or toggle hourly mode) plus any bonus or YTD earnings."],
+      ["Add tax and benefit details", "Set filing status, state, 401(k), and pre-tax or post-tax deductions."],
+      ["Compare or export", "Open Compare with another scenario to check a second offer, or click Download CSV."]
+    ],
+    "limitations": "Estimates do not include tax credits, itemized deductions, state disability insurance, Scottish bands, HELP/HECS repayments, or India's old tax regime."
+  },
+  "qualityReview": {
+    "userProblem": "Readers need an accurate, private way to turn a gross salary offer into real monthly take-home pay and compare two offers side by side.",
+    "originalValue": "Fixes a real NaN bug in the Compare scenario difference column and adds local CSV paystub summary export alongside 4-country tax tables.",
+    "limitations": "Uses published federal brackets and standard deductions; state graduated brackets outside CA and NY use a user-supplied effective rate.",
+    "intentDifference": "The landing page focuses on immediate interactive paycheck calculation, while the blog explains the worked $100k vs $120k example, assumptions, and limitations.",
+    "testEvidence": "scripts/release-tests/paycheck-calculator.mjs tests US $100k TX monthly, Scenario B $120k comparison (no NaN), zero-salary boundary, UK/AU/IN currency switches, reset defaults, and Download CSV button visibility.",
+    "verifiedClaims": [
+      {
+        "claim": "2026 US standard deductions are $16,100 single, $32,200 married filing jointly, and $24,150 head of household.",
+        "evidence": "tools/paycheck-calculator.js lines 23-45 and IRS Rev. Proc. 2025-32"
+      },
+      {
+        "claim": "Compare scenario difference column computes row.bv - row.av cleanly without NaN.",
+        "evidence": "tools/paycheck-calculator.js line 843 and scripts/release-tests/paycheck-calculator.mjs"
+      }
+    ]
+  },
+  "story": {
+    "title": "Estimate Your 2026 Take-Home Pay",
+    "description": "See how a $100,000 US salary breaks down into federal tax, FICA, and real monthly take-home pay, plus how to compare offers side by side.",
+    "poster": "assets/story/paycheck-calculator/poster.png",
+    "panels": [
+      {
+        "kicker": "2026 Paycheck Check",
+        "heading": "Gross salary vs real take-home pay",
+        "text": "See federal, state, FICA, and pre-tax deductions in seconds across US, UK, AU, and IN.",
+        "image": "assets/story/paycheck-calculator/input.png",
+        "alt": "Paycheck calculator input panel showing US 2026, monthly frequency, $100,000 salary, single filer, and Texas state selection"
+      },
+      {
+        "kicker": "Exact Breakdown",
+        "heading": "Compare two offers side by side",
+        "text": "Open Scenario B to compare $100,000 vs $120,000 without NaN errors in the difference column.",
+        "image": "assets/story/paycheck-calculator/result.png",
+        "alt": "Paycheck calculator result showing formatted USD monthly and annual take-home pay and effective tax rate"
+      },
+      {
+        "kicker": "Export Locally",
+        "heading": "Save a CSV paystub summary",
+        "text": "Click Download CSV to keep your annual and per-period tax breakdown in a spreadsheet. Nothing is uploaded.",
+        "image": "assets/story/paycheck-calculator/result.png",
+        "alt": "Paycheck calculator output summary ready to copy, print, or download as CSV"
+      }
+    ]
+  }
+}
