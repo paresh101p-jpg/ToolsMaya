@@ -11,5 +11,5 @@ export function imageChoices(slug,preferred=''){
   const remote=[preferred,cdn['assets/og/tool-'+slug+'.webp'],cdn['assets/og/'+slug+'.webp'],old[slug]].find(v=>typeof v==='string'&&/^https:\/\/files\.catbox\.moe\/[a-zA-Z0-9_-]+\.(?:webp|png|jpe?g)$/i.test(v));
   const versioned=local?local+'?v='+createHash('sha256').update(fs.readFileSync(local.slice(1))).digest('hex').slice(0,12):null;
   const fallback=versioned||'/assets/og/blog-cover-fallback.webp';
-  return {local,remote,display:local===toolLocal?versioned:(remote||versioned||fallback),fallback,meta:versioned?SITE+versioned:remote||SITE+fallback};
+  return {local,remote,display:remote||versioned||fallback,fallback,meta:remote||SITE+versioned||SITE+fallback};
 }
