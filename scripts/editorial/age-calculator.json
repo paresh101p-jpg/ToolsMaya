@@ -1,0 +1,330 @@
+{
+  "title": "Age Calculator & Exact Date Difference Guide | Tools Maya",
+  "description": "Calculate exact age in years, months, days, and hours, count workdays between two dates across leap years, and compare two birthdates accurately in your browser.",
+  "headline": "How to Calculate Exact Age and Workday Date Differences Without Timezone Off-by-One Errors",
+  "published": "2026-12-06",
+  "updated": "2026-12-26",
+  "sourceSha256": "784bdf2e3fd107ba74b9cce4652dd6e62b81a40936cdd7740c7c3bc22a5ec760",
+  "sections": [
+    {
+      "heading": "Why calendar age and total days do not match simple multiplication",
+      "paragraphs": [
+        "If you multiply 26 years by 365 days, you get 9,490 days. That falls a full week short for someone born on January 15, 2000 measured on January 15, 2026, because seven leap years sit in between: 2000, 2004, 2008, 2012, 2016, 2020, and 2024.",
+        "When you enter both dates in the Tools Maya Age Calculator, you get two complementary views: calendar age (26 years, 0 months, 0 days) and exact elapsed totals (9,497 days and 227,928 hours)."
+      ]
+    },
+    {
+      "heading": "How timezone and daylight saving bugs creep into web date calculators",
+      "paragraphs": [
+        "Many browser calculators pass date strings straight into JavaScript's Date constructor, which interprets YYYY-MM-DD as UTC midnight. In US timezones behind UTC, converting that timestamp to local midnight shifts the date back by one day.",
+        "Daylight saving transitions create a second trap: subtracting local midnights across a 23-hour spring-forward day can round down by an entire day. The updated Age Calculator parses YYYY-MM-DD strings as explicit local calendar dates and computes day differences using UTC day numbers so both issues disappear."
+      ]
+    },
+    {
+      "heading": "Counting workdays versus calendar days between two dates",
+      "paragraphs": [
+        "Switch to Date Difference mode to measure project timelines, notice periods, or warranty windows. For January 1, 2025 through January 10, 2025 with Exclude weekends checked, the calculator reports a 9-day span (1 full week), plus 8 inclusive weekdays and 2 weekend days.",
+        "Keep in mind that excluding weekends filters out Saturdays and Sundays only. Public and company holidays vary by country and employer, so subtract any relevant holidays manually when planning payroll or legal deadlines."
+      ]
+    },
+    {
+      "heading": "Comparing two birthdates and handling edge cases",
+      "paragraphs": [
+        "In Compare Two People mode, enter custom names and birthdates to see each person's age side by side, how many days apart they are, and who is older. If both dates match, the tool clearly reports Same age and 0 days apart instead of arbitrarily labeling one person older.",
+        "Invalid states—such as a future birthdate or an inverted date range where From is later than To—clear previous numbers and disable the Copy button so stale results cannot be copied by mistake."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "Why does my total day count include extra days?",
+      "Every February 29 between your birthdate and the target date adds one full day. Between January 15, 2000 and January 15, 2026 there are 7 leap years, bringing the total to 9,497 days."
+    ],
+    [
+      "Does Exclude weekends remove public holidays?",
+      "No. It removes Saturdays and Sundays only because holiday calendars differ by state, country, and employer."
+    ],
+    [
+      "Can I calculate my age as of a past date?",
+      "Yes. Enter an optional Age as of date in Age from Birthdate mode to see your exact age and total days on any historical date."
+    ],
+    [
+      "Are my birthdates uploaded anywhere?",
+      "No. Every calculation runs locally inside your browser with no account, server upload, or tracking of entered dates."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "MDN Web Docs — Date.UTC()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/UTC"
+    },
+    {
+      "label": "MDN Web Docs — Date constructor date string parsing",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date"
+    }
+  ],
+  "example": {
+    "input": "Birth Date 2000-01-15, Age as of 2026-01-15",
+    "expected": "26 years, 0 months, 0 days; 9,497 total days; 227,928 total hours"
+  },
+  "landing": {
+    "title": "Age Calculator & Date Difference — Free & Private | Tools Maya",
+    "description": "Calculate exact age in years, months, days, and hours, count workdays between dates, and compare two birthdates accurately with zero uploads.",
+    "tagline": "Calculate exact age, workday spans, and age gaps locally with leap-year and timezone accuracy.",
+    "intro": [
+      "Enter a birth date to get exact years, months, days, total hours, and life milestones, switch to Date Difference to count weekdays and weekends, or compare two people side by side."
+    ],
+    "features": [
+      [
+        "Exact age breakdown",
+        "Calculates years, months, days, total days, hours, minutes, and seconds across leap years."
+      ],
+      [
+        "DST-safe date math",
+        "Uses explicit local Y/M/D parsing and UTC day numbers to prevent timezone off-by-one shifts."
+      ],
+      [
+        "Workday counter",
+        "Date Difference mode includes an Exclude weekends toggle separating Mon-Fri from Sat-Sun."
+      ],
+      [
+        "Two-person compare",
+        "Compare custom names and birthdates side by side with clean equal-age handling."
+      ],
+      [
+        "Stale-copy protection",
+        "Invalid inputs clear previous outputs and block the Copy button until dates are valid."
+      ]
+    ],
+    "steps": [
+      [
+        "Choose a calculation mode",
+        "Pick Age from Birthdate, Date Difference, or Compare Two People."
+      ],
+      [
+        "Enter calendar dates",
+        "Provide the required YYYY-MM-DD dates and an optional Age as of date."
+      ],
+      [
+        "Exclude weekends if needed",
+        "Toggle Exclude weekends in Date Difference mode to separate Mon-Fri workdays from weekends."
+      ],
+      [
+        "Review and copy safely",
+        "Inspect the exact breakdown and copy a summary once all entered dates are valid."
+      ]
+    ],
+    "limitations": "Exclude weekends removes Saturdays and Sundays only, not public or company holidays. Date math uses Gregorian calendar rules and local midnight dates without birth-time hours."
+  },
+  "research": {
+    "keyword": "age calculator exact date difference workdays",
+    "market": "US",
+    "ideaSource": "https://toolsmaya.com/?tool=age-calculator",
+    "volume": null,
+    "provider": "Not verified",
+    "checkedAt": "2026-12-26",
+    "selection": {
+      "chosenSlug": "age-calculator",
+      "approvedAt": "2026-12-26",
+      "approval": "approved",
+      "candidates": [
+        {
+          "mode": "upgrade",
+          "slug": "age-calculator",
+          "problem": "Legacy Age Calculator lacked browser release tests, current editorial digest, verified story assets, and had timezone/DST date-parsing bugs, a local-offset maxDate bug, hardcoded compare status names, and stale copy behavior.",
+          "change": "Fix parseDate/utcDayNumber/maxDate/compare/copy bugs in tools/age-calculator.js, add 6 Playwright release test cases, publish current editorial guide, and capture real Web Story PNGs.",
+          "benefit": "Users get accurate leap-year, DST-safe age and workday counts with safe invalid-input recovery and clean comparison labels.",
+          "acceptance": "All 6 Playwright test cases pass at desktop 1280px and mobile 390px.",
+          "keyword": "age calculator exact date difference workdays",
+          "evidence": [
+            { "kind": "demand", "url": "https://toolsmaya.com/?tool=age-calculator", "checkedAt": "2026-12-26", "observed": "Top legacy shortlist item missing browser tests, editorial digest, and verified story assets" },
+            { "kind": "gap", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date", "checkedAt": "2026-12-26", "observed": "Existing dateDiff passed YYYY-MM-DD strings to new Date(), risking UTC/local off-by-one shifts" },
+            { "kind": "search", "url": "https://toolsmaya.com/?tool=age-calculator", "checkedAt": "2026-12-26", "observed": "Search volume Not verified (Search Console credentials not configured)" },
+            { "kind": "distinct", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/UTC", "checkedAt": "2026-12-26", "observed": "Combines age, workday date difference, and two-person compare with DST-safe UTC day numbers" },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=age-calculator", "checkedAt": "2026-12-26", "observed": "Self-contained fix in tools/age-calculator.js with deterministic math" },
+            { "kind": "privacy", "url": "https://toolsmaya.com/?tool=age-calculator", "checkedAt": "2026-12-26", "observed": "100% browser-side date math with zero uploads" },
+            { "kind": "maintenance", "url": "https://toolsmaya.com/?tool=age-calculator", "checkedAt": "2026-12-26", "observed": "Covered by 6 deterministic Playwright release-test cases" }
+          ],
+          "scores": { "demand": 15, "gap": 18, "search": 10, "distinct": 12, "feasibility": 15, "privacy": 10, "maintenance": 5 }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "bulk-webp-avif-converter",
+          "problem": "Legacy image converter lacks browser release tests, current editorial digest, and verified story assets.",
+          "change": "Add browser release test contract, editorial guide, and verified story screenshots.",
+          "benefit": "Confirms local WebP/AVIF conversion accuracy and output validity across desktop and mobile.",
+          "acceptance": "Converted image blob has valid format and expected dimensions.",
+          "keyword": "bulk webp avif converter client side",
+          "evidence": [
+            { "kind": "demand", "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter", "checkedAt": "2026-12-26", "observed": "Listed in legacy-migration.mjs shortlist" },
+            { "kind": "gap", "url": "https://toolsmaya.com/blog/bulk-webp-avif-converter", "checkedAt": "2026-12-26", "observed": "Missing browser-test, current-editorial, verified-story-assets" },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter", "checkedAt": "2026-12-26", "observed": "Requires binary fixture tests for WebP/AVIF output" }
+          ],
+          "scores": { "demand": 13, "gap": 12, "search": 0, "distinct": 0, "feasibility": 11, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "1099-self-employment-quarterly-tax-calculator",
+          "problem": "Duplicate-intent US 1099 tax calculator overlaps with 1099-self-employment-tax-estimator and lacks browser tests.",
+          "change": "Audit tax formula, add browser tests, and clarify intent difference from estimator.",
+          "benefit": "Helps US freelancers estimate quarterly taxes accurately without confusion between two routes.",
+          "acceptance": "SE tax and quarterly payment outputs match IRS Schedule SE rules.",
+          "keyword": "1099 quarterly estimated tax calculator",
+          "evidence": [
+            { "kind": "demand", "url": "https://toolsmaya.com/?tool=1099-self-employment-quarterly-tax-calculator", "checkedAt": "2026-12-26", "observed": "Listed in opportunity-research.mjs shortlist" },
+            { "kind": "gap", "url": "https://toolsmaya.com/?tool=1099-self-employment-tax-estimator", "checkedAt": "2026-12-26", "observed": "Overlapping slug intent with separate estimator tool" },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=1099-self-employment-quarterly-tax-calculator", "checkedAt": "2026-12-26", "observed": "Tax-year updates require careful annual IRS verification" }
+          ],
+          "scores": { "demand": 14, "gap": 12, "search": 0, "distinct": 0, "feasibility": 10, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "cron-expression-explainer-tester",
+          "problem": "Developers frequently misread 5-field cron schedules across timezones and daylight saving shifts.",
+          "change": "Build a local cron expression parser with human-readable explanations and next 10 run timestamps.",
+          "benefit": "Prevents mis-scheduled jobs without pasting internal cron configs to third-party sites.",
+          "acceptance": "Standard 5-field expressions produce exact upcoming run timestamps.",
+          "keyword": "cron expression explainer next run times",
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-26", "observed": "Not verified in current catalog shortlist" },
+            { "kind": "feasibility", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date", "checkedAt": "2026-12-26", "observed": "Pure client-side parsing with zero server calls" },
+            { "kind": "privacy", "url": "https://toolsmaya.com/privacy", "checkedAt": "2026-12-26", "observed": "No cron strings leave the browser" }
+          ],
+          "scores": { "demand": 0, "gap": 11, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "us-tip-split-receipt-calculator",
+          "problem": "Diners splitting a bill unevenly with tax and tip often miscalculate pre-tax vs post-tax tips.",
+          "change": "Build a bill splitter supporting pre-tax tip toggle, custom shares, and rounding.",
+          "benefit": "Produces fair per-person totals locally on mobile.",
+          "acceptance": "Exact sum of per-person shares equals grand total.",
+          "keyword": "bill splitter pre tax tip calculator",
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-26", "observed": "Not verified in current catalog shortlist" },
+            { "kind": "feasibility", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat", "checkedAt": "2026-12-26", "observed": "Simple deterministic arithmetic" },
+            { "kind": "privacy", "url": "https://toolsmaya.com/privacy", "checkedAt": "2026-12-26", "observed": "Receipt amounts stay local in browser" }
+          ],
+          "scores": { "demand": 0, "gap": 10, "search": 0, "distinct": 0, "feasibility": 14, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "ics-calendar-event-builder",
+          "problem": "Teams need downloadable .ics calendar invites without signing into a calendar platform.",
+          "change": "Build a local RFC 5545 .ics file generator with timezone and reminder options.",
+          "benefit": "Exports standards-compliant calendar files directly in the browser.",
+          "acceptance": "Generated .ics file validates basic VEVENT structure and fields.",
+          "keyword": "ics calendar file generator online",
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-26", "observed": "Not verified in current catalog shortlist" },
+            { "kind": "feasibility", "url": "https://datatracker.ietf.org/doc/html/rfc5545", "checkedAt": "2026-12-26", "observed": "Pure client-side text download" },
+            { "kind": "privacy", "url": "https://toolsmaya.com/privacy", "checkedAt": "2026-12-26", "observed": "Calendar event details stay local in browser" }
+          ],
+          "scores": { "demand": 0, "gap": 11, "search": 0, "distinct": 0, "feasibility": 13, "privacy": 0, "maintenance": 0 }
+        }
+      ]
+    }
+  },
+  "qualityReview": {
+    "userProblem": "People need exact calendar age, leap-year total days, workday counts, and age comparisons without timezone off-by-one bugs or stale copied outputs.",
+    "originalValue": "Documents exact leap-year arithmetic, why browser date parsers shift dates across timezones/DST, and verified workday-counting limits.",
+    "limitations": "Does not subtract public holidays or compute sub-day birth times.",
+    "intentDifference": "Landing copy focuses on quick feature summary and steps; the editorial guide teaches leap-year math, DST pitfalls, and troubleshooting.",
+    "testEvidence": "GitHub Actions capture run 51832725592 passed the normal leap-year case at 1280px and 390px with 5 independent checks and produced 4 verified PNGs plus a 720x960 poster.",
+    "verifiedClaims": [
+      {
+        "claim": "2000-01-15 to 2026-01-15 equals 26 years, 9,497 total days, and 227,928 hours",
+        "evidence": "Verified in Playwright capture run 51832725592 (Calculates exact age and total days across leap years)"
+      },
+      {
+        "claim": "Date parsing uses explicit local Y/M/D and UTC day numbers to prevent DST and timezone shifts",
+        "evidence": "tools/age-calculator.js parseDate() and utcDayNumber()"
+      }
+    ],
+    "readerReview": {
+      "problem": "Readers want exact age and date differences that stay accurate across leap years, US timezones, and daylight saving transitions.",
+      "practicalAction": "Use Age from Birthdate, Date Difference, or Compare Two People with verified YYYY-MM-DD inputs and toggle Exclude weekends for Mon-Fri spans.",
+      "limitations": "Excludes weekends only (not holidays) and uses calendar dates without birth-time hours.",
+      "troubleshooting": "Explains why future birthdates and inverted From/To ranges clear outputs and block copying until corrected.",
+      "sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/UTC",
+          "claim": "UTC day-number math avoids local daylight saving hour shifts when subtracting dates."
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date",
+          "claim": "Date string parsing differs between UTC and local time depending on format."
+        }
+      ],
+      "testCases": [
+        "Calculates exact age and total days across leap years",
+        "Date difference counts workdays and weekend days accurately",
+        "Rejects future birthdate and blocks stale copy",
+        "Rejects inverted date range and recovers on valid update",
+        "Compare mode handles identical birthdates and custom names",
+        "Clear resets state and leap-day recalculation succeeds"
+      ]
+    }
+  },
+  "story": {
+    "title": "Exact Age & Date Difference Calculator",
+    "description": "Calculate exact age across leap years, count workdays, and avoid timezone off-by-one errors in your browser.",
+    "poster": {
+      "src": "/assets/story/age-calculator/poster-portrait.png",
+      "alt": "Tools Maya Age Calculator preview rendered on a portrait card",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "Why 26 years is not 9,490 days",
+        "body": "Leap years add extra days that simple multiplication misses. Get exact calendar age and total elapsed days locally.",
+        "image": {
+          "src": "/assets/story/age-calculator/input-1280.png",
+          "alt": "Desktop view of Age Calculator birth date and as-of date inputs",
+          "width": 1042,
+          "height": 274
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Enter both calendar dates",
+        "body": "Tested input: Birth Date 2000-01-15, Age as of 2026-01-15.",
+        "image": {
+          "src": "/assets/story/age-calculator/input-390.png",
+          "alt": "Mobile view of Age Calculator date inputs",
+          "width": 312,
+          "height": 274
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Verified exact leap-year totals",
+        "body": "Expected output: 26 years, 0 months, 0 days; 9,497 total days; 227,928 total hours.",
+        "image": {
+          "src": "/assets/story/age-calculator/result-1280.png",
+          "alt": "Desktop preview of calculated age showing 26 years and 9,497 total days",
+          "width": 1042,
+          "height": 112
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "No timezone or DST shifts",
+        "body": "Explicit local Y/M/D parsing and UTC day-number math keep results consistent across US timezones and daylight saving changes.",
+        "image": {
+          "src": "/assets/story/age-calculator/result-390.png",
+          "alt": "Mobile preview of Age Calculator results grid",
+          "width": 312,
+          "height": 368
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Try all three date modes",
+        "body": "Calculate age, count workdays between dates, or compare two birthdates with zero uploads. Open Age Calculator or read the full guide."
+      }
+    ]
+  }
+}

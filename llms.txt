@@ -641,6 +641,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 
 ## Guides
 
+- [Age Calculator & Exact Date Difference Guide | Tools Maya](https://toolsmaya.com/blog/age-calculator): Calculate exact age in years, months, days, and hours, count workdays between two dates across leap years, and compare two birthdates accurately in your browser.
 - [72+ Trending 9:16 AI Image Prompts Guide | Tools Maya](https://toolsmaya.com/blog/trending-ai-image-prompts-guide): Copy-paste 72+ trending 9:16 AI image prompts for Google Flow, Gemini, and Nano Banana. Keep your real face and body proportions from any reference photo.
 - [Compress Images to a Target KB Size Locally | Tools Maya](https://toolsmaya.com/blog/image-compressor): Shrink JPG, WEBP, or PNG files right in your browser using a target max KB cap, 50-500 KB presets, resize controls, EXIF stripping, and a before/after slider.
 - [Concrete Calculator — Slab, Footing, Post Hole & Stairs | Tools Maya](https://toolsmaya.com/blog/concrete-calculator): Estimate cubic yards, concrete bags, rebar, weight, and cost for slabs, footings, columns, stairs, post holes, and curbs in US or metric units with zero uploads.
@@ -1222,7 +1223,6 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 - [URL Encoder & Decoder: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/url-encoder): Encode and decode URLs or text with component and full-URL modes, custom character rules, batch conversion, hex bytes and local history. Free, private.
 - [UUID Generator Guide: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/uuid): Generate cryptographically random UUID v4 identifiers, one at a time or in bulk, with per-UUID copy — 100% local, nothing leaves your browser.
 - [401 & Roth IRA Retirement Visualizer Guide | Tools Maya](https://toolsmaya.com/blog/roth-ira-401k-visualizer): Project US 401(k) and Roth IRA retirement savings with employer match, inflation and compound growth — year-by-year table, 100% local, no uploads.
-- [Age Calculator & Date Difference: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/age-calculator): Calculate age from birthdate in years, months, days — or find the difference between any two dates. Total days, weeks, months, years. 100% local, no uploads.
 - [Archery Score Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/archery-calculator): Archery score calculator: total score, average per arrow, hits and misses, wind adjustment, and maximum possible score for FITA, NFAA 900, World Archery.
 - [Bulk Image Compressor & WebP/AVIF Converter Guide | Tools](https://toolsmaya.com/blog/bulk-webp-avif-converter): Compress and convert PNG/JPG images to AVIF, WebP, JPEG or PNG in bulk with resize and quality control — 100% locally. Free, private and instant.
 - [EV Charging Cost Calculator: Free Tool, Examples, Tips & FAQ](https://toolsmaya.com/blog/ev-charging-cost-calculator): Estimate EV charging cost per charge, per month, per year — home vs public charging, gas-equivalent savings, multiple electricity rates. 100% local.
