@@ -383,10 +383,15 @@ export function mount(container) {
   const money = (value, country, digits = 2) => {
     const meta = COUNTRIES[country];
     try {
-      return new Intl.NumberFormat(meta.locale, {
+      const formatter = new Intl.NumberFormat(meta.locale, {
         style: 'currency', currency: meta.currency,
         minimumFractionDigits: digits, maximumFractionDigits: digits
-      }).format(Number.isFinite(value) ? value : 0);
+      });
+      const safeValue = Number.isFinite(value) ? value : 0;
+      // en-AU normally uses the same dollar sign as USD; make AUD unambiguous.
+      return country === 'AU'
+        ? formatter.formatToParts(safeValue).map(part => part.type === 'currency' ? meta.symbol : part.value).join('')
+        : formatter.format(safeValue);
     } catch {
       return `${meta.symbol}${Number(value || 0).toFixed(digits)}`;
     }
@@ -686,7 +691,7 @@ export function mount(container) {
         : country === 'AU' ? calcAU(grossAnnual, bonus)
           : calcIN(grossAnnual, bonus);
 
-    lastResult = { result, country, per };
+    lastResult = { result, country, per, freq };
 
     q('#pc-net-period').textContent = money(result.net / per, country);
     q('#pc-period-word').textContent = freq.per;
@@ -954,7 +959,7 @@ Effective tax rate: ${pct(result.effective)}</pre><p>Calculated locally in the b
     const { result, country, per, freq } = lastResult;
     const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const rows = [
-      ['Line', 'Per year', `Per ${freq.label.toLowerCase()}`, '% of gross'],
+      ['Line', 'Per year', freq.per[0].toUpperCase() + freq.per.slice(1), '% of gross'],
       ...result.lines.map((line) => [
         line.label,
         line.amount.toFixed(2),
@@ -962,7 +967,8 @@ Effective tax rate: ${pct(result.effective)}</pre><p>Calculated locally in the b
         result.gross > 0 ? `${((line.amount / result.gross) * 100).toFixed(1)}%` : '0.0%'
       ]),
       ['Take-home pay', result.net.toFixed(2), (result.net / per).toFixed(2), result.gross > 0 ? `${((result.net / result.gross) * 100).toFixed(1)}%` : '0.0%'],
-      ['Total tax & deductions', result.totalTax.toFixed(2), (result.totalTax / per).toFixed(2), `${result.effective.toFixed(1)}%`]
+      ['Total tax', result.totalTax.toFixed(2), (result.totalTax / per).toFixed(2), `${result.effective.toFixed(1)}%`],
+      ['Total tax & deductions', result.totalDeductions.toFixed(2), (result.totalDeductions / per).toFixed(2), result.gross > 0 ? `${((result.totalDeductions / result.gross) * 100).toFixed(1)}%` : '0.0%']
     ];
     const csv = rows.map((r) => r.map(esc).join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });

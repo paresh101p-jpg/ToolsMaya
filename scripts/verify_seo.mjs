@@ -43,8 +43,13 @@ function checkPage(file, { article = false } = {}) {
 
   if (countMeta(head, 'property="og:image"') !== 1) errors.push(`${file}: og:image count != 1`);
   const ogImage = one(head, /<meta property="og:image" content="([^"]+)"/) || '';
-  if (!/^(https:\/\/toolsmaya\.com\/assets\/og\/[a-z0-9-]+\.(png|webp)|https:\/\/files\.catbox\.moe\/[a-z0-9]+\.(png|webp))$/i.test(ogImage)) {
+  if (!/^(https:\/\/toolsmaya\.com\/assets\/og\/[a-z0-9-]+\.(png|webp)(?:\?v=[a-f0-9]{12})?|https:\/\/files\.catbox\.moe\/[a-z0-9]+\.(png|webp))$/i.test(ogImage)) {
     errors.push(`${file}: og:image not an absolute OG asset (${ogImage})`);
+  }
+  // Allow only the local OG generator's known 12-hex cache version parameter.
+  if (ogImage.startsWith(SITE + '/assets/og/') && /\?v=[a-f0-9]{12}$/i.test(ogImage)) {
+    const filePath = new URL(ogImage).pathname.slice(1);
+    if (!fs.existsSync(filePath)) errors.push(`${file}: versioned OG asset missing on disk (${filePath})`);
   }
   if (countMeta(head, 'name="twitter:card"') !== 1) errors.push(`${file}: twitter:card count != 1`);
   if (!/summary_large_image/.test(head)) errors.push(`${file}: twitter card not large image`);

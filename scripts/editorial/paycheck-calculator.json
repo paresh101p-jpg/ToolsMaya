@@ -4,7 +4,7 @@
   "headline": "How to Estimate Your 2026 Take-Home Pay and Compare Two Job Offers Side by Side",
   "published": "2026-12-05",
   "updated": "2026-12-25",
-  "sourceSha256": "87180a1ed877f3d02ce033b5861be440ac1bb3adcdaeee1c71e911b5843e3af7",
+  "sourceSha256": "658dfc9bdb8bf660d987ea8e598115959a0fc1ea8220f165c2a983b0e632b49b",
   "sections": [
     {
       "heading": "Why your gross salary never matches your bank deposit",
@@ -17,7 +17,7 @@
       "heading": "Worked example: $100,000 single filer in Texas vs a $120,000 offer",
       "paragraphs": [
         "Choose United States (2026), set Pay frequency to Monthly, enter 100000 as your Gross annual salary, keep Filing status as Single, and select Texas (no state income tax). The tool breaks down federal income tax after the $16,100 standard deduction, 6.2% Social Security tax, and 1.45% Medicare tax.",
-        "Open Compare with another scenario and enter 120000 for Scenario B. Previously a bug in the difference column rendered NaN for comparisons; that calculation is now fixed so you see the exact dollar and percentage-point gap between the two offers. Click Download CSV to save a clean paystub summary table locally."
+        "With no bonus, retirement contributions, other deductions, or local taxes, the $100,000 offer has an estimated $79,180 annual take-home, or $6,598.33 a month. Open Compare with another scenario, choose Monthly, Texas and Single, and enter $120,000. The estimated annual take-home rises to $93,250 — an extra $14,070 a year, or $1,172.50 a month. Those are modeled amounts, not a guarantee of the amount on a real paycheck. Download the CSV if you want to compare benefit costs in a spreadsheet."
       ]
     },
     {
@@ -63,11 +63,15 @@
     {
       "label": "GOV.UK — Income Tax rates and Personal Allowances",
       "url": "https://www.gov.uk/income-tax-rates"
+    },
+    {
+      "label": "IRS — Social Security and Medicare withholding rates",
+      "url": "https://www.irs.gov/taxtopics/tc751"
     }
   ],
   "example": {
     "input": "$100,000 gross annual salary, Single, and Texas",
-    "expected": "compare $100,000 vs $120,000 without NaN errors in the difference column."
+    "expected": "$6,598.33 monthly take-home; the $120,000 offer adds an estimated $14,070 annually."
   },
   "research": {
     "keyword": "2026 paycheck take home pay calculator",
@@ -171,7 +175,15 @@
               "observed": "Client-side geometry math"
             }
           ],
-          "scores": { "demand": 10, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 10,
+            "gap": 10,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 0,
+            "maintenance": 0
+          }
         },
         {
           "mode": "upgrade",
@@ -201,7 +213,15 @@
               "observed": "Client-side weighted average math"
             }
           ],
-          "scores": { "demand": 10, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 10,
+            "gap": 10,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 0,
+            "maintenance": 0
+          }
         },
         {
           "mode": "new",
@@ -231,7 +251,15 @@
               "observed": "Runs client-side without uploading JSON payloads"
             }
           ],
-          "scores": { "demand": 0, "gap": 12, "search": 0, "distinct": 0, "feasibility": 14, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 0,
+            "gap": 12,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 14,
+            "privacy": 0,
+            "maintenance": 0
+          }
         },
         {
           "mode": "new",
@@ -261,7 +289,15 @@
               "observed": "Runs client-side without uploading SVG files"
             }
           ],
-          "scores": { "demand": 0, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 0,
+            "gap": 10,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 0,
+            "maintenance": 0
+          }
         },
         {
           "mode": "new",
@@ -291,7 +327,15 @@
               "observed": "Runs client-side without sending schedules to a server"
             }
           ],
-          "scores": { "demand": 0, "gap": 8, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 0,
+            "gap": 8,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 0,
+            "maintenance": 0
+          }
         }
       ]
     }
@@ -305,18 +349,48 @@
       "Compare two job offers side by side, check pre-tax 401(k) effects, and export your breakdown as a CSV paystub summary — all inside your browser."
     ],
     "features": [
-      ["2026 US tax brackets", "IRS Rev. Proc. 2025-32 federal brackets, FICA caps, and all 50 states plus DC."],
-      ["4 countries supported", "Switch instantly between US (USD), UK (GBP), Australia (AUD), and India (INR)."],
-      ["Offer comparison", "Compare two salaries, bonuses, pay frequencies, or states without NaN errors."],
-      ["CSV paystub export", "Download annual and per-period tax lines to a local spreadsheet file."],
-      ["Hourly & overtime mode", "Convert hourly rate, weekly hours, and overtime into annual and per-period net pay."],
-      ["Local calculation", "No sign-up, no ads, and no salary figures leave your device."]
+      [
+        "2026 US tax brackets",
+        "IRS Rev. Proc. 2025-32 federal brackets, FICA caps, and all 50 states plus DC."
+      ],
+      [
+        "4 countries supported",
+        "Switch instantly between US (USD), UK (GBP), Australia (AUD), and India (INR)."
+      ],
+      [
+        "Offer comparison",
+        "Compare two salaries, bonuses, pay frequencies, or states without NaN errors."
+      ],
+      [
+        "CSV paystub export",
+        "Download annual and per-period tax lines to a local spreadsheet file."
+      ],
+      [
+        "Hourly & overtime mode",
+        "Convert hourly rate, weekly hours, and overtime into annual and per-period net pay."
+      ],
+      [
+        "Local calculation",
+        "No sign-up, no ads, and no salary figures leave your device."
+      ]
     ],
     "steps": [
-      ["Select country and frequency", "Choose US, UK, AU, or IN and pick annual, monthly, semi-monthly, bi-weekly, or weekly pay."],
-      ["Enter gross pay", "Type your annual salary (or toggle hourly mode) plus any bonus or YTD earnings."],
-      ["Add tax and benefit details", "Set filing status, state, 401(k), and pre-tax or post-tax deductions."],
-      ["Compare or export", "Open Compare with another scenario to check a second offer, or click Download CSV."]
+      [
+        "Select country and frequency",
+        "Choose US, UK, AU, or IN and pick annual, monthly, semi-monthly, bi-weekly, or weekly pay."
+      ],
+      [
+        "Enter gross pay",
+        "Type your annual salary (or toggle hourly mode) plus any bonus or YTD earnings."
+      ],
+      [
+        "Add tax and benefit details",
+        "Set filing status, state, 401(k), and pre-tax or post-tax deductions."
+      ],
+      [
+        "Compare or export",
+        "Open Compare with another scenario to check a second offer, or click Download CSV."
+      ]
     ],
     "limitations": "Estimates do not include tax credits, itemized deductions, state disability insurance, Scottish bands, HELP/HECS repayments, or India's old tax regime."
   },
@@ -325,7 +399,7 @@
     "originalValue": "Fixes a real NaN bug in the Compare scenario difference column and adds local CSV paystub summary export alongside 4-country tax tables.",
     "limitations": "Uses published federal brackets and standard deductions; state graduated brackets outside CA and NY use a user-supplied effective rate.",
     "intentDifference": "The landing page focuses on immediate interactive paycheck calculation, while the blog explains the worked $100k vs $120k example, assumptions, and limitations.",
-    "testEvidence": "scripts/release-tests/paycheck-calculator.mjs tests US $100k TX monthly, Scenario B $120k comparison (no NaN), zero-salary boundary, UK/AU/IN currency switches, reset defaults, and Download CSV button visibility.",
+    "testEvidence": "scripts/release-tests/paycheck-calculator.mjs asserts exact US $100k TX monthly and $120k comparison amounts, zero-salary totals, UK/AU/IN currency switches, reset defaults, and the actual downloaded CSV filename, headings and values.",
     "verifiedClaims": [
       {
         "claim": "2026 US standard deductions are $16,100 single, $32,200 married filing jointly, and $24,150 head of household.",
@@ -372,7 +446,7 @@
       {
         "kind": "result",
         "heading": "Compare two offers side by side",
-        "body": "Open Scenario B to compare $100,000 vs $120,000 without NaN errors in the difference column.",
+        "body": "With no extra deductions: $6,598.33 monthly take-home; the $120,000 offer adds an estimated $14,070 annually.",
         "image": {
           "src": "/assets/story/paycheck-calculator/result-1280.png",
           "alt": "Paycheck calculator result showing formatted USD monthly and annual take-home pay and effective tax rate",

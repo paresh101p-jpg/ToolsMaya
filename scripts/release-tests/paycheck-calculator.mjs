@@ -1,3 +1,5 @@
+import fs from 'node:fs/promises';
+
 export const cases = [
   {
     kind: 'normal',
@@ -15,16 +17,21 @@ export const cases = [
       const netAnnual = (await page.locator('#pc-net-annual').innerText()).trim();
       const effective = (await page.locator('#pc-effective').innerText()).trim();
 
-      check(netPeriod.includes('$') && !netPeriod.includes('NaN'), true, 'monthly take-home pay displays formatted USD without NaN');
-      check(netAnnual.includes('$') && !netAnnual.includes('NaN'), true, 'annual take-home pay displays formatted USD without NaN');
-      check(effective.includes('%') && !effective.includes('NaN'), true, 'effective tax rate displays percentage without NaN');
+      // Independent 2026 single-filer tax schedule: $13,170 federal + $7,650 FICA; Texas wage tax $0.
+      check(netPeriod, '$6,598.33', 'monthly take-home after federal and FICA');
+      check(netAnnual, '$79,180.00', 'annual take-home after federal and FICA');
+      check(effective, '20.8%', 'effective employee tax rate');
 
       await page.locator('#pc-compare-details summary').click();
       await page.locator('#pc-comp-gross').fill('120000');
+      await page.locator('#pc-comp-freq').selectOption('monthly');
+      await page.locator('#pc-comp-state').selectOption('TX');
+      await page.locator('#pc-comp-filing').selectOption('single');
       await page.waitForTimeout(100);
       const compText = (await page.locator('#pc-comp-body').innerText()).trim();
       check(!compText.includes('NaN'), true, 'compare scenario difference column never renders NaN');
-      check(compText.includes('more') || compText.includes('less'), true, 'compare scenario shows directional difference');
+      check((await page.locator('#pc-comp-body tr').nth(1).locator('td').nth(2).innerText()).trim(), '$93,250.00', 'Scenario B annual take-home');
+      check((await page.locator('#pc-comp-body tr').nth(1).locator('td').nth(3).innerText()).trim(), '$14,070.00 more', 'annual take-home difference');
       await capture?.('result', page.locator('#pc-net-period').locator('xpath=ancestor::div[2]'));
     }
   },
@@ -61,7 +68,7 @@ export const cases = [
   },
   {
     kind: 'repeat',
-    name: 'reset button restores US monthly 100000 Texas defaults and CSV export button is present',
+    name: 'reset restores US monthly defaults and CSV download contains exact pay results',
     async run({ page, check }) {
       await page.locator('#pc-country').selectOption('UK');
       await page.locator('#pc-gross').fill('55000');
@@ -71,7 +78,15 @@ export const cases = [
       check(await page.locator('#pc-frequency').inputValue(), 'monthly', 'frequency resets to monthly');
       check(await page.locator('#pc-gross').inputValue(), '100000', 'gross salary resets to 100000');
       check(await page.locator('#pc-state').inputValue(), 'TX', 'state resets to TX');
-      check(await page.locator('#pc-csv').isVisible(), true, 'Download CSV button is visible');
+      const downloadPromise = page.waitForEvent('download', {timeout:10000});
+      await page.locator('#pc-csv').click();
+      const download = await downloadPromise;
+      check(download.suggestedFilename(), 'paycheck-summary-us-monthly.csv', 'CSV filename');
+      const csv = await fs.readFile(await download.path(), 'utf8');
+      check(csv.split('\n')[0], '"Line","Per year","Per month","% of gross"', 'CSV headings');
+      check(csv.includes('"Take-home pay","79180.00","6598.33","79.2%"'), true, 'CSV exact net amounts');
+      check(csv.includes('"Total tax","20820.00","1735.00","20.8%"'), true, 'CSV exact tax amounts');
+      check(!/NaN|undefined/.test(csv), true, 'CSV contains no invalid values');
     }
   }
 ];
