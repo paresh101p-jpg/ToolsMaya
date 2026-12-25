@@ -285,10 +285,13 @@ function drawQR(canvas, px, qr, opts, bgOverride) {
   canvas.width = px;
   canvas.height = px;
   const ctx = canvas.getContext('2d');
+  const isTransparent = Boolean(opts.transparentBg && !bgOverride);
   const bg = bgOverride || opts.bg;
   ctx.clearRect(0, 0, px, px);
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, px, px);
+  if (!isTransparent) {
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, px, px);
+  }
 
   const { modules, eyes, cell } = collectShapes(qr, opts, px);
 
@@ -296,9 +299,19 @@ function drawQR(canvas, px, qr, opts, bgOverride) {
   fillShape(ctx, modules);
 
   eyes.forEach((shape) => {
-    if (shape.fill === 'fg') ctx.fillStyle = fgPaint(ctx, px, opts);
-    else ctx.fillStyle = bg;
-    fillShape(ctx, shape.d);
+    if (shape.fill === 'fg') {
+      ctx.fillStyle = fgPaint(ctx, px, opts);
+      fillShape(ctx, shape.d);
+    } else if (isTransparent) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = '#000';
+      fillShape(ctx, shape.d);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = bg;
+      fillShape(ctx, shape.d);
+    }
   });
 
   if (opts.logo && opts.logo.naturalWidth) {
@@ -306,8 +319,16 @@ function drawQR(canvas, px, qr, opts, bgOverride) {
     const bx = (px - side) / 2;
     const by = (px - side) / 2;
     const pad = side * 0.1;
-    ctx.fillStyle = bg;
-    fillShape(ctx, roundRectD(bx - pad, by - pad, side + pad * 2, side + pad * 2, side * 0.16));
+    if (isTransparent) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = '#000';
+      fillShape(ctx, roundRectD(bx - pad, by - pad, side + pad * 2, side + pad * 2, side * 0.16));
+      ctx.restore();
+    } else {
+      ctx.fillStyle = bg;
+      fillShape(ctx, roundRectD(bx - pad, by - pad, side + pad * 2, side + pad * 2, side * 0.16));
+    }
     const inner = side;
     const scale = Math.min(inner / opts.logo.naturalWidth, inner / opts.logo.naturalHeight);
     const w = opts.logo.naturalWidth * scale;
@@ -331,17 +352,23 @@ function buildSVG(qr, opts, px, translate) {
     paint = 'url(#qrfg)';
   }
 
-  let body = `<rect width="${px}" height="${px}" fill="${opts.bg}"/>`;
+  let body = opts.transparentBg ? '' : `<rect width="${px}" height="${px}" fill="${opts.bg}"/>`;
   body += `<path d="${modules}" fill="${paint}"/>`;
   eyes.forEach((shape) => {
-    body += `<path d="${shape.d}" fill="${shape.fill === 'fg' ? paint : opts.bg}"/>`;
+    if (shape.fill === 'fg') {
+      body += `<path d="${shape.d}" fill="${paint}"/>`;
+    } else if (!opts.transparentBg) {
+      body += `<path d="${shape.d}" fill="${opts.bg}"/>`;
+    }
   });
   if (opts.logoDataUrl) {
     const side = n * cell * opts.logoScale;
     const bx = (px - side) / 2;
     const by = (px - side) / 2;
     const pad = side * 0.1;
-    body += `<rect x="${f(bx - pad)}" y="${f(by - pad)}" width="${f(side + pad * 2)}" height="${f(side + pad * 2)}" rx="${f(side * 0.16)}" fill="${opts.bg}"/>`;
+    if (!opts.transparentBg) {
+      body += `<rect x="${f(bx - pad)}" y="${f(by - pad)}" width="${f(side + pad * 2)}" height="${f(side + pad * 2)}" rx="${f(side * 0.16)}" fill="${opts.bg}"/>`;
+    }
     body += `<image x="${f(bx)}" y="${f(by)}" width="${f(side)}" height="${f(side)}" preserveAspectRatio="xMidYMid meet" href="${opts.logoDataUrl}"/>`;
   }
 
@@ -825,6 +852,9 @@ export function mount(container) {
               <label style="font-size:0.82rem;display:flex;align-items:center;gap:8px;">Background
                 <input id="qr-bg" type="color" value="#ffffff" style="width:42px;height:32px;border:1px solid var(--border-outer);border-radius:6px;background:var(--bg);padding:2px;" />
               </label>
+              <label style="font-size:0.82rem;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input id="qr-bg-transparent" type="checkbox" /> Transparent background (PNG/SVG)
+              </label>
             </div>
             <p id="qr-contrast" style="font-size:0.76rem;color:var(--muted);"></p>
           </div>
@@ -1083,6 +1113,7 @@ export function mount(container) {
       fg: q('#qr-fg').value,
       fg2: q('#qr-fg2').value,
       bg: q('#qr-bg').value,
+      transparentBg: Boolean(q('#qr-bg-transparent')?.checked),
       fillType: q('#qr-fill').value,
       angle: Number(q('#qr-angle').value),
       moduleStyle: q('#qr-module').value,
@@ -1110,8 +1141,13 @@ export function mount(container) {
   }
 
   function updateContrast() {
-    const ratio = contrastRatio(q('#qr-fg').value, q('#qr-bg').value);
     const el = q('#qr-contrast');
+    if (q('#qr-bg-transparent')?.checked) {
+      el.textContent = 'Transparent background enabled — place over a light, high-contrast surface for reliable scanning.';
+      el.style.color = 'var(--muted)';
+      return;
+    }
+    const ratio = contrastRatio(q('#qr-fg').value, q('#qr-bg').value);
     if (ratio >= 4.5) {
       el.textContent = `Contrast ${ratio.toFixed(1)}:1 — excellent for scanning.`;
       el.style.color = 'var(--muted)';
@@ -1263,7 +1299,7 @@ export function mount(container) {
       if (target.id === 'qr-logo-size') q('#qr-logo-val').textContent = `${target.value}%`;
       if (target.id === 'qr-angle') q('#qr-angle-val').textContent = `${target.value}°`;
     }
-    if (['qr-fg', 'qr-bg'].includes(target.id)) updateContrast();
+    if (['qr-fg', 'qr-bg', 'qr-bg-transparent'].includes(target.id)) updateContrast();
     if (target.id === 'qr-fill') syncFillControls();
     if (target.id === 'qr-frame-on' || target.id === 'qr-frame-preset') syncFrameControls();
     if (target.id === 'qr-utm-on') syncUtmControls();
