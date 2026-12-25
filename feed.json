@@ -15,6 +15,24 @@
   ],
   "items": [
     {
+      "id": "https://toolsmaya.com/blog/age-calculator",
+      "url": "https://toolsmaya.com/blog/age-calculator",
+      "title": "Age Calculator & Exact Date Difference Guide | Tools Maya",
+      "summary": "Calculate exact age in years, months, days, and hours, count workdays between two dates across leap years, and compare two birthdates accurately in your browser.",
+      "image": "https://files.catbox.moe/npiwfl.webp",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-26T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/trending-ai-image-prompts-guide",
       "url": "https://toolsmaya.com/blog/trending-ai-image-prompts-guide",
       "title": "72+ Trending 9:16 AI Image Prompts Guide | Tools Maya",
@@ -10464,24 +10482,6 @@
       "date_modified": "2026-12-06T09:00:00Z",
       "tags": [
         "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/age-calculator",
-      "url": "https://toolsmaya.com/blog/age-calculator",
-      "title": "Age Calculator & Date Difference: Free Tool, Examples & FAQ",
-      "summary": "Calculate age from birthdate in years, months, days — or find the difference between any two dates. Total days, weeks, months, years. 100% local, no uploads.",
-      "image": "https://files.catbox.moe/npiwfl.webp",
-      "date_published": "2026-12-06T09:00:00Z",
-      "date_modified": "2026-12-06T09:00:00Z",
-      "tags": [
-        "General Utilities"
       ],
       "authors": [
         {
