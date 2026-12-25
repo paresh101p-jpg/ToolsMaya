@@ -366,11 +366,24 @@
         "Export to Image: Generates a downloadable stat card graphic optimized for social media sharing"
       ],
       "discoveredAt": "2026-12-25T17:42:12.791Z"
+    },
+    {
+      "slug": "gta-6-release-timezone-converter",
+      "name": "GTA 6 Release Time Zone Converter",
+      "category": "Gaming & Fun",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Countdown Timer: Live real-time countdown to the exact GTA 6 unlock moment for the user's selected region",
+        "Platform & Edition Matrix: Separate release times and pre-load schedules by platform (PS5, Xbox Series X/S) and game edition (Standard, Deluxe, Collector's)",
+        "Add to Calendar Integration: One-click export (.ics file or Google Calendar link) to save the release time and set reminder alarms"
+      ],
+      "discoveredAt": "2026-12-25T22:49:53.901Z"
     }
   ],
   "checkedToday": {
     "gta-6-money-grind-calculator": "2026-12-25",
     "gta-6-rp-level-calculator": "2026-12-25",
-    "gta-6-stat-build-planner": "2026-12-25"
+    "gta-6-stat-build-planner": "2026-12-25",
+    "gta-6-release-timezone-converter": "2026-12-25"
   }
 }
