@@ -314,7 +314,7 @@ for (const tool of targetTools) {
       <div>
         <span class="badge-local">${esc(tool.category)}</span>
         <h1 style="margin:12px 0 6px;font-size:1.8rem;">${esc(headline)}</h1>
-        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Last updated: ${editorial?.updated || c.updated} &middot; ${editorial ? 'Tools Maya editorial team' : '100% local-first browser utility'}</p>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Last updated: ${editorial?.updated || c.updated} &middot; ${editorial ? 'By Maya · Tools Maya editorial voice' : '100% local-first browser utility'}</p>
         <a href="/?tool=${tool.slug}" class="btn-primary" style="display:inline-block;text-decoration:none;" data-open-tool="${tool.slug}">Open ${esc(tool.name)} &rarr;</a>
       </div>
 
