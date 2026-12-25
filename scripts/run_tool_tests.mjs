@@ -1650,7 +1650,7 @@ const TARGETED = {
 
     run('AU', 100000);
     const auText = text(netAnnual);
-    const auOk = auText === '$77,212.00';
+    const auOk = auText === 'A$77,212.00';
 
     run('IN', 1200000);
     const inText = text(netAnnual);
