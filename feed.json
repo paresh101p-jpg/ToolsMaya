@@ -51,6 +51,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/concrete-calculator",
+      "url": "https://toolsmaya.com/blog/concrete-calculator",
+      "title": "Concrete Calculator — Slab, Footing, Post Hole & Stairs | Tools Maya",
+      "summary": "Estimate cubic yards, concrete bags, rebar, weight, and cost for slabs, footings, columns, stairs, post holes, and curbs in US or metric units with zero uploads.",
+      "image": "https://toolsmaya.com/assets/og/tool-concrete-calculator.webp?v=39b0c61675ca",
+      "date_published": "2026-12-05T09:00:00Z",
+      "date_modified": "2026-12-25T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/qr-code-generator",
       "url": "https://toolsmaya.com/blog/qr-code-generator",
       "title": "Create Transparent PNG & SVG QR Codes Locally | Tools Maya",
@@ -11436,24 +11454,6 @@
       "date_modified": "2026-12-06T09:00:00Z",
       "tags": [
         "US Converters"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/concrete-calculator",
-      "url": "https://toolsmaya.com/blog/concrete-calculator",
-      "title": "Concrete Calculator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Estimate concrete volume, bags, rebar, weight and cost for slabs, footings, columns and stairs in feet or metres. Free and 100% in your browser.",
-      "image": "https://files.catbox.moe/uper84.webp",
-      "date_published": "2026-12-05T09:00:00Z",
-      "date_modified": "2026-12-05T09:00:00Z",
-      "tags": [
-        "General Utilities"
       ],
       "authors": [
         {

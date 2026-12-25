@@ -37,6 +37,17 @@
     <media:thumbnail url="https://files.catbox.moe/ilwu20.webp" width="1200" height="630" />
   </item>
   <item>
+    <title>Concrete Calculator — Slab, Footing, Post Hole &amp; Stairs | Tools Maya</title>
+    <link>https://toolsmaya.com/blog/concrete-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/concrete-calculator</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>General Utilities</category>
+    <description>Estimate cubic yards, concrete bags, rebar, weight, and cost for slabs, footings, columns, stairs, post holes, and curbs in US or metric units with zero uploads.</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-concrete-calculator.webp?v=39b0c61675ca" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-concrete-calculator.webp?v=39b0c61675ca" width="1200" height="630" />
+  </item>
+  <item>
     <title>Create Transparent PNG &amp; SVG QR Codes Locally | Tools Maya</title>
     <link>https://toolsmaya.com/blog/qr-code-generator</link>
     <guid isPermaLink="true">https://toolsmaya.com/blog/qr-code-generator</guid>
@@ -6998,17 +7009,6 @@
     <description>Current local time in 10 major world cities (New York, London, Tokyo, Mumbai, Dubai, Singapore and more) with IANA timezones and a from-to time converter..</description>
     <media:content url="https://files.catbox.moe/adzod8.webp" medium="image" width="1200" height="630" />
     <media:thumbnail url="https://files.catbox.moe/adzod8.webp" width="1200" height="630" />
-  </item>
-  <item>
-    <title>Concrete Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://toolsmaya.com/blog/concrete-calculator</link>
-    <guid isPermaLink="true">https://toolsmaya.com/blog/concrete-calculator</guid>
-    <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
-    <dc:creator>Tools Maya</dc:creator>
-    <category>General Utilities</category>
-    <description>Estimate concrete volume, bags, rebar, weight and cost for slabs, footings, columns and stairs in feet or metres. Free and 100% in your browser.</description>
-    <media:content url="https://files.catbox.moe/uper84.webp" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://files.catbox.moe/uper84.webp" width="1200" height="630" />
   </item>
 </channel>
 </rss>

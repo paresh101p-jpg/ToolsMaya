@@ -1020,7 +1020,7 @@
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/story/concrete-calculator/poster-portrait.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/gta-6-release-countdown</loc>
@@ -8933,6 +8933,13 @@
     <image:image><image:loc>https://files.catbox.moe/ilwu20.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/concrete-calculator</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/tool-concrete-calculator.webp?v=39b0c61675ca</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/qr-code-generator</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -13362,12 +13369,5 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://files.catbox.moe/adzod8.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/concrete-calculator</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://files.catbox.moe/uper84.webp</image:loc></image:image>
   </url>
 </urlset>
