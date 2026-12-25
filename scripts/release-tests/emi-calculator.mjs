@@ -62,7 +62,7 @@ export const cases = [
     }
   },
   {
-    kind: 'reset',
+    kind: 'repeat',
     name: 'clear button restores default INR 500000 8.5 percent 5 year inputs',
     async run({ page, check }) {
       await page.locator('#emi-currency').selectOption('usd');
