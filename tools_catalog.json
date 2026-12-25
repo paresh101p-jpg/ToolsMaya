@@ -14026,6 +14026,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 629,
+      "slug": "home-affordability-calculator",
+      "name": "Home Affordability Calculator",
+      "category": "Real Estate & Property",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 10.5L12 3l9 7.5'/><path d='M5 9.5V21h14V9.5'/><path d='M9 21v-6h6v6'/></svg>",
+      "description": "Estimate how much house you can afford based on income, debts, down payment, interest rate, loan term, and taxes. See max home price and monthly payment. 100% client-side.",
+      "features": [
+        "Estimate max home price and max loan amount from your income and debts",
+        "Includes down payment, interest rate, loan term, taxes/insurance, and DTI limit",
+        "Shows monthly principal & interest and total housing budget",
+        "Supports global currencies (USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, SAR)",
+        "Live 0–100% progress with copy summary and CSV download",
+        "100% client-side, no signup, no uploads, no ads"
+      ],
+      "searchVolume": 60000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }

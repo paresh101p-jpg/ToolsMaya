@@ -7,6 +7,35 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "home-affordability-calculator": {
+    tagline: "Find out how much house you can realistically afford before you start shopping.",
+    intro: "It’s easy to fall in love with a home that’s just out of reach. I built this Home Affordability Calculator to give you a clear, honest number based on your income, debts, down payment, rate, and monthly costs — not a sales pitch.\n\nEnter your numbers and you’ll see an estimated max home price, loan amount, and monthly payment. It runs in your browser, supports global currencies, and your financial details stay private.",
+    features: [
+      "Estimate max home price and max loan amount based on income and debts.",
+      "Includes down payment, interest rate, loan term, taxes/insurance, and DTI limit.",
+      "Shows monthly principal & interest and total housing budget.",
+      "Supports global currencies including USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, and SAR.",
+      "Live 0–100% progress with copy summary and CSV download.",
+      "100% client-side, no sign-up, no uploads, no ads."
+    ],
+    steps: [
+      "Enter your annual income, monthly debts, and down payment.",
+      "Set interest rate, loan term, and estimated monthly taxes/insurance.",
+      "Choose a DTI limit (36% is a common guideline).",
+      "Click “Calculate Affordability” to see your max home price and monthly payment.",
+      "Copy the summary or download the CSV for your planning."
+    ],
+    faqs: [
+      {q:"Is this home affordability calculator free?",a:"Yes. It is free to use with no sign-up, no limits, and no ads."},
+      {q:"How is home affordability calculated?",a:"The calculator uses your gross monthly income, DTI limit, and monthly debts to estimate a maximum housing budget. It then subtracts taxes/insurance to estimate the principal-and-interest payment and the loan/home price you can support."},
+      {q:"What DTI should I use?",a:"A common guideline is 36% total DTI, but lenders and personal comfort levels vary. You can adjust the DTI limit to match your situation."},
+      {q:"Does it include taxes and insurance?",a:"Yes. You can enter an estimated monthly property tax and insurance amount, which is included in the housing budget."},
+      {q:"Which currencies are supported?",a:"It supports USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, and SAR."},
+      {q:"Is my financial data uploaded?",a:"No. Everything runs in your browser. Your numbers stay on your device."},
+      {q:"Is this mortgage approval advice?",a:"No. This is an estimate for planning. Actual lender approval depends on credit, local rules, rates, and full underwriting."}
+    ]
+  },
+
   "pto-vacation-accrual-calculator": {
     tagline: "See how much PTO you've earned, used, and still have available.",
     intro: "PTO math gets confusing fast — different accrual rates, carryover, caps, and pay periods. I built this PTO & Vacation Accrual Calculator so employees, managers, and HR teams can get a clear balance without spreadsheets or paid HR software.\n\nEnter your accrual rate, start date, as-of date, used hours, carryover, and cap. You’ll see accrued hours, available balance, and available workdays. It runs in your browser and keeps your data private.",
