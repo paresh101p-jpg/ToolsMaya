@@ -29,7 +29,7 @@ export function affectedTools(before,after,changed,managed=[]){
       else if(!now.has(tool[1])) shared=true; // possible helper; don't silently ignore
     }else if(editor||spec){const s=(editor||spec)[1];if(live(now.get(s)))targets.add(s);}
     else if(blog&&managed.includes(blog[1])&&live(now.get(blog[1]))) targets.add(blog[1]);
-    else if(/^tools\/.+\.(?:js|mjs|wasm|css)$/.test(f)||/^(?:app\.js|styles\.css|sw\.js|ai-provider\.js|package(?:-lock)?\.json|firebase\.json)$/.test(f)||/^assets\/.+\.(?:js|mjs|wasm|css)$/.test(f)||/^scripts\/release-tests\/(?![^/]+\.mjs$).+/.test(f))shared=true;
+    else if(/^tools\/.+\.(?:js|mjs|wasm|css)$/.test(f)||/^(?:app\.js|styles\.css|sw\.js|ai-provider\.js|package(?:-lock)?\.json|firebase\.json)$/.test(f)||/^assets\/.+\.(?:js|mjs|wasm|css)$/.test(f)||(/^scripts\/release-tests\/(?![^/]+\.mjs$).+/.test(f)&&f!=='scripts/release-tests/README.md'))shared=true;
   }
   if(shared)for(const [s,t] of now)if(live(t))targets.add(s);
   return [...targets].sort();
