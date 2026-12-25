@@ -1,0 +1,90 @@
+name: Auto-merge verified Maya releases
+
+# This trusted workflow runs from master only. Never execute or check out PR code here.
+on:
+  workflow_run:
+    workflows: ["Deploy to Firebase Hosting"]
+    types: [completed]
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: maya-auto-release-master
+  cancel-in-progress: false
+
+jobs:
+  merge-and-deploy:
+    if: >-
+      ${{ github.event.workflow_run.event == 'pull_request' &&
+          github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Verify exact approved candidate, merge, and trigger master deployment
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const run = context.payload.workflow_run;
+            if (owner !== 'paresh101p-jpg' || repo !== 'ToolsMaya') {
+              core.setFailed('Unexpected repository');
+              return;
+            }
+            const sha = run.head_sha;
+            const branch = run.head_branch;
+            if (!branch || !branch.startsWith('maya/') || !/^[0-9a-f]{40}$/.test(sha)) {
+              core.info('Not a Maya release branch; no merge');
+              return;
+            }
+            // No forks, unrelated PRs, draft PRs, stale CI, or external authors.
+            const { data: prs } = await github.rest.pulls.list({
+              owner, repo, state: 'open', head: owner + ':' + branch, per_page: 30
+            });
+            const pr = prs.find(p =>
+              p.base.ref === 'master' &&
+              p.head.repo?.full_name === owner + '/' + repo &&
+              p.head.sha === sha &&
+              p.user?.login === owner &&
+              !p.draft
+            );
+            if (!pr) {
+              core.info('No eligible, non-draft, exact-SHA owner PR; no merge');
+              return;
+            }
+            // Confirm the named release-validation job really succeeded.
+            const { data: jobs } = await github.rest.actions.listJobsForWorkflowRun({
+              owner, repo, run_id: run.id, per_page: 100
+            });
+            const validation = jobs.jobs.find(j => j.name === 'ToolsMaya release validation');
+            if (!validation || validation.conclusion !== 'success') {
+              core.setFailed('Required release validation did not pass');
+              return;
+            }
+            const { data: fresh } = await github.rest.pulls.get({owner, repo, pull_number: pr.number});
+            if (fresh.head.sha !== sha || fresh.draft || fresh.mergeable !== true ||
+                fresh.mergeable_state !== 'clean') {
+              core.setFailed('PR is stale, draft, conflicted, or blocked');
+              return;
+            }
+            // Fail closed if a second merge happened while we checked.
+            const { data: merged } = await github.rest.pulls.merge({
+              owner, repo, pull_number: pr.number, sha,
+              merge_method: 'merge',
+              commit_title: 'Merge verified Maya release #' + pr.number
+            });
+            if (!merged.merged) {
+              core.setFailed('GitHub did not merge the verified PR');
+              return;
+            }
+            core.info('Merged PR #' + pr.number + ' at ' + merged.sha);
+            // A merge performed with GITHUB_TOKEN does not start push workflows.
+            // workflow_dispatch is explicitly allowed to start a new workflow.
+            await github.rest.actions.createWorkflowDispatch({
+              owner, repo, workflow_id: 'firebase-deploy.yml', ref: 'master'
+            });
+            core.info('Dispatched full master release validation and Firebase deployment');

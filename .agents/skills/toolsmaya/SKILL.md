@@ -27,6 +27,14 @@ Run from the ToolsMaya repository root. User conversation: Hinglish. Public cont
 - Once CI passes, refetch master, reconcile any upstream changes, rerun required checks on the final candidate, then merge/push through the approved protected release path. GitHub Actions Firebase deployment must be successful for the exact commit, followed by live route and functionality verification. Mobile limitations are not a reason to bypass QA.
 - Ask the user only for tool/change approval, paid/destructive/security-sensitive actions, or a genuinely blocked step requiring user intervention. Give concise status updates with feature branch, CI link, exact SHA, test counts, deployment link and verified live URLs.
 
+## Zero-manual PR release handoff (mandatory)
+
+- Once the user approves a tool/change, never ask them to open a PR, click Ready for review, merge, run Actions, or check deployment. Complete routine GitHub operations autonomously with authorized host credentials; if permissions are unavailable, report BLOCKED instead of pretending the release completed.
+- Push the verified candidate on a fresh `maya/<release-name>` branch in this same repository. Open a **non-draft** PR against `master` using the repository owner's authenticated GitHub identity. Include the approved scope, tested SHA, test results and intended routes. Do not create draft PRs or wait for manual review as a routine step. Never use a fork for automated release.
+- The trusted `.github/workflows/maya-auto-merge.yml` workflow, running from master, automatically checks the exact candidate SHA, owner identity, non-draft PR, clean merge state and successful `ToolsMaya release validation` job before merging. It then dispatches `firebase-deploy.yml` because a GITHUB_TOKEN merge does not trigger ordinary push workflows. Do not manually merge, weaken CI or claim auto-merge succeeded until its run confirms it.
+- Wait for auto-merge and the dispatched master Firebase deployment to complete, then verify the exact deployed commit and real live tool/blog/story routes. Report one final PASS or actionable BLOCKED status. The user must not be asked to type 'check karo' to finish the release. Respect host-level security authorization if genuinely required; no workflow can override it.
+- The automatic merge is intentionally restricted to owner-authored, same-repository `maya/` PRs with an exact successful release check. If another account/bot authored the PR, do not bypass this restriction; report BLOCKED and request a separately reviewed automation identity policy.
+
 ## 1. Sync and prepare
 
 - Verify origin is paresh101p-jpg/ToolsMaya and the deployment branch is master. Preserve local user edits; use a clean working tree or isolated branch/worktree. Fetch origin and fast-forward/rebase only safely; never reset hard or force-push.
