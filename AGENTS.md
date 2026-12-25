@@ -1,3 +1,16 @@
+# ToolsMaya — mandatory selection and execution rules
+
+## Mandatory interaction contract: one selection, zero repeated permission prompts
+
+- For autonomous NEW-tool discovery, research 2-5 viable candidates BEFORE implementation. Show a visible candidate-selection popup/UI with tool name, user problem, source URL, estimated US monthly traffic ONLY if verified (otherwise "unverified"), confidence, build complexity and test plan. WAIT for exactly one choice/approval. Never silently pick a candidate and later ask "shall I start?".
+- If the host has no popup/dialog API, render a clearly marked numbered selection card/list in the chat and wait for the user's one selection. Do NOT claim a popup appeared when it did not. Do not implement a fake popup in unrelated website code.
+- For a user-specified tool, existing approved candidate, or explicit "continue/start/fix" instruction, approval is ALREADY GIVEN. Skip candidate selection and proceed autonomously through code, browser tests, editorial, SEO, PR, CI, merge and deployment where configured and authorized.
+- After the single approval, NEVER ask "Should I start tests?", "May I create a PR?", "Shall I deploy?" or similar redundant permission questions. Continue through the whole approved release automatically. Only ask again for a materially new scope, credentials, spending, destructive action, or an external authorization the system cannot safely infer.
+- If CI/browser tooling is unavailable locally (e.g. Termux without Chromium), immediately hand off to the existing GitHub Ubuntu runner workflow. Do not stop at a "next steps" message or ask the user to initiate the next stage. Verify actual workflow execution and report evidence. If automation cannot be triggered, report BLOCKED with the exact missing permission/configuration and one actionable request.
+- Keep status concise: chosen candidate, current step, evidence, blockers, final release outcome. No fictional search-volume numbers, test passes, popup displays, auto-merges or deployments.
+- Maintain state across context compaction and retries using a tracked release manifest: candidate, approval status, branch, step, test evidence and remaining work. Do not re-request a previously recorded approval.
+- For GitHub CI, do not assume a passing check enforces branch protection; required status checks and deployment dependencies must be configured separately.
+
 # Tools Maya — New Tool Addition Workflow (SEO + Blog + Sitemap Auto)
 
 जब भी Tools Maya में कोई **नया tool add** किया जाए, या कोई **पुराना tool update** किया जाए, तो ये workflow follow करना ज़रूरी है। हर नए tool को automatic rich SEO content, case study, blog, sitemap entry मिलेगा।
