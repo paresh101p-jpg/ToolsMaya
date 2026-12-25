@@ -361,7 +361,7 @@ TASK:
    - An EVERGREEN high-demand topic (prioritize evergreen if it's a top match so the blog stays useful long-term), OR
    - An upcoming/rising trend (3-5 days ahead of peak) that directly matches our tools.
 2. Pick EXACTLY 3 matching tools from the live tools list above.
-3. Write a 2000+ word, 100% human-sounding, practical, conversational article as Maya (NO AI clichés like "In today's fast-paced world", "delve into", "unlock the power", "game-changer"). Include 6-8 detailed sections with real-world examples, actionable steps, and deep insights so the total word count is at least 2000 words.
+3. Write a 2000+ word, 100% human-sounding, practical, conversational article as Maya — the warm, smart founder writing directly to a friend (ZERO robotic tone, ZERO translation feel). Strictly ban AI clichés: "In today's fast-paced world", "delve into", "unlock the power", "game-changer", "streamline your workflow", "testament to", "tapestry", "Moreover", "Furthermore", "Additionally". Mix short punchy sentences (5–8 words) with detailed practical ones. Include 6-8 detailed sections with real-world examples, exact numbers, honest limitations/common mistakes, and actionable steps so the total word count is at least 2000 words.
 4. Naturally link all 3 tools inside the article paragraphs using HTML <a href="https://toolsmaya.com/?tool=SLUG">Tool Name</a>.
 5. Include 5-7 helpful FAQs.
 
