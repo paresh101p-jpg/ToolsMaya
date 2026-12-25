@@ -54,19 +54,6 @@ for(const [file,item] of Object.entries(manifest))if(file.startsWith('assets/og/
 }
 fs.writeFileSync(ogMapFile,JSON.stringify(og,null,2)+'\n');
 
- // Exclude only verified Catbox-hosted images from Firebase Hosting deploy.
- // Keep failed uploads included as local fallback. This is a generated deploy manifest.
-const firebasePath='firebase.json';
-const firebase=JSON.parse(fs.readFileSync(firebasePath,'utf8'));
-const previous=firebase.hosting.ignore||[];
-firebase.hosting.ignore=previous.filter(p=>!p.startsWith('/assets/')&&!p.startsWith('/Logo/'));
-for(const [file,item] of Object.entries(manifest)){
- if(item.status==='catbox' && fs.existsSync(file) && item.sha256===sha(file))firebase.hosting.ignore.push('/'+file);
-}
-firebase.hosting.ignore=[...new Set(firebase.hosting.ignore)];
-fs.writeFileSync(firebasePath,JSON.stringify(firebase,null,2)+'\n');
-console.log('Firebase Hosting image exclusions: '+firebase.hosting.ignore.filter(p=>p.startsWith('/assets/')||p.startsWith('/Logo/')).length);
-
 // Update image URLs in generated HTML, but never rewrite script or code assets.
 for(const dir of ['blog','stories','tools']){
  if(!fs.existsSync(dir))continue;
@@ -80,4 +67,32 @@ for(const dir of ['blog','stories','tools']){
   if(html!==before)fs.writeFileSync(p,html);
  }
 }
+// Never exclude an image that is still referenced by local path in public files.
+// This protects legacy pages, CSS, JS, JSON and generated metadata.
+const publicRefs=[];
+function scan(dir){
+ if(!fs.existsSync(dir))return;
+ for(const e of fs.readdirSync(dir,{withFileTypes:true})){
+  const p=path.join(dir,e.name);
+  if(e.isDirectory())scan(p);
+  else if(e.isFile()&&/\.(html|css|js|json|xml)$/i.test(p)&&p!=='assets/image-cdn-manifest.json'&&p!=='assets/og_cdn_map.json'){
+   try{publicRefs.push(fs.readFileSync(p,'utf8'));}catch{}
+  }
+ }
+}
+for(const dir of ['blog','stories','tools','assets'])scan(dir);
+for(const file of ['index.html','tools_catalog.json','sitemap.xml','feed.xml','feed.json'])if(fs.existsSync(file))publicRefs.push(fs.readFileSync(file,'utf8'));
+const firebasePath='firebase.json',firebase=JSON.parse(fs.readFileSync(firebasePath,'utf8'));
+const previous=firebase.hosting.ignore||[];
+firebase.hosting.ignore=previous.filter(p=>!p.startsWith('/assets/')&&!p.startsWith('/Logo/'));
+let excluded=0,referenced=0;
+for(const [file,item] of Object.entries(manifest)){
+ if(item.status!=='catbox'||!fs.existsSync(file)||item.sha256!==sha(file))continue;
+ const local='/'+file;
+ if(publicRefs.some(t=>t.includes(local)||t.includes(file))){referenced++;continue;}
+ firebase.hosting.ignore.push(local);excluded++;
+}
+firebase.hosting.ignore=[...new Set(firebase.hosting.ignore)];
+fs.writeFileSync(firebasePath,JSON.stringify(firebase,null,2)+'\n');
+console.log('Firebase excluded '+excluded+' verified Catbox images; retained '+referenced+' images with local references');
 console.log(JSON.stringify({total:files.length,catbox,fallback,manifest:mapFile}));
