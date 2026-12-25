@@ -68,6 +68,8 @@ jobs:
               const data=await response.json();
               if (response.ok) {
                 console.log('CrUX real API request=PASS; record available=true');
+              } else if (response.status===404 && data?.error?.status==='NOT_FOUND') {
+                console.log('CrUX real API request=PASS; HTTP 404 NO_DATA for PHONE origin (API accessible, field data unavailable)');
               } else {
                 const reason=String(data?.error?.status||'UNKNOWN').replace(/[^A-Z_]/g,'').slice(0,60);
                 console.log('CrUX real API request=FAIL; HTTP '+response.status+'; status '+reason);
