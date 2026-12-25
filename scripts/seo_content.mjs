@@ -7,6 +7,35 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "invoice-payment-reminder-planner": {
+    tagline: "Plan polite invoice reminders and follow-ups before and after the due date.",
+    intro: "Most late payments don't need a fight — they need a clear, timely reminder. I built this Invoice Payment Reminder Schedule Planner for freelancers and small businesses who want a simple follow-up plan without using paid invoicing software.\n\nEnter your invoice details, choose when to remind before and after the due date, and pick a tone. You’ll get a ready-to-use reminder schedule with dates and copy-paste messages. Everything runs in your browser, so your client details stay private.",
+    features: [
+      "Generate a reminder schedule before due date, on due date, and after due date.",
+      "Set custom after-due reminder days (for example 1, 3, 7, 14).",
+      "Get copy-ready messages in friendly, professional, or firm tone.",
+      "Supports global currencies and your invoice details.",
+      "Copy the full schedule or download it as CSV.",
+      "Live 0–100% progress, 100% client-side, no sign-up, no uploads, no ads."
+    ],
+    steps: [
+      "Enter client name, invoice number, amount, currency, and due date.",
+      "Set how many days before due date to remind and list after-due follow-up days.",
+      "Choose a tone: friendly, professional, or firm.",
+      "Click “Generate Schedule” to create dates and messages.",
+      "Copy the schedule or download the CSV and send reminders on time."
+    ],
+    faqs: [
+      {q:"Is this invoice reminder planner free?",a:"Yes. It is free to use with no sign-up, no limits, and no ads."},
+      {q:"Can I customize the reminder days?",a:"Yes. You can set a before-due reminder and a custom comma-separated list of after-due follow-up days."},
+      {q:"Can I change the message tone?",a:"Yes. You can generate messages in friendly, professional, or firm tone."},
+      {q:"Is my client or invoice data uploaded?",a:"No. Everything runs in your browser. Your details stay on your device."},
+      {q:"Can I copy or export the schedule?",a:"Yes. You can copy the full schedule or download it as a CSV file."},
+      {q:"Does it work for any currency or country?",a:"Yes. You can choose from common global currencies and use it for clients anywhere."},
+      {q:"Will this send reminders automatically?",a:"No. It creates the schedule and messages for you. You send them yourself by email, WhatsApp, or your invoicing tool."}
+    ]
+  },
+
   "accounts-receivable-aging-calculator": {
     tagline: "See which invoices are current, late, and how late — in one clear AR aging report.",
     intro: "When unpaid invoices pile up, cash flow gets tight fast. I built this Accounts Receivable Aging Calculator for small business owners, freelancers, and bookkeepers who need a quick aging report without opening heavy accounting software.\n\nAdd your invoices with customer name, amount, and due date, then pick an “as of” date. The tool sorts everything into Current, 1–30, 31–60, 61–90, and 90+ day buckets and shows totals and percentages. It runs in your browser and supports global currencies, so your customer data stays private.",
