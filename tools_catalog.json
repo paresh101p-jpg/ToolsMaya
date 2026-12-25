@@ -1452,7 +1452,7 @@
       "category": "General Utilities",
       "description": "Calculate weighted GPA on the US 4.0, 10-point or percentage scale, find the final-exam score you need, and plan the GPA required to reach a cumulative target — 100% in your browser.",
       "status": "live",
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-25",
       "features": [
         "Weighted GPA with per-course credits on the US 4.0, 10-point and percentage scales.",
         "US 4.0 equivalent shown for every scale plus a colour-coded performance bar.",
