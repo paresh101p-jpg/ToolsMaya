@@ -1,65 +1,95 @@
 {
-  "title": "GPA & Final Grade Calculator — 4.0 & Target Planner | Tools Maya",
-  "description": "Calculate weighted GPA on US 4.0, 10-point, or percentage scales, find needed final-exam scores, and plan cumulative targets.",
-  "headline": "How to Calculate Weighted GPA, Final Exam Targets, and Cumulative Recovery",
+  "title": "GPA Calculator Guide: Credit Hours, Finals & Target GPA | Tools Maya",
+  "description": "Work out your semester GPA, the final exam score you need, and whether your cumulative GPA goal is realistic. Includes formulas and tested examples.",
+  "headline": "What GPA Will You Finish With? Calculate Grades, Finals, and Targets",
   "published": "2026-12-05",
   "updated": "2026-12-25",
-  "sourceSha256": "db43224f119da4abac71ff5670c3b1ccc0336baef0e84df899f378b504b17c3b",
+  "sourceSha256": "500ccb6da710e14d81f6ffb7257a5fc11007b1df6a203bb6a8b913fa8d047f6d",
   "sections": [
     {
-      "heading": "Why weighted credit hours change your GPA more than you expect",
+      "heading": "Start with the question you need to answer",
       "paragraphs": [
-        "Most students look at their letter grades first and forget that a 4-credit lab course carries more weight than a 2-credit seminar. An A in a 4-credit class contributes 16.0 quality points on a US 4.0 scale, while the same A in a 2-credit class contributes 8.0.",
-        "This calculator multiplies each course's grade points by its credits, adds the results together, and divides by total credits. It also shows the US 4.0 equivalent when you switch between the US 4.0, 10-point, and percentage grading scales."
+        "You have a B in chemistry, an A in history, and a final coming up next week. Is a 3.5 semester GPA still within reach? The answer depends on course credits and exam weights, not just how many A's you have.",
+        "Open the calculator and choose GPA Calculator for a semester, Final Grade for one course, or Target GPA to plan your cumulative record. Course names are optional. Keep your syllabus and unofficial transcript handy so you can enter the weights and credit hours your school actually uses."
       ]
     },
     {
-      "heading": "Worked example: four courses totaling 12 credits",
+      "heading": "Give every course the right weight",
       "paragraphs": [
-        "Suppose you take Calculus I (4 credits, A at 4.0), Biology (3 credits, B+ at 3.3), World History (3 credits, B at 3.0), and English Comp (2 credits, A- at 3.7). Together those courses represent 12 credits.",
-        "The weighted points total 16.0 + 9.9 + 9.0 + 7.4 = 42.30. Dividing 42.30 by 12 gives a semester GPA of 3.525, which rounds to 3.53 on the display."
+        "Semester GPA is total quality points divided by total GPA credits. To get quality points, multiply each grade's point value by the course credits. A four-credit A contributes 16 points; a two-credit A contributes 8. They are not equal contributions even though both are A's.",
+        "In GPA Calculator, choose the grading scale, enter the credit hours and choose the grade for each course. Use + Add course for a longer schedule. The result stays blank until you have a valid graded course. A blank grade is not an F: it is omitted from the calculation. An F on a credit-bearing course contributes zero points while retaining those GPA credits."
       ]
     },
     {
-      "heading": "Finding the final-exam score you actually need",
+      "heading": "A failed or fractional-credit course can change the result",
       "paragraphs": [
-        "Switch to the Final Grade tab before finals week. Enter your current class percentage, your desired course grade, and the percentage weight of the final exam. For example, if you have a 95% going into a final worth 20% and want to keep a 90% overall, you only need a 70.0% on the final.",
-        "If the required score exceeds 100%, the calculator flags that directly so you know extra credit or a lower target is needed. If it drops to 0% or below, your target is already secured."
+        "Try three courses: Math (3 credits, A), Physics (4 credits, C), and History (1.5 credits, F). The quality points are 12 + 8 + 0 = 20; the denominator is 8.5, so the tool shows 2.35. A zero-credit lab is excluded. Removing the F instead would give 20 ÷ 7 = 2.86, but leaving a real failing grade out would misrepresent the record.",
+        "Check whether your school includes pass/fail, withdrawals, transfer courses, repeated classes or grade replacement in its GPA hours. Enter only the classes that belong in the GPA you are estimating. The Office of the Registrar at Illinois, for instance, uses its own plus/minus values and truncates GPA on official transcripts; this calculator uses its displayed grade bands and rounds its result."
       ]
     },
     {
-      "heading": "Checking whether a cumulative target GPA is reachable",
+      "heading": "Find the score you need before finals week",
       "paragraphs": [
-        "In the Target GPA tab, enter your current cumulative GPA, credits already earned, your target GPA, and upcoming credits. With a 3.00 across 60 earned credits, reaching a 3.50 in 30 upcoming credits would require a 4.50 GPA — above the 4.0 maximum. The tool flags it as unreachable and tells you how many additional credits of straight A work would be required."
+        "You are earning 82% in a course and want an 85%. If the final is worth 40%, your earlier work counts for 60% of the course. In Final Grade, enter 82, 85 and 40. The calculation is (85 − 82 × 0.60) ÷ 0.40 = 89.5%. That's the minimum final score needed under those assumptions.",
+        "Use the weight in the syllabus, not how many questions are on the exam. Your current grade should represent the work that makes up the remaining course percentage; if your learning platform already counts the final as a zero or drops assignments, reconcile that first. A score above 100% means the target is not attainable under the entered weights without a policy exception or additional credit. A result of zero means the entered target is already secured even with a zero on the final."
+      ]
+    },
+    {
+      "heading": "Can your cumulative GPA reach the next milestone?",
+      "paragraphs": [
+        "Imagine a 3.20 cumulative GPA over 45 GPA credits. You want to reach 3.40 after another 30 credits. In Target GPA, enter those four values on the US 4.0 scale. The required average is (3.40 × 75 − 3.20 × 45) ÷ 30 = 3.70.",
+        "Another scenario exposes the limit: 3.00 over 60 credits, target 3.50 with 30 credits remaining. The required average is 4.50, impossible on a 4.0 scale. The calculator shows that limit rather than promising the goal. When perfect grades alone can reach the target over more credits, the estimate helps you compare realistic timelines. This plan assumes earlier grades remain in the GPA; a school's repeat or forgiveness policy can change the calculation."
+      ]
+    },
+    {
+      "heading": "Switching between percentage, 10-point and 4.0 scales",
+      "paragraphs": [
+        "Changing the scale keeps course names and credits but clears the chosen grades. Pick the new grades intentionally: the same number can mean something different in another grading system.",
+        "The percentage mode uses the letter-to-percentage values in its reference table, not arbitrary transcript percentages. For example, a 93% proxy for 3 credits, 73% for 4 credits and an F proxy for 1.5 credits produces 67.2% with an estimated 2.35 US GPA. The conversion is based on each class before averaging; mapping the overall percentage to one letter band can give a misleading result. The 10-point conversion uses a simple proportional estimate. Neither is an official credential evaluation; confirm the mapping with your registrar."
+      ]
+    },
+    {
+      "heading": "Before you save your result",
+      "paragraphs": [
+        "If the result is blank, select a grade and check credits; if the final or target planner rejects an input, check that the values are filled in and within the selected scale. In Final Grade, current and desired course percentages must be from 0–100%, with exam weight greater than zero and no more than 100%. A fractional weight such as 0.5% is valid.",
+        "Copy result or Print only after the calculation appears. The tool does the grade arithmetic in your browser and requires no account for the calculator itself. Use the worked example below to practice, then enter your own numbers. For scholarship, transfer, graduation or academic-standing decisions, rely on your school's official transcript and grading rules."
       ]
     }
   ],
   "faqs": [
     [
-      "How is weighted GPA calculated on the US 4.0 scale?",
-      "Each course's grade points are multiplied by its credit hours. The sum of those weighted points is divided by the total credit hours."
+      "Does an F count toward GPA credits?",
+      "A credit-bearing F normally contributes zero quality points while retaining its GPA hours. Check your institution's grade replacement and academic forgiveness rules before omitting a repeated or failed course."
     ],
     [
-      "Does an F grade still count in total credits?",
-      "Yes. An F contributes 0 grade points while still adding the course's credit hours to the denominator."
+      "Why does my GPA differ from the student portal?",
+      "Schools can use different plus/minus values, inclusion rules, and rounding or truncation. Compare the grade scale and GPA hours in your transcript with the ones you entered."
     ],
     [
-      "What happens if the final exam weight is 0%?",
-      "The calculator displays a placeholder and asks for a final weight between 1 and 100% because dividing by zero is invalid."
+      "Why is a zero-credit class missing?",
+      "The calculator excludes zero-credit classes and rows without a selected grade. This avoids treating an empty row as an earned A or F."
     ],
     [
-      "Are my course names and grades sent to a server?",
-      "No. All GPA, final-grade, and target-GPA calculations run locally in your browser."
+      "Can I enter exact percentages such as 92.4% in semester GPA?",
+      "The percentage GPA mode uses fixed letter-grade proxies. For a course's custom percentage and final exam weighting, use Final Grade mode. Check the school conversion policy for an official GPA."
+    ],
+    [
+      "What happens if the final exam is worth 0%?",
+      "A zero exam weight cannot be used in the required-score formula. The tool asks for a weight greater than 0% and at most 100%."
     ]
   ],
   "sources": [
     {
-      "label": "College Board — How to convert GPA to a 4.0 scale",
-      "url": "https://pages.collegeboard.org/how-to-convert-gpa-4.0-scale"
+      "label": "University of Illinois Registrar — GPA calculation and transcript rounding rules",
+      "url": "https://www.registrar.illinois.edu/courses-grades/calculate-your-gpa/"
     },
     {
-      "label": "MDN Web Docs — Element.replaceChildren()",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceChildren"
+      "label": "University of Illinois Registrar — grade point scale and non-GPA grades",
+      "url": "https://www.registrar.illinois.edu/courses-grades/explanation-of-grades/"
+    },
+    {
+      "label": "University of Texas at Austin Registrar — institution-specific GPA calculator and limitations",
+      "url": "https://registrar.utexas.edu/tools/gpa-calculator"
     }
   ],
   "example": {
@@ -87,15 +117,58 @@
           "acceptance": "4-course US 4.0 schedule totals 12 credits, 42.30 points, and 3.53 GPA; weight 0 shows validation; final grade (95/90/20) yields 70.0%; unreachable target GPA (3.0/60 -> 3.5 in 30) flags 4.50 above 4.0 max; clear resets to 4 blank 3-credit rows.",
           "keyword": "weighted gpa calculator final grade",
           "evidence": [
-            { "kind": "demand", "url": "https://toolsmaya.com/?tool=gpa-grade-calculator", "checkedAt": "2026-12-25", "observed": "Top unmigrated legacy tool listed by legacy-migration.mjs with broad student use across US 4.0, 10-point, and percentage scales." },
-            { "kind": "gap", "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/gpa-grade-calculator.js", "checkedAt": "2026-12-25", "observed": "Missing browser release tests, current editorial JSON, verified story assets; uses innerHTML for dynamic grade options and unescaped print HTML." },
-            { "kind": "search", "url": "https://pages.collegeboard.org/how-to-convert-gpa-4.0-scale", "checkedAt": "2026-12-25", "observed": "Evergreen US student search topic for converting grades and computing weighted 4.0 GPA." },
-            { "kind": "distinct", "url": "https://toolsmaya.com/?tool=gpa-grade-calculator", "checkedAt": "2026-12-25", "observed": "Combines weighted GPA, final-exam target, and cumulative target planner in one client-side screen." },
-            { "kind": "feasibility", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceChildren", "checkedAt": "2026-12-25", "observed": "Standard DOM API replaces innerHTML cleanly with zero extra dependencies." },
-            { "kind": "privacy", "url": "https://toolsmaya.com/?tool=gpa-grade-calculator", "checkedAt": "2026-12-25", "observed": "All course names, credits, and grades remain local in the browser." },
-            { "kind": "maintenance", "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/gpa-grade-calculator.js", "checkedAt": "2026-12-25", "observed": "Single self-contained ES module with four Playwright release test cases." }
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=gpa-grade-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Top unmigrated legacy tool listed by legacy-migration.mjs with broad student use across US 4.0, 10-point, and percentage scales."
+            },
+            {
+              "kind": "gap",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/gpa-grade-calculator.js",
+              "checkedAt": "2026-12-25",
+              "observed": "Missing browser release tests, current editorial JSON, verified story assets; uses innerHTML for dynamic grade options and unescaped print HTML."
+            },
+            {
+              "kind": "search",
+              "url": "https://pages.collegeboard.org/how-to-convert-gpa-4.0-scale",
+              "checkedAt": "2026-12-25",
+              "observed": "Evergreen US student search topic for converting grades and computing weighted 4.0 GPA."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/?tool=gpa-grade-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Combines weighted GPA, final-exam target, and cumulative target planner in one client-side screen."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceChildren",
+              "checkedAt": "2026-12-25",
+              "observed": "Standard DOM API replaces innerHTML cleanly with zero extra dependencies."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=gpa-grade-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "All course names, credits, and grades remain local in the browser."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/gpa-grade-calculator.js",
+              "checkedAt": "2026-12-25",
+              "observed": "Single self-contained ES module with four Playwright release test cases."
+            }
           ],
-          "scores": { "demand": 17, "gap": 16, "search": 11, "distinct": 12, "feasibility": 14, "privacy": 10, "maintenance": 5 }
+          "scores": {
+            "demand": 17,
+            "gap": 16,
+            "search": 11,
+            "distinct": 12,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 5
+          }
         },
         {
           "mode": "upgrade",
@@ -106,11 +179,34 @@
           "acceptance": "Exact year/month/day difference verified across leap years.",
           "keyword": "age calculator date difference",
           "evidence": [
-            { "kind": "demand", "url": "https://toolsmaya.com/?tool=age-calculator", "checkedAt": "2026-12-25", "observed": "Unmigrated legacy tool in General Utilities." },
-            { "kind": "gap", "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/age-calculator.js", "checkedAt": "2026-12-25", "observed": "Missing browser release tests and verified story assets." },
-            { "kind": "feasibility", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date", "checkedAt": "2026-12-25", "observed": "Pure client-side date math." }
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=age-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Unmigrated legacy tool in General Utilities."
+            },
+            {
+              "kind": "gap",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/age-calculator.js",
+              "checkedAt": "2026-12-25",
+              "observed": "Missing browser release tests and verified story assets."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date",
+              "checkedAt": "2026-12-25",
+              "observed": "Pure client-side date math."
+            }
           ],
-          "scores": { "demand": 12, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 12,
+            "gap": 10,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 0,
+            "maintenance": 0
+          }
         },
         {
           "mode": "upgrade",
@@ -121,11 +217,34 @@
           "acceptance": "Round totals and average per arrow verified in browser.",
           "keyword": "archery score calculator",
           "evidence": [
-            { "kind": "demand", "url": "https://toolsmaya.com/?tool=archery-calculator", "checkedAt": "2026-12-25", "observed": "Niche unmigrated legacy tool in General Utilities." },
-            { "kind": "gap", "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/archery-calculator.js", "checkedAt": "2026-12-25", "observed": "Missing browser release tests and verified story assets." },
-            { "kind": "feasibility", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript", "checkedAt": "2026-12-25", "observed": "Simple client-side scoring arithmetic." }
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=archery-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Niche unmigrated legacy tool in General Utilities."
+            },
+            {
+              "kind": "gap",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/archery-calculator.js",
+              "checkedAt": "2026-12-25",
+              "observed": "Missing browser release tests and verified story assets."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+              "checkedAt": "2026-12-25",
+              "observed": "Simple client-side scoring arithmetic."
+            }
           ],
-          "scores": { "demand": 8, "gap": 9, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 8,
+            "gap": 9,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 0,
+            "maintenance": 0
+          }
         },
         {
           "mode": "new",
@@ -136,11 +255,34 @@
           "acceptance": "Changing blur, spread, or color updates preview and CSS string verbatim.",
           "keyword": "css box shadow generator",
           "evidence": [
-            { "kind": "demand", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow", "checkedAt": "2026-12-25", "observed": "Widely used CSS layout property for cards and elevated UI." },
-            { "kind": "gap", "url": "https://toolsmaya.com", "checkedAt": "2026-12-25", "observed": "Not currently present in ToolsMaya catalog." },
-            { "kind": "feasibility", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow", "checkedAt": "2026-12-25", "observed": "Pure HTML/CSS/JS live preview." }
+            {
+              "kind": "demand",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow",
+              "checkedAt": "2026-12-25",
+              "observed": "Widely used CSS layout property for cards and elevated UI."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com",
+              "checkedAt": "2026-12-25",
+              "observed": "Not currently present in ToolsMaya catalog."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow",
+              "checkedAt": "2026-12-25",
+              "observed": "Pure HTML/CSS/JS live preview."
+            }
           ],
-          "scores": { "demand": 11, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 11,
+            "gap": 10,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 0,
+            "maintenance": 0
+          }
         },
         {
           "mode": "new",
@@ -151,11 +293,34 @@
           "acceptance": "200 words at 200 WPM returns 1 minute exact.",
           "keyword": "reading time calculator",
           "evidence": [
-            { "kind": "demand", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split", "checkedAt": "2026-12-25", "observed": "Common editorial utility need for blog and speech prep." },
-            { "kind": "gap", "url": "https://toolsmaya.com", "checkedAt": "2026-12-25", "observed": "No dedicated reading/speaking rate estimator in catalog." },
-            { "kind": "feasibility", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript", "checkedAt": "2026-12-25", "observed": "Lightweight client-side text calculation." }
+            {
+              "kind": "demand",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split",
+              "checkedAt": "2026-12-25",
+              "observed": "Common editorial utility need for blog and speech prep."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com",
+              "checkedAt": "2026-12-25",
+              "observed": "No dedicated reading/speaking rate estimator in catalog."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+              "checkedAt": "2026-12-25",
+              "observed": "Lightweight client-side text calculation."
+            }
           ],
-          "scores": { "demand": 9, "gap": 8, "search": 0, "distinct": 0, "feasibility": 13, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 9,
+            "gap": 8,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 13,
+            "privacy": 0,
+            "maintenance": 0
+          }
         },
         {
           "mode": "new",
@@ -166,11 +331,34 @@
           "acceptance": "1920x1080 reduces to 16:9 and scales width/height accurately.",
           "keyword": "aspect ratio calculator",
           "evidence": [
-            { "kind": "demand", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio", "checkedAt": "2026-12-25", "observed": "Standard web and media layout ratio reference." },
-            { "kind": "gap", "url": "https://toolsmaya.com", "checkedAt": "2026-12-25", "observed": "Not currently present in ToolsMaya catalog." },
-            { "kind": "feasibility", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript", "checkedAt": "2026-12-25", "observed": "Pure GCD and scaling math." }
+            {
+              "kind": "demand",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio",
+              "checkedAt": "2026-12-25",
+              "observed": "Standard web and media layout ratio reference."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com",
+              "checkedAt": "2026-12-25",
+              "observed": "Not currently present in ToolsMaya catalog."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+              "checkedAt": "2026-12-25",
+              "observed": "Pure GCD and scaling math."
+            }
           ],
-          "scores": { "demand": 10, "gap": 8, "search": 0, "distinct": 0, "feasibility": 13, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 10,
+            "gap": 8,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 13,
+            "privacy": 0,
+            "maintenance": 0
+          }
         }
       ]
     }
@@ -180,41 +368,102 @@
     "description": "Compute weighted GPA on US 4.0, 10-point, or percentage scales, calculate the final-exam score you need, and check cumulative target GPA locally in your browser.",
     "tagline": "Weighted GPA, final-exam target, and cumulative planner in one browser tool.",
     "intro": [
-      "Enter your courses, credit hours, and grades to see weighted GPA, total credits, and US 4.0 equivalent instantly. Switch between US 4.0, 10-point, and percentage scales without losing your place.",
-      "Use Final Grade mode to find the exact exam score needed for a target course grade, or Target GPA mode to check whether a cumulative goal fits within your upcoming credits."
+      "Select grade values and credit hours to calculate your semester GPA, quality points and an estimated US 4.0 equivalent for other scales. Empty grades and zero-credit courses do not count.",
+      "Use Final Grade to calculate an exam score required for a class target, or Target GPA to plan upcoming credits. Invalid entries show a clear message instead of a misleading number."
     ],
     "features": [
-      ["Three linked modes", "Switch between GPA Calculator, Final Grade, and Target GPA in one screen."],
-      ["Multiple grading scales", "US 4.0, 10-point, and percentage scales with live US 4.0 equivalent."],
-      ["Exact credit weighting", "Handles fractional credits and counts F grades as 0 points over full credit hours."],
-      ["Safe local printing", "Escaped HTML print summary and one-click clipboard copy with no server upload."],
-      ["Validation feedback", "Clear messages for invalid exam weights and unreachable target GPAs."]
+      [
+        "Three calculation modes",
+        "Credit-weighted semester GPA, final-exam score and cumulative GPA planning."
+      ],
+      [
+        "Three grading scales",
+        "US 4.0, 10-point and fixed letter-percentage values, with estimated conversions for the non-US scales."
+      ],
+      [
+        "Incomplete input handling",
+        "Blank grades are excluded; invalid grade or credit inputs block an incorrect result."
+      ],
+      [
+        "Copy or print current result",
+        "Output is available for a valid calculation and is cleared when inputs are invalid."
+      ],
+      [
+        "Clear feedback",
+        "Flags unreachable targets and explains input ranges."
+      ]
     ],
     "steps": [
-      ["Choose a grading scale", "Select US 4.0, 10-point, or percentage from the dropdown."],
-      ["Enter courses and credits", "Type optional course names, set credit hours, and pick each grade."],
-      ["Read your weighted GPA", "Check GPA, total credits, weighted points, and US 4.0 equivalent immediately."],
-      ["Switch to Final Grade", "Enter current grade, desired grade, and final exam weight (1–100%)."],
-      ["Plan a target GPA", "Enter current GPA, earned credits, target GPA, and upcoming credits."]
+      [
+        "Choose your scale",
+        "Select US 4.0, 10-point or percentage; changing scale clears grades to prevent accidental reinterpretation."
+      ],
+      [
+        "Enter courses",
+        "Set credits and pick grades. Course names are optional."
+      ],
+      [
+        "Check the result",
+        "Read GPA, GPA credits and weighted points."
+      ],
+      [
+        "Plan finals or cumulative GPA",
+        "Switch modes and enter valid grades, exam weights or GPA credits."
+      ]
     ],
-    "limitations": "Different schools map plus/minus letter grades and percentage bands slightly differently. Always confirm official GPA policy with your registrar."
+    "limitations": "Grade scales and transcript rules are institution-specific. Non-US conversions are estimates; percentage mode uses fixed letter-grade proxies. Check your registrar for repeats, transfer or pass/fail credits and official results."
   },
   "qualityReview": {
-    "userProblem": "Students need to combine credit-weighted GPA math, final-exam score planning, and cumulative target checks without risking data uploads or relying on unverified spreadsheets.",
-    "originalValue": "Replaces dynamic innerHTML calls with safe DOM APIs, escapes print-summary HTML, and adds exact independent browser test contracts for all three modes.",
-    "limitations": "Does not import transcripts automatically and uses standard US 4.0 letter-band equivalents rather than school-specific weighting for AP/IB courses.",
-    "intentDifference": "Landing copy summarizes tool controls and quick steps; the editorial guide walks through a concrete 12-credit worked example, final-exam math, and unreachable cumulative targets.",
-    "testEvidence": "Verified via capture-tool-media.yml run 51815509722 and scripts/release-tests/gpa-grade-calculator.mjs.",
+    "userProblem": "Students need to know their credit-weighted semester GPA, exam target and cumulative recovery plan without mistaking missing inputs or grade conversions for official results.",
+    "originalValue": "Distinct course-level conversions, realistic fractional and failed-course examples, strict input validation, no stale copy, and independent tests in every mode.",
+    "limitations": "Non-US estimates use the displayed grade table; the percentage scale uses letter-grade proxies. No transcript import, AP/IB special weighting, or school-specific grade replacement.",
+    "intentDifference": "The landing is a quick operational guide. The article shows new scenarios, formulas, student decision points, school policy differences, and troubleshooting.",
+    "testEvidence": "Existing real screenshots for the unchanged US 4.0 12-credit worked result: capture run 51815509722. New exact release tests cover fractional credits, conversions, invalid inputs, reset and active-mode clipboard; final evidence is produced by the exact candidate CI.",
     "verifiedClaims": [
       {
-        "claim": "Dynamic grade option selects and scale table use DOM methods instead of innerHTML.",
-        "evidence": "tools/gpa-grade-calculator.js fillGradeOptions() and replaceChildren()"
+        "claim": "The weighted calculation includes credit-bearing F grades and excludes blank grades and zero-credit classes.",
+        "evidence": "Fractional credits, F, zero credits and blank grade are weighted correctly; scripts/release-tests/gpa-grade-calculator.mjs"
       },
       {
-        "claim": "Print summary escapes HTML special characters before writing to the popup document.",
-        "evidence": "tools/gpa-grade-calculator.js escapeHtml() in printSummary()"
+        "claim": "Percentage conversion is course-by-course and labeled as an estimate.",
+        "evidence": "Ten-point and percentage scales convert each course before credit weighting; scripts/release-tests/gpa-grade-calculator.mjs"
+      },
+      {
+        "claim": "The final planner rejects missing or out-of-range values rather than allowing stale output.",
+        "evidence": "Final grade rejects empty and out-of-range values and recovers without stale copy; scripts/release-tests/gpa-grade-calculator.mjs"
       }
-    ]
+    ],
+    "readerReview": {
+      "problem": "A student choosing between semester GPA, exam requirements and cumulative goals needs a precise estimate rather than a generic grade article.",
+      "practicalAction": "Enter actual GPA hours or syllabus weights, use the appropriate mode, and verify institution policy.",
+      "limitations": "Grading scales vary, no actual numeric transcript percentages in semester mode, no grade replacement calculation.",
+      "troubleshooting": "Blank result or out-of-range warning: choose grades, enter valid credits/weight, and correct inputs before copying.",
+      "sources": [
+        {
+          "url": "https://www.registrar.illinois.edu/courses-grades/calculate-your-gpa/",
+          "claim": "University of Illinois Registrar — GPA calculation and transcript rounding rules"
+        },
+        {
+          "url": "https://www.registrar.illinois.edu/courses-grades/explanation-of-grades/",
+          "claim": "University of Illinois Registrar — grade point scale and non-GPA grades"
+        },
+        {
+          "url": "https://registrar.utexas.edu/tools/gpa-calculator",
+          "claim": "University of Texas at Austin Registrar — institution-specific GPA calculator and limitations"
+        }
+      ],
+      "testCases": [
+        "US 4.0 weighted GPA calculates exact credits, points and GPA",
+        "Final grade weight of 0 shows validation error and placeholder",
+        "Final grade and unreachable target GPA compute exact boundary outputs",
+        "Clear resets grades and disables stale results; add/remove still works",
+        "Fractional credits, F, zero credits and blank grade are weighted correctly",
+        "Ten-point and percentage scales convert each course before credit weighting",
+        "Final grade rejects empty and out-of-range values and recovers without stale copy",
+        "Target GPA enforces scale ranges and rejects missing or negative credits",
+        "Copy contains the active verified calculation rather than another mode"
+      ]
+    }
   },
   "story": {
     "title": "GPA & Final Grade Calculator Guide",

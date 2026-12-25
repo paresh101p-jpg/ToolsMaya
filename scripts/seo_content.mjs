@@ -4084,24 +4084,61 @@ export const TOOL_CONTENT = {
     ]
   },
   'gpa-grade-calculator': {
-    tagline: "GPA & Final Grade Calculator — free, private, and instant browser tool by Tools Maya.",
-    intro: [
-      "GPA & Final Grade Calculator is a focused, no-nonsense utility for a task that should not need an app install or an account. Enter your values, read the answer, and copy it where you need it — all on your device.",
-      "Everything is calculated locally in your browser, so you can try as many variations as you like without worrying about privacy. No values are uploaded or stored anywhere."
-    ],
-    features: [
-
-    ],
-    steps: [
-      "Open GPA & Final Grade Calculator; there is nothing to install and no sign-up.",
-      "Type the numbers, dates, or text from your own case.",
-      "Adjust units, precision, or mode until the output matches what you need.",
-      "Read the result and the explanation so you can double-check it.",
-      "Copy or save the result for later use."
-    ],
-    faqs: [
-
-    ]
+      "tagline": "Weighted GPA, final-exam target, and cumulative planner in one browser tool.",
+      "intro": [
+          "Select grade values and credit hours to calculate your semester GPA, quality points and an estimated US 4.0 equivalent for other scales. Empty grades and zero-credit courses do not count.",
+          "Use Final Grade to calculate an exam score required for a class target, or Target GPA to plan upcoming credits. Invalid entries show a clear message instead of a misleading number."
+      ],
+      "features": [
+          [
+              "Three calculation modes",
+              "Credit-weighted semester GPA, final-exam score and cumulative GPA planning."
+          ],
+          [
+              "Three grading scales",
+              "US 4.0, 10-point and fixed letter-percentage values, with estimated conversions for the non-US scales."
+          ],
+          [
+              "Incomplete input handling",
+              "Blank grades are excluded; invalid grade or credit inputs block an incorrect result."
+          ],
+          [
+              "Copy or print current result",
+              "Output is available for a valid calculation and is cleared when inputs are invalid."
+          ],
+          [
+              "Clear feedback",
+              "Flags unreachable targets and explains input ranges."
+          ]
+      ],
+      "steps": [
+          "Choose your scale: Select US 4.0, 10-point or percentage; changing scale clears grades to prevent accidental reinterpretation.",
+          "Enter courses: Set credits and pick grades. Course names are optional.",
+          "Check the result: Read GPA, GPA credits and weighted points.",
+          "Plan finals or cumulative GPA: Switch modes and enter valid grades, exam weights or GPA credits."
+      ],
+      "faqs": [
+          [
+              "Does an F count toward GPA credits?",
+              "A credit-bearing F normally contributes zero quality points while retaining its GPA hours. Check your institution's grade replacement and academic forgiveness rules before omitting a repeated or failed course."
+          ],
+          [
+              "Why does my GPA differ from the student portal?",
+              "Schools can use different plus/minus values, inclusion rules, and rounding or truncation. Compare the grade scale and GPA hours in your transcript with the ones you entered."
+          ],
+          [
+              "Why is a zero-credit class missing?",
+              "The calculator excludes zero-credit classes and rows without a selected grade. This avoids treating an empty row as an earned A or F."
+          ],
+          [
+              "Can I enter exact percentages such as 92.4% in semester GPA?",
+              "The percentage GPA mode uses fixed letter-grade proxies. For a course's custom percentage and final exam weighting, use Final Grade mode. Check the school conversion policy for an official GPA."
+          ],
+          [
+              "What happens if the final exam is worth 0%?",
+              "A zero exam weight cannot be used in the required-score formula. The tool asks for a weight greater than 0% and at most 100%."
+          ]
+      ]
   },
   'hash-checksum-generator': {
     tagline: 'Hash and checksum generator — MD5, SHA hashes, HMAC, batch file hashing and integrity checks.',

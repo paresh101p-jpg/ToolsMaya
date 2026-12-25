@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 import { readEditorial, renderEditorialBody } from './editorial-content.mjs';
 import {checkStoryPage, validateStory} from './story-content.mjs';
-import {checkQuality,checkPublicScope,checkLandingPage} from './release-quality.mjs';
+import {checkQuality,checkPublicScope,checkLandingPage,checkAdvancedReview} from './release-quality.mjs';
 
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:64*1024*1024});
 const read=p=>fs.readFileSync(p,'utf8');
@@ -120,7 +120,7 @@ export function validateCases(cases){
   for(const c of cases)assert.ok(typeof c.name==='string'&&c.name.trim()&&typeof c.run==='function','Invalid case definition');
   assert.equal(new Set(cases.map(c=>c.name)).size,cases.length,'Duplicate case names');
 }
-export async function runBrowser(browser,slug,cases,baseURL){
+export async function runBrowser(browser,slug,cases,baseURL,{minChecks=1}={}){
   let n=0;
   for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
     for(const c of cases){
@@ -136,7 +136,7 @@ export async function runBrowser(browser,slug,cases,baseURL){
         const r=await page.goto(baseURL+'/?tool='+slug,{waitUntil:'domcontentloaded'});
         assert.ok(r?.ok(),'Tool route failed');
         await c.run({page,context,check,assert,baseURL,slug,viewport});
-        assert.ok(checks>0,'Case must verify expected output via check(): '+c.name);
+        assert.ok(checks>=minChecks,'Case must verify at least '+minChecks+' independent output assertion(s) via check(): '+c.name);
         assert.deepEqual(errors,[],'Browser runtime/network errors');
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
         assert.equal(overflow,false,'Page overflows viewport');
@@ -191,6 +191,7 @@ async function main(){
     execFileSync(process.execPath,['--check','tools/'+slug+'.js'],{stdio:'inherit'});
     const article=readEditorial(slug,{required:true});
     const chosen=checkQuality(slug,article);
+    let advanced=Boolean(article.qualityReview?.readerReview);
     if(i>=0&&args[i+1]){
       const base=args[i+1],prior=catalog(git('show',base+':tools_catalog.json'));
       const wasLive=prior.some(t=>t.slug===slug&&live(t));
@@ -198,6 +199,12 @@ async function main(){
       let previousEditor=null,previousBlog=null;
       try{previousEditor=JSON.parse(git('show',base+':scripts/editorial/'+slug+'.json'));}catch{}
       try{previousBlog=git('show',base+':blog/'+slug+'.html');}catch{}
+      // New/changed authored material must meet the stronger contract, but do
+      // not force unrelated legacy tools to migrate on every master dispatch.
+      if(!previousEditor||!same(previousEditor,article))advanced=true;
+      const changedSpec=git('diff','--name-only',base,'--','scripts/release-tests/'+slug+'.mjs').trim();
+      const changedTool=git('diff','--name-only',base,'--','tools/'+slug+'.js').trim();
+      if(changedSpec||changedTool)advanced=true;
       if(!previousEditor||!same(previousEditor,article)){
         assert.equal(chosen.mode==='new',!wasLive,'Approved mode disagrees with existing tool status '+slug);
         if(previousEditor){
@@ -217,7 +224,9 @@ async function main(){
     const spec='scripts/release-tests/'+slug+'.mjs';
     if(!fs.existsSync(spec))throw Error('BLOCKED: missing real-browser test contract '+spec);
     const {cases}=await import(pathToFileURL(path.resolve(spec)).href);
-    validateCases(cases);tests.push({slug,cases,article});
+    validateCases(cases);
+    if(advanced)checkAdvancedReview(article,cases);
+    tests.push({slug,cases,article,advanced});
   }
   const validator=(await import('amphtml-validator')).default;
   const amp=await validator.getInstance();
@@ -228,7 +237,7 @@ async function main(){
   try{
     browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{})});
     let passed=0;
-    for(const t of tests){passed+=await runBrowser(browser,t.slug,t.cases,baseURL);await runContentBrowser(browser,t.slug,t.article,baseURL);}
+    for(const t of tests){passed+=await runBrowser(browser,t.slug,t.cases,baseURL,{minChecks:t.advanced?2:1});await runContentBrowser(browser,t.slug,t.article,baseURL);}
     console.log('Release gate PASS: '+slugs.length+' affected tools, '+passed+' real-browser cases; scoped editorial and SEO checks passed.');
   }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
 }

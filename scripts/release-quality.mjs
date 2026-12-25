@@ -70,3 +70,23 @@ export function checkLandingPage(slug,a){
   assert.ok(html.includes('rel="canonical" href="https://toolsmaya.com/tools/'+slug+'"'),'Tool landing canonical mismatch '+slug);
   assert.ok(html.includes('/?tool='+slug)&&html.includes('/blog/'+slug),'Tool landing links missing '+slug);
 }
+
+// Applies to newly authored or upgraded content; untouched legacy records keep
+// their existing gates. This checks concrete evidence, not an AI detector or
+// a word-count target. Editorial judgment is still required by the skill.
+export function checkAdvancedReview(a,cases){
+  const r=a.qualityReview?.readerReview;
+  assert.ok(r&&['problem','practicalAction','limitations','troubleshooting'].every(k=>text(r[k])&&r[k].trim().length>=20),'Reader review must describe the problem, action, limitations and recovery');
+  assert.ok(Array.isArray(r.sources)&&r.sources.length===a.sources.length&&r.sources.every(x=>text(x.claim)&&a.sources.some(s=>s.url===x.url))&&new Set(r.sources.map(x=>x.url)).size===a.sources.length,'Reader review must map each public reference to the specific supported claim');
+  assert.ok(Array.isArray(cases)&&cases.length>=6,'Advanced release requires at least six distinct real browser cases');
+  assert.ok(cases.filter(c=>c.kind==='invalid').length>=2,'Advanced release requires separate invalid-input and recovery checks');
+  const names=cases.map(c=>c.name);
+  assert.ok(Array.isArray(r.testCases)&&r.testCases.length===names.length&&new Set(r.testCases).size===names.length&&names.every(n=>r.testCases.includes(n)),'Reader review must reference all actual browser case names');
+  const prose=a.sections.flatMap(s=>s.paragraphs).map(normalize);
+  for(const [key,value] of Object.entries(a.example)){
+    if(typeof value!=='string')continue;
+    const example=normalize(value);
+    if(example.split(' ').length>=6)assert.ok(!prose.some(p=>p.includes(example)),'Repeated worked example '+key+'; the renderer adds the dedicated illustrated example automatically');
+  }
+  for(let i=0;i<prose.length;i++)for(let j=i+1;j<prose.length;j++)assert.ok(overlap(prose[i],prose[j])<.8&&overlap(prose[j],prose[i])<.8,'Near-duplicate paragraphs in article');
+}
