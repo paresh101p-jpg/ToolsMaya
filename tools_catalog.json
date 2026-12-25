@@ -14004,6 +14004,28 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 628,
+      "slug": "pto-vacation-accrual-calculator",
+      "name": "PTO & Vacation Accrual Calculator",
+      "category": "HR & Payroll",
+      "icon": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 2v4M16 2v4'/><rect x='3' y='4' width='18' height='18' rx='2'/><path d='M3 10h18'/><path d='M12 14l2 2 4-4'/></svg>",
+      "description": "Calculate PTO and vacation accrual, used hours, and available balance by month, year, week, or pay period. Includes carryover, cap, and days conversion. 100% client-side.",
+      "features": [
+        "Calculate accrued PTO by month, year, week, or pay period",
+        "Track carryover, used hours, available balance, and available days",
+        "Supports accrual cap and pay periods per year",
+        "Clear breakdown table with copy and CSV export",
+        "Live 0–100% progress indicator",
+        "100% client-side, no signup, no uploads, no ads"
+      ],
+      "searchVolume": 9000,
+      "status": "live",
+      "updatedAt": "2026-12-24",
+      "createdAt": "2026-12-24",
+      "rankDate": "2026-12-24",
+      "needsFix": false
     }
   ]
 }

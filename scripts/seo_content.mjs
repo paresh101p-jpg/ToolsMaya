@@ -7,6 +7,35 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "pto-vacation-accrual-calculator": {
+    tagline: "See how much PTO you've earned, used, and still have available.",
+    intro: "PTO math gets confusing fast — different accrual rates, carryover, caps, and pay periods. I built this PTO & Vacation Accrual Calculator so employees, managers, and HR teams can get a clear balance without spreadsheets or paid HR software.\n\nEnter your accrual rate, start date, as-of date, used hours, carryover, and cap. You’ll see accrued hours, available balance, and available workdays. It runs in your browser and keeps your data private.",
+    features: [
+      "Calculate PTO accrual by month, year, week, or pay period.",
+      "Track carryover, used hours, available balance, and available workdays.",
+      "Supports accrual caps and custom pay periods per year.",
+      "Clear breakdown table with copy and CSV export.",
+      "Live 0–100% progress indicator for quick calculations.",
+      "100% client-side, no sign-up, no uploads, no ads."
+    ],
+    steps: [
+      "Enter your accrual rate and choose the accrual period (month/year/week/pay period).",
+      "Set your start date and the as-of date you want to check.",
+      "Add used PTO hours, carryover, cap, and hours per workday.",
+      "Click “Calculate PTO” to see accrued and available balance.",
+      "Copy the summary or download the CSV for your records."
+    ],
+    faqs: [
+      {q:"Is this PTO accrual calculator free?",a:"Yes. It is free to use with no sign-up, no limits, and no ads."},
+      {q:"Can I calculate accrual by month, year, or pay period?",a:"Yes. You can choose monthly, yearly, weekly, or per-pay-period accrual and set pay periods per year."},
+      {q:"Does it support carryover and accrual caps?",a:"Yes. You can enter carryover hours and a maximum accrual cap."},
+      {q:"Can I convert PTO hours into days?",a:"Yes. The tool shows available days based on your hours-per-workday setting."},
+      {q:"Is my data uploaded?",a:"No. Everything runs in your browser. Your PTO details stay on your device."},
+      {q:"Can I export the result?",a:"Yes. You can copy a summary or download a CSV report."},
+      {q:"Is this legal or HR policy advice?",a:"No. This is a calculator for planning. Your company policy or local labor rules may define accrual differently."}
+    ]
+  },
+
   "invoice-payment-reminder-planner": {
     tagline: "Plan polite invoice reminders and follow-ups before and after the due date.",
     intro: "Most late payments don't need a fight — they need a clear, timely reminder. I built this Invoice Payment Reminder Schedule Planner for freelancers and small businesses who want a simple follow-up plan without using paid invoicing software.\n\nEnter your invoice details, choose when to remind before and after the due date, and pick a tone. You’ll get a ready-to-use reminder schedule with dates and copy-paste messages. Everything runs in your browser, so your client details stay private.",
