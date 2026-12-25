@@ -8,7 +8,7 @@ import {setTimeout as wait} from 'node:timers/promises';
 import {pathToFileURL} from 'node:url';
 import path from 'node:path';
 
-const SITE='https://toolsmaya.com',MANIFEST='release-proof.json';
+const SITE='https://toolsmaya.com',ORIGIN='https://toolsmaya-web-46cb8.web.app',MANIFEST='release-proof.json';
 const sha256=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 function scope(raw){
   const list=JSON.parse(raw);
@@ -25,12 +25,38 @@ function manifest(sha,slugs){
   assert.match(sha,/^[0-9a-f]{40}$/);
   return {commit:sha,slugs,entries:paths(slugs).map(x=>({route:x.route,sha256:sha256(fs.readFileSync(x.file))}))};
 }
-async function liveBytes(route,sha){
-  const url=new URL(route,SITE);url.searchParams.set('maya_release_verify',sha);
+async function liveBytes(route,sha,origin=SITE){
+  const url=new URL(route,origin);url.searchParams.set('maya_release_verify',sha);
   const r=await fetch(url,{cache:'no-store',redirect:'follow',headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(15000)});
-  assert.equal(new URL(r.url).origin,SITE,'Unexpected live domain redirect: '+route);
+  assert.equal(new URL(r.url).origin,origin,'Unexpected live domain redirect: '+route);
   assert.ok(r.ok,'HTTP '+r.status+' '+route);
   return Buffer.from(await r.arrayBuffer());
+}
+// Cloudflare Email Address Obfuscation rewrites the exact public support address
+// differently on every request. Reverse ONLY this measured rewrite. All other
+// bytes (including any other markup/scripts) must still match the deployed file.
+// The direct Firebase origin must always pass the unmodified SHA256.
+const SUPPORT='support@toolsmaya.com';
+const CF_SCRIPT='<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>';
+function decodeCF(hex){
+  assert.match(hex,/^(?:[0-9a-f]{2}){2,}$/);
+  const bytes=Buffer.from(hex,'hex');
+  return Buffer.from(bytes.subarray(1).map(b=>b^bytes[0])).toString('utf8');
+}
+function canonicalDigest(bytes,expectedHash){
+  if(sha256(bytes)===expectedHash)return expectedHash;
+  const html=bytes.toString('utf8');
+  const pattern=/<a href="\/cdn-cgi\/l\/email-protection#([0-9a-f]+)"><span class="__cf_email__" data-cfemail="([0-9a-f]+)">\[email&#160;protected\]<\/span><\/a>/g;
+  let count=0;
+  const restored=html.replace(pattern,(_,href,label)=>{
+    assert.equal(decodeCF(href),SUPPORT,'Unexpected Cloudflare email link');
+    assert.equal(decodeCF(label),SUPPORT,'Unexpected Cloudflare email text');
+    count++;
+    return '<a href="mailto:'+SUPPORT+'">'+SUPPORT+'</a>';
+  });
+  assert.ok(count>0,'Unrecognized public content difference');
+  assert.equal(restored.split(CF_SCRIPT).length,2,'Unexpected Cloudflare decoder count');
+  return sha256(restored.replace(CF_SCRIPT,''));
 }
 async function verify(expected){
   let last;
@@ -39,8 +65,12 @@ async function verify(expected){
       const observed=JSON.parse((await liveBytes('/'+MANIFEST,expected.commit)).toString('utf8'));
       assert.deepEqual(observed,expected,'Live release manifest does not match exact checked-out deploy commit');
       for(const x of expected.entries){
-        const actual=sha256(await liveBytes(x.route,expected.commit));assert.equal(actual,x.sha256,'Live content differs from deployed file: '+x.route);
-        console.log('LIVE EXACT PASS '+x.route);
+        const direct=sha256(await liveBytes(x.route,expected.commit,ORIGIN));
+        assert.equal(direct,x.sha256,'Firebase origin differs from deployed file: '+x.route);
+        const publicBytes=await liveBytes(x.route,expected.commit);
+        const actual=x.route.endsWith('.js')?sha256(publicBytes):canonicalDigest(publicBytes,x.sha256);
+        assert.equal(actual,x.sha256,'Public content differs from deployed file: '+x.route);
+        console.log('LIVE EXACT PASS '+x.route+' (Firebase bytes + public content)');
       }
       return;
     }catch(e){last=e;console.warn('Live check '+(attempt+1)+' blocked: '+e.message);if(attempt<2)await wait(10000);}
@@ -70,7 +100,13 @@ async function main(){
     assert.deepEqual(scope('["example"]'),['example']);assert.throws(()=>scope('["../bad"]'));assert.throws(()=>scope('["a","a"]'));
     assert.equal(paths(['example']).length,6);assert.ok(paths(['example']).some(x=>x.route==='/stories/example'));
     assert.equal(sha256('abc'),'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
-    console.log('PASS live release manifest scope, path and hash checks');return;
+    const original='<a href="mailto:'+SUPPORT+'">'+SUPPORT+'</a>';
+    const encode=(v,key)=>Buffer.from([key,...Buffer.from(v).map(b=>b^key)]).toString('hex');
+    const transformed='<a href="/cdn-cgi/l/email-protection#'+encode(SUPPORT,41)+'"><span class="__cf_email__" data-cfemail="'+encode(SUPPORT,18)+'">[email&#160;protected]</span></a>'+CF_SCRIPT;
+    assert.equal(canonicalDigest(Buffer.from(transformed),sha256(original)),sha256(original));
+    assert.notEqual(canonicalDigest(Buffer.from(transformed+'<script>bad()</script>'),sha256(original)),sha256(original));
+    assert.throws(()=>canonicalDigest(Buffer.from(transformed.replace(encode(SUPPORT,18),encode('other@example.com',18))),sha256(original)));
+    console.log('PASS live manifest, exact hashes and narrowly verified Cloudflare email transform');return;
   }
   const sha=val('--sha'),slugs=scope(val('--scope')??'null');
   const expected=manifest(sha,slugs);

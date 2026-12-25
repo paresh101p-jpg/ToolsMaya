@@ -130,3 +130,43 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add scripts/indexnow-submitted.json
           git diff --cached --quiet || (git commit -m "chore: update IndexNow submitted URLs [skip ci]" && git pull --rebase --autostash origin master && git push)
+
+
+  release-status:
+    name: Report master release outcome
+    needs: [validate, deploy]
+    if: ${{ always() && github.ref == 'refs/heads/master' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+    steps:
+      - name: Post exact deployment status on the merged PR
+        uses: actions/github-script@v7
+        env:
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const {owner,repo}=context.repo;
+            if(owner!=='paresh101p-jpg'||repo!=='ToolsMaya')return;
+            const sha=context.sha;
+            const allowed=p=>p.base?.ref==='master'&&p.base?.repo?.full_name===owner+'/'+repo&&p.head?.repo?.full_name===owner+'/'+repo&&p.head?.ref?.startsWith('maya/')&&p.user?.login===owner&&!p.draft&&p.merged_at&&p.merge_commit_sha===sha;
+            const {data:prs}=await github.rest.pulls.list({owner,repo,state:'closed',base:'master',sort:'updated',direction:'desc',per_page:100});
+            const pr=prs.find(allowed);
+            if(!pr)return;
+            const {data:fresh}=await github.rest.pulls.get({owner,repo,pull_number:pr.number});
+            if(!allowed(fresh)||!fresh.merged)return;
+            const {data:jobs}=await github.rest.actions.listJobsForWorkflowRun({owner,repo,run_id:context.runId,per_page:100});
+            const job=jobs.jobs.find(j=>j.name==='deploy');
+            const step=name=>job?.steps?.find(s=>s.name===name)?.conclusion;
+            const passed=process.env.DEPLOY_RESULT==='success'&&step('Verify live release')==='success';
+            const status=passed?'PASS — deployed and live-verified':step('Deploy to Firebase Hosting')==='success'?'DEPLOYED — live or final checks not verified':'BLOCKED — deployment not verified';
+            const detail=passed?'Firebase origin bytes, public files and live functional checks passed. No ChatGPT task or subscription was used.':'The GitHub run has the exact failure logs. No publishing success is claimed before live verification passes.';
+            const marker='<!-- toolsmaya-release-status:'+context.runId+':'+process.env.GITHUB_RUN_ATTEMPT+' -->';
+            const comments=await github.paginate(github.rest.issues.listComments,{owner,repo,issue_number:pr.number,per_page:100});
+            if(comments.some(c=>c.user?.login==='github-actions[bot]'&&c.body?.includes(marker)))return;
+            const body=marker+'\n@'+owner+' **ToolsMaya: '+status+'**\n\n'+detail+'\n\nCommit: '+sha+'\n\n[GitHub run and logs](https://github.com/'+owner+'/'+repo+'/actions/runs/'+context.runId+')';
+            await github.rest.issues.createComment({owner,repo,issue_number:pr.number,body});
