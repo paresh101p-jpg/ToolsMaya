@@ -51,30 +51,61 @@ function findMatchingTool(hintText) {
   return bestScore >= 2 ? best : null;
 }
 
-async function generateVisionCaptionFromUrl(imageUrl, fallbackHint) {
-  const imgRes = await fetch(imageUrl);
-  if (!imgRes.ok) throw new Error(`Image fetch failed: HTTP ${imgRes.status}`);
-  const contentType = imgRes.headers.get('content-type') || 'image/jpeg';
-  const mimeType = contentType.split(';')[0].trim();
-  const buf = Buffer.from(await imgRes.arrayBuffer());
-  const b64 = buf.toString('base64');
+async function generateVisionCaptionFromUrl(mediaUrl, fallbackHint, isReel = false) {
+  const mediaRes = await fetch(mediaUrl);
+  if (!mediaRes.ok) throw new Error(`${isReel ? 'Video' : 'Image'} fetch failed: HTTP ${mediaRes.status}`);
+  const contentType = mediaRes.headers.get('content-type') || (isReel ? 'video/mp4' : 'image/jpeg');
+  const mimeType = isReel ? 'video/mp4' : contentType.split(';')[0].trim();
+  const buf = Buffer.from(await mediaRes.arrayBuffer());
 
   const preMatch = findMatchingTool(fallbackHint);
   const websiteContext = preMatch
     ? `Possible matching website tool: Name="${preMatch.name}", Category="${preMatch.category}", Description="${preMatch.description}", Features="${(preMatch.features || []).slice(0, 4).join(' | ')}".`
     : '';
 
-  const prompt = `You are a social media growth & SEO expert for ToolsMaya.com (500+ free, 100% client-side, privacy-first browser tools).
-Carefully inspect this image. Read the tool name, category, features, and details shown in the image.
+  const prompt = `You are a social media growth & SEO expert for ToolsMaya.com (600+ free, 100% client-side, privacy-first browser tools).
+Carefully inspect this ${isReel ? 'short promotional Reel video from start to end' : 'image'}. Read the tool name, category, UI controls, features, and details shown in the ${isReel ? 'video' : 'image'}.
 ${websiteContext}
 Return ONLY valid JSON (no markdown fences) with these exact keys:
 {
-  "title": "Exact tool name shown in image",
+  "title": "Exact tool name shown in ${isReel ? 'video' : 'image'}",
   "category": "Tool category",
   "keywords": ["6 to 10 best high-intent SEO keywords for this exact tool"],
-  "hashtags": "#ToolsMaya #FreeTools ... (12 to 15 targeted Instagram/Facebook hashtags matching the tool & visual)",
-  "caption": "Engaging, punchy Instagram & Facebook caption (hook line + 2-3 short benefit bullets + '100% Free & Local in Browser — No Uploads' + CTA). Do NOT include hashtags or URL inside caption; we will append them."
+  "hashtags": "#ToolsMaya #FreeTools ... (12 to 15 targeted Instagram/Facebook hashtags matching the tool & visual${isReel ? ' #Reels #TechReels' : ''})",
+  "caption": "Engaging, punchy Instagram & Facebook ${isReel ? 'Reel ' : ''}caption (hook line + 2-3 short benefit bullets + '100% Free & Local in Browser — No Uploads' + CTA). Do NOT include hashtags or URL inside caption; we will append them."
 }`;
+
+  let mediaPart;
+  if (isReel && buf.length > 18 * 1024 * 1024) {
+    // Use Gemini Files API for larger videos (>18 MB)
+    const upRes = await fetch(
+      `https://generativelanguage.googleapis.com/upload/v1beta/files?key=${encodeURIComponent(GEMINI_API_KEY)}`,
+      {
+        method: 'POST',
+        headers: {
+          'X-Goog-Upload-Protocol': 'raw',
+          'X-Goog-Upload-Command': 'upload, finalize',
+          'Content-Type': 'video/mp4'
+        },
+        body: buf
+      }
+    );
+    if (!upRes.ok) throw new Error(`Gemini File Upload HTTP ${upRes.status}: ${await upRes.text()}`);
+    const upJson = await upRes.json();
+    const fileUri = upJson?.file?.uri;
+    const fileName = upJson?.file?.name;
+    if (!fileUri) throw new Error('Gemini File Upload missing file.uri');
+    for (let i = 0; i < 24; i++) {
+      const stRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/${fileName}?key=${encodeURIComponent(GEMINI_API_KEY)}`);
+      const stJson = await stRes.json();
+      if (stJson?.state === 'ACTIVE') break;
+      if (stJson?.state === 'FAILED') throw new Error('Gemini video processing FAILED');
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+    mediaPart = { file_data: { mime_type: 'video/mp4', file_uri: fileUri } };
+  } else {
+    mediaPart = { inline_data: { mime_type: mimeType, data: buf.toString('base64') } };
+  }
 
   const res = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
@@ -85,7 +116,7 @@ Return ONLY valid JSON (no markdown fences) with these exact keys:
         contents: [{
           parts: [
             { text: prompt },
-            { inline_data: { mime_type: mimeType, data: b64 } }
+            mediaPart
           ]
         }],
         generationConfig: { responseMimeType: 'application/json', temperature: 0.4 }
@@ -134,20 +165,21 @@ if (!item) {
   process.exit(0);
 }
 
+const isReel = item.type === 'reel' || /\.(mp4|mov|webm)(\?|$)/i.test(item.url || item.file || '');
 let finalTitle = item.title || 'Free Online Browser Tool';
 let finalSlug = item.slug || '';
 let caption = '';
 
 if (GEMINI_API_KEY) {
   try {
-    console.log('Inspecting image from Catbox URL with Gemini Vision AI...');
-    const aiMeta = await generateVisionCaptionFromUrl(item.url, `${item.title || ''} ${item.file || ''}`);
+    console.log(`Inspecting ${isReel ? 'Reel video' : 'image'} from Catbox URL with Gemini AI...`);
+    const aiMeta = await generateVisionCaptionFromUrl(item.url, `${item.title || ''} ${item.file || ''}`, isReel);
     finalTitle = aiMeta.title;
     finalSlug = aiMeta.slug || finalSlug;
     caption = aiMeta.caption;
     console.log('AI Caption generated for:', finalTitle, '| Slug:', finalSlug || 'homepage');
   } catch (err) {
-    console.warn('Gemini Vision fallback used:', err.message);
+    console.warn('Gemini AI fallback used:', err.message);
   }
 }
 
@@ -176,28 +208,49 @@ async function getPageAccessToken() {
   return TOKEN;
 }
 
-async function postFacebook(imageUrl, message) {
+async function postFacebook(mediaUrl, message, isVideo = false) {
   const pageToken = await getPageAccessToken();
-  const res = await fetch(`https://graph.facebook.com/v21.0/${FB_PAGE_ID}/photos`, {
+  const endpoint = isVideo
+    ? `https://graph.facebook.com/v21.0/${FB_PAGE_ID}/videos`
+    : `https://graph.facebook.com/v21.0/${FB_PAGE_ID}/photos`;
+  const payload = isVideo
+    ? { file_url: mediaUrl, description: message, access_token: pageToken }
+    : { url: mediaUrl, message, access_token: pageToken };
+  const res = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ url: imageUrl, message, access_token: pageToken })
+    body: JSON.stringify(payload)
   });
   const json = await res.json();
   if (!res.ok || json.error) throw new Error('FB Error: ' + JSON.stringify(json));
   return json.id;
 }
 
-async function postInstagram(imageUrl, captionText) {
+async function postInstagram(mediaUrl, captionText, isVideo = false) {
+  const containerPayload = isVideo
+    ? { media_type: 'REELS', video_url: mediaUrl, caption: captionText, share_to_feed: true, access_token: TOKEN }
+    : { image_url: mediaUrl, caption: captionText, access_token: TOKEN };
+
   const cRes = await fetch(`https://graph.facebook.com/v21.0/${IG_USER_ID}/media`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ image_url: imageUrl, caption: captionText, access_token: TOKEN })
+    body: JSON.stringify(containerPayload)
   });
   const cJson = await cRes.json();
   if (!cRes.ok || !cJson.id) throw new Error('IG Container Error: ' + JSON.stringify(cJson));
 
-  await new Promise((r) => setTimeout(r, 5000));
+  // Poll container processing status (Reels take 10-45s to process)
+  const maxPolls = isVideo ? 24 : 4;
+  for (let i = 0; i < maxPolls; i++) {
+    await new Promise((r) => setTimeout(r, 5000));
+    const stRes = await fetch(`https://graph.facebook.com/v21.0/${cJson.id}?fields=status_code,status&access_token=${encodeURIComponent(TOKEN)}`);
+    const stJson = await stRes.json();
+    if (stJson.status_code === 'FINISHED') break;
+    if (stJson.status_code === 'ERROR' || stJson.status_code === 'EXPIRED') {
+      throw new Error('IG Media Processing Failed: ' + JSON.stringify(stJson));
+    }
+  }
+
   const pRes = await fetch(`https://graph.facebook.com/v21.0/${IG_USER_ID}/media_publish`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -208,14 +261,15 @@ async function postInstagram(imageUrl, captionText) {
   return pJson.id;
 }
 
-const fbId = await postFacebook(item.url, caption);
-console.log('Posted to Facebook:', fbId);
+const fbId = await postFacebook(item.url, caption, isReel);
+console.log(`Posted ${isReel ? 'Reel/Video' : 'Photo'} to Facebook:`, fbId);
 
-const igId = await postInstagram(item.url, caption);
-console.log('Posted to Instagram:', igId);
+const igId = await postInstagram(item.url, caption, isReel);
+console.log(`Posted ${isReel ? 'Reel' : 'Photo'} to Instagram:`, igId);
 
 // Store only minimal dedup record — zero caption/bloat stored!
 data.posted.push({
+  type: isReel ? 'reel' : 'image',
   url: item.url,
   file: item.file || '',
   slug: finalSlug || '',
