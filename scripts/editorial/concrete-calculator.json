@@ -4,7 +4,7 @@
   "headline": "How to Estimate Concrete Volume, Bags, and Cost Without Coming Up Short",
   "published": "2026-12-05",
   "updated": "2026-12-25",
-  "sourceSha256": "6f5d02a78c18623b095db3d44b22240ded7022c21b695b41a80e7ee0c990d3f9",
+  "sourceSha256": "d4595134ed67cc0531c6eca03fe7793f106242ce9742434c50cebe22b6fe025f",
   "sections": [
     {
       "heading": "Why small measurement mistakes turn into short pours",
@@ -75,18 +75,48 @@
       "Plan patios, footings, columns, stairs, fence post holes, and curbs with consistent unit conversion, waste overage, and side-by-side bag vs. ready-mix cost estimates."
     ],
     "features": [
-      ["Seven project shapes", "Slab, footing, round column, square column, stairs, post hole, and curb/gutter."],
-      ["Independent depth fields", "Footing strips default to 8 in Depth while post holes keep their own 24 in Hole depth."],
-      ["Accurate metric toggle", "Converts inches at 2.54 cm per inch and feet at 3.28084 ft per metre."],
-      ["Rebar & short-load fee", "Calculates slab/footing rebar grids and flags ready-mix delivery minimums."],
-      ["Input validation", "Clears stale outputs on empty, negative, or out-of-range values."]
+      [
+        "Seven project shapes",
+        "Slab, footing, round column, square column, stairs, post hole, and curb/gutter."
+      ],
+      [
+        "Independent depth fields",
+        "Footing strips default to 8 in Depth while post holes keep their own 24 in Hole depth."
+      ],
+      [
+        "Accurate metric toggle",
+        "Converts inches at 2.54 cm per inch and feet at 3.28084 ft per metre."
+      ],
+      [
+        "Rebar & short-load fee",
+        "Calculates slab/footing rebar grids and flags ready-mix delivery minimums."
+      ],
+      [
+        "Input validation",
+        "Clears stale outputs on empty, negative, or out-of-range values."
+      ]
     ],
     "steps": [
-      ["Pick units", "Choose Feet / inches or Metres / cm."],
-      ["Choose a shape", "Select slab, footing, column, stairs, post hole, or curb."],
-      ["Enter measurements", "Fill dimensions, waste percentage, bag size, and local prices."],
-      ["Review totals", "Check cubic yards, rounded-up bags, weight, and rebar takeoff."],
-      ["Copy summary", "Use one-click copy for supplier quotes or project notes."]
+      [
+        "Pick units",
+        "Choose Feet / inches or Metres / cm."
+      ],
+      [
+        "Choose a shape",
+        "Select slab, footing, column, stairs, post hole, or curb."
+      ],
+      [
+        "Enter measurements",
+        "Fill dimensions, waste percentage, bag size, and local prices."
+      ],
+      [
+        "Review totals",
+        "Check cubic yards, rounded-up bags, weight, and rebar takeoff."
+      ],
+      [
+        "Copy summary",
+        "Use one-click copy for supplier quotes or project notes."
+      ]
     ],
     "limitations": "Bag yields and ready-mix minimum-load thresholds are typical industry defaults; confirm exact yield on the bag label and local engineering codes for load-bearing structures."
   },
@@ -132,7 +162,15 @@
               "observed": "Pure client-side math fix with deterministic expected outputs"
             }
           ],
-          "scores": { "demand": 0, "gap": 0, "search": 0, "distinct": 0, "feasibility": 0, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 0,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 0,
+            "privacy": 0,
+            "maintenance": 0
+          }
         },
         {
           "mode": "upgrade",
@@ -162,7 +200,15 @@
               "observed": "No server upload"
             }
           ],
-          "scores": { "demand": 0, "gap": 0, "search": 0, "distinct": 0, "feasibility": 0, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 0,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 0,
+            "privacy": 0,
+            "maintenance": 0
+          }
         },
         {
           "mode": "upgrade",
@@ -192,7 +238,15 @@
               "observed": "Runs locally in browser"
             }
           ],
-          "scores": { "demand": 0, "gap": 0, "search": 0, "distinct": 0, "feasibility": 0, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 0,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 0,
+            "privacy": 0,
+            "maintenance": 0
+          }
         },
         {
           "mode": "new",
@@ -222,7 +276,15 @@
               "observed": "Client-side only"
             }
           ],
-          "scores": { "demand": 0, "gap": 0, "search": 0, "distinct": 0, "feasibility": 0, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 0,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 0,
+            "privacy": 0,
+            "maintenance": 0
+          }
         },
         {
           "mode": "new",
@@ -252,7 +314,15 @@
               "observed": "Client-side only"
             }
           ],
-          "scores": { "demand": 0, "gap": 0, "search": 0, "distinct": 0, "feasibility": 0, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 0,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 0,
+            "privacy": 0,
+            "maintenance": 0
+          }
         },
         {
           "mode": "new",
@@ -282,7 +352,15 @@
               "observed": "Client-side only"
             }
           ],
-          "scores": { "demand": 0, "gap": 0, "search": 0, "distinct": 0, "feasibility": 0, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 0,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 0,
+            "privacy": 0,
+            "maintenance": 0
+          }
         }
       ]
     }

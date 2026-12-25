@@ -101,7 +101,7 @@ export const cases = [
       await page.locator('.cnc-shape[data-shape="stairs"]').click();
       await page.locator('#cnc-waste').fill('0');
       await page.waitForTimeout(100);
-      const stepsText = (await page.locator('#cnc-steps').innerText()).trim();
+      const stepsText = (await page.locator('#cnc-steps-list').innerText()).trim();
       check(stepsText.includes('× 3.00 ft'), true, 'stairs formula displays width in feet (3.00 ft), not divided by 12');
     }
   },

@@ -352,7 +352,7 @@ export function mount(container) {
 
       <section style="${cardStyle}">
         <h4 style="margin:0 0 8px;font-size:0.95rem;">🧮 How it is calculated</h4>
-        <div id="cnc-steps" style="display:grid;gap:6px;font-size:0.85rem;line-height:1.6;color:var(--muted);"></div>
+        <div id="cnc-steps-list" style="display:grid;gap:6px;font-size:0.85rem;line-height:1.6;color:var(--muted);"></div>
       </section>
 
       <section style="${cardStyle}">
@@ -480,7 +480,7 @@ export function mount(container) {
       $('cnc-res-rmcost').textContent = '—';
       $('cnc-res-weight').textContent = '—';
       $('cnc-breakdown').innerHTML = '';
-      $('cnc-steps').innerHTML = '';
+      $('cnc-steps-list').innerHTML = '';
       $('cnc-bag-table').innerHTML = '';
       $('cnc-rebar-box').style.display = 'none';
       lastText = '';
@@ -537,7 +537,7 @@ export function mount(container) {
       rows.push(breakdownRow('Gravel at post bases', `${fmt(result.gravelVol / u.volumeToDisplay, 2)} ${u.volume}`));
     }
     $('cnc-breakdown').innerHTML = rows.join('');
-    $('cnc-steps').innerHTML = `
+    $('cnc-steps-list').innerHTML = `
       <div><strong style="color:var(--text);">1. Volume:</strong> ${result.formula} = ${fmt(result.rawVolume, 2)} ${units === 'imperial' ? 'ft³' : 'm³'}</div>
       <div><strong style="color:var(--text);">2. Waste:</strong> ${fmt(result.rawVolume, 2)} × ${(1 + result.wastePct / 100).toFixed(2)} = ${fmt(result.volume, 2)} ${units === 'imperial' ? 'ft³' : 'm³'}</div>
       <div><strong style="color:var(--text);">3. Bags:</strong> ${fmt(result.volume, 2)} ÷ ${result.bagYield} per bag = ${fmt(result.bags, 0)} bags (always rounded up)</div>
