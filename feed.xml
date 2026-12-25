@@ -81,6 +81,17 @@
     <media:thumbnail url="https://files.catbox.moe/iqmvnt.webp" width="1200" height="630" />
   </item>
   <item>
+    <title>Paycheck &amp; Take-Home Pay Calculator (2026) | Tools Maya</title>
+    <link>https://toolsmaya.com/blog/paycheck-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/paycheck-calculator</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>US Finance &amp; Tax</category>
+    <description>Estimate 2026 US, UK, AU, and India take-home pay after federal, state, and payroll taxes. Compare two offers side by side and export a CSV summary.</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-paycheck-calculator.webp?v=2cc835e3a8ea" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-paycheck-calculator.webp?v=2cc835e3a8ea" width="1200" height="630" />
+  </item>
+  <item>
     <title>ACA Premium Tax Credit &amp; Health Subsidy Estimator Guide</title>
     <link>https://toolsmaya.com/blog/aca-premium-tax-credit-health-subsidy-estimator</link>
     <guid isPermaLink="true">https://toolsmaya.com/blog/aca-premium-tax-credit-health-subsidy-estimator</guid>
@@ -6998,17 +7009,6 @@
     <description>Calculate weighted GPA on the US 4.0, 10-point or percentage scale, find the final-exam score you need, and plan the GPA required to reach a cumulative.</description>
     <media:content url="https://files.catbox.moe/eejr5y.webp" medium="image" width="1200" height="630" />
     <media:thumbnail url="https://files.catbox.moe/eejr5y.webp" width="1200" height="630" />
-  </item>
-  <item>
-    <title>Paycheck &amp; Take-Home Pay Calculator Guide | Tools Maya</title>
-    <link>https://toolsmaya.com/blog/paycheck-calculator</link>
-    <guid isPermaLink="true">https://toolsmaya.com/blog/paycheck-calculator</guid>
-    <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
-    <dc:creator>Tools Maya</dc:creator>
-    <category>US Finance &amp; Tax</category>
-    <description>Estimate take-home pay in the US, UK, Australia and India. See federal, state and payroll taxes, 401(k), FICA and net pay per paycheck — free.</description>
-    <media:content url="https://files.catbox.moe/gsmqx1.webp" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://files.catbox.moe/gsmqx1.webp" width="1200" height="630" />
   </item>
 </channel>
 </rss>

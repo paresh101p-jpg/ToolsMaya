@@ -1,6 +1,6 @@
 {
-  "title": "Paycheck & Take-Home Pay Calculator (2026 US, UK, AU, IN) | Tools Maya",
-  "description": "Estimate your real take-home pay after 2026 US federal, FICA and state taxes, or UK PAYE, Australia ATO and India new regime taxes. Compare offers and download a CSV paystub summary.",
+  "title": "Paycheck & Take-Home Pay Calculator (2026) | Tools Maya",
+  "description": "Estimate 2026 US, UK, AU, and India take-home pay after federal, state, and payroll taxes. Compare two offers side by side and export a CSV summary.",
   "headline": "How to Estimate Your 2026 Take-Home Pay and Compare Two Job Offers Side by Side",
   "published": "2026-12-05",
   "updated": "2026-12-25",
@@ -66,8 +66,8 @@
     }
   ],
   "example": {
-    "input": "US, Monthly, $100,000 gross annual salary, Single, Texas (compared with $120,000 Scenario B)",
-    "expected": "Formatted USD monthly/annual take-home pay, effective tax rate %, directional Scenario B comparison without NaN, and downloadable CSV summary"
+    "input": "$100,000 gross annual salary, Single, and Texas",
+    "expected": "compare $100,000 vs $120,000 without NaN errors in the difference column."
   },
   "research": {
     "keyword": "2026 paycheck take home pay calculator",
@@ -142,6 +142,156 @@
             "privacy": 10,
             "maintenance": 5
           }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "concrete-calculator",
+          "problem": "Legacy concrete calculator lacks browser release test contract and current editorial guide.",
+          "change": "Add browser release test contract and refreshed editorial guide.",
+          "benefit": "Verified volume calculations for slab and footing estimates.",
+          "acceptance": "Standard slab dimensions output accurate cubic yards.",
+          "keyword": "concrete slab calculator cubic yards",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=concrete-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Listed in legacy-migration.mjs shortlist"
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/concrete-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Missing browser-test and current-editorial"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=concrete-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Client-side geometry math"
+            }
+          ],
+          "scores": { "demand": 10, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "gpa-grade-calculator",
+          "problem": "Legacy GPA calculator lacks browser release test contract and current editorial guide.",
+          "change": "Add browser release test contract and refreshed editorial guide.",
+          "benefit": "Verified weighted GPA and final grade projections.",
+          "acceptance": "Course credits and grades compute exact GPA.",
+          "keyword": "gpa final grade calculator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=gpa-grade-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Listed in legacy-migration.mjs shortlist"
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/gpa-grade-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Missing browser-test and current-editorial"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=gpa-grade-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Client-side weighted average math"
+            }
+          ],
+          "scores": { "demand": 10, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "json-to-zod-schema",
+          "problem": "TypeScript developers manually convert sample JSON payloads into Zod validation schemas.",
+          "change": "Build a client-side JSON to Zod and TypeScript type generator.",
+          "benefit": "Instant runtime validation schemas with zero data upload.",
+          "acceptance": "Valid JSON produces matching Zod object schema.",
+          "keyword": "json to zod schema generator",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://zod.dev/",
+              "checkedAt": "2026-12-25",
+              "observed": "Official Zod docs explain schema syntax but do not include a JSON converter"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+              "checkedAt": "2026-12-25",
+              "observed": "Standard JSON.parse works locally in browser"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://zod.dev/",
+              "checkedAt": "2026-12-25",
+              "observed": "Runs client-side without uploading JSON payloads"
+            }
+          ],
+          "scores": { "demand": 0, "gap": 12, "search": 0, "distinct": 0, "feasibility": 14, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "svg-optimizer-cleaner",
+          "problem": "Designers need a private client-side SVG metadata stripper and minifier.",
+          "change": "Build local SVG comment/metadata cleaner and sanitizer.",
+          "benefit": "Smaller, safer SVG files without uploading assets.",
+          "acceptance": "Synthetic SVG strips comments and script tags.",
+          "keyword": "svg optimizer online free",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://jakearchibald.github.io/svgomg/",
+              "checkedAt": "2026-12-25",
+              "observed": "Existing tools expose dense SVGO flags rather than simple sanitization"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/DOMParser",
+              "checkedAt": "2026-12-25",
+              "observed": "DOMParser handles SVG locally"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://jakearchibald.github.io/svgomg/",
+              "checkedAt": "2026-12-25",
+              "observed": "Runs client-side without uploading SVG files"
+            }
+          ],
+          "scores": { "demand": 0, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "cron-expression-tester",
+          "problem": "Developers want a quick visual breakdown of next run times for cron expressions.",
+          "change": "Build local 5-field cron parser and next-runs preview.",
+          "benefit": "Verify schedules locally before deploying jobs.",
+          "acceptance": "Valid 5-field cron displays human description and next 5 timestamps.",
+          "keyword": "cron expression tester next run",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://crontab.guru/",
+              "checkedAt": "2026-12-25",
+              "observed": "Crontab.guru is a popular reference for schedule syntax"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date",
+              "checkedAt": "2026-12-25",
+              "observed": "Date math runs locally in browser"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://crontab.guru/",
+              "checkedAt": "2026-12-25",
+              "observed": "Runs client-side without sending schedules to a server"
+            }
+          ],
+          "scores": { "demand": 0, "gap": 8, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
         }
       ]
     }
@@ -190,28 +340,61 @@
   "story": {
     "title": "Estimate Your 2026 Take-Home Pay",
     "description": "See how a $100,000 US salary breaks down into federal tax, FICA, and real monthly take-home pay, plus how to compare offers side by side.",
-    "poster": "assets/story/paycheck-calculator/poster.png",
-    "panels": [
+    "poster": {
+      "src": "/assets/story/paycheck-calculator/poster-portrait.png",
+      "alt": "Tools Maya paycheck calculator portrait preview card",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
       {
-        "kicker": "2026 Paycheck Check",
+        "kind": "hook",
         "heading": "Gross salary vs real take-home pay",
-        "text": "See federal, state, FICA, and pre-tax deductions in seconds across US, UK, AU, and IN.",
-        "image": "assets/story/paycheck-calculator/input.png",
-        "alt": "Paycheck calculator input panel showing US 2026, monthly frequency, $100,000 salary, single filer, and Texas state selection"
+        "body": "See federal, state, FICA, and pre-tax deductions in seconds across US, UK, AU, and IN.",
+        "image": {
+          "src": "/assets/story/paycheck-calculator/input-1280.png",
+          "alt": "Paycheck calculator input panel showing US 2026, monthly frequency, $100,000 salary, single filer, and Texas state selection",
+          "width": 1042,
+          "height": 271
+        }
       },
       {
-        "kicker": "Exact Breakdown",
+        "kind": "step",
+        "heading": "Set salary, frequency, and state",
+        "body": "Pick US, Monthly, $100,000 gross annual salary, Single, and Texas — or toggle hourly pay and overtime.",
+        "image": {
+          "src": "/assets/story/paycheck-calculator/input-390.png",
+          "alt": "Paycheck calculator mobile input form showing country, pay frequency, and gross annual salary",
+          "width": 312,
+          "height": 731
+        }
+      },
+      {
+        "kind": "result",
         "heading": "Compare two offers side by side",
-        "text": "Open Scenario B to compare $100,000 vs $120,000 without NaN errors in the difference column.",
-        "image": "assets/story/paycheck-calculator/result.png",
-        "alt": "Paycheck calculator result showing formatted USD monthly and annual take-home pay and effective tax rate"
+        "body": "Open Scenario B to compare $100,000 vs $120,000 without NaN errors in the difference column.",
+        "image": {
+          "src": "/assets/story/paycheck-calculator/result-1280.png",
+          "alt": "Paycheck calculator result showing formatted USD monthly and annual take-home pay and effective tax rate",
+          "width": 1042,
+          "height": 101
+        }
       },
       {
-        "kicker": "Export Locally",
+        "kind": "tip",
         "heading": "Save a CSV paystub summary",
-        "text": "Click Download CSV to keep your annual and per-period tax breakdown in a spreadsheet. Nothing is uploaded.",
-        "image": "assets/story/paycheck-calculator/result.png",
-        "alt": "Paycheck calculator output summary ready to copy, print, or download as CSV"
+        "body": "Click Download CSV to keep your annual and per-period tax breakdown in a spreadsheet. Nothing is uploaded.",
+        "image": {
+          "src": "/assets/story/paycheck-calculator/result-390.png",
+          "alt": "Paycheck calculator mobile output summary ready to copy, print, or download as CSV",
+          "width": 312,
+          "height": 261
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Plan your next paycheck locally",
+        "body": "Treat estimates as planning guidance and check your local tax rules before signing an offer."
       }
     ]
   }
