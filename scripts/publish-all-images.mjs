@@ -53,6 +53,20 @@ for(const [file,item] of Object.entries(manifest))if(file.startsWith('assets/og/
  else delete og[file];
 }
 fs.writeFileSync(ogMapFile,JSON.stringify(og,null,2)+'\n');
+
+ // Exclude only verified Catbox-hosted images from Firebase Hosting deploy.
+ // Keep failed uploads included as local fallback. This is a generated deploy manifest.
+const firebasePath='firebase.json';
+const firebase=JSON.parse(fs.readFileSync(firebasePath,'utf8'));
+const previous=firebase.hosting.ignore||[];
+firebase.hosting.ignore=previous.filter(p=>!p.startsWith('/assets/')&&!p.startsWith('/Logo/'));
+for(const [file,item] of Object.entries(manifest)){
+ if(item.status==='catbox' && fs.existsSync(file) && item.sha256===sha(file))firebase.hosting.ignore.push('/'+file);
+}
+firebase.hosting.ignore=[...new Set(firebase.hosting.ignore)];
+fs.writeFileSync(firebasePath,JSON.stringify(firebase,null,2)+'\n');
+console.log('Firebase Hosting image exclusions: '+firebase.hosting.ignore.filter(p=>p.startsWith('/assets/')||p.startsWith('/Logo/')).length);
+
 // Update image URLs in generated HTML, but never rewrite script or code assets.
 for(const dir of ['blog','stories','tools']){
  if(!fs.existsSync(dir))continue;
