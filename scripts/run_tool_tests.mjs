@@ -2515,7 +2515,7 @@ export async function runToolTests(opts = {}) {
     console.log(`Mounted: ${summary.mounted} | Interacted: ${summary.interacted} | Failures: ${summary.failures}`);
     for (const f of allFindings) {
       const icon = f.severity === 'critical' ? '🔴' : f.severity === 'high' ? '🟠' : '🟡';
-      console.log(`${icon} ${f.title}  (${f.file})`);
+      console.log(`${icon} ${f.title}  (${f.file})${f.evidence ? '\n    Evidence: ' + f.evidence : ''}`);
     }
     if (!jsdomModule) console.log('Note: jsdom not installed — mount/interaction tests skipped.');
   }
