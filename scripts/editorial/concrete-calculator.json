@@ -10,14 +10,14 @@
       "heading": "Why small measurement mistakes turn into short pours",
       "paragraphs": [
         "Ordering too little concrete mid-pour leaves cold joints and forces a rushed trip back to the hardware store. The most common cause is mixing units — multiplying feet by inches without dividing by 12 — or forgetting to account for ground unevenness, form flex, and leftover mix in the wheelbarrow.",
-        "This calculator converts every thickness, depth, rise, and run into consistent units before adding your chosen waste margin. Switching between US imperial (feet/inches, cubic yards) and metric (metres/centimetres, cubic metres) now converts inches accurately using 2.54 cm per inch instead of dividing by 12."
+        "Start with measurements in one unit system, then calculate volume and add a sensible allowance for uneven ground and spills. The calculator supports feet and inches or metres and centimetres, but check the dimensions you entered before ordering."
       ]
     },
     {
       "heading": "Choosing the right shape: slabs, footings, post holes, and stairs",
       "paragraphs": [
         "A 10×10 ft patio at 4 in thick uses 33.33 ft³ of concrete before waste; adding 10% overage brings the total to 36.67 ft³ (1.36 yd³), which rounds up to 62 bags of 80 lb pre-mixed concrete. At $6 per bag that is $372.00 before tax and tools.",
-        "Footings and fence post holes are easy to mix up when a tool shares the same depth field. In this updated version, Footing / strip keeps its own Depth (in) field defaulting to 8 in, while Post hole / fence post uses a separate Hole depth (in) field defaulting to 24 in and subtracts the wood post displacement from each cylinder while reporting gravel base separately."
+        "A strip footing and a fence post hole are different jobs. Enter the actual depth from your plans rather than relying on the calculator's starting values. Footing depth, frost requirements and post embedment depend on local building rules, soil conditions and the loads involved."
       ]
     },
     {
@@ -30,7 +30,7 @@
     {
       "heading": "Common mistakes, validation, and limits",
       "paragraphs": [
-        "Leaving a required dimension blank, entering a negative thickness, or setting waste above 50% now clears stale results instead of silently turning bad inputs into zero. Fix the highlighted field in the status line to recalculate.",
+        "A blank dimension or a negative thickness is not a valid measurement. Check each entry before trusting the result, and recalculate after correcting mistakes.",
         "Bag yields are typical estimates (0.60 ft³ for 80 lb, 0.45 ft³ for 60 lb, 0.30 ft³ for 40 lb). Always check the yield printed on the specific brand you buy, and treat the rebar grid estimate as a material takeoff guide rather than a stamped structural engineering plan."
       ]
     }
@@ -42,7 +42,7 @@
     ],
     [
       "Why do footing and post hole shapes have different default depths?",
-      "Footing strips typically start around 8 in deep, while fence post holes are commonly 24 in or deeper. Each shape now maintains its own independent depth field so switching shapes never overwrites your measurement."
+      "The calculator offers different starting values for strip footings and post holes, but these are examples, not safe construction specifications. Check local code, frost depth, soil conditions and project requirements."
     ],
     [
       "How much concrete should I add for waste?",
