@@ -125,7 +125,7 @@ export function mount(container) {
             <div id="gpa-points" style="font-size:1.5rem;font-weight:900;">—</div>
           </div>
           <div style="${card}text-align:center;">
-            <div style="font-size:0.7rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;">US 4.0 equivalent</div>
+            <div id="gpa-us-label" style="font-size:0.7rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;">US 4.0 equivalent</div>
             <div id="gpa-us" style="font-size:1.5rem;font-weight:900;">—</div>
           </div>
         </div>
@@ -237,7 +237,15 @@ export function mount(container) {
   const scaleSelect = q('#gpa-scale');
   const message = q('#gpa-msg');
   let mode = 'gpa';
-  let lastSummary = '';
+  const summaries = { gpa: '', final: '', target: '' };
+  const setSummary = (key, value) => {
+    summaries[key] = value;
+    const prefix = {gpa:'gpa', final:'fg', target:'tg'}[key];
+    q('#'+prefix+'-copy').disabled = !value;
+    q('#'+prefix+'-print').disabled = !value;
+  };
+  const readNumber = (input) => input.value.trim() === '' ? NaN : input.valueAsNumber;
+  const between = (n, min, max) => Number.isFinite(n) && n >= min && n <= max;
 
   const scaleInfo = () => SCALES[scaleSelect.value] || SCALES.us4;
 
@@ -251,6 +259,11 @@ export function mount(container) {
 
   const fillGradeOptions = (select, scale, selected) => {
     const frag = document.createDocumentFragment();
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = 'Select grade';
+    placeholder.selected = selected === '';
+    frag.appendChild(placeholder);
     GRADE_TABLES[scale].forEach((g) => {
       const opt = document.createElement('option');
       opt.value = String(g.points);
@@ -263,8 +276,7 @@ export function mount(container) {
 
   const addRow = (course = '', credits = '3', grade = '') => {
     const scale = scaleSelect.value;
-    const table = GRADE_TABLES[scale];
-    const selected = grade || String(table[1].points);
+    const selected = grade;
     const row = document.createElement('div');
     row.className = 'gpa-row';
     row.style.cssText = 'display:grid;grid-template-columns:minmax(0,1.7fr) 70px minmax(90px,1fr) 34px;gap:6px;align-items:center;min-width:0;';
@@ -275,6 +287,7 @@ export function mount(container) {
     name.placeholder = 'e.g. Biology';
     name.value = course;
     name.maxLength = 60;
+    name.setAttribute('aria-label', 'Course name (optional)');
     name.style.cssText = `${inputStyle}margin-top:0;`;
 
     const credit = document.createElement('input');
@@ -306,12 +319,9 @@ export function mount(container) {
 
   const refreshGradeOptions = () => {
     const scale = scaleSelect.value;
-    const table = GRADE_TABLES[scale];
-    container.querySelectorAll('.gpa-grade').forEach((select) => {
-      const previous = select.value;
-      const stillValid = table.some((g) => String(g.points) === previous);
-      fillGradeOptions(select, scale, stillValid ? previous : String(table[1].points));
-    });
+    // A numeric value can mean a different letter on another scale.
+    // Never silently reinterpret selected grades during a scale change.
+    container.querySelectorAll('.gpa-grade').forEach((select) => fillGradeOptions(select, scale, ''));
     calcGpa();
   };
 
@@ -319,58 +329,8 @@ export function mount(container) {
     const scale = scaleSelect.value;
     const info = SCALES[scale];
     const table = GRADE_TABLES[scale];
-    let credits = 0;
-    let points = 0;
-    let counted = 0;
-
-    rowsWrap.querySelectorAll('.gpa-row').forEach((row) => {
-      const credit = Number(row.querySelector('.gpa-credit').value);
-      const grade = Number(row.querySelector('.gpa-grade').value);
-      if (!Number.isFinite(credit) || credit <= 0 || !Number.isFinite(grade)) return;
-      const label = row.querySelector('.gpa-grade').selectedOptions[0]?.textContent || '';
-      if (label.startsWith('F')) {
-        // F still contributes credits with zero points.
-      }
-      credits += credit;
-      points += grade * credit;
-      counted += 1;
-    });
-
-    if (!counted || !credits) {
-      q('#gpa-value').textContent = '—';
-      q('#gpa-credits').textContent = '—';
-      q('#gpa-points').textContent = '—';
-      q('#gpa-us').textContent = '—';
-      q('#gpa-tone').textContent = '';
-      q('#gpa-bar').style.width = '0%';
-      lastSummary = '';
-      return;
-    }
-
-    const gpa = points / credits;
-    const tone = gpaTone(gpa, scale);
-    const us = usEquivalent(gpa, scale);
-    q('#gpa-value').textContent = scale === 'pct' ? `${fmt(gpa, 1)}%` : fmt(gpa, 2);
-    q('#gpa-credits').textContent = fmt(credits, credits % 1 ? 1 : 0);
-    q('#gpa-points').textContent = scale === 'pct' ? fmt(points, 1) : fmt(points, 2);
-    q('#gpa-us').textContent = us === null ? '—' : fmt(us, 2);
-    q('#gpa-tone').textContent = tone.label;
-    q('#gpa-tone').style.color = tone.color;
-
-    const ratio = scale === 'pct' ? gpa / 100 : gpa / info.max;
-    q('#gpa-bar').style.width = `${Math.max(2, Math.min(100, ratio * 100))}%`;
-    q('#gpa-bar').style.background = tone.color;
-
-    lastSummary = [
-      `GPA (${info.label}): ${scale === 'pct' ? `${fmt(gpa, 2)}%` : fmt(gpa, 2)}`,
-      `Courses counted: ${counted}`,
-      `Total credits: ${fmt(credits, credits % 1 ? 1 : 0)}`,
-      `Weighted points: ${fmt(points, 2)}`,
-      `US 4.0 equivalent: ${fmt(us, 2)}`
-    ].join('\n');
-
-    message.textContent = `${counted} course${counted === 1 ? '' : 's'} · ${fmt(credits, credits % 1 ? 1 : 0)} credits · weighted on the ${info.label}.`;
-    message.style.color = 'var(--muted)';
+    let credits = 0, points = 0, usPoints = 0, counted = 0, invalidCredit = false;
+    q('#gpa-us-label').textContent = scale === 'us4' ? 'US 4.0 equivalent' : 'Estimated US 4.0 GPA';
 
     const body = q('#gpa-scale-body');
     body.replaceChildren();
@@ -385,18 +345,68 @@ export function mount(container) {
       });
       body.appendChild(tr);
     });
+
+    rowsWrap.querySelectorAll('.gpa-row').forEach((row) => {
+      const selection = row.querySelector('.gpa-grade');
+      if (selection.value === '') return; // Not a grade, including the blank default.
+      const credit = readNumber(row.querySelector('.gpa-credit'));
+      const grade = Number(selection.value);
+      if (!Number.isFinite(credit) || credit < 0) { invalidCredit = true; return; }
+      if (credit === 0 || !Number.isFinite(grade)) return;
+      credits += credit;
+      points += grade * credit;
+      usPoints += usEquivalent(grade, scale) * credit;
+      counted++;
+    });
+
+    if (invalidCredit || !counted || !credits || !Number.isFinite(credits + points + usPoints)) {
+      for (const id of ['gpa-value','gpa-credits','gpa-points','gpa-us']) q('#'+id).textContent = '—';
+      q('#gpa-tone').textContent = '';
+      q('#gpa-bar').style.width = '0%';
+      message.textContent = invalidCredit ? 'Enter valid, non-negative credits for every selected grade.' : 'Select a grade and enter positive credits to calculate your GPA. Blank grades and zero-credit courses are not counted.';
+      message.style.color = invalidCredit ? '#ef4444' : 'var(--muted)';
+      setSummary('gpa', '');
+      return;
+    }
+
+    const gpa = points / credits;
+    const tone = gpaTone(gpa, scale);
+    // Convert each course first, then weight the converted points by credits.
+    // Converting the aggregate percentage instead distorts mixed-grade records.
+    const us = usPoints / credits;
+    q('#gpa-value').textContent = scale === 'pct' ? `${fmt(gpa, 1)}%` : fmt(gpa, 2);
+    q('#gpa-credits').textContent = fmt(credits, credits % 1 ? 2 : 0).replace(/(\.\d)0$/, '$1');
+    q('#gpa-points').textContent = scale === 'pct' ? fmt(points, 1) : fmt(points, 2);
+    q('#gpa-us').textContent = fmt(us, 2);
+    q('#gpa-tone').textContent = tone.label;
+    q('#gpa-tone').style.color = tone.color;
+    q('#gpa-bar').style.width = `${Math.max(2, Math.min(100, gpa / info.max * 100))}%`;
+    q('#gpa-bar').style.background = tone.color;
+    const creditText = q('#gpa-credits').textContent;
+    setSummary('gpa', [
+      `GPA (${info.label}): ${scale === 'pct' ? fmt(gpa, 1)+'%' : fmt(gpa, 2)}`,
+      `Courses counted: ${counted}`,
+      `Total credits: ${creditText}`,
+      `Weighted points: ${scale === 'pct' ? fmt(points, 1) : fmt(points, 2)}`,
+      `${scale === 'us4' ? 'US 4.0 equivalent' : 'Estimated US 4.0 GPA'}: ${fmt(us, 2)}`,
+      ...(scale === 'us4' ? [] : ['Estimate only; check your school grading policy.'])
+    ].join('\n'));
+    message.textContent = `${counted} course${counted === 1 ? '' : 's'} · ${creditText} credits · weighted on the ${info.label}.${scale === 'us4' ? '' : ' US 4.0 conversion is an estimate using the displayed scale; check your school policy.'}`;
+    message.style.color = 'var(--muted)';
   };
 
   const calcFinal = () => {
-    const current = Number(q('#fg-current').value);
-    const desired = Number(q('#fg-desired').value);
-    const weight = Number(q('#fg-weight').value);
+    const current = readNumber(q('#fg-current'));
+    const desired = readNumber(q('#fg-desired'));
+    const weight = readNumber(q('#fg-weight'));
     const resultEl = q('#fg-result');
     const msgEl = q('#fg-msg');
 
-    if (!Number.isFinite(current) || !Number.isFinite(desired) || !Number.isFinite(weight) || weight <= 0 || weight > 100) {
+    if (!between(current, 0, 100) || !between(desired, 0, 100) || !Number.isFinite(weight) || weight <= 0 || weight > 100) {
       resultEl.textContent = '—';
-      msgEl.textContent = 'Enter a current grade, a desired grade and a final weight between 1 and 100%.';
+      resultEl.style.color = '#ef4444';
+      msgEl.textContent = 'Enter both grades from 0 to 100% and a final weight greater than 0% and at most 100%.';
+      setSummary('final', '');
       return;
     }
 
@@ -407,29 +417,31 @@ export function mount(container) {
 
     if (needed <= 0) {
       msgEl.textContent = `You already have enough points — even a 0% on the final keeps you at ${fmt(desired, 1)}% or above.`;
-      lastSummary = `Final exam score needed: 0% (target already secured)\nCurrent: ${fmt(current, 1)}% · Desired: ${fmt(desired, 1)}% · Weight: ${fmt(weight, 1)}%`;
+      setSummary('final', `Final exam score needed: 0% (target already secured)\nCurrent: ${fmt(current, 1)}% · Desired: ${fmt(desired, 1)}% · Weight: ${fmt(weight, 1)}%`);
     } else if (needed > 100) {
       msgEl.textContent = `You would need ${fmt(needed, 1)}% — above 100%. Ask about extra credit, or lower the target.`;
-      lastSummary = `Final exam score needed: ${fmt(needed, 1)}% (not possible without extra credit)\nCurrent: ${fmt(current, 1)}% · Desired: ${fmt(desired, 1)}% · Weight: ${fmt(weight, 1)}%`;
+      setSummary('final', `Final exam score needed: ${fmt(needed, 1)}% (not possible without extra credit)\nCurrent: ${fmt(current, 1)}% · Desired: ${fmt(desired, 1)}% · Weight: ${fmt(weight, 1)}%`);
     } else {
       msgEl.textContent = `Score at least ${fmt(needed, 1)}% on the final exam, worth ${fmt(weight, 1)}% of the course.`;
-      lastSummary = `Final exam score needed: ${fmt(needed, 1)}%\nCurrent: ${fmt(current, 1)}% · Desired: ${fmt(desired, 1)}% · Weight: ${fmt(weight, 1)}%`;
+      setSummary('final', `Final exam score needed: ${fmt(needed, 1)}%\nCurrent: ${fmt(current, 1)}% · Desired: ${fmt(desired, 1)}% · Weight: ${fmt(weight, 1)}%`);
     }
   };
 
   const calcTarget = () => {
     const scale = q('#tg-scale').value;
     const info = SCALES[scale];
-    const current = Number(q('#tg-current').value);
-    const credits = Number(q('#tg-credits').value);
-    const target = Number(q('#tg-target').value);
-    const upcoming = Number(q('#tg-upcoming').value);
+    const current = readNumber(q('#tg-current'));
+    const credits = readNumber(q('#tg-credits'));
+    const target = readNumber(q('#tg-target'));
+    const upcoming = readNumber(q('#tg-upcoming'));
     const resultEl = q('#tg-result');
     const msgEl = q('#tg-msg');
 
-    if (!Number.isFinite(current) || !Number.isFinite(credits) || !Number.isFinite(target) || !Number.isFinite(upcoming) || upcoming <= 0) {
+    if (!between(current, 0, info.max) || !Number.isFinite(credits) || credits < 0 || !Number.isFinite(target) || target < 0 || !Number.isFinite(upcoming) || upcoming <= 0) {
       resultEl.textContent = '—';
-      msgEl.textContent = 'Enter current GPA, credits earned, target GPA and upcoming credits (more than 0).';
+      resultEl.style.color = '#ef4444';
+      msgEl.textContent = `Enter current and target GPA from 0 to ${info.max}, non-negative earned credits and positive upcoming credits.`;
+      setSummary('target', '');
       return;
     }
 
@@ -438,6 +450,7 @@ export function mount(container) {
       resultEl.textContent = '—';
       resultEl.style.color = '#ef4444';
       msgEl.textContent = `The target is above the maximum of ${info.max} on the ${info.label}.`;
+      setSummary('target', '');
       return;
     }
 
@@ -446,17 +459,17 @@ export function mount(container) {
 
     if (needed <= 0) {
       msgEl.textContent = `Your current ${fmt(current, 2)} is already at or above the target — any result keeps you there.`;
-      lastSummary = `GPA needed in ${fmt(upcoming, 1)} upcoming credits: 0\nCurrent GPA: ${fmt(current, 2)} · Target: ${fmt(target, 2)} · Credits earned: ${fmt(credits, 1)}`;
+      setSummary('target', `GPA needed in ${fmt(upcoming, 1)} upcoming credits: 0\nCurrent GPA: ${fmt(current, 2)} · Target: ${fmt(target, 2)} · Credits earned: ${fmt(credits, 1)}`);
     } else if (needed > info.max) {
       let neededCredits = 0;
       if (target < info.max) {
         neededCredits = (credits * (target - current)) / (info.max - target);
       }
       msgEl.textContent = `Not reachable in ${fmt(upcoming, 1)} credits — you would need ${scale === 'pct' ? fmt(needed, 1) + '%' : fmt(needed, 2)}, above the ${info.max} maximum.${neededCredits > 0 ? ` With a perfect record you would need about ${fmt(neededCredits, 1)} more credits.` : ''}`;
-      lastSummary = `GPA needed: ${fmt(needed, 2)} (above maximum ${info.max})\nCurrent GPA: ${fmt(current, 2)} · Target: ${fmt(target, 2)} · Upcoming credits: ${fmt(upcoming, 1)}`;
+      setSummary('target', `GPA needed: ${fmt(needed, 2)} (above maximum ${info.max})\nCurrent GPA: ${fmt(current, 2)} · Target: ${fmt(target, 2)} · Upcoming credits: ${fmt(upcoming, 1)}`);
     } else {
       msgEl.textContent = `Aim for at least ${scale === 'pct' ? fmt(needed, 1) + '%' : fmt(needed, 2)} across ${fmt(upcoming, 1)} upcoming credits to finish at ${fmt(target, 2)}.`;
-      lastSummary = `GPA needed in ${fmt(upcoming, 1)} upcoming credits: ${fmt(needed, 2)}\nCurrent GPA: ${fmt(current, 2)} · Target: ${fmt(target, 2)} · Credits earned: ${fmt(credits, 1)}`;
+      setSummary('target', `GPA needed in ${fmt(upcoming, 1)} upcoming credits: ${fmt(needed, 2)}\nCurrent GPA: ${fmt(current, 2)} · Target: ${fmt(target, 2)} · Credits earned: ${fmt(credits, 1)}`);
     }
   };
 
@@ -475,13 +488,14 @@ export function mount(container) {
   };
 
   const copySummary = async (button) => {
-    if (!lastSummary) return;
+    const summary = summaries[mode];
+    if (!summary) return;
     try {
       if (navigator.clipboard && window.isSecureContext !== false) {
-        await navigator.clipboard.writeText(lastSummary);
+        await navigator.clipboard.writeText(summary);
       } else {
         const area = document.createElement('textarea');
-        area.value = lastSummary;
+        area.value = summary;
         area.style.position = 'fixed';
         area.style.opacity = '0';
         document.body.appendChild(area);
@@ -493,7 +507,7 @@ export function mount(container) {
       button.textContent = 'Copied';
       setTimeout(() => { button.textContent = old; }, 1200);
     } catch {
-      message.textContent = 'Copy blocked — select the result and press Ctrl+C.';
+      q({gpa:'#gpa-msg',final:'#fg-msg',target:'#tg-msg'}[mode]).textContent = 'Copy blocked — select the result and press Ctrl+C.';
     }
   };
 
@@ -512,7 +526,7 @@ export function mount(container) {
 
   scaleSelect.addEventListener('change', () => {
     refreshGradeOptions();
-    calcGpa();
+    message.textContent = 'Scale changed. Course names and credits are kept; choose grades on the new scale.';
   });
   q('#gpa-add').addEventListener('click', () => addRow());
   q('#gpa-clear').addEventListener('click', () => {
@@ -533,6 +547,7 @@ export function mount(container) {
     if (rows.length <= 1) {
       rows[0].querySelector('.gpa-course').value = '';
       rows[0].querySelector('.gpa-credit').value = '3';
+      rows[0].querySelector('.gpa-grade').value = '';
       calcGpa();
       return;
     }
@@ -561,9 +576,9 @@ export function mount(container) {
   q('#gpa-copy').addEventListener('click', (event) => copySummary(event.currentTarget));
   q('#fg-copy').addEventListener('click', (event) => copySummary(event.currentTarget));
   q('#tg-copy').addEventListener('click', (event) => copySummary(event.currentTarget));
-  q('#gpa-print').addEventListener('click', () => printSummary('GPA result', lastSummary));
-  q('#fg-print').addEventListener('click', () => printSummary('Final grade result', lastSummary));
-  q('#tg-print').addEventListener('click', () => printSummary('Target GPA plan', lastSummary));
+  q('#gpa-print').addEventListener('click', () => printSummary('GPA result', summaries.gpa));
+  q('#fg-print').addEventListener('click', () => printSummary('Final grade result', summaries.final));
+  q('#tg-print').addEventListener('click', () => printSummary('Target GPA plan', summaries.target));
 
   ['', '', '', ''].forEach((_, index) => {
     const names = ['', '', '', ''];

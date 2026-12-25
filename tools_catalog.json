@@ -1455,7 +1455,7 @@
       "updatedAt": "2026-12-25",
       "features": [
         "Weighted GPA with per-course credits on the US 4.0, 10-point and percentage scales.",
-        "US 4.0 equivalent shown for every scale plus a colour-coded performance bar.",
+        "Credit-weighted US 4.0 GPA and clearly labeled estimates for alternate scales.",
         "Final Grade mode: the exact final-exam score needed for your target grade.",
         "Target GPA planner: GPA needed across upcoming credits to hit a cumulative goal.",
         "Grade reference table, copy-to-clipboard and print-ready summary.",
