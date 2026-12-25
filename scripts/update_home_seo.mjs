@@ -13,14 +13,14 @@ const toolsList = Array.isArray(catalog) ? catalog : (catalog.tools || []);
 const liveCount = toolsList.filter((t) => !t.status || t.status === 'live').length;
 
 const titleText = `${liveCount}+ Free Online Tools — PDF, Image, Tax &amp; Dev | Tools Maya`;
-const descText = `Free online tool website with ${liveCount}+ browser utilities: PDF redactor, image converter, US tax &amp; loan calculators, JSON &amp; code tools. 100% local, no uploads.`;
+const descText = `Find ${liveCount}+ free browser tools for PDFs, images, US finance, unit conversions, and developer tasks. Check each tool for privacy and service requirements.`;
 
 let html = fs.readFileSync(indexPath, 'utf8');
 
 html = html
   .replace(/<title>.*?<\/title>/, `<title>${titleText}</title>`)
   .replace(
-    /<meta name="description" content=".*?" \/>/,
+    /<meta name="description"\s+content="[^"]*" \/>/,
     `<meta name="description" content="${descText}" />`
   )
   .replace(
@@ -28,7 +28,7 @@ html = html
     `<meta property="og:title" content="${titleText}" />`
   )
   .replace(
-    /<meta property="og:description" content=".*?" \/>/,
+    /<meta property="og:description"\s+content="[^"]*" \/>/,
     `<meta property="og:description" content="${descText}" />`
   )
   .replace(
@@ -44,5 +44,6 @@ html = html
     `<meta name="twitter:description" content="${descText}" />`
   );
 
+html=html.replace(/Explore \d+\+ free online tools in one place/g,'Explore '+liveCount+'+ free online tools in one place');
 fs.writeFileSync(indexPath, html, 'utf8');
 console.log(`Updated index.html SEO tags for ${liveCount}+ live tools.`);

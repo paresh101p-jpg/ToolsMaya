@@ -6,6 +6,7 @@ const n={slug:'new-tool',status:'live',name:'New'};
 assert.deepEqual(affectedTools([t],[t,n],['tools/new-tool.js']),['new-tool']);
 assert.deepEqual(affectedTools([t],[{...t,name:'Changed'}],['tools_catalog.json']),['legacy-tool']);
 assert.deepEqual(affectedTools([t],[t],['app.js']),['legacy-tool']);
+for(const f of ['blog/legacy-tool.html','tools/legacy-tool.html','stories/legacy-tool.html','assets/story/legacy-tool/cover.png'])assert.deepEqual(affectedTools([t],[t],[f]),['legacy-tool']);
 assert.deepEqual(affectedTools([t],[t],['scripts/editorial/legacy-tool.json']),['legacy-tool']);
 assert.deepEqual(affectedTools([t],[t],['.agents/skills/toolsmaya/SKILL.md','scripts/release-tests/README.md']),[]);
 assert.deepEqual(affectedTools([t],[t],['tools/vendor/shared.js']),['legacy-tool']);

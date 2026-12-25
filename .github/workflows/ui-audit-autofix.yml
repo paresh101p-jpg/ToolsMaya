@@ -1,71 +1,27 @@
-name: Daily UI Audit & Auto-Fix
-
+name: Daily UI and Functional Diagnostics
 on:
   schedule:
-    # Runs daily at 21:43 UTC (03:13 AM IST) - off-peak minute to avoid GitHub Actions queue congestion
     - cron: '43 21 * * *'
   workflow_dispatch:
-
 permissions:
-  contents: write
-
+  contents: read
 jobs:
   ui-audit:
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
         with:
-          node-version: '20'
-
-      - name: Install Playwright
-        run: |
-          npm install --no-save --package-lock=false playwright@1.62.1
-          npx playwright install --with-deps chromium
-
-      - name: Run Functional E2E Tool Tests
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false playwright@1.62.1 amphtml-validator@1.0.38
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/site-quality.mjs
+      - name: Check migrated tool contracts; diagnostics only
+        if: always()
+        run: node scripts/release-gate.mjs --managed
+      - name: Legacy tool smoke diagnostics (not release evidence)
+        if: always()
         run: node scripts/test_all_tools.mjs
-
-      - name: Run Daily Top-5 AI Deep Check
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/daily_top5_ai_check.mjs
-
-      - name: Run UI Audit & Auto-Fix
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/ui-audit-autofix.mjs
-
-      - name: Require real functional release checks after repairs
-        run: |
-          node scripts/build_lite_catalog.mjs
-          node scripts/release-gate.mjs --base HEAD
-      - name: Check for changes
-        id: git-check
-        run: |
-          if [ -n "$(git status --porcelain)" ]; then
-            echo "changed=true" >> $GITHUB_OUTPUT
-          else
-            echo "changed=false" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Commit & Push UI Fixes
-        if: steps.git-check.outputs.changed == 'true'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "chore: daily UI audit auto-fix"
-          git push
-
-      - name: Deploy to Firebase Hosting
-        if: steps.git-check.outputs.changed == 'true'
-        uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_KRISHNA_VIBEZ }}
-          channelId: live
-          projectId: toolsmaya-web-46cb8
