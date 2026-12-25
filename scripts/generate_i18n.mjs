@@ -4,8 +4,8 @@ import path from 'path';
 import { LANGUAGES, UI_STRINGS } from './i18n.mjs';
 
 const SITE = 'https://toolsmaya.com';
-const ROLLOUT_START_MS = Date.parse('2026-12-24T00:00:00Z');
-const ROLLOUT_STEP_DAYS = 5;
+const ROLLOUT_START_MS = Date.parse('2027-01-24T00:00:00Z');
+const ROLLOUT_STEP_DAYS = 10;
 const LANG_PRIORITY = [
   'hi', 'es', 'pt', 'fr', 'de', 'ar', 'id', 'ja',
   'ru', 'ko', 'tr', 'vi', 'it', 'pl', 'nl', 'th',
@@ -51,6 +51,7 @@ const baseIndexHtml = fs.readFileSync('index.html', 'utf8');
 const newSitemapUrls = [];
 
 for (const lang of LANGUAGES) {
+  if (!unlockedLangs.has(lang.code)) continue;
   const ui = UI_STRINGS[lang.code];
   const langDir = path.join(lang.code);
   const toolsDir = path.join(lang.code, 'tools');
