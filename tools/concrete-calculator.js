@@ -24,7 +24,7 @@ const SHAPES = [
   { id: 'round', label: 'Round column', icon: '◯', fields: ['diameter', 'height', 'qty'] },
   { id: 'square', label: 'Square column', icon: '□', fields: ['side', 'height', 'qty'] },
   { id: 'stairs', label: 'Stairs', icon: '🪜', fields: ['steps', 'rise', 'run', 'width'] },
-  { id: 'posthole', label: 'Post hole / fence post', icon: '🕳️', fields: ['holeDiameter', 'postDiameter', 'depth', 'qty', 'gravel'] },
+  { id: 'posthole', label: 'Post hole / fence post', icon: '🕳️', fields: ['holeDiameter', 'postDiameter', 'holeDepth', 'qty', 'gravel'] },
   { id: 'curb', label: 'Curb and gutter', icon: '🧱', fields: ['length', 'curbHeight', 'gutterWidth', 'thickness', 'apron'] }
 ];
 
@@ -43,12 +43,11 @@ const FIELD_DEFS = {
   qty: { label: 'How many', kind: 'count', def: 1 },
   holeDiameter: { label: 'Hole diameter', kind: 'small', def: 12 },
   postDiameter: { label: 'Post diameter', kind: 'small', def: 4 },
-  depth: { label: 'Hole depth', kind: 'small', def: 24 },
-  gravel: { label: 'Gravel at bottom (in)', kind: 'small', def: 6 },
+  holeDepth: { label: 'Hole depth', kind: 'small', def: 24 },
+  gravel: { label: 'Gravel at bottom', kind: 'small', def: 6 },
   curbHeight: { label: 'Curb height', kind: 'small', def: 6 },
   gutterWidth: { label: 'Gutter width', kind: 'small', def: 18 },
-  thickness: { label: 'Slab thickness', kind: 'small', def: 4 },
-  apron: { label: 'Apron width (in)', kind: 'small', def: 12 }
+  apron: { label: 'Apron width', kind: 'small', def: 12 }
 };
 
 const UNIT_SETS = {
@@ -150,18 +149,20 @@ export function calculateConcrete(input) {
     formula = `${fmt(side, 2)} × ${fmt(side, 2)} × ${fmt(values.height, 2)} ${u.length} × ${values.qty}`;
   } else if (shape.id === 'stairs') {
     rawVolume = values.steps * 0.5 * small('rise') * small('run') * values.width;
-    formula = `${values.steps} steps × ½ × ${fmt(small('rise'), 2)} × ${fmt(small('run'), 2)} × ${fmt(small('width'), 2)} ${u.length}`;
+    formula = `${values.steps} steps × ½ × ${fmt(small('rise'), 2)} × ${fmt(small('run'), 2)} × ${fmt(values.width, 2)} ${u.length}`;
   } else if (shape.id === 'posthole') {
     // Cylinder hole minus the post displacement, times qty. Gravel sits at the
     // bottom of each hole and is reported separately.
     const holeRadius = small('holeDiameter') / 2;
     const postRadius = small('postDiameter') / 2;
-    const holeVol = Math.PI * holeRadius * holeRadius * small('depth');
-    const postVol = Math.PI * postRadius * postRadius * small('depth');
+    const postDepthVal = values.holeDepth ?? values.depth ?? 0;
+    const postDepth = postDepthVal / u.smallDivisor;
+    const holeVol = Math.PI * holeRadius * holeRadius * postDepth;
+    const postVol = Math.PI * postRadius * postRadius * postDepth;
     const concreteVol = Math.max(0, holeVol - postVol);
     gravelVol = Math.PI * holeRadius * holeRadius * small('gravel');
     rawVolume = concreteVol * values.qty;
-    formula = `${values.qty} × [π × (${fmt(small('holeDiameter'), 2)} ÷ 2)² − π × (${fmt(small('postDiameter'), 2)} ÷ 2)²] × ${fmt(small('depth'), 2)} ${u.length}`;
+    formula = `${values.qty} × [π × (${fmt(small('holeDiameter'), 2)} ÷ 2)² − π × (${fmt(small('postDiameter'), 2)} ÷ 2)²] × ${fmt(postDepth, 2)} ${u.length}`;
   } else if (shape.id === 'curb') {
     // Curb (vertical face) + gutter (flat pan) + apron (slab in front), all
     // sharing the same thickness, times length.
@@ -397,7 +398,7 @@ export function mount(container) {
     round: { diameter: 12, height: 4, qty: 1 },
     square: { side: 12, height: 4, qty: 1 },
     stairs: { steps: 4, rise: 7, run: 11, width: 3 },
-    posthole: { holeDiameter: 12, postDiameter: 4, depth: 24, qty: 1, gravel: 6 },
+    posthole: { holeDiameter: 12, postDiameter: 4, holeDepth: 24, qty: 1, gravel: 6 },
     curb: { length: 20, curbHeight: 6, gutterWidth: 18, thickness: 4, apron: 12 }
   };
 
@@ -457,11 +458,41 @@ export function mount(container) {
 
   const update = () => {
     const u = currentUnitSet();
+    const def = SHAPES.find((s) => s.id === shape);
+    const rawValues = readFields();
+    const invalidFields = [];
+    for (const key of def.fields) {
+      const raw = String(rawValues[key] ?? '').trim();
+      const parsed = toNumber(raw);
+      if (raw === '' || !Number.isFinite(parsed) || parsed < 0) {
+        invalidFields.push(FIELD_DEFS[key].label);
+      }
+    }
+    const wasteNum = toNumber(wasteInput.value);
+    if (String(wasteInput.value).trim() !== '' && (!Number.isFinite(wasteNum) || wasteNum < 0 || wasteNum > 50)) {
+      invalidFields.push('Waste (%) must be 0–50');
+    }
+    if (invalidFields.length > 0) {
+      $('cnc-res-volume').textContent = '—';
+      $('cnc-res-sub').textContent = 'Fix invalid input to calculate';
+      $('cnc-res-bags').textContent = '—';
+      $('cnc-res-bagcost').textContent = '—';
+      $('cnc-res-rmcost').textContent = '—';
+      $('cnc-res-weight').textContent = '—';
+      $('cnc-breakdown').innerHTML = '';
+      $('cnc-steps').innerHTML = '';
+      $('cnc-bag-table').innerHTML = '';
+      $('cnc-rebar-box').style.display = 'none';
+      lastText = '';
+      status.textContent = `Enter valid non-negative numbers for: ${invalidFields.join(', ')}.`;
+      return;
+    }
+
     const bagOption = u.bagOptions.find((option) => option.value === bagSelect.value) || u.bagOptions[0];
     const result = calculateConcrete({
       units,
       shape,
-      values: readFields(),
+      values: rawValues,
       waste: wasteInput.value,
       bagYield: bagOption.yield,
       bagPrice: bagPrice.value,
@@ -562,7 +593,8 @@ export function mount(container) {
     saveFields();
     const convert = (value, kind) => {
       if (kind === 'count') return value;
-      return next === 'metric' ? value / (kind === 'small' ? 12 : 3.28084) : value * (kind === 'small' ? 12 : 3.28084);
+      if (kind === 'small') return next === 'metric' ? value * 2.54 : value / 2.54;
+      return next === 'metric' ? value / 3.28084 : value * 3.28084;
     };
     Object.keys(fieldValues).forEach((shapeId) => {
       const def = SHAPES.find((s) => s.id === shapeId);
@@ -588,7 +620,7 @@ export function mount(container) {
     { label: '12 in sonotube, 4 ft tall', units: 'imperial', shape: 'round', values: { diameter: 12, height: 4, qty: 1 } },
     { label: '4-step porch stairs', units: 'imperial', shape: 'stairs', values: { steps: 4, rise: 7, run: 11, width: 3 } },
     { label: '3×3 m slab, 10 cm', units: 'metric', shape: 'slab', values: { length: 3, width: 3, thickness: 10 } },
-    { label: '6×4 in post hole, 24 in deep', units: 'imperial', shape: 'posthole', values: { holeDiameter: 12, postDiameter: 4, depth: 24, qty: 1, gravel: 6 } },
+    { label: '6×4 in post hole, 24 in deep', units: 'imperial', shape: 'posthole', values: { holeDiameter: 12, postDiameter: 4, holeDepth: 24, qty: 1, gravel: 6 } },
     { label: '20 ft curb and gutter', units: 'imperial', shape: 'curb', values: { length: 20, curbHeight: 6, gutterWidth: 18, thickness: 4, apron: 12 } }
   ];
 
