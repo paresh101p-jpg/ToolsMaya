@@ -1509,7 +1509,7 @@
       "category": "General Utilities",
       "description": "Estimate concrete volume, bags, rebar, weight and cost for slabs, footings, columns and stairs in feet or metres. Free and 100% in your browser.",
       "status": "live",
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-25",
       "features": [
         "Slab, footing, round sonotube column, square column and stairs shapes with instant volume.",
         "Imperial feet/inches and metric metres/centimetres with automatic conversion.",

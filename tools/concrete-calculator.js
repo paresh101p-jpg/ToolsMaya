@@ -24,8 +24,8 @@ const SHAPES = [
   { id: 'round', label: 'Round column', icon: '◯', fields: ['diameter', 'height', 'qty'] },
   { id: 'square', label: 'Square column', icon: '□', fields: ['side', 'height', 'qty'] },
   { id: 'stairs', label: 'Stairs', icon: '🪜', fields: ['steps', 'rise', 'run', 'width'] },
-  { id: 'posthole', label: 'Post hole / fence post', icon: '🕳️', fields: ['holeDiameter', 'postDiameter', 'depth', 'qty', 'gravel'] },
-  { id: 'curb', label: 'Curb and gutter', icon: '🧱', fields: ['length', 'curbHeight', 'gutterWidth', 'thickness', 'apron'] }
+  { id: 'posthole', label: 'Post hole / fence post', icon: '🕳️', fields: ['holeDiameter', 'postDiameter', 'holeDepth', 'qty', 'gravel'] },
+  { id: 'curb', label: 'Curb and gutter', icon: '🧱', fields: ['length', 'curbHeight', 'gutterWidth', 'curbThickness', 'apron'] }
 ];
 
 const FIELD_DEFS = {
@@ -43,11 +43,11 @@ const FIELD_DEFS = {
   qty: { label: 'How many', kind: 'count', def: 1 },
   holeDiameter: { label: 'Hole diameter', kind: 'small', def: 12 },
   postDiameter: { label: 'Post diameter', kind: 'small', def: 4 },
-  depth: { label: 'Hole depth', kind: 'small', def: 24 },
+  holeDepth: { label: 'Hole depth', kind: 'small', def: 24 },
   gravel: { label: 'Gravel at bottom (in)', kind: 'small', def: 6 },
   curbHeight: { label: 'Curb height', kind: 'small', def: 6 },
   gutterWidth: { label: 'Gutter width', kind: 'small', def: 18 },
-  thickness: { label: 'Slab thickness', kind: 'small', def: 4 },
+  curbThickness: { label: 'Slab thickness', kind: 'small', def: 4 },
   apron: { label: 'Apron width (in)', kind: 'small', def: 12 }
 };
 
@@ -156,17 +156,17 @@ export function calculateConcrete(input) {
     // bottom of each hole and is reported separately.
     const holeRadius = small('holeDiameter') / 2;
     const postRadius = small('postDiameter') / 2;
-    const holeVol = Math.PI * holeRadius * holeRadius * small('depth');
-    const postVol = Math.PI * postRadius * postRadius * small('depth');
+    const holeVol = Math.PI * holeRadius * holeRadius * small('holeDepth');
+    const postVol = Math.PI * postRadius * postRadius * small('holeDepth');
     const concreteVol = Math.max(0, holeVol - postVol);
     gravelVol = Math.PI * holeRadius * holeRadius * small('gravel');
     rawVolume = concreteVol * values.qty;
-    formula = `${values.qty} × [π × (${fmt(small('holeDiameter'), 2)} ÷ 2)² − π × (${fmt(small('postDiameter'), 2)} ÷ 2)²] × ${fmt(small('depth'), 2)} ${u.length}`;
+    formula = `${values.qty} × [π × (${fmt(small('holeDiameter'), 2)} ÷ 2)² − π × (${fmt(small('postDiameter'), 2)} ÷ 2)²] × ${fmt(small('holeDepth'), 2)} ${u.length}`;
   } else if (shape.id === 'curb') {
     // Curb (vertical face) + gutter (flat pan) + apron (slab in front), all
     // sharing the same thickness, times length.
-    rawVolume = values.length * small('thickness') * (small('curbHeight') + small('gutterWidth') + small('apron'));
-    formula = `${fmt(values.length, 2)} ${u.length} × ${fmt(small('thickness'), 2)} × (${fmt(small('curbHeight'), 2)} + ${fmt(small('gutterWidth'), 2)} + ${fmt(small('apron'), 2)}) ${u.length}`;
+    rawVolume = values.length * small('curbThickness') * (small('curbHeight') + small('gutterWidth') + small('apron'));
+    formula = `${fmt(values.length, 2)} ${u.length} × ${fmt(small('curbThickness'), 2)} × (${fmt(small('curbHeight'), 2)} + ${fmt(small('gutterWidth'), 2)} + ${fmt(small('apron'), 2)}) ${u.length}`;
   }
 
   const wastePct = Number.isFinite(toNumber(input.waste)) ? Math.max(0, toNumber(input.waste)) : 0;
@@ -397,8 +397,8 @@ export function mount(container) {
     round: { diameter: 12, height: 4, qty: 1 },
     square: { side: 12, height: 4, qty: 1 },
     stairs: { steps: 4, rise: 7, run: 11, width: 3 },
-    posthole: { holeDiameter: 12, postDiameter: 4, depth: 24, qty: 1, gravel: 6 },
-    curb: { length: 20, curbHeight: 6, gutterWidth: 18, thickness: 4, apron: 12 }
+    posthole: { holeDiameter: 12, postDiameter: 4, holeDepth: 24, qty: 1, gravel: 6 },
+    curb: { length: 20, curbHeight: 6, gutterWidth: 18, curbThickness: 4, apron: 12 }
   };
 
   const currentUnitSet = () => UNIT_SETS[units];
@@ -588,8 +588,8 @@ export function mount(container) {
     { label: '12 in sonotube, 4 ft tall', units: 'imperial', shape: 'round', values: { diameter: 12, height: 4, qty: 1 } },
     { label: '4-step porch stairs', units: 'imperial', shape: 'stairs', values: { steps: 4, rise: 7, run: 11, width: 3 } },
     { label: '3×3 m slab, 10 cm', units: 'metric', shape: 'slab', values: { length: 3, width: 3, thickness: 10 } },
-    { label: '6×4 in post hole, 24 in deep', units: 'imperial', shape: 'posthole', values: { holeDiameter: 12, postDiameter: 4, depth: 24, qty: 1, gravel: 6 } },
-    { label: '20 ft curb and gutter', units: 'imperial', shape: 'curb', values: { length: 20, curbHeight: 6, gutterWidth: 18, thickness: 4, apron: 12 } }
+    { label: '6×4 in post hole, 24 in deep', units: 'imperial', shape: 'posthole', values: { holeDiameter: 12, postDiameter: 4, holeDepth: 24, qty: 1, gravel: 6 } },
+    { label: '20 ft curb and gutter', units: 'imperial', shape: 'curb', values: { length: 20, curbHeight: 6, gutterWidth: 18, curbThickness: 4, apron: 12 } }
   ];
 
   const applyExample = (example) => {
