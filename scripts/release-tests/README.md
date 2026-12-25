@@ -20,7 +20,7 @@ The harness passes page, context, check(actual,expected,message), Node assert, b
 
 From repository root:
 - npm ci
-- npm install --no-save --package-lock=false playwright@1.55.0
+- npm install --no-save --package-lock=false playwright@1.62.1
 - npx playwright install chromium
 - node scripts/build_lite_catalog.mjs
 - node scripts/release-gate.mjs --base origin/master
