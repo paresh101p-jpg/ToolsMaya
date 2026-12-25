@@ -19,7 +19,7 @@ async function upload(file) {
   form.append('reqtype','fileupload');
   if(process.env.CATBOX_USERHASH) form.append('userhash',process.env.CATBOX_USERHASH);
   form.append('fileToUpload',new Blob([bytes]),file);
-  const ctrl=new AbortController(); const timer=setTimeout(()=>ctrl.abort(),25000);
+  const ctrl=new AbortController(); const timer=setTimeout(()=>ctrl.abort(),6000);
   try{
     const res=await fetch('https://catbox.moe/user/api.php',{method:'POST',body:form,signal:ctrl.signal});
     const url=(await res.text()).trim();
@@ -30,12 +30,15 @@ async function upload(file) {
     return url;
   } finally {clearTimeout(timer);}
 }
+let catboxUnavailable=false;
 for(const file of files){
   const local='/assets/story/'+slug+'/'+file;
   let url=manifest[file]?.url;
   if(!/^https:\/\/files\.catbox\.moe\//.test(url||'')) {
-    for(let attempt=1;attempt<=3;attempt++){
-      try{url=await upload(file);break;}catch(e){console.warn('Catbox attempt '+attempt+' failed for '+file+': '+e.message);if(attempt<3) await new Promise(r=>setTimeout(r,attempt*1500));}
+    url=null;
+    if(!catboxUnavailable) {
+      try { url=await upload(file); }
+      catch(e) { catboxUnavailable=true; console.warn('Catbox unavailable: '+e.message+'; remaining screenshots use Firebase fallback.'); }
     }
   }
   const status=url?'catbox':'local-fallback';
