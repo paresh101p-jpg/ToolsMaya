@@ -1,13 +1,17 @@
 {
-  "slug": "mortgage-calculator",
-  "title": "Mortgage Calculator Guide: Estimate P&I, Escrow, PMI & Payoff Savings | Tools Maya",
-  "description": "Learn how to calculate your real monthly mortgage payment including property tax, insurance, HOA, and PMI, plus how extra or bi-weekly payments cut interest.",
+  "title": "Mortgage Calculator Guide: P&I, Escrow, PMI & Payoff",
+  "description": "Estimate your real monthly mortgage payment with property tax, insurance, HOA, and PMI, plus see how extra or bi-weekly payments cut interest.",
   "headline": "How to Estimate Your Real Monthly Mortgage Payment (Beyond Principal and Interest)",
-  "publishedAt": "2026-12-12",
-  "updatedAt": "2026-12-26",
+  "published": "2026-12-12",
+  "updated": "2026-12-26",
   "sourceSha256": "ecf2e9f76b09ceafd44a180b6e246b80af8cdbcf096693e40f1380a2d282e90f",
-  "category": "US Finance & Tax",
   "research": {
+    "keyword": "mortgage calculator",
+    "market": "US",
+    "ideaSource": "https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/",
+    "volume": null,
+    "provider": null,
+    "checkedAt": "2026-12-26",
     "selection": {
       "chosenSlug": "mortgage-calculator",
       "approvedAt": "2026-12-26T10:50:01+05:30",
@@ -21,47 +25,93 @@
     }
   },
   "landing": {
-    "title": "Mortgage Calculator — Free P&I, Escrow, PMI & Payoff Planner | Tools Maya",
+    "title": "Mortgage Calculator — Free P&I, Escrow & Payoff Planner",
     "description": "Calculate monthly home loan payments with taxes, insurance, HOA, PMI, bi-weekly acceleration, rent vs. buy, DTI, and refinance break-even privately in your browser.",
     "tagline": "Estimate your real monthly home payment, escrow, PMI drop-off, and payoff savings locally.",
-    "intro": "A lender quote often highlights principal and interest alone, leaving out the taxes, insurance, HOA dues, and PMI that shape your actual monthly bill. Tools Maya's mortgage calculator breaks down the full payment, amortization schedule, debt-to-income ratios, rent-vs-buy horizon, and refinance break-even right in your browser.",
+    "intro": [
+      "A lender quote often highlights principal and interest alone, leaving out the taxes, insurance, HOA dues, and PMI that shape your actual monthly bill. Tools Maya's mortgage calculator breaks down the full payment, amortization schedule, debt-to-income ratios, rent-vs-buy horizon, and refinance break-even right in your browser."
+    ],
     "features": [
-      "Full monthly P&I, property tax, home insurance, HOA, and PMI breakdown",
-      "Instant validation that clears stale results and prevents exporting invalid schedules",
-      "Bi-weekly payment toggle and extra monthly/annual principal acceleration",
-      "Affordability estimate, DTI ratio badges, and refinance break-even calculator",
-      "Cumulative principal, cumulative interest, and remaining balance chart",
-      "Exportable CSV amortization schedule in monthly or yearly views"
+      ["Full Payment Breakdown", "Monthly P&I, property tax, home insurance, HOA, and PMI combined."],
+      ["Honest Input Validation", "Alerts on invalid numbers, clears stale totals, and disables CSV export."],
+      ["Bi-Weekly & Extra Payoff", "Compare accelerated schedules and extra principal savings."],
+      ["Affordability & DTI", "Max purchase price estimate plus front-end and back-end DTI badges."],
+      ["Cumulative Chart", "Visualizes cumulative principal, cumulative interest, and remaining balance."],
+      ["CSV Export", "Download full monthly or yearly amortization schedules locally."]
     ],
     "steps": [
-      "Choose your currency and enter the home price, down payment, interest rate, and loan term.",
-      "Add annual property tax, home insurance, monthly HOA dues, and PMI rate if putting less than 20% down.",
-      "Review the payment breakdown bar, summary cards, and monthly or yearly amortization schedule.",
-      "Toggle bi-weekly payments or enter extra principal payments to compare interest saved and payoff date.",
-      "Export the full amortization table to CSV for offline budgeting or lender comparison."
+      ["Enter loan details", "Choose currency, home price, down payment, interest rate, and term."],
+      ["Add escrow costs", "Enter annual property tax, home insurance, HOA fee, and PMI rate."],
+      ["Inspect breakdown", "Review the monthly payment bar, summary cards, and amortization table."],
+      ["Test payoff speed", "Toggle bi-weekly payments or add extra monthly/annual principal."],
+      ["Export schedule", "Download the amortization table as CSV for offline budgeting."]
     ],
-    "limitations": [
-      "Estimates only; lenders round interest and manage escrow adjustments differently.",
-      "Property tax assessments, insurance premiums, and HOA dues change over time."
-    ]
+    "limitations": "Estimates only; lenders round interest and manage escrow adjustments differently, and tax, insurance, and HOA costs change over time."
   },
   "example": {
-    "title": "Worked Example: $400,000 Home with 20% Down at 6.5%",
-    "inputs": [
-      "Home price: $400,000",
-      "Down payment: $80,000 (20%, so no PMI)",
-      "Loan amount: $320,000",
-      "Annual interest rate: 6.5% fixed, 30-year term (360 payments)",
-      "Property tax: $4,800/year ($400/month)",
-      "Home insurance: $1,500/year ($125/month)",
-      "HOA fee: $150/month"
-    ],
-    "outputs": [
-      "Principal & interest: $2,023/month",
-      "Estimated total monthly payment: $2,698/month",
-      "PMI: Not required (20% equity reached at closing)"
-    ],
-    "takeaway": "Escrow items add $675 per month on top of the $2,023 loan payment—roughly 25% of the total monthly housing bill."
+    "input": "$400,000 home price, $80,000 down (20%), 6.5% fixed 30-year rate, $4,800/yr property tax, $1,500/yr insurance, $150/mo HOA",
+    "expected": "$2,698/mo total payment ($2,023 P&I + $675 escrow), $320,000 loan amount, PMI not required"
+  },
+  "story": {
+    "title": "Mortgage Payment & Escrow Walkthrough",
+    "description": "Quick visual guide showing real monthly mortgage P&I, escrow, PMI drop-off, and payoff savings.",
+    "poster": {
+      "src": "/assets/story/mortgage-calculator/poster-portrait.png",
+      "alt": "Tools Maya Mortgage Calculator preview rendered on a portrait card",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "See beyond principal and interest",
+        "body": "Property tax, insurance, and HOA fees can add hundreds of dollars on top of a lender's headline quote.",
+        "image": {
+          "src": "/assets/story/mortgage-calculator/result-390.png",
+          "alt": "Tools Maya Mortgage Calculator monthly payment breakdown on mobile",
+          "width": 312,
+          "height": 235
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Enter your loan and escrow numbers",
+        "body": "Tested input: $400,000 home price, $80,000 down (20%), 6.5% fixed 30-year rate, $4,800/yr property tax, $1,500/yr insurance, $150/mo HOA.",
+        "image": {
+          "src": "/assets/story/mortgage-calculator/input-1280.png",
+          "alt": "Mortgage Calculator input form with $400,000 home price and 20% down",
+          "width": 1042,
+          "height": 287
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Review the real monthly total",
+        "body": "Observed output: $2,698/mo total payment ($2,023 P&I + $675 escrow), $320,000 loan amount, PMI not required.",
+        "image": {
+          "src": "/assets/story/mortgage-calculator/result-1280.png",
+          "alt": "Mortgage Calculator hero result showing $2,698 monthly payment breakdown",
+          "width": 1042,
+          "height": 141
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Avoid invalid or stale exports",
+        "body": "Invalid inputs show a clear alert, clear stale totals, and disable CSV export until fixed.",
+        "image": {
+          "src": "/assets/story/mortgage-calculator/input-390.png",
+          "alt": "Mortgage Calculator mobile inputs with currency and loan fields",
+          "width": 312,
+          "height": 321
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Try the Mortgage Calculator",
+        "body": "Run private P&I, escrow, PMI, bi-weekly, and refinance checks locally on Tools Maya."
+      }
+    ]
   },
   "sections": [
     {
@@ -94,29 +144,27 @@
     }
   ],
   "faqs": [
-    {
-      "question": "Is PMI required if I put 20% down?",
-      "answer": "No. Conventional mortgages generally waive PMI when your down payment is at least 20% of the home purchase price."
-    },
-    {
-      "question": "Does the calculator send my financial numbers to a server?",
-      "answer": "No. All mortgage, escrow, DTI, and refinance calculations run locally inside your browser."
-    },
-    {
-      "question": "Why does my refinance break-even say no break-even?",
-      "answer": "If the new rate and term produce a monthly P&I payment that is equal to or higher than your current payment, closing costs cannot be recovered through monthly savings alone."
-    }
+    [
+      "Is PMI required if I put 20% down?",
+      "No. Conventional mortgages generally waive PMI when your down payment is at least 20% of the home purchase price."
+    ],
+    [
+      "Does the calculator send my financial numbers to a server?",
+      "No. All mortgage, escrow, DTI, and refinance calculations run locally inside your browser."
+    ],
+    [
+      "Why does my refinance break-even say no break-even?",
+      "If the new rate and term produce a monthly P&I payment that is equal to or higher than your current payment, closing costs cannot be recovered through monthly savings alone."
+    ]
   ],
   "sources": [
     {
-      "title": "CFPB: What is private mortgage insurance?",
-      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/",
-      "checkedAt": "2026-12-26"
+      "label": "CFPB: What is private mortgage insurance?",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/"
     },
     {
-      "title": "Investor.gov: Compound Interest Calculator",
-      "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
-      "checkedAt": "2026-12-26"
+      "label": "Investor.gov: Compound Interest Calculator",
+      "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
     }
   ],
   "qualityReview": {
