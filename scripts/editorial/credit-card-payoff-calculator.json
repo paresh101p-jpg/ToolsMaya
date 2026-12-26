@@ -7,33 +7,33 @@
   "sourceSha256": "ca144313c15a2be387b9ad3b2d91275d6bb55e1c333534d7aad4bc0d696d3931",
   "sections": [
     {
-      "heading": "Avalanche vs snowball: pick the plan you'll actually stick with",
+      "heading": "Avalanche versus snowball: pick a path you will actually finish",
       "paragraphs": [
-        "Managing multiple credit cards is a pain. Let's make the choice easy. You'll pay the minimums on every account, then funnel extra cash toward one specific card.",
-        "The Avalanche method attacks the highest interest rate first to save you cash. The Snowball method clears the smallest balance first, which keeps you motivated when you're feeling overwhelmed by debt.",
-        "On the default three-card example with a $500 monthly budget, Avalanche clears everything in 23 months and costs $1,992.45 in interest. Snowball takes 24 months and costs $2,321.86, so Avalanche saves $329.41. If saving every dollar matters most, pick Avalanche. If closing one card fast keeps you moving, Snowball is a smart move too."
+        "Dealing with debt is usually a drag. We want to help you find a plan you won't abandon. Just cover your minimums, then point your spare cash at the goal.",
+        "We noticed the Avalanche approach hits the highest interest rate first to save you money. The Snowball method clears the smallest balance first, which keeps you motivated when you're feeling stuck.",
+        "Using our three-card example with a $500 budget, Avalanche clears everything in 23 months for $1,992.45. Snowball takes 24 months and costs $2,321.86. Avalanche saves $329.41. Pick the first if every dollar counts. Choose the second if closing an account fast keeps you moving. It's your call."
       ]
     },
     {
-      "heading": "What happens when you add $100 extra or a one-time windfall",
+      "heading": "Boost your speed with extra cash or windfalls",
       "paragraphs": [
-        "You don't need a huge raise to shorten your timeline. Every extra dollar above your minimums hits the principal immediately, stopping interest growth for the next month. Raising your budget from $500 to $600 cuts the Avalanche timeline to 18 months and drops total interest to $1,589.14.",
-        "If a tax refund or birthday check arrives, try the Lump-Sum Windfall field. A $1,000 windfall added in month 1 trims three months off the Avalanche plan and drops total interest to $1,527.70."
+        "You don't need a huge raise to shorten your timeline. Every extra dollar above your minimums hits the principal immediately, stopping growth for the next cycle.",
+        "Raising your budget to $600 cuts the Avalanche timeline to 18 months and drops total fees to $1,589.14.",
+        "If a tax refund arrives, try the Lump-Sum Windfall field. A $1,000 windfall added in month 1 trims three months off the plan and drops total costs to $1,527.70. Simple math."
       ]
     },
     {
-      "heading": "Why you should double-check any payoff calculator's math",
+      "heading": "Why we verify every digit in our payoff logic",
       "paragraphs": [
-        "Some calculators accidentally charge interest on top of new interest, making your debt look worse than it is. Here, we calculate interest based on your pre-interest balance. The table shows your payment, interest, principal, and ending balance so you can verify the numbers yourself."
+        "Some tools add hidden fees, making your debt look worse. We calculate based on your pre-fee balance. The table shows your payment, principal, and ending balance so you can verify the numbers yourself.",
+        "Check everything. Trust math."
       ]
     },
     {
-      "heading": "Good things to keep in mind before you lock in a plan",
+      "heading": "A few things to note before you lock in a plan",
       "paragraphs": [
-        "These schedules assume fixed APRs, no new charges, and no late fees. Your bank uses daily compounding, so your actual statement might differ by a few dollars. Even so, this provides a solid roadmap for your path to being debt-free.",
-        "It directs extra funds toward the card with the highest APR, which kills off the most expensive debt first.",
-        "The tool shows an alert and hides the result buttons until your budget covers the minimum payments required.",
-        "Your financial details stay on your own machine. Nothing ever leaves your computer."
+        "These schedules assume fixed APRs, no new charges, and no late fees. Your bank uses daily compounding, so your actual statement might differ by a few dollars. Even so, this provides a clear roadmap for your path to being debt-free.",
+        "If your budget falls below the required total, the app triggers an alert. It locks the buttons until you cover those minimums. Your financial data lives on your own hardware. Nothing leaves the device."
       ]
     }
   ],
@@ -44,7 +44,7 @@
   "faqs": [
     [
       "Why does Avalanche save more interest than Snowball?",
-      "It focuses on the card with the highest APR, which kills off the most expensive debt first."
+      "It focuses on the account with the highest APR, which kills off the most expensive debt first."
     ],
     [
       "Does a lump-sum windfall actually reduce total interest?",
@@ -52,11 +52,11 @@
     ],
     [
       "What happens if my monthly budget is lower than total minimum payments?",
-      "The tool shows an alert and hides the result buttons until your budget covers the minimum payments required."
+      "The software spots the shortfall. It disables the buttons until your input covers the required minimums."
     ],
     [
       "Is my credit card balance or APR uploaded anywhere?",
-      "Your financial details stay on your own machine. Nothing ever leaves your computer."
+      "Your financial details stay on your own hardware. Nothing ever leaves your computer."
     ]
   ],
   "sources": [
