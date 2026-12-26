@@ -43,7 +43,6 @@ jobs:
           else
             node scripts/generate_blogs.mjs --force
           fi
-      - name: Verify SEO & Audit Site
       - run: node scripts/verify_seo.mjs
       - run: node scripts/audit_site.mjs
       - name: Commit updated blogs, SEO files and bug tracker
