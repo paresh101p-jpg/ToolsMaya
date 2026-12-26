@@ -268,16 +268,7 @@ export function createHyperspace({open,home,getCatColors}) {
     const f=[...win.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex="0"]')].filter(n=>n.getClientRects().length>0);
     if(f.length){if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus()}}
   });
-  // Compact navigation retains secondary links in a disclosure menu.
-  const nav=document.querySelector('.topbar-actions');
-  if(nav){
-    const more=make('details','hs-nav-more'),summary=make('summary',null,'More ▾'),menu=make('div','hs-menu');
-    const keep=new Set(['theme-toggle','free-ai-tools-btn']);
-    [...nav.children].forEach(n=>{const href=n.getAttribute('href');if(!keep.has(n.id)&&href!=='/blog/'&&href!=='/tools/')menu.append(n)});
-    const maya=btn('Open Maya assistant','Maya assistant','btn-ghost',()=>{more.open=false;const opener=document.getElementById('tm-dock-chat');if(opener){opener.click();}else{window.dispatchEvent(new Event('mousemove'));setTimeout(()=>document.getElementById('tm-dock-chat')?.click(),450);}});
-    const share=btn('Share this page','Share page','btn-ghost',()=>{more.open=false;document.getElementById('tm-float-share')?.click()});
-    menu.append(maya,share);more.append(summary,menu);nav.append(more);
-  }
+  // Keep all header navigation links visible directly inside the sticky topbar.
   // One-shot feedback only for intentional actions, not typing/dragging or runtime errors.
   document.addEventListener('click',e=>{
     const target=e.target;
