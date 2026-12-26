@@ -352,17 +352,17 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/us-federal-income-tax-calculator</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://files.catbox.moe/yawhc5.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/stories/us-federal-income-tax-calculator</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/story/us-federal-income-tax-calculator/poster-portrait.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/ev-charging-cost-calculator</loc>
@@ -8933,6 +8933,13 @@
     <image:image><image:loc>https://toolsmaya.com/assets/story/rsu-tax-calculator/poster-portrait.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/us-federal-income-tax-calculator</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://files.catbox.moe/yawhc5.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -8945,6 +8952,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://files.catbox.moe/npiwfl.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/archery-calculator</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://files.catbox.moe/73hmr1.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/credit-card-payoff-calculator</loc>
@@ -8965,14 +8979,14 @@
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.comnull</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/blog-cover-fallback.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/freelance-transition-guide-financial-roadmap</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/freelance-transition-guide-financial-roadmap.webp?v=3218109a38c1</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/blog-cover-fallback.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/rsu-tax-calculator</loc>
@@ -13028,13 +13042,6 @@
     <image:image><image:loc>https://files.catbox.moe/h2ozy4.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://toolsmaya.com/blog/archery-calculator</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://files.catbox.moe/73hmr1.webp</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://toolsmaya.com/blog/bulk-webp-avif-converter</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
@@ -13355,13 +13362,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://files.catbox.moe/aarus8.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/us-federal-income-tax-calculator</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://files.catbox.moe/yawhc5.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/hourly-to-salary-overtime</loc>

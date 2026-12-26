@@ -1,0 +1,623 @@
+{
+  "title": "2026 Federal Income Tax Calculator: IRS Figures & Worked Examples",
+  "description": "Estimate 2026 federal, FICA, capital gains and state tax with current IRS deductions, brackets and Child Tax Credit. See a worked example and limits.",
+  "headline": "How to Estimate Your 2026 Federal Tax Bill Without Stale IRS Numbers",
+  "published": "2026-12-06",
+  "updated": "2026-12-26",
+  "sourceSha256": "1a731529784a08621cb42084754fe0c344f5d6119779a6cc486c460f7e006806",
+  "sections": [
+    {
+      "heading": "The 2026 figures that matter most",
+      "paragraphs": [
+        "Tax year 2026 runs from January 1 through December 31, 2026, and you file that return in 2027. We rebuilt our federal estimator around the IRS figures published for 2026. The deduction and wage cap on your screen now match the rules you'll actually file under.",
+        "The standard deduction is $16,100 for Single, $32,200 for Married Filing Jointly, and $24,150 for Head of Household. If you're 65 or older or blind, you add $2,050 for each qualifying unmarried filer or $1,650 for each qualifying spouse on a joint return.",
+        "Social Security tax stops at $184,500 of wages in 2026, up from $176,100 the year before. That's 6.2% on the capped amount. Medicare takes 1.45% of every wage dollar, plus 0.9% above $200,000 for Single and Head of Household or $250,000 for joint filers.",
+        "The Child Tax Credit rose to $2,200 per qualifying child under 17. It starts to shrink by $50 for each $1,000, or part of $1,000, above $200,000 of adjusted gross income, or $400,000 on a joint return."
+      ]
+    },
+    {
+      "heading": "How your wages turn into a federal estimate",
+      "paragraphs": [
+        "Start with Gross Annual Income and pick a Pay Frequency. Annual, Monthly, Bi-weekly, and Weekly all convert to a yearly wage figure before any tax math happens. Enter pre-tax 401(k) or traditional IRA contributions next to lower adjusted gross income.",
+        "Subtract the standard deduction and any age or blindness additions. What's left is Taxable Income, and the bracket table splits it across the seven 2026 rates from 10% up to 37%. Single filers reach the 12% bracket above $11,925 and the 22% bracket above $48,475.",
+        "Your marginal bracket is the rate on your next dollar. Effective rate is net ordinary tax divided by adjusted gross income. That figure almost always sits lower than your top bracket. Credits come off the tax bill, not off your income. This tool applies the child credit and $500 credit for other dependents against ordinary tax, then caps total credits at that tax.",
+        "Federal Tax Already Withheld sets the Refund or Amount Owed line. The combined total folds in FICA, any capital gains tax, the net investment income tax, and the state estimate you select."
+      ]
+    },
+    {
+      "heading": "Investment income stacks on top",
+      "paragraphs": [
+        "Short-term capital gains follow ordinary rates. Long-term gains and qualified dividends sit in their own stack above ordinary taxable income. The 2026 0% ceiling reaches $49,450 for Single, $98,900 for Married Filing Jointly, and $66,200 for Head of Household.",
+        "Above those ceilings, the preferential rate is 15% up to $545,500 Single, $613,700 joint, or $579,600 Head of Household, then 20%. The 3.8% Net Investment Income Tax uses the smaller of two amounts: your investment income, or modified adjusted gross income above $200,000 Single or $250,000 joint.",
+        "That stacking order matters. A large ordinary income year can push long-term gains straight into the 15% or 20% band even when the gain itself looks modest."
+      ]
+    },
+    {
+      "heading": "Where the estimate stops",
+      "paragraphs": [
+        "State tax uses one approximate flat or top-marginal rate per state, not full progressive state brackets, local taxes, or state-specific credits. Nine states show a zero rate because they don't tax wage income. Check your own state return for the exact number.",
+        "We don't model the refundable Additional Child Tax Credit, alternative minimum tax, self-employment tax, itemized deductions, or phaseouts of itemized deductions. The federal numbers are estimates for planning, not tax advice or a substitute for filing software.",
+        "Currency selection changes only how figures are displayed. The underlying tax math stays in US dollars, because IRS brackets and thresholds are US tax law."
+      ]
+    },
+    {
+      "heading": "Use the checks built into the tool",
+      "paragraphs": [
+        "Blank, negative, or fractional entries trigger a warning and wipe old results. That stops a stale tax bill from sitting on screen while you're mid-edit. Press Clear to return to the $75,000 Single default. Compare Two Scenarios copies your entries so you can test a raise or another filing status.",
+        "Watch the bracket table and the filing-status comparison together. Small income changes near a bracket line often move the marginal rate while leaving your effective rate close to where it started."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "What is the 2026 standard deduction for a single filer?",
+      "It's $16,100 for Single, $32,200 for Married Filing Jointly, and $24,150 for Head of Household. Add $2,050 for each qualifying 65+ or blind unmarried filer, or $1,650 per qualifying spouse on a joint return."
+    ],
+    [
+      "How much is the 2026 Child Tax Credit per child?",
+      "Up to $2,200 per qualifying child under 17. The credit begins to phase out at $200,000 of adjusted gross income, or $400,000 for married couples filing jointly."
+    ],
+    [
+      "When does Social Security tax stop in 2026?",
+      "At $184,500 of wages. The employee rate is 6.2%, which puts the yearly maximum at $11,439. Medicare has no wage cap."
+    ],
+    [
+      "Are long-term capital gains taxed at ordinary income rates?",
+      "No. Qualified dividends and long-term gains stack on your ordinary taxable income and use 0%, 15%, or 20% brackets. Short-term gains do use ordinary rates."
+    ],
+    [
+      "Does the state tax estimate handle progressive state brackets?",
+      "No. It applies one approximate flat or top-marginal rate for the state you pick. Your actual state bill can be lower or higher depending on brackets and credits."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "IRS Rev. Proc. 2025-32 — 2026 tax brackets, standard deduction, capital gains thresholds and Child Tax Credit",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+      "label": "IRS Publication 15 — 2026 Social Security wage base and supplemental wage rules",
+      "url": "https://www.irs.gov/publications/p15"
+    }
+  ],
+  "example": {
+    "input": "Single · Gross Annual Income $95,000 · 401(k) $0 · 1 Dependent Child (<17) · State None · Withheld $0",
+    "expected": "Taxable $78,900 · Federal Tax Before Credits $12,272 · Credits $2,200 · Net Federal Tax $10,072 · Effective Rate 10.6% · FICA $7,268 · Combined All Taxes $17,340 · Amount owed −$17,340"
+  },
+  "story": {
+    "title": "2026 Federal Tax Math, Checked Against IRS Figures",
+    "description": "See a real 2026 Single filer estimate with the $16,100 deduction, $2,200 Child Tax Credit, bracket breakdown, and 2026 FICA cap.",
+    "poster": {
+      "src": "/assets/story/us-federal-income-tax-calculator/poster-portrait.png",
+      "alt": "2026 US Federal Income Tax Calculator portrait preview with verified Single filer results",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "2026 tax numbers, not last year's",
+        "body": "The standard deduction is $16,100 Single and the Social Security wage cap is $184,500. See what that does to a real paycheck estimate.",
+        "image": {
+          "src": "/assets/story/us-federal-income-tax-calculator/result-390.png",
+          "alt": "Mobile federal tax estimate cards showing 2026 taxable income and net federal tax",
+          "width": 312,
+          "height": 1149
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Enter a 2026 Single filer",
+        "body": "Single · Gross Annual Income $95,000 · 401(k) $0 · 1 Dependent Child (<17) · State None · Withheld $0",
+        "image": {
+          "src": "/assets/story/us-federal-income-tax-calculator/input-1280.png",
+          "alt": "Desktop income and profile entries for a Single filer earning $95,000 with one child",
+          "width": 1042,
+          "height": 405
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Read the verified breakdown",
+        "body": "Taxable $78,900 · Federal Tax Before Credits $12,272 · Credits $2,200 · Net Federal Tax $10,072 · Effective Rate 10.6% · FICA $7,268 · Combined All Taxes $17,340 · Amount owed −$17,340",
+        "image": {
+          "src": "/assets/story/us-federal-income-tax-calculator/result-1280.png",
+          "alt": "Desktop output cards with taxable income, credits, effective rate, FICA and combined tax",
+          "width": 1042,
+          "height": 429
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Compare scenarios or fix a typo",
+        "body": "Blank or negative fields clear stale results right away. Open Compare Two Scenarios to copy your entries and test a raise or another filing status.",
+        "image": {
+          "src": "/assets/story/us-federal-income-tax-calculator/input-390.png",
+          "alt": "Mobile input form with 2026 income, filing status and dependent fields",
+          "width": 312,
+          "height": 1010
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Estimate your own 2026 tax",
+        "body": "Open the US Federal Income Tax Calculator to check brackets, credits, FICA, capital gains and an approximate state tax in one place."
+      }
+    ]
+  },
+  "landing": {
+    "title": "US Federal Income Tax Calculator 2026 — Free & Private",
+    "description": "Estimate 2026 federal income tax, FICA, capital gains and state tax with IRS brackets, standard deduction and the $2,200 Child Tax Credit.",
+    "tagline": "Check your 2026 federal tax estimate against current IRS rules.",
+    "intro": [
+      "Enter wages, filing status, pre-tax contributions, dependents and withholding to see a bracket-by-bracket 2026 federal tax estimate. The tool also covers FICA, short-term and long-term gains, qualified dividends, the net investment income tax and an approximate state rate."
+    ],
+    "features": [
+      [
+        "2026 IRS deductions and brackets",
+        "Uses the $16,100 Single, $32,200 joint and $24,150 Head of Household deductions plus age and blindness additions."
+      ],
+      [
+        "Credits and FICA",
+        "Includes the $2,200 Child Tax Credit with income phaseout, $500 other-dependent credit, and the $184,500 Social Security wage cap."
+      ],
+      [
+        "Investment income detail",
+        "Separates short-term gains, long-term gains and qualified dividends, then applies 2026 preferential ceilings and the 3.8% NIIT."
+      ],
+      [
+        "Filing-status comparison",
+        "Shows taxable income, ordinary tax, FICA, NIIT, state tax and refund or owed across all three filing statuses."
+      ],
+      [
+        "Two-scenario comparison",
+        "Copy your entries to Scenario B and see the exact dollar difference for a raise, contribution or filing-status change."
+      ],
+      [
+        "Strict input checks",
+        "Blank, negative or fractional dependent entries clear stale results with a clear on-screen warning."
+      ]
+    ],
+    "steps": [
+      [
+        "Set pay and status",
+        "Enter gross income, choose a pay frequency, filing status and state."
+      ],
+      [
+        "Add deductions and dependents",
+        "Fill in pre-tax retirement contributions, age or blindness boxes, and dependent counts."
+      ],
+      [
+        "Include withholding and investments",
+        "Enter federal tax already withheld plus any capital gains or qualified dividends."
+      ],
+      [
+        "Read the breakdown",
+        "Check the summary cards, bracket table and three-status comparison."
+      ],
+      [
+        "Compare or copy",
+        "Add Scenario B for a side-by-side difference, or copy your results."
+      ]
+    ],
+    "limitations": "Estimates only: state tax uses one approximate rate per state, and the tool does not model the refundable Additional Child Tax Credit, AMT, itemized deductions or self-employment tax. Figures stay in your browser and are not tax advice."
+  },
+  "research": {
+    "ideaSource": "https://toolsmaya.com/?tool=us-federal-income-tax-calculator",
+    "keyword": "2026 federal income tax calculator",
+    "market": "US",
+    "volume": null,
+    "provider": null,
+    "checkedAt": "2026-12-26",
+    "selection": {
+      "chosenSlug": "us-federal-income-tax-calculator",
+      "approvedAt": "2026-12-26",
+      "approval": "approved",
+      "candidates": [
+        {
+          "mode": "repair",
+          "critical": true,
+          "slug": "us-federal-income-tax-calculator",
+          "problem": "The live tool is labeled tax year 2026-27 but still uses 2025 IRS constants for the standard deduction, Social Security wage base, long-term capital gains 0% threshold, aged/blind addition, and Child Tax Credit. A Single filer with $100,000 wages is overcharged about $1,210 in federal income tax and hits the Social Security cap $8,400 too early.",
+          "reproduction": "Open https://toolsmaya.com/?tool=us-federal-income-tax-calculator, keep Single, enter 100000 wages and 0 withholding. The rendered breakdown applies a $15,000 standard deduction (2026 official value is $16,100) and caps Social Security tax at $176,100 (2026 official wage base is $184,500).",
+          "change": "Replace the stale constants with verified 2026 IRS values from Rev. Proc. 2025-32, Pub. 15 Table 3, and the IRS Child Tax Credit page; add real-browser regression tests with independently computed expected tax figures, plus current editorial guide, story media and landing page.",
+          "benefit": "US filers estimating 2026 tax liability, refund or amount owed get IRS-accurate numbers instead of an overstated bill, and the error cannot silently return.",
+          "acceptance": "Single $100,000 wages uses $16,100 standard deduction and $184,500 FICA cap; MFJ uses $32,200; HOH uses $24,150; LTCG 0% threshold is $49,450 single; aged/blind addition is $2,050 unmarried and $1,650 married; CTC is $2,200 per qualifying child. Six or more real-browser cases pass at 1280px and 390px including invalid-input recovery.",
+          "keyword": "2026 federal income tax calculator",
+          "evidence": [
+            {
+              "kind": "bug",
+              "url": "https://toolsmaya.com/tools/us-federal-income-tax-calculator.js",
+              "checkedAt": "2026-12-26",
+              "observed": "Live JavaScript contains STD_DED = { single: 15000, married: 30000, hoh: 22500 }, FICA_SS_WAGE_BASE = 176100, LTCG single 0% threshold 47025, AGE_ADD 2000/1600, and ctc = p.kids * 2000."
+            },
+            {
+              "kind": "gap",
+              "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+              "checkedAt": "2026-12-26",
+              "observed": "Rev. Proc. 2025-32 Section 4.14 sets 2026 standard deduction at $16,100 single, $32,200 married joint, $24,150 head of household and aged/blind addition at $2,050 unmarried, $1,650 married; Section 4.03 sets 2026 LTCG 0% thresholds at $49,450 single, $98,900 joint, $66,200 HOH."
+            },
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=us-federal-income-tax-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Live catalog entry is titled US Federal Income Tax Calculator 2026-27 and describes 2026 federal brackets, standard deduction and Child Tax Credit."
+            },
+            {
+              "kind": "search",
+              "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit",
+              "checkedAt": "2026-12-26",
+              "observed": "Official IRS page states the Child Tax Credit is worth up to $2,200 per qualifying child and the Additional Child Tax Credit up to $1,700 for 2026; US keyword monthly volume is Not verified."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/?tool=paycheck-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Paycheck calculator estimates periodic take-home pay, while this tool covers annual tax liability, refund/owed, capital gains and NIIT."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/tools/us-federal-income-tax-calculator.js",
+              "checkedAt": "2026-12-26",
+              "observed": "Tax constants are isolated top-level values in a single 817-line client-side module; no server or external API dependency."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/tools/us-federal-income-tax-calculator.js",
+              "checkedAt": "2026-12-26",
+              "observed": "All income, withholding and family inputs stay in the browser with no network submission."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://www.irs.gov/publications/p15",
+              "checkedAt": "2026-12-26",
+              "observed": "Pub. 15 Table 3 lists the 2026 Social Security wage base as $184,500 (12.4% total) and 2027 as $192,300, giving a checkable annual update source."
+            }
+          ],
+          "scores": {
+            "demand": 16,
+            "gap": 20,
+            "search": 0,
+            "distinct": 10,
+            "feasibility": 14,
+            "privacy": 9,
+            "maintenance": 5
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "us-bonus-tax-calculator",
+          "problem": "Year-end bonus recipients cannot easily estimate one-time supplemental wage withholding. Tools Maya's paycheck-calculator spreads an annual bonus evenly across 12 pay periods instead of applying the IRS optional flat 22% supplemental rate.",
+          "change": "Build a dedicated client-side bonus estimator with IRS flat 22% / 37% above $1M withholding, optional W-4 aggregate method, 2026 FICA wage-base offset, additional Medicare tax, custom state supplemental rate, and an annualized-vs-flat comparison.",
+          "benefit": "Employees can see the actual cash they will receive from a bonus check before spending it, including FICA and state withholding.",
+          "acceptance": "$10,000 bonus with flat federal 22%, 6.2% SS and 1.45% Medicare yields $7,035 net; 37% rate applies only above $1,000,000 of supplemental wages; invalid or empty inputs clear stale results.",
+          "keyword": "bonus tax calculator 2026",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/tools/paycheck-calculator.js",
+              "checkedAt": "2026-12-26",
+              "observed": "Bonus is added to annual gross and divided across pay periods; no flat supplemental-wage withholding mode exists."
+            },
+            {
+              "kind": "demand",
+              "url": "https://www.irs.gov/publications/p15",
+              "checkedAt": "2026-12-26",
+              "observed": "Section 7 documents flat 22% optional supplemental wage withholding and the mandatory 37% rate above $1 million, with worked bonus examples."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/?tool=rsu-tax-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Existing RSU calculator models equity vesting withholding, not cash bonus checks with FICA wage-base offsets and state supplemental rates."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://www.irs.gov/taxtopics/tc751",
+              "checkedAt": "2026-12-26",
+              "observed": "Additional Medicare Tax is 0.9% above $200,000 single / $250,000 married, so all needed federal rules are deterministic public formulas."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=paycheck-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Tools Maya pay tools run fully in-browser with no sign-up or upload, matching site privacy contract."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://www.irs.gov/publications/p15",
+              "checkedAt": "2026-12-26",
+              "observed": "Pub. 15 is updated annually with the supplemental flat rate, $1 million threshold and Social Security wage base, giving one checkable maintenance source."
+            }
+          ],
+          "scores": {
+            "demand": 14,
+            "gap": 16,
+            "search": 0,
+            "distinct": 12,
+            "feasibility": 12,
+            "privacy": 9,
+            "maintenance": 4
+          }
+        },
+        {
+          "mode": "repair",
+          "slug": "us-w4-withholding-calculator",
+          "problem": "The W-4 withholding tool still uses 2025 standard deductions ($15,000/$30,000/$22,500) and $2,000 Step 3 dependent credit, overstating federal withholding for 2026.",
+          "change": "Update constants to 2026 IRS values ($16,100/$32,200/$24,150 and $2,200 qualifying child credit) and add independent regression tests.",
+          "benefit": "Workers setting 2026 W-4 withholding get an estimate aligned with the current tax year.",
+          "acceptance": "Single $100,000 annual salary uses $16,100 standard deduction; Step 3 credit uses $2,200 per child.",
+          "keyword": "2026 w4 withholding calculator",
+          "evidence": [
+            {
+              "kind": "bug",
+              "url": "https://toolsmaya.com/tools/us-w4-withholding-calculator.js",
+              "checkedAt": "2026-12-26",
+              "observed": "Source defines STANDARD_DEDUCTION single 15000, mfj 30000, hoh 22500 and step3Credit = children * 2000."
+            },
+            {
+              "kind": "gap",
+              "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+              "checkedAt": "2026-12-26",
+              "observed": "2026 standard deduction is $16,100 single, $32,200 joint, $24,150 HOH."
+            },
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=us-w4-withholding-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Live catalog describes the tool as a US W-4 Tax Withholding Calculator with per-paycheck federal tax estimates."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/?tool=us-federal-income-tax-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "W-4 tool models Step 3 dependent credits and Step 4 adjustments per pay period, distinct from annual refund and capital gains planning."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/tools/us-w4-withholding-calculator.js",
+              "checkedAt": "2026-12-26",
+              "observed": "Standard deduction and dependent credit are top-level constants in a self-contained client-side module."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/tools/us-w4-withholding-calculator.js",
+              "checkedAt": "2026-12-26",
+              "observed": "W-4 inputs are calculated in the browser with no server submission."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit",
+              "checkedAt": "2026-12-26",
+              "observed": "IRS publishes the annual qualifying child credit amount ($2,200 for 2026) for yearly verification."
+            }
+          ],
+          "scores": {
+            "demand": 12,
+            "gap": 14,
+            "search": 0,
+            "distinct": 8,
+            "feasibility": 12,
+            "privacy": 8,
+            "maintenance": 4
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "us-car-lease-payment-calculator",
+          "problem": "No Tools Maya tool breaks down a US car lease payment from capitalized cost, residual value, money factor, term and sales tax.",
+          "change": "Build a client-side lease payment estimator with cap-cost reductions, money-factor-to-APR conversion, sales tax on monthly payment or upfront cap-cost tax option, and a buyout comparison summary.",
+          "benefit": "Shoppers can verify dealer lease quotes and understand how down payments and residuals move the monthly bill.",
+          "acceptance": "Cap cost $30,000, residual $18,000, money factor 0.0025, 36 months gives $400 monthly base payment before tax; invalid inputs clear output.",
+          "keyword": "car lease payment calculator",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/tools_catalog.json",
+              "checkedAt": "2026-12-26",
+              "observed": "Catalog contains no car lease, residual value or money factor tool across 633 live slugs."
+            },
+            {
+              "kind": "demand",
+              "url": "https://www.consumerfinance.gov/ask-cfpb/should-i-buy-or-lease-a-car-en-1403/",
+              "checkedAt": "2026-12-26",
+              "observed": "CFPB publishes consumer guidance on comparing a car lease with buying, including lease terms and costs."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/?tool=auto-loan-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Existing auto loan calculator amortizes a loan to zero balance rather than a lease residual with money factor finance charge."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-car-lease-en-2112/",
+              "checkedAt": "2026-12-26",
+              "observed": "CFPB explains lease structure (capitalized cost, residual, monthly payment), which maps to deterministic client-side arithmetic."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=auto-loan-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Tools Maya finance calculators are client-side with no upload, matching site-wide privacy behavior."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://www.consumerfinance.gov/consumer-tools/auto-loans/answers/key-terms/",
+              "checkedAt": "2026-12-26",
+              "observed": "CFPB maintains stable consumer definitions of lease terms; state sales-tax treatment stays user-entered to avoid stale rate tables."
+            }
+          ],
+          "scores": {
+            "demand": 12,
+            "gap": 14,
+            "search": 0,
+            "distinct": 12,
+            "feasibility": 11,
+            "privacy": 9,
+            "maintenance": 3
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "paycheck-calculator",
+          "problem": "Annual bonus input in the US paycheck tool is folded into yearly wages and spread evenly across paychecks, which misleads someone estimating a single supplemental bonus payment.",
+          "change": "Add an optional one-time supplemental bonus mode using IRS flat 22% / 37% withholding alongside the existing annualized bonus behavior, preserving all four countries and current outputs.",
+          "benefit": "One tool could cover both salary planning and a one-off bonus check without sending users elsewhere.",
+          "acceptance": "Default behavior stays unchanged; selecting supplemental mode applies flat 22% federal withholding plus FICA and lets users compare both methods.",
+          "keyword": "bonus paycheck calculator",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/tools/paycheck-calculator.js",
+              "checkedAt": "2026-12-26",
+              "observed": "calcUS computes taxable = clamp0(gross + bonus - k - health - deduction) on annual figures, with no supplemental withholding branch."
+            },
+            {
+              "kind": "demand",
+              "url": "https://www.irs.gov/publications/p15",
+              "checkedAt": "2026-12-26",
+              "observed": "IRS documents both flat 22% supplemental withholding and the aggregate method for bonuses paid with regular wages."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/tools/paycheck-calculator.js",
+              "checkedAt": "2026-12-26",
+              "observed": "Tool is 52 KB with four country calculators and extensive existing tests, so a new mode carries broader regression risk."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=paycheck-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Client-side calculation with CSV export and no server upload."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/?tool=us-federal-income-tax-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Paycheck calculator covers four countries and periodic take-home, while a dedicated bonus tool would focus solely on US supplemental wage rules."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://www.irs.gov/publications/p15",
+              "checkedAt": "2026-12-26",
+              "observed": "Annual IRS Pub. 15 updates to supplemental rates and wage bases would require keeping a second payroll formula in sync."
+            }
+          ],
+          "scores": {
+            "demand": 14,
+            "gap": 10,
+            "search": 0,
+            "distinct": 8,
+            "feasibility": 10,
+            "privacy": 8,
+            "maintenance": 3
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "us-child-tax-credit-estimator",
+          "problem": "No Tools Maya tool estimates the 2026 Child Tax Credit and Additional Child Tax Credit from income, filing status and qualifying children.",
+          "change": "Build a client-side 2026 CTC estimator with $2,200 per child, $1,700 ACTC refundable cap, MAGI phaseout and dependent-credit comparison, clearly flagging nonrefundable vs refundable portions.",
+          "benefit": "Families can check how much of the credit reduces tax and how much could come back as a refund before filing.",
+          "acceptance": "Two qualifying children at $60,000 MAGI yield $4,400 nonrefundable CTC; phaseout begins at $200,000 single / $400,000 joint.",
+          "keyword": "2026 child tax credit calculator",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/tools_catalog.json",
+              "checkedAt": "2026-12-26",
+              "observed": "No child tax credit estimator exists among 633 live tools; only a childcare cost planner matches the word child."
+            },
+            {
+              "kind": "demand",
+              "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit",
+              "checkedAt": "2026-12-26",
+              "observed": "IRS states the credit is worth up to $2,200 per qualifying child and ACTC up to $1,700, with income limits and refundable rules."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/?tool=us-federal-income-tax-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "The existing federal income tax tool only takes a simple child count and CTC phaseout without a dedicated refundable-credit breakdown."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+              "checkedAt": "2026-12-26",
+              "observed": "Inflation-adjusted income thresholds and credit parameters are published for 2026, allowing deterministic local math."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=us-federal-income-tax-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Family income and dependent details stay in the browser on comparable Tools Maya tax tools."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit",
+              "checkedAt": "2026-12-26",
+              "observed": "Credit amount, ACTC cap and phaseout thresholds are published by IRS and change with legislation and inflation each year."
+            }
+          ],
+          "scores": {
+            "demand": 12,
+            "gap": 12,
+            "search": 0,
+            "distinct": 10,
+            "feasibility": 10,
+            "privacy": 9,
+            "maintenance": 3
+          }
+        }
+      ]
+    }
+  },
+  "qualityReview": {
+    "userProblem": "The live US federal income tax calculator was labeled 2026-27 but used 2025 IRS constants for the standard deduction, aged/blind addition, Social Security wage base, capital gains 0% ceiling and Child Tax Credit, overstating tax for 2026 filers.",
+    "originalValue": "Verified 2026 IRS constants, $2,200 Child Tax Credit with correct $50 per $1,000-or-fraction phaseout, fixed capital gains stacking and top bracket label, removal of duplicate status-comparison math, and strict input validation that clears stale results.",
+    "limitations": "Planning estimate with approximate flat or top-marginal state rates; no refundable Additional Child Tax Credit, AMT, itemized deductions or self-employment tax.",
+    "intentDifference": "Landing describes controls, verified 2026 figures and quick start; the editorial guide explains how wages, credits, gains and FICA interact and where the estimate stops.",
+    "testEvidence": "8 real Chromium release-test cases passed at 1280px and 390px in GitHub Actions capture run 51970391975 for commit 584cc8b7d, with 8 independent assertions per viewport on the captured case and real desktop/mobile PNGs.",
+    "verifiedClaims": [
+      {
+        "claim": "2026 standard deduction is $16,100 Single, $32,200 Married Filing Jointly, $24,150 Head of Household; aged/blind addition is $2,050 unmarried and $1,650 married per person; LTCG 0% ceilings are $49,450 / $98,900 / $66,200 and 15% ceilings are $545,500 / $613,700 / $579,600; CTC is $2,200 max and $1,700 refundable portion.",
+        "evidence": "IRS Rev. Proc. 2025-32 sections 4.03, 4.14 and .05 checked at https://www.irs.gov/pub/irs-drop/rp-25-32.pdf on 2026-12-26."
+      },
+      {
+        "claim": "A Single filer with $95,000 wages, $401(k) $0, one dependent child under 17 and no withholding has $78,900 taxable income, $12,272 federal tax before credits, $2,200 CTC, $10,072 net federal tax, 10.6% effective rate, $7,268 FICA, $17,340 combined all taxes and $17,340 owed.",
+        "evidence": "Independently computed from 2026 IRS bracket and FICA rules, then verified in GitHub Actions Chromium run 51970391975 (8 assertions per viewport) with screenshots in assets/story/us-federal-income-tax-calculator/."
+      },
+      {
+        "claim": "2026 Social Security wage base is $184,500, so maximum employee Social Security tax is $11,439.",
+        "evidence": "IRS Publication 15 Table 3 checked at https://www.irs.gov/publications/p15 on 2026-12-26; arithmetic 184,500 x 0.062 = 11,439."
+      }
+    ],
+    "readerReview": {
+      "problem": "A tool labeled 2026 still applied 2025 deductions, FICA cap, capital gains thresholds and a $2,000 child credit, giving an inflated federal tax estimate.",
+      "practicalAction": "Enter annual or periodic wages, filing status, 401(k) contributions, dependents and withholding, then read the bracket table, status comparison and refund or amount owed.",
+      "limitations": "State tax uses one approximate rate per state; refundable Additional Child Tax Credit, AMT, itemized deductions and self-employment tax are not modeled.",
+      "troubleshooting": "Blank, negative or fractional dependent entries show a warning and clear old figures; refill every numeric field with non-negative numbers (whole numbers for dependents) to recover, or press Clear for the $75,000 Single default.",
+      "sources": [
+        {
+          "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+          "claim": "Sets 2026 tax brackets, standard deduction and aged/blind additions, 0%/15% long-term capital gains ceilings, and the $2,200 Child Tax Credit with $1,700 refundable portion."
+        },
+        {
+          "url": "https://www.irs.gov/publications/p15",
+          "claim": "Lists the 2026 Social Security wage base of $184,500 and payroll tax rates used in the FICA estimate."
+        }
+      ],
+      "testCases": [
+        "2026 single 95000 with one child applies 16100 deduction and 2200 CTC",
+        "married 260000 with two children, both 65+, and California tax",
+        "high-income single capital gains use 2026 20% ceiling and NIIT",
+        "zero income and 49450 0% capital gains ceiling for 2026",
+        "CTC phaseout rounds up each 1000 fraction above 200000",
+        "blank income clears stale results and recovers cleanly",
+        "negative income and fractional dependents are rejected and recover",
+        "clear, currency switch, and scenario comparison reproduce 2026 totals"
+      ]
+    }
+  }
+}
