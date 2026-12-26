@@ -10,18 +10,18 @@
     "status": "catbox"
   },
   "poster-portrait.png": {
-    "url": "/assets/story/us-federal-income-tax-calculator/poster-portrait.png",
+    "url": "https://files.catbox.moe/i0e5e0.png",
     "fallback": "/assets/story/us-federal-income-tax-calculator/poster-portrait.png",
-    "status": "local-fallback"
+    "status": "catbox"
   },
   "result-1280.png": {
-    "url": "/assets/story/us-federal-income-tax-calculator/result-1280.png",
+    "url": "https://files.catbox.moe/lwb7kb.png",
     "fallback": "/assets/story/us-federal-income-tax-calculator/result-1280.png",
-    "status": "local-fallback"
+    "status": "catbox"
   },
   "result-390.png": {
-    "url": "/assets/story/us-federal-income-tax-calculator/result-390.png",
+    "url": "https://files.catbox.moe/ep2rnf.png",
     "fallback": "/assets/story/us-federal-income-tax-calculator/result-390.png",
-    "status": "local-fallback"
+    "status": "catbox"
   }
 }
