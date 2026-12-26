@@ -1,17 +1,7 @@
 {
-  "generatedAt": "2026-12-25T08:37:03.842Z",
-  "count": 4,
+  "generatedAt": "2026-12-26T04:56:29.761Z",
+  "count": 3,
   "tools": {
-    "online-metronome-tempo-trainer": {
-      "name": "Online Metronome & Tempo Trainer",
-      "category": "General Utilities",
-      "status": "live",
-      "beta": true,
-      "reason": "1 open issue(s)",
-      "issues": [
-        "HIGH: Interaction error: Online Metronome & Tempo Trainer"
-      ]
-    },
     "work-hours-time-card-calculator": {
       "name": "Work Hours & Time Card Calculator",
       "category": "Time & Productivity",
