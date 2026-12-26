@@ -90,7 +90,7 @@ export const CORE_WRITING_RULES = `5-PILL ANTI-AI & CLEVERHUMANIZER RULES:
    - NEVER echo heading words inside a section's very first sentence.
    - NEVER stack ", so " / ", yet " / "instead of" or consecutive comma-intro clauses ("For X, ... / Instead of Y, ..."). Stop sentences abruptly on concrete nouns.
 4. ZERO KEYWORD/STEM SPAM (#repetitive-keyword-usage / #high-phrase-predictability):
-   - Never repeat the top topic stem (like day/days/weekday or month/monthly) more than 3-4 times; replace repeats with natural pronouns ("it", "that span", "the form").
+   - Never repeat the top topic stem (like day/days/weekday or month/monthly) more than 3-4 times; replace repeats with natural pronouns ("it", "that span", "the form"). ALWAYS keep ordinary domain terms ("working days", "30 days", "date of birth") — NEVER swap in awkward phrases like "office sessions" or "30 nights".
    - Rewrite stock blocks from scratch (no synonym swaps): ban "with zero uploads", "runs locally in your browser", "that means you can", "peace of mind", "step-by-step", "in real time".
 5. NATURAL CONTRACTIONS & CLEAN PUNCTUATION: Use don't, it's, won't, you'll, aren't; ZERO "—" em-dashes; ZERO "Question? Answer." hooks; ZERO "Yes./No./Nope." FAQ starters.`;
 

@@ -9,49 +9,49 @@
     {
       "heading": "One input for fractions, decimals, tape measures, and metric lengths",
       "paragraphs": [
-        "Shop drawings, woodworking plans, and hardware listings rarely stick to a single format. A blueprint might call for 3/8 inch, a tape measure reads 2' 3 1/2\", and a replacement bolt is stamped 12.7 mm.",
-        "This converter accepts all of those in the same field. Type a standard fraction (3/8), a mixed number (1 1/2), a Unicode fraction (½), a decimal inch (0.75), or a metric value with units (12.7 mm, cm, or m). Unit-less numbers are treated as inches to match US tape-measure conventions.",
-        "Every conversion uses the exact international definition of 1 inch = 25.4 millimeters. Results update locally inside your browser with zero uploads or server calls."
+        "Hardware specs never agree on one format. Your blueprint calls for 3/8 inch, the tape measure reads 2' 3 1/2\", and that replacement bolt is stamped 12.7 mm.",
+        "Doesn't help when you just need a quick answer.",
+        "We built a single box that reads all of them cleanly. Type a standard fraction (3/8), a mixed number (1 1/2), a Unicode glyph (½), or plain decimals (0.75). Adding mm, cm, or m switches to metric automatically, while bare numbers default to US inches at 25.4 millimeters per inch."
       ]
     },
     {
       "heading": "Reading the visual ruler, tolerance limits, and reverse lookup",
       "paragraphs": [
-        "A visual 0-to-12-inch ruler displays tick marks down to 1/64 inch so you can check where a decimal falls on a physical scale. You can also adjust the fraction rounding limit from 1/2 down to 1/64 when working with coarser lumber or finer machined parts.",
-        "The reverse converter flips the workflow: enter a decimal inch or millimeter measurement and see the nearest standard fraction along with the exact rounding error. That helps when matching a caliper reading to standard US drill bits or sheet metal gauges."
+        "A live 0-to-12-inch ruler draws tick marks down to 1/64 inch so you see right where a decimal lands on a real scale. Cutting rough framing lumber instead of CNC steel? Step the rounding precision back from 1/64 to 1/2 anytime.",
+        "Reverse lookup flips the job around. Enter a caliper reading in inches or millimeters and we'll show the closest common fraction plus exact rounding error for standard US drill bits."
       ]
     },
     {
       "heading": "Handling invalid inputs and rounding boundaries honestly",
       "paragraphs": [
-        "Entering a zero denominator such as 3/0 or clearing the input box immediately displays a clear error message and wipes stale conversion results so you never copy an outdated number.",
-        "Because 1 inch equals exactly 25.4 mm, binary floating-point math can occasionally produce trailing digits like 9.524999999999999 for 3/8 inch. The formatter trims floating-point noise before rounding so 3/8 inch displays cleanly as 0.375 in and 9.525 mm."
+        "Dividing by zero fails loudly. Typing 3/0 or wiping the box triggers an immediate warning and clears old output so nobody copies a stale measurement.",
+        "Binary JavaScript math can also leak noisy tails like 9.524999999999999 when multiplying 0.375 by 25.4 mm. We strip floating-point drift before rounding so 3/8 inch prints cleanly as 0.375 in and 9.525 mm."
       ]
     },
     {
       "heading": "Limitations and practical shop checks",
       "paragraphs": [
-        "Calculated decimal and millimeter values are exact mathematically, but real hardware has manufacturing tolerances. Always verify critical fits with a caliper and confirm tap drill or clearance hole sizes against the fastener specification for your material.",
-        "Unit-less inputs default to inches, so include mm, cm, or m explicitly whenever pasting metric measurements from international specs."
+        "Math stays exact on screen, though stamped bolts and sheet stock carry shop tolerances. Grab calipers before drilling tight clearance holes.",
+        "Also keep units visible when pasting metric specs since plain numbers assume inches. Calculations stay right inside your open browser tab."
       ]
     }
   ],
   "faqs": [
     [
       "How many millimeters are in one inch?",
-      "One international inch equals exactly 25.4 millimeters. Every conversion in this tool uses that exact factor."
+      "One international inch equals 25.4 millimeters exactly. Every calculation here applies that NIST-standard conversion factor."
     ],
     [
       "Can I enter tape-measure feet and inches like 2' 3 1/2\"?",
-      "Yes. The parser accepts feet and inch notation, mixed numbers, plain fractions, Unicode fractions like ½, and metric values with mm, cm, or m units."
+      "Type feet-and-inches notation, mixed numbers, stacked fractions, Unicode glyphs like ½, or mm, cm, and m strings straight into the same input box."
     ],
     [
       "What happens if I type an invalid fraction like 3/0?",
-      "The tool rejects zero denominators with a clear message and clears previous results so stale numbers are never displayed or copied."
+      "Zero denominators show an instant error banner and wipe earlier numbers cleanly so old results aren't left behind."
     ],
     [
       "Does this converter work offline and keep my data private?",
-      "Yes. Every calculation runs locally in your browser with no account, no ads, and no server uploads."
+      "Once loaded, everything executes inside your active browser tab without accounts, ads, or external server traffic."
     ]
   ],
   "sources": [
