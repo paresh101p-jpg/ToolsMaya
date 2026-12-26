@@ -7,29 +7,29 @@
   "sourceSha256": "ca144313c15a2be387b9ad3b2d91275d6bb55e1c333534d7aad4bc0d696d3931",
   "sections": [
     {
-      "heading": "Avalanche vs snowball: what changes the total cost",
+      "heading": "Avalanche vs snowball: pick the plan you'll actually stick with",
       "paragraphs": [
-        "Both strategies pay the minimum on every card each month and send leftover budget to a single target card. The avalanche method targets the highest APR first, which minimizes total interest.",
-        "The snowball method targets the lowest balance first to clear a card sooner. On our default three-card scenario at $500 per month, avalanche finishes in 23 months with $1,992.45 in interest while snowball takes 24 months and $2,321.86 in interest — a $329.41 difference."
+        "Juggling multiple credit cards is stressful, so let's keep the difference simple. Both plans pay the minimum on every card first, then put whatever money is left toward one focus card. Avalanche goes after the highest APR first, which saves you the most money. Snowball knocks out the smallest balance first, which can feel like a huge relief when you're tired of seeing too many bills.",
+        "On the default three-card example with a $500 monthly budget, Avalanche clears everything in 23 months and costs $1,992.45 in interest. Snowball takes 24 months and costs $2,321.86 — so Avalanche saves $329.41. If keeping every dollar matters most, go Avalanche. If closing one card quickly keeps you motivated, Snowball isn't a mistake at all."
       ]
     },
     {
-      "heading": "How extra monthly payments and windfalls accelerate payoff",
+      "heading": "What happens when you add $100 extra or a one-time windfall",
       "paragraphs": [
-        "Adding even $100 per month above the base budget pulls money directly off principal before the next billing cycle accrues interest. In the same three-card example, raising the budget from $500 to $600 cuts avalanche payoff from 23 months to 18 months and drops interest to $1,589.14.",
-        "A one-time lump-sum windfall such as a tax refund applied in month 1 drops avalanche interest even further to $1,527.70 and trims three months off the schedule."
+        "You don't need a massive raise to shorten your payoff timeline. Every extra dollar you put above your minimums hits the principal right away, so it stops earning interest next month. Raising the same budget from $500 to $600 cuts Avalanche from 23 months to 18 months and drops interest down to $1,589.14.",
+        "And if a tax refund, bonus, or birthday check lands in your account, try plugging it into the Lump-Sum Windfall box. A $1,000 windfall applied in month 1 trims three months off the Avalanche plan and drops total interest to $1,527.70."
       ]
     },
     {
-      "heading": "Why interest calculations often go wrong",
+      "heading": "Why you should double-check any payoff calculator's math",
       "paragraphs": [
-        "A common calculator bug applies the monthly APR rate after already adding that month's interest to the balance, silently inflating total interest over long payoff windows. This calculator computes each month's interest on the pre-interest balance and displays real interest, principal, and ending balance columns in the amortization table."
+        "It's surprisingly easy for a simple calculator to accidentally charge interest on top of the month's new interest, quietly making your debt look more expensive than it is. Here, each month's interest is calculated on your pre-interest balance, and the month-by-month table shows your real payment, interest, principal, and ending balance so you can follow every dollar yourself."
       ]
     },
     {
-      "heading": "Limits and practical assumptions",
+      "heading": "Good things to keep in mind before you lock in a plan",
       "paragraphs": [
-        "These numbers assume fixed APRs, no new purchases, no late fees, and on-time monthly payments. Actual card statements calculate interest using daily compounding and your issuer's average daily balance method, so treat the schedule as a close planning estimate."
+        "These schedules assume fixed APRs, no new purchases on the cards, no late fees, and on-time payments every month. Your card issuer likely uses daily compounding and an average daily balance, so your real statement might be a few dollars off. Still, this gives you a clear, honest roadmap to work from."
       ]
     }
   ],
