@@ -41,8 +41,8 @@
     }
   ],
   "example": {
-    "input": "100 shares at $150.00 FMV, Single filer, IRS supplemental (22%/37%), 0% state tax (TX/WA/FL), $120,000 YTD W-2 wages.",
-    "expected": "Gross vest value $15,000.00; Federal withholding $3,300.00, Social Security $930.00, Medicare $217.50; Total tax $4,447.50 (29.7%); Net value $10,552.50; Sell-to-cover sells 30 whole shares, keeps 70 shares, and leaves $52.50 residual cash."
+    "input": "100 shares at $150, Single, 0% state tax, $120,000 YTD wages.",
+    "expected": "Gross $15,000.00; total tax $4,447.50 (29.7%); net $10,552.50; 30 shares sold, 70 kept."
   },
   "faqs": [
     [
@@ -566,5 +566,72 @@
         "reset button restores defaults and repeats exact calculation deterministically"
       ]
     }
+  },
+  "story": {
+    "title": "RSU Tax Calculator: How Many Shares You Keep",
+    "description": "See how 22%/37% federal supplemental withholding, FICA, and sell-to-cover affect your RSU vest.",
+    "poster": {
+      "src": "/assets/story/rsu-tax-calculator/poster-portrait.png",
+      "alt": "RSU Tax Calculator Web Story poster",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "How many RSU shares do you keep?",
+        "body": "Most employers withhold 22% federal tax on vests up to $1M, plus FICA and state tax.",
+        "image": {
+          "src": "/assets/story/rsu-tax-calculator/result-1280.png",
+          "alt": "RSU Tax Calculator desktop result showing $15,000 gross and 70 shares kept",
+          "width": 452,
+          "height": 955
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Enter shares, FMV & YTD wages",
+        "body": "100 shares at $150, Single, 0% state tax, $120,000 YTD wages.",
+        "image": {
+          "src": "/assets/story/rsu-tax-calculator/input-1280.png",
+          "alt": "RSU Tax Calculator desktop input form with 100 shares at $150 FMV",
+          "width": 452,
+          "height": 955
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "30 sold to cover, 70 kept",
+        "body": "Gross $15,000.00; total tax $4,447.50 (29.7%); net $10,552.50; 30 shares sold, 70 kept.",
+        "image": {
+          "src": "/assets/story/rsu-tax-calculator/result-390.png",
+          "alt": "RSU Tax Calculator mobile result breakdown",
+          "width": 312,
+          "height": 1341
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Watch the 22% withholding gap",
+        "body": "If your marginal bracket is 32%, you may owe $1,500 more federal tax at filing time.",
+        "image": {
+          "src": "/assets/story/rsu-tax-calculator/input-390.png",
+          "alt": "RSU Tax Calculator mobile input view",
+          "width": 312,
+          "height": 909
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Estimate your next vest privately",
+        "body": "100% browser-local math with copy summary and CSV export at toolsmaya.com.",
+        "image": {
+          "src": "/assets/story/rsu-tax-calculator/result-1280.png",
+          "alt": "RSU Tax Calculator desktop result showing $15,000 gross and 70 shares kept",
+          "width": 452,
+          "height": 955
+        }
+      }
+    ]
   }
 }
