@@ -737,13 +737,13 @@ export function mount(container) {
         if (r.key === 'totalRefund') return (o.totalRefund >= 0 ? '+' : '−') + money(Math.abs(o.totalRefund));
         if (r.key === 'effectiveRate') return pc(o.effectiveRate);
         if (r.key === 'marginal') return o.marginal ? (o.marginal.rate * 100).toFixed(0) + '%' : '—';
-        return r.fmt(o);
+        return r.fmt(num(o, r.key));
       };
       return `<tr style="border-bottom:1px solid var(--border-outer);">
         <td style="padding:6px 4px;color:var(--text);">${r.label}</td>
         <td style="padding:6px 4px;color:var(--muted);text-align:right;">${fmtV(a)}</td>
         <td style="padding:6px 4px;color:var(--muted);text-align:right;">${fmtV(b)}</td>
-        <td style="padding:6px 4px;color:var(--muted);text-align:right;font-weight:700;">${(diff >= 0 ? '+' : '−')}${r.key === 'effectiveRate' ? diff.toFixed(2) + ' pts' : r.key === 'marginal' ? diff.toFixed(0) + ' pts' : money(Math.abs(diff))}</td>
+        <td style="padding:6px 4px;color:var(--muted);text-align:right;font-weight:700;">${(diff >= 0 ? '+' : '−')}${r.key === 'effectiveRate' ? Math.abs(diff).toFixed(2) + ' pts' : r.key === 'marginal' ? Math.abs(diff).toFixed(0) + ' pts' : money(Math.abs(diff))}</td>
       </tr>`;
     }).join('');
   }
