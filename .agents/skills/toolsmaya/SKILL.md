@@ -1,5 +1,5 @@
 ---
-name: toolsmaya
+name: Maya
 description: Research, improve or build one ToolsMaya utility, test actual results, publish a useful original English guide and Web Story, and complete the verified GitHub/Firebase release after one scoped approval.
 ---
 
@@ -69,7 +69,7 @@ Read and apply the entire mandatory Article pipeline in `.github/skills/toolsmay
 
 ## 7. Release on GitHub, without ChatGPT or extra manual steps
 
-- **Mandatory Local Pre-Push Gate (1-Run CI Pass):** BEFORE pushing or opening a PR, run all local checks in one pass: `node scripts/release-gate.mjs --base origin/master && node scripts/verify_seo.mjs && node scripts/site-quality.mjs && node scripts/legacy-quality-audit.mjs`. Fix every schema (`research.selection`, `YYYY-MM-DD`, 3 new + 3 existing candidates), SEO, and editorial error locally first so GitHub CI passes on the very first run.
+- **Mandatory Local Pre-Push Gate (1-Run CI Pass):** BEFORE pushing or opening a PR, run all local checks in one pass: `node scripts/release-gate.mjs --base origin/master && node scripts/verify_seo.mjs && node scripts/site-quality.mjs && node scripts/legacy-quality-audit.mjs`. Also scan **all** managed guides in `scripts/editorial/*.json` to confirm zero stale rendered editorial bodies, missing `data-seo-hero`, or missing `/stories/<slug>` promo cards anywhere on `master` (not just the single changed slug). Fix every schema (`research.selection`, `YYYY-MM-DD`, 3 new + 3 existing candidates), SEO, and editorial error locally first so GitHub CI passes on the very first run with zero repeated failure emails.
 
 - Verify exact clean candidate after fresh master fetch: `git diff --check`, `node scripts/release-gate.mjs --base origin/master`, `node scripts/verify_seo.mjs`, `node scripts/legacy-quality-audit.mjs` and applicable regression tests. When local browser/AMP unavailable use GitHub CI; don't claim a local pass. Gate covers affected tools, advanced cases, authored/digest matched content, AMP and public SEO, links and desktop/mobile. Review generated diff. No direct master push or Firebase CLI deployment, no modifying/bypassing protection.
 - Commit and push approved feature branch, including generated content/real assets, not user changes. Call `node scripts/maya-release-ci.mjs --slug=<slug> --title="<release title>" --body-file=/tmp/<approved-pr-body>.md` once in the foreground. The body records approved scope, exact tested candidate, evidence and routes. Helper creates/resumes owner-authored non-draft PR in this repo, monitors exact SHA CI and waits for automatic merge and exact Firebase deployment + live verification. On failed CI use its logs, fix only within scope and invoke helper again on same branch. Never manually merge, ask for Ready for review, or create fork/draft PR.
