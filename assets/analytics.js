@@ -148,6 +148,20 @@
     window.addEventListener('storage', function (e) { if (e.key === DOCK_KEY) renderDock(); });
     window.addEventListener('pageshow', renderDock);
   }
+  (function initScrollFade() {
+    var timer = 0;
+    var onScroll = function () {
+      document.documentElement.classList.add('tm-scrolling');
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        document.documentElement.classList.remove('tm-scrolling');
+      }, 320);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('scroll', function (e) {
+      if (e.target && e.target.id === 'tool-view') onScroll();
+    }, { passive: true, capture: true });
+  })();
 })();
 
 
