@@ -91,6 +91,10 @@ export function syncEditorialBlogHtml(slug, editorialObj) {
     html = html.replace(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/g, (full, jsonStr) => {
       try {
         const obj = JSON.parse(jsonStr);
+        if (obj && obj['@type'] === 'Article' && editorialObj.updated) {
+          obj.dateModified = editorialObj.updated;
+          return `<script type="application/ld+json">${JSON.stringify(obj)}</script>`;
+        }
         if (obj && obj['@type'] === 'FAQPage') {
           obj.mainEntity = editorialObj.faqs.map(([q, ans]) => ({
             '@type': 'Question',
