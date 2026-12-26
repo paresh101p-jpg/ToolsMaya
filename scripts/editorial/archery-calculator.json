@@ -1,0 +1,463 @@
+{
+  "title": "Archery Score Calculator Guide: Ends, X-Count & Round Max",
+  "description": "Score real archery rounds arrow by arrow using X, 10 to 1, and M keypad buttons. Track end totals, 10+X counts, hits, misses, average per arrow, and round maximums.",
+  "headline": "How to Score Archery Rounds Arrow by Arrow Without Losing Track",
+  "published": "2026-12-06",
+  "updated": "2026-12-26",
+  "sourceSha256": "59d1d8e1e00bc01c9daf5f76da1f8c7e09ed42813cc44110ed2725c955b48e87",
+  "sections": [
+    {
+      "heading": "Real arrow-by-arrow scoring instead of guesswork",
+      "paragraphs": [
+        "Most quick archery calculators only ask for a round name and spit out a rough estimate. That doesn't help when you're standing behind the shooting line with a quiver of arrows and a paper scorecard.",
+        "We rebuilt this tool around real arrow entry. Tap X, 10 through 1, or M on the keypad, or type a full list separated by spaces or commas. Every calculation uses the exact arrows you shot.",
+        "You'll see the running total, average per arrow, percentage of maximum points, 10+X count, X count, and hits versus misses update immediately."
+      ]
+    },
+    {
+      "heading": "Switching between Olympic, NFAA, Indoor, and custom rounds",
+      "paragraphs": [
+        "Different tournaments group arrows differently. A standard FITA or World Archery 70m round shoots 72 arrows in 6-arrow ends for a 720 maximum, while an Indoor 18m round shoots 60 arrows in 3-arrow ends for a 600 maximum.",
+        "Choosing a preset sets the right default end size and round maximum. Need to score a quick practice session? Pick Custom and enter as many arrows as you like, up to 300 in one session."
+      ]
+    },
+    {
+      "heading": "Tie-breakers, X-counts, and honest validation",
+      "paragraphs": [
+        "When two archers finish with the same total score, World Archery rules look at 10+X count first and X count second. Keeping both separated from your raw total makes tie-breaker checks fast.",
+        "Typos happen on mobile screens. Typing an invalid value like 11 or clearing the score box triggers a clear error message and wipes old numbers so you never copy a stale score by mistake. Tap Undo to drop just the last arrow."
+      ]
+    },
+    {
+      "heading": "Practical limits and range checks",
+      "paragraphs": [
+        "This calculator adds standard 10-ring target values (X and 10 both count as 10 points, M counts as 0). Field archery or 3D rounds that use different ring values need manual adjustment or a custom sheet.",
+        "Optional wind or handicap adjustments shift only the adjusted total, leaving your raw target score untouched. Always confirm official tournament scores on your signed paper scorecard."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "How does an X score compare to a 10 in archery?",
+      "Both X and 10 add 10 points to your raw score. Tracking X separately helps break ties after a round finishes under World Archery target rules."
+    ],
+    [
+      "What is the maximum score for a FITA / WA 70m Olympic round?",
+      "A standard 70m qualification round consists of 72 arrows. With a top value of 10 points per arrow, the maximum possible score is 720."
+    ],
+    [
+      "Can I enter misses or undo a wrong tap?",
+      "Tap M (or type 0) for a miss. If you hit the wrong key, tap Undo to remove the most recent arrow without clearing the whole session."
+    ],
+    [
+      "Does the calculator reject invalid numbers like 11?",
+      "Any token outside X, 10 to 1, and M triggers an inline warning and clears old output until you enter a valid arrow list."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "World Archery Rulebook — Target Round Scoring (10-zone, X/10 tie-breaks)",
+      "url": "https://www.worldarchery.sport/rulebook/article/781"
+    }
+  ],
+  "example": {
+    "input": "Round: FITA / WA 70m · Arrows: X 10 9 9 8 7, 10 9 8 8 7 M · Adjustment: 0",
+    "expected": "95 / 120 (79.2%) · Avg 7.92 · 10+X: 3 (X: 1) · Hits/Misses: 11 / 1 · Round Max: 720"
+  },
+  "story": {
+    "title": "How to Score Archery Rounds Arrow by Arrow",
+    "description": "See real X, 10-1, and M keypad entry, end breakdowns, 10+X tie-breaker counts, and round max calculations on desktop and mobile.",
+    "poster": {
+      "src": "/assets/story/archery-calculator/poster-portrait.png",
+      "alt": "Archery Score Calculator portrait preview showing real arrow keypad and results",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "Real arrow scoring, zero guesswork",
+        "body": "Tap X, 10 through 1, or M for every arrow you shoot and see exact end totals, averages, and tie-breaker counts.",
+        "image": {
+          "src": "/assets/story/archery-calculator/input-390.png",
+          "alt": "Mobile view of the Archery Score Calculator input and keypad",
+          "width": 312,
+          "height": 273
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Enter your round and arrows",
+        "body": "Round: FITA / WA 70m · Arrows: X 10 9 9 8 7, 10 9 8 8 7 M · Adjustment: 0",
+        "image": {
+          "src": "/assets/story/archery-calculator/input-1280.png",
+          "alt": "Desktop view of the arrow score input box and quick keypad",
+          "width": 1042,
+          "height": 195
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Instant totals and tie-breakers",
+        "body": "95 / 120 (79.2%) · Avg 7.92 · 10+X: 3 (X: 1) · Hits/Misses: 11 / 1 · Round Max: 720",
+        "image": {
+          "src": "/assets/story/archery-calculator/result-1280.png",
+          "alt": "Desktop output showing 95 out of 120 total score and end breakdown table",
+          "width": 1042,
+          "height": 248
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Track ends cleanly on mobile",
+        "body": "Tap Undo to remove a single mistyped arrow. Invalid entries like 11 show a clear warning and wipe stale totals so you never copy the wrong score.",
+        "image": {
+          "src": "/assets/story/archery-calculator/result-390.png",
+          "alt": "Mobile result cards and end breakdown table for two archery ends",
+          "width": 312,
+          "height": 420
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Score your next session",
+        "body": "Open the Archery Score Calculator to score FITA 70m, NFAA 900, WA 1440, FIARC, Indoor 18m, or Custom rounds locally in your browser."
+      }
+    ]
+  },
+  "landing": {
+    "title": "Archery Score Calculator — Real Arrow Keypad & Round Totals",
+    "description": "Free archery score calculator with X, 10 to 1, and M keypad entry. Track end breakdowns, 10+X counts, averages, misses, and round maximums locally.",
+    "tagline": "Score real archery ends arrow by arrow with instant tie-breaker counts.",
+    "intro": [
+      "Enter each arrow using the quick keypad or type space-separated scores to calculate totals, end breakdowns, 10+X counts, averages, and round maximums for FITA 70m, NFAA 900, WA 1440, FIARC, and Indoor 18m rounds."
+    ],
+    "features": [
+      [
+        "Quick arrow keypad",
+        "Tap X, 10–1, M, or Undo to enter each arrow without manual math."
+      ],
+      [
+        "Tournament round presets",
+        "Supports FITA 70m (720 max), NFAA 900 (900 max), WA 1440 (1440 max), FIARC, Indoor 18m (600 max), and Custom."
+      ],
+      [
+        "Official tie-breaker counts",
+        "Tracks 10+X and X counts separately from the raw score total."
+      ],
+      [
+        "End breakdown table",
+        "Groups arrows by end size with per-end totals and a copyable plain-text summary."
+      ],
+      [
+        "Strict input validation",
+        "Clears stale results when input is empty or contains an out-of-range token."
+      ]
+    ],
+    "steps": [
+      [
+        "Select a round",
+        "Pick a tournament preset or leave Custom selected for practice sessions."
+      ],
+      [
+        "Confirm arrows per end",
+        "Use the default 6 arrows per end outdoors or 3 arrows indoors."
+      ],
+      [
+        "Enter your arrows",
+        "Tap the keypad buttons or paste scores separated by spaces or commas."
+      ],
+      [
+        "Set optional adjustment",
+        "Add a wind or handicap adjustment if your league uses one."
+      ],
+      [
+        "Review results",
+        "Check the summary cards, end breakdown table, or click Copy Summary."
+      ]
+    ],
+    "limitations": "Built for standard 10-zone target scoring (X=10, M=0) up to 300 arrows per session; 3D or Vegas inner-ring rules may differ."
+  },
+  "research": {
+    "ideaSource": "https://toolsmaya.com/?tool=archery-calculator",
+    "keyword": "archery score calculator",
+    "market": "US",
+    "volume": null,
+    "provider": null,
+    "checkedAt": "2026-12-26",
+    "selection": {
+      "chosenSlug": "archery-calculator",
+      "approvedAt": "2026-12-26",
+      "approval": "approved",
+      "candidates": [
+        {
+          "mode": "repair",
+          "slug": "archery-calculator",
+          "critical": true,
+          "reproduction": "Open tools/archery-calculator.js and click Calculate Score; it calls Math.random() instead of reading arrow scores and caps maxScoreForRound at 55.",
+          "problem": "Live tool generates fake random arrow scores with Math.random() and caps maxScoreForRound at 55.",
+          "change": "Replace random generation with real arrow-by-arrow keypad (X, 10-1, M, Undo), accurate round presets, X/10+X counts, end breakdown, and strict validation.",
+          "benefit": "Archers can score real rounds accurately on mobile or desktop with official tie-breaker counts.",
+          "acceptance": "All 6 browser test cases pass with exact arithmetic and invalid-input recovery.",
+          "keyword": "archery score calculator",
+          "scores": {
+            "demand": 0,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 0
+          },
+          "evidence": [
+            {
+              "kind": "bug",
+              "url": "https://toolsmaya.com/?tool=archery-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Live source used Math.random() for arrow values instead of user input."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://www.worldarchery.sport/rulebook/article/781",
+              "checkedAt": "2026-12-26",
+              "observed": "Standard 10-zone target scoring (X=10, M=0) is deterministic client-side math."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=archery-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "All scoring runs locally in the browser with no uploads."
+            }
+          ]
+        },
+        {
+          "mode": "repair",
+          "slug": "fraction-unit-converter",
+          "problem": "parsePiece drops negative sign on decimal inputs and lacks browser release tests and story assets.",
+          "change": "Preserve negative sign for decimals and add release tests and story assets.",
+          "benefit": "Accurate signed decimal-to-fraction conversions for measurements.",
+          "acceptance": "Negative decimals convert cleanly across all unit modes.",
+          "keyword": "fraction unit converter",
+          "scores": {
+            "demand": 0,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 9,
+            "maintenance": 0
+          },
+          "evidence": [
+            {
+              "kind": "bug",
+              "url": "https://toolsmaya.com/?tool=fraction-unit-converter",
+              "checkedAt": "2026-12-26",
+              "observed": "Signed decimal parsing bug in parsePiece."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://www.nist.gov/pml/owm/metric-si/si-units-length",
+              "checkedAt": "2026-12-26",
+              "observed": "Uses exact 25.4 mm/in conversion."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=fraction-unit-converter",
+              "checkedAt": "2026-12-26",
+              "observed": "Runs locally in browser."
+            }
+          ]
+        },
+        {
+          "mode": "upgrade",
+          "slug": "bulk-webp-avif-converter",
+          "problem": "Missing release browser tests, current editorial guide, and verified story assets.",
+          "change": "Add batch validation, browser release tests, and verified Web Story.",
+          "benefit": "Reliable offline image conversion with verified output checks.",
+          "acceptance": "All batch conversion browser tests pass.",
+          "keyword": "bulk webp avif converter",
+          "scores": {
+            "demand": 0,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 10,
+            "privacy": 9,
+            "maintenance": 0
+          },
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter",
+              "checkedAt": "2026-12-26",
+              "observed": "No release browser tests or story assets recorded."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+              "checkedAt": "2026-12-26",
+              "observed": "Canvas toBlob supports local encoding."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter",
+              "checkedAt": "2026-12-26",
+              "observed": "Zero server uploads."
+            }
+          ]
+        },
+        {
+          "mode": "new",
+          "slug": "llm-vram-token-sizer",
+          "problem": "Developers lack a privacy-first browser calculator for LLM VRAM and token estimates.",
+          "change": "Build client-side parameter, quantization, and context-length VRAM estimator.",
+          "benefit": "Quick hardware sizing before downloading local models.",
+          "acceptance": "Exact VRAM formula checks pass for FP16, INT8, and INT4.",
+          "keyword": "llm vram calculator",
+          "scores": {
+            "demand": 0,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 10,
+            "privacy": 9,
+            "maintenance": 0
+          },
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "No dedicated LLM VRAM sizer in ToolsMaya catalog."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://huggingface.co/docs",
+              "checkedAt": "2026-12-26",
+              "observed": "Parameter byte math is pure client-side JS."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Inputs stay local."
+            }
+          ]
+        },
+        {
+          "mode": "new",
+          "slug": "json-to-csv-privacy-converter",
+          "problem": "Users hesitate to paste internal JSON payloads into ad-funded cloud converters.",
+          "change": "Build client-side JSON flattener and CSV exporter.",
+          "benefit": "Fast, private conversion for sensitive API responses.",
+          "acceptance": "Nested objects, arrays, and quoting edge cases pass.",
+          "keyword": "json to csv converter",
+          "scores": {
+            "demand": 0,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 10,
+            "privacy": 9,
+            "maintenance": 0
+          },
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Gap in private nested JSON flattening."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+              "checkedAt": "2026-12-26",
+              "observed": "Pure JSON.parse and Blob download."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Nothing leaves the browser."
+            }
+          ]
+        },
+        {
+          "mode": "new",
+          "slug": "csp-header-validator",
+          "problem": "Teams misconfigure Content-Security-Policy headers and lack quick syntax feedback.",
+          "change": "Build interactive CSP directive builder and validator.",
+          "benefit": "Catch missing quotes and unsafe directives before deployment.",
+          "acceptance": "Detects known invalid CSP directives and exports valid header.",
+          "keyword": "csp header validator",
+          "scores": {
+            "demand": 0,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 9,
+            "privacy": 9,
+            "maintenance": 0
+          },
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "No CSP header validator in ToolsMaya catalog."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP",
+              "checkedAt": "2026-12-26",
+              "observed": "Deterministic parser runs in browser."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "No external requests."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "qualityReview": {
+    "userProblem": "Archery score calculator previously generated fake random arrow scores with Math.random() and miscalculated maxPossibleRound as 55 instead of arrowCount * 10.",
+    "originalValue": "Real arrow-by-arrow and end-by-end scoring keypad with exact X/10+X tie-breaker counts, hits/misses, percentage, average per arrow, and strict invalid-input recovery.",
+    "limitations": "Covers standard 10-zone target scoring (X=10, M=0) up to 300 arrows per session.",
+    "intentDifference": "Landing summarizes keypad presets and steps; editorial guide explains tie-breaker rules, round max math, and error recovery.",
+    "testEvidence": "6 Chromium release-test cases passed in GitHub Actions run 51961693604 with real 1280px and 390px screenshots.",
+    "verifiedClaims": [
+      {
+        "claim": "FITA 70m round of 12 arrows X 10 9 9 8 7, 10 9 8 8 7 M scores 95 / 120 (79.2%) with 7.92 average, 3 ten-plus-X, 1 X, 11 hits, 1 miss, and 720 round max.",
+        "evidence": "Verified in Node unit check and GitHub Actions Chromium run 51961693604."
+      },
+      {
+        "claim": "Invalid tokens like 11 and empty input clear stale results and recover cleanly.",
+        "evidence": "Verified in scripts/release-tests/archery-calculator.mjs."
+      }
+    ],
+    "readerReview": {
+      "problem": "Live tool returned random fake scores instead of calculating real arrow entries.",
+      "practicalAction": "Enter actual arrows via keypad or space-separated list, pick a round preset, and copy the summary.",
+      "limitations": "Designed for 10-zone target faces; not intended for custom 3D ring scoring.",
+      "troubleshooting": "Use Undo for a mistyped tap, or clear the box if an invalid token blocks calculation.",
+      "sources": [
+        {
+          "url": "https://www.worldarchery.sport/rulebook/article/781",
+          "claim": "X and 10 both count as 10 points; X count and 10+X count break target ties."
+        }
+      ],
+      "testCases": [
+        "FITA 70m two-end scoring computes exact total, average, X count, and misses",
+        "Indoor 18m preset with positive wind/handicap adjustment updates totals",
+        "empty arrow list clears stale results and recovers cleanly",
+        "out-of-range arrow token rejects calculation and clears output",
+        "all misses and all Xs boundary scores calculate exact percentages",
+        "keypad entry, undo, and clear reset state deterministically"
+      ]
+    }
+  }
+}
