@@ -210,18 +210,6 @@ export function createHyperspace({open,home}) {
     saveDock();
     home(true);
   }
-  function restore(tools){
-    if(!Array.isArray(tools))return;
-    const bySlug=new Map(tools.map(t=>[t.slug,t]));
-    for(const entry of readDock()){
-      const tool=bySlug.get(entry.slug);
-      if(!tool||cache.has(tool.slug))continue;
-      const node=make('div','tool-workspace');node.id='tool-workspace';
-      cache.set(tool.slug,{tool,node,loaded:false,scroll:0});
-      if(!lastMinimized)lastMinimized=tool.slug;
-    }
-    draw();
-  }
   window.addEventListener('storage',e=>{
     if(e.key!==DOCK_KEY)return;
     const allowed=new Set(readDock().map(x=>x.slug));
@@ -230,6 +218,30 @@ export function createHyperspace({open,home}) {
     }
     draw();
   });
+  let knownTools=null;
+  const syncFromStorage=()=>{
+    if(!knownTools)return;
+    restore(knownTools);
+  };
+  const restoreWithCatalog=(tools)=>{
+    knownTools=tools;
+    const bySlug=new Map((tools||[]).map(t=>[t.slug,t]));
+    const saved=readDock();
+    const allowed=new Set(saved.map(x=>x.slug));
+    for(const slug of [...cache.keys()]){
+      if(slug!==active&&!allowed.has(slug))cache.delete(slug);
+    }
+    for(const entry of saved){
+      const tool=bySlug.get(entry.slug);
+      if(!tool||cache.has(tool.slug))continue;
+      const node=make('div','tool-workspace');node.id='tool-workspace';
+      cache.set(tool.slug,{tool,node,loaded:false,scroll:0});
+      if(!lastMinimized)lastMinimized=tool.slug;
+    }
+    draw();
+  };
+  function restore(tools){restoreWithCatalog(tools)}
+  window.addEventListener('pageshow',syncFromStorage);
   backdrop.addEventListener('click',()=>home(true));
   window.addEventListener('keydown',e=>{
     if(openOverflow){

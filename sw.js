@@ -8,23 +8,27 @@
  * links keep working when offline.
  */
 
-const CACHE_NAME = 'toolsmaya-v70-catbox1';
-const TOOLS_CACHE = 'toolsmaya-tools-v58';
+const CACHE_NAME = 'toolsmaya-v71-neon';
+const TOOLS_CACHE = 'toolsmaya-tools-v59';
 
 // App shell: everything needed to show the directory + install prompt.
 const SHELL_URLS = [
   './',
   './index.html',
-  './styles.css?v=20261221b',
-  './app.js?v=20261221b',
+  './styles.css?v=20261224',
+  './hyperspace.css?v=neon-v7',
+  './hyperspace.js?v=neon-v7',
+  './preview-effects.js?v=neon-v7',
+  './maya-magic-scroll.css?v=7',
+  './maya-magic-scroll.js?v=7',
+  './app.js?v=neon-v7',
   './grammar-assistant.js?v=20261204g',
   './manifest.webmanifest',
   './favicon.svg',
   './apple-touch-icon.png',
   './icon-192.png',
   './icon-512.png',
-  '/assets/analytics.js',
-
+  '/assets/analytics.js?v=20261224b',
 ];
 
 // Strip query strings / origin for cache-key matching.
@@ -93,6 +97,22 @@ self.addEventListener('fetch', (e) => {
   if (!e.request.url.startsWith(location.origin)) return;
 
   const url = normalize(e.request.url);
+
+  // Never serve stale cached files during local preview.
+  if (self.location.hostname === '127.0.0.1' || self.location.hostname === 'localhost') {
+    e.respondWith(fetch(e.request, { cache: 'no-store' }));
+    return;
+  }
+
+  // UI/runtime shell assets: network-first so design and dock updates arrive immediately.
+  if (
+    url === '/assets/analytics.js' ||
+    /^\/(?:app|hyperspace|preview-effects|maya-magic-scroll)\.js$/.test(url) ||
+    /^\/(?:styles|hyperspace|maya-magic-scroll)\.css$/.test(url)
+  ) {
+    e.respondWith(networkFirst(e.request, CACHE_NAME));
+    return;
+  }
 
   // App shell: cache-first.
   if (SHELL_URLS.some((s) => normalize(new URL(s, location.origin).href) === url)) {
