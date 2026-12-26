@@ -578,7 +578,7 @@
     "originalValue": "Verified 2026 IRS constants and ordinary tax bracket tables (Tables 1-3), $2,200 Child Tax Credit with correct $50 per $1,000-or-fraction phaseout, fixed capital gains stacking and top bracket label, removal of duplicate status-comparison math, and strict input validation that clears stale results.",
     "limitations": "Planning estimate with approximate flat or top-marginal state rates; no refundable Additional Child Tax Credit, AMT, itemized deductions or self-employment tax.",
     "intentDifference": "Landing describes controls, verified 2026 figures and quick start; the editorial guide explains how wages, credits, gains and FICA interact and where the estimate stops.",
-    "testEvidence": "8 real Chromium release-test cases passed at 1280px and 390px in GitHub Actions capture run 51970391975 for commit 584cc8b7d, with 8 independent assertions per viewport on the captured case and real desktop/mobile PNGs.",
+    "testEvidence": "8 real Chromium release-test cases passed at 1280px and 390px in GitHub Actions capture run 51973245253 for commit f6e367ffb, with 8 independent assertions per viewport on the captured case and real desktop/mobile PNGs.",
     "verifiedClaims": [
       {
         "claim": "2026 standard deduction is $16,100 Single, $32,200 Married Filing Jointly, $24,150 Head of Household; aged/blind addition is $2,050 unmarried and $1,650 married per person; LTCG 0% ceilings are $49,450 / $98,900 / $66,200 and 15% ceilings are $545,500 / $613,700 / $579,600; CTC is $2,200 max and $1,700 refundable portion.",
@@ -590,7 +590,7 @@
       },
       {
         "claim": "A Single filer with $95,000 wages, $401(k) $0, one dependent child under 17 and no withholding has $78,900 taxable income, $12,070 federal tax before credits, $2,200 CTC, $9,870 net federal tax, 10.4% effective rate, $7,268 FICA, $17,138 combined all taxes and $17,138 owed.",
-        "evidence": "Independently computed from 2026 IRS bracket and FICA rules, then verified in GitHub Actions Chromium run 51970391975 (8 assertions per viewport) with screenshots in assets/story/us-federal-income-tax-calculator/."
+        "evidence": "Independently computed from 2026 IRS bracket and FICA rules, then verified in GitHub Actions Chromium run 51973245253 (8 assertions per viewport) with screenshots in assets/story/us-federal-income-tax-calculator/."
       },
       {
         "claim": "2026 Social Security wage base is $184,500, so maximum employee Social Security tax is $11,439.",
