@@ -415,5 +415,3 @@ export function mount(container) {
   }
   update();
 }
-
-export default mount;
