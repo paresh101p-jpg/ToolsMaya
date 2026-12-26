@@ -76,6 +76,7 @@ const STOPWORDS = new Set([
   'tool','tools','maya','free','browser','local','page','value','values','numbers','number'
 ]);
 
+const FIRST_PERSON_RE = /\b(we|we're|we've|we'll|our|us|honestly|frankly|personally|funny enough|i've)\b/gi;
 const CONTRACTION_RE = /\b(don't|doesn't|didn't|won't|wouldn't|can't|couldn't|shouldn't|isn't|aren't|wasn't|weren't|it's|that's|there's|here's|what's|who's|you're|we're|they're|i'm|you'll|we'll|i'll|you've|we've|i've|nope|they've|we'd|you'd)\b/gi;
 const SUMMARY_END_RE = /^(overall|in short|in summary|ultimately|to sum up|in essence|this ensures|this keeps|this makes)\b/i;
 
@@ -193,6 +194,10 @@ export function scoreHumanization(input) {
     if (SUMMARY_END_RE.test(lastSent.trim())) summaryEndings++;
   }
 
+  const firstPersonCount = (text.match(FIRST_PERSON_RE) || []).length;
+  const paraSentCounts = rawParagraphs.map((p) => p.split(/(?<=[.!?])\s+/).filter(Boolean).length);
+  const uniformParas = paraSentCounts.length >= 4 && new Set(paraSentCounts).size === 1 ? 1 : 0;
+  const commaLeadSents = sentences.filter((s) => /^[^.!?]{6,35},\s/.test(s)).length;
   const contractions = (text.match(CONTRACTION_RE) || []).length;
   const contractionPer200 = (contractions / words) * 200;
   const questions = (text.match(/\?/g) || []).length;
@@ -206,6 +211,9 @@ export function scoreHumanization(input) {
   if (tokens.length >= 120 && ttr < 0.42) score -= 8;
   if (consecSameOpener > 0) score -= Math.min(10, consecSameOpener * 5);
   if (summaryEndings > 0) score -= Math.min(10, summaryEndings * 5);
+  if (words >= 200 && firstPersonCount < 2) score -= 8;
+  if (uniformParas) score -= 6;
+  if (sentences.length >= 8 && commaLeadSents / sentences.length > 0.45) score -= 6;
   if (words >= 200 && contractions === 0) score -= 18;
   else if (contractionPer200 < 1.2) score -= 8;
   if (questions < 2) score -= 4;
@@ -223,6 +231,8 @@ export function scoreHumanization(input) {
     ttr: Number(ttr.toFixed(2)),
     consecSameOpener,
     summaryEndings,
+    firstPersonCount,
+    uniformParas,
     contractions,
     questions,
     words
@@ -240,7 +250,11 @@ STRICT CLEVERHUMANIZER-ALIGNED RULES:
 1. ZERO 30+ WORD SENTENCES: Keep EVERY single sentence <= 26 words. Mix short punchy sentences (4-9 words) with medium ones (12-22 words). Split long multi-clause sentences into two clean sentences.
 2. BREAK MULTI-WORD STOCK BLOCKS (#high-phrase-predictability): Do NOT just swap single synonyms inside the old phrasing. Rewrite whole sentences from scratch so common SaaS/AI phrases ("with zero uploads", "runs locally in your browser", "that means you can", "without leaving your device", "peace of mind", "step-by-step", "in real time", "this ensures") NEVER appear.
 3. CUT REPETITIVE TOPIC KEYWORDS (#repetitive-keyword-usage): If the main topic noun appears in most sentences, replace half of them with natural pronouns or everyday shorthand ("it", "the form", "that readout", "the file").
-4. ANTI-LLM COPYWRITING PATTERNS:
+4. PERSONAL VOICE + LOPSIDED PARAGRAPHS + RHYTHM (CLEVER AI DETECTOR):
+   - Use natural editorial first-person voice ("we", "our", "we noticed", "honestly") so the text doesn't sound authorless.
+   - LOPSIDED PARAGRAPH SHAPES: Mix 1-sentence paragraphs (8-14 words) with 3-4 sentence blocks; NEVER write uniform 2-sentence paragraphs across every section.
+   - BREAK SENTENCE RHYTHM & ENDINGS: Don't start repeated sentences with comma-separated intro phrases ("For X, ... / Instead of Y, ..."). Split one clause at a comma, stop some sentences abruptly on the concrete noun, and mix short direct questions.
+5. ANTI-LLM COPYWRITING PATTERNS:
    - No rhetorical "Question? Answer." paragraph openers ("Need X? Do Y.").
    - No consecutive imperative openers ("Pick...", "Check...", "Switch...") or 3 sentences starting with the same word.
    - Mix paragraph sizes (e.g. 1 sentence, 3 sentences, 4 sentences) and include natural parenthetical asides.

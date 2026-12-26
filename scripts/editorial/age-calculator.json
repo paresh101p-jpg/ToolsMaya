@@ -9,50 +9,50 @@
     {
       "heading": "Why dividing days by 365 gives you the wrong age",
       "paragraphs": [
-        "Guessing a timeline by dividing days by 365 almost always misses the real mark by a week or two. Leap years add an extra February 29 every four cycles, while regular months swing between 28 and 31 days.",
-        "Even a small drift matters on school enrollment forms, insurance brackets, or retirement cutoffs. Instead of estimating from an average year length, the form steps across real calendar months and exact day lengths first.",
-        "For total days lived, it pulls UTC calendar day numbers rather than raw local timestamps. That avoids the sneaky one-hour or one-day shift that Daylight Saving switches sometimes cause."
+        "Divide elapsed days by 365 and your answer drifts off by a week or two. Months swing between 28 and 31 days. Leap years throw in an extra Feb 29 too.",
+        "That small error breaks school paperwork, insurance tiers, and pension cutoffs.",
+        "We step across actual month counts first instead of trusting a rough average. When counting total days, we pull UTC integer day numbers rather than local clock timestamps. Honestly, raw local timestamps break way too often during Daylight Saving shifts (we learned not to rely on them)."
       ]
     },
     {
       "heading": "Three tabs for one quick lookup",
       "paragraphs": [
-        "People usually open this screen for one of three chores, so the layout keeps each mode one click away:",
-        "Age from Birthdate expects your birth date and an optional as-of date. Alongside years, months, and days, it tallies total hours, minutes, and seconds lived. You also see your birth weekday, zodiac sign, and next big milestones like 10,000 days or 1 billion seconds.",
-        "In Date Difference, checking Exclude weekends strips out Saturdays and Sundays so you get real business days between deadlines. The Compare Two People tab places two profiles side by side, printing who is older and the exact day gap (or Same age if birthdays match)."
+        "Most visitors only need one quick figure, so we split the screen into three clear modes.",
+        "Pick Age from Birthdate when you want years, months, and remaining days from any starting milestone. It also prints hours, minutes, and seconds lived. You get your birth weekday and zodiac sign too. Even fun milestones like 10,000 days or 1 billion seconds pop up right below.",
+        "Switch to Date Difference to count working gaps between deadlines. Tick Exclude weekends if Saturdays and Sundays shouldn't count. Need to check who is older? Compare Two People sets two profiles side by side and prints the exact gap (or Same age if they match)."
       ]
     },
     {
       "heading": "How we keep calendar boundaries honest",
       "paragraphs": [
-        "Every picked value parses as a strict local calendar value instead of UTC midnight. That stops dates in US timezones from shifting backward by one day on other sites.",
-        "Leaving either input blank or picking a birthdate after the target date triggers a clear warning right away. Any stale numbers vanish from screen so nobody writes down an old total by mistake."
+        "Have you noticed other sites shifting US birthdays backward by one day? That happens when software treats an input as UTC midnight.",
+        "We parse every selection strictly as your local wall date so it never jumps timezones. Leave a field blank or pick a birthday after your target year and an alert clears stale output right away. No silent bad totals survive on screen."
       ]
     },
     {
       "heading": "Counting rules and things to watch out for",
       "paragraphs": [
-        "First-time visitors often confuse an elapsed gap with inclusive business days. Checking January 1 against January 15 reports a 14-day gap, yet the breakdown counts both endpoints as 11 weekdays and 4 weekend days.",
-        "Keep in mind that Exclude weekends skips Saturdays and Sundays only, since public holidays vary by state and employer. Subtract local holidays yourself when tracking legal deadlines. Everything computes inside the open tab, keeping private birthdays off remote servers."
+        "Elapsed gap and inclusive workdays don't count the same way.",
+        "Jan 1 to Jan 15 measures 14 days apart, yet our weekday tally includes both endpoints (giving 11 weekdays and 4 weekend days). Also note that public holidays vary wildly by state and employer, so subtract court or bank holidays yourself. Everything runs right in the active tab, keeping private family records off outside servers."
       ]
     }
   ],
   "faqs": [
     [
       "How does the calculator handle leap years?",
-      "It steps through true Gregorian dates using UTC day counts. Extra Feb 29 dates from years like 1996, 2000, 2020, and 2024 are always included in the day total."
+      "It walks true Gregorian months via UTC integer day math. Any Feb 29 falling in 1996, 2000, 2020, or 2024 automatically lands inside the total count."
     ],
     [
       "Can I calculate days until a future event?",
-      "You sure can. The Date Difference mode accepts any upcoming target year with no upper cap, making it handy for countdowns."
+      "Pick Date Difference and enter any upcoming year you want. We don't put an artificial cap on future countdowns."
     ],
     [
       "Does the workday count exclude public holidays?",
-      "Built-in holiday calendars aren't included, so the Exclude weekends box only skips Saturdays and Sundays. For payroll or court deadlines, subtract local holidays manually."
+      "Ticking Exclude weekends strips Saturdays and Sundays out, though built-in holiday lists aren't included. Subtract your regional bank or state holidays manually."
     ],
     [
       "Is my birthdate uploaded anywhere?",
-      "Calculations stay right inside browser memory on your device, so names and birth dates never touch a remote server."
+      "Your browser holds everything in temporary memory while you type. Names and birth details stay purely on your own machine."
     ]
   ],
   "sources": [

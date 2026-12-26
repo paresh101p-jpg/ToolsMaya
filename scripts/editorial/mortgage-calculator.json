@@ -404,44 +404,45 @@
     {
       "heading": "Why your lender quote rarely matches your real monthly bill",
       "paragraphs": [
-        "Lender ads usually spotlight bare principal and interest, making a house look hundreds cheaper per month than your real draft. Folding property taxes, homeowners insurance, HOA dues, and private coverage into escrow pushes that monthly bill up fast.",
-        "Glancing at the top breakdown bar stops that surprise early. You see straight away what fraction retires debt versus ongoing property expenses. During early years on a 30-year fixed loan, interest takes most of each check before equity builds up."
+        "Bank ads highlight bare principal and interest. Houses look hundreds cheaper per month than the draft you'll actually pay.",
+        "Taxes, home insurance, HOA dues, and PMI all pile into escrow and push that monthly bill higher.",
+        "We put a clear breakdown bar right at the top so you aren't blindsided later. You immediately see how much cash pays down loan debt versus property upkeep. Notice how interest swallows most of your early checks on a 30-year note before real equity picks up."
       ]
     },
     {
       "heading": "When PMI applies and how to drop it faster",
       "paragraphs": [
-        "Putting under 20% down on a conventional loan normally triggers private insurance (PMI) until equity reaches 20%. Federal rules even mandate automatic removal once the balance dips to 78% of original value. The summary estimates your monthly fee and flags the month you cross that 80% line.",
-        "Tossing an extra $50 or $100 toward principal each cycle doesn't just trim interest. It pulls that 80% drop-off milestone closer by months, cutting out wasted insurance checks sooner."
+        "Putting under 20% down on a conventional loan adds private coverage (PMI) until equity hits 20% (federal law drops it automatically at 78%). We convert your yearly rate into monthly dollars and highlight the exact month equity crosses 80%.",
+        "Throwing even $50 extra at principal helps more than people think. It cuts total interest and pulls that cancellation date months closer."
       ]
     },
     {
       "heading": "Bi-weekly payments vs. adding a little extra each month",
       "paragraphs": [
-        "Turning on bi-weekly billing cuts your regular P&I draft in half and schedules a payment every two weeks. Because a full year spans 26 half-payments, you finish 13 monthly cycles instead of 12.",
-        "Skip bi-weekly enrollment if your servicer tries charging a setup fee. Divide your monthly P&I check by 12 and type that amount into extra principal instead for nearly identical savings. You can also test dropping an annual tax refund in to shave years off the payoff date."
+        "Turn on bi-weekly mode if you want to split each draft in half and pay every two weeks. Because a year has 26 half-cycles, you sneak in 13 full payments instead of 12.",
+        "Don't pay your servicer a fee to turn on bi-weekly billing. Just divide monthly P&I by 12 and type that into extra monthly principal instead. Drop an annual tax refund in too if you want to see years come off the payoff date."
       ]
     },
     {
       "heading": "Common mistakes that throw off your comparison",
       "paragraphs": [
-        "Comparing a 15-year quote against a 30-year quote by looking strictly at the monthly draft hides tens of thousands in interest. Another trap: typing 0% for rent growth or appreciation used to swap silently to 3%, though current builds honor a true zero.",
-        "Clearing the home price or entering negative values shows an instant warning and wipes old totals. Putting more down than the purchase price also blocks CSV downloads until valid figures return."
+        "Judging a 15-year quote against a 30-year loan on monthly payment alone hides huge lifetime interest gaps.",
+        "We also fixed a sneaky old bug where typing 0% rent growth silently flipped back to 3%. Now zero stays zero. Clear the home price, type a negative figure, or enter a down payment above purchase price and an instant alert disables CSV downloads cleanly."
       ]
     }
   ],
   "faqs": [
     [
       "Is PMI required if I put 20% down?",
-      "Putting 20% or more down on a conventional loan normally skips PMI from day one. FHA and specialty programs still follow their own rules."
+      "Conventional lenders skip PMI once you hit 20% equity up front. FHA and specialty loans still carry their own rules."
     ],
     [
       "Does this calculator send my numbers to a server?",
-      "Every escrow, DTI, and refinance estimate finishes locally inside the active tab. Rates, balances, and income figures stay private on your machine."
+      "Every escrow, DTI, and refinance figure finishes right in your active tab. Salaries, rates, and balances never travel across our servers."
     ],
     [
       "Why does my refinance break-even say no break-even?",
-      "If the new rate and term leave your monthly P&I at or above what you already pay, lower checks can't recover upfront closing fees."
+      "When a new quote leaves monthly P&I equal to or above your current draft, monthly savings can't pay back closing fees."
     ]
   ],
   "sources": [

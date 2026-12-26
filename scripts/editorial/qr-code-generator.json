@@ -9,47 +9,47 @@
     {
       "heading": "Why transparent QR code exports save time in real designs",
       "paragraphs": [
-        "Dropping a standard square onto a dark wedding invite or colored product box leaves an ugly white patch over your artwork. Cutting that box out by hand in a photo editor wastes good design time.",
-        "Ticking Transparent background (PNG/SVG) solves the mess right at export. Downloaded PNGs carry a genuine alpha channel, and vector SVGs omit the solid backdrop layer completely. Whatever paper texture or color sits behind your graphic shows cleanly right through."
+        "Slap a regular square onto a colored flyer or dark wedding card and an ugly white box ruins the layout.",
+        "Checking Transparent background (PNG/SVG) clears that mess out before you save. PNGs keep a clean alpha channel. Vector SVGs leave the backdrop layer out completely so your background paper or gradient shines right through."
       ]
     },
     {
       "heading": "How canvas alpha cutouts and clean SVGs work locally",
       "paragraphs": [
-        "Tweaks happen straight inside browser memory rather than sitting in some server queue. When transparency stays active, the HTML5 Canvas skips its base paint pass and punches corner interiors out via destination-out compositing.",
-        "Vector exports skip writing the full-width background rectangle entirely. Open the downloaded file in Figma or Illustrator and you see crisp paths immediately without deleting hidden white layers first."
+        "Nothing waits in an upload queue while you pick brand colors or add a middle badge.",
+        "When transparency is checked, we skip the base fill pass and carve corner interiors out using HTML5 Canvas destination-out cutouts. On the vector side, SVG downloads skip writing the outer rectangle altogether. Drop that file into Figma or Illustrator and you edit raw paths without deleting hidden white layers first."
       ]
     },
     {
       "heading": "Keeping transparent QR codes scannable on every phone",
       "paragraphs": [
-        "Even transparent graphics still obey one strict physical rule: cameras demand sharp contrast between dark modules and the backing material. A navy matrix over a shadowed photo can look fine on screen yet fail in dim cafe lighting.",
-        "Leave an empty quiet margin around all four edges and stick to pale backing tones. Before ordering a print run, aim both an iPhone and an Android phone at a live test sheet."
+        "Phone cameras need crisp contrast between dark modules and whatever surface sits underneath. Navy dots over a dim photo can look fine on your bright monitor yet fail completely in cafe lighting.",
+        "Leave an open quiet margin around all four sides, use light plain backing tones, and scan a test sheet with both an iPhone and an Android camera first."
       ]
     },
     {
       "heading": "Static no-expiry codes for URLs, Wi-Fi, and vCards",
       "paragraphs": [
-        "Many web generators sneak a paid shortener link into the middle and lock the destination two weeks later. Here, your raw link, Wi-Fi login, SMS, or contact card sits right inside the matrix itself, working indefinitely with zero scan caps."
+        "Too many free generators sneak tracking redirects into your graphic and freeze links weeks later unless you pay. We write your raw web address, Wi-Fi password, SMS, or contact card right into the grid pattern itself so it stays alive permanently."
       ]
     }
   ],
   "faqs": [
     [
       "Does the transparent QR code export keep real alpha transparency?",
-      "Canvas exports leave outer margin and cutout pixels at alpha 0 on PNG files. Vector SVG downloads also strip out the solid background rectangle completely."
+      "Canvas PNGs hold alpha 0 pixels across outer edges and finder cutouts. Vector SVGs drop the solid background rect completely."
     ],
     [
       "Do QR codes created here ever expire or hit scan limits?",
-      "Destination text gets baked straight into the static matrix pattern. There's no middleman redirect server to shut off or meter scans later."
+      "We encode text straight into the static matrix pattern. Nobody can expire your graphic or meter scans behind a paywall."
     ],
     [
       "Is it safe to generate a Wi-Fi or vCard QR code here?",
-      "Encoding, previewing, and file downloads all finish right inside your own browser tab. Passwords and personal contact details never travel across external servers."
+      "Encoding and image downloads stay local inside your browser tab. Network passwords and phone numbers aren't transmitted anywhere."
     ],
     [
       "Why does the contrast readout change when transparency is turned on?",
-      "Without a fixed white layer behind the modules, readability depends on whatever surface sits underneath. The hint switches to warn you to pick light, uncluttered backing materials."
+      "Without a fixed white sheet behind the pattern, readability hangs on whatever color sits underneath. That hint warns you to stick with bright, clean surfaces."
     ]
   ],
   "sources": [
