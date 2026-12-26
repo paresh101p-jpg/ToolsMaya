@@ -402,46 +402,46 @@
   },
   "sections": [
     {
-      "heading": "Why the lender's headline payment is rarely what you pay",
+      "heading": "Why your lender quote rarely matches your real monthly bill",
       "paragraphs": [
-        "Most home shoppers start with a quick principal-and-interest number, then feel surprised when the actual escrow statement lands hundreds of dollars higher. Property taxes, homeowners insurance, HOA fees, and private mortgage insurance (PMI) all sit inside your real monthly budget.",
-        "Use the breakdown bar at the top of the calculator to see how much of your payment goes toward loan repayment versus ongoing ownership costs. On a 30-year fixed loan, early payments lean heavily toward interest before gradually shifting toward equity."
+        "Most buyers start with a quick principal-and-interest number. Then the escrow estimate arrives, and it is hundreds higher. That happens because property taxes, home insurance, HOA dues, and PMI all sit inside what you actually pay each month.",
+        "Look at the breakdown bar at the top of the calculator. You will see right away how much goes toward the loan itself versus ongoing ownership costs. Early on in a 30-year mortgage, most of every payment covers interest before it starts chipping away at your balance."
       ]
     },
     {
-      "heading": "How PMI works and when it drops off",
+      "heading": "When PMI applies and how to drop it faster",
       "paragraphs": [
-        "If your down payment is below 20% of the purchase price, conventional lenders typically charge PMI until your loan-to-value ratio reaches 80% (or 78% for automatic termination under federal rules). The calculator models PMI as a percentage of the loan amount and shows the estimated month when your balance crosses the 80% threshold.",
-        "Putting extra cash toward principal early speeds up that drop-off date, saving both PMI charges and compounding interest."
+        "Putting less than 20% down? Conventional lenders usually charge private mortgage insurance (PMI) until your loan-to-value ratio drops to 80% (or 78% for automatic removal under federal rules). The calculator estimates PMI as a yearly percentage of the loan and shows the month your balance crosses that 80% line.",
+        "Even small extra principal payments help. They move that drop-off date closer, so you don't keep paying for insurance you no longer need."
       ]
     },
     {
-      "heading": "Bi-weekly payments vs. adding a fixed extra amount",
+      "heading": "Bi-weekly payments vs. adding a little extra each month",
       "paragraphs": [
-        "Checking the bi-weekly option splits your monthly P&I into half-payments made every two weeks, which equals 13 full payments a year instead of 12. Even if your lender charges a fee to administer bi-weekly billing, you can get the same payoff acceleration by simply adding one-twelfth of your monthly P&I as extra principal each month.",
-        "Pair extra monthly payments with an annual lump sum (such as a tax refund or bonus) to see how many years come off your loan term."
+        "Flip on the bi-weekly toggle and it splits your monthly P&I in half, paid every two weeks. Over a year, that adds up to 13 full payments instead of 12. If your lender won't set up bi-weekly billing without a fee, don't worry. You can get the same payoff boost by adding one-twelfth of your monthly P&I as extra principal each month.",
+        "Want to see an even bigger dent? Drop a tax refund or annual bonus into the extra yearly field and watch how many years come off your loan term."
       ]
     },
     {
-      "heading": "Common mistakes when comparing loans",
+      "heading": "Common mistakes that throw off your comparison",
       "paragraphs": [
-        "Comparing a 15-year quote to a 30-year quote solely on monthly payment hides the huge gap in lifetime interest. Similarly, forgetting to enter zero for rent growth or home appreciation—or leaving old invalid numbers on screen—can skew rent-vs-buy decisions.",
-        "If you clear the home price, enter a negative value, or set a down payment above the purchase price, the updated calculator displays an alert, clears stale summary figures, and disables CSV export until the inputs are valid again."
+        "It is easy to compare a 15-year quote to a 30-year quote by looking at the monthly payment alone, which hides a massive gap in total interest. Another trap is typing 0% for rent growth or home appreciation and assuming the calculator kept it, when older versions quietly swapped in 3%.",
+        "If you clear the home price, type a negative number, or enter a down payment above the purchase price, you'll see an alert right away. Stale summary totals clear out, and CSV export stays locked until your inputs make sense again."
       ]
     }
   ],
   "faqs": [
     [
       "Is PMI required if I put 20% down?",
-      "No. Conventional mortgages generally waive PMI when your down payment is at least 20% of the home purchase price."
+      "No. Conventional lenders usually skip PMI once you put at least 20% down on the home price."
     ],
     [
-      "Does the calculator send my financial numbers to a server?",
-      "No. All mortgage, escrow, DTI, and refinance calculations run locally inside your browser."
+      "Does this calculator send my numbers to a server?",
+      "No, it doesn't. Every mortgage, escrow, DTI, and refinance calculation runs right in your browser."
     ],
     [
       "Why does my refinance break-even say no break-even?",
-      "If the new rate and term produce a monthly P&I payment that is equal to or higher than your current payment, closing costs cannot be recovered through monthly savings alone."
+      "If the new rate and term give you a monthly P&I payment that is the same or higher than before, lower monthly payments can't pay back your closing costs."
     ]
   ],
   "sources": [
