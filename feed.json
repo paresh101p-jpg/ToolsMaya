@@ -33,6 +33,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/ev-charging-cost-calculator",
+      "url": "https://toolsmaya.com/blog/ev-charging-cost-calculator",
+      "title": "EV Charging Cost Calculator Guide: Rates, Loss & Gas Savings",
+      "summary": "Compare home EV charging costs against gasoline in US or metric units, accounting for wall-to-battery charging loss, electricity rates, and real driving distance.",
+      "image": "https://files.catbox.moe/b2g7yg.webp",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-26T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/how-to-calculate-debt-to-income-ratio",
       "url": "https://toolsmaya.com/blog/how-to-calculate-debt-to-income-ratio",
       "title": "How to Calculate Your Debt-to-Income Ratio for Loans | Tools Maya",
@@ -10536,24 +10554,6 @@
       "date_modified": "2026-12-06T09:00:00Z",
       "tags": [
         "Image & Media"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/ev-charging-cost-calculator",
-      "url": "https://toolsmaya.com/blog/ev-charging-cost-calculator",
-      "title": "EV Charging Cost Calculator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Estimate EV charging cost per charge, per month, per year — home vs public charging, gas-equivalent savings, multiple electricity rates. 100% local.",
-      "image": "https://files.catbox.moe/b2g7yg.webp",
-      "date_published": "2026-12-06T09:00:00Z",
-      "date_modified": "2026-12-06T09:00:00Z",
-      "tags": [
-        "General Utilities"
       ],
       "authors": [
         {

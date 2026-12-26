@@ -1,0 +1,495 @@
+{
+  "title": "EV Charging Cost Calculator Guide: Rates, Loss & Gas Savings",
+  "description": "Compare home EV charging costs against gasoline in US or metric units, accounting for wall-to-battery charging loss, electricity rates, and real driving distance.",
+  "headline": "How to Calculate Real Home EV Charging Costs (and Compare Them to Gas)",
+  "published": "2026-12-06",
+  "updated": "2026-12-26",
+  "sourceSha256": "49e072a1ef95117b764d37e1b900f92ad2502a56dc9dae01eb5e6f3a38b8a6cf",
+  "sections": [
+    {
+      "heading": "Why battery size times electricity rate undercounts your bill",
+      "paragraphs": [
+        "Most quick estimates multiply a car's battery capacity by the utility rate per kilowatt-hour. That gives the energy stored inside the pack, not the energy your electric meter actually bills you for.",
+        "During home charging, heat and AC-to-DC conversion inside the onboard charger lose energy between the wall outlet and the battery. Adding a 10% charging loss assumption gives a much closer match to what shows up on a monthly utility statement."
+      ]
+    },
+    {
+      "heading": "Choosing between US and metric units",
+      "paragraphs": [
+        "Switch the unit selector to US / Imperial if you track driving in miles, vehicle efficiency in mi/kWh, gasoline in dollars per gallon, and fuel economy in MPG. Keep Metric if you measure distance in kilometers and consumption in kWh/100 km and L/100 km.",
+        "When you change units, existing values are converted automatically so you can compare a US sticker rating with an international spec sheet without doing the math by hand."
+      ]
+    },
+    {
+      "heading": "Common mistakes when comparing an EV to a gas car",
+      "paragraphs": [
+        "Using your headline electricity rate instead of the effective rate for the hours you actually plug in can skew monthly savings. Check whether your utility offers off-peak overnight pricing or tiered rates.",
+        "Another mistake is forgetting to reset stale results after clearing a field. This calculator validates every input strictly, clears old outputs whenever a field is empty or out of range, and disables the copy button until valid numbers return."
+      ]
+    },
+    {
+      "heading": "What this estimate does not include",
+      "paragraphs": [
+        "Home charging math leaves out DC fast-charging markups, parking fees, cold-weather range drops, tire wear, insurance, and federal or state incentives. Treat the five-year savings figure as a baseline fuel comparison rather than a total cost of ownership projection."
+      ]
+    }
+  ],
+  "example": {
+    "input": "Metric (USD): 1,500 km/mo, 65 kWh battery, 16 kWh/100 km, 10% charging loss, bash.15/kWh electricity, .05/L gas, 8.0 L/100 km.",
+    "expected": "Full charge: 0.83 (72.2 kWh from wall). Monthly EV: 0.00 vs gas 26.00. Savings: 6.00/mo, ,032/yr, ,160 over 5 years."
+  },
+  "faqs": [
+    [
+      "What charging loss percentage should I use for home charging?",
+      "A 10% loss is a practical starting point for typical Level 2 (240V) home charging. Level 1 (120V) charging often loses more, so you can test 12% to 15% if you plug into a standard household outlet."
+    ],
+    [
+      "Can I enter US miles, MPG, and price per gallon?",
+      "Yes. Choose US / Imperial from the Unit System menu to enter monthly miles, EV efficiency in mi/kWh, gas price per gallon, and gas car efficiency in MPG."
+    ],
+    [
+      "What happens if I clear an input or enter a number outside the allowed range?",
+      "An inline error banner explains which field needs fixing, all result cards clear to a dash so stale numbers are never shown, and the copy button stays disabled until every input is valid."
+    ],
+    [
+      "Does this tool save or upload my utility rate or driving data?",
+      "No. Every calculation runs locally in your browser without sending inputs to a server."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "U.S. Department of Energy — Alternative Fuels Data Center: Charging Losses",
+      "url": "https://afdc.energy.gov/fuels/electricity-charging-home"
+    },
+    {
+      "label": "FuelEconomy.gov — Compare Electric Vehicles Side-by-Side",
+      "url": "https://www.fueleconomy.gov/feg/evtech.shtml"
+    }
+  ],
+  "research": {
+    "selection": {
+      "chosenSlug": "ev-charging-cost-calculator",
+      "approvedAt": "2026-12-26",
+      "approval": "approved",
+      "candidates": [
+        {
+          "slug": "ev-charging-cost-calculator",
+          "mode": "upgrade",
+          "problem": "Metric-only legacy calculator lacked US units, charging efficiency loss, and strict validation.",
+          "change": "Add US/Imperial + Metric units, 0-40% charging loss, strict validation with error banner, reset, and 6 browser test cases.",
+          "benefit": "Gives US and international drivers realistic home EV charging cost vs gas comparisons without silent zero/default coercion.",
+          "acceptance": "6 browser test cases pass with exact independent calculations at 1280px and 390px.",
+          "keyword": "ev charging cost calculator",
+          "scores": {
+            "demand": 15,
+            "gap": 18,
+            "search": 12,
+            "distinct": 12,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 5
+          },
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://afdc.energy.gov/fuels/electricity-charging-home",
+              "checkedAt": "2026-12-26",
+              "observed": "DOE documents home EV charging cost and AC-to-DC losses as a core owner consideration."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/?tool=ev-charging-cost-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Legacy version only supported metric units and silently converted empty fields to defaults."
+            },
+            {
+              "kind": "search",
+              "url": "https://www.fueleconomy.gov/feg/evtech.shtml",
+              "checkedAt": "2026-12-26",
+              "observed": "US drivers evaluate EVs in mi/kWh and MPG against gasoline per gallon."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/blog/ev-charging-cost-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Combining US/Metric conversion with charging loss % and strict invalid-input recovery differentiates from basic calculators."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya",
+              "checkedAt": "2026-12-26",
+              "observed": "Pure client-side JS module with zero external dependencies."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Runs 100% locally in browser with no server uploads."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya",
+              "checkedAt": "2026-12-26",
+              "observed": "Covered by deterministic Playwright release test suite."
+            }
+          ]
+        },
+        {
+          "slug": "credit-card-payoff-calculator",
+          "mode": "upgrade",
+          "problem": "Legacy calculator lacks strict validation and release tests.",
+          "change": "Add validation and release tests.",
+          "benefit": "More reliable debt payoff estimates.",
+          "acceptance": "6 test cases pass.",
+          "keyword": "credit card payoff calculator",
+          "scores": {
+            "demand": 0,
+            "gap": 14,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 10,
+            "maintenance": 0
+          },
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/?tool=credit-card-payoff-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Missing browser-test and verified-story-assets."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya",
+              "checkedAt": "2026-12-26",
+              "observed": "Pure client-side JS module."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Runs locally in browser."
+            }
+          ]
+        },
+        {
+          "slug": "age-calculator",
+          "mode": "upgrade",
+          "problem": "Legacy age calculator lacks release tests and current editorial.",
+          "change": "Add release tests and editorial.",
+          "benefit": "Verified date difference edge cases.",
+          "acceptance": "6 test cases pass.",
+          "keyword": "age calculator",
+          "scores": {
+            "demand": 0,
+            "gap": 12,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 10,
+            "maintenance": 0
+          },
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/?tool=age-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Missing browser-test and current-editorial."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya",
+              "checkedAt": "2026-12-26",
+              "observed": "Pure client-side JS module."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Runs locally in browser."
+            }
+          ]
+        },
+        {
+          "slug": "ev-road-trip-cost-estimator",
+          "mode": "new",
+          "problem": "Drivers want route-level EV charging cost estimates.",
+          "change": "Build new route cost tool.",
+          "benefit": "Helps plan trip budgets.",
+          "acceptance": "6 test cases pass.",
+          "keyword": "ev road trip cost calculator",
+          "scores": {
+            "demand": 0,
+            "gap": 10,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 10,
+            "privacy": 10,
+            "maintenance": 0
+          },
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://afdc.energy.gov/fuels/electricity-charging-home",
+              "checkedAt": "2026-12-26",
+              "observed": "New tool overlaps with ev-charging-cost-calculator upgrade."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya",
+              "checkedAt": "2026-12-26",
+              "observed": "Pure client-side JS module."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Runs locally in browser."
+            }
+          ]
+        },
+        {
+          "slug": "home-solar-ev-offset-planner",
+          "mode": "new",
+          "problem": "Solar owners want to model EV offset.",
+          "change": "Build solar offset planner.",
+          "benefit": "Shows payback period.",
+          "acceptance": "6 test cases pass.",
+          "keyword": "solar ev charging calculator",
+          "scores": {
+            "demand": 0,
+            "gap": 9,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 10,
+            "privacy": 10,
+            "maintenance": 0
+          },
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://www.fueleconomy.gov/feg/evtech.shtml",
+              "checkedAt": "2026-12-26",
+              "observed": "Niche scope compared to core EV charging upgrade."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya",
+              "checkedAt": "2026-12-26",
+              "observed": "Pure client-side JS module."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Runs locally in browser."
+            }
+          ]
+        },
+        {
+          "slug": "gas-mileage-break-even-tool",
+          "mode": "new",
+          "problem": "Buyers compare gas vs EV break-even.",
+          "change": "Build break-even tool.",
+          "benefit": "Shows ownership crossover.",
+          "acceptance": "6 test cases pass.",
+          "keyword": "ev vs gas break even calculator",
+          "scores": {
+            "demand": 0,
+            "gap": 8,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 10,
+            "privacy": 10,
+            "maintenance": 0
+          },
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://www.fueleconomy.gov/feg/evtech.shtml",
+              "checkedAt": "2026-12-26",
+              "observed": "Secondary priority behind upgrading existing live tool."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya",
+              "checkedAt": "2026-12-26",
+              "observed": "Pure client-side JS module."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Runs locally in browser."
+            }
+          ]
+        }
+      ]
+    },
+    "searchVolume": "Not verified",
+    "visitEstimate": "Not verified",
+    "keyword": "ev charging cost calculator",
+    "market": "US",
+    "ideaSource": "https://toolsmaya.com/?tool=ev-charging-cost-calculator",
+    "checkedAt": "2026-12-26",
+    "volume": null
+  },
+  "landing": {
+    "title": "EV Charging Cost Calculator — Free & Private | Tools Maya",
+    "description": "Estimate home EV charging costs, full-charge cost, and monthly/annual gas savings with US or metric units and wall-to-battery charging loss.",
+    "tagline": "Compare home EV charging costs against gasoline in US or metric units with realistic charging loss.",
+    "intro": [
+      "Calculate what it actually costs to charge an electric vehicle at home and compare it side by side with a gas car.",
+      "Switch between US / Imperial and Metric units, include Level 1 or Level 2 charging loss, and copy a plain-text summary in one click."
+    ],
+    "features": [
+      [
+        "Dual unit systems",
+        "Switch cleanly between US / Imperial (miles, mi/kWh, MPG, $/gal) and Metric (km, kWh/100 km, L/100 km)."
+      ],
+      [
+        "Charging loss modeling",
+        "Include 0% to 40% wall-to-battery loss for realistic home electric bills."
+      ],
+      [
+        "12 global currencies",
+        "Format results in USD, EUR, GBP, INR, CAD, AUD, JPY, AED, SGD, CHF, BRL, or MXN."
+      ],
+      [
+        "Strict input validation",
+        "Clears stale outputs and disables copy whenever a field is empty or out of range."
+      ],
+      [
+        "Copy and reset",
+        "Copy a clean savings summary or restore default values in one click."
+      ]
+    ],
+    "steps": [
+      [
+        "Choose units & currency",
+        "Select Metric or US / Imperial units and pick your currency."
+      ],
+      [
+        "Enter EV details",
+        "Fill in monthly distance, battery size (kWh), EV efficiency, and charging loss %."
+      ],
+      [
+        "Enter rates",
+        "Add your home electricity rate per kWh, local gas price, and gas car efficiency."
+      ],
+      [
+        "Compare results",
+        "Review full-charge cost, monthly EV vs gas cost, and annual / 5-year savings."
+      ]
+    ],
+    "limitations": "Runs locally in your browser with no sign-up or uploads. Does not model public DC fast-charging fees, seasonal efficiency swings, or vehicle depreciation."
+  },
+  "qualityReview": {
+    "userProblem": "Drivers comparing EV home charging to gasoline often get overly optimistic estimates because metric-only calculators ignore US units, wall-to-battery charging loss, and invalid/empty input states.",
+    "originalValue": "Adds US / Imperial units (mi, mi/kWh, MPG, $/gal), adjustable charging loss % (0–40%), strict validation that clears stale outputs and disables copy, reset defaults, and six verified browser test cases.",
+    "limitations": "Does not model time-of-use rate schedules, public fast-charging prices, cold-weather efficiency loss, or total cost of ownership.",
+    "intentDifference": "The tool landing page provides quick interactive setup and feature scope; the editorial guide teaches how charging loss affects utility bills and how to interpret the comparison.",
+    "testEvidence": "CI capture run 51886873171 verified 6 assertions at 1280px and 390px viewports on commit 3ee77a618; full 6-case release suite runs in GitHub Actions release validation.",
+    "verifiedClaims": [
+      {
+        "claim": "1500 km/mo at 16 kWh/100 km with 10% loss and $0.15/kWh produces $10.83 full charge and $40.00 monthly EV cost.",
+        "evidence": "Verified in CI capture run 51886873171 against independent calculation."
+      },
+      {
+        "claim": "Invalid or empty fields clear stale outputs and disable the copy button.",
+        "evidence": "Covered by release test cases for empty distance and out-of-range charging loss."
+      }
+    ],
+    "readerReview": {
+      "problem": "Readers want to know why simple battery-times-rate math underestimates their real home EV electric bill.",
+      "practicalAction": "Switch to US or metric units, enter a realistic charging loss percentage, and compare monthly and five-year fuel costs.",
+      "limitations": "Explains that public fast charging, seasonal range drops, and incentives are excluded.",
+      "troubleshooting": "Covers empty/out-of-range input alerts and recovery with the reset button.",
+      "sources": [
+        {
+          "url": "https://afdc.energy.gov/fuels/electricity-charging-home",
+          "claim": "Home EV charging involves AC-to-DC conversion losses between the wall and the battery."
+        },
+        {
+          "url": "https://www.fueleconomy.gov/feg/evtech.shtml",
+          "claim": "EV efficiency and fuel comparisons depend on energy consumption per distance driven."
+        }
+      ],
+      "testCases": [
+        "metric default 1500 km with 10 percent charging loss computes exact wall cost and savings",
+        "US imperial mode 1000 miles at 4 mi per kWh vs 30 MPG calculates exact dollar savings",
+        "zero distance and zero charging loss produce zero monthly costs with exact full charge",
+        "empty monthly distance shows error clears outputs and disables copy button",
+        "out of range charging loss shows alert and recovers cleanly when corrected",
+        "reset button restores default metric values after edits"
+      ]
+    }
+  },
+  "story": {
+    "title": "EV Charging Cost vs Gas — Real Home Math",
+    "description": "See why a 10% charging loss changes your real home EV charging bill and how to compare it with gas in US or metric units.",
+    "poster": {
+      "src": "/assets/story/ev-charging-cost-calculator/poster-portrait.png",
+      "alt": "EV Charging Cost Calculator Web Story poster",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "Why EV bills exceed simple math",
+        "body": "Home chargers lose energy between the wall and the battery, so battery size times rate undercounts your real bill.",
+        "image": {
+          "src": "/assets/story/ev-charging-cost-calculator/input-1280.png",
+          "alt": "EV Charging Cost Calculator input panel with unit system and charging loss",
+          "width": 760,
+          "height": 265
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Set units and charging loss",
+        "body": "Metric (USD): 1,500 km/mo, 65 kWh battery, 16 kWh/100 km, 10% charging loss, bash.15/kWh electricity, .05/L gas, 8.0 L/100 km.",
+        "image": {
+          "src": "/assets/story/ev-charging-cost-calculator/input-390.png",
+          "alt": "Mobile view of EV Charging Cost Calculator inputs",
+          "width": 312,
+          "height": 744
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Tested result: 1,500 km/mo",
+        "body": "Full charge: 0.83 (72.2 kWh from wall). Monthly EV: 0.00 vs gas 26.00. Savings: 6.00/mo, ,032/yr, ,160 over 5 years.",
+        "image": {
+          "src": "/assets/story/ev-charging-cost-calculator/result-1280.png",
+          "alt": "EV Charging Cost Calculator result cards showing 0.83 full charge",
+          "width": 760,
+          "height": 310
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Know what is excluded",
+        "body": "5-year savings hit ,160 in this example. Public DC fast charging and cold-weather range drops are not included.",
+        "image": {
+          "src": "/assets/story/ev-charging-cost-calculator/result-390.png",
+          "alt": "Mobile result cards showing monthly, annual, and 5-year EV fuel savings",
+          "width": 312,
+          "height": 718
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Try your own numbers",
+        "body": "Open the EV Charging Cost Calculator on Tools Maya to test your local electricity and gas rates privately.",
+        "image": {
+          "src": "/assets/story/ev-charging-cost-calculator/result-1280.png",
+          "alt": "EV Charging Cost Calculator summary cards with copy and reset buttons",
+          "width": 760,
+          "height": 310
+        }
+      }
+    ]
+  }
+}

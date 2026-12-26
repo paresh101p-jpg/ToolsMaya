@@ -366,17 +366,17 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/ev-charging-cost-calculator</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://files.catbox.moe/b2g7yg.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/stories/ev-charging-cost-calculator</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/story/ev-charging-cost-calculator/poster-portrait.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/emi-calculator</loc>
@@ -8940,6 +8940,13 @@
     <image:image><image:loc>https://files.catbox.moe/uu5sk8.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/ev-charging-cost-calculator</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://files.catbox.moe/b2g7yg.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/how-to-calculate-debt-to-income-ratio</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -13026,13 +13033,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://files.catbox.moe/lcmllz.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/ev-charging-cost-calculator</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://files.catbox.moe/b2g7yg.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/fraction-unit-converter</loc>
