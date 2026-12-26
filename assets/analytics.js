@@ -144,6 +144,8 @@
         a.href = '/?tool=' + encodeURIComponent(item.slug);
         a.textContent = item.name;
         a.title = 'Open ' + item.name;
+        a.style.setProperty('--cat-color', item.c1 || '#6366f1');
+        a.style.setProperty('--cat-color-2', item.c2 || '#ec4899');
         dock.appendChild(a);
       });
     }

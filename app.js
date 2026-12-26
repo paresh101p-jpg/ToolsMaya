@@ -1,6 +1,10 @@
 import { createHyperspace } from './hyperspace.js?v=neon-v7';
 const PAGE_SIZE = 12;
-const hs = createHyperspace({ open: (t) => openTool(t), home: (push) => showDirectory(push) });
+const hs = createHyperspace({
+  open: (t) => openTool(t),
+  home: (push) => showDirectory(push),
+  getCatColors: (cat) => ({ c1: getCatColor(cat), c2: getCatColor2(cat) })
+});
 
 // Hide broken preview tiles without inline event handlers, so the CSP can run
 // with script-src 'self' (no 'unsafe-inline').

@@ -1,6 +1,6 @@
 import {pulseNeon,pulseAction} from './preview-effects.js?v=neon-v7';
 // Shared adaptive window manager — original tool modules mount unmodified.
-export function createHyperspace({open,home}) {
+export function createHyperspace({open,home,getCatColors}) {
   const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
   const view=document.getElementById('tool-view');
   const stage=make('div','hs-stage');stage.hidden=true;
@@ -58,9 +58,13 @@ export function createHyperspace({open,home}) {
       return Array.isArray(raw)?raw.filter(x=>x&&typeof x.slug==='string'&&typeof x.name==='string'):[];
     }catch{return []}
   }
+  function colorsFor(tool){
+    if(typeof getCatColors==='function'&&tool?.category)return getCatColors(tool.category);
+    return {c1:'#6366f1',c2:'#ec4899'};
+  }
   function saveDock(){
     try{
-      const list=[...cache.values()].map(x=>({slug:x.tool.slug,name:x.tool.name}));
+      const list=[...cache.values()].map(x=>({slug:x.tool.slug,name:x.tool.name,c1:x.c1,c2:x.c2}));
       if(list.length)localStorage.setItem(DOCK_KEY,JSON.stringify(list));
       else localStorage.removeItem(DOCK_KEY);
     }catch{}
@@ -90,6 +94,8 @@ export function createHyperspace({open,home}) {
         closeOverflow();open(item.tool);
       });
       button.dataset.toolSlug=slug;
+      button.style.setProperty('--cat-color',item.c1||'#6366f1');
+      button.style.setProperty('--cat-color-2',item.c2||'#ec4899');
       if(!inMenu&&isDock&&slug===active)button.setAttribute('aria-current','true');
       if(!inMenu&&isDock&&slug===preferred)button.classList.add('hs-dock-recent');
       return button;
@@ -143,7 +149,8 @@ export function createHyperspace({open,home}) {
     const current=document.getElementById('tool-workspace');
     if(!item){
       const node=make('div','tool-workspace');node.id='tool-workspace';
-      item={tool,node,loaded:false,scroll:0};cache.set(slug,item);
+      const cols=colorsFor(tool);
+      item={tool,node,loaded:false,scroll:0,c1:cols.c1,c2:cols.c2};cache.set(slug,item);
     }
     saveDock();
     if(current!==item.node){if(active&&cache.has(active))cache.get(active).scroll=view.scrollTop;current.replaceWith(item.node)}
@@ -229,13 +236,17 @@ export function createHyperspace({open,home}) {
     for(const slug of [...cache.keys()]){
       if(slug!==active&&!allowed.has(slug))cache.delete(slug);
     }
+    let changed=false;
     for(const entry of saved){
       const tool=bySlug.get(entry.slug);
       if(!tool||cache.has(tool.slug))continue;
       const node=make('div','tool-workspace');node.id='tool-workspace';
-      cache.set(tool.slug,{tool,node,loaded:false,scroll:0});
+      const cols=colorsFor(tool);
+      if(!entry.c1||!entry.c2)changed=true;
+      cache.set(tool.slug,{tool,node,loaded:false,scroll:0,c1:entry.c1||cols.c1,c2:entry.c2||cols.c2});
       if(!lastMinimized)lastMinimized=tool.slug;
     }
+    if(changed)saveDock();
     draw();
   };
   function restore(tools){restoreWithCatalog(tools)}
