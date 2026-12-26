@@ -420,7 +420,17 @@
         "empty input shows validation message on download click and recovers when URL is entered",
         "standard SVG export includes solid background rect when transparent background is unchecked"
       ]
-    }
+    },
+    "verifiedClaims": [
+      {
+        "claim": "Enabling Transparent background (PNG/SVG) clears canvas corner pixels to alpha 0 and omits the outer fill=\"#ffffff\" rect from exported SVG files.",
+        "evidence": "Verified by alpha pixel and SVG markup assertions in scripts/release-tests/qr-code-generator.mjs."
+      },
+      {
+        "claim": "Unchecking Transparent background restores the solid background rect in SVG exports and displays a numeric contrast ratio readout.",
+        "evidence": "Verified by toggle-off SVG rect and contrast text checks in scripts/release-tests/qr-code-generator.mjs."
+      }
+    ]
   },
   "story": {
     "title": "Transparent PNG & SVG QR Codes",
