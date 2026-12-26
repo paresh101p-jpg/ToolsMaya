@@ -1,89 +1,82 @@
 <!doctype html>
-<html amp lang="en">
+<html amp lang="en-US">
 <head>
   <meta charset="utf-8">
-  <title>EV Charging Cost Calculator — Web Story | Tools Maya</title>
+  <title>EV Charging Cost vs Gas — Real Home Math</title>
   <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
-  <link rel="canonical" href="https://toolsmaya.com/stories/ev-charging-cost-calculator.html">
-  <meta name="description" content="Estimate EV charging cost per charge, per month, per year — home vs public charging, gas-equivalent savings, multiple electricity rates. 100% local, no uploads.">
+  <link rel="canonical" href="https://toolsmaya.com/stories/ev-charging-cost-calculator">
+  <meta name="description" content="See why a 10% charging loss changes your real home EV charging bill and how to compare it with gas in US or metric units.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:title" content="EV Charging Cost vs Gas — Real Home Math">
+  <meta property="og:description" content="See why a 10% charging loss changes your real home EV charging bill and how to compare it with gas in US or metric units.">
+  <meta property="og:url" content="https://toolsmaya.com/stories/ev-charging-cost-calculator">
+  <meta property="og:image" content="https://toolsmaya.com/assets/story/ev-charging-cost-calculator/poster-portrait.png">
   <script async src="https://cdn.ampproject.org/v0.js"></script>
   <script async custom-element="amp-story" src="https://cdn.ampproject.org/v0/amp-story-1.0.js"></script>
-  <script async custom-element="amp-analytics" src="https://cdn.ampproject.org/v0/amp-analytics-0.1.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"EV Charging Cost vs Gas — Real Home Math","description":"See why a 10% charging loss changes your real home EV charging bill and how to compare it with gas in US or metric units.","image":"https://toolsmaya.com/assets/story/ev-charging-cost-calculator/poster-portrait.png","datePublished":"2026-12-06","dateModified":"2026-12-26","author":{"@type":"Organization","name":"Tools Maya"},"publisher":{"@type":"Organization","name":"Tools Maya"},"mainEntityOfPage":"https://toolsmaya.com/stories/ev-charging-cost-calculator"}</script>
   <style amp-boilerplate>body{-webkit-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-moz-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-ms-animation:-amp-start 8s steps(1,end) 0s 1 normal both;animation:-amp-start 8s steps(1,end) 0s 1 normal both}@-webkit-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-moz-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-ms-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-o-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}</style>
   <noscript><style amp-boilerplate>body{-webkit-animation:none;-moz-animation:none;-ms-animation:none;animation:none}</style></noscript>
   <style amp-custom>
-    amp-story { font-family: system-ui, -apple-system, sans-serif; color: #f8fafc; }
-    .layer-bg { background-color: #051410; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20700%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23059669%22%2F%3E%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22%230d9488%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23051410%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22400%22%20height%3D%22700%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22207%22%20cy%3D%22140%22%20r%3D%2280%22%20fill%3D%22%2334d399%22%20opacity%3D%220.35%22%2F%3E%3Ccircle%20cx%3D%22193%22%20cy%3D%22540%22%20r%3D%22110%22%20fill%3D%22%23059669%22%20opacity%3D%220.3%22%2F%3E%3C%2Fsvg%3E"); background-size: cover; }
-    .card { background: rgba(10,15,30,0.78); border: 1px solid #34d399; border-radius: 24px; padding: 26px 22px; }
-    .card-accent { background: rgba(10,15,30,0.84); border-left: 7px solid #34d399; border-radius: 18px; padding: 26px 22px; }
-    .tag { display: inline-block; background: #059669; color: #fff; font-weight: 800; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; margin-bottom: 14px; }
-    h1 { font-size: 30px; line-height: 1.15; margin: 0 0 12px; font-weight: 900; }
-    h2 { font-size: 26px; line-height: 1.2; margin: 0 0 12px; font-weight: 800; color: #34d399; }
-    p { font-size: 18px; line-height: 1.48; margin: 0; color: #e2e8f0; }
-    .big { font-size: 56px; font-weight: 900; color: #34d399; margin: 8px 0; }
-    .ico { width: 56px; height: 56px; border-radius: 16px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
-    .ico svg { width: 32px; height: 32px; stroke: #34d399; fill: none; stroke-width: 2.2; }
-    .cta { display: inline-block; margin-top: 18px; background: #22c55e; color: #052e16; font-weight: 900; font-size: 17px; padding: 14px 24px; border-radius: 999px; text-decoration: none; }
+    amp-story{font-family:system-ui,sans-serif}
+    .panel{padding:48px 24px 38px;align-content:center}
+    .dark{background:#142a32;color:#f4faf9}.light{background:#f3f6f3;color:#142a32}
+    .brand{font-size:13px;font-weight:650;margin:0 0 16px}
+    h1,h2{font-size:29px;line-height:1.15;letter-spacing:-.02em;margin:0 0 18px}
+    .copy{font-size:19px;line-height:1.38;margin:18px 0 12px;overflow-wrap:anywhere}
+    .visual{border-radius:10px;overflow:hidden;max-height:300px}
+    .visual img{object-fit:contain}
+    .cta,.guide{display:block;font-size:17px;padding:12px 16px;margin:8px 0;border-radius:9px;text-align:center;text-decoration:none}
+    .cta{background:#f4cf9d;color:#142a32;font-weight:700}
+    .guide{color:inherit;border:1px solid currentColor}
   </style>
 </head>
 <body>
-  <amp-story standalone
-    title="EV Charging Cost Calculator"
-    publisher="Tools Maya"
-    publisher-logo-src="https://toolsmaya.com/assets/icon-192.png"
-    poster-portrait-src="https://toolsmaya.com/assets/og-default.png">
+  <amp-story standalone title="EV Charging Cost vs Gas — Real Home Math" publisher="Tools Maya" publisher-logo-src="https://toolsmaya.com/assets/icon-192.png" poster-portrait-src="https://toolsmaya.com/assets/story/ev-charging-cost-calculator/poster-portrait.png">
+    <amp-story-page id="page-1">
+      <amp-story-grid-layer template="vertical" class="panel dark">
+        <p class="brand">Tools Maya · Maya</p>
+        <h1>Why EV bills exceed simple math</h1>
+        <amp-img src="/assets/story/ev-charging-cost-calculator/input-1280.png" alt="EV Charging Cost Calculator input panel with unit system and charging loss" width="760" height="265" layout="responsive" class="visual"></amp-img>
+        <p class="copy">Home chargers lose energy between the wall and the battery, so battery size times rate undercounts your real bill.</p>
 
-    <amp-story-page id="s1" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:end;padding:22px;">
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><span class="tag">General Utilities</span><h1>EV Charging Cost Calculator</h1><p>Estimate EV charging cost per charge, per month, per year — home vs public charging, gas-equivalent savings, multiple electricity rates. 100% local, no uploads.</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
+    <amp-story-page id="page-2">
+      <amp-story-grid-layer template="vertical" class="panel light">
+        <p class="brand">Tools Maya · Maya</p>
+        <h2>Set units and charging loss</h2>
+        <amp-img src="/assets/story/ev-charging-cost-calculator/input-390.png" alt="Mobile view of EV Charging Cost Calculator inputs" width="312" height="744" layout="responsive" class="visual"></amp-img>
+        <p class="copy">Metric (USD): 1,500 km/mo, 65 kWh battery, 16 kWh/100 km, 10% charging loss, bash.15/kWh electricity, .05/L gas, 8.0 L/100 km.</p>
 
-    <amp-story-page id="s2" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;text-align:center;">
-        <div class="card"><span class="tag">100% Private</span><div class="big">0 KB</div><h2>Uploaded to Servers</h2><p>Everything runs locally inside your browser for maximum speed and privacy.</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
+    <amp-story-page id="page-3">
+      <amp-story-grid-layer template="vertical" class="panel dark">
+        <p class="brand">Tools Maya · Maya</p>
+        <h2>Tested result: 1,500 km/mo</h2>
+        <amp-img src="/assets/story/ev-charging-cost-calculator/result-1280.png" alt="EV Charging Cost Calculator result cards showing 0.83 full charge" width="760" height="310" layout="responsive" class="visual"></amp-img>
+        <p class="copy">Full charge: 0.83 (72.2 kWh from wall). Monthly EV: 0.00 vs gas 26.00. Savings: 6.00/mo, ,032/yr, ,160 over 5 years.</p>
 
-    <amp-story-page id="s3" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;">
-        <div class="card-accent"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div><span class="tag">Feature 1</span><h2>Built for Speed</h2><p>EV model presets with battery size, real-world range and charge speeds.</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
+    <amp-story-page id="page-4">
+      <amp-story-grid-layer template="vertical" class="panel light">
+        <p class="brand">Tools Maya · Maya</p>
+        <h2>Know what is excluded</h2>
+        <amp-img src="/assets/story/ev-charging-cost-calculator/result-390.png" alt="Mobile result cards showing monthly, annual, and 5-year EV fuel savings" width="312" height="718" layout="responsive" class="visual"></amp-img>
+        <p class="copy">5-year savings hit ,160 in this example. Public DC fast charging and cold-weather range drops are not included.</p>
 
-    <amp-story-page id="s4" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:start;padding:42px 22px;">
-        <div class="card"><span class="tag">Feature 2</span><h2>No Sign-Up Needed</h2><p>Charging time estimator for Level 2 and DC fast chargers.</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
-
-    <amp-story-page id="s5" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;">
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><span class="tag">Feature 3</span><h2>Mobile &amp; Desktop Ready</h2><p>Solar panel integration: cost savings with home solar offset.</p></div>
+    <amp-story-page id="page-5">
+      <amp-story-grid-layer template="vertical" class="panel dark">
+        <p class="brand">Tools Maya · Maya</p>
+        <h2>Try your own numbers</h2>
+        <amp-img src="/assets/story/ev-charging-cost-calculator/result-1280.png" alt="EV Charging Cost Calculator summary cards with copy and reset buttons" width="760" height="310" layout="responsive" class="visual"></amp-img>
+        <p class="copy">Open the EV Charging Cost Calculator on Tools Maya to test your local electricity and gas rates privately.</p>
+        <a class="cta" href="https://toolsmaya.com/?tool=ev-charging-cost-calculator">Try the tool</a><a class="guide" href="https://toolsmaya.com/blog/ev-charging-cost-calculator">Read the full guide</a>
       </amp-story-grid-layer>
     </amp-story-page>
-
-    <amp-story-page id="s6" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;">
-        <div class="card-accent"><span class="tag">Why Tools Maya?</span><h2>Clean &amp; Ad-Free</h2><p>Skip bloated websites and popups. Get instant, accurate results in one tap.</p></div>
-      </amp-story-grid-layer>
-    </amp-story-page>
-
-    <amp-story-page id="s7" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;">
-        <div class="card"><span class="tag">Pro Tip</span><h2>Bookmark &amp; Share</h2><p>Install Tools Maya as a PWA to use your favorite calculators even offline.</p></div>
-      </amp-story-grid-layer>
-    </amp-story-page>
-
-    <amp-story-page id="s8" class="layer-bg">
-      <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;text-align:center;">
-        <div class="card"><span class="tag">Try It Free</span><h2>Open EV Charging Cost Calculator</h2><p>100% free, private, and instant.</p><a class="cta" href="https://toolsmaya.com/?tool=ev-charging-cost-calculator">Open Free Tool →</a></div>
-      </amp-story-grid-layer>
-    </amp-story-page>
-
-    <amp-analytics type="gtag" data-credentials="include">
-      <script type="application/json">{"vars":{"gtag_id":"G-LGFWSSTLJ3","config":{"G-LGFWSSTLJ3":{"groups":"default"}}}}</script>
-    </amp-analytics>
   </amp-story>
 </body>
 </html>
