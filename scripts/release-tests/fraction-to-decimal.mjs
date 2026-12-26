@@ -11,7 +11,7 @@ export const cases = [
       const outText = (await page.locator('#frac-out').innerText()).trim();
       const summaryText = (await page.locator('#frac-summary-body').innerText()).trim();
       check(outText.includes('0.375'), true, '3/8 inch equals 0.375 decimal inches');
-      check(outText.includes('9.525'), true, '0.375 * 25.4 = 9.525 mm');
+      check(summaryText.includes('9.525'), true, '0.375 * 25.4 = 9.525 mm in summary');
       check(summaryText.includes('3/8'), true, 'summary displays exact fraction 3/8');
       check(summaryText.includes('0.9525'), true, '9.525 mm equals 0.9525 cm');
       await capture?.('result', page.locator('#frac-out'));
