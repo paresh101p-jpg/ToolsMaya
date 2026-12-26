@@ -133,18 +133,48 @@
       "Enter each arrow using the quick keypad or type space-separated scores to calculate totals, end breakdowns, 10+X counts, averages, and round maximums for FITA 70m, NFAA 900, WA 1440, FIARC, and Indoor 18m rounds."
     ],
     "features": [
-      ["Quick arrow keypad", "Tap X, 10–1, M, or Undo to enter each arrow without manual math."],
-      ["Tournament round presets", "Supports FITA 70m (720 max), NFAA 900 (900 max), WA 1440 (1440 max), FIARC, Indoor 18m (600 max), and Custom."],
-      ["Official tie-breaker counts", "Tracks 10+X and X counts separately from the raw score total."],
-      ["End breakdown table", "Groups arrows by end size with per-end totals and a copyable plain-text summary."],
-      ["Strict input validation", "Clears stale results when input is empty or contains an out-of-range token."]
+      [
+        "Quick arrow keypad",
+        "Tap X, 10–1, M, or Undo to enter each arrow without manual math."
+      ],
+      [
+        "Tournament round presets",
+        "Supports FITA 70m (720 max), NFAA 900 (900 max), WA 1440 (1440 max), FIARC, Indoor 18m (600 max), and Custom."
+      ],
+      [
+        "Official tie-breaker counts",
+        "Tracks 10+X and X counts separately from the raw score total."
+      ],
+      [
+        "End breakdown table",
+        "Groups arrows by end size with per-end totals and a copyable plain-text summary."
+      ],
+      [
+        "Strict input validation",
+        "Clears stale results when input is empty or contains an out-of-range token."
+      ]
     ],
     "steps": [
-      ["Select a round", "Pick a tournament preset or leave Custom selected for practice sessions."],
-      ["Confirm arrows per end", "Use the default 6 arrows per end outdoors or 3 arrows indoors."],
-      ["Enter your arrows", "Tap the keypad buttons or paste scores separated by spaces or commas."],
-      ["Set optional adjustment", "Add a wind or handicap adjustment if your league uses one."],
-      ["Review results", "Check the summary cards, end breakdown table, or click Copy Summary."]
+      [
+        "Select a round",
+        "Pick a tournament preset or leave Custom selected for practice sessions."
+      ],
+      [
+        "Confirm arrows per end",
+        "Use the default 6 arrows per end outdoors or 3 arrows indoors."
+      ],
+      [
+        "Enter your arrows",
+        "Tap the keypad buttons or paste scores separated by spaces or commas."
+      ],
+      [
+        "Set optional adjustment",
+        "Add a wind or handicap adjustment if your league uses one."
+      ],
+      [
+        "Review results",
+        "Check the summary cards, end breakdown table, or click Copy Summary."
+      ]
     ],
     "limitations": "Built for standard 10-zone target scoring (X=10, M=0) up to 300 arrows per session; 3D or Vegas inner-ring rules may differ."
   },
@@ -163,38 +193,232 @@
         {
           "mode": "repair",
           "slug": "archery-calculator",
-          "score": 90,
-          "reason": "Critical live bug: used Math.random() to generate fake arrow scores and capped maxScoreForRound at 55."
+          "critical": true,
+          "reproduction": "Open tools/archery-calculator.js and click Calculate Score; it calls Math.random() instead of reading arrow scores and caps maxScoreForRound at 55.",
+          "problem": "Live tool generates fake random arrow scores with Math.random() and caps maxScoreForRound at 55.",
+          "change": "Replace random generation with real arrow-by-arrow keypad (X, 10-1, M, Undo), accurate round presets, X/10+X counts, end breakdown, and strict validation.",
+          "benefit": "Archers can score real rounds accurately on mobile or desktop with official tie-breaker counts.",
+          "acceptance": "All 6 browser test cases pass with exact arithmetic and invalid-input recovery.",
+          "keyword": "archery score calculator",
+          "scores": {
+            "demand": 0,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 0
+          },
+          "evidence": [
+            {
+              "kind": "bug",
+              "url": "https://toolsmaya.com/?tool=archery-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Live source used Math.random() for arrow values instead of user input."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://www.worldarchery.sport/rulebook/article/781",
+              "checkedAt": "2026-12-26",
+              "observed": "Standard 10-zone target scoring (X=10, M=0) is deterministic client-side math."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=archery-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "All scoring runs locally in the browser with no uploads."
+            }
+          ]
         },
         {
           "mode": "repair",
           "slug": "fraction-unit-converter",
-          "score": 82,
-          "reason": "Decimal negative sign parsing bug in parsePiece plus missing release tests and story assets."
+          "problem": "parsePiece drops negative sign on decimal inputs and lacks browser release tests and story assets.",
+          "change": "Preserve negative sign for decimals and add release tests and story assets.",
+          "benefit": "Accurate signed decimal-to-fraction conversions for measurements.",
+          "acceptance": "Negative decimals convert cleanly across all unit modes.",
+          "keyword": "fraction unit converter",
+          "scores": {
+            "demand": 0,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 9,
+            "maintenance": 0
+          },
+          "evidence": [
+            {
+              "kind": "bug",
+              "url": "https://toolsmaya.com/?tool=fraction-unit-converter",
+              "checkedAt": "2026-12-26",
+              "observed": "Signed decimal parsing bug in parsePiece."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://www.nist.gov/pml/owm/metric-si/si-units-length",
+              "checkedAt": "2026-12-26",
+              "observed": "Uses exact 25.4 mm/in conversion."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=fraction-unit-converter",
+              "checkedAt": "2026-12-26",
+              "observed": "Runs locally in browser."
+            }
+          ]
         },
         {
           "mode": "upgrade",
           "slug": "bulk-webp-avif-converter",
-          "score": 76,
-          "reason": "Missing browser release tests, current editorial guide, and verified story assets."
+          "problem": "Missing release browser tests, current editorial guide, and verified story assets.",
+          "change": "Add batch validation, browser release tests, and verified Web Story.",
+          "benefit": "Reliable offline image conversion with verified output checks.",
+          "acceptance": "All batch conversion browser tests pass.",
+          "keyword": "bulk webp avif converter",
+          "scores": {
+            "demand": 0,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 10,
+            "privacy": 9,
+            "maintenance": 0
+          },
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter",
+              "checkedAt": "2026-12-26",
+              "observed": "No release browser tests or story assets recorded."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+              "checkedAt": "2026-12-26",
+              "observed": "Canvas toBlob supports local encoding."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter",
+              "checkedAt": "2026-12-26",
+              "observed": "Zero server uploads."
+            }
+          ]
         },
         {
           "mode": "new",
           "slug": "llm-vram-token-sizer",
-          "score": 72,
-          "reason": "Local GPU VRAM and token cost estimator for privacy-first AI developers."
+          "problem": "Developers lack a privacy-first browser calculator for LLM VRAM and token estimates.",
+          "change": "Build client-side parameter, quantization, and context-length VRAM estimator.",
+          "benefit": "Quick hardware sizing before downloading local models.",
+          "acceptance": "Exact VRAM formula checks pass for FP16, INT8, and INT4.",
+          "keyword": "llm vram calculator",
+          "scores": {
+            "demand": 0,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 10,
+            "privacy": 9,
+            "maintenance": 0
+          },
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "No dedicated LLM VRAM sizer in ToolsMaya catalog."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://huggingface.co/docs",
+              "checkedAt": "2026-12-26",
+              "observed": "Parameter byte math is pure client-side JS."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Inputs stay local."
+            }
+          ]
         },
         {
           "mode": "new",
           "slug": "json-to-csv-privacy-converter",
-          "score": 70,
-          "reason": "Client-side JSON-to-CSV converter with nested flattening and zero uploads."
+          "problem": "Users hesitate to paste internal JSON payloads into ad-funded cloud converters.",
+          "change": "Build client-side JSON flattener and CSV exporter.",
+          "benefit": "Fast, private conversion for sensitive API responses.",
+          "acceptance": "Nested objects, arrays, and quoting edge cases pass.",
+          "keyword": "json to csv converter",
+          "scores": {
+            "demand": 0,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 10,
+            "privacy": 9,
+            "maintenance": 0
+          },
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Gap in private nested JSON flattening."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+              "checkedAt": "2026-12-26",
+              "observed": "Pure JSON.parse and Blob download."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Nothing leaves the browser."
+            }
+          ]
         },
         {
           "mode": "new",
           "slug": "csp-header-validator",
-          "score": 68,
-          "reason": "Client-side Content-Security-Policy header syntax checker and builder."
+          "problem": "Teams misconfigure Content-Security-Policy headers and lack quick syntax feedback.",
+          "change": "Build interactive CSP directive builder and validator.",
+          "benefit": "Catch missing quotes and unsafe directives before deployment.",
+          "acceptance": "Detects known invalid CSP directives and exports valid header.",
+          "keyword": "csp header validator",
+          "scores": {
+            "demand": 0,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 9,
+            "privacy": 9,
+            "maintenance": 0
+          },
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "No CSP header validator in ToolsMaya catalog."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP",
+              "checkedAt": "2026-12-26",
+              "observed": "Deterministic parser runs in browser."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "No external requests."
+            }
+          ]
         }
       ]
     }
