@@ -9,7 +9,7 @@ const GROQ_API_KEY = process.env.GROQ_API_KEY || '';
 
 async function callBlogHumanizerModel(prompt, responseMimeType = 'text/plain') {
   if (GEMINI_API_KEY) {
-    for (const model of ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite']) {
+    for (const model of ['gemini-2.5-flash', 'gemini-2.5-flash-lite']) {
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`, {
           method: 'POST',
@@ -31,7 +31,7 @@ async function callBlogHumanizerModel(prompt, responseMimeType = 'text/plain') {
     const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ_API_KEY}` },
-      body: JSON.stringify({ model: 'llama-3.1-8b-instant', messages: [{ role: 'user', content: prompt }], temperature: 0.7 })
+      body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: [{ role: 'user', content: prompt }], temperature: 0.7 })
     });
     if (res.ok) {
       const j = await res.json();
