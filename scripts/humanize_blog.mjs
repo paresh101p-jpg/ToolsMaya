@@ -184,35 +184,42 @@ export async function humanizeHtmlFile(html, callModelFn) {
   const match = html.match(/(<article[\s\S]*?>)([\s\S]*?)(<\/article>)/i);
   if (!match) return { html, report: scoreHumanization(html), changed: false };
 
-  const [fullMatch, openTag, innerHtml, closeTag] = match;
-  const initialReport = scoreHumanization(innerHtml);
-  if (initialReport.score >= 95 && initialReport.foundBans.length === 0) {
-    return { html, report: initialReport, changed: false };
-  }
+  const [fullMatch, openTag, , closeTag] = match;
+  let bestInner = match[2];
+  let bestReport = scoreHumanization(bestInner);
+  let changed = false;
 
-  const prompt = `You are Maya, the human founder of Tools Maya (toolsmaya.com). Rewrite the prose inside this HTML <article> so it sounds 100% human-written (95%+ natural human rhythm, high sentence-length burstiness, natural contractions like don't/it's/here's, zero AI clichés like delve/moreover/furthermore/seamless/elevate/game-changer, max 2 em-dashes).
+  for (let pass = 1; pass <= 2; pass++) {
+    if (bestReport.score >= 95 && bestReport.foundBans.length === 0) break;
+    const issuesLine = `Fix these specific tells: banned=[${bestReport.foundBans.join(', ') || 'none'}], emDashes=${bestReport.emDashCount} (keep <=2), burstinessStdDev=${bestReport.burstinessStdDev} (mix 4-7 word punchy sentences with 14-26 word ones so stdDev >= 6.5), contractions=${bestReport.contractions} (use natural contractions like don't, it's, won't, here's, you'll), questions=${bestReport.questions} (include >=2 direct questions).`;
+    const prompt = `You are Maya, the human founder of Tools Maya (toolsmaya.com). Rewrite the prose inside this HTML <article> so it sounds 100% human-written (95%+ natural human rhythm).
+${issuesLine}
 CRITICAL: Preserve ALL HTML tags, classes, tables, headings, <a href="..."> links, and technical accuracy. Return ONLY the rewritten inner HTML (no markdown fences).
 
-${innerHtml}`;
+${bestInner}`;
 
-  try {
-    const rewrittenInner = (await callModelFn(prompt, 'text/plain'))
-      .replace(/^```html\s*/i, '')
-      .replace(/```$/i, '')
-      .trim();
-    if (!rewrittenInner || rewrittenInner.length < innerHtml.length * 0.6) {
-      return { html, report: initialReport, changed: false };
+    try {
+      const rewrittenInner = (await callModelFn(prompt, 'text/plain'))
+        .replace(/^```html\s*/i, '')
+        .replace(/```$/i, '')
+        .trim();
+      if (!rewrittenInner || rewrittenInner.length < bestInner.length * 0.55) break;
+      const candReport = scoreHumanization(rewrittenInner);
+      console.log(`[Humanizer] HTML Pass ${pass} score: ${candReport.score}% (bans=${candReport.foundBans.length}, stdDev=${candReport.burstinessStdDev}, contractions=${candReport.contractions})`);
+      if (candReport.score >= bestReport.score) {
+        bestInner = rewrittenInner;
+        bestReport = candReport;
+        changed = true;
+      }
+    } catch (err) {
+      console.warn(`[Humanizer] HTML Pass ${pass} skipped: ${err.message}`);
+      break;
     }
-    const newReport = scoreHumanization(rewrittenInner);
-    if (newReport.score >= initialReport.score) {
-      return {
-        html: html.replace(fullMatch, `${openTag}\n${rewrittenInner}\n${closeTag}`),
-        report: newReport,
-        changed: true
-      };
-    }
-  } catch (err) {
-    console.warn(`[Humanizer] HTML humanize skipped: ${err.message}`);
   }
-  return { html, report: initialReport, changed: false };
+
+  return {
+    html: changed ? html.replace(fullMatch, `${openTag}\n${bestInner}\n${closeTag}`) : html,
+    report: bestReport,
+    changed
+  };
 }
