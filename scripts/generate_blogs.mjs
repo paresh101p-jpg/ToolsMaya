@@ -1,46 +1,11 @@
 import fs from 'fs';
 import path from 'path';
 import { buildContent, kitFor, cleanEnd } from './tool_content.mjs';
-import { humanizeHtmlFile, scoreHumanization } from './humanize_blog.mjs';
+import { callHumanizerModel, humanizeHtmlFile } from './humanize_blog.mjs';
 import { processEditorialSlug } from './humanize_editorial.mjs';
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const GROQ_API_KEY = process.env.GROQ_API_KEY || '';
-
-async function callBlogHumanizerModel(prompt, responseMimeType = 'text/plain') {
-  if (GEMINI_API_KEY) {
-    for (const model of ['gemini-2.5-flash', 'gemini-2.5-flash-lite']) {
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType, temperature: 0.7 }
-          })
-        });
-        if (res.ok) {
-          const j = await res.json();
-          const txt = j?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (txt) return txt;
-        }
-      } catch {}
-    }
-  }
-  if (GROQ_API_KEY) {
-    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ_API_KEY}` },
-      body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: [{ role: 'user', content: prompt }], temperature: 0.7 })
-    });
-    if (res.ok) {
-      const j = await res.json();
-      const txt = j?.choices?.[0]?.message?.content;
-      if (txt) return txt;
-    }
-  }
-  throw new Error('No humanizer AI model available');
-}
 
 /*
  * Builds the long-form guide for every live tool: /blog/<slug>
@@ -511,7 +476,7 @@ for (const tool of targetTools) {
     !process.argv.includes('--no-humanize') &&
     (targetSlug || tool.updatedAt === today || aiHumanizeCount < MAX_BULK_HUMANIZE);
   if (shouldHumanize) {
-    const { html: hHtml, report: hReport, changed } = await humanizeHtmlFile(html, callBlogHumanizerModel);
+    const { html: hHtml, report: hReport, changed } = await humanizeHtmlFile(html, callHumanizerModel);
     finalHtml = hHtml;
     if (changed) aiHumanizeCount++;
     console.log(`[Humanizer] blog/${tool.slug}.html score: ${hReport.score}% (${aiHumanizeCount}/${MAX_BULK_HUMANIZE})`);

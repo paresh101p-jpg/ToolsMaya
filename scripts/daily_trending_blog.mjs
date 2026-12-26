@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
 import { LANGUAGES } from './i18n.mjs';
-import { humanizeArticleJson } from './humanize_blog.mjs';
+import { callHumanizerModel, humanizeArticleJson } from './humanize_blog.mjs';
 
 const SITE = 'https://toolsmaya.com';
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
@@ -63,74 +63,6 @@ async function gatherTrendSignals() {
   return [...new Set(signals)].slice(0, 50);
 }
 
-async function callGemini(prompt, responseMimeType = 'application/json') {
-  if (GEMINI_API_KEY) {
-    const models = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
-    for (const model of models) {
-      for (let attempt = 1; attempt <= 2; attempt++) {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: {
-              temperature: 0.7,
-              responseMimeType
-            }
-          })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          return data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-        }
-        if (res.status === 503 || res.status === 429) {
-          await new Promise((r) => setTimeout(r, attempt * 2000));
-          continue;
-        }
-        if (res.status === 404) break;
-      }
-    }
-  }
-
-  if (GROQ_API_KEY) {
-    console.log('Falling back to Groq...');
-    let groqModel = 'llama-3.1-8b-instant';
-    try {
-      const mRes = await fetch('https://api.groq.com/openai/v1/models', {
-        headers: { Authorization: `Bearer ${GROQ_API_KEY}` }
-      });
-      if (mRes.ok) {
-        const mData = await mRes.json();
-        const available = (mData.data || []).map((m) => m.id).filter((id) => !id.includes('whisper') && !id.includes('guard'));
-        const preferred = available.find((id) => id.includes('70b')) || available.find((id) => id.includes('llama')) || available[0];
-        if (preferred) groqModel = preferred;
-      }
-    } catch {}
-    console.log(`Using Groq model: ${groqModel}`);
-    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${GROQ_API_KEY}`
-      },
-      body: JSON.stringify({
-        model: groqModel,
-        messages: [{ role: 'user', content: prompt }],
-        temperature: 0.7,
-        response_format: { type: 'json_object' }
-      })
-    });
-    if (res.ok) {
-      const data = await res.json();
-      return data?.choices?.[0]?.message?.content || '';
-    }
-    const errText = await res.text();
-    throw new Error(`Groq API error ${res.status}: ${errText}`);
-  }
-
-  throw new Error('All Gemini models and Groq fallback failed.');
-}
 
 function renderBlogHtml({ slug, title, metaDesc, category, date, imageUrl, intro, sections, tools, faqs, langCode = 'en' }) {
   const canonical = langCode === 'en' ? `${SITE}/blog/${slug}` : `${SITE}/${langCode}/blog/${slug}`;
@@ -388,11 +320,11 @@ Return strict JSON:
   ]
 }`;
 
-  const raw = await callGemini(prompt, 'application/json');
+  const raw = await callHumanizerModel(prompt, 'application/json');
   let article = JSON.parse(raw);
 
   // Pass 2 & 3: Dedicated 95% Humanizer Rewrite + Score Gate
-  const { article: humanizedArticle, report: humanReport } = await humanizeArticleJson(article, callGemini);
+  const { article: humanizedArticle, report: humanReport } = await humanizeArticleJson(article, callHumanizerModel);
   article = humanizedArticle;
   console.log(`[Humanizer] Final trending blog score: ${humanReport.score}%`);
   const today = new Date().toISOString().split('T')[0];

@@ -367,6 +367,7 @@ let count = 0;
 const targetSlug=process.argv.find(a=>a.startsWith('--slug='))?.slice(7);
 if(targetSlug&&!liveTools.some(t=>t.slug===targetSlug))throw Error('Unknown tool '+targetSlug);
 for (const tool of targetSlug?liveTools.filter(t=>t.slug===targetSlug):[]) {
+  if (!readEditorial(tool.slug)) continue;
   fs.writeFileSync(path.join('tools', `${tool.slug}.html`), pageHtml(tool), 'utf8');
   count += 1;
 }

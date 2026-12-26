@@ -145,7 +145,9 @@ RULES_BLOCK = """WHY DETECTORS FLAGGED THEM & HOW TO FIX FROM SCRATCH:
 1. HIGH PHRASE PREDICTABILITY: Do NOT swap single words or synonyms inside the old sentence skeleton. Rewrite flagged clauses completely from scratch in natural spoken US English.
 2. ZERO LONG RUN-ON SENTENCES: Every sentence MUST be <= 26 words. Break any 28+ word explanation cleanly into two varied sentences (mix short 5-9 word punchy lines with 13-22 word explanations).
 3. BAN MULTI-WORD STOCK BLOCKS: Never write "with zero uploads", "runs locally in your browser", "that means you can", "that keeps every", "without leaving your device", "peace of mind", "step-by-step", "in real time", "whether you want to", "this ensures", or "Yes./No./Nope." FAQ starters.
-4. CUT REPETITIVE TOPIC KEYWORDS (#repetitive-keyword-usage): If the topic word appears in most sentences, replace half of those occurrences with natural pronouns or shorthand ("it", "the form", "that number", "the file", "the toggle").
+4. CUT TOPIC WORD & STEM REPETITION (#repetitive-keyword-usage): Never repeat the same root stem (day/days/weekday, month/monthly) more than 3 times; swap repeats for natural pronouns ("it", "that span", "the form", "that check").
+4b. PERSONAL VOICE & LOPSIDED PARAGRAPHS (#lack-of-personal-voice / #overly-consistent-structure): Write in Maya's first-person editorial voice ("we", "our", "honestly", "we noticed"). Mix 1-sentence paragraphs with 3-4 sentence blocks; NEVER write uniform [2, 2, 2] paragraphs.
+4c. BREAK RHYTHMS & ENDINGS (#similar-sentence-rhythms / #predictable-sentence-endings): Include >=2 crisp <=6-word punchy sentences, NEVER echo heading words in Sentence 1, never stack ", so " or "instead of" templates, and stop sentences abruptly on concrete nouns.
 5. NATURAL CONTRACTIONS & ASIDES: Use don't, it's, won't, you'll, aren't, that's; ZERO "—" em-dashes; avoid 3 sentences starting with the same word or symmetrical "X does A, while Y does B" balance."""
 
 
