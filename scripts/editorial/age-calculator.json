@@ -9,49 +9,49 @@
     {
       "heading": "Why calendar age is trickier than dividing by 365",
       "paragraphs": [
-        "When a form asks for your exact age on a specific cutoff date—for school enrollment, insurance brackets, or retirement eligibility—dividing total days by 365 quickly drifts off by a week or more. Leap years add an extra day every four years, and months vary between 28 and 31 days.",
-        "This Age Calculator counts calendar years, months, and remaining days directly, then computes total elapsed days using UTC calendar day numbers so Daylight Saving Time transitions never introduce an off-by-one error."
+        "Dividing days by 365 sounds easy until you hit a real deadline. School cutoffs, insurance tiers, and retirement forms all care about exact calendar dates. Because leap years sneak in an extra day and months jump between 28 and 31 days, rough math drifts off by a week or more.",
+        "That's why this Age Calculator counts actual calendar years, months, and leftover days first. When it tallies total days, it uses UTC calendar day numbers so Daylight Saving Time never causes an annoying off-by-one slip."
       ]
     },
     {
       "heading": "Three modes in one local calculator",
       "paragraphs": [
-        "Age from Birthdate lets you enter a birth date and an optional Age as of date (defaults to today) to see exact years, months, days, total hours, minutes, seconds, day of week born, zodiac sign, and life milestones like 10,000 days or 1 billion seconds.",
-        "Date Difference lets you pick any two dates—past or future—to count total calendar days, full weeks, approximate months and years, and inclusive weekdays vs. weekend days when Exclude weekends is checked.",
-        "Compare Two People lets you enter two names and birthdates to see each person's age today, the exact number of days apart, and who is older (or Same age for ties)."
+        "Pick Age from Birthdate when you want the full breakdown for any birth date and target date (it defaults to today). You'll see exact years, months, and days, plus total hours, minutes, seconds, birth weekday, zodiac sign, and fun milestones like 10,000 days or 1 billion seconds.",
+        "Need the gap between two events? Switch to Date Difference. Pick any past or future dates to count total calendar days, full weeks, and rough months or years. Check Exclude weekends if you only want weekdays counted alongside weekend days.",
+        "Compare Two People is built for side-by-side checks. Type in two names and birthdates, and it'll show both ages today, the exact day gap between them, and who's older (or Same age when it's a tie)."
       ]
     },
     {
       "heading": "Handling leap-day birthdays and timezone safety",
       "paragraphs": [
-        "People born on February 29 get an accurate day count across leap years. From 2000-02-29 to 2024-03-01 is 24 years, 0 months, and 1 day—exactly 8,767 calendar days.",
-        "Every date input is parsed in your browser's local calendar date rather than UTC midnight strings, preventing the common JavaScript bug where a date shifts back by one day in US timezones."
+        "Born on February 29? You won't get a broken count here. Take 2000-02-29 to 2024-03-01: that's 24 years, 0 months, and 1 day, or 8,767 calendar days in total.",
+        "Each date you type stays in your browser's local calendar instead of shifting to UTC midnight. That small detail stops a classic JavaScript bug where dates jump backward by one day in US timezones."
       ]
     },
     {
       "heading": "Common mistakes and limitations",
       "paragraphs": [
-        "Date Difference shows the elapsed gap (Jan 1 to Jan 15 is 14 days apart), while the workday and weekend breakdown counts both endpoints inclusively (15 calendar days equals 11 weekdays plus 4 weekend days).",
-        "Workday counts exclude Saturdays and Sundays only; public holidays are not automatically subtracted. All calculations run 100% locally in your browser with zero uploads."
+        "Watch out for how ranges get counted. Date Difference measures the gap between dates (Jan 1 to Jan 15 is 14 days apart). The workday split counts both start and end dates inclusively, so 15 calendar days equals 11 weekdays plus 4 weekend days.",
+        "One quick caveat: Exclude weekends only strips out Saturdays and Sundays. It doesn't know local public holidays, so subtract those yourself for legal or payroll deadlines. Everything runs right inside your browser, and nothing ever gets uploaded."
       ]
     }
   ],
   "faqs": [
     [
       "How does the calculator handle leap years?",
-      "It uses exact Gregorian calendar dates via UTC day numbers, so leap days (Feb 29) in years like 1996, 2000, 2020, and 2024 are always included in total day counts."
+      "It tracks real Gregorian calendar dates with UTC day numbers. Leap days like Feb 29 in 1996, 2000, 2020, and 2024 are always counted in your total days."
     ],
     [
       "Can I calculate days until a future event?",
-      "Yes. Switch to Date Difference mode and select any future To Date—there is no maximum date restriction in Date Difference mode."
+      "Yes, you can. Just open Date Difference mode and pick any future To Date since there's no future date cap."
     ],
     [
       "Does the workday count exclude public holidays?",
-      "No. Checking Exclude weekends removes Saturdays and Sundays only. Subtract local public holidays manually for legal or business deadlines."
+      "No, it only filters out Saturdays and Sundays when you check Exclude weekends. For legal or HR deadlines, subtract local holidays manually."
     ],
     [
       "Is my birthdate uploaded anywhere?",
-      "No. Every calculation runs locally in your browser with zero server requests."
+      "Nope. Your browser runs every calculation locally, so no dates or personal details ever leave your device."
     ]
   ],
   "sources": [
@@ -91,15 +91,58 @@
           "acceptance": "6 real browser release tests pass including leap-day, invalid/recovery, and compare tie cases.",
           "keyword": "age calculator",
           "evidence": [
-            { "kind": "bug", "url": "https://toolsmaya.com/?tool=age-calculator", "checkedAt": "2026-12-26", "observed": "Legacy tool passed raw strings to countWorkdays and allowed copying -- placeholder." },
-            { "kind": "gap", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/UTC", "checkedAt": "2026-12-26", "observed": "Date.UTC prevents DST 23h/25h day drift." },
-            { "kind": "demand", "url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/leap-years", "checkedAt": "2026-12-26", "observed": "Leap-year accuracy is required for legal/school age cutoffs." },
-            { "kind": "distinct", "url": "https://toolsmaya.com/blog/age-calculator.html", "checkedAt": "2026-12-26", "observed": "Existing guide lacked verified editorial review and real screenshots." },
-            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=age-calculator", "checkedAt": "2026-12-26", "observed": "Pure client-side JS module easy to repair and test." },
-            { "kind": "privacy", "url": "https://toolsmaya.com/?tool=age-calculator", "checkedAt": "2026-12-26", "observed": "100% browser-side, zero uploads." },
-            { "kind": "maintenance", "url": "https://toolsmaya.com/?tool=age-calculator", "checkedAt": "2026-12-26", "observed": "No external dependencies." }
+            {
+              "kind": "bug",
+              "url": "https://toolsmaya.com/?tool=age-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Legacy tool passed raw strings to countWorkdays and allowed copying -- placeholder."
+            },
+            {
+              "kind": "gap",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/UTC",
+              "checkedAt": "2026-12-26",
+              "observed": "Date.UTC prevents DST 23h/25h day drift."
+            },
+            {
+              "kind": "demand",
+              "url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/leap-years",
+              "checkedAt": "2026-12-26",
+              "observed": "Leap-year accuracy is required for legal/school age cutoffs."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/blog/age-calculator.html",
+              "checkedAt": "2026-12-26",
+              "observed": "Existing guide lacked verified editorial review and real screenshots."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=age-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Pure client-side JS module easy to repair and test."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=age-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "100% browser-side, zero uploads."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/?tool=age-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "No external dependencies."
+            }
           ],
-          "scores": { "demand": 18, "gap": 18, "search": 0, "distinct": 12, "feasibility": 15, "privacy": 10, "maintenance": 5 }
+          "scores": {
+            "demand": 18,
+            "gap": 18,
+            "search": 0,
+            "distinct": 12,
+            "feasibility": 15,
+            "privacy": 10,
+            "maintenance": 5
+          }
         },
         {
           "mode": "upgrade",
@@ -110,11 +153,34 @@
           "acceptance": "6 release tests pass.",
           "keyword": "archery score calculator",
           "evidence": [
-            { "kind": "gap", "url": "https://toolsmaya.com/?tool=archery-calculator", "checkedAt": "2026-12-26", "observed": "Top legacy migration shortlist item." },
-            { "kind": "demand", "url": "https://toolsmaya.com/?tool=archery-calculator", "checkedAt": "2026-12-26", "observed": "Niche utility with steady interest." },
-            { "kind": "feasibility", "url": "https://toolsmaya.com/blog/archery-calculator.html", "checkedAt": "2026-12-26", "observed": "Client-side tool ready for migration." }
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/?tool=archery-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Top legacy migration shortlist item."
+            },
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=archery-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Niche utility with steady interest."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/blog/archery-calculator.html",
+              "checkedAt": "2026-12-26",
+              "observed": "Client-side tool ready for migration."
+            }
           ],
-          "scores": { "demand": 8, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 8,
+            "gap": 10,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 0,
+            "maintenance": 0
+          }
         },
         {
           "mode": "upgrade",
@@ -125,11 +191,34 @@
           "acceptance": "6 release tests pass.",
           "keyword": "fraction unit converter",
           "evidence": [
-            { "kind": "gap", "url": "https://toolsmaya.com/?tool=fraction-unit-converter", "checkedAt": "2026-12-26", "observed": "Legacy migration shortlist item." },
-            { "kind": "demand", "url": "https://toolsmaya.com/?tool=fraction-unit-converter", "checkedAt": "2026-12-26", "observed": "Useful for US measurements." },
-            { "kind": "feasibility", "url": "https://toolsmaya.com/blog/fraction-unit-converter.html", "checkedAt": "2026-12-26", "observed": "Small client-side module." }
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/?tool=fraction-unit-converter",
+              "checkedAt": "2026-12-26",
+              "observed": "Legacy migration shortlist item."
+            },
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=fraction-unit-converter",
+              "checkedAt": "2026-12-26",
+              "observed": "Useful for US measurements."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/blog/fraction-unit-converter.html",
+              "checkedAt": "2026-12-26",
+              "observed": "Small client-side module."
+            }
           ],
-          "scores": { "demand": 10, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 10,
+            "gap": 10,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 0,
+            "maintenance": 0
+          }
         },
         {
           "mode": "new",
@@ -140,11 +229,34 @@
           "acceptance": "6 release tests pass.",
           "keyword": "property tax escrow calculator",
           "evidence": [
-            { "kind": "gap", "url": "https://toolsmaya.com/?tool=mortgage-calculator", "checkedAt": "2026-12-26", "observed": "No standalone escrow cushion estimator." },
-            { "kind": "demand", "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-an-escrow-or-impound-account-en-140/", "checkedAt": "2026-12-26", "observed": "Common US homeowner question." },
-            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=mortgage-calculator", "checkedAt": "2026-12-26", "observed": "Simple client-side arithmetic." }
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/?tool=mortgage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "No standalone escrow cushion estimator."
+            },
+            {
+              "kind": "demand",
+              "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-an-escrow-or-impound-account-en-140/",
+              "checkedAt": "2026-12-26",
+              "observed": "Common US homeowner question."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=mortgage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Simple client-side arithmetic."
+            }
           ],
-          "scores": { "demand": 12, "gap": 12, "search": 0, "distinct": 0, "feasibility": 10, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 12,
+            "gap": 12,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 10,
+            "privacy": 0,
+            "maintenance": 0
+          }
         },
         {
           "mode": "new",
@@ -155,11 +267,34 @@
           "acceptance": "6 release tests pass.",
           "keyword": "hoa fee affordability calculator",
           "evidence": [
-            { "kind": "gap", "url": "https://toolsmaya.com/?tool=mortgage-calculator", "checkedAt": "2026-12-26", "observed": "No dedicated HOA-to-buying-power calculator." },
-            { "kind": "demand", "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-an-escrow-or-impound-account-en-140/", "checkedAt": "2026-12-26", "observed": "Homebuyers frequently compare HOA vs. mortgage." },
-            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=mortgage-calculator", "checkedAt": "2026-12-26", "observed": "Pure client-side math." }
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/?tool=mortgage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "No dedicated HOA-to-buying-power calculator."
+            },
+            {
+              "kind": "demand",
+              "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-an-escrow-or-impound-account-en-140/",
+              "checkedAt": "2026-12-26",
+              "observed": "Homebuyers frequently compare HOA vs. mortgage."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=mortgage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Pure client-side math."
+            }
           ],
-          "scores": { "demand": 9, "gap": 10, "search": 0, "distinct": 0, "feasibility": 10, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 9,
+            "gap": 10,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 10,
+            "privacy": 0,
+            "maintenance": 0
+          }
         },
         {
           "mode": "new",
@@ -170,11 +305,34 @@
           "acceptance": "6 release tests pass.",
           "keyword": "closing cost estimator",
           "evidence": [
-            { "kind": "gap", "url": "https://toolsmaya.com/?tool=mortgage-calculator", "checkedAt": "2026-12-26", "observed": "No standalone closing cost breakdown tool." },
-            { "kind": "demand", "url": "https://www.consumerfinance.gov/ask-cfpb/what-are-closing-costs-en-160/", "checkedAt": "2026-12-26", "observed": "High consumer confusion around closing fees." },
-            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=mortgage-calculator", "checkedAt": "2026-12-26", "observed": "Pure client-side percentages." }
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/?tool=mortgage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "No standalone closing cost breakdown tool."
+            },
+            {
+              "kind": "demand",
+              "url": "https://www.consumerfinance.gov/ask-cfpb/what-are-closing-costs-en-160/",
+              "checkedAt": "2026-12-26",
+              "observed": "High consumer confusion around closing fees."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=mortgage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Pure client-side percentages."
+            }
           ],
-          "scores": { "demand": 11, "gap": 10, "search": 0, "distinct": 0, "feasibility": 10, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 11,
+            "gap": 10,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 10,
+            "privacy": 0,
+            "maintenance": 0
+          }
         }
       ]
     }
@@ -248,18 +406,48 @@
       "Measure your exact age as of any date, count calendar days and weekdays between two dates, or compare two birthdates side by side—all locally in your browser."
     ],
     "features": [
-      ["Exact Calendar Age", "Years, months, days, total hours, minutes, seconds, weekday born, and zodiac sign."],
-      ["Leap-Year & DST Safe", "Uses UTC calendar day numbers so Daylight Saving Time never causes off-by-one errors."],
-      ["Date Difference & Workdays", "Counts total days, weeks, approximate months/years, and inclusive weekdays vs. weekends."],
-      ["Two-Person Comparison", "Shows each person's age today, exact days apart, and same-age tie detection."],
-      ["Life Milestones", "Tracks countdowns to 1,000 days, 10,000 days, 1 billion seconds, and more."],
-      ["Validation Guards", "Clears stale outputs and blocks copying until valid dates are entered."]
+      [
+        "Exact Calendar Age",
+        "Years, months, days, total hours, minutes, seconds, weekday born, and zodiac sign."
+      ],
+      [
+        "Leap-Year & DST Safe",
+        "Uses UTC calendar day numbers so Daylight Saving Time never causes off-by-one errors."
+      ],
+      [
+        "Date Difference & Workdays",
+        "Counts total days, weeks, approximate months/years, and inclusive weekdays vs. weekends."
+      ],
+      [
+        "Two-Person Comparison",
+        "Shows each person's age today, exact days apart, and same-age tie detection."
+      ],
+      [
+        "Life Milestones",
+        "Tracks countdowns to 1,000 days, 10,000 days, 1 billion seconds, and more."
+      ],
+      [
+        "Validation Guards",
+        "Clears stale outputs and blocks copying until valid dates are entered."
+      ]
     ],
     "steps": [
-      ["Select a Mode", "Pick Age from Birthdate, Date Difference, or Compare Two People."],
-      ["Enter Your Dates", "Fill in the required date fields and optional As Of date or names."],
-      ["Review Instant Results", "Read the numeric breakdown, milestones, and status summary."],
-      ["Copy, Print, or Reset", "Use Copy for valid results, Print for a clean copy, or Clear to start over."]
+      [
+        "Select a Mode",
+        "Pick Age from Birthdate, Date Difference, or Compare Two People."
+      ],
+      [
+        "Enter Your Dates",
+        "Fill in the required date fields and optional As Of date or names."
+      ],
+      [
+        "Review Instant Results",
+        "Read the numeric breakdown, milestones, and status summary."
+      ],
+      [
+        "Copy, Print, or Reset",
+        "Use Copy for valid results, Print for a clean copy, or Clear to start over."
+      ]
     ],
     "limitations": "Workday counts exclude Saturdays and Sundays only; public holidays are not automatically subtracted."
   },
