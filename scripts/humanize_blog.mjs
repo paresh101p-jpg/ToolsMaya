@@ -185,7 +185,29 @@ export async function humanizeHtmlFile(html, callModelFn) {
   if (!match) return { html, report: scoreHumanization(html), changed: false };
 
   const [fullMatch, openTag, , closeTag] = match;
-  let bestInner = match[2];
+
+  // Protect all <figure>...</figure> (screenshots/illustrations) so the LLM can NEVER drop them
+  const preservedFigures = [];
+  let workingInner = match[2].replace(/<figure\b[\s\S]*?<\/figure>/gi, (fig) => {
+    const token = `[[PRESERVE_FIGURE_${preservedFigures.length}]]`;
+    preservedFigures.push(fig);
+    return `\n${token}\n`;
+  });
+
+  const restoreFigures = (txt) => {
+    let out = txt;
+    preservedFigures.forEach((fig, i) => {
+      const token = `[[PRESERVE_FIGURE_${i}]]`;
+      if (out.includes(token)) {
+        out = out.replace(token, fig);
+      } else {
+        out += `\n${fig}`;
+      }
+    });
+    return out;
+  };
+
+  let bestInner = workingInner;
   let bestReport = scoreHumanization(bestInner);
   let changed = false;
 
@@ -194,7 +216,7 @@ export async function humanizeHtmlFile(html, callModelFn) {
     const issuesLine = `Fix these specific tells: banned=[${bestReport.foundBans.join(', ') || 'none'}], emDashes=${bestReport.emDashCount} (keep <=2), burstinessStdDev=${bestReport.burstinessStdDev} (mix 4-7 word punchy sentences with 14-26 word ones so stdDev >= 6.5), contractions=${bestReport.contractions} (use natural contractions like don't, it's, won't, here's, you'll), questions=${bestReport.questions} (include >=2 direct questions).`;
     const prompt = `You are Maya, the human founder of Tools Maya (toolsmaya.com). Rewrite the prose inside this HTML <article> so it sounds 100% human-written (95%+ natural human rhythm).
 ${issuesLine}
-CRITICAL: Preserve ALL HTML tags, classes, tables, headings, <a href="..."> links, and technical accuracy. Return ONLY the rewritten inner HTML (no markdown fences).
+CRITICAL: Preserve ALL HTML tags, classes, tables, headings, <a href="..."> links, [[PRESERVE_FIGURE_...]] placeholders in their exact positions, and technical accuracy. Return ONLY the rewritten inner HTML (no markdown fences).
 
 ${bestInner}`;
 
@@ -218,7 +240,7 @@ ${bestInner}`;
   }
 
   return {
-    html: changed ? html.replace(fullMatch, `${openTag}\n${bestInner}\n${closeTag}`) : html,
+    html: changed ? html.replace(fullMatch, `${openTag}\n${restoreFigures(bestInner)}\n${closeTag}`) : html,
     report: bestReport,
     changed
   };
