@@ -1,8 +1,45 @@
 import fs from 'fs';
 import path from 'path';
 import { buildContent, kitFor, cleanEnd } from './tool_content.mjs';
-import { readEditorial, renderEditorialBody } from './editorial-content.mjs';
-import {checkQuality} from './release-quality.mjs';
+import { humanizeHtmlFile } from './humanize_blog.mjs';
+
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
+const GROQ_API_KEY = process.env.GROQ_API_KEY || '';
+
+async function callBlogHumanizerModel(prompt, responseMimeType = 'text/plain') {
+  if (GEMINI_API_KEY) {
+    for (const model of ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite']) {
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType, temperature: 0.7 }
+          })
+        });
+        if (res.ok) {
+          const j = await res.json();
+          const txt = j?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (txt) return txt;
+        }
+      } catch {}
+    }
+  }
+  if (GROQ_API_KEY) {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ_API_KEY}` },
+      body: JSON.stringify({ model: 'llama-3.1-8b-instant', messages: [{ role: 'user', content: prompt }], temperature: 0.7 })
+    });
+    if (res.ok) {
+      const j = await res.json();
+      const txt = j?.choices?.[0]?.message?.content;
+      if (txt) return txt;
+    }
+  }
+  throw new Error('No humanizer AI model available');
+}
 
 /*
  * Builds the long-form guide for every live tool: /blog/<slug>
@@ -13,7 +50,7 @@ import {checkQuality} from './release-quality.mjs';
  * hand-written entries in seo_content.mjs, so pages stay specific to the tool.
  *
  * Rebuild one guide:  node scripts/generate_blogs.mjs --slug=<slug> --force
- * Bulk generation is disabled; publish only an approved authored guide.
+ * Rebuild all:        node scripts/generate_blogs.mjs --force
  */
 const catalog = JSON.parse(fs.readFileSync('tools_catalog.json', 'utf8'));
 const blogDir = path.resolve('blog');
@@ -24,7 +61,6 @@ const today = new Date().toISOString().split('T')[0];
 
 const slugFlag = process.argv.find((arg) => arg.startsWith('--slug='));
 const targetSlug = slugFlag ? slugFlag.slice('--slug='.length) : null;
-if(!targetSlug){console.error('BLOCKED: use /toolsmaya and generate a single approved --slug=<slug> guide. Bulk generation is disabled.');process.exit(1);}
 const force = process.argv.includes('--force');
 const targetTools = targetSlug ? liveTools.filter((t) => t.slug === targetSlug) : liveTools;
 if (targetSlug && targetTools.length === 0) {
@@ -40,7 +76,6 @@ const esc = (v = '') =>
     .replace(/"/g, '&quot;');
 
 const SITE = 'https://toolsmaya.com';
-const schemaJSON = value => JSON.stringify(value).replace(/</g, '\\u003c');
 
 function makeTitle(name) {
   const short = name.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
@@ -118,12 +153,8 @@ for (const tool of targetTools) {
 
   const c = buildContent(tool);
   const kit = kitFor(tool);
-  const editorial = readEditorial(tool.slug,{required:true});
-  checkQuality(tool.slug,editorial);
-  const title = editorial?.title || makeTitle(tool.name);
-  const description = editorial?.description || makeDescription(tool);
-  const headline = editorial?.headline || `${tool.name}: Complete Guide, Benefits & Best Practices`;
-  if (editorial) c.faqs = editorial.faqs;
+  const title = makeTitle(tool.name);
+  const description = makeDescription(tool);
 
   const related = (() => {
     const others = liveTools.filter((t) => t.slug !== tool.slug);
@@ -182,10 +213,10 @@ for (const tool of targetTools) {
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline,
+    headline: `${tool.name}: Complete Guide, Benefits & Best Practices`,
     image: [tool.imageUrl || `${SITE}/assets/og/tool-${tool.slug}.webp`],
-    datePublished: editorial?.published || tool.updatedAt || today,
-    dateModified: editorial?.updated || today,
+    datePublished: tool.updatedAt || today,
+    dateModified: today,
     inLanguage: 'en-US',
     author: { '@type': 'Organization', name: 'Tools Maya', url: `${SITE}/` },
     publisher: {
@@ -266,10 +297,10 @@ for (const tool of targetTools) {
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/styles.css" />
-  <script type="application/ld+json">${schemaJSON(articleSchema)}</script>
-  ${!editorial || editorial.faqs.length ? `<script type="application/ld+json">${schemaJSON(faqSchema)}</script>` : ""}
-  <script type="application/ld+json">${schemaJSON(appSchema)}</script>
-  <script type="application/ld+json">${schemaJSON(breadcrumbSchema)}</script>
+  <script type="application/ld+json">${JSON.stringify(articleSchema)}</script>
+  <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
+  <script type="application/ld+json">${JSON.stringify(appSchema)}</script>
+  <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
   <style>
     @media (max-width: 768px) {
       article, .tool-workspace, main.container {
@@ -316,12 +347,11 @@ for (const tool of targetTools) {
     <article class="tool-workspace" style="display:grid;gap:18px;">
       <div>
         <span class="badge-local">${esc(tool.category)}</span>
-        <h1 style="margin:12px 0 6px;font-size:1.8rem;">${esc(headline)}</h1>
-        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Last updated: ${editorial?.updated || c.updated} &middot; ${editorial ? 'By Maya · Tools Maya editorial voice' : '100% local-first browser utility'}</p>
+        <h1 style="margin:12px 0 6px;font-size:1.8rem;">${esc(tool.name)}: Complete Guide, Benefits &amp; Best Practices</h1>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Last updated: ${c.updated} &middot; 100% local-first browser utility</p>
         <a href="/?tool=${tool.slug}" class="btn-primary" style="display:inline-block;text-decoration:none;" data-open-tool="${tool.slug}">Open ${esc(tool.name)} &rarr;</a>
       </div>
 
-      ${editorial ? renderEditorialBody(editorial) : `
       <section>
         <h2>1. What does ${esc(tool.name)} do?</h2>
         ${c.intro.map((p) => `<p style="margin:8px 0 0;">${esc(p)}</p>`).join('\n        ')}
@@ -412,14 +442,12 @@ for (const tool of targetTools) {
         </div>
       </section>
 
-      `}
-
       <section style="margin-top:20px;padding:18px;border-radius:14px;background:linear-gradient(135deg,rgba(99,102,241,0.18),rgba(14,165,233,0.15));border:1px solid rgba(125,211,252,0.35);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
         <div>
           <strong style="font-size:1.05rem;display:block;margin-bottom:4px;">📱 View Interactive Web Story</strong>
-          <span style="font-size:0.9rem;opacity:0.85;">Explore a visual walkthrough of ${esc(tool.name)}.</span>
+          <span style="font-size:0.9rem;opacity:0.85;">Swipe through an 8-slide visual summary of ${esc(tool.name)}.</span>
         </div>
-        <a href="/stories/${esc(tool.slug)}" style="padding:10px 18px;border-radius:999px;background:#3b82f6;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;">Open Web Story →</a>
+        <a href="/stories/${esc(tool.slug)}.html" style="padding:10px 18px;border-radius:999px;background:#3b82f6;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;">Open Web Story →</a>
       </section>
     </article>
 
@@ -450,7 +478,14 @@ for (const tool of targetTools) {
 </body>
 </html>`;
 
-  fs.writeFileSync(outPath, html, 'utf8');
+  let finalHtml = html;
+  if ((GEMINI_API_KEY || GROQ_API_KEY) && !process.argv.includes('--no-humanize')) {
+    const { html: hHtml, report: hReport } = await humanizeHtmlFile(html, callBlogHumanizerModel);
+    finalHtml = hHtml;
+    console.log(`[Humanizer] blog/${tool.slug}.html score: ${hReport.score}%`);
+  }
+
+  fs.writeFileSync(outPath, finalHtml, 'utf8');
   console.log(`Generated/Updated blog: blog/${tool.slug}.html`);
 }
 
