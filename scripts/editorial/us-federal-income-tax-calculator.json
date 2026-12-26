@@ -4,7 +4,7 @@
   "headline": "How to Estimate Your 2026 Federal Tax Bill Without Stale IRS Numbers",
   "published": "2026-12-06",
   "updated": "2026-12-26",
-  "sourceSha256": "1a731529784a08621cb42084754fe0c344f5d6119779a6cc486c460f7e006806",
+  "sourceSha256": "f9d079c53255f378460db0b9ff87c18c700e8b175ca3f48eff9d2d5f9874bb23",
   "sections": [
     {
       "heading": "The 2026 figures that matter most",
@@ -19,7 +19,7 @@
       "heading": "How your wages turn into a federal estimate",
       "paragraphs": [
         "Start with Gross Annual Income and pick a Pay Frequency. Annual, Monthly, Bi-weekly, and Weekly all convert to a yearly wage figure before any tax math happens. Enter pre-tax 401(k) or traditional IRA contributions next to lower adjusted gross income.",
-        "Subtract the standard deduction and any age or blindness additions. What's left is Taxable Income, and the bracket table splits it across the seven 2026 rates from 10% up to 37%. Single filers reach the 12% bracket above $11,925 and the 22% bracket above $48,475.",
+        "Subtract the standard deduction and any age or blindness additions. What's left is Taxable Income, and the bracket table splits it across the seven 2026 rates from 10% up to 37%. Single filers reach the 12% bracket above $12,400 and the 22% bracket above $50,400.",
         "Your marginal bracket is the rate on your next dollar. Effective rate is net ordinary tax divided by adjusted gross income. That figure almost always sits lower than your top bracket. Credits come off the tax bill, not off your income. This tool applies the child credit and $500 credit for other dependents against ordinary tax, then caps total credits at that tax.",
         "Federal Tax Already Withheld sets the Refund or Amount Owed line. The combined total folds in FICA, any capital gains tax, the net investment income tax, and the state estimate you select."
       ]
@@ -43,7 +43,7 @@
     {
       "heading": "Use the checks built into the tool",
       "paragraphs": [
-        "Blank, negative, or fractional entries trigger a warning and wipe old results. That stops a stale tax bill from sitting on screen while you're mid-edit. Press Clear to return to the $75,000 Single default. Compare Two Scenarios copies your entries so you can test a raise or another filing status.",
+        "Blank or negative entries, or fractional dependent counts, trigger a warning and clear old results. That stops a stale tax bill from sitting on screen while you're mid-edit. Press Clear to return to the $75,000 Single default. Compare Two Scenarios copies your entries so you can test a raise or another filing status.",
         "Watch the bracket table and the filing-status comparison together. Small income changes near a bracket line often move the marginal rate while leaving your effective rate close to where it started."
       ]
     }
@@ -82,7 +82,7 @@
   ],
   "example": {
     "input": "Single · Gross Annual Income $95,000 · 401(k) $0 · 1 Dependent Child (<17) · State None · Withheld $0",
-    "expected": "Taxable $78,900 · Federal Tax Before Credits $12,272 · Credits $2,200 · Net Federal Tax $10,072 · Effective Rate 10.6% · FICA $7,268 · Combined All Taxes $17,340 · Amount owed −$17,340"
+    "expected": "Taxable $78,900 · Federal Tax Before Credits $12,070 · Credits $2,200 · Net Federal Tax $9,870 · Effective Rate 10.4% · FICA $7,268 · Combined All Taxes $17,138 · Amount owed −$17,138"
   },
   "story": {
     "title": "2026 Federal Tax Math, Checked Against IRS Figures",
@@ -119,7 +119,7 @@
       {
         "kind": "result",
         "heading": "Read the verified breakdown",
-        "body": "Taxable $78,900 · Federal Tax Before Credits $12,272 · Credits $2,200 · Net Federal Tax $10,072 · Effective Rate 10.6% · FICA $7,268 · Combined All Taxes $17,340 · Amount owed −$17,340",
+        "body": "Taxable $78,900 · Federal Tax Before Credits $12,070 · Credits $2,200 · Net Federal Tax $9,870 · Effective Rate 10.4% · FICA $7,268 · Combined All Taxes $17,138 · Amount owed −$17,138",
         "image": {
           "src": "/assets/story/us-federal-income-tax-calculator/result-1280.png",
           "alt": "Desktop output cards with taxable income, credits, effective rate, FICA and combined tax",
@@ -575,7 +575,7 @@
   },
   "qualityReview": {
     "userProblem": "The live US federal income tax calculator was labeled 2026-27 but used 2025 IRS constants for the standard deduction, aged/blind addition, Social Security wage base, capital gains 0% ceiling and Child Tax Credit, overstating tax for 2026 filers.",
-    "originalValue": "Verified 2026 IRS constants, $2,200 Child Tax Credit with correct $50 per $1,000-or-fraction phaseout, fixed capital gains stacking and top bracket label, removal of duplicate status-comparison math, and strict input validation that clears stale results.",
+    "originalValue": "Verified 2026 IRS constants and ordinary tax bracket tables (Tables 1-3), $2,200 Child Tax Credit with correct $50 per $1,000-or-fraction phaseout, fixed capital gains stacking and top bracket label, removal of duplicate status-comparison math, and strict input validation that clears stale results.",
     "limitations": "Planning estimate with approximate flat or top-marginal state rates; no refundable Additional Child Tax Credit, AMT, itemized deductions or self-employment tax.",
     "intentDifference": "Landing describes controls, verified 2026 figures and quick start; the editorial guide explains how wages, credits, gains and FICA interact and where the estimate stops.",
     "testEvidence": "8 real Chromium release-test cases passed at 1280px and 390px in GitHub Actions capture run 51970391975 for commit 584cc8b7d, with 8 independent assertions per viewport on the captured case and real desktop/mobile PNGs.",
@@ -585,7 +585,11 @@
         "evidence": "IRS Rev. Proc. 2025-32 sections 4.03, 4.14 and .05 checked at https://www.irs.gov/pub/irs-drop/rp-25-32.pdf on 2026-12-26."
       },
       {
-        "claim": "A Single filer with $95,000 wages, $401(k) $0, one dependent child under 17 and no withholding has $78,900 taxable income, $12,272 federal tax before credits, $2,200 CTC, $10,072 net federal tax, 10.6% effective rate, $7,268 FICA, $17,340 combined all taxes and $17,340 owed.",
+        "claim": "2026 ordinary tax bracket ceilings are Single $12,400 / $50,400 / $105,700 / $201,775 / $256,225 / $640,600, Married Filing Jointly $24,800 / $100,800 / $211,400 / $403,550 / $512,450 / $768,700, and Head of Household $17,700 / $67,450 / $105,700 / $201,750 / $256,200 / $640,600 (10%, 12%, 22%, 24%, 32%, 35%, 37%).",
+        "evidence": "IRS Rev. Proc. 2025-32 section 4.01 Tables 1-3 checked at https://www.irs.gov/pub/irs-drop/rp-25-32.pdf on 2026-12-26."
+      },
+      {
+        "claim": "A Single filer with $95,000 wages, $401(k) $0, one dependent child under 17 and no withholding has $78,900 taxable income, $12,070 federal tax before credits, $2,200 CTC, $9,870 net federal tax, 10.4% effective rate, $7,268 FICA, $17,138 combined all taxes and $17,138 owed.",
         "evidence": "Independently computed from 2026 IRS bracket and FICA rules, then verified in GitHub Actions Chromium run 51970391975 (8 assertions per viewport) with screenshots in assets/story/us-federal-income-tax-calculator/."
       },
       {
@@ -594,7 +598,7 @@
       }
     ],
     "readerReview": {
-      "problem": "A tool labeled 2026 still applied 2025 deductions, FICA cap, capital gains thresholds and a $2,000 child credit, giving an inflated federal tax estimate.",
+      "problem": "A tool labeled 2026 still applied 2025 ordinary brackets, deductions, FICA cap, capital gains thresholds and a $2,000 child credit, giving an inflated federal tax estimate.",
       "practicalAction": "Enter annual or periodic wages, filing status, 401(k) contributions, dependents and withholding, then read the bracket table, status comparison and refund or amount owed.",
       "limitations": "State tax uses one approximate rate per state; refundable Additional Child Tax Credit, AMT, itemized deductions and self-employment tax are not modeled.",
       "troubleshooting": "Blank, negative or fractional dependent entries show a warning and clear old figures; refill every numeric field with non-negative numbers (whole numbers for dependents) to recover, or press Clear for the $75,000 Single default.",

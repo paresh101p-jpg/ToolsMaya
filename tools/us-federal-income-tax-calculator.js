@@ -32,30 +32,30 @@ function pc(n) {
 // Tax Year 2026 federal brackets (filed in 2027). Source: IRS Rev. Proc. 2025-32.
 const BRACKETS = {
   single: [
-    { max: 11925, rate: 0.10 },
-    { max: 48475, rate: 0.12 },
-    { max: 103350, rate: 0.22 },
-    { max: 197300, rate: 0.24 },
-    { max: 250525, rate: 0.32 },
-    { max: 626350, rate: 0.35 },
+    { max: 12400, rate: 0.10 },
+    { max: 50400, rate: 0.12 },
+    { max: 105700, rate: 0.22 },
+    { max: 201775, rate: 0.24 },
+    { max: 256225, rate: 0.32 },
+    { max: 640600, rate: 0.35 },
     { max: Infinity, rate: 0.37 }
   ],
   married: [
-    { max: 23850, rate: 0.10 },
-    { max: 96950, rate: 0.12 },
-    { max: 206700, rate: 0.22 },
-    { max: 394600, rate: 0.24 },
-    { max: 501050, rate: 0.32 },
-    { max: 751600, rate: 0.35 },
+    { max: 24800, rate: 0.10 },
+    { max: 100800, rate: 0.12 },
+    { max: 211400, rate: 0.22 },
+    { max: 403550, rate: 0.24 },
+    { max: 512450, rate: 0.32 },
+    { max: 768700, rate: 0.35 },
     { max: Infinity, rate: 0.37 }
   ],
   hoh: [
-    { max: 17000, rate: 0.10 },
-    { max: 64850, rate: 0.12 },
-    { max: 103350, rate: 0.22 },
-    { max: 197300, rate: 0.24 },
-    { max: 250500, rate: 0.32 },
-    { max: 626350, rate: 0.35 },
+    { max: 17700, rate: 0.10 },
+    { max: 67450, rate: 0.12 },
+    { max: 105700, rate: 0.22 },
+    { max: 201750, rate: 0.24 },
+    { max: 256200, rate: 0.32 },
+    { max: 640600, rate: 0.35 },
     { max: Infinity, rate: 0.37 }
   ]
 };
