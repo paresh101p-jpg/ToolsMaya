@@ -256,7 +256,9 @@ function renderBlogHtml({ slug, title, metaDesc, category, date, imageUrl, intro
         <span class="badge-local">${esc(category)}</span>
         <h1 style="margin:12px 0 6px;font-size:1.8rem;">${esc(title)}</h1>
         <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">By Maya &middot; Published ${esc(date)} &middot; 100% local-first browser utilities</p>
-        <img src="${esc(imageUrl)}" alt="${esc(title)}" width="1200" height="630" loading="eager" style="width:100%;height:auto;border-radius:12px;margin:8px 0;" />
+        <figure data-seo-hero style="margin:8px 0;">
+          <img src="${esc(imageUrl)}" alt="${esc(title)}" width="1200" height="630" loading="eager" style="width:100%;height:auto;border-radius:12px;display:block;" />
+        </figure>
       </div>
       <p style="font-size:1.05rem;line-height:1.75;">${intro}</p>
       <aside style="background:var(--surface, #f8fafc);border:1px solid var(--border-outer, #e2e8f0);border-radius:12px;padding:16px 20px;">
