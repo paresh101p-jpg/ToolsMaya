@@ -116,3 +116,28 @@
     loadMayaJarvis();
   }
 })();
+
+
+/* ToolsMaya V7.2 shared UI reveal. Runs once per element per page load.
+   No navigation, popup, tool calculations or layout event handlers changed. */
+(function(){
+ if(window.__tmNeonUIV72)return;
+ window.__tmNeonUIV72=true;
+ var selector='.tool-card,.tool-tile,.category-card,.blog-card,.article-card,.feature-card,.related-tool-card,.faq-item,.section-card,.tool-section,.blog-section,article section,main > section,.tools-grid > *,.tool-grid > *,.blog-grid > *';
+ function boot(){
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var observed=new WeakSet();
+  var io=new IntersectionObserver(function(entries){
+   entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('tm-neon-arrived');io.unobserve(e.target)}});
+  },{threshold:.08,rootMargin:'0px 0px -20px 0px'});
+  function scan(root){
+   if(root.nodeType!==1&&root.nodeType!==9)return;
+   if(root.nodeType===1&&root.matches(selector)&&!observed.has(root)){observed.add(root);io.observe(root)}
+   root.querySelectorAll(selector).forEach(function(el){if(!observed.has(el)){observed.add(el);io.observe(el)}});
+  }
+  scan(document);
+  var mo=new MutationObserver(function(changes){changes.forEach(function(c){c.addedNodes.forEach(scan)})});
+  mo.observe(document.body,{childList:true,subtree:true});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
