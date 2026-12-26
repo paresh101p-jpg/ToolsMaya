@@ -643,7 +643,7 @@ Tools Maya is built for exact, verifiable results: pixel-accurate image export, 
 ## Guides
 
 - [72+ Trending 9:16 AI Image Prompts Guide | Tools Maya](https://toolsmaya.com/blog/trending-ai-image-prompts-guide): Copy-paste 72+ trending 9:16 AI image prompts for Google Flow, Gemini, and Nano Banana. Keep your real face and body proportions from any reference photo.
-- [Age Calculator & Date Difference: Free Tool, Examples & FAQ](https://toolsmaya.com/blog/age-calculator): Calculate age from birthdate in years, months, days — or find the difference between any two dates. Total days, weeks, months, years. 100% local, no uploads.
+- [Age Calculator & Date Difference Guide](https://toolsmaya.com/blog/age-calculator): Calculate exact age in years, months, and days, count workdays between dates across leap years, and compare two birthdates locally.
 - [Credit Card Payoff Guide: Avalanche vs Snowball & Windfall Math](https://toolsmaya.com/blog/credit-card-payoff-calculator): Compare debt avalanche and snowball payoff timelines, see how extra monthly payments or lump-sum windfalls cut interest, and avoid compounding math mistakes.
 - [EV Charging Cost Calculator Guide: Rates, Loss & Gas Savings](https://toolsmaya.com/blog/ev-charging-cost-calculator): Compare home EV charging costs against gasoline in US or metric units, accounting for wall-to-battery charging loss, electricity rates, and real driving distance.
 - [How to Calculate Your Debt-to-Income Ratio for Loans | Tools Maya](https://toolsmaya.com/blog/how-to-calculate-debt-to-income-ratio): Learn how to calculate your debt-to-income (DTI) ratio, why lenders care about it, and how to improve it before applying for a mortgage or loan.
