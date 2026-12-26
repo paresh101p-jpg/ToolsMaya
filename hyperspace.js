@@ -10,11 +10,10 @@ export function createHyperspace({open,home}) {
   const controls=make('div','hs-window-controls');
   const btn=(name,txt,cls,handler)=>{const b=make('button',cls,txt);b.type='button';b.title=name;b.setAttribute('aria-label',name);b.addEventListener('click',handler);return b};
   const minimize=btn('Minimize tool','−','hs-minimize',()=>home(true));
-  const maximize=btn('Maximize tool','□','hs-maximize',()=>{win.classList.toggle('hs-max');const full=win.classList.contains('hs-max');maximize.textContent=full?'▣':'□';maximize.title=full?'Restore window':'Maximize tool';maximize.setAttribute('aria-label',maximize.title);draw();pulseNeon(win);pulseNeon(tabs);pulseNeon(findTab(tabs,active));});
+  const maximize=btn('Maximize tool','□','hs-maximize',()=>{win.classList.toggle('hs-max');const full=win.classList.contains('hs-max');maximize.textContent=full?'▣':'□';maximize.title=full?'Restore window':'Maximize tool';maximize.setAttribute('aria-label',maximize.title);draw();pulseNeon(win);pulseNeon(dock);pulseNeon(findTab(dock,active));});
   const close=btn('Close tool','×','hs-close',()=>closeActive());
   controls.append(minimize,maximize,close);bar.append(label,controls);
-  const tabs=make('div','hs-tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Open tools');
-  win.append(bar,tabs,view);stage.append(backdrop,win);document.body.append(stage);
+  win.append(bar,view);stage.append(backdrop,win);document.body.append(stage);
   const dock=make('nav','hs-dock');dock.hidden=true;dock.setAttribute('aria-label','Minimized tools');document.body.append(dock);
   const rootNodes=[...document.body.children].filter(n=>!['SCRIPT','STYLE','LINK'].includes(n.tagName)&&n!==stage&&n!==dock&&n.id!=='tm-maya-drawer');
   rootNodes.forEach(n=>n.classList.add('hs-root-content'));
@@ -87,11 +86,11 @@ export function createHyperspace({open,home}) {
     const visibleIds=new Set(visible.map(([slug])=>slug));
     const hidden=entries.filter(([slug])=>!visibleIds.has(slug));
     const makeToolButton=([slug,item],inMenu=false)=>{
-      const button=btn((isDock?'Restore ':'Open ')+item.tool.name,item.tool.name,inMenu?'hs-overflow-item':'hs-tool-tab',()=>{
+      const button=btn((isDock?'Open ':'Open ')+item.tool.name,item.tool.name,inMenu?'hs-overflow-item':'hs-tool-tab',()=>{
         closeOverflow();open(item.tool);
       });
       button.dataset.toolSlug=slug;
-      if(!inMenu&&!isDock){button.setAttribute('role','tab');button.setAttribute('aria-selected',String(active===slug))}
+      if(!inMenu&&isDock&&slug===active)button.setAttribute('aria-current','true');
       if(!inMenu&&isDock&&slug===preferred)button.classList.add('hs-dock-recent');
       return button;
     };
@@ -116,13 +115,12 @@ export function createHyperspace({open,home}) {
     const viewport=Math.max(160,innerWidth-22);
     const dockWidth=Math.min(viewport,Math.min(1400,Math.max(168,cache.size*176+16)));
     dock.style.setProperty('--hs-dock-width',dockWidth+'px');
-    drawStrip(dock,lastMinimized,dockWidth,true);
+    drawStrip(dock,active||lastMinimized,dockWidth,true);
     dock.hidden=cache.size===0;
+    document.body.classList.toggle('hs-has-dock',cache.size>0);
   }
   function draw(){
     closeOverflow();
-    const viewport=Math.max(160,innerWidth-22);
-    drawStrip(tabs,active,win.clientWidth||viewport,false);
     drawDock();
   }
   let lastViewport=innerWidth,resizeFrame=0;
@@ -160,8 +158,8 @@ export function createHyperspace({open,home}) {
     rootNodes.forEach(n=>{n.inert=true});stage.classList.toggle('is-embedded',new URLSearchParams(location.search).get('embed')==='1');
     if(!wasVisible){requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!stage.hidden&&active)stage.classList.add('is-visible')}))}else stage.classList.add('is-visible');
     draw();view.scrollTop=item.scroll||0;win.scrollTop=0;close.focus({preventScroll:true});
-    const selectedTab=findTab(tabs,slug);
-    pulseNeon(win);pulseNeon(tabs);pulseNeon(selectedTab);pulseNeon(topbar);
+    const selectedTab=findTab(dock,slug);
+    pulseNeon(win);pulseNeon(dock);pulseNeon(selectedTab);pulseNeon(topbar);
     return {workspace:item.node,loaded:item.loaded,token:serial};
   }
   function isCurrent(token){return token===serial&&active!==null}
