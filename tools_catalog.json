@@ -14050,6 +14050,27 @@
       "createdAt": "2026-12-24",
       "rankDate": "2026-12-24",
       "needsFix": false
+    },
+    {
+      "id": 630,
+      "slug": "rsu-tax-calculator",
+      "name": "RSU Tax & Sell-to-Cover Calculator",
+      "category": "US Finance & Tax",
+      "description": "Estimate US RSU vesting taxes including 22%/37% federal supplemental withholding, 2026 Social Security cap, Medicare + 0.9% surcharge, state/local tax, and sell-to-cover shares.",
+      "status": "live",
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26",
+      "rankDate": "2026-12-26",
+      "needsFix": false,
+      "features": [
+        "IRS supplemental federal withholding (22% up to $1M, 37% above $1M) or custom federal rate",
+        "2026 Social Security wage base cap ($184,500), 1.45% Medicare, and 0.9% Additional Medicare surcharge",
+        "State and local tax inputs with quick presets for 0% (TX/WA/FL), 5%, 9.3% (CA), and 10.9% (NY)",
+        "Sell-to-cover share estimate with whole shares sold, net shares kept, and residual cash refund",
+        "Under-withholding gap alert comparing employer withholding against your marginal federal bracket",
+        "100% client-side with copy summary and downloadable CSV breakdown"
+      ],
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 3v18h18'/><path d='m19 9-5 5-4-4-3 3'/></svg>"
     }
   ]
 }
