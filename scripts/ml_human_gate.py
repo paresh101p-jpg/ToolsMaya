@@ -52,7 +52,7 @@ def extract_prose_paragraphs(html: str) -> list[str]:
     inner = re.sub(r"<table[\s\S]*?</table>", " ", inner, flags=re.I)
     inner = re.sub(r"<section[^>]*>\s*<h2[^>]*>\s*References\s*</h2>[\s\S]*?</section>", " ", inner, flags=re.I)
     inner = re.sub(r"<section[^>]*>\s*<h2[^>]*>\s*Worked example\s*</h2>[\s\S]*?</section>", " ", inner, flags=re.I)
-    inner = re.sub(r"<section[^>]*>[\s\S]*?View Interactive Web Story[\s\S]*?</section>", " ", inner, flags=re.I)
+    inner = re.sub(r"<section[^>]*>\s*<div>\s*<strong[^>]*>[^<]*View Interactive Web Story[\s\S]*?</section>", " ", inner, flags=re.I)
 
     paras = []
     for raw_p in re.findall(r"<p\b[^>]*>([\s\S]*?)</p>", inner, flags=re.I):

@@ -86,7 +86,7 @@ export function stripHtml(html = '') {
     .replace(/<figcaption[\s\S]*?<\/figcaption>/gi, ' ')
     .replace(/<table[\s\S]*?<\/table>/gi, ' ')
     .replace(/<section[^>]*>\s*<h2[^>]*>\s*References\s*<\/h2>[\s\S]*?<\/section>/gi, ' ')
-    .replace(/<section[^>]*>[\s\S]*?View Interactive Web Story[\s\S]*?<\/section>/gi, ' ')
+    .replace(/<section[^>]*>\s*<div>\s*<strong[^>]*>[^<]*View Interactive Web Story[\s\S]*?<\/section>/gi, ' ')
     .replace(/<section[^>]*>\s*<h2[^>]*>\s*Related tools\s*<\/h2>[\s\S]*?<\/section>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/gi, ' ')
