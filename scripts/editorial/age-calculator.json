@@ -7,51 +7,51 @@
   "sourceSha256": "64d45edc1b0551e39e7d745af0bda88f10ee4fbb442bc0495910d683e456e40c",
   "sections": [
     {
-      "heading": "Why calendar age is trickier than dividing by 365",
+      "heading": "Why dividing days by 365 gives you the wrong age",
       "paragraphs": [
-        "Dividing days by 365 sounds easy until you hit a real deadline. School cutoffs, insurance tiers, and retirement forms all care about exact calendar dates. Because leap years sneak in an extra day and months jump between 28 and 31 days, rough math drifts off by a week or more.",
-        "That's why this Age Calculator counts actual calendar years, months, and leftover days first. When it tallies total days, it uses UTC calendar day numbers so Daylight Saving Time never causes an annoying off-by-one slip."
+        "Most people guess age differences or cutoff eligibility by dividing days by 365, and that shortcut almost always lands a week or two off the real mark. Leap years throw an extra February 29 into the mix every four years, while calendar months bounce anywhere from 28 to 31 days. Even a small drift matters when you're filling out a school enrollment packet, comparing life insurance brackets, or checking a retirement cutoff date.",
+        "Instead of estimating from an average year length, the calculator steps through actual calendar years, months, and remaining days one by one. Behind the scenes, total elapsed days come from UTC calendar day numbers rather than raw local timestamps, which avoids the annoying one-hour or one-day hiccup that Daylight Saving Time switches sometimes cause."
       ]
     },
     {
-      "heading": "Three modes in one local calculator",
+      "heading": "What each of the three calculator modes actually does",
       "paragraphs": [
-        "Pick Age from Birthdate when you want the full breakdown for any birth date and target date (it defaults to today). You'll see exact years, months, and days, plus total hours, minutes, seconds, birth weekday, zodiac sign, and fun milestones like 10,000 days or 1 billion seconds.",
-        "Need the gap between two events? Switch to Date Difference. Pick any past or future dates to count total calendar days, full weeks, and rough months or years. Check Exclude weekends if you only want weekdays counted alongside weekend days.",
-        "Compare Two People is built for side-by-side checks. Type in two names and birthdates, and it'll show both ages today, the exact day gap between them, and who's older (or Same age when it's a tie)."
+        "When you open Age from Birthdate, you just enter a birth date and either leave the target date on today or type in a custom cutoff. Alongside years, months, and days, it calculates total hours, minutes, and seconds lived, names the weekday you were born on, shows your zodiac sign, and flags upcoming milestones such as 10,000 days or 1 billion seconds.",
+        "Date Difference works better for project timelines, pregnancy weeks, or trip planning because you can pick any start and end date in the past or future. Ticking the Exclude weekends box splits the span into weekdays and weekend days so you don't have to count Saturdays and Sundays on a wall calendar.",
+        "The third tab, Compare Two People, puts two names and birthdates side by side and prints each person's current age, the exact day gap between them, and who's older (or marks them as Same age if they share a birthday)."
       ]
     },
     {
-      "heading": "Handling leap-day birthdays and timezone safety",
+      "heading": "Leap-day birthdays and local timezone bugs",
       "paragraphs": [
-        "Born on February 29? You won't get a broken count here. Take 2000-02-29 to 2024-03-01: that's 24 years, 0 months, and 1 day, or 8,767 calendar days in total.",
-        "Each date you type stays in your browser's local calendar instead of shifting to UTC midnight. That small detail stops a classic JavaScript bug where dates jump backward by one day in US timezones."
+        "People born on February 29 often get weird results from sloppy scripts, so leap-day handling is built directly into the calendar math. Between 2000-02-29 and 2024-03-01, for instance, the span works out to 24 years, 0 months, and 1 day, adding up to 8,767 calendar days across those six leap years.",
+        "Every date string you pick gets parsed as a local calendar date in your browser instead of a UTC midnight value (which is why dates in US timezones sometimes shift backward by a day on other sites)."
       ]
     },
     {
-      "heading": "Common mistakes and limitations",
+      "heading": "Counting rules and things to watch out for",
       "paragraphs": [
-        "Watch out for how ranges get counted. Date Difference measures the gap between dates (Jan 1 to Jan 15 is 14 days apart). The workday split counts both start and end dates inclusively, so 15 calendar days equals 11 weekdays plus 4 weekend days.",
-        "One quick caveat: Exclude weekends only strips out Saturdays and Sundays. It doesn't know local public holidays, so subtract those yourself for legal or payroll deadlines. Everything runs right inside your browser, and nothing ever gets uploaded."
+        "One thing that trips folks up at first is the difference between elapsed gap and inclusive workdays. Date Difference treats Jan 1 to Jan 15 as a 14-day gap, yet the weekday and weekend breakdown includes both endpoints (so 15 calendar days split into 11 weekdays plus 4 weekend days).",
+        "Also keep in mind that Exclude weekends only removes Saturdays and Sundays, since public holidays vary by state, school district, and employer. If you're working against a legal or payroll deadline, subtract local holidays from the weekday count afterward. Everything calculates inside your browser tab, so nothing ever gets sent to a server."
       ]
     }
   ],
   "faqs": [
     [
       "How does the calculator handle leap years?",
-      "It tracks real Gregorian calendar dates with UTC day numbers. Leap days like Feb 29 in 1996, 2000, 2020, and 2024 are always counted in your total days."
+      "It walks through real Gregorian calendar dates using UTC day numbers, so extra Feb 29 dates in leap years like 1996, 2000, 2020, and 2024 are always included in the day total."
     ],
     [
       "Can I calculate days until a future event?",
-      "Yes, you can. Just open Date Difference mode and pick any future To Date since there's no future date cap."
+      "Sure, Date Difference accepts future To Date values with no upper year cap, making it handy for countdowns."
     ],
     [
       "Does the workday count exclude public holidays?",
-      "No, it only filters out Saturdays and Sundays when you check Exclude weekends. For legal or HR deadlines, subtract local holidays manually."
+      "Holiday calendars aren't built in, so the Exclude weekends option only skips Saturdays and Sundays. For strict legal or HR schedules, subtract any local holidays yourself."
     ],
     [
       "Is my birthdate uploaded anywhere?",
-      "Nope. Your browser runs every calculation locally, so no dates or personal details ever leave your device."
+      "Your browser handles all the math locally in memory, meaning none of your dates or names ever leave your device."
     ]
   ],
   "sources": [

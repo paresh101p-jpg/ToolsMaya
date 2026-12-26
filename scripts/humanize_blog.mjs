@@ -143,8 +143,12 @@ function buildHumanizerPrompt(article, previousReport) {
 STRICT HUMANIZATION RULES:
 1. HIGH BURSTINESS: Mix very short punchy sentences (4-7 words) with medium ones (12-16 words) and occasional longer explanatory sentences (22-28 words). Never write 3 sentences of the same length in a row.
 2. ZERO AI CLICHES: Never use "delve", "tapestry", "unlock", "game-changer", "in today's fast-paced", "moreover", "furthermore", "additionally", "in conclusion", "seamless", "elevate", "leverage", "streamline", "pivotal", "paramount", "comprehensive guide", "it is important to note", "navigating the".
-3. NATURAL VOICE: Use everyday contractions (don't, it's, won't, here's, you'll, that's). Include honest caveats or practical trade-offs, direct reader questions, and concrete numbers/examples.
-4. ZERO EM-DASHES: Do NOT use "—" em-dashes at all. Use commas, periods, colons, or parentheses instead.
+3. ANTI-LLM COPYWRITING PATTERNS (CRITICAL FOR GRAMMARLY/GPTZERO):
+   - NEVER open paragraphs with rhetorical "Question? Answer." hooks (e.g. "Need X? Do Y.", "Want faster results? Try this.").
+   - NEVER start consecutive paragraphs with imperative verbs ("Pick...", "Switch...", "Watch out...", "Check...").
+   - NEVER write uniform 2-sentence paragraphs. Vary paragraph sizes noticeably (mix a 1-sentence paragraph with a 4-5 sentence paragraph).
+   - Write like a real person talking plainly over coffee: use natural parenthetical asides (like this one), occasional colloquial phrasing ("truth is", "what usually trips people up", "funny enough"), and start FAQ answers directly without stiff "Yes./No./Nope." openers.
+4. NATURAL VOICE & CONTRACTIONS: Use everyday contractions (don't, it's, won't, here's, you'll, that's) and zero "—" em-dashes (use commas or parentheses instead).
 5. PRESERVE ALL LINKS & FACTS: Keep every single <a href="https://toolsmaya.com/?tool=...">...</a> link intact inside the paragraphs, keep the same section structure and at least 90% of the word count.${issuesLine}
 
 Return ONLY valid JSON with the exact keys "intro", "sections", and "faqs" (same schema as input):
@@ -211,8 +215,12 @@ export async function humanizeEditorialJson(editorial, callModelFn) {
 ${issues}
 STRICT RULES:
 1. ZERO "—" em-dashes anywhere in sections or faqs.
-2. Natural US contractions (don't, it's, won't, you'll, here's, that's) and varied sentence rhythm (short punchy sentences mixed with medium/longer ones).
-3. ZERO AI clichés (delve, moreover, furthermore, additionally, seamless, game-changer, comprehensive, elevate, leverage).
+2. KILL AI/LLM PATTERNS (CRITICAL FOR GRAMMARLY & GPTZERO):
+   - Do NOT use rhetorical "Question? Answer." paragraph openers ("Need X? Do Y.", "Born on Feb 29? You won't...").
+   - Do NOT start consecutive paragraphs with imperative verbs ("Pick...", "Switch...", "Try...", "Check...").
+   - Vary paragraph lengths heavily (mix a 1-line note with a 4-sentence detailed paragraph containing a casual parenthetical aside).
+   - Do NOT start FAQ answers with stiff "Yes." / "No." / "Nope." — answer directly in natural spoken US English.
+3. Natural US contractions (don't, it's, won't, you'll, here's, that's), varied sentence length, and ZERO AI clichés (delve, moreover, furthermore, additionally, seamless, game-changer, comprehensive, elevate, leverage).
 4. PRESERVE EVERY SINGLE FACT, NUMBER, FORMULA, DATE, CURRENCY UNIT, AND EXAMPLE ACCURACY. Do not invent fake personal stories or code details.
 5. Keep all section headings distinct, keep at least ${bestEd.sections.length} sections, keep all paragraphs distinct (no duplicates), and keep exact same number of FAQ [question, answer] pairs with unique questions.
 
