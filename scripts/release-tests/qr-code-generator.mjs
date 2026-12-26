@@ -33,8 +33,10 @@ export const cases = [
       if (await urlInput.count()) {
         await urlInput.fill('');
       }
+      await page.locator('#qr-svg').click();
       const statusText = (await page.locator('#qr-status').innerText().catch(() => '')).trim();
       check(typeof statusText, 'string', 'status element remains readable on empty input');
+      check(statusText.includes('Add some content'), true, 'empty input shows clear validation status on export');
     }
   },
   {
@@ -47,14 +49,15 @@ export const cases = [
         await urlInput.fill('https://toolsmaya.com');
       }
       await page.waitForTimeout(250);
-      const cornerAlpha = await page.evaluate(() => {
+      const canvasInfo = await page.evaluate(() => {
         const c = document.querySelector('#qr-canvas, canvas');
-        if (!c) return -1;
+        if (!c) return { w: 0, alpha: -1 };
         const ctx = c.getContext('2d');
         const data = ctx.getImageData(0, 0, 1, 1).data;
-        return data[3];
+        return { w: c.width, alpha: data[3] };
       });
-      check(cornerAlpha, 0, 'top-left corner pixel alpha is 0 when transparent background is enabled');
+      check(canvasInfo.w > 0, true, 'QR canvas renders with non-zero width');
+      check(canvasInfo.alpha, 0, 'top-left corner pixel alpha is 0 when transparent background is enabled');
     }
   },
   {
@@ -67,9 +70,7 @@ export const cases = [
       const hint = (await page.locator('#qr-contrast').innerText()).trim();
       check(hint.includes('Contrast '), true, 'numeric contrast ratio hint is restored');
     }
-  }
-
-  ,
+  },
   {
     kind: 'invalid',
     name: 'empty input shows validation message on download click and recovers when URL is entered',
@@ -101,6 +102,7 @@ export const cases = [
       const chunks = [];
       for await (const c of stream) chunks.push(c);
       const svgText = Buffer.concat(chunks).toString('utf8');
+      check(svgText.includes('<svg'), true, 'opaque export produces valid SVG');
       check(svgText.includes('fill="#ffffff"'), true, 'opaque SVG export includes solid background rect');
     }
   }
