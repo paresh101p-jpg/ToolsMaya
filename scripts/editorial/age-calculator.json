@@ -77,18 +77,104 @@
     "checkedAt": "2026-12-26",
     "selection": {
       "chosenSlug": "age-calculator",
-      "approvedAt": "2026-12-26T06:51:15Z",
+      "approvedAt": "2026-12-26",
       "approval": "approved",
       "candidates": [
         {
-          "mode": "upgrade",
+          "mode": "repair",
           "slug": "age-calculator",
-          "note": "Top legacy migration shortlist item missing browser-test, current-editorial, and verified-story-assets."
+          "critical": true,
+          "reproduction": "dateDiff passes raw YYYY-MM-DD strings to countWorkdays and uses Math.floor((end-start)/86400000) across DST transitions.",
+          "problem": "UTC/local date parsing mismatch, DST off-by-one risk, stale copy allowed, and no same-age tie handling.",
+          "change": "Fix DST-safe UTC day counting, local date formatting, future Date Difference support, stale copy guard, and linked labels.",
+          "benefit": "Accurate exact age, leap-year day counts, inclusive weekday counts, and safe clipboard copy across US timezones.",
+          "acceptance": "6 real browser release tests pass including leap-day, invalid/recovery, and compare tie cases.",
+          "keyword": "age calculator",
+          "evidence": [
+            { "kind": "bug", "url": "https://toolsmaya.com/?tool=age-calculator", "checkedAt": "2026-12-26", "observed": "Legacy tool passed raw strings to countWorkdays and allowed copying -- placeholder." },
+            { "kind": "gap", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/UTC", "checkedAt": "2026-12-26", "observed": "Date.UTC prevents DST 23h/25h day drift." },
+            { "kind": "demand", "url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/leap-years", "checkedAt": "2026-12-26", "observed": "Leap-year accuracy is required for legal/school age cutoffs." },
+            { "kind": "distinct", "url": "https://toolsmaya.com/blog/age-calculator.html", "checkedAt": "2026-12-26", "observed": "Existing guide lacked verified editorial review and real screenshots." },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=age-calculator", "checkedAt": "2026-12-26", "observed": "Pure client-side JS module easy to repair and test." },
+            { "kind": "privacy", "url": "https://toolsmaya.com/?tool=age-calculator", "checkedAt": "2026-12-26", "observed": "100% browser-side, zero uploads." },
+            { "kind": "maintenance", "url": "https://toolsmaya.com/?tool=age-calculator", "checkedAt": "2026-12-26", "observed": "No external dependencies." }
+          ],
+          "scores": { "demand": 18, "gap": 18, "search": 0, "distinct": 12, "feasibility": 15, "privacy": 10, "maintenance": 5 }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "archery-calculator",
+          "problem": "Missing real browser release tests and verified editorial guide.",
+          "change": "Add browser tests, editorial guide, and verified story media.",
+          "benefit": "Verified scoring accuracy.",
+          "acceptance": "6 release tests pass.",
+          "keyword": "archery score calculator",
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/?tool=archery-calculator", "checkedAt": "2026-12-26", "observed": "Top legacy migration shortlist item." },
+            { "kind": "demand", "url": "https://toolsmaya.com/?tool=archery-calculator", "checkedAt": "2026-12-26", "observed": "Niche utility with steady interest." },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/blog/archery-calculator.html", "checkedAt": "2026-12-26", "observed": "Client-side tool ready for migration." }
+          ],
+          "scores": { "demand": 8, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "fraction-unit-converter",
+          "problem": "Missing real browser release tests and verified editorial guide.",
+          "change": "Add browser tests, editorial guide, and verified story media.",
+          "benefit": "Verified conversion precision.",
+          "acceptance": "6 release tests pass.",
+          "keyword": "fraction unit converter",
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/?tool=fraction-unit-converter", "checkedAt": "2026-12-26", "observed": "Legacy migration shortlist item." },
+            { "kind": "demand", "url": "https://toolsmaya.com/?tool=fraction-unit-converter", "checkedAt": "2026-12-26", "observed": "Useful for US measurements." },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/blog/fraction-unit-converter.html", "checkedAt": "2026-12-26", "observed": "Small client-side module." }
+          ],
+          "scores": { "demand": 10, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
         },
         {
           "mode": "new",
           "slug": "us-property-tax-escrow-calculator",
-          "note": "Alternative new US finance candidate."
+          "problem": "Homeowners struggle to estimate annual property tax escrow cushions.",
+          "change": "Build a new client-side US property tax and escrow cushion calculator.",
+          "benefit": "Clear monthly escrow breakdown.",
+          "acceptance": "6 release tests pass.",
+          "keyword": "property tax escrow calculator",
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/?tool=mortgage-calculator", "checkedAt": "2026-12-26", "observed": "No standalone escrow cushion estimator." },
+            { "kind": "demand", "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-an-escrow-or-impound-account-en-140/", "checkedAt": "2026-12-26", "observed": "Common US homeowner question." },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=mortgage-calculator", "checkedAt": "2026-12-26", "observed": "Simple client-side arithmetic." }
+          ],
+          "scores": { "demand": 12, "gap": 12, "search": 0, "distinct": 0, "feasibility": 10, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "us-hoa-fee-affordability-calculator",
+          "problem": "Buyers overlook HOA fees when budgeting monthly housing costs.",
+          "change": "Build a new HOA impact calculator.",
+          "benefit": "Shows purchasing power impact.",
+          "acceptance": "6 release tests pass.",
+          "keyword": "hoa fee affordability calculator",
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/?tool=mortgage-calculator", "checkedAt": "2026-12-26", "observed": "No dedicated HOA-to-buying-power calculator." },
+            { "kind": "demand", "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-an-escrow-or-impound-account-en-140/", "checkedAt": "2026-12-26", "observed": "Homebuyers frequently compare HOA vs. mortgage." },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=mortgage-calculator", "checkedAt": "2026-12-26", "observed": "Pure client-side math." }
+          ],
+          "scores": { "demand": 9, "gap": 10, "search": 0, "distinct": 0, "feasibility": 10, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "us-closing-cost-estimator",
+          "problem": "First-time buyers need a quick estimate of closing costs.",
+          "change": "Build a client-side closing cost range estimator.",
+          "benefit": "Helps budget cash to close.",
+          "acceptance": "6 release tests pass.",
+          "keyword": "closing cost estimator",
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/?tool=mortgage-calculator", "checkedAt": "2026-12-26", "observed": "No standalone closing cost breakdown tool." },
+            { "kind": "demand", "url": "https://www.consumerfinance.gov/ask-cfpb/what-are-closing-costs-en-160/", "checkedAt": "2026-12-26", "observed": "High consumer confusion around closing fees." },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=mortgage-calculator", "checkedAt": "2026-12-26", "observed": "Pure client-side percentages." }
+          ],
+          "scores": { "demand": 11, "gap": 10, "search": 0, "distinct": 0, "feasibility": 10, "privacy": 0, "maintenance": 0 }
         }
       ]
     }
