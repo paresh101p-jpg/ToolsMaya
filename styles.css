@@ -37,7 +37,8 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
-  overflow-x: clip;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
   max-width: 100%;
 }
 
@@ -1659,34 +1660,49 @@ body {
   text-align: center !important;
 }
 
-/* Floating Dock: Maya AI + Share Button — Right Middle on Desktop, Bottom-Right on Mobile */
+/* Sticky Compact Smart Maya AI Pill below sticky header + Floating Share button in bottom-right corner */
 .tm-float-dock {
-  position: fixed;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 96;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-.tm-float-share {
-  position: relative;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  padding: 10px 8px;
+  position: sticky;
+  top: var(--tm-maya-top, 76px);
+  z-index: 95;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin: 8px auto 0;
+  padding: 4px 10px 4px 6px;
   border-radius: 999px;
-  border: 1px solid rgba(99, 102, 241, 0.28);
-  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
-  box-shadow: 0 10px 28px -6px rgba(79, 70, 229, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 22px -8px rgba(14, 165, 233, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+[data-theme="dark"] .tm-float-dock {
+  background: rgba(15, 26, 44, 0.86);
+  border-color: rgba(56, 189, 248, 0.38);
+  box-shadow: 0 14px 34px -8px rgba(2, 6, 23, 0.72), 0 0 22px rgba(56, 189, 248, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.tm-float-share {
+  position: fixed;
+  right: 16px;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 790;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px 7px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(99, 102, 241, 0.28);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: 0 10px 28px -6px rgba(79, 70, 229, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.85);
   color: var(--text, #0f172a);
   font: inherit;
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
@@ -1715,25 +1731,102 @@ body {
   box-shadow: 0 12px 30px -6px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
-/* Maya Jarvis Floating Orb & Animated Tarange */
+/* Maya AI Compact Smart Spark Orb (no cut-off wave canvas, crisp spark rotation) */
 .tm-maya-wrap {
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
+  flex-direction: row;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 8px;
 }
 .tm-maya-orb {
   position: relative;
-  width: 54px;
-  height: 54px;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.85);
-  background: linear-gradient(135deg, #4f46e5, #ec4899);
-  padding: 3px;
+  border: none;
+  background: radial-gradient(circle at 30% 30%, #38bdf8, #6366f1 58%, #ec4899);
+  padding: 0;
+  display: grid;
+  place-items: center;
   cursor: pointer;
-  box-shadow: 0 10px 28px rgba(99, 102, 241, 0.42);
-  transition: transform 0.12s ease, opacity 0.2s ease, box-shadow 0.12s ease;
-  animation: tmMayaOrbIdle 3.8s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+  transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.15s ease;
+  animation: tmMayaOrbIdle 2.6s ease-in-out infinite;
+}
+.tm-maya-spark-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #38bdf8, #818cf8, #ec4899, #34d399, #38bdf8);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  animation: tmSparkSpin 2.4s linear infinite;
+  pointer-events: none;
+}
+.tm-maya-orb.is-listening .tm-maya-spark-ring,
+.tm-maya-orb.is-speaking .tm-maya-spark-ring {
+  animation-duration: 0.75s;
+}
+.tm-maya-orb.is-paused .tm-maya-spark-ring {
+  animation: none;
+  opacity: 0.35;
+}
+.tm-maya-spark {
+  width: 14px;
+  height: 14px;
+  color: #ffffff;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.9));
+  animation: tmSparkPulse 2.2s ease-in-out infinite;
+}
+.tm-maya-orb.is-paused .tm-maya-spark { animation: none; opacity: 0.6; }
+@keyframes tmSparkSpin { to { transform: rotate(360deg); } }
+@keyframes tmSparkPulse {
+  0%, 100% { transform: scale(0.92) rotate(0deg); opacity: 0.92; }
+  50% { transform: scale(1.14) rotate(18deg); opacity: 1; }
+}
+.tm-maya-ai-core, .tm-maya-hdr-ai {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 2;
+}
+.tm-maya-hdr-ai {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  background: radial-gradient(circle at 30% 30%, #38bdf8, #6366f1 55%, #ec4899);
+  border: 1.5px solid rgba(125, 211, 252, 0.85);
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4);
+}
+.tm-ai-bars {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 16px;
+}
+.tm-ai-bars i {
+  display: block;
+  width: 2.4px;
+  height: 8px;
+  border-radius: 99px;
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(165, 243, 252, 0.9);
+  animation: tmAiWaveBar 1.15s ease-in-out infinite;
+}
+.tm-ai-bars i:nth-child(2) { height: 13px; animation-delay: -0.9s; }
+.tm-ai-bars i:nth-child(3) { height: 16px; animation-delay: -0.6s; }
+.tm-ai-bars i:nth-child(4) { height: 11px; animation-delay: -0.35s; }
+.tm-ai-bars i:nth-child(5) { height: 7px; animation-delay: -0.15s; }
+.tm-maya-orb.is-paused .tm-ai-bars i { animation: none; height: 4px; opacity: 0.55; }
+@keyframes tmAiWaveBar {
+  0%, 100% { transform: scaleY(0.45); opacity: 0.78; }
+  50% { transform: scaleY(1.08); opacity: 1; }
 }
 .tm-maya-orb.is-listening,
 .tm-maya-orb.is-speaking {
@@ -1797,72 +1890,79 @@ body {
 }
 
 .tm-maya-wave-pill {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(99, 102, 241, 0.25);
-  font-size: 0.68rem;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  padding: 2px 6px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.82rem;
   font-weight: 800;
   color: var(--text, #0f172a);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
 }
 [data-theme="dark"] .tm-maya-wave-pill {
-  background: rgba(15, 23, 42, 0.78);
+  background: transparent;
   color: #f8fafc;
-  border-color: rgba(129, 140, 248, 0.32);
 }
-.tm-maya-3dcanvas, .tm-maya-hdr-canvas {
+.tm-maya-name {
+  white-space: nowrap;
+  background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.tm-maya-3dcanvas { display: none; }
+.tm-maya-hdr-canvas {
   display: none;
-  width: 56px;
-  height: 20px;
+  width: 76px;
+  height: 22px;
 }
-.tm-maya-hdr-canvas { width: 76px; height: 22px; }
-.tm-maya-orb.is-listening ~ .tm-maya-wave-pill .tm-maya-3dcanvas,
-.tm-maya-orb.is-speaking ~ .tm-maya-wave-pill .tm-maya-3dcanvas,
 .tm-maya-drawer.is-active-wave .tm-maya-hdr-canvas {
   display: block;
 }
 
 .tm-maya-mini-ctrls {
-  display: flex;
+  display: inline-flex;
+  align-items: center;
   gap: 4px;
-  padding: 3px 5px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(99, 102, 241, 0.24);
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
-}
-[data-theme="dark"] .tm-maya-mini-ctrls {
-  background: rgba(15, 23, 42, 0.78);
-  border-color: rgba(129, 140, 248, 0.32);
+  flex-shrink: 0;
 }
 .tm-maya-mini-ctrls button {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  border: none;
-  background: transparent;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: rgba(99, 102, 241, 0.1);
+  color: inherit;
   cursor: pointer;
-  font-size: 0.75rem;
-  display: grid;
-  place-items: center;
-  transition: background 0.15s ease;
+  font-size: 0.74rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
-.tm-maya-mini-ctrls button:hover { background: rgba(99, 102, 241, 0.16); }
+.tm-maya-mini-ctrls button.active {
+  background: #10b981;
+  color: #fff;
+  border-color: #10b981;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.55);
+}
+.tm-maya-mini-ctrls button:hover { background: rgba(56, 189, 248, 0.24); border-color: #38bdf8; transform: scale(1.06); }
 
 /* Maya Jarvis Glass Chat Drawer */
 .tm-maya-drawer {
   position: fixed;
-  right: 78px;
-  bottom: 20px;
-  width: min(370px, calc(100vw - 24px));
-  height: min(500px, calc(100vh - 100px));
-  z-index: 120;
+  right: 16px;
+  top: calc(var(--tm-maya-top, 76px) + 60px);
+  width: min(380px, calc(100vw - 24px));
+  height: min(490px, calc(100dvh - 150px));
+  z-index: 950;
   border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.75);
   background: rgba(255, 255, 255, 0.84);
@@ -2008,28 +2108,30 @@ body {
   color: #fff;
 }
 
-@media (max-width: 1239px) {
+@media (max-width: 768px) {
   body { padding-bottom: 84px; }
   .tm-float-dock {
-    top: auto;
-    bottom: max(12px, env(safe-area-inset-bottom));
-    right: 12px;
-    transform: none;
-    flex-direction: row-reverse;
-    align-items: flex-end;
-    gap: 10px;
+    width: fit-content;
+    max-width: calc(100% - 20px);
+    padding: 4px 9px 4px 6px;
   }
-  .tm-maya-orb { width: 48px; height: 48px; }
+  .tm-maya-orb { width: 26px; height: 26px; }
   .tm-float-share {
-    flex-direction: row;
-    padding: 6px 12px 6px 6px;
-    gap: 7px;
-    font-size: 0.78rem;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    padding: 6px 11px 6px 6px;
+    gap: 6px;
+    font-size: 0.74rem;
+  }
+  body.hs-has-dock .tm-float-share,
+  body:has(#tm-persistent-dock) .tm-float-share {
+    bottom: 74px;
   }
   .tm-maya-drawer {
     right: 12px;
-    bottom: 86px;
-    height: min(460px, calc(100vh - 110px));
+    top: auto;
+    bottom: 82px;
+    height: min(440px, calc(100dvh - 160px));
   }
 }
 

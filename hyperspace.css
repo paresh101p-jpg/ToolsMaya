@@ -19,7 +19,7 @@ body[data-hyper] .topbar-actions .btn-ghost,body[data-hyper] .topbar-actions .bt
 .hs-nav-more {position:relative}.hs-nav-more summary {cursor:pointer;list-style:none;padding:8px 10px;border-radius:9px;border:1px solid var(--border-outer);font-size:.83rem}
 .hs-nav-more[open] .hs-menu {display:grid;gap:5px;position:absolute;top:100%;right:0;min-width:190px;padding:10px;background:var(--surface);border:1px solid var(--border-outer);border-radius:12px;box-shadow:var(--shadow-3d);z-index:4}
 .hs-menu a,.hs-menu button {justify-content:flex-start!important}
-body[data-hyper] .hs-hero {position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);align-items:center;gap:clamp(20px,4vw,72px);max-width:none;margin:26px 0 22px;padding:clamp(26px,5vw,64px);border:1px solid var(--border-outer);border-radius:27px;min-height:370px;text-align:left;isolation:isolate;background:linear-gradient(135deg,color-mix(in srgb,var(--surface) 90%,transparent),color-mix(in srgb,var(--bg) 86%,#45acb3));box-shadow:0 25px 80px #00162926;overflow:visible}
+body[data-hyper] .hs-hero {position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);align-items:center;gap:clamp(20px,4vw,72px);max-width:none;margin:14px 0 22px;padding:clamp(26px,5vw,64px);border:1px solid var(--border-outer);border-radius:27px;min-height:370px;text-align:left;isolation:isolate;background:linear-gradient(135deg,color-mix(in srgb,var(--surface) 90%,transparent),color-mix(in srgb,var(--bg) 86%,#45acb3));box-shadow:0 25px 80px #00162926;overflow:visible}
 .hs-hero:before {content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:radial-gradient(ellipse at 80% 45%,#57b4cc20,transparent 55%);pointer-events:none}
 .hs-hero-copy {min-width:0;z-index:4}
 .hs-kicker {color:var(--badge-text);font-size:.8rem;font-weight:650;letter-spacing:.07em;display:flex;align-items:center;gap:7px;margin-bottom:17px}
@@ -166,9 +166,9 @@ body[data-hyper] .hs-face{font-size:40px;font-weight:700;color:#e4fff4}
 .hs-window .tool-footer a,.hs-window .tool-footer button{flex:0 1 auto;width:auto!important}
 .hs-window .tool-footer #report-status{flex:1 1 100%}
 @media(max-width:660px){body[data-hyper] .hs-hero{padding:19px 17px}.hs-art{height:140px}}
-/* Keep Maya dock visible on desktop right-middle edge; only clear bottom dock on mobile and when popup is open. */
+/* Keep sticky Maya bar & bottom-right Share clear when popup opens; mobile Share clears bottom dock cleanly. */
 body[data-hyper].hs-open #tm-float-dock,body[data-hyper].hs-open #tm-float-share{display:none!important}
-@media(max-width:768px){body[data-hyper].hs-has-dock #tm-float-dock{bottom:78px!important}}
+@media(max-width:768px){body[data-hyper].hs-has-dock #tm-float-share{bottom:74px!important}}
 html[data-theme="dark"] .hs-window .maya-share-bar button{color:#b7e1f4!important}
 html[data-theme="dark"] .hs-window .tool-footer a,html[data-theme="dark"] .hs-window .tool-footer button{color:#cbeadf!important}
 @media(max-width:660px){

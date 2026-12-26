@@ -8,8 +8,8 @@
  * links keep working when offline.
  */
 
-const CACHE_NAME = 'toolsmaya-v71-neon';
-const TOOLS_CACHE = 'toolsmaya-tools-v59';
+const CACHE_NAME = 'toolsmaya-v72-neon';
+const TOOLS_CACHE = 'toolsmaya-tools-v60';
 
 // App shell: everything needed to show the directory + install prompt.
 const SHELL_URLS = [
@@ -107,6 +107,7 @@ self.addEventListener('fetch', (e) => {
   // UI/runtime shell assets: network-first so design and dock updates arrive immediately.
   if (
     url === '/assets/analytics.js' ||
+    url === '/assets/maya-jarvis.js' ||
     /^\/(?:app|hyperspace|preview-effects|maya-magic-scroll)\.js$/.test(url) ||
     /^\/(?:styles|hyperspace|maya-magic-scroll)\.css$/.test(url)
   ) {

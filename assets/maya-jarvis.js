@@ -659,24 +659,47 @@
     });
   }
 
+  var idleWaveRaf = null;
+  function startIdleWaveLoop() {
+    if (idleWaveRaf || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function idleFrame() {
+      if (state.paused) {
+        idleWaveRaf = null;
+        return;
+      }
+      if (state.listening || state.speaking) {
+        idleWaveRaf = requestAnimationFrame(idleFrame);
+        return;
+      }
+      wavePhase += 0.055;
+      var c1 = document.getElementById('tm-maya-3dcanvas');
+      var c2 = document.getElementById('tm-maya-hdr-canvas');
+      draw3DWaveCanvas(c1, 0.34, true);
+      if (c2) draw3DWaveCanvas(c2, 0.32, true);
+      idleWaveRaf = requestAnimationFrame(idleFrame);
+    }
+    idleWaveRaf = requestAnimationFrame(idleFrame);
+  }
+
   function startWaveLoop() {
     if (waveRaf) return;
     function frame() {
       var active = !state.paused && (state.listening || state.speaking);
       if (!active) {
         waveRaf = null;
+        if (!state.paused) startIdleWaveLoop();
         return;
       }
       wavePhase += 0.14;
-      var level = 0.2;
+      var level = 0.25;
       if (state.listening && analyser && freqData) {
         analyser.getByteFrequencyData(freqData);
         var sum = 0;
         for (var i = 0; i < freqData.length; i++) sum += freqData[i];
         var avg = sum / (freqData.length * 255);
-        level = Math.min(1.15, Math.max(0.14, avg * 3.6));
+        level = Math.min(1.15, Math.max(0.22, avg * 3.6));
       } else if (state.speaking) {
-        speakEnergy = Math.max(0.32, speakEnergy * 0.92);
+        speakEnergy = Math.max(0.35, speakEnergy * 0.92);
         level = speakEnergy * (0.68 + 0.32 * Math.sin(wavePhase * 1.9));
       }
       var orbEl = document.getElementById('tm-maya-orb');
@@ -696,12 +719,14 @@
       }
       var orbEl2 = document.getElementById('tm-maya-orb');
       if (orbEl2) orbEl2.style.removeProperty('--maya-amp');
-      [document.getElementById('tm-maya-3dcanvas'), document.getElementById('tm-maya-hdr-canvas')].forEach(function (c) {
-        if (c) {
-          var ctx = c.getContext('2d');
-          if (ctx) ctx.clearRect(0, 0, c.width, c.height);
-        }
-      });
+      if (state.paused) {
+        if (idleWaveRaf) { cancelAnimationFrame(idleWaveRaf); idleWaveRaf = null; }
+        [document.getElementById('tm-maya-3dcanvas'), document.getElementById('tm-maya-hdr-canvas')].forEach(function (c) {
+          if (c) { var ctx = c.getContext('2d'); if (ctx) ctx.clearRect(0, 0, c.width, c.height); }
+        });
+      } else {
+        startIdleWaveLoop();
+      }
     }
   }
 
@@ -831,7 +856,7 @@
     var muteBtn = document.getElementById('tm-maya-mute');
     var micBtn = document.getElementById('tm-maya-mic');
     var dockPause = document.getElementById('tm-dock-pause');
-    var dockMute = document.getElementById('tm-dock-mute');
+    var dockMic = document.getElementById('tm-dock-mic');
 
     if (orb) {
       orb.classList.toggle('is-listening', state.listening && !state.paused);
@@ -843,9 +868,16 @@
       drawer.classList.toggle('is-active-wave', (state.listening || state.speaking) && !state.paused);
     }
     if (pauseBtn) pauseBtn.textContent = state.paused ? '▶️' : '⏸️';
-    if (dockPause) dockPause.textContent = state.paused ? '▶️' : '⏸️';
+    if (dockPause) {
+      dockPause.textContent = state.paused ? '▶️' : '⏹️';
+      dockPause.title = state.paused ? 'Resume Maya AI' : 'Stop / Pause Maya AI';
+      dockPause.setAttribute('aria-label', dockPause.title);
+    }
     if (muteBtn) muteBtn.textContent = state.muted ? '🔇' : '🔊';
-    if (dockMute) dockMute.textContent = state.muted ? '🔇' : '🔊';
+    if (dockMic) {
+      dockMic.classList.toggle('active', state.listening && !state.paused);
+      dockMic.disabled = state.paused;
+    }
     if (micBtn) {
       micBtn.classList.toggle('active', state.listening && !state.paused);
       micBtn.disabled = state.paused;
@@ -862,28 +894,35 @@
 
     dock.innerHTML =
       '<div class="tm-maya-wrap">' +
-        '<button id="tm-maya-orb" type="button" class="tm-maya-orb" aria-label="Talk to Maya AI">' +
-          '<span class="tm-maya-ring r1"></span>' +
-          '<span class="tm-maya-ring r2"></span>' +
-          '<span class="tm-maya-ring r3"></span>' +
-          '<img src="/assets/maya-avatar.webp?v=20261224" alt="Maya AI" class="tm-maya-avatar" />' +
+        '<button id="tm-maya-orb" type="button" class="tm-maya-orb" aria-label="Maya AI Smart Assistant">' +
+          '<span class="tm-maya-spark-ring" aria-hidden="true"></span>' +
+          '<span class="tm-maya-ai-core" aria-hidden="true">' +
+            '<svg class="tm-maya-spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+              '<path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>' +
+            '</svg>' +
+          '</span>' +
         '</button>' +
-        '<div class="tm-maya-wave-pill">' +
-          '<span class="tm-maya-name">Maya</span>' +
-          '<canvas id="tm-maya-3dcanvas" class="tm-maya-3dcanvas" width="90" height="24" aria-hidden="true"></canvas>' +
-        '</div>' +
+        '<span class="tm-maya-name">Maya AI</span>' +
         '<div class="tm-maya-mini-ctrls">' +
-          '<button id="tm-dock-chat" type="button" title="Open Maya Chat">💬</button>' +
-          '<button id="tm-dock-pause" type="button" title="Pause / Resume Maya">⏸️</button>' +
-          '<button id="tm-dock-mute" type="button" title="Mute / Unmute Voice">🔊</button>' +
+          '<button id="tm-dock-chat" type="button" title="Chat with Maya AI" aria-label="Chat with Maya AI">💬</button>' +
+          '<button id="tm-dock-mic" type="button" title="Voice Mic" aria-label="Voice Mic">🎙️</button>' +
+          '<button id="tm-dock-pause" type="button" title="Stop / Pause Maya AI" aria-label="Stop / Pause Maya AI">⏹️</button>' +
         '</div>' +
       '</div>';
 
-    var existingShare = document.getElementById('tm-float-share');
-    if (existingShare) {
-      dock.appendChild(existingShare);
+    var topbar = document.querySelector('body > header.topbar');
+    if (topbar && topbar.parentNode) {
+      topbar.insertAdjacentElement('afterend', dock);
+      var syncTop = function () {
+        var gap = window.innerWidth <= 660 ? 12 : 18;
+        document.documentElement.style.setProperty('--tm-maya-top', Math.round(topbar.getBoundingClientRect().height + gap) + 'px');
+      };
+      syncTop();
+      window.addEventListener('resize', syncTop, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(syncTop).observe(topbar);
+    } else {
+      document.body.appendChild(dock);
     }
-    document.body.appendChild(dock);
 
     var cfg = loadCfg();
     var drawer = document.createElement('aside');
@@ -892,9 +931,9 @@
     drawer.innerHTML =
       '<div class="tm-maya-hdr">' +
         '<div style="display:flex;align-items:center;gap:10px;">' +
-          '<img src="/assets/maya-avatar.webp?v=20261224" alt="Maya" class="tm-maya-hdr-img" />' +
+          '<span class="tm-maya-hdr-ai" aria-hidden="true"><span class="tm-ai-bars"><i></i><i></i><i></i><i></i></span></span>' +
           '<div>' +
-            '<div style="font-weight:800;font-size:0.95rem;display:flex;align-items:center;gap:6px;">Maya Jarvis <canvas id="tm-maya-hdr-canvas" class="tm-maya-hdr-canvas" width="90" height="22" aria-hidden="true"></canvas></div>' +
+            '<div style="font-weight:800;font-size:0.95rem;display:flex;align-items:center;gap:6px;">Maya AI <canvas id="tm-maya-hdr-canvas" class="tm-maya-hdr-canvas" width="90" height="22" aria-hidden="true"></canvas></div>' +
             '<div id="tm-maya-status" style="font-size:0.74rem;opacity:0.9;">' + (cfg.apiKey ? ('🟢 Connected (' + cfg.provider + ')') : '⚪ API Key Not Set — Tap 🔑') + '</div>' +
           '</div>' +
         '</div>' +
@@ -936,8 +975,11 @@
       saveSession();
       updateUI();
     };
+    document.getElementById('tm-dock-mic').onclick = function () {
+      if (state.paused) togglePause();
+      toggleListening();
+    };
     document.getElementById('tm-dock-pause').onclick = togglePause;
-    document.getElementById('tm-dock-mute').onclick = toggleMute;
     document.getElementById('tm-maya-pause').onclick = togglePause;
     document.getElementById('tm-maya-mute').onclick = toggleMute;
     document.getElementById('tm-maya-mic').onclick = toggleListening;
@@ -993,6 +1035,7 @@
     }
     renderMessages();
     updateUI();
+    if (!state.paused) startIdleWaveLoop();
   }
 
   if (document.readyState === 'loading') {

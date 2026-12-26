@@ -94,12 +94,7 @@
       lbl.textContent = 'Copied!';
       setTimeout(function () { lbl.textContent = 'Share'; }, 1800);
     });
-    var dock = document.getElementById('tm-float-dock');
-    if (dock) {
-      dock.appendChild(btn);
-    } else {
-      document.body.appendChild(btn);
-    }
+    document.body.appendChild(btn);
   }
   function loadMayaJarvis() {
     if (document.getElementById('tm-maya-script') || window.__tmMayaJarvisLoaded) return;
