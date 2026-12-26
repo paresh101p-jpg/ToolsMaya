@@ -1,0 +1,252 @@
+{
+  "title": "Credit Card Payoff Guide: Avalanche vs Snowball & Windfall Math",
+  "description": "Compare debt avalanche and snowball payoff timelines, see how extra monthly payments or lump-sum windfalls cut interest, and avoid compounding math mistakes.",
+  "headline": "How to Compare Credit Card Payoff Strategies Accurately",
+  "published": "2026-12-06",
+  "updated": "2026-12-26",
+  "sourceSha256": "ca144313c15a2be387b9ad3b2d91275d6bb55e1c333534d7aad4bc0d696d3931",
+  "sections": [
+    {
+      "heading": "Avalanche vs snowball: what changes the total cost",
+      "paragraphs": [
+        "Both strategies pay the minimum on every card each month and send leftover budget to a single target card. The avalanche method targets the highest APR first, which minimizes total interest.",
+        "The snowball method targets the lowest balance first to clear a card sooner. On our default three-card scenario at $500 per month, avalanche finishes in 23 months with $1,992.45 in interest while snowball takes 24 months and $2,321.86 in interest — a $329.41 difference."
+      ]
+    },
+    {
+      "heading": "How extra monthly payments and windfalls accelerate payoff",
+      "paragraphs": [
+        "Adding even $100 per month above the base budget pulls money directly off principal before the next billing cycle accrues interest. In the same three-card example, raising the budget from $500 to $600 cuts avalanche payoff from 23 months to 18 months and drops interest to $1,589.14.",
+        "A one-time lump-sum windfall such as a tax refund applied in month 1 drops avalanche interest even further to $1,527.70 and trims three months off the schedule."
+      ]
+    },
+    {
+      "heading": "Why interest calculations often go wrong",
+      "paragraphs": [
+        "A common calculator bug applies the monthly APR rate after already adding that month's interest to the balance, silently inflating total interest over long payoff windows. This calculator computes each month's interest on the pre-interest balance and displays real interest, principal, and ending balance columns in the amortization table."
+      ]
+    },
+    {
+      "heading": "Limits and practical assumptions",
+      "paragraphs": [
+        "These numbers assume fixed APRs, no new purchases, no late fees, and on-time monthly payments. Actual card statements calculate interest using daily compounding and your issuer's average daily balance method, so treat the schedule as a close planning estimate."
+      ]
+    }
+  ],
+  "example": {
+    "input": "USD, $500/mo budget: Card 1 $5,000 at 24.99% APR ($125 min), Card 2 $3,000 at 19.99% ($75 min), Card 3 $1,200 at 14.99% ($30 min).",
+    "expected": "Avalanche: 23 mo, $1,992.45 interest. Snowball: 24 mo, $2,321.86 interest. Best: Avalanche (saves $329.41)."
+  },
+  "faqs": [
+    [
+      "Why does Avalanche save more interest than Snowball?",
+      "Avalanche always directs extra money to the card with the highest APR, reducing the most expensive balance first."
+    ],
+    [
+      "Does a lump-sum windfall actually reduce total interest?",
+      "Yes. Applying a $1,000 windfall in month 1 on the default three-card scenario cuts avalanche interest from $1,992.45 to $1,527.70."
+    ],
+    [
+      "What happens if my monthly budget is lower than total minimum payments?",
+      "The calculator displays an alert, clears stale payoff results, and disables the Copy button until your budget covers all minimum payments."
+    ],
+    [
+      "Is my credit card balance or APR uploaded anywhere?",
+      "No. Every calculation runs locally in your browser with no server uploads."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "Consumer Financial Protection Bureau — Debt Payoff Strategies",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/how-should-i-pay-off-my-credit-card-debt-en-1623/"
+    },
+    {
+      "label": "Federal Trade Commission — Coping With Debt",
+      "url": "https://consumer.ftc.gov/articles/how-get-out-debt"
+    }
+  ],
+  "research": {
+    "keyword": "credit card payoff calculator",
+    "market": "US",
+    "ideaSource": "https://toolsmaya.com/?tool=credit-card-payoff-calculator",
+    "checkedAt": "2026-12-26",
+    "volume": null,
+    "selection": {
+      "chosenSlug": "credit-card-payoff-calculator",
+      "approvedAt": "2026-12-26",
+      "approval": "approved",
+      "candidates": [
+        {
+          "slug": "credit-card-payoff-calculator",
+          "mode": "upgrade",
+          "problem": "Legacy calculator overstated interest, ignored extra/windfall inputs, and left amortization table columns blank.",
+          "change": "Fix monthly interest math, connect extra payment and windfall inputs, populate amortization table, add strict validation and 6 browser tests.",
+          "benefit": "Accurate debt avalanche vs snowball comparisons for US households.",
+          "acceptance": "6 browser test cases pass with exact independent fixtures at 1280px and 390px.",
+          "keyword": "credit card payoff calculator",
+          "scores": { "demand": 15, "gap": 18, "search": 12, "distinct": 10, "feasibility": 14, "privacy": 10, "maintenance": 5 },
+          "evidence": [
+            { "kind": "demand", "url": "https://www.consumerfinance.gov/ask-cfpb/how-should-i-pay-off-my-credit-card-debt-en-1623/", "checkedAt": "2026-12-26", "observed": "CFPB documents avalanche and snowball strategies as core consumer debt payoff tools." },
+            { "kind": "gap", "url": "https://toolsmaya.com/?tool=credit-card-payoff-calculator", "checkedAt": "2026-12-26", "observed": "Legacy code doubled interest after balance update, ignored windfall/extra inputs, and showed dashes in amortization table." },
+            { "kind": "search", "url": "https://consumer.ftc.gov/articles/how-get-out-debt", "checkedAt": "2026-12-26", "observed": "Consumers actively compare payoff timelines and interest savings." },
+            { "kind": "distinct", "url": "https://toolsmaya.com/blog/credit-card-payoff-calculator", "checkedAt": "2026-12-26", "observed": "Combining windfall, extra pay, strict validation, and full amortization locally differentiates from basic calculators." },
+            { "kind": "feasibility", "url": "https://github.com/paresh101p-jpg/ToolsMaya", "checkedAt": "2026-12-26", "observed": "Pure client-side JS module with zero external dependencies." },
+            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-26", "observed": "Runs 100% locally in browser with no server uploads." },
+            { "kind": "maintenance", "url": "https://github.com/paresh101p-jpg/ToolsMaya", "checkedAt": "2026-12-26", "observed": "Covered by deterministic 6-case Playwright release test suite." }
+          ]
+        },
+        {
+          "slug": "age-calculator",
+          "mode": "upgrade",
+          "problem": "Legacy age calculator lacks browser release tests and current editorial.",
+          "change": "Add validation, tests, and editorial.",
+          "benefit": "Verified date difference edge cases.",
+          "acceptance": "6 test cases pass.",
+          "keyword": "age calculator",
+          "scores": { "demand": 0, "gap": 12, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 10, "maintenance": 0 },
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/?tool=age-calculator", "checkedAt": "2026-12-26", "observed": "Missing browser-test and current-editorial." },
+            { "kind": "feasibility", "url": "https://github.com/paresh101p-jpg/ToolsMaya", "checkedAt": "2026-12-26", "observed": "Pure client-side JS." },
+            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-26", "observed": "Runs locally in browser." }
+          ]
+        },
+        {
+          "slug": "archery-calculator",
+          "mode": "upgrade",
+          "problem": "Legacy archery calculator lacks release tests.",
+          "change": "Add tests and editorial.",
+          "benefit": "Verified scoring.",
+          "acceptance": "6 test cases pass.",
+          "keyword": "archery score calculator",
+          "scores": { "demand": 0, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 10, "maintenance": 0 },
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/?tool=archery-calculator", "checkedAt": "2026-12-26", "observed": "Missing browser-test and verified-story-assets." },
+            { "kind": "feasibility", "url": "https://github.com/paresh101p-jpg/ToolsMaya", "checkedAt": "2026-12-26", "observed": "Pure client-side JS." },
+            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-26", "observed": "Runs locally in browser." }
+          ]
+        },
+        {
+          "slug": "balance-transfer-fee-breakeven",
+          "mode": "new",
+          "problem": "Users want to know when a 3% transfer fee pays off.",
+          "change": "Build new transfer break-even tool.",
+          "benefit": "Compares 0% promo offers.",
+          "acceptance": "6 test cases pass.",
+          "keyword": "balance transfer calculator",
+          "scores": { "demand": 0, "gap": 10, "search": 0, "distinct": 0, "feasibility": 10, "privacy": 10, "maintenance": 0 },
+          "evidence": [
+            { "kind": "gap", "url": "https://www.consumerfinance.gov/ask-cfpb/how-should-i-pay-off-my-credit-card-debt-en-1623/", "checkedAt": "2026-12-26", "observed": "Lower priority than fixing real interest bug in live tool." },
+            { "kind": "feasibility", "url": "https://github.com/paresh101p-jpg/ToolsMaya", "checkedAt": "2026-12-26", "observed": "Pure client-side JS." },
+            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-26", "observed": "Runs locally in browser." }
+          ]
+        },
+        {
+          "slug": "debt-to-income-payoff-planner",
+          "mode": "new",
+          "problem": "Users want DTI ratio alongside payoff schedule.",
+          "change": "Build new DTI planner.",
+          "benefit": "Helps mortgage readiness.",
+          "acceptance": "6 test cases pass.",
+          "keyword": "debt to income ratio calculator",
+          "scores": { "demand": 0, "gap": 9, "search": 0, "distinct": 0, "feasibility": 10, "privacy": 10, "maintenance": 0 },
+          "evidence": [
+            { "kind": "gap", "url": "https://consumer.ftc.gov/articles/how-get-out-debt", "checkedAt": "2026-12-26", "observed": "Secondary priority behind fixing live tool bug." },
+            { "kind": "feasibility", "url": "https://github.com/paresh101p-jpg/ToolsMaya", "checkedAt": "2026-12-26", "observed": "Pure client-side JS." },
+            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-26", "observed": "Runs locally in browser." }
+          ]
+        },
+        {
+          "slug": "minimum-payment-trap-calculator",
+          "mode": "new",
+          "problem": "Users underestimate how long minimum payments take.",
+          "change": "Build minimum payment trap tool.",
+          "benefit": "Shows total interest cost.",
+          "acceptance": "6 test cases pass.",
+          "keyword": "credit card minimum payment calculator",
+          "scores": { "demand": 0, "gap": 8, "search": 0, "distinct": 0, "feasibility": 10, "privacy": 10, "maintenance": 0 },
+          "evidence": [
+            { "kind": "gap", "url": "https://consumer.ftc.gov/articles/how-get-out-debt", "checkedAt": "2026-12-26", "observed": "Overlaps with existing live payoff calculator." },
+            { "kind": "feasibility", "url": "https://github.com/paresh101p-jpg/ToolsMaya", "checkedAt": "2026-12-26", "observed": "Pure client-side JS." },
+            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-26", "observed": "Runs locally in browser." }
+          ]
+        }
+      ]
+    }
+  },
+  "landing": {
+    "title": "Credit Card Payoff Calculator — Free & Private | Tools Maya",
+    "description": "Compare debt avalanche vs snowball payoff timelines with extra monthly payments, lump-sum windfalls, accurate interest math, and full amortization.",
+    "tagline": "Plan multi-card debt payoff with avalanche vs snowball comparison, extra payments, and windfalls.",
+    "intro": [
+      "Enter your credit card balances, APRs, and minimum payments to compare avalanche and snowball payoff schedules side by side.",
+      "Model extra monthly payments and one-time windfalls with accurate monthly interest and a complete month-by-month breakdown."
+    ],
+    "features": [
+      ["Avalanche vs Snowball", "Compare total interest and payoff months side by side for both strategies."],
+      ["Extra pay & windfalls", "Test extra monthly payments and one-time lump-sum windfalls applied in any month."],
+      ["Full amortization table", "Inspect real payment, interest, principal, and ending balance columns for up to 60 months."],
+      ["Strict validation", "Alerts on empty or below-minimum budgets, clears stale outputs, and disables Copy while invalid."],
+      ["Multi-currency & local", "Supports 15 currencies with 100% browser-only calculation and zero uploads."]
+    ],
+    "steps": [
+      ["Enter monthly budget", "Set your total monthly payment plus any optional extra monthly amount or windfall."],
+      ["Add your cards", "Enter balance, APR, and minimum payment for each credit card."],
+      ["Compare strategies", "Review avalanche vs snowball months, total interest, and interest saved."],
+      ["Inspect breakdown", "Switch Table Strategy to view the month-by-month amortization schedule."]
+    ],
+    "limitations": "Runs locally in your browser with no sign-up or uploads. Assumes fixed APRs and no new purchases; issuer daily compounding may differ slightly."
+  },
+  "qualityReview": {
+    "userProblem": "The legacy credit card payoff calculator overstated interest, ignored extra/windfall inputs, and left amortization table columns blank.",
+    "originalValue": "Fixes the interest calculation bug, wires extra monthly payment and lump-sum windfall inputs, populates real amortization columns, and adds strict validation with 6 browser tests.",
+    "limitations": "Assumes fixed APRs, no new purchases, and monthly compounding rather than issuer-specific daily balance compounding.",
+    "intentDifference": "Landing page covers interactive controls and setup; editorial guide explains strategy trade-offs, windfall impact, and common calculation mistakes.",
+    "testEvidence": "CI capture run 51890547441 verified 6 assertions at 1280px and 390px on commit 97215df5b; full 6-case release suite runs in GitHub Actions validation.",
+    "verifiedClaims": [
+      {
+        "claim": "Default three cards at $500/mo take 23 months ($1,992.45 interest) with Avalanche vs 24 months ($2,321.86 interest) with Snowball.",
+        "evidence": "Verified in CI capture run 51890547441 against independent calculation."
+      },
+      {
+        "claim": "Extra payment and windfall inputs directly reduce payoff months and interest.",
+        "evidence": "Covered by release test cases for extra $100/mo and $1,000 month-1 windfall."
+      }
+    ],
+    "readerReview": {
+      "problem": "Readers want accurate avalanche vs snowball comparisons without inflated interest math.",
+      "practicalAction": "Enter card balances, APRs, and minimums, then test extra monthly payments or a windfall to see real savings.",
+      "limitations": "Notes that daily compounding, fees, and new purchases are excluded.",
+      "troubleshooting": "Explains empty/below-minimum budget alerts, stale output clearing, and reset recovery.",
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/how-should-i-pay-off-my-credit-card-debt-en-1623/",
+          "claim": "Avalanche and snowball are two primary structured strategies for paying off credit card debt."
+        },
+        {
+          "url": "https://consumer.ftc.gov/articles/how-get-out-debt",
+          "claim": "Paying more than the minimum reduces total interest and payoff time."
+        }
+      ],
+      "testCases": [
+        "default three cards at 500 monthly compare exact avalanche vs snowball interest",
+        "extra monthly payment of 100 reduces payoff months and interest",
+        "lump sum windfall of 1000 in month 1 cuts total interest accurately",
+        "empty monthly payment shows alert clears stale outputs and disables copy",
+        "budget below minimum payments blocks calculation and recovers when raised",
+        "reset button restores default cards payment and strategy cleanly"
+      ]
+    }
+  },
+  "story": {
+    "title": "Credit Card Payoff: Avalanche vs Snowball Math",
+    "description": "See exact avalanche vs snowball payoff timelines, interest saved, and how extra payments or windfalls speed up debt payoff.",
+    "poster": { "src": "/assets/story/credit-card-payoff-calculator/poster-portrait.png", "alt": "Credit Card Payoff Calculator Web Story poster", "width": 720, "height": 960 },
+    "pages": [
+      { "kind": "hook", "heading": "Which payoff plan saves more?", "body": "Both strategies pay minimums first, then send extra money to one target card every month.", "image": { "src": "/assets/story/credit-card-payoff-calculator/input-1280.png", "alt": "Credit Card Payoff Calculator input panel", "width": 1042, "height": 192 } },
+      { "kind": "step", "heading": "Enter cards and monthly budget", "body": "USD, $500/mo budget: Card 1 $5,000 at 24.99% APR ($125 min), Card 2 $3,000 at 19.99% ($75 min), Card 3 $1,200 at 14.99% ($30 min).", "image": { "src": "/assets/story/credit-card-payoff-calculator/input-390.png", "alt": "Mobile view of credit card payoff inputs", "width": 312, "height": 495 } },
+      { "kind": "result", "heading": "Avalanche saves $329.41", "body": "Avalanche: 23 mo, $1,992.45 interest. Snowball: 24 mo, $2,321.86 interest. Best: Avalanche (saves $329.41).", "image": { "src": "/assets/story/credit-card-payoff-calculator/result-1280.png", "alt": "Credit Card Payoff Calculator strategy comparison cards", "width": 1042, "height": 225 } },
+      { "kind": "tip", "heading": "Add extra cash or a windfall", "body": "An extra $100/mo drops avalanche to 18 mo ($1,589.14). A $1,000 windfall in month 1 drops it to 20 mo ($1,527.70).", "image": { "src": "/assets/story/credit-card-payoff-calculator/result-390.png", "alt": "Mobile result cards showing payoff months and interest saved", "width": 312, "height": 673 } },
+      { "kind": "next", "heading": "Try your own payoff plan", "body": "Open the Credit Card Payoff Calculator on Tools Maya to test your cards privately in your browser.", "image": { "src": "/assets/story/credit-card-payoff-calculator/result-1280.png", "alt": "Credit Card Payoff Calculator summary and actions", "width": 1042, "height": 225 } }
+    ]
+  }
+}
