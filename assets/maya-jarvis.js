@@ -849,6 +849,11 @@
     list.scrollTop = list.scrollHeight;
   }
 
+  var ICON_CHAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+  var ICON_MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>';
+  var ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
+  var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13a1 1 0 0 0 1.52.85l10.2-6.5a1 1 0 0 0 0-1.7L8.52 4.65A1 1 0 0 0 7 5.5z"/></svg>';
+
   function updateUI() {
     var orb = document.getElementById('tm-maya-orb');
     var drawer = document.getElementById('tm-maya-drawer');
@@ -869,8 +874,9 @@
     }
     if (pauseBtn) pauseBtn.textContent = state.paused ? '▶️' : '⏸️';
     if (dockPause) {
-      dockPause.textContent = state.paused ? '▶️' : '⏹️';
-      dockPause.title = state.paused ? 'Resume Maya AI' : 'Stop / Pause Maya AI';
+      dockPause.innerHTML = state.paused ? ICON_PLAY : ICON_PAUSE;
+      dockPause.classList.toggle('is-paused', state.paused);
+      dockPause.title = state.paused ? 'Resume Maya AI' : 'Pause / Stop Maya AI';
       dockPause.setAttribute('aria-label', dockPause.title);
     }
     if (muteBtn) muteBtn.textContent = state.muted ? '🔇' : '🔊';
@@ -904,9 +910,9 @@
         '</button>' +
         '<span class="tm-maya-name">Maya AI</span>' +
         '<div class="tm-maya-mini-ctrls">' +
-          '<button id="tm-dock-chat" type="button" title="Chat with Maya AI" aria-label="Chat with Maya AI">💬</button>' +
-          '<button id="tm-dock-mic" type="button" title="Voice Mic" aria-label="Voice Mic">🎙️</button>' +
-          '<button id="tm-dock-pause" type="button" title="Stop / Pause Maya AI" aria-label="Stop / Pause Maya AI">⏹️</button>' +
+          '<button id="tm-dock-chat" type="button" class="tm-btn-chat" title="Chat with Maya AI" aria-label="Chat with Maya AI">' + ICON_CHAT + '</button>' +
+          '<button id="tm-dock-mic" type="button" class="tm-btn-mic" title="Voice Mic" aria-label="Voice Mic">' + ICON_MIC + '</button>' +
+          '<button id="tm-dock-pause" type="button" class="tm-btn-pause" title="Pause / Stop Maya AI" aria-label="Pause / Stop Maya AI">' + ICON_PAUSE + '</button>' +
         '</div>' +
       '</div>';
 

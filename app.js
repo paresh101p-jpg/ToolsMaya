@@ -221,6 +221,8 @@ function trCat(cat) {
 }
 
 async function init() {
+  const initialTheme = localStorage.getItem(THEME_KEY);
+  applyTheme(initialTheme === null ? 'dark' : (initialTheme || 'light'));
   const pathLangMatch = typeof window !== 'undefined' && window.location && /^\/(es|pt|hi|fr|de|ar|ja|zh|id|ko|ru|tr|vi|it|pl|nl|sv|da|no|fi|he|cs|el|th)(\/|$)/.exec(window.location.pathname);
   const docLang = typeof document !== 'undefined' && document.documentElement && document.documentElement.lang;
   const lang = (pathLangMatch && pathLangMatch[1]) || (docLang && !docLang.toLowerCase().startsWith('en') ? docLang : '');
