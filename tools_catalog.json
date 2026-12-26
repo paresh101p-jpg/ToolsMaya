@@ -522,7 +522,7 @@
       "category": "US Finance & Tax",
       "description": "Multi-card credit card payoff planner with avalanche vs snowball strategy comparison — months to pay off, total interest, payoff date per strategy, enter balances/APRs/min payments. 100% local, no uploads.",
       "status": "live",
-      "updatedAt": "2026-12-06",
+      "updatedAt": "2026-12-26",
       "features": [
         "Avalanche vs snowball strategy comparison with months to pay off per strategy.",
         "Extra monthly payment slider to accelerate debt freedom.",
