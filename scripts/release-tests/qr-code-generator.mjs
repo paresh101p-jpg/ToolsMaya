@@ -30,12 +30,11 @@ export const cases = [
     name: 'empty input keeps status honest without crashing export',
     async run({ page, check }) {
       const urlInput = page.locator('#qr-url, #qr-content, input[type="url"], textarea').first();
-      if (await urlInput.count()) {
-        await urlInput.fill('');
-      }
+      await urlInput.fill('');
+      await page.waitForTimeout(150);
       await page.locator('#qr-svg').click();
       const statusText = (await page.locator('#qr-status').innerText().catch(() => '')).trim();
-      check(typeof statusText, 'string', 'status element remains readable on empty input');
+      check((await page.locator('#qr-meta').innerText()).trim(), '', 'empty input clears QR module metadata');
       check(statusText.includes('Add some content'), true, 'empty input shows clear validation status on export');
     }
   },
@@ -77,11 +76,13 @@ export const cases = [
     async run({ page, check }) {
       const urlInput = page.locator('#qr-url, #qr-content, input[type="url"], textarea').first();
       await urlInput.fill('');
+      await page.waitForTimeout(150);
       await page.locator('#qr-svg').click();
       const errText = (await page.locator('#qr-status').innerText().catch(() => '')).trim();
       check(errText.includes('Add some content'), true, 'empty input shows download validation prompt');
 
       await urlInput.fill('https://toolsmaya.com/?tool=qr-code-generator');
+      await page.waitForTimeout(150);
       const downloadPromise = page.waitForEvent('download');
       await page.locator('#qr-svg').click();
       const dl = await downloadPromise;
