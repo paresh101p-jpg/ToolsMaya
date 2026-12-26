@@ -63,6 +63,9 @@ const today = new Date().toISOString().split('T')[0];
 const slugFlag = process.argv.find((arg) => arg.startsWith('--slug='));
 const targetSlug = slugFlag ? slugFlag.slice('--slug='.length) : null;
 const force = process.argv.includes('--force');
+const humanizeAll = process.argv.includes('--humanize-all');
+const MAX_BULK_HUMANIZE = targetSlug || humanizeAll ? Infinity : 10;
+let aiHumanizeCount = 0;
 const targetTools = targetSlug ? liveTools.filter((t) => t.slug === targetSlug) : liveTools;
 if (targetSlug && targetTools.length === 0) {
   console.error(`No live tool with slug "${targetSlug}" in tools_catalog.json`);
@@ -154,9 +157,10 @@ for (const tool of targetTools) {
 
   const editorialFile = path.resolve('scripts', 'editorial', `${tool.slug}.json`);
   if (fs.existsSync(editorialFile) && fs.existsSync(outPath)) {
-    if (!process.argv.includes('--no-humanize')) {
+    if (!process.argv.includes('--no-humanize') && (targetSlug || tool.updatedAt === today || aiHumanizeCount < MAX_BULK_HUMANIZE)) {
       try {
-        await processEditorialSlug(tool.slug);
+        const edRes = await processEditorialSlug(tool.slug);
+        if (edRes?.changed) aiHumanizeCount++;
       } catch (err) {
         console.warn(`[Editorial] Skipped ${tool.slug}: ${err.message}`);
       }
@@ -492,10 +496,14 @@ for (const tool of targetTools) {
 </html>`;
 
   let finalHtml = html;
-  if ((GEMINI_API_KEY || GROQ_API_KEY) && !process.argv.includes('--no-humanize')) {
-    const { html: hHtml, report: hReport } = await humanizeHtmlFile(html, callBlogHumanizerModel);
+  const shouldHumanize = (GEMINI_API_KEY || GROQ_API_KEY) &&
+    !process.argv.includes('--no-humanize') &&
+    (targetSlug || tool.updatedAt === today || aiHumanizeCount < MAX_BULK_HUMANIZE);
+  if (shouldHumanize) {
+    const { html: hHtml, report: hReport, changed } = await humanizeHtmlFile(html, callBlogHumanizerModel);
     finalHtml = hHtml;
-    console.log(`[Humanizer] blog/${tool.slug}.html score: ${hReport.score}%`);
+    if (changed) aiHumanizeCount++;
+    console.log(`[Humanizer] blog/${tool.slug}.html score: ${hReport.score}% (${aiHumanizeCount}/${MAX_BULK_HUMANIZE})`);
   }
 
   fs.writeFileSync(outPath, finalHtml, 'utf8');
