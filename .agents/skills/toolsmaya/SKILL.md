@@ -12,6 +12,15 @@ Repository: `paresh101p-jpg/ToolsMaya`, branch `master`, site `https://toolsmaya
 - On AntiGem/Antigravity use the native persistent goal: `/goal Run the latest ToolsMaya skill; after one scoped approval, complete tool, article, real media, tests, PR, CI, automatic merge, Firebase deploy and live verification; finish only at verified PASS, genuine BLOCKED or cancellation.` On other hosts use supported persistent tasks. Do not start another goal if already in one. A plain skill invocation cannot revive a terminated session. Native goal docs: https://antigravity.google/docs/commands/goal/ and https://antigem.github.io/docs/tools-and-extensions/slash-commands/.
 - One approval of the named change covers the entire ordinary free release workflow (research, code, dependencies, browser capture, editorial, tests, focused repairs, PR, CI, auto-merge, deploy, live checks). A direct user request for a specific change is its approval. No routine Continue, Ready for review, Merge, run Actions, screenshot, or Check again requests. Only ask again for materially changed scope, paid or destructive work, private data disclosure, or required account/host security authorization. Never bypass a host security prompt.
 - Maintain one checklist: fresh base → approved scope → baseline and tests → code and editorial draft → real media → generated article/story/landing → release gate → non-draft PR → exact CI → automatic merge → Firebase deploy → live verification.
+- **Live Step-by-Step Checklist for Owner (No Coding Jargon):** Show the owner a clean, plain-Hinglish progress checklist (never dump raw code or noisy terminal logs) and tick each step with `✅ PASS`, `⏳ Running`, or `❌ FAIL`:
+  1. `Tool Research & Approval`
+  2. `Tool Code & Browser Tests`
+  3. `Real Screenshots & Web Story`
+  4. `95%+ Humanized Blog Guide`
+  5. `Local Pre-Push Gate (SEO & Quality)`
+  6. `GitHub CI & Auto-Merge`
+  7. `Firebase Live Deploy & Verification`
+  Once all 7 steps are `✅ PASS`, end with **`COMPLETE — PASS`** and give the clickable live **Tool URL**, **Blog URL**, and **Web Story URL**.
 - If interrupted without cancellation, resume the same branch and approval after verifying remote SHA, pending files, run ID and next action. Do not restart discovery. Explicit STOP is final; preserve the candidate and do not restart/publish. On a genuine failure make up to three focused repairs within scope, then report BLOCKED with exact logs. No gate bypass or fake success.
 
 ## 2. Sync and isolate
