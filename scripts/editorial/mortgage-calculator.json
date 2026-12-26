@@ -464,6 +464,10 @@
       {
         "claim": "20% down on a $400,000 home ($320,000 loan) at 6.5% for 30 years yields $2,023 P&I and $2,698 total with $675 escrow.",
         "evidence": "Standard amortization formula verified independently and tested in scripts/release-tests/mortgage-calculator.mjs."
+      },
+      {
+        "claim": "Entering a 0% interest rate on a $240,000 loan over 20 years yields $1,000/month principal-only payment with zero interest.",
+        "evidence": "Verified in boundary test case in scripts/release-tests/mortgage-calculator.mjs."
       }
     ],
     "readerReview": {
