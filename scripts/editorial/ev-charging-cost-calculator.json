@@ -35,8 +35,8 @@
     }
   ],
   "example": {
-    "input": "Metric (USD): 1,500 km/mo, 65 kWh battery, 16 kWh/100 km, 10% charging loss, bash.15/kWh electricity, .05/L gas, 8.0 L/100 km.",
-    "expected": "Full charge: 0.83 (72.2 kWh from wall). Monthly EV: 0.00 vs gas 26.00. Savings: 6.00/mo, ,032/yr, ,160 over 5 years."
+    "input": "Metric (USD): 1,500 km/mo, 65 kWh battery, 16 kWh/100 km, 10% charging loss, $0.15/kWh electricity, $1.05/L gas, 8.0 L/100 km.",
+    "expected": "Full charge: $10.83 (72.2 kWh from wall). Monthly EV: $40.00 vs gas $126.00. Savings: $86.00/mo, $1,032/yr, $5,160 over 5 years."
   },
   "faqs": [
     [
@@ -449,7 +449,7 @@
       {
         "kind": "step",
         "heading": "Set units and charging loss",
-        "body": "Metric (USD): 1,500 km/mo, 65 kWh battery, 16 kWh/100 km, 10% charging loss, bash.15/kWh electricity, .05/L gas, 8.0 L/100 km.",
+        "body": "Metric (USD): 1,500 km/mo, 65 kWh battery, 16 kWh/100 km, 10% charging loss, $0.15/kWh electricity, $1.05/L gas, 8.0 L/100 km.",
         "image": {
           "src": "/assets/story/ev-charging-cost-calculator/input-390.png",
           "alt": "Mobile view of EV Charging Cost Calculator inputs",
@@ -460,7 +460,7 @@
       {
         "kind": "result",
         "heading": "Tested result: 1,500 km/mo",
-        "body": "Full charge: 0.83 (72.2 kWh from wall). Monthly EV: 0.00 vs gas 26.00. Savings: 6.00/mo, ,032/yr, ,160 over 5 years.",
+        "body": "Full charge: $10.83 (72.2 kWh from wall). Monthly EV: $40.00 vs gas $126.00. Savings: $86.00/mo, $1,032/yr, $5,160 over 5 years.",
         "image": {
           "src": "/assets/story/ev-charging-cost-calculator/result-1280.png",
           "alt": "EV Charging Cost Calculator result cards showing 0.83 full charge",
