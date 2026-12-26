@@ -4,14 +4,18 @@ const neonLayers=new WeakMap();
 const actionTimers=new WeakMap();
 // A real perimeter runner: two subtle strokes plus a bright leading edge.
 // Temporary, non-interactive, and isolated from tool content and card rendering.
-export function pulseNeon(target){
+export function pulseNeon(target,opts={}){
   if(!target?.isConnected||!target.clientWidth||!target.clientHeight)return;
+  const isCard=Boolean(opts.card);
+  const dur=Number(opts.duration)||(isCard?1000:1950);
   if(getComputedStyle(target).position==='static')target.classList.add('hs-neon-host');
   const previousLayer=neonLayers.get(target);
   if(previousLayer){clearTimeout(previousLayer.timer);previousLayer.node.remove()}
   const svgNS='http://www.w3.org/2000/svg';
   const node=document.createElementNS(svgNS,'svg');
   node.classList.add('hs-neon-effect');
+  if(isCard)node.classList.add('hs-neon-card');
+  if(dur!==1950)node.style.setProperty('--hs-neon-dur',dur+'ms');
   node.setAttribute('aria-hidden','true');node.setAttribute('focusable','false');
   const w=target.clientWidth,h=target.clientHeight;
   const inset=2;
@@ -27,7 +31,7 @@ export function pulseNeon(target){
   }
   target.append(node);
   const cleanup=()=>{node.remove();if(neonLayers.get(target)?.node===node){neonLayers.delete(target);target.classList.remove('hs-neon-host')}};
-  const timer=setTimeout(cleanup,reduce.matches?950:2100);
+  const timer=setTimeout(cleanup,reduce.matches?950:dur+150);
   neonLayers.set(target,{node,timer});
 }
 export function pulseAction(target){
@@ -206,6 +210,7 @@ if('IntersectionObserver' in window){
       frames[2].textShadow=base+'0 0 8px rgba('+rgb+',0)';
     }
     mark(el,'played');
+    if(card(el))pulseNeon(el,{duration:1000,card:true});
     try{
       const animation=el.animate(frames,{duration:big?560:440,easing:'cubic-bezier(.22,.75,.25,1)',fill:'none'});
       running.set(el,animation);

@@ -2049,4 +2049,33 @@ html,body,* {scrollbar-width:none}
 :where(button,.btn):hover {filter:drop-shadow(0 0 6px rgba(95,185,255,.2))}
 @keyframes tm-neon-arrive {from{opacity:.55;transform:translate3d(0,16px,0) rotateX(2deg);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 .tm-neon-arrived {animation:tm-neon-arrive .7s cubic-bezier(.2,.7,.2,1) both}
-@media(prefers-reduced-motion:reduce){.tm-neon-arrived{animation:none!important}}
+@keyframes tm-card-border-sweep {
+ 0% {box-shadow:0 0 0 1px color-mix(in srgb,var(--cat-color,#38bdf8) 0%,transparent),inset 0 0 0 1px transparent}
+ 35% {box-shadow:0 0 0 1.5px var(--cat-color,#38bdf8),0 0 22px color-mix(in srgb,var(--cat-color,#38bdf8) 42%,transparent),inset 0 1px 0 color-mix(in srgb,var(--cat-color-2,#818cf8) 55%,transparent)}
+ 100% {box-shadow:0 0 0 1px rgba(100,190,255,.16),0 10px 24px rgba(15,23,42,.12)}
+}
+:where(.tool-card,.category-card,.blog-card,.article-card,.related-tool-card):hover {
+ animation:tm-card-border-sweep 1s cubic-bezier(.22,.75,.25,1) forwards;
+ border-color:var(--cat-color,#38bdf8)!important;
+}
+.tm-cross-dock{
+ position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ z-index:800;max-width:calc(100vw - 22px);width:max-content;display:flex;align-items:center;gap:6px;
+ overflow-x:auto;padding:8px;border:1px solid var(--border-outer,rgba(148,163,184,.35));
+ background:var(--surface,rgba(15,23,42,.92));border-radius:16px;
+ box-shadow:0 12px 30px rgba(0,0,0,.32);backdrop-filter:blur(12px);scrollbar-width:none;
+}
+.tm-cross-dock::-webkit-scrollbar{display:none}
+.tm-cross-dock[hidden]{display:none!important}
+.tm-cross-dock a.hs-tool-tab{
+ display:inline-flex;align-items:center;gap:7px;white-space:nowrap;max-width:190px;
+ overflow:hidden;text-overflow:ellipsis;padding:9px 13px;font-size:.8rem;font-weight:600;
+ color:var(--text,#f8fafc);text-decoration:none;border:1px solid var(--border-outer,rgba(148,163,184,.32));
+ background:var(--surface-variant,rgba(30,41,59,.9));border-radius:10px;
+}
+.tm-cross-dock a.hs-tool-tab::before{
+ content:"";flex-shrink:0;width:7px;height:7px;border-radius:50%;
+ background:#6de8cc;box-shadow:0 0 8px #6de8cc;
+}
+.tm-cross-dock a.hs-tool-tab:hover{border-color:var(--accent,#38bdf8)}
+@media(prefers-reduced-motion:reduce){.tm-neon-arrived,:where(.tool-card,.category-card,.blog-card,.article-card,.related-tool-card):hover{animation:none!important}}

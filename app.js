@@ -275,6 +275,7 @@ async function init() {
   const params = new URLSearchParams(window.location.search);
   const targetSlug = params.get('tool');
   const targetCat = params.get('cat');
+  hs.restore(catalog.tools.filter((t) => isToolVisible(t)));
   if (targetSlug) {
     const match = catalog.tools.find((t) => t.slug === targetSlug && isToolVisible(t));
     if (match) {

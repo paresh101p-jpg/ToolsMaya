@@ -52,6 +52,20 @@ export function createHyperspace({open,home}) {
   }
   let active=null, previous=null, serial=0, timer=0, oldScroll=0,lastMinimized=null,openOverflow=null;
   const cache=new Map();
+  const DOCK_KEY='toolsmaya_minimized_dock';
+  function readDock(){
+    try{
+      const raw=JSON.parse(localStorage.getItem(DOCK_KEY)||'[]');
+      return Array.isArray(raw)?raw.filter(x=>x&&typeof x.slug==='string'&&typeof x.name==='string'):[];
+    }catch{return []}
+  }
+  function saveDock(){
+    try{
+      const list=[...cache.values()].map(x=>({slug:x.tool.slug,name:x.tool.name}));
+      if(list.length)localStorage.setItem(DOCK_KEY,JSON.stringify(list));
+      else localStorage.removeItem(DOCK_KEY);
+    }catch{}
+  }
   const compactNames=/^(percentage-calculator|fraction-to-decimal|tip-calculator|age-calculator|word-counter|unit-converter|strong-password-generator|qr-code-generator)$/;
   function closeOverflow(refocus=false){
     if(!openOverflow)return;
@@ -133,6 +147,7 @@ export function createHyperspace({open,home}) {
       const node=make('div','tool-workspace');node.id='tool-workspace';
       item={tool,node,loaded:false,scroll:0};cache.set(slug,item);
     }
+    saveDock();
     if(current!==item.node){if(active&&cache.has(active))cache.get(active).scroll=view.scrollTop;current.replaceWith(item.node)}
     const wasVisible=!stage.hidden;
     if(!wasVisible){previous=document.activeElement;oldScroll=window.scrollY}
@@ -157,6 +172,7 @@ export function createHyperspace({open,home}) {
     document.dispatchEvent(new Event('hs:closing'));
     const retained=cache.get(closingSlug);
     if(retained){retained.scroll=view.scrollTop;lastMinimized=closingSlug}else if(lastMinimized===closingSlug)lastMinimized=null;
+    saveDock();
     const computed=getComputedStyle(win);
     const startTransform=computed.transform,startOpacity=Number(computed.opacity);
     active=null;serial++;clearTimeout(timer);closeOverflow();
@@ -191,8 +207,29 @@ export function createHyperspace({open,home}) {
     if(!active){hide();return}
     const slug=active,item=cache.get(slug);
     if(item){item.node.replaceChildren();cache.delete(slug)}
+    saveDock();
     home(true);
   }
+  function restore(tools){
+    if(!Array.isArray(tools))return;
+    const bySlug=new Map(tools.map(t=>[t.slug,t]));
+    for(const entry of readDock()){
+      const tool=bySlug.get(entry.slug);
+      if(!tool||cache.has(tool.slug))continue;
+      const node=make('div','tool-workspace');node.id='tool-workspace';
+      cache.set(tool.slug,{tool,node,loaded:false,scroll:0});
+      if(!lastMinimized)lastMinimized=tool.slug;
+    }
+    draw();
+  }
+  window.addEventListener('storage',e=>{
+    if(e.key!==DOCK_KEY)return;
+    const allowed=new Set(readDock().map(x=>x.slug));
+    for(const slug of [...cache.keys()]){
+      if(slug!==active&&!allowed.has(slug))cache.delete(slug);
+    }
+    draw();
+  });
   backdrop.addEventListener('click',()=>home(true));
   window.addEventListener('keydown',e=>{
     if(openOverflow){
@@ -248,6 +285,17 @@ export function createHyperspace({open,home}) {
     tilted=card;if(!card)return;point={x:e.clientX,y:e.clientY};if(frame)return;
     frame=requestAnimationFrame(()=>{frame=0;if(!tilted||!stage.hidden)return;const b=tilted.getBoundingClientRect();const x=Math.max(-7,Math.min(7,(point.x-b.left-b.width/2)/b.width*12));const y=Math.max(-7,Math.min(7,-(point.y-b.top-b.height/2)/b.height*12));tilted.style.transform='translateY(-4px) rotateX('+y+'deg) rotateY('+x+'deg)'});
   },{passive:true});
+  // 1-second colored laser border trace when hovering/focusing directory cards.
+  document.addEventListener('pointerover',e=>{
+    if(e.pointerType!=='mouse'||reduce.matches||!stage.hidden||!(e.target instanceof Element))return;
+    const card=e.target.closest('#tools-grid .tool-card, #home-latest-blogs .tool-card, #category-cards .category-card');
+    if(card&&!card.contains(e.relatedTarget))pulseNeon(card,{duration:1000,card:true});
+  },{passive:true});
+  document.addEventListener('focusin',e=>{
+    if(reduce.matches||!stage.hidden||!(e.target instanceof Element))return;
+    const card=e.target.closest('#tools-grid .tool-card, #home-latest-blogs .tool-card, #category-cards .category-card');
+    if(card)pulseNeon(card,{duration:1000,card:true});
+  },{passive:true});
   document.addEventListener('pointerout',e=>{if(tilted&&!tilted.contains(e.relatedTarget))clearTilt()});
-  return {select,hide,isCurrent,loaded};
+  return {select,hide,isCurrent,loaded,restore};
 }

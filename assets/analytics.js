@@ -110,10 +110,46 @@
     document.head.appendChild(s);
   }
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { mountFloatingShare(); loadMayaJarvis(); });
+    document.addEventListener('DOMContentLoaded', function () { mountFloatingShare(); loadMayaJarvis(); mountPersistentDock(); });
   } else {
     mountFloatingShare();
     loadMayaJarvis();
+    mountPersistentDock();
+  }
+  function mountPersistentDock() {
+    if (!document.body || document.getElementById('tool-view')) return;
+    var DOCK_KEY = 'toolsmaya_minimized_dock';
+    function renderDock() {
+      var list = [];
+      try {
+        var raw = JSON.parse(localStorage.getItem(DOCK_KEY) || '[]');
+        if (Array.isArray(raw)) list = raw.filter(function (x) { return x && typeof x.slug === 'string' && typeof x.name === 'string'; });
+      } catch (_) {}
+      var dock = document.getElementById('tm-persistent-dock');
+      if (!list.length) {
+        if (dock) dock.remove();
+        return;
+      }
+      if (!dock) {
+        dock = document.createElement('nav');
+        dock.id = 'tm-persistent-dock';
+        dock.className = 'hs-dock tm-cross-dock';
+        dock.setAttribute('aria-label', 'Minimized tools');
+        document.body.appendChild(dock);
+      }
+      dock.textContent = '';
+      list.slice(0, 6).forEach(function (item) {
+        var a = document.createElement('a');
+        a.className = 'hs-tool-tab';
+        a.href = '/?tool=' + encodeURIComponent(item.slug);
+        a.textContent = item.name;
+        a.title = 'Open ' + item.name;
+        dock.appendChild(a);
+      });
+    }
+    renderDock();
+    window.addEventListener('storage', function (e) { if (e.key === DOCK_KEY) renderDock(); });
+    window.addEventListener('pageshow', renderDock);
   }
 })();
 

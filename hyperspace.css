@@ -229,13 +229,18 @@ html[data-theme="dark"] body[data-hyper],body[data-hyper-static] {
   z-index:20!important;
   border-radius:inherit;
   opacity:0;
-  animation:hs-neon-envelope 1.95s ease both;
+  animation:hs-neon-envelope var(--hs-neon-dur,1.95s) ease both;
 }
 .hs-neon-effect rect{
   fill:none;stroke-linecap:round;stroke-linejoin:round;
   vector-effect:non-scaling-stroke;
-  animation:hs-neon-travel 1.95s linear both;
+  animation:hs-neon-travel var(--hs-neon-dur,1.95s) linear both;
 }
+.hs-neon-effect.hs-neon-card{--hs-neon-dur:1s}
+.hs-neon-effect.hs-neon-card .hs-neon-base{stroke:var(--cat-color,var(--hs-neon-glow));stroke-width:1;opacity:.28}
+.hs-neon-effect.hs-neon-card .hs-neon-tail{stroke:var(--cat-color-2,var(--hs-neon-tail));stroke-width:2.1;stroke-dasharray:32 68;opacity:.98}
+.hs-neon-effect.hs-neon-card .hs-neon-aura{stroke:var(--cat-color,var(--hs-neon-glow));stroke-width:4.8;stroke-dasharray:20 80;opacity:.45}
+.hs-neon-effect.hs-neon-card .hs-neon-head{stroke:var(--hs-neon-head);stroke-width:2;stroke-dasharray:14 86;opacity:1}
 .hs-neon-base{stroke:var(--hs-neon-glow);stroke-width:.8;opacity:.21;animation:none!important}
 .hs-neon-tail{stroke:var(--hs-neon-tail);stroke-width:1.55;stroke-dasharray:24 76;opacity:.96}
 .hs-neon-aura{stroke:var(--hs-neon-glow);stroke-width:4.2;stroke-dasharray:15 85;opacity:.38}
