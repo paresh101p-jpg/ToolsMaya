@@ -2032,3 +2032,21 @@ body {
     height: min(460px, calc(100vh - 110px));
   }
 }
+
+
+/* ToolsMaya Neon V7.2: visual-only shared enhancement; preserves layout and URLs. */
+html,body,* {scrollbar-width:none}
+*::-webkit-scrollbar {width:0!important;height:0!important;display:none!important}
+:where(.tool-card,.tool-tile,.category-card,.blog-card,.article-card,.feature-card,.related-tool-card,.faq-item,.section-card,.tool-section,.blog-section) {
+ transition: box-shadow .35s ease,border-color .35s ease,filter .35s ease;
+}
+:where(.tool-card,.tool-tile,.category-card,.blog-card,.article-card,.feature-card,.related-tool-card,.faq-item,.section-card,.tool-section,.blog-section):hover {
+ box-shadow:0 0 0 1px rgba(100,190,255,.3),0 0 22px rgba(75,155,255,.13);
+}
+:where(button,.btn,.tool-card a,.category-card a,.blog-card a):focus-visible {
+ outline:2px solid rgba(112,198,255,.85);outline-offset:2px;
+}
+:where(button,.btn):hover {filter:drop-shadow(0 0 6px rgba(95,185,255,.2))}
+@keyframes tm-neon-arrive {from{opacity:.55;transform:translate3d(0,16px,0) rotateX(2deg);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.tm-neon-arrived {animation:tm-neon-arrive .7s cubic-bezier(.2,.7,.2,1) both}
+@media(prefers-reduced-motion:reduce){.tm-neon-arrived{animation:none!important}}
