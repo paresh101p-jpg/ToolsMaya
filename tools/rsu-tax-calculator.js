@@ -113,7 +113,7 @@ export function computeRsuTaxes(input) {
   };
 }
 
-export function mountRsuTaxCalculator(container) {
+export function mount(container) {
   container.textContent = '';
 
   const style = el('style', {
@@ -416,4 +416,4 @@ export function mountRsuTaxCalculator(container) {
   update();
 }
 
-export default mountRsuTaxCalculator;
+export default mount;
