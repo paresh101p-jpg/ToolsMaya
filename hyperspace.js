@@ -1,0 +1,253 @@
+import {pulseNeon,pulseAction} from './preview-effects.js?v=neon-v7';
+// Shared adaptive window manager — original tool modules mount unmodified.
+export function createHyperspace({open,home}) {
+  const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
+  const view=document.getElementById('tool-view');
+  const stage=make('div','hs-stage');stage.hidden=true;
+  const backdrop=make('div','hs-backdrop');
+  const win=make('section','hs-window');win.setAttribute('role','dialog');win.setAttribute('aria-modal','true');win.setAttribute('aria-labelledby','active-tool-title');
+  const bar=make('div','hs-windowbar'), label=make('span','hs-window-label','ToolsMaya');
+  const controls=make('div','hs-window-controls');
+  const btn=(name,txt,cls,handler)=>{const b=make('button',cls,txt);b.type='button';b.title=name;b.setAttribute('aria-label',name);b.addEventListener('click',handler);return b};
+  const minimize=btn('Minimize tool','−','hs-minimize',()=>home(true));
+  const maximize=btn('Maximize tool','□','hs-maximize',()=>{win.classList.toggle('hs-max');const full=win.classList.contains('hs-max');maximize.textContent=full?'▣':'□';maximize.title=full?'Restore window':'Maximize tool';maximize.setAttribute('aria-label',maximize.title);draw();pulseNeon(win);pulseNeon(tabs);pulseNeon(findTab(tabs,active));});
+  const close=btn('Close tool','×','hs-close',()=>closeActive());
+  controls.append(minimize,maximize,close);bar.append(label,controls);
+  const tabs=make('div','hs-tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Open tools');
+  win.append(bar,tabs,view);stage.append(backdrop,win);document.body.append(stage);
+  const dock=make('nav','hs-dock');dock.hidden=true;dock.setAttribute('aria-label','Minimized tools');document.body.append(dock);
+  const rootNodes=[...document.body.children].filter(n=>!['SCRIPT','STYLE','LINK'].includes(n.tagName)&&n!==stage&&n!==dock&&n.id!=='tm-maya-drawer');
+  rootNodes.forEach(n=>n.classList.add('hs-root-content'));
+  const topbar=document.querySelector('.topbar');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let minimizeAnimation=null,pendingHide=null;
+  function cancelMinimize(){
+    const running=minimizeAnimation;minimizeAnimation=null;
+    if(running){running.onfinish=null;running.cancel()}
+    pendingHide=null;
+    stage.classList.remove('is-minimizing');
+    document.body.classList.remove('hs-minimizing');
+    win.inert=false;
+  }
+  function findTab(container,slug){return [...container.querySelectorAll(':scope > button[data-tool-slug]')].find(b=>b.dataset.toolSlug===slug)}
+  // Transform the actual popup, not a detached label. Center-to-center travel
+  // and independent final scales make its final rectangle equal the real tab.
+  function minimizeInto(target,startTransform,startOpacity,finish){
+    const from=win.getBoundingClientRect(),to=target.getBoundingClientRect();
+    if(!from.width||!from.height||!to.width||!to.height)return false;
+    const dx=to.left+to.width/2-(from.left+from.width/2);
+    const dy=to.top+to.height/2-(from.top+from.height/2);
+    const sx=to.width/from.width,sy=to.height/from.height;
+    const middle=Math.min(.48,Math.max(.29,Math.max(sx,sy)*1.3));
+    const move=(x,y,xScale,yScale)=>`translate3d(${x}px,${y}px,0) scale(${xScale},${yScale})`;
+    const end=move(dx,dy,sx,sy);
+    minimizeAnimation=win.animate([
+      {transform:startTransform==='none'?move(0,0,1,1):startTransform,opacity:startOpacity,easing:'cubic-bezier(.34,.04,.52,.94)'},
+      {transform:move(dx*.67,dy*.67,middle,middle),opacity:1,offset:.64,easing:'cubic-bezier(.2,.7,.3,1)'},
+      {transform:end,opacity:.92,offset:.9},
+      {transform:end,opacity:0}
+    ],{duration:620,easing:'linear',fill:'forwards'});
+    minimizeAnimation.onfinish=finish;
+    return true;
+  }
+  let active=null, previous=null, serial=0, timer=0, oldScroll=0,lastMinimized=null,openOverflow=null;
+  const cache=new Map();
+  const compactNames=/^(percentage-calculator|fraction-to-decimal|tip-calculator|age-calculator|word-counter|unit-converter|strong-password-generator|qr-code-generator)$/;
+  function closeOverflow(refocus=false){
+    if(!openOverflow)return;
+    const {menu,toggle}=openOverflow;openOverflow=null;
+    menu.hidden=true;toggle.setAttribute('aria-expanded','false');
+    if(refocus&&toggle.isConnected)toggle.focus({preventScroll:true});
+  }
+  // Keep active/just-minimized tools in sight; extra tools live in a compact
+  // disclosure list instead of pushing the bar into horizontal overflow.
+  function drawStrip(container,preferred,width,isDock){
+    const entries=[...cache.entries()];
+    const available=Math.max(160,width-24);
+    const minChip=innerWidth<661?117:143;
+    let slots=Math.max(1,Math.floor(available/minChip));
+    if(entries.length>slots)slots=Math.max(1,Math.floor((available-78)/minChip));
+    const visible=entries.slice(0,slots);
+    const priority=entries.find(([slug])=>slug===preferred);
+    if(priority&&!visible.some(([slug])=>slug===preferred))visible[visible.length-1]=priority;
+    const visibleIds=new Set(visible.map(([slug])=>slug));
+    const hidden=entries.filter(([slug])=>!visibleIds.has(slug));
+    const makeToolButton=([slug,item],inMenu=false)=>{
+      const button=btn((isDock?'Restore ':'Open ')+item.tool.name,item.tool.name,inMenu?'hs-overflow-item':'hs-tool-tab',()=>{
+        closeOverflow();open(item.tool);
+      });
+      button.dataset.toolSlug=slug;
+      if(!inMenu&&!isDock){button.setAttribute('role','tab');button.setAttribute('aria-selected',String(active===slug))}
+      if(!inMenu&&isDock&&slug===preferred)button.classList.add('hs-dock-recent');
+      return button;
+    };
+    container.replaceChildren(...visible.map(entry=>makeToolButton(entry)));
+    if(hidden.length){
+      const menu=make('div','hs-overflow-menu');menu.hidden=true;
+      menu.id=isDock?'hs-dock-overflow':'hs-tabs-overflow';
+      menu.setAttribute('role','group');menu.setAttribute('aria-label','More open tools');
+      const toggle=btn('Show '+hidden.length+' more tools','+'+hidden.length+' More','hs-overflow-toggle',()=>{
+        const wasOpen=openOverflow?.menu===menu;
+        closeOverflow();
+        if(wasOpen)return;
+        menu.hidden=false;toggle.setAttribute('aria-expanded','true');openOverflow={toggle,menu};
+        menu.querySelector('button')?.focus({preventScroll:true});
+      });
+      toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',menu.id);
+      hidden.forEach(entry=>menu.append(makeToolButton(entry,true)));
+      container.append(toggle,menu);
+    }
+  }
+  function drawDock(){
+    const viewport=Math.max(160,innerWidth-22);
+    const dockWidth=Math.min(viewport,Math.min(1400,Math.max(168,cache.size*176+16)));
+    dock.style.setProperty('--hs-dock-width',dockWidth+'px');
+    drawStrip(dock,lastMinimized,dockWidth,true);
+    dock.hidden=cache.size===0;
+  }
+  function draw(){
+    closeOverflow();
+    const viewport=Math.max(160,innerWidth-22);
+    drawStrip(tabs,active,win.clientWidth||viewport,false);
+    drawDock();
+  }
+  let lastViewport=innerWidth,resizeFrame=0;
+  window.addEventListener('resize',()=>{
+    if(lastViewport===innerWidth)return;
+    lastViewport=innerWidth;
+    if(resizeFrame)cancelAnimationFrame(resizeFrame);
+    resizeFrame=requestAnimationFrame(()=>{
+      resizeFrame=0;if(pendingHide)pendingHide();draw();
+      if(stage.hidden)pulseNeon(findTab(dock,lastMinimized));
+    });
+  },{passive:true});
+  document.addEventListener('pointerdown',e=>{
+    if(openOverflow&&!openOverflow.menu.contains(e.target)&&!openOverflow.toggle.contains(e.target))closeOverflow();
+  },{passive:true,capture:true});
+  // Only one connected tool subtree. Detached subtrees retain entered data and listeners.
+  function select(tool){
+    const slug=tool.slug;
+    let item=cache.get(slug);
+    const current=document.getElementById('tool-workspace');
+    if(!item){
+      const node=make('div','tool-workspace');node.id='tool-workspace';
+      item={tool,node,loaded:false,scroll:0};cache.set(slug,item);
+    }
+    if(current!==item.node){if(active&&cache.has(active))cache.get(active).scroll=view.scrollTop;current.replaceWith(item.node)}
+    const wasVisible=!stage.hidden;
+    if(!wasVisible){previous=document.activeElement;oldScroll=window.scrollY}
+    clearTimeout(timer);cancelMinimize();clearTilt();active=slug;serial++;
+    label.textContent=tool.name;
+    win.classList.toggle('hs-compact',compactNames.test(slug));win.classList.remove('hs-max');
+    if(!compactNames.test(slug)&&/designer|redactor|editor|builder|studio|floor-plan|spreadsheet|pdf|image-resiz/i.test(slug))win.classList.add('hs-max');
+    maximize.textContent=win.classList.contains('hs-max')?'▣':'□';maximize.title=win.classList.contains('hs-max')?'Restore window':'Maximize tool';maximize.setAttribute('aria-label',maximize.title);
+    stage.hidden=false;view.classList.remove('hidden');document.body.classList.add('hs-open');document.dispatchEvent(new Event('hs:opening'));
+    rootNodes.forEach(n=>{n.inert=true});stage.classList.toggle('is-embedded',new URLSearchParams(location.search).get('embed')==='1');
+    if(!wasVisible){requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!stage.hidden&&active)stage.classList.add('is-visible')}))}else stage.classList.add('is-visible');
+    draw();view.scrollTop=item.scroll||0;win.scrollTop=0;close.focus({preventScroll:true});
+    const selectedTab=findTab(tabs,slug);
+    pulseNeon(win);pulseNeon(tabs);pulseNeon(selectedTab);pulseNeon(topbar);
+    return {workspace:item.node,loaded:item.loaded,token:serial};
+  }
+  function isCurrent(token){return token===serial&&active!==null}
+  function loaded(token){if(isCurrent(token)){cache.get(active).loaded=true;}}
+  function hide(){
+    if(stage.hidden||active===null)return;
+    const closingSlug=active;
+    document.dispatchEvent(new Event('hs:closing'));
+    const retained=cache.get(closingSlug);
+    if(retained){retained.scroll=view.scrollTop;lastMinimized=closingSlug}else if(lastMinimized===closingSlug)lastMinimized=null;
+    const computed=getComputedStyle(win);
+    const startTransform=computed.transform,startOpacity=Number(computed.opacity);
+    active=null;serial++;clearTimeout(timer);closeOverflow();
+    // Keep the popup content and its tab strip intact while it travels.
+    drawDock();
+    const target=findTab(dock,closingSlug);
+    const finish=()=>{
+      if(pendingHide!==finish||active!==null)return;
+      clearTimeout(timer);
+      stage.hidden=true;view.classList.add('hidden');
+      cancelMinimize();
+      document.body.classList.remove('hs-open');rootNodes.forEach(n=>{n.inert=false});
+      document.dispatchEvent(new Event('hs:closed'));
+      if(previous?.isConnected)previous.focus({preventScroll:true});window.scrollTo(0,oldScroll);
+      pulseNeon(topbar);
+      const arrived=findTab(dock,closingSlug);
+      if(arrived){pulseNeon(dock);pulseNeon(arrived)}
+    };
+    pendingHide=finish;
+    let traveling=false;
+    if(retained&&target&&!reduce.matches){
+      stage.classList.add('is-minimizing');
+      document.body.classList.add('hs-minimizing');
+      win.inert=true;
+      stage.classList.remove('is-visible');
+      traveling=minimizeInto(target,startTransform,startOpacity,finish);
+    }else stage.classList.remove('is-visible');
+    // Fallback covers background tabs and browsers that throttle animation callbacks.
+    timer=setTimeout(finish,reduce.matches?0:traveling?700:380);
+  }
+  function closeActive(){
+    if(!active){hide();return}
+    const slug=active,item=cache.get(slug);
+    if(item){item.node.replaceChildren();cache.delete(slug)}
+    home(true);
+  }
+  backdrop.addEventListener('click',()=>home(true));
+  window.addEventListener('keydown',e=>{
+    if(openOverflow){
+      if(e.key==='Escape'){e.preventDefault();closeOverflow(true);return}
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+        const items=[...openOverflow.menu.querySelectorAll('button')];
+        const current=items.indexOf(document.activeElement);
+        const next=(current+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;
+        e.preventDefault();items[next]?.focus();return;
+      }
+    }
+    if(stage.hidden||!active)return;
+    if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();home(true);return}
+    if(e.key!=='Tab')return;
+    const f=[...win.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex="0"]')].filter(n=>n.getClientRects().length>0);
+    if(f.length){if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus()}}
+  });
+  // Compact navigation retains secondary links in a disclosure menu.
+  const nav=document.querySelector('.topbar-actions');
+  if(nav){
+    const more=make('details','hs-nav-more'),summary=make('summary',null,'More ▾'),menu=make('div','hs-menu');
+    const keep=new Set(['theme-toggle','free-ai-tools-btn']);
+    [...nav.children].forEach(n=>{const href=n.getAttribute('href');if(!keep.has(n.id)&&href!=='/blog/'&&href!=='/tools/')menu.append(n)});
+    const maya=btn('Open Maya assistant','Maya assistant','btn-ghost',()=>{more.open=false;const opener=document.getElementById('tm-dock-chat');if(opener){opener.click();}else{window.dispatchEvent(new Event('mousemove'));setTimeout(()=>document.getElementById('tm-dock-chat')?.click(),450);}});
+    const share=btn('Share this page','Share page','btn-ghost',()=>{more.open=false;document.getElementById('tm-float-share')?.click()});
+    menu.append(maya,share);more.append(summary,menu);nav.append(more);
+  }
+  // One-shot feedback only for intentional actions, not typing/dragging or runtime errors.
+  document.addEventListener('click',e=>{
+    const target=e.target;
+    if(!(target instanceof Element))return;
+    if(stage.hidden&&target.closest('.topbar button,.topbar a,.topbar summary,#view-controls button,#category-tabs button,#pagination button,[data-hs-slug]')){
+      pulseNeon(topbar);
+    }else if(!stage.hidden&&active&&target.closest('#tool-workspace button,#tool-workspace input[type="button"],#tool-workspace input[type="submit"],#tool-workspace a[download],.tool-footer button,.tool-footer a')){
+      pulseNeon(win);
+      const action=target.closest('button,input[type="button"],input[type="submit"],a');
+      pulseAction(action);
+    }
+  },{capture:true});
+  // Real pointer perspective, no animation loop, touch and reduced-motion friendly.
+  const fine=matchMedia('(hover:hover) and (pointer:fine)');
+  let tilted=null,frame=0,point=null;
+  function clearTilt(){
+    if(frame)cancelAnimationFrame(frame);
+    frame=0;point=null;
+    if(tilted)tilted.style.transform='';
+    tilted=null;
+  }
+  document.addEventListener('pointermove',e=>{
+    if(!fine.matches||reduce.matches||!stage.hidden)return;
+    const card=e.target.closest('#tools-grid .tool-card');
+    if(tilted&&tilted!==card)tilted.style.transform='';
+    tilted=card;if(!card)return;point={x:e.clientX,y:e.clientY};if(frame)return;
+    frame=requestAnimationFrame(()=>{frame=0;if(!tilted||!stage.hidden)return;const b=tilted.getBoundingClientRect();const x=Math.max(-7,Math.min(7,(point.x-b.left-b.width/2)/b.width*12));const y=Math.max(-7,Math.min(7,-(point.y-b.top-b.height/2)/b.height*12));tilted.style.transform='translateY(-4px) rotateX('+y+'deg) rotateY('+x+'deg)'});
+  },{passive:true});
+  document.addEventListener('pointerout',e=>{if(tilted&&!tilted.contains(e.relatedTarget))clearTilt()});
+  return {select,hide,isCurrent,loaded};
+}

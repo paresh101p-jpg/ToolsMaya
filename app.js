@@ -1,4 +1,6 @@
+import { createHyperspace } from './hyperspace.js?v=neon-v7';
 const PAGE_SIZE = 12;
+const hs = createHyperspace({ open: (t) => openTool(t), home: (push) => showDirectory(push) });
 
 // Hide broken preview tiles without inline event handlers, so the CSP can run
 // with script-src 'self' (no 'unsafe-inline').
@@ -18,6 +20,7 @@ let activeSort = 'popular';
 let searchQuery = '';
 let currentPage = 1;
 let activeToolSlug = null;
+let directoryRenderQueued = false;
 let bootComplete = false;
 let toolHistoryDepth = 0;
 let deferredPrompt = null;
@@ -27,7 +30,7 @@ function applyTheme(theme) {
   if (theme === 'dark') {
     document.documentElement.setAttribute('data-theme', 'dark');
   } else {
-    document.documentElement.removeAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme', 'light');
   }
 }
 // Slug -> status entry from tool-status.json (shared Beta source of truth).
@@ -36,14 +39,16 @@ let betaInfo = new Map();
 // A user report marks the tool Beta for 24h only, so a fixed tool does not
 // stay Beta forever on that visitor's device.
 const LOCAL_ISSUE_TTL_MS = 24 * 60 * 60 * 1000;
-const localIssueSlugs = () => {
-  const now = Date.now();
-  const fresh = JSON.parse(localStorage.getItem('toolsmaya_issues') || '[]').filter((i) => {
-    const at = Date.parse(i.at || 0);
-    return Number.isFinite(at) && now - at < LOCAL_ISSUE_TTL_MS;
-  });
-  return new Set(fresh.map((i) => i.slug));
+const readLocalIssues = () => {
+  try {
+    const parsed = JSON.parse(localStorage.getItem('toolsmaya_issues') || '[]');
+    if (!Array.isArray(parsed)) return [];
+    const now = Date.now();
+    return parsed.filter((i) => i && typeof i.slug === 'string' &&
+      Number.isFinite(Date.parse(i.at)) && now - Date.parse(i.at) < LOCAL_ISSUE_TTL_MS);
+  } catch { return []; }
 };
+const localIssueSlugs = () => new Set(readLocalIssues().map((i) => i.slug));
 
 function isToolBeta(tool) {
   return tool.status !== 'live' || betaInfo.has(tool.slug) || localIssueSlugs().has(tool.slug);
@@ -273,7 +278,7 @@ async function init() {
   if (targetSlug) {
     const match = catalog.tools.find((t) => t.slug === targetSlug && isToolVisible(t));
     if (match) {
-      history.replaceState({ slug: match.slug, depth: 0 }, '', `?tool=${match.slug}`);
+      history.replaceState({ slug: match.slug, depth: 0 }, '', window.location.search || `?tool=${match.slug}`);
       openTool(match, false);
     }
   } else if (targetCat) {
@@ -287,7 +292,7 @@ async function init() {
     }
   }
   const savedTheme = localStorage.getItem(THEME_KEY);
-  if (savedTheme) applyTheme(savedTheme);
+  applyTheme(savedTheme === null ? 'dark' : (savedTheme || 'light'));
   bootComplete = true;
   window.tmOpenToolBySlug = (slug) => {
     const match = catalog.tools.find((t) => t.slug === slug);
@@ -299,6 +304,14 @@ async function init() {
   };
   loadSharedToolStats();
   loadSharedToolRatings();
+  document.querySelectorAll('[data-hs-slug]').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const t = catalog.tools.find((x) => x.slug === a.dataset.hsSlug && isToolVisible(x));
+    if (t) {
+      e.preventDefault();
+      openTool(t);
+    }
+  }));
 }
 
 function bindEvents() {
@@ -371,7 +384,7 @@ function bindEvents() {
 
   el('theme-toggle').addEventListener('click', () => {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const nextTheme = isDark ? '' : 'dark';
+    const nextTheme = isDark ? 'light' : 'dark';
     applyTheme(nextTheme);
     localStorage.setItem(THEME_KEY, nextTheme);
   });
@@ -383,9 +396,17 @@ function bindEvents() {
   });
 
   window.addEventListener('error', (e) => {
-    if (!activeToolSlug) return;
-    logIssue(activeToolSlug, e.message);
-    markActiveToolBeta('Runtime error detected — fix in progress');
+    // Shared scripts, blocked resources and browser extensions are not tool bugs.
+    if (!activeToolSlug || !e.message || !e.filename) return;
+    try {
+      const source = new URL(e.filename, location.href);
+      if (source.origin !== location.origin || source.pathname !== '/tools/' + activeToolSlug + '.js') return;
+    } catch { return; }
+    if (logIssue(activeToolSlug, e.message)) markActiveToolBeta('Runtime error detected — fix in progress');
+  });
+
+  document.addEventListener('hs:closed', () => {
+    if (directoryRenderQueued) renderGrid();
   });
 
   window.addEventListener('popstate', (e) => {
@@ -440,27 +461,38 @@ function markActiveToolBeta(reason) {
   const slug = activeToolSlug;
   if (!slug) return;
   const badge = el('tool-badge');
-  if (badge) {
+  if (badge && badge.textContent !== 'Beta') {
     badge.textContent = 'Beta';
     badge.style.background = 'rgba(245,158,11,0.18)';
     badge.style.color = '#b45309';
     badge.title = `Beta: ${reason}`;
   }
-  // Refresh the grid and related cards so the Beta label shows immediately.
-  const current = catalog.tools.find((t) => t.slug === slug);
-  if (current) renderRelatedTools(current);
-  renderGrid();
+  // Never recreate cards on an error; preserve their DOM identity and paint layers.
+  document.querySelectorAll('.tool-card[data-tool-slug]').forEach((card) => {
+    if (card.dataset.toolSlug !== slug) return;
+    const tags = card.querySelector('.tc-tags');
+    if (!tags || tags.querySelector('.tc-chip.beta')) return;
+    const chip = document.createElement('span');
+    chip.className = 'tc-chip beta';
+    chip.textContent = 'Beta';
+    tags.prepend(chip);
+  });
 }
 
 function logIssue(slug, message) {
-  const issues = JSON.parse(localStorage.getItem('toolsmaya_issues') || '[]');
+  if (!slug || !message) return false;
+  const issues = readLocalIssues();
+  const text = String(message).slice(0, 1000);
+  if (issues.some((i) => i.slug === slug && i.message === text)) return false;
   issues.push({
     slug,
-    message,
+    message: text,
     viewport: `${window.innerWidth}x${window.innerHeight}`,
     at: new Date().toISOString()
   });
-  localStorage.setItem('toolsmaya_issues', JSON.stringify(issues));
+  try { localStorage.setItem('toolsmaya_issues', JSON.stringify(issues.slice(-200))); }
+  catch { /* A storage failure must never generate a second runtime error. */ }
+  return true;
 }
 
 let showAllCategories = false;
@@ -663,6 +695,7 @@ function createToolCard(tool, issueSlugs) {
   const isBeta = isToolBeta(tool);
   const card = document.createElement('div');
   card.className = `tool-card ${tool.status === 'pending' ? 'pending' : ''}`;
+  card.dataset.toolSlug = tool.slug;
   card.style.setProperty('--cat-color', getCatColor(tool.category));
   card.style.setProperty('--cat-color-2', getCatColor2(tool.category));
   card.innerHTML = `
@@ -713,6 +746,14 @@ function createToolCard(tool, issueSlugs) {
   }
   if (isToolVisible(tool)) {
     card.onclick = () => openTool(tool);
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.addEventListener('keydown', (e) => {
+      if (e.target === card && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        openTool(tool);
+      }
+    });
   }
   return card;
 }
@@ -740,7 +781,7 @@ function renderHomeLatestBlogs() {
     card.style.cssText = `text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};padding:0;overflow:hidden;display:flex;flex-direction:column;`;
     card.innerHTML = `
       <div style="width:100%;aspect-ratio:1200/630;overflow:hidden;background:#0f172a;border-bottom:1px solid var(--border-outer);">
-        <img src="${t.imageUrl || `assets/og/${t.slug}.webp`}" alt="${t.name}" width="1200" height="630" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" data-hide-on-error />
+        <img src="${t.imageUrl || `/assets/og/tool-${t.slug}.webp`}" alt="${t.name}" width="1200" height="630" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" data-hide-on-error />
       </div>
       <div style="padding:14px;display:flex;flex-direction:column;gap:6px;flex:1;">
         <div>
@@ -756,6 +797,12 @@ function renderHomeLatestBlogs() {
 }
 
 function renderGrid() {
+  // Do not repaint the directory behind an open or closing tool window.
+  if (document.body.classList.contains('hs-open')) {
+    directoryRenderQueued = true;
+    return;
+  }
+  directoryRenderQueued = false;
   // Category cards view owns the screen; nothing to render in the tools grid.
   if (viewCategories) {
     el('tools-grid').innerHTML = '';
@@ -1500,7 +1547,7 @@ async function openTool(tool, push = true) {
   activeToolSlug = tool.slug;
   applyToolMeta(tool);
   trackPageView(`${tool.name} — Tools Maya tool`, `/?tool=${tool.slug}`);
-  el('directory-view').classList.add('hidden');
+  const selected = hs.select(tool);
   const toolView = el('tool-view');
   toolView.classList.remove('hidden');
   toolView.style.setProperty('--cat-color', getCatColor(tool.category));
@@ -1549,16 +1596,22 @@ function syncToolBreadcrumb(tool) {
     return s;
   };
   const goDirectory = (opts) => {
-    el('tool-view').classList.add('hidden');
-    el('directory-view').classList.remove('hidden');
-    activeToolSlug = null;
+    showDirectory(true);
     viewCategories = Boolean(opts && opts.viewCategories);
     activeCategory = (opts && opts.category) || 'All';
     activeSort = 'popular';
     currentPage = 1;
     renderCategories();
     renderGrid();
-    history.pushState({}, '', '/');
+    try {
+      if (opts && opts.category && opts.category !== 'All') {
+        history.replaceState(null, '', '?cat=' + encodeURIComponent(opts.category));
+      } else if (opts && opts.viewCategories) {
+        history.replaceState(null, '', '?cat=all-categories');
+      } else {
+        history.replaceState({}, '', '/');
+      }
+    } catch {}
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -1624,26 +1677,28 @@ function syncToolBreadcrumb(tool) {
   el('report-status').textContent = '';
   renderRelatedTools(tool);
 
-  const workspace = el('tool-workspace');
-  workspace.innerHTML = '<p>Loading tool...</p>';
-
-  try {
-    const mod = await import(`./tools/${tool.slug}.js`);
-    workspace.innerHTML = '';
-    mod.mount(workspace);
-    attachShareAndEmbed(tool, workspace);
-    attachToolOverview(tool, workspace);
-    attachToolReviews(tool, workspace);
-  } catch (err) {
-    workspace.innerHTML = '<p>Failed to load tool.</p>';
-    logIssue(tool.slug, err.message);
+  const { workspace, loaded, token } = selected;
+  if (!loaded) {
+    const loading = document.createElement('p');
+    loading.textContent = 'Loading tool...';
+    workspace.replaceChildren(loading);
+    try {
+      const mod = await import(`./tools/${tool.slug}.js`);
+      if (!hs.isCurrent(token)) return;
+      workspace.replaceChildren();
+      mod.mount(workspace);
+      attachShareAndEmbed(tool, workspace);
+      attachToolOverview(tool, workspace);
+      attachToolReviews(tool, workspace);
+      hs.loaded(token);
+    } catch (err) {
+      if (!hs.isCurrent(token)) return;
+      const message = document.createElement('p');
+      message.textContent = 'Failed to load tool.';
+      workspace.replaceChildren(message);
+      logIssue(tool.slug, err.message);
+    }
   }
-
-  if (new URLSearchParams(location.search).get('embed') === '1') {
-    document.querySelectorAll('header, footer, #back-btn, .related-section').forEach(n => { n.style.display = 'none'; });
-  }
-
-window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function attachShareAndEmbed(tool, workspace) {
@@ -1727,25 +1782,46 @@ function attachShareAndEmbed(tool, workspace) {
   suggestBtn.textContent = '🐞 Bug / Idea';
   suggestBtn.onclick = () => openSuggestModal(tool);
 
-  const guideLink = document.getElementById('tool-guide-link');
-  const bookmarkBtn = document.getElementById('tool-bookmark-btn');
+  const guideLink = document.createElement('a');
+  guideLink.href = `blog/${tool.slug}`;
+  guideLink.style.cssText = uniformBtnStyle('rgba(5,150,105,0.14)', '#065f46', '#059669');
+  guideLink.textContent = '📖 How to Work';
+  guideLink.setAttribute('aria-label', `How to use ${tool.name} — read the guide`);
+
+  const BM_KEY = 'toolsmaya_bookmarks';
+  const getBm = () => { try { return JSON.parse(localStorage.getItem(BM_KEY) || '[]'); } catch { return []; } };
+  const bookmarkBtn = document.createElement('button');
+  bookmarkBtn.type = 'button';
+  bookmarkBtn.style.cssText = uniformBtnStyle('rgba(217,119,6,0.14)', '#92400e', '#d97706');
+  const syncWorkspaceBm = () => {
+    const saved = getBm().includes(tool.slug);
+    bookmarkBtn.textContent = saved ? '★ Bookmarked' : '⭐ Bookmark';
+    bookmarkBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    const footerBm = document.getElementById('tool-bookmark-btn');
+    if (footerBm && activeToolSlug === tool.slug) {
+      footerBm.textContent = saved ? '★ Bookmarked' : '☆ Bookmark';
+      footerBm.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    }
+  };
+  syncWorkspaceBm();
+  bookmarkBtn.onclick = () => {
+    const list = getBm();
+    const idx = list.indexOf(tool.slug);
+    if (idx >= 0) list.splice(idx, 1);
+    else list.push(tool.slug);
+    try { localStorage.setItem(BM_KEY, JSON.stringify(list)); } catch {}
+    syncWorkspaceBm();
+  };
+
+  const footerGuide = document.getElementById('tool-guide-link');
+  const footerBookmark = document.getElementById('tool-bookmark-btn');
   const reportBtn = document.getElementById('report-issue-btn');
-  const reportStatus = document.getElementById('report-status');
+  if (footerGuide) footerGuide.style.display = 'none';
+  if (footerBookmark) footerBookmark.style.display = 'none';
+  if (reportBtn) reportBtn.style.display = 'none';
 
-  if (guideLink) {
-    guideLink.style.cssText = uniformBtnStyle('rgba(5,150,105,0.14)', '#065f46', '#059669');
-    guideLink.textContent = '📖 How to Work';
-  }
-  if (bookmarkBtn) {
-    bookmarkBtn.style.cssText = uniformBtnStyle('rgba(217,119,6,0.14)', '#92400e', '#d97706');
-    if (bookmarkBtn.textContent.includes('☆')) bookmarkBtn.textContent = '⭐ Bookmark';
-  }
-  if (reportBtn) {
-    reportBtn.style.display = 'none';
-  }
-
-  [guideLink, shareBtn, bookmarkBtn, shareToolBtn, suggestBtn, reportStatus].forEach((el) => {
-    if (el) bar.appendChild(el);
+  [guideLink, shareBtn, bookmarkBtn, shareToolBtn, suggestBtn].forEach((node) => {
+    if (node) bar.appendChild(node);
   });
   workspace.appendChild(bar);
 }
@@ -2054,23 +2130,14 @@ function renderRelatedTools(current) {
 
 function showDirectory(push = true) {
   const cameFromTool = Boolean(activeToolSlug);
-  if (push && window.location.search) {
-    if (toolHistoryDepth > 0) {
-      history.go(-toolHistoryDepth);
-      return;
-    }
-    history.replaceState({}, '', window.location.pathname);
+  if (push && new URLSearchParams(window.location.search).has('tool')) {
+    history.replaceState({}, '', window.location.pathname || '/');
   }
   toolHistoryDepth = 0;
   activeToolSlug = null;
-  viewCategories = false;
-  activeCategory = 'All';
-  activeSort = 'popular';
-  currentPage = 1;
   resetMeta();
   if (cameFromTool) trackPageView(DEFAULT_TITLE, '/');
-  el('tool-view').classList.add('hidden');
-  el('directory-view').classList.remove('hidden');
+  hs.hide();
 }
 
 init();
