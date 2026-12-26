@@ -15,7 +15,7 @@ const GROQ_API_KEY = process.env.GROQ_API_KEY || '';
 
 export async function callEditorialModel(prompt, responseMimeType = 'application/json') {
   if (GEMINI_API_KEY) {
-    for (const model of ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite']) {
+    for (const model of ['gemini-2.5-flash', 'gemini-2.5-flash-lite']) {
       try {
         const res = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`,
@@ -108,9 +108,14 @@ export function syncEditorialBlogHtml(slug, editorialObj) {
   return blogPath;
 }
 
-export async function processEditorialSlug(slug, { force = false } = {}) {
+export async function processEditorialSlug(slug, { force = false, syncOnly = false } = {}) {
   const edPath = path.resolve('scripts', 'editorial', `${slug}.json`);
   const ed = readEditorial(slug, { required: true });
+  if (syncOnly) {
+    syncEditorialBlogHtml(slug, ed);
+    console.log(`[Editorial] ${slug}: synced HTML & FAQ schema.`);
+    return { slug, score: scoreHumanization(ed).score, changed: true };
+  }
   const before = scoreHumanization(ed);
 
   if (!force && before.score >= 95 && before.foundBans.length === 0 && before.emDashCount === 0) {
@@ -136,6 +141,7 @@ if (isCli) {
   const slugArg = process.argv.find((a) => a.startsWith('--slug='));
   const allFlag = process.argv.includes('--all');
   const forceFlag = process.argv.includes('--force');
+  const syncOnlyFlag = process.argv.includes('--sync-only');
 
   let slugs = [];
   if (slugArg) {
@@ -151,6 +157,6 @@ if (isCli) {
   }
 
   for (const s of slugs) {
-    await processEditorialSlug(s, { force: forceFlag });
+    await processEditorialSlug(s, { force: forceFlag, syncOnly: syncOnlyFlag });
   }
 }

@@ -38,7 +38,7 @@ export function readEditorial(slug, {required = false} = {}) {
 }
 export function renderEditorialBody(a) {
   const e=escapeHtml;
-  const screenshots=(a.story?.pages??[]).filter(p=>['step','result'].includes(p.kind)&&p.image&&/^\/assets\/story\/[a-z0-9-]+\/[a-z0-9-]+\.png$/.test(p.image.src)).map(p=>'<figure style="margin:16px 0"><img loading="lazy" decoding="async" src="'+e(p.image.src)+'" alt="'+e(p.image.alt)+'" width="'+e(p.image.width)+'" height="'+e(p.image.height)+'" style="max-width:100%;height:auto;border-radius:12px;display:block"><figcaption>'+e(p.image.alt)+'</figcaption></figure>').join('');
+  const screenshots=(a.story?.pages??[]).filter(p=>['step','result'].includes(p.kind)&&p.image&&/^\/assets\/story\/[a-z0-9-]+\/[a-z0-9-]+\.png$/.test(p.image.src)).map(p=>{const cap=String(p.image.alt||'').trim().replace(/([^.!?])$/,'$1.');return '<figure style="margin:16px 0"><img loading="lazy" decoding="async" src="'+e(p.image.src)+'" alt="" width="'+e(p.image.width)+'" height="'+e(p.image.height)+'" style="max-width:100%;height:auto;border-radius:12px;display:block"><figcaption>'+e(cap)+'</figcaption></figure>';}).join('');
   return '<div data-editorial="verified-source">\n'+a.sections.map(s=>'<section><h2>'+e(s.heading)+'</h2>'+s.paragraphs.map(p=>'<p style="margin:8px 0 0">'+e(p)+'</p>').join('')+'</section>').join('\n')+
     '<section><h2>Worked example</h2><p><strong>Input:</strong> '+e(a.example.input)+'</p><p><strong>Expected result:</strong> '+e(a.example.expected)+'</p>'+screenshots+'</section>'+
     (a.faqs.length ? '<section><h2>Frequently asked questions</h2>'+a.faqs.map(([q,v])=>'<h3>'+e(q)+'</h3><p>'+e(v)+'</p>').join('')+'</section>' : '')+

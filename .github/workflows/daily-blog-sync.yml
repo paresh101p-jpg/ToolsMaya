@@ -6,7 +6,10 @@ on:
       - master
     paths:
       - 'tools_catalog.json'
-      - 'scripts/**'
+      - 'scripts/generate_blogs.mjs'
+      - 'scripts/humanize_blog.mjs'
+      - 'scripts/humanize_editorial.mjs'
+      - 'scripts/ml_human_gate.py'
   schedule:
     - cron: '0 2 * * *'
   workflow_dispatch:
@@ -27,11 +30,21 @@ jobs:
   sync-blogs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '24'
+          cache: npm
       - run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-roberta-detector-v1
+      - name: Install CPU AI-Detector dependencies
+        run: pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu && pip install --no-cache-dir transformers
       - name: Generate & Humanize Tool Blogs
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -43,6 +56,25 @@ jobs:
           else
             node scripts/generate_blogs.mjs --force
           fi
+      - name: ML RoBERTa Human-Tone Gate & Auto-Rewrite (95%+ Target)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          if [ -n "${{ github.event.inputs.slug }}" ]; then
+            python3 scripts/ml_human_gate.py --slug="${{ github.event.inputs.slug }}" --fix --threshold=0.95
+          else
+            CHANGED=$(git diff --name-only -- 'blog/*.html' | grep -v 'blog/index.html' | head -n 12 || true)
+            if [ -n "$CHANGED" ]; then
+              python3 scripts/ml_human_gate.py --files $CHANGED --fix --threshold=0.95
+            else
+              echo "No modified blogs to ML-scan."
+            fi
+          fi
+      - name: Sync Shared SEO Metadata & Sitemaps
+        run: |
+          node scripts/update_home_seo.mjs
+          node scripts/split_sitemap.mjs
       - run: node scripts/verify_seo.mjs
       - run: node scripts/audit_site.mjs
       - name: Commit updated blogs, SEO files and bug tracker
@@ -50,7 +82,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add blog/ scripts/editorial/ tools/ i18n/ es/ pt/ hi/ fr/ de/ ar/ ja/ zh/ id/ ko/ ru/ tr/ vi/ it/ pl/ nl/ sv/ da/ no/ fi/ he/ cs/ el/ th/ sitemap.html .github/bug_tracker.json tool-status.json tools_catalog_lite.json sitemap.xml feed.xml feed.json llms.txt llms-full.txt index.html app.js styles.css
-          git diff --cached --quiet || git commit -m "Auto-update tool blogs, SEO files and bug tracker"
+          git diff --cached --quiet || git commit -m "Auto-update tool blogs, SEO files and ML human-verified content"
           git pull --rebase --autostash origin master
           git push
       - name: Deploy to Firebase Hosting

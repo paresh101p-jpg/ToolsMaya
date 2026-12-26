@@ -1,5 +1,5 @@
-// Shared 2-Pass Blog Humanizer & 95% Human-Score Gate for ToolsMaya
-// Supports:
+// Shared Blog Humanizer & CleverHumanizer-Aligned Quality Scorer for ToolsMaya
+// Covers:
 // 1. Trending blog JSON (daily_trending_blog.mjs -> humanizeArticleJson)
 // 2. Editorial JSON guides (scripts/editorial/*.json -> humanizeEditorialJson)
 // 3. Generic HTML guides (generate_blogs.mjs -> humanizeHtmlFile, preserving all <figure> screenshots)
@@ -41,10 +41,43 @@ const BANNED_AI_PHRASES = [
   'at the end of the day',
   'stands out as',
   'plays a crucial role',
-  'crucial role'
+  'crucial role',
+  // High-phrase-predictability SaaS/tool stock blocks (CleverHumanizer)
+  'with zero uploads',
+  'runs locally in your browser',
+  'everything runs inside your browser',
+  'everything runs locally',
+  'that means you can',
+  'that keeps every',
+  'without leaving your device',
+  'never leave your device',
+  'never leaves your device',
+  'whether you want to',
+  'designed to help you',
+  'peace of mind',
+  'step-by-step',
+  'no sign-up required',
+  'in real time',
+  'with a single click',
+  'at a glance',
+  'without any hassle',
+  'save time and effort',
+  'this ensures',
+  'this makes it easy',
+  'overall, this'
 ];
 
+const STOPWORDS = new Set([
+  'that','this','with','from','your','have','will','what','when','where','which','while',
+  'about','into','than','then','them','they','their','there','these','those','only','also',
+  'more','most','some','such','just','even','each','other','very','much','make','like',
+  'over','work','does','both','here','used','using','between','under','after','before',
+  'every','could','should','would','because','instead','rather','without','never','always',
+  'tool','tools','maya','free','browser','local','page','value','values','numbers','number'
+]);
+
 const CONTRACTION_RE = /\b(don't|doesn't|didn't|won't|wouldn't|can't|couldn't|shouldn't|isn't|aren't|wasn't|weren't|it's|that's|there's|here's|what's|who's|you're|we're|they're|i'm|you'll|we'll|i'll|you've|we've|i've|nope|they've|we'd|you'd)\b/gi;
+const SUMMARY_END_RE = /^(overall|in short|in summary|ultimately|to sum up|in essence|this ensures|this keeps|this makes)\b/i;
 
 export function stripHtml(html = '') {
   return String(html)
@@ -52,6 +85,9 @@ export function stripHtml(html = '') {
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<figcaption[\s\S]*?<\/figcaption>/gi, ' ')
     .replace(/<table[\s\S]*?<\/table>/gi, ' ')
+    .replace(/<section[^>]*>\s*<h2[^>]*>\s*References\s*<\/h2>[\s\S]*?<\/section>/gi, ' ')
+    .replace(/<section[^>]*>[\s\S]*?View Interactive Web Story[\s\S]*?<\/section>/gi, ' ')
+    .replace(/<section[^>]*>\s*<h2[^>]*>\s*Related tools\s*<\/h2>[\s\S]*?<\/section>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/gi, ' ')
     .replace(/&amp;/gi, '&')
@@ -82,6 +118,14 @@ export function articleToPlainText(article) {
 }
 
 export function scoreHumanization(input) {
+  const rawParagraphs = typeof input === 'string'
+    ? [...input.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => stripHtml(m[1])).filter(Boolean)
+    : [
+        ...(input.intro ? [stripHtml(input.intro)] : []),
+        ...(input.sections || []).flatMap((s) => (s.paragraphs || []).map(stripHtml)),
+        ...(input.faqs || []).map((f) => stripHtml(Array.isArray(f) ? f[1] : f?.a || ''))
+      ].filter(Boolean);
+
   const text = typeof input === 'string' ? stripHtml(input) : articleToPlainText(input);
   const lower = text.toLowerCase();
 
@@ -96,7 +140,7 @@ export function scoreHumanization(input) {
     .map((s) => s.trim())
     .filter((s) => {
       const wc = s.split(/\s+/).length;
-      return wc >= 2 && wc <= 60;
+      return wc >= 2 && wc <= 90;
     });
 
   const lengths = sentences.map((s) => s.split(/\s+/).length);
@@ -106,16 +150,62 @@ export function scoreHumanization(input) {
     : 0;
   const stdDev = Math.sqrt(variance);
 
+  // Detect 30+ and 40+ word sentences (major AI-detector trigger)
+  const long30 = lengths.filter((n) => n >= 30).length;
+  const long40 = lengths.filter((n) => n >= 40).length;
+
+  const tokens = (lower.match(/[a-z]{3,}/g) || []);
   const words = text.split(/\s+/).filter(Boolean).length || 1;
+  const uniqueTokens = new Set(tokens).size;
+  const ttr = tokens.length ? uniqueTokens / tokens.length : 1;
+
+  // Repetitive keyword usage (#repetitive-keyword-usage)
+  const freq = {};
+  for (const tok of tokens) {
+    if (tok.length >= 4 && !STOPWORDS.has(tok)) {
+      freq[tok] = (freq[tok] || 0) + 1;
+    }
+  }
+  let topTerm = '';
+  let topTermCount = 0;
+  for (const [k, v] of Object.entries(freq)) {
+    if (v > topTermCount) {
+      topTerm = k;
+      topTermCount = v;
+    }
+  }
+  const topTermPct = tokens.length ? (topTermCount / tokens.length) * 100 : 0;
+
+  // Repeated sentence openers
+  const openers = sentences.map((s) => (s.toLowerCase().match(/^[a-z]+/) || [''])[0]).filter(Boolean);
+  let consecSameOpener = 0;
+  for (let i = 2; i < openers.length; i++) {
+    if (openers[i] === openers[i - 1] && openers[i - 1] === openers[i - 2]) {
+      consecSameOpener++;
+    }
+  }
+
+  // Summary wrap-up endings
+  let summaryEndings = 0;
+  for (const p of rawParagraphs) {
+    const pSents = p.split(/(?<=[.!?])\s+/).filter(Boolean);
+    const lastSent = pSents[pSents.length - 1] || '';
+    if (SUMMARY_END_RE.test(lastSent.trim())) summaryEndings++;
+  }
+
   const contractions = (text.match(CONTRACTION_RE) || []).length;
   const contractionPer200 = (contractions / words) * 200;
   const questions = (text.match(/\?/g) || []).length;
 
   let score = 100;
-  score -= foundBans.length * 8;
-  // Em-dashes are a huge GPTZero/Grammarly AI tell; penalize above 1
+  score -= foundBans.length * 7;
   if (emDashCount > 0) score -= Math.min(20, emDashCount * 4);
-  if (stdDev < 5.5) score -= Math.round((5.5 - stdDev) * 4);
+  if (stdDev < 5.0) score -= Math.round((5.0 - stdDev) * 4);
+  if (long30 > 0) score -= Math.min(18, long30 * 4 + long40 * 4);
+  if (topTermCount >= 6 && topTermPct > 4.2) score -= Math.min(12, Math.round((topTermPct - 4.0) * 3));
+  if (tokens.length >= 120 && ttr < 0.42) score -= 8;
+  if (consecSameOpener > 0) score -= Math.min(10, consecSameOpener * 5);
+  if (summaryEndings > 0) score -= Math.min(10, summaryEndings * 5);
   if (words >= 200 && contractions === 0) score -= 18;
   else if (contractionPer200 < 1.2) score -= 8;
   if (questions < 2) score -= 4;
@@ -127,6 +217,12 @@ export function scoreHumanization(input) {
     foundBans,
     emDashCount,
     burstinessStdDev: Number(stdDev.toFixed(2)),
+    longSentences30Plus: long30,
+    topTerm,
+    topTermPct: Number(topTermPct.toFixed(1)),
+    ttr: Number(ttr.toFixed(2)),
+    consecSameOpener,
+    summaryEndings,
     contractions,
     questions,
     words
@@ -135,23 +231,24 @@ export function scoreHumanization(input) {
 
 function buildHumanizerPrompt(article, previousReport) {
   const issuesLine = previousReport
-    ? `\nFix these specific tells found in the draft: banned phrases=[${previousReport.foundBans.join(', ') || 'none'}], emDashes=${previousReport.emDashCount} (MUST BE 0), burstinessStdDev=${previousReport.burstinessStdDev} (aim >=6.5), contractions=${previousReport.contractions} (use natural contractions like don't, it's, won't, you'll, here's).`
+    ? `\nFix these exact tells found in the draft: bans=[${previousReport.foundBans.join(', ') || 'none'}], longSentences30Plus=${previousReport.longSentences30Plus} (MUST BE 0 - keep every sentence <=26 words), topRepeatedWord="${previousReport.topTerm}" (${previousReport.topTermPct}% - cut repeats in half using pronouns like it/this/that), emDashes=${previousReport.emDashCount} (MUST BE 0), summaryEndings=${previousReport.summaryEndings} (MUST BE 0), contractions=${previousReport.contractions}.`
     : '';
 
-  return `You are Maya, the human founder of Tools Maya (toolsmaya.com), editing your own blog post before publishing so it reads 100% like a real person wrote it—NOT an AI.
+  return `You are Maya, the human founder of Tools Maya (toolsmaya.com), rewriting your own blog post so it passes strict AI detectors cleanly.
 
-STRICT HUMANIZATION RULES:
-1. HIGH BURSTINESS: Mix very short punchy sentences (4-7 words) with medium ones (12-16 words) and occasional longer explanatory sentences (22-28 words). Never write 3 sentences of the same length in a row.
-2. ZERO AI CLICHES: Never use "delve", "tapestry", "unlock", "game-changer", "in today's fast-paced", "moreover", "furthermore", "additionally", "in conclusion", "seamless", "elevate", "leverage", "streamline", "pivotal", "paramount", "comprehensive guide", "it is important to note", "navigating the".
-3. ANTI-LLM COPYWRITING PATTERNS (CRITICAL FOR GRAMMARLY/GPTZERO):
-   - NEVER open paragraphs with rhetorical "Question? Answer." hooks (e.g. "Need X? Do Y.", "Want faster results? Try this.").
-   - NEVER start consecutive paragraphs with imperative verbs ("Pick...", "Switch...", "Watch out...", "Check...").
-   - NEVER write uniform 2-sentence paragraphs. Vary paragraph sizes noticeably (mix a 1-sentence paragraph with a 4-5 sentence paragraph).
-   - Write like a real person talking plainly over coffee: use natural parenthetical asides (like this one), occasional colloquial phrasing ("truth is", "what usually trips people up", "funny enough"), and start FAQ answers directly without stiff "Yes./No./Nope." openers.
-4. NATURAL VOICE & CONTRACTIONS: Use everyday contractions (don't, it's, won't, here's, you'll, that's) and zero "—" em-dashes (use commas or parentheses instead).
-5. PRESERVE ALL LINKS & FACTS: Keep every single <a href="https://toolsmaya.com/?tool=...">...</a> link intact inside the paragraphs, keep the same section structure and at least 90% of the word count.${issuesLine}
+STRICT CLEVERHUMANIZER-ALIGNED RULES:
+1. ZERO 30+ WORD SENTENCES: Keep EVERY single sentence <= 26 words. Mix short punchy sentences (4-9 words) with medium ones (12-22 words). Split long multi-clause sentences into two clean sentences.
+2. BREAK MULTI-WORD STOCK BLOCKS (#high-phrase-predictability): Do NOT just swap single synonyms inside the old phrasing. Rewrite whole sentences from scratch so common SaaS/AI phrases ("with zero uploads", "runs locally in your browser", "that means you can", "without leaving your device", "peace of mind", "step-by-step", "in real time", "this ensures") NEVER appear.
+3. CUT REPETITIVE TOPIC KEYWORDS (#repetitive-keyword-usage): If the main topic noun appears in most sentences, replace half of them with natural pronouns or everyday shorthand ("it", "the form", "that readout", "the file").
+4. ANTI-LLM COPYWRITING PATTERNS:
+   - No rhetorical "Question? Answer." paragraph openers ("Need X? Do Y.").
+   - No consecutive imperative openers ("Pick...", "Check...", "Switch...") or 3 sentences starting with the same word.
+   - Mix paragraph sizes (e.g. 1 sentence, 3 sentences, 4 sentences) and include natural parenthetical asides.
+   - Never start FAQ answers with stiff "Yes." / "No." / "Nope." and never end paragraphs with wrap-up summaries ("Overall...", "This keeps...", "This ensures...").
+5. NATURAL VOICE: Use everyday contractions (don't, it's, won't, you'll, aren't, that's) and ZERO "—" em-dashes.
+6. PRESERVE ALL LINKS & FACTS: Keep every <a href="https://toolsmaya.com/?tool=...">...</a> link intact and keep exact numeric/technical accuracy.${issuesLine}
 
-Return ONLY valid JSON with the exact keys "intro", "sections", and "faqs" (same schema as input):
+Return ONLY valid JSON with keys "intro", "sections", and "faqs":
 ${JSON.stringify({
   intro: article.intro,
   sections: article.sections,
@@ -159,15 +256,24 @@ ${JSON.stringify({
 })}`;
 }
 
+function isCleanPass(report) {
+  return (
+    report.score >= 95 &&
+    report.foundBans.length === 0 &&
+    report.emDashCount === 0 &&
+    report.longSentences30Plus === 0
+  );
+}
+
 export async function humanizeArticleJson(article, callModelFn) {
   const initialReport = scoreHumanization(article);
-  console.log(`[Humanizer] Initial score: ${initialReport.score}% (bans=${initialReport.foundBans.length}, emDash=${initialReport.emDashCount}, stdDev=${initialReport.burstinessStdDev}, contractions=${initialReport.contractions})`);
+  console.log(`[Humanizer] Initial score: ${initialReport.score}% (bans=${initialReport.foundBans.length}, long30=${initialReport.longSentences30Plus}, topTerm=${initialReport.topTerm}:${initialReport.topTermPct}%)`);
 
   let bestArticle = article;
   let bestReport = initialReport;
 
   for (let pass = 1; pass <= 2; pass++) {
-    if (bestReport.score >= 95 && bestReport.foundBans.length === 0 && bestReport.emDashCount === 0) break;
+    if (isCleanPass(bestReport)) break;
     try {
       const prompt = buildHumanizerPrompt(bestArticle, bestReport);
       const raw = await callModelFn(prompt, 'application/json');
@@ -179,14 +285,21 @@ export async function humanizeArticleJson(article, callModelFn) {
         rewritten.sections.length >= Math.max(1, (bestArticle.sections || []).length - 1) &&
         Array.isArray(rewritten.faqs)
       ) {
+        const cleanDash = (t) => String(t).replace(/\s*—\s*/g, ', ').replace(/,\s*,/g, ',');
         const candidate = {
           ...bestArticle,
-          intro: rewritten.intro,
-          sections: rewritten.sections,
-          faqs: rewritten.faqs
+          intro: cleanDash(rewritten.intro),
+          sections: rewritten.sections.map((s) => ({
+            ...s,
+            heading: cleanDash(s.heading),
+            paragraphs: (s.paragraphs || []).map(cleanDash)
+          })),
+          faqs: rewritten.faqs.map((f) =>
+            Array.isArray(f) ? [cleanDash(f[0]), cleanDash(f[1])] : { ...f, q: cleanDash(f.q), a: cleanDash(f.a) }
+          )
         };
         const candReport = scoreHumanization(candidate);
-        console.log(`[Humanizer] Pass ${pass} score: ${candReport.score}% (bans=${candReport.foundBans.length}, emDash=${candReport.emDashCount}, stdDev=${candReport.burstinessStdDev}, contractions=${candReport.contractions})`);
+        console.log(`[Humanizer] Pass ${pass} score: ${candReport.score}% (long30=${candReport.longSentences30Plus}, bans=${candReport.foundBans.length})`);
         if (candReport.score >= bestReport.score) {
           bestArticle = candidate;
           bestReport = candReport;
@@ -203,28 +316,24 @@ export async function humanizeArticleJson(article, callModelFn) {
 
 export async function humanizeEditorialJson(editorial, callModelFn) {
   const initialReport = scoreHumanization(editorial);
-  console.log(`[Humanizer-Editorial] Initial score: ${initialReport.score}% (bans=${initialReport.foundBans.length}, emDash=${initialReport.emDashCount}, stdDev=${initialReport.burstinessStdDev}, contractions=${initialReport.contractions})`);
+  console.log(`[Humanizer-Editorial] Initial score: ${initialReport.score}% (long30=${initialReport.longSentences30Plus}, topTerm=${initialReport.topTerm}:${initialReport.topTermPct}%)`);
 
   let bestEd = editorial;
   let bestReport = initialReport;
 
   for (let pass = 1; pass <= 2; pass++) {
-    if (bestReport.score >= 95 && bestReport.foundBans.length === 0 && bestReport.emDashCount === 0) break;
-    const issues = `Fix: bans=[${bestReport.foundBans.join(', ') || 'none'}], emDashes=${bestReport.emDashCount} (replace ALL "—" with commas/periods/parentheses), contractions=${bestReport.contractions} (use natural contractions like don't, it's, won't, you'll, that's), stdDev=${bestReport.burstinessStdDev} (mix 4-8 word punchy sentences with 14-24 word ones).`;
-    const prompt = `You are a practical US editor rewriting this tool guide so it reads like a real human wrote it—clear, conversational, helpful, and 100% free of stiff AI phrasing.
+    if (isCleanPass(bestReport)) break;
+    const issues = `Fix: bans=[${bestReport.foundBans.join(', ') || 'none'}], longSentences30Plus=${bestReport.longSentences30Plus} (MUST BE 0 - every sentence <=26 words), topRepeatedWord="${bestReport.topTerm}" (${bestReport.topTermPct}% - cut repeats in half using natural pronouns), emDashes=${bestReport.emDashCount} (MUST BE 0), contractions=${bestReport.contractions}.`;
+    const prompt = `You are a practical US editor rewriting this tool guide from scratch so it passes CleverHumanizer, Grammarly, and GPTZero cleanly.
 ${issues}
 STRICT RULES:
-1. ZERO "—" em-dashes anywhere in sections or faqs.
-2. KILL AI/LLM PATTERNS (CRITICAL FOR GRAMMARLY & GPTZERO):
-   - Do NOT use rhetorical "Question? Answer." paragraph openers ("Need X? Do Y.", "Born on Feb 29? You won't...").
-   - Do NOT start consecutive paragraphs with imperative verbs ("Pick...", "Switch...", "Try...", "Check...").
-   - Vary paragraph lengths heavily (mix a 1-line note with a 4-sentence detailed paragraph containing a casual parenthetical aside).
-   - Do NOT start FAQ answers with stiff "Yes." / "No." / "Nope." — answer directly in natural spoken US English.
-3. Natural US contractions (don't, it's, won't, you'll, here's, that's), varied sentence length, and ZERO AI clichés (delve, moreover, furthermore, additionally, seamless, game-changer, comprehensive, elevate, leverage).
-4. PRESERVE EVERY SINGLE FACT, NUMBER, FORMULA, DATE, CURRENCY UNIT, AND EXAMPLE ACCURACY. Do not invent fake personal stories or code details.
-5. Keep all section headings distinct, keep at least ${bestEd.sections.length} sections, keep all paragraphs distinct (no duplicates), and keep exact same number of FAQ [question, answer] pairs with unique questions.
+1. EVERY SENTENCE <= 26 WORDS: Split any 28+ word sentence into two crisp sentences. Mix 5-9 word punchy lines with 13-22 word explanations.
+2. REWRITE PREDICTIVE BLOCKS FROM SCRATCH: Never leave stock phrases ("with zero uploads", "runs locally in your browser", "that means you can", "without leaving your device", "peace of mind", "step-by-step", "in real time", "this ensures") or synonym-swapped skeletons.
+3. CUT REPEATED TOPIC WORDS: Stop repeating the tool name/topic noun in every sentence — use natural pronouns ("it", "the form", "that check", "your file").
+4. NO LLM PATTERNS: Zero "—" em-dashes; zero "Question? Answer." hooks; zero consecutive imperative openers; zero "Yes./No./Nope." FAQ starters; zero wrap-up conclusions ("Overall...", "This keeps...").
+5. PRESERVE EVERY FACT, NUMBER, FORMULA, DATE, AND WORKED EXAMPLE ACCURACY. Keep >= ${bestEd.sections.length} distinct sections and exact same FAQ pair count.
 
-Return ONLY valid JSON with exact keys "sections" (array of {heading, paragraphs}) and "faqs" (array of [question, answer]):
+Return ONLY valid JSON with keys "sections" (array of {heading, paragraphs}) and "faqs" (array of [question, answer]):
 ${JSON.stringify({ sections: bestEd.sections, faqs: bestEd.faqs })}`;
 
     try {
@@ -248,7 +357,7 @@ ${JSON.stringify({ sections: bestEd.sections, faqs: bestEd.faqs })}`;
           faqs: parsed.faqs.map(([q, a]) => [cleanDash(q), cleanDash(a)])
         };
         const candReport = scoreHumanization(candidate);
-        console.log(`[Humanizer-Editorial] Pass ${pass} score: ${candReport.score}% (bans=${candReport.foundBans.length}, emDash=${candReport.emDashCount}, stdDev=${candReport.burstinessStdDev}, contractions=${candReport.contractions})`);
+        console.log(`[Humanizer-Editorial] Pass ${pass} score: ${candReport.score}% (long30=${candReport.longSentences30Plus}, bans=${candReport.foundBans.length})`);
         if (candReport.score >= bestReport.score) {
           bestEd = candidate;
           bestReport = candReport;
@@ -269,7 +378,6 @@ export async function humanizeHtmlFile(html, callModelFn) {
 
   const [fullMatch, openTag, , closeTag] = match;
 
-  // Protect all <figure>...</figure> (screenshots/illustrations) so the LLM can NEVER drop them
   const preservedFigures = [];
   let workingInner = match[2].replace(/<figure\b[\s\S]*?<\/figure>/gi, (fig) => {
     const token = `[[PRESERVE_FIGURE_${preservedFigures.length}]]`;
@@ -291,14 +399,15 @@ export async function humanizeHtmlFile(html, callModelFn) {
   };
 
   let bestInner = workingInner;
-  let bestReport = scoreHumanization(bestInner);
+  let bestReport = scoreHumanization(workingInner);
   let changed = false;
 
   for (let pass = 1; pass <= 2; pass++) {
-    if (bestReport.score >= 95 && bestReport.foundBans.length === 0 && bestReport.emDashCount === 0) break;
-    const issuesLine = `Fix these specific tells: banned=[${bestReport.foundBans.join(', ') || 'none'}], emDashes=${bestReport.emDashCount} (MUST BE 0; use commas/periods instead of "—"), burstinessStdDev=${bestReport.burstinessStdDev} (mix 4-7 word punchy sentences with 14-26 word ones so stdDev >= 6.5), contractions=${bestReport.contractions} (use natural contractions like don't, it's, won't, here's, you'll), questions=${bestReport.questions} (include >=2 direct questions).`;
-    const prompt = `You are Maya, the human founder of Tools Maya (toolsmaya.com). Rewrite the prose inside this HTML <article> so it sounds 100% human-written (95%+ natural human rhythm).
+    if (isCleanPass(bestReport)) break;
+    const issuesLine = `Fix: bans=[${bestReport.foundBans.join(', ') || 'none'}], longSentences30Plus=${bestReport.longSentences30Plus} (MUST BE 0 - keep every sentence <=26 words), topRepeatedWord="${bestReport.topTerm}" (${bestReport.topTermPct}% - cut repeats in half using pronouns), emDashes=${bestReport.emDashCount} (MUST BE 0), contractions=${bestReport.contractions}, questions=${bestReport.questions}.`;
+    const prompt = `You are Maya, the human founder of Tools Maya (toolsmaya.com). Rewrite the prose inside this HTML <article> from scratch so it passes strict AI detectors cleanly (no synonym swapping on old templates).
 ${issuesLine}
+RULES: Keep EVERY sentence <= 26 words, vary paragraph lengths, zero "—" em-dashes, zero "Question? Answer." hooks, zero "Yes./No." FAQ starters, zero stock blocks ("with zero uploads", "runs locally in your browser", "that means you can", "peace of mind"), and replace repeated topic nouns with natural pronouns.
 CRITICAL: Preserve ALL HTML tags, classes, tables, headings, <a href="..."> links, [[PRESERVE_FIGURE_...]] placeholders in their exact positions, and technical accuracy. Return ONLY the rewritten inner HTML (no markdown fences).
 
 ${bestInner}`;
@@ -310,7 +419,7 @@ ${bestInner}`;
         .trim();
       if (!rewrittenInner || rewrittenInner.length < bestInner.length * 0.55) break;
       const candReport = scoreHumanization(rewrittenInner);
-      console.log(`[Humanizer] HTML Pass ${pass} score: ${candReport.score}% (bans=${candReport.foundBans.length}, emDash=${candReport.emDashCount}, stdDev=${candReport.burstinessStdDev}, contractions=${candReport.contractions})`);
+      console.log(`[Humanizer] HTML Pass ${pass} score: ${candReport.score}% (long30=${candReport.longSentences30Plus}, bans=${candReport.foundBans.length})`);
       if (candReport.score >= bestReport.score) {
         bestInner = rewrittenInner;
         bestReport = candReport;

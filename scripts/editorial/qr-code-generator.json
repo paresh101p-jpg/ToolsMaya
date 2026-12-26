@@ -9,47 +9,47 @@
     {
       "heading": "Why transparent QR code exports save time in real designs",
       "paragraphs": [
-        "Drop a standard QR download onto a dark wedding invite or a colored product box and you immediately get stuck with an ugly white square sitting right in the middle of your artwork.",
-        "Switching on the Transparent background (PNG/SVG) option avoids that cleanup altogether. Instead of painting a white backdrop behind the modules, the generator exports a true alpha-channel PNG or strips the solid background rectangle out of the SVG, so whatever color or paper texture sits behind your code shows cleanly through (as long as there's enough contrast to scan)."
+        "Dropping a standard square onto a dark wedding invite or colored product box leaves an ugly white patch over your artwork. Cutting that box out by hand in a photo editor wastes good design time.",
+        "Ticking Transparent background (PNG/SVG) solves the mess right at export. Downloaded PNGs carry a genuine alpha channel, and vector SVGs omit the solid backdrop layer completely. Whatever paper texture or color sits behind your graphic shows cleanly right through."
       ]
     },
     {
       "heading": "How canvas alpha cutouts and clean SVGs work locally",
       "paragraphs": [
-        "Nothing goes through an upload queue while you tweak colors or drop a logo into the middle. When transparency is checked, the HTML5 Canvas skips its base fill pass and punches out the corner finder interiors and center badge area with destination-out compositing.",
-        "On the vector side, SVG downloads simply leave out the full-canvas background rect element. Open the file in Figma or Illustrator and you just see crisp paths instead of having to hunt down and delete hidden white layers first."
+        "Tweaks happen straight inside browser memory rather than sitting in some server queue. When transparency stays active, the HTML5 Canvas skips its base paint pass and punches corner interiors out via destination-out compositing.",
+        "Vector exports skip writing the full-width background rectangle entirely. Open the downloaded file in Figma or Illustrator and you see crisp paths immediately without deleting hidden white layers first."
       ]
     },
     {
       "heading": "Keeping transparent QR codes scannable on every phone",
       "paragraphs": [
-        "Transparent codes still follow one non-negotiable rule: phone cameras need clear contrast between the dark modules and the surface underneath. Putting a dark green code on top of a shadowed photo might look subtle on your monitor, yet cheap restaurant lighting can make half the phones at the table fail to lock onto the target.",
-        "Leave an empty quiet margin around all four sides, stick to pale solid backgrounds or muted gradients behind the code, and point both an iPhone and an Android camera at a test print before sending a batch to the printer."
+        "Even transparent graphics still obey one strict physical rule: cameras demand sharp contrast between dark modules and the backing material. A navy matrix over a shadowed photo can look fine on screen yet fail in dim cafe lighting.",
+        "Leave an empty quiet margin around all four edges and stick to pale backing tones. Before ordering a print run, aim both an iPhone and an Android phone at a live test sheet."
       ]
     },
     {
       "heading": "Static no-expiry codes for URLs, Wi-Fi, and vCards",
       "paragraphs": [
-        "Plenty of free QR sites quietly route your link through their own tracking shortener and freeze the code two weeks later unless you pay monthly. This tool writes your URL, Wi-Fi login, email, SMS, or vCard text straight into the matrix itself, so the printed square works for as long as the page or network stays up."
+        "Many web generators sneak a paid shortener link into the middle and lock the destination two weeks later. Here, your raw link, Wi-Fi login, SMS, or contact card sits right inside the matrix itself, working indefinitely with zero scan caps."
       ]
     }
   ],
   "faqs": [
     [
       "Does the transparent QR code export keep real alpha transparency?",
-      "It does. Downloaded PNGs leave background and corner cutout pixels at alpha 0 via Canvas compositing, while SVG exports omit the solid background rectangle completely."
+      "Canvas exports leave outer margin and cutout pixels at alpha 0 on PNG files. Vector SVG downloads also strip out the solid background rectangle completely."
     ],
     [
       "Do QR codes created here ever expire or hit scan limits?",
-      "These are static codes with the destination text encoded right inside the pattern, so there's no middleman redirect server to shut down or throttle scans later."
+      "Destination text gets baked straight into the static matrix pattern. There's no middleman redirect server to shut off or meter scans later."
     ],
     [
       "Is it safe to generate a Wi-Fi or vCard QR code here?",
-      "Your browser builds, previews, and exports the QR image locally on your own machine. Passwords and contact details aren't sent across the network at all."
+      "Encoding, previewing, and file downloads all finish right inside your own browser tab. Passwords and personal contact details never travel across external servers."
     ],
     [
       "Why does the contrast readout change when transparency is turned on?",
-      "With no white box baked into the file, legibility depends on whatever color or material sits behind it. The contrast hint shifts to remind you to keep the underlying surface light and plain enough for cameras to read."
+      "Without a fixed white layer behind the modules, readability depends on whatever surface sits underneath. The hint switches to warn you to pick light, uncluttered backing materials."
     ]
   ],
   "sources": [

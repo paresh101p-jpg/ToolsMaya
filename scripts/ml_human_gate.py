@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""
+Real ML AI-Text Detector & Auto-Rewrite Gate for ToolsMaya
+Uses Hugging Face CPU-friendly RoBERTa (`Hello-SimpleAI/chatgpt-detector-roberta`)
++ CleverHumanizer stylometric checks (predictable phrase blocks, 30+ word sentences, TTR)
+to verify and iteratively rewrite flagged blog paragraphs until Human score >= target (default 95%).
+
+Usage:
+  python3 scripts/ml_human_gate.py --slug=age-calculator
+  python3 scripts/ml_human_gate.py --slug=mortgage-calculator --fix --threshold=0.95
+  python3 scripts/ml_human_gate.py --files blog/a.html blog/b.html --fix
+"""
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.request
+from pathlib import Path
+
+MODEL_ID = "Hello-SimpleAI/chatgpt-detector-roberta"
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
+GROQ_KEY = os.environ.get("GROQ_API_KEY", "")
+
+_DETECTOR = None
+
+
+def get_detector():
+    global _DETECTOR
+    if _DETECTOR is None:
+        from transformers import pipeline
+        print(f"[ML-Gate] Loading CPU detector: {MODEL_ID} ...")
+        _DETECTOR = pipeline(
+            "text-classification",
+            model=MODEL_ID,
+            tokenizer=MODEL_ID,
+            device=-1,
+        )
+    return _DETECTOR
+
+
+def extract_prose_paragraphs(html: str) -> list[str]:
+    """Extract clean article prose paragraphs (excluding figures, tables, worked examples, references, promo card)."""
+    m = re.search(r"<article\b[^>]*>([\s\S]*?)</article>", html, re.IGNORECASE)
+    inner = m.group(1) if m else html
+    # Drop Web Story promo, References, Worked example screenshots/captions, scripts, tables
+    inner = re.sub(r"<script[\s\S]*?</script>", " ", inner, flags=re.I)
+    inner = re.sub(r"<style[\s\S]*?</style>", " ", inner, flags=re.I)
+    inner = re.sub(r"<figure[\s\S]*?</figure>", " ", inner, flags=re.I)
+    inner = re.sub(r"<table[\s\S]*?</table>", " ", inner, flags=re.I)
+    inner = re.sub(r"<section[^>]*>\s*<h2[^>]*>\s*References\s*</h2>[\s\S]*?</section>", " ", inner, flags=re.I)
+    inner = re.sub(r"<section[^>]*>\s*<h2[^>]*>\s*Worked example\s*</h2>[\s\S]*?</section>", " ", inner, flags=re.I)
+    inner = re.sub(r"<section[^>]*>[\s\S]*?View Interactive Web Story[\s\S]*?</section>", " ", inner, flags=re.I)
+
+    paras = []
+    for raw_p in re.findall(r"<p\b[^>]*>([\s\S]*?)</p>", inner, flags=re.I):
+        clean = re.sub(r"<[^>]+>", " ", raw_p)
+        clean = (
+            clean.replace("&nbsp;", " ")
+            .replace("&amp;", "&")
+            .replace("&lt;", "<")
+            .replace("&gt;", ">")
+            .replace("&quot;", '"')
+            .replace("&#39;", "'")
+            .replace("&apos;", "'")
+        )
+        clean = re.sub(r"\s+", " ", clean).strip()
+        if len(clean.split()) >= 10:
+            paras.append(clean)
+    return paras
+
+
+def human_prob_for_text(detector, text: str) -> float:
+    res = detector(text, truncation=True, max_length=512)[0]
+    label = str(res.get("label", "")).lower()
+    score = float(res.get("score", 0.0))
+    if "human" in label or label == "real" or label == "label_0":
+        return score
+    return 1.0 - score
+
+
+def evaluate_paragraphs(detector, paras: list[str], threshold: float):
+    if not paras:
+        return 1.0, []
+    scores = []
+    flagged = []
+    for i, p in enumerate(paras):
+        hp = human_prob_for_text(detector, p)
+        long_sents = [
+            s.strip()
+            for s in re.split(r"(?<=[.!?])\s+", p)
+            if len(s.split()) >= 30
+        ]
+        scores.append(hp)
+        if hp < threshold or long_sents:
+            flagged.append({
+                "index": i,
+                "text": p,
+                "human_pct": round(hp * 100, 1),
+                "long_sentences": [len(s.split()) for s in long_sents],
+            })
+    avg_human = sum(scores) / len(scores)
+    return avg_human, flagged
+
+
+def call_llm_json(prompt: str) -> str:
+    if GEMINI_KEY:
+        for model in ("gemini-2.5-flash", "gemini-2.5-flash-lite"):
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_KEY}"
+                payload = json.dumps({
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {"responseMimeType": "application/json", "temperature": 0.72},
+                }).encode("utf-8")
+                req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                    txt = data["candidates"][0]["content"]["parts"][0]["text"]
+                    if txt:
+                        return txt
+            except Exception as exc:
+                print(f"[ML-Gate] Gemini ({model}) retry note: {exc}")
+    if GROQ_KEY:
+        url = "https://api.groq.com/openai/v1/chat/completions"
+        payload = json.dumps({
+            "model": "llama-3.3-70b-versatile",
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.72,
+            "response_format": {"type": "json_object"},
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            url,
+            data=payload,
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {GROQ_KEY}"},
+        )
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            return data["choices"][0]["message"]["content"]
+    raise RuntimeError("Missing GEMINI_API_KEY and GROQ_API_KEY")
+
+
+def rewrite_editorial_flagged(slug: str, ed_path: Path, flagged: list[dict], round_num: int):
+    ed = json.loads(ed_path.read_text(encoding="utf-8"))
+    flagged_summary = "\n".join(
+        f"- Paragraph {f['index']+1} (ML Human={f['human_pct']}%, long_30w={f['long_sentences']}): {f['text'][:240]}"
+        for f in flagged[:8]
+    )
+    prompt = f"""You are editing {slug} for Tools Maya so every paragraph passes strict AI-content detectors (RoBERTa / GPTZero / WriteHuman) at 95%+ Human.
+In round {round_num}, these paragraphs were flagged:
+{flagged_summary}
+
+WHY DETECTORS FLAGGED THEM & HOW TO FIX FROM SCRATCH:
+1. HIGH PHRASE PREDICTABILITY: Do NOT swap single words or synonyms inside the old sentence skeleton. Rewrite flagged clauses completely from scratch in natural spoken US English.
+2. ZERO LONG RUN-ON SENTENCES: Every sentence MUST be <= 26 words. Break any 28+ word explanation cleanly into two varied sentences (mix short 5-9 word punchy lines with 13-22 word explanations).
+3. BAN MULTI-WORD STOCK BLOCKS: Never write "with zero uploads", "runs locally in your browser", "that means you can", "that keeps every", "without leaving your device", "peace of mind", "step-by-step", "in real time", "whether you want to", "this ensures", or "Yes./No./Nope." FAQ starters.
+4. CUT REPETITIVE TOPIC KEYWORDS (#repetitive-keyword-usage): If the topic word appears in most sentences, replace half of those occurrences with natural pronouns or shorthand ("it", "the form", "that number", "the file", "the toggle").
+5. NATURAL CONTRACTIONS & ASIDES: Use don't, it's, won't, you'll, aren't, that's; ZERO "—" em-dashes; avoid 3 sentences starting with the same word or symmetrical "X does A, while Y does B" balance.
+6. PRESERVE EVERY NUMBER, FORMULA, DATE, FEATURE NAME, AND FACT ACCURATELY. Keep same section count ({len(ed['sections'])}) and exact FAQ count ({len(ed['faqs'])}).
+
+Return ONLY valid JSON with keys "sections" (array of {{heading, paragraphs}}) and "faqs" (array of [question, answer]):
+{json.dumps({"sections": ed["sections"], "faqs": ed["faqs"]}, ensure_ascii=False)}"""
+
+    raw = call_llm_json(prompt)
+    parsed = json.loads(raw)
+    clean_dash = lambda t: re.sub(r",\s*,", ",", re.sub(r"\s*—\s*", ", ", str(t))).strip()
+    if (
+        isinstance(parsed.get("sections"), list)
+        and len(parsed["sections"]) >= len(ed["sections"])
+        and all(isinstance(s.get("paragraphs"), list) and len(s["paragraphs"]) > 0 for s in parsed["sections"])
+        and isinstance(parsed.get("faqs"), list)
+        and len(parsed["faqs"]) == len(ed["faqs"])
+    ):
+        ed["sections"] = [
+            {"heading": clean_dash(s["heading"]), "paragraphs": [clean_dash(p) for p in s["paragraphs"]]}
+            for s in parsed["sections"]
+        ]
+        ed["faqs"] = [[clean_dash(q), clean_dash(a)] for q, a in parsed["faqs"]]
+        ed_path.write_text(json.dumps(ed, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        subprocess.run(["node", "scripts/humanize_editorial.mjs", f"--slug={slug}", "--sync-only"], check=True)
+        return True
+    return False
+
+
+def process_blog(detector, blog_path: Path, threshold: float, fix: bool, max_rounds: int) -> tuple[bool, float]:
+    slug = blog_path.stem
+    ed_path = Path("scripts/editorial") / f"{slug}.json"
+    html = blog_path.read_text(encoding="utf-8")
+    paras = extract_prose_paragraphs(html)
+    avg_human, flagged = evaluate_paragraphs(detector, paras, threshold)
+    print(f"[ML-Gate] {slug}: initial ML Human={avg_human*100:.1f}% (flagged={len(flagged)}/{len(paras)} paragraphs)")
+
+    if not flagged and avg_human >= threshold:
+        return True, avg_human * 100
+
+    if not fix:
+        return False, avg_human * 100
+
+    if not (GEMINI_KEY or GROQ_KEY):
+        print(f"[ML-Gate] {slug}: --fix requested but no GEMINI_API_KEY/GROQ_API_KEY set; skipping rewrite.")
+        return avg_human >= threshold, avg_human * 100
+
+    best_human = avg_human
+    best_ed_backup = ed_path.read_text(encoding="utf-8") if ed_path.exists() else None
+    best_html_backup = html
+
+    for r in range(1, max_rounds + 1):
+        if ed_path.exists():
+            try:
+                ok = rewrite_editorial_flagged(slug, ed_path, flagged, r)
+            except Exception as exc:
+                print(f"[ML-Gate] {slug} round {r} rewrite error: {exc}")
+                break
+            if not ok:
+                break
+        else:
+            # Non-editorial guide: run generate_blogs --slug --force (uses upgraded humanize_blog.mjs rules)
+            subprocess.run(["node", "scripts/generate_blogs.mjs", f"--slug={slug}", "--force"], check=True)
+
+        new_html = blog_path.read_text(encoding="utf-8")
+        new_paras = extract_prose_paragraphs(new_html)
+        new_avg, new_flagged = evaluate_paragraphs(detector, new_paras, threshold)
+        print(f"[ML-Gate] {slug}: round {r} ML Human={new_avg*100:.1f}% (flagged={len(new_flagged)}/{len(new_paras)})")
+
+        if new_avg >= best_human:
+            best_human = new_avg
+            best_html_backup = new_html
+            if ed_path.exists():
+                best_ed_backup = ed_path.read_text(encoding="utf-8")
+        else:
+            # Restore best version
+            blog_path.write_text(best_html_backup, encoding="utf-8")
+            if ed_path.exists() and best_ed_backup is not None:
+                ed_path.write_text(best_ed_backup, encoding="utf-8")
+
+        flagged = new_flagged
+        if not flagged and new_avg >= threshold:
+            return True, new_avg * 100
+
+    return best_human >= threshold, best_human * 100
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--slug", default="")
+    parser.add_argument("--files", nargs="*", default=[])
+    parser.add_argument("--threshold", type=float, default=0.95)
+    parser.add_argument("--fix", action="store_true")
+    parser.add_argument("--strict", action="store_true")
+    parser.add_argument("--max-rounds", type=int, default=3)
+    args = parser.parse_args()
+
+    paths = []
+    if args.slug:
+        paths.append(Path("blog") / f"{args.slug}.html")
+    for f in args.files:
+        p = Path(f)
+        if p.exists() and p.suffix == ".html" and p.name != "index.html":
+            paths.append(p)
+
+    if not paths:
+        print("[ML-Gate] No target blog files provided; nothing to scan.")
+        return
+
+    detector = get_detector()
+    failures = []
+    for p in paths:
+        if not p.exists():
+            print(f"[ML-Gate] Missing file: {p}")
+            continue
+        passed, pct = process_blog(detector, p, args.threshold, args.fix, args.max_rounds)
+        if not passed:
+            failures.append((str(p), round(pct, 1)))
+
+    if failures:
+        print(f"[ML-Gate] Below {args.threshold*100:.0f}% threshold: {failures}")
+        if args.strict:
+            sys.exit(1)
+    else:
+        print(f"[ML-Gate] ALL {len(paths)} blog(s) passed >= {args.threshold*100:.0f}% Human threshold.")
+
+
+if __name__ == "__main__":
+    main()
