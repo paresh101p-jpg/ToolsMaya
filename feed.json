@@ -33,6 +33,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/age-calculator",
+      "url": "https://toolsmaya.com/blog/age-calculator",
+      "title": "Age Calculator & Date Difference: Free Tool, Examples & FAQ",
+      "summary": "Calculate age from birthdate in years, months, days — or find the difference between any two dates. Total days, weeks, months, years. 100% local, no uploads.",
+      "image": "https://files.catbox.moe/npiwfl.webp",
+      "date_published": "2026-12-26T09:00:00Z",
+      "date_modified": "2026-12-26T09:00:00Z",
+      "tags": [
+        "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/credit-card-payoff-calculator",
       "url": "https://toolsmaya.com/blog/credit-card-payoff-calculator",
       "title": "Credit Card Payoff Guide: Avalanche vs Snowball & Windfall Math",
@@ -7703,8 +7721,8 @@
     {
       "id": "https://toolsmaya.com/blog/mortgage-calculator",
       "url": "https://toolsmaya.com/blog/mortgage-calculator",
-      "title": "Mortgage Calculator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Calculate monthly home loan payment with down payment, term, interest rate, PMI, property tax, home insurance, HOA and optional extra payment. Full.",
+      "title": "Mortgage Calculator Guide: P&I, Escrow, PMI & Payoff",
+      "summary": "Estimate your real monthly mortgage payment with property tax, insurance, HOA, and PMI, plus see how extra or bi-weekly payments cut interest.",
       "image": "https://files.catbox.moe/sbat0p.webp",
       "date_published": "2026-12-12T09:00:00Z",
       "date_modified": "2026-12-12T09:00:00Z",
@@ -7944,6 +7962,24 @@
       "date_modified": "2026-12-11T09:00:00Z",
       "tags": [
         "Statistics & Data"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/qr-code-generator",
+      "url": "https://toolsmaya.com/blog/qr-code-generator",
+      "title": "Create Transparent PNG & SVG QR Codes Locally | Tools Maya",
+      "summary": "Generate permanent, no-expiry QR codes for URLs, Wi-Fi, and vCards with real alpha-transparent PNG and SVG exports, custom colors, logo badges, and contrast checks.",
+      "image": "https://files.catbox.moe/w9b3nl.webp",
+      "date_published": "2026-12-11T09:00:00Z",
+      "date_modified": "2026-12-11T09:00:00Z",
+      "tags": [
+        "Image & Media"
       ],
       "authors": [
         {
@@ -8426,24 +8462,6 @@
       "title": "Passport & Visa Photo Maker: Free Tool, Examples, Tips & FAQ",
       "summary": "Make passport and visa photos for 30+ countries with auto face alignment, background cleanup, biometric guide checks and multi-photo print sheets — 100%.",
       "image": "https://files.catbox.moe/p97e25.webp",
-      "date_published": "2026-12-11T09:00:00Z",
-      "date_modified": "2026-12-11T09:00:00Z",
-      "tags": [
-        "Image & Media"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/qr-code-generator",
-      "url": "https://toolsmaya.com/blog/qr-code-generator",
-      "title": "QR Code Generator: Free Tool, Examples, Tips & FAQ",
-      "summary": "Create QR codes for URLs, Wi-Fi, email, SMS and vCards with gradient colours, custom shapes, UTM campaign tags, social templates, contacts CSV batch.",
-      "image": "https://files.catbox.moe/w9b3nl.webp",
       "date_published": "2026-12-11T09:00:00Z",
       "date_modified": "2026-12-11T09:00:00Z",
       "tags": [
@@ -10518,24 +10536,6 @@
       "date_modified": "2026-12-06T09:00:00Z",
       "tags": [
         "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/age-calculator",
-      "url": "https://toolsmaya.com/blog/age-calculator",
-      "title": "Age Calculator & Date Difference: Free Tool, Examples & FAQ",
-      "summary": "Calculate age from birthdate in years, months, days — or find the difference between any two dates. Total days, weeks, months, years. 100% local, no uploads.",
-      "image": "https://files.catbox.moe/npiwfl.webp",
-      "date_published": "2026-12-06T09:00:00Z",
-      "date_modified": "2026-12-06T09:00:00Z",
-      "tags": [
-        "General Utilities"
       ],
       "authors": [
         {

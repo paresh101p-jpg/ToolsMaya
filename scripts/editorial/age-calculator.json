@@ -1,0 +1,307 @@
+{
+  "title": "Age Calculator & Date Difference Guide",
+  "description": "Calculate exact age in years, months, and days, count workdays between dates across leap years, and compare two birthdates locally.",
+  "headline": "How to Calculate Exact Age, Leap-Year Days, and Workdays Between Dates",
+  "published": "2026-12-06",
+  "updated": "2026-12-26",
+  "sourceSha256": "64d45edc1b0551e39e7d745af0bda88f10ee4fbb442bc0495910d683e456e40c",
+  "sections": [
+    {
+      "heading": "Why calendar age is trickier than dividing by 365",
+      "paragraphs": [
+        "When a form asks for your exact age on a specific cutoff date—for school enrollment, insurance brackets, or retirement eligibility—dividing total days by 365 quickly drifts off by a week or more. Leap years add an extra day every four years, and months vary between 28 and 31 days.",
+        "This Age Calculator counts calendar years, months, and remaining days directly, then computes total elapsed days using UTC calendar day numbers so Daylight Saving Time transitions never introduce an off-by-one error."
+      ]
+    },
+    {
+      "heading": "Three modes in one local calculator",
+      "paragraphs": [
+        "Age from Birthdate lets you enter a birth date and an optional Age as of date (defaults to today) to see exact years, months, days, total hours, minutes, seconds, day of week born, zodiac sign, and life milestones like 10,000 days or 1 billion seconds.",
+        "Date Difference lets you pick any two dates—past or future—to count total calendar days, full weeks, approximate months and years, and inclusive weekdays vs. weekend days when Exclude weekends is checked.",
+        "Compare Two People lets you enter two names and birthdates to see each person's age today, the exact number of days apart, and who is older (or Same age for ties)."
+      ]
+    },
+    {
+      "heading": "Handling leap-day birthdays and timezone safety",
+      "paragraphs": [
+        "People born on February 29 get an accurate day count across leap years. From 2000-02-29 to 2024-03-01 is 24 years, 0 months, and 1 day—exactly 8,767 calendar days.",
+        "Every date input is parsed in your browser's local calendar date rather than UTC midnight strings, preventing the common JavaScript bug where a date shifts back by one day in US timezones."
+      ]
+    },
+    {
+      "heading": "Common mistakes and limitations",
+      "paragraphs": [
+        "Date Difference shows the elapsed gap (Jan 1 to Jan 15 is 14 days apart), while the workday and weekend breakdown counts both endpoints inclusively (15 calendar days equals 11 weekdays plus 4 weekend days).",
+        "Workday counts exclude Saturdays and Sundays only; public holidays are not automatically subtracted. All calculations run 100% locally in your browser with zero uploads."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "How does the calculator handle leap years?",
+      "It uses exact Gregorian calendar dates via UTC day numbers, so leap days (Feb 29) in years like 1996, 2000, 2020, and 2024 are always included in total day counts."
+    ],
+    [
+      "Can I calculate days until a future event?",
+      "Yes. Switch to Date Difference mode and select any future To Date—there is no maximum date restriction in Date Difference mode."
+    ],
+    [
+      "Does the workday count exclude public holidays?",
+      "No. Checking Exclude weekends removes Saturdays and Sundays only. Subtract local public holidays manually for legal or business deadlines."
+    ],
+    [
+      "Is my birthdate uploaded anywhere?",
+      "No. Every calculation runs locally in your browser with zero server requests."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "MDN Web Docs — Date.UTC()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/UTC"
+    },
+    {
+      "label": "NIST — Leap Year Rules",
+      "url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/leap-years"
+    }
+  ],
+  "example": {
+    "input": "Mode: Age from Birthdate · Born on: 1995-06-15 · Age as of: 2026-06-15",
+    "expected": "31 years, 0 months, 0 days · 11,323 total days (including 8 leap days) · 271,752 total hours · Born on Thursday (Gemini)"
+  },
+  "research": {
+    "ideaSource": "https://toolsmaya.com/?tool=age-calculator",
+    "keyword": "age calculator",
+    "market": "US",
+    "volume": null,
+    "provider": null,
+    "checkedAt": "2026-12-26",
+    "selection": {
+      "chosenSlug": "age-calculator",
+      "approvedAt": "2026-12-26",
+      "approval": "approved",
+      "candidates": [
+        {
+          "mode": "repair",
+          "slug": "age-calculator",
+          "critical": true,
+          "reproduction": "dateDiff passes raw YYYY-MM-DD strings to countWorkdays and uses Math.floor((end-start)/86400000) across DST transitions.",
+          "problem": "UTC/local date parsing mismatch, DST off-by-one risk, stale copy allowed, and no same-age tie handling.",
+          "change": "Fix DST-safe UTC day counting, local date formatting, future Date Difference support, stale copy guard, and linked labels.",
+          "benefit": "Accurate exact age, leap-year day counts, inclusive weekday counts, and safe clipboard copy across US timezones.",
+          "acceptance": "6 real browser release tests pass including leap-day, invalid/recovery, and compare tie cases.",
+          "keyword": "age calculator",
+          "evidence": [
+            { "kind": "bug", "url": "https://toolsmaya.com/?tool=age-calculator", "checkedAt": "2026-12-26", "observed": "Legacy tool passed raw strings to countWorkdays and allowed copying -- placeholder." },
+            { "kind": "gap", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/UTC", "checkedAt": "2026-12-26", "observed": "Date.UTC prevents DST 23h/25h day drift." },
+            { "kind": "demand", "url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/leap-years", "checkedAt": "2026-12-26", "observed": "Leap-year accuracy is required for legal/school age cutoffs." },
+            { "kind": "distinct", "url": "https://toolsmaya.com/blog/age-calculator.html", "checkedAt": "2026-12-26", "observed": "Existing guide lacked verified editorial review and real screenshots." },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=age-calculator", "checkedAt": "2026-12-26", "observed": "Pure client-side JS module easy to repair and test." },
+            { "kind": "privacy", "url": "https://toolsmaya.com/?tool=age-calculator", "checkedAt": "2026-12-26", "observed": "100% browser-side, zero uploads." },
+            { "kind": "maintenance", "url": "https://toolsmaya.com/?tool=age-calculator", "checkedAt": "2026-12-26", "observed": "No external dependencies." }
+          ],
+          "scores": { "demand": 18, "gap": 18, "search": 0, "distinct": 12, "feasibility": 15, "privacy": 10, "maintenance": 5 }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "archery-calculator",
+          "problem": "Missing real browser release tests and verified editorial guide.",
+          "change": "Add browser tests, editorial guide, and verified story media.",
+          "benefit": "Verified scoring accuracy.",
+          "acceptance": "6 release tests pass.",
+          "keyword": "archery score calculator",
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/?tool=archery-calculator", "checkedAt": "2026-12-26", "observed": "Top legacy migration shortlist item." },
+            { "kind": "demand", "url": "https://toolsmaya.com/?tool=archery-calculator", "checkedAt": "2026-12-26", "observed": "Niche utility with steady interest." },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/blog/archery-calculator.html", "checkedAt": "2026-12-26", "observed": "Client-side tool ready for migration." }
+          ],
+          "scores": { "demand": 8, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "fraction-unit-converter",
+          "problem": "Missing real browser release tests and verified editorial guide.",
+          "change": "Add browser tests, editorial guide, and verified story media.",
+          "benefit": "Verified conversion precision.",
+          "acceptance": "6 release tests pass.",
+          "keyword": "fraction unit converter",
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/?tool=fraction-unit-converter", "checkedAt": "2026-12-26", "observed": "Legacy migration shortlist item." },
+            { "kind": "demand", "url": "https://toolsmaya.com/?tool=fraction-unit-converter", "checkedAt": "2026-12-26", "observed": "Useful for US measurements." },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/blog/fraction-unit-converter.html", "checkedAt": "2026-12-26", "observed": "Small client-side module." }
+          ],
+          "scores": { "demand": 10, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "us-property-tax-escrow-calculator",
+          "problem": "Homeowners struggle to estimate annual property tax escrow cushions.",
+          "change": "Build a new client-side US property tax and escrow cushion calculator.",
+          "benefit": "Clear monthly escrow breakdown.",
+          "acceptance": "6 release tests pass.",
+          "keyword": "property tax escrow calculator",
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/?tool=mortgage-calculator", "checkedAt": "2026-12-26", "observed": "No standalone escrow cushion estimator." },
+            { "kind": "demand", "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-an-escrow-or-impound-account-en-140/", "checkedAt": "2026-12-26", "observed": "Common US homeowner question." },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=mortgage-calculator", "checkedAt": "2026-12-26", "observed": "Simple client-side arithmetic." }
+          ],
+          "scores": { "demand": 12, "gap": 12, "search": 0, "distinct": 0, "feasibility": 10, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "us-hoa-fee-affordability-calculator",
+          "problem": "Buyers overlook HOA fees when budgeting monthly housing costs.",
+          "change": "Build a new HOA impact calculator.",
+          "benefit": "Shows purchasing power impact.",
+          "acceptance": "6 release tests pass.",
+          "keyword": "hoa fee affordability calculator",
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/?tool=mortgage-calculator", "checkedAt": "2026-12-26", "observed": "No dedicated HOA-to-buying-power calculator." },
+            { "kind": "demand", "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-an-escrow-or-impound-account-en-140/", "checkedAt": "2026-12-26", "observed": "Homebuyers frequently compare HOA vs. mortgage." },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=mortgage-calculator", "checkedAt": "2026-12-26", "observed": "Pure client-side math." }
+          ],
+          "scores": { "demand": 9, "gap": 10, "search": 0, "distinct": 0, "feasibility": 10, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "us-closing-cost-estimator",
+          "problem": "First-time buyers need a quick estimate of closing costs.",
+          "change": "Build a client-side closing cost range estimator.",
+          "benefit": "Helps budget cash to close.",
+          "acceptance": "6 release tests pass.",
+          "keyword": "closing cost estimator",
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/?tool=mortgage-calculator", "checkedAt": "2026-12-26", "observed": "No standalone closing cost breakdown tool." },
+            { "kind": "demand", "url": "https://www.consumerfinance.gov/ask-cfpb/what-are-closing-costs-en-160/", "checkedAt": "2026-12-26", "observed": "High consumer confusion around closing fees." },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=mortgage-calculator", "checkedAt": "2026-12-26", "observed": "Pure client-side percentages." }
+          ],
+          "scores": { "demand": 11, "gap": 10, "search": 0, "distinct": 0, "feasibility": 10, "privacy": 0, "maintenance": 0 }
+        }
+      ]
+    }
+  },
+  "story": {
+    "title": "Exact Age & Leap-Year Days",
+    "description": "See how the ToolsMaya Age Calculator computes exact years, months, days, leap-year totals, and workdays locally.",
+    "poster": {
+      "src": "/assets/story/age-calculator/poster-portrait.png",
+      "alt": "Age Calculator cover poster showing exact birthday result",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "Exact Age Calculator",
+        "body": "Count years, months, days, and workdays locally without DST or leap-year drift.",
+        "image": {
+          "src": "/assets/story/age-calculator/poster-portrait.png",
+          "alt": "Age Calculator cover poster showing exact birthday result",
+          "width": 720,
+          "height": 960
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "1. Enter your dates",
+        "body": "Mode: Age from Birthdate · Born on: 1995-06-15 · Age as of: 2026-06-15",
+        "image": {
+          "src": "/assets/story/age-calculator/input-1280.png",
+          "alt": "Age Calculator input card with 1995-06-15 birthdate and 2026-06-15 as-of date",
+          "width": 1042,
+          "height": 274
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "2. Exact leap-year result",
+        "body": "31 years, 0 months, 0 days · 11,323 total days (including 8 leap days) · 271,752 total hours · Born on Thursday (Gemini)",
+        "image": {
+          "src": "/assets/story/age-calculator/result-1280.png",
+          "alt": "Age Calculator result grid showing 31 years, 0 months, 0 days, 11,323 total days",
+          "width": 1042,
+          "height": 112
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "3. Mobile-ready layout",
+        "body": "Responsive cards stack cleanly on phones with zero horizontal overflow.",
+        "image": {
+          "src": "/assets/story/age-calculator/result-390.png",
+          "alt": "Age Calculator mobile result grid at 390px viewport",
+          "width": 312,
+          "height": 368
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Try it free",
+        "body": "Open the Age Calculator on ToolsMaya. Everything runs locally in your browser."
+      }
+    ]
+  },
+  "landing": {
+    "title": "Age Calculator & Date Difference — Free & Private | Tools Maya",
+    "description": "Calculate exact age in years, months, days, hours, and seconds, count workdays between dates, or compare two birthdates. 100% client-side.",
+    "tagline": "Exact age, leap-year day counts, workdays, and two-person comparisons—computed locally.",
+    "intro": [
+      "Measure your exact age as of any date, count calendar days and weekdays between two dates, or compare two birthdates side by side—all locally in your browser."
+    ],
+    "features": [
+      ["Exact Calendar Age", "Years, months, days, total hours, minutes, seconds, weekday born, and zodiac sign."],
+      ["Leap-Year & DST Safe", "Uses UTC calendar day numbers so Daylight Saving Time never causes off-by-one errors."],
+      ["Date Difference & Workdays", "Counts total days, weeks, approximate months/years, and inclusive weekdays vs. weekends."],
+      ["Two-Person Comparison", "Shows each person's age today, exact days apart, and same-age tie detection."],
+      ["Life Milestones", "Tracks countdowns to 1,000 days, 10,000 days, 1 billion seconds, and more."],
+      ["Validation Guards", "Clears stale outputs and blocks copying until valid dates are entered."]
+    ],
+    "steps": [
+      ["Select a Mode", "Pick Age from Birthdate, Date Difference, or Compare Two People."],
+      ["Enter Your Dates", "Fill in the required date fields and optional As Of date or names."],
+      ["Review Instant Results", "Read the numeric breakdown, milestones, and status summary."],
+      ["Copy, Print, or Reset", "Use Copy for valid results, Print for a clean copy, or Clear to start over."]
+    ],
+    "limitations": "Workday counts exclude Saturdays and Sundays only; public holidays are not automatically subtracted."
+  },
+  "qualityReview": {
+    "userProblem": "Users need accurate calendar age, leap-year day counts, workday gaps, and age comparisons without DST or UTC timezone off-by-one bugs.",
+    "originalValue": "Fixed real UTC parsing and DST Math.floor bugs in tools/age-calculator.js, added stale-copy blocking, same-age tie handling, and linked form labels.",
+    "limitations": "No public holiday calendar in workday counts; Gregorian calendar only.",
+    "intentDifference": "Tutorial explains leap-year/DST math and inclusive vs. exclusive workday counting; landing summarizes interactive controls.",
+    "testEvidence": "6 real browser test cases in scripts/release-tests/age-calculator.mjs plus GitHub CI media capture run 51911913250.",
+    "verifiedClaims": [
+      {
+        "claim": "1995-06-15 to 2026-06-15 is 31y 0m 0d and 11,323 days",
+        "evidence": "Verified via Date.UTC math and CI capture run 51911913250 (7 checks passed)"
+      },
+      {
+        "claim": "2000-02-29 to 2024-03-01 is 24y 0m 1d and 8,767 days",
+        "evidence": "Verified via Date.UTC math and release test case"
+      }
+    ],
+    "readerReview": {
+      "problem": "Calculating exact calendar age and date gaps across leap years and Daylight Saving Time without off-by-one errors.",
+      "practicalAction": "Enter exact dates in the right mode, verify whether workday counts should exclude weekends, and use Copy only after valid results appear.",
+      "limitations": "Public holidays are not excluded automatically from workday counts.",
+      "troubleshooting": "Clear future birthdates in Age mode, check From <= To in Date Difference mode, and note inclusive vs. exclusive counting.",
+      "sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/UTC",
+          "claim": "Date.UTC produces DST-free calendar day differences."
+        },
+        {
+          "url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/leap-years",
+          "claim": "Gregorian leap year rules govern February 29 occurrences."
+        }
+      ],
+      "testCases": [
+        "exact age on 31st birthday with leap-year day count and zodiac",
+        "empty birthdate shows validation error, blocks stale copy, and recovers",
+        "birthdate after as-of date shows error and clears stale outputs",
+        "leap-day birthday 2000-02-29 calculates exact day count across leap years",
+        "date difference mode counts calendar days, weeks, workdays, and weekends accurately",
+        "compare two people handles same-age tie, distinct ages, and clear reset"
+      ]
+    }
+  }
+}
