@@ -41,19 +41,19 @@
   "faqs": [
     [
       "What charging loss percentage should I use for home charging?",
-      "A 10% loss is a practical starting point for typical Level 2 (240V) home charging. Level 1 (120V) charging often loses more, so you can test 12% to 15% if you plug into a standard household outlet."
+      "Start with 10% for a typical Level 2 (240V) home charger — that's usually right in the ballpark. Using a standard 120V wall outlet? Those lose a little more energy as heat, so try 12% to 15% for a fairer estimate."
     ],
     [
       "Can I enter US miles, MPG, and price per gallon?",
-      "Yes. Choose US / Imperial from the Unit System menu to enter monthly miles, EV efficiency in mi/kWh, gas price per gallon, and gas car efficiency in MPG."
+      "Yep! Just switch the Unit System menu to US / Imperial. You'll be able to type in monthly miles, mi/kWh, gas price per gallon, and your gas car's MPG straight off the window sticker."
     ],
     [
       "What happens if I clear an input or enter a number outside the allowed range?",
-      "An inline error banner explains which field needs fixing, all result cards clear to a dash so stale numbers are never shown, and the copy button stays disabled until every input is valid."
+      "You'll see a clear message telling you which box needs fixing. All result cards wipe clean to a dash so you never accidentally copy old numbers, and the Copy button stays paused until everything looks valid again."
     ],
     [
       "Does this tool save or upload my utility rate or driving data?",
-      "No. Every calculation runs locally in your browser without sending inputs to a server."
+      "Not a single thing leaves your browser. Everything calculates right on your device."
     ]
   ],
   "sources": [
