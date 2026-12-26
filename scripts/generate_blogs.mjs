@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { buildContent, kitFor, cleanEnd } from './tool_content.mjs';
-import { callHumanizerModel, humanizeHtmlFile } from './humanize_blog.mjs';
+import { callHumanizerModel, humanizeHtmlFile, scoreHumanization } from './humanize_blog.mjs';
 import { processEditorialSlug } from './humanize_editorial.mjs';
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
