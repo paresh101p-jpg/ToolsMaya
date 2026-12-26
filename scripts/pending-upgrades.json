@@ -378,9 +378,22 @@
         "Add to Calendar Integration: One-click export (.ics file or Google Calendar link) to save the release time and set reminder alarms"
       ],
       "discoveredAt": "2026-12-25T22:49:53.901Z"
+    },
+    {
+      "slug": "gta-6-fps-performance-estimator",
+      "name": "GTA 6 FPS Performance Estimator",
+      "category": "Gaming & Fun",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Bottleneck Analysis: Identifying whether the GPU, CPU, or RAM is the primary performance limiter for GTA 6",
+        "VRAM Usage Calculator: Estimating video memory consumption based on selected texture quality and resolution",
+        "FSR/DLSS Upscaling Simulator: Projecting frame rate boosts when enabling upscaling technologies"
+      ],
+      "discoveredAt": "2026-12-26T20:50:07.781Z"
     }
   ],
   "checkedToday": {
-    "gta-6-vehicle-upgrade-cost-calculator": "2026-12-26"
+    "gta-6-vehicle-upgrade-cost-calculator": "2026-12-26",
+    "gta-6-fps-performance-estimator": "2026-12-26"
   }
 }
