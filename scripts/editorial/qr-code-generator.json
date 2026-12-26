@@ -9,47 +9,47 @@
     {
       "heading": "Why transparent QR code exports save time in real designs",
       "paragraphs": [
-        "Most free QR generators drop a solid white box around every code. That is fine on a blank document, but it looks clumsy on colored flyers, product packaging, event badges, and presentation slides.",
-        "With the Transparent background (PNG/SVG) toggle inside Tools Maya, your exported PNG uses real alpha transparency and your exported SVG omits the solid background rectangle completely. That means you can place the code directly on top of your layout without manually masking or erasing a white square."
+        "Drop a standard QR download onto a dark wedding invite or a colored product box and you immediately get stuck with an ugly white square sitting right in the middle of your artwork.",
+        "Switching on the Transparent background (PNG/SVG) option avoids that cleanup altogether. Instead of painting a white backdrop behind the modules, the generator exports a true alpha-channel PNG or strips the solid background rectangle out of the SVG, so whatever color or paper texture sits behind your code shows cleanly through (as long as there's enough contrast to scan)."
       ]
     },
     {
       "heading": "How canvas alpha cutouts and clean SVGs work locally",
       "paragraphs": [
-        "Everything runs inside your browser with zero uploads. When you enable Transparent background, the canvas renderer skips filling the background rectangle and uses a destination-out composite cutout for eye interiors and the optional center logo badge.",
-        "For vector printing, the SVG exporter simply skips writing the outer background rect and background cutout paths so Adobe Illustrator, Figma, Canva, and Inkscape import clean, infinitely scalable vector paths."
+        "Nothing goes through an upload queue while you tweak colors or drop a logo into the middle. When transparency is checked, the HTML5 Canvas skips its base fill pass and punches out the corner finder interiors and center badge area with destination-out compositing.",
+        "On the vector side, SVG downloads simply leave out the full-canvas background rect element. Open the file in Figma or Illustrator and you just see crisp paths instead of having to hunt down and delete hidden white layers first."
       ]
     },
     {
       "heading": "Keeping transparent QR codes scannable on every phone",
       "paragraphs": [
-        "Transparency gives you layout flexibility, but scanners still rely on strong contrast between the QR modules and whatever sits behind them. If you drop a dark navy code over a busy photo or dark card, cameras may hesitate or fail.",
-        "Always place a transparent QR code over a light, uncluttered surface, preserve a quiet zone around all four edges, and test the final printed or exported design with both an iOS and Android camera before sharing."
+        "Transparent codes still follow one non-negotiable rule: phone cameras need clear contrast between the dark modules and the surface underneath. Putting a dark green code on top of a shadowed photo might look subtle on your monitor, yet cheap restaurant lighting can make half the phones at the table fail to lock onto the target.",
+        "Leave an empty quiet margin around all four sides, stick to pale solid backgrounds or muted gradients behind the code, and point both an iPhone and an Android camera at a test print before sending a batch to the printer."
       ]
     },
     {
       "heading": "Static no-expiry codes for URLs, Wi-Fi, and vCards",
       "paragraphs": [
-        "Unlike subscription platforms that wrap your link in a temporary redirect URL, Tools Maya encodes your URL, Wi-Fi credentials, email, SMS, or vCard directly into the QR pattern. That keeps every code static, permanent, and free from scan limits or surprise expiration paywalls."
+        "Plenty of free QR sites quietly route your link through their own tracking shortener and freeze the code two weeks later unless you pay monthly. This tool writes your URL, Wi-Fi login, email, SMS, or vCard text straight into the matrix itself, so the printed square works for as long as the page or network stays up."
       ]
     }
   ],
   "faqs": [
     [
       "Does the transparent QR code export keep real alpha transparency?",
-      "Yes. PNG exports keep corner pixels at alpha 0 using HTML5 Canvas cutouts, and SVG exports omit the solid background rectangle."
+      "It does. Downloaded PNGs leave background and corner cutout pixels at alpha 0 via Canvas compositing, while SVG exports omit the solid background rectangle completely."
     ],
     [
       "Do QR codes created here ever expire or hit scan limits?",
-      "No. Every code is static and encodes your data directly inside your browser, so there is no redirect server and no expiration date."
+      "These are static codes with the destination text encoded right inside the pattern, so there's no middleman redirect server to shut down or throttle scans later."
     ],
     [
       "Is it safe to generate a Wi-Fi or vCard QR code here?",
-      "Yes. All encoding, previewing, and downloads happen locally on your device. Nothing is uploaded to a remote server."
+      "Your browser builds, previews, and exports the QR image locally on your own machine. Passwords and contact details aren't sent across the network at all."
     ],
     [
       "Why does the contrast readout change when transparency is turned on?",
-      "Because the final background depends on the design surface behind the code. The tool reminds you to place transparent codes over a light, high-contrast surface for reliable scanning."
+      "With no white box baked into the file, legibility depends on whatever color or material sits behind it. The contrast hint shifts to remind you to keep the underlying surface light and plain enough for cameras to read."
     ]
   ],
   "sources": [
@@ -91,15 +91,58 @@
           "acceptance": "Checking Transparent background updates contrast hint, omits solid white background rect from exported SVG, and leaves PNG canvas corner pixel alpha at 0 while unchecking restores numeric contrast ratio readout.",
           "keyword": "transparent qr code generator png svg free",
           "evidence": [
-            { "kind": "demand", "url": "https://toolsmaya.com/?tool=qr-code-generator", "checkedAt": "2026-12-25", "observed": "64 public aggregate views (#2 in opportunity-research.mjs shortlist; weak prioritization signal)" },
-            { "kind": "gap", "url": "https://xunl.net/", "checkedAt": "2026-12-25", "observed": "Many free QR platforms lock SVG/transparent exports behind paid plans or dynamic redirect trials" },
-            { "kind": "search", "url": "https://toolsmaya.com/?tool=qr-code-generator", "checkedAt": "2026-12-25", "observed": "Search volume Not verified (Search Console credentials not configured in this host)" },
-            { "kind": "distinct", "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/globalCompositeOperation", "checkedAt": "2026-12-25", "observed": "Uses local canvas destination-out cutouts and clean SVG path omission with zero uploads" },
-            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=qr-code-generator", "checkedAt": "2026-12-25", "observed": "Small self-contained change in drawQR() and buildSVG()" },
-            { "kind": "privacy", "url": "https://toolsmaya.com/?tool=qr-code-generator", "checkedAt": "2026-12-25", "observed": "100% browser-side rendering with no redirect server" },
-            { "kind": "maintenance", "url": "https://toolsmaya.com/?tool=qr-code-generator", "checkedAt": "2026-12-25", "observed": "Covered by 4 deterministic Playwright release-test cases" }
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=qr-code-generator",
+              "checkedAt": "2026-12-25",
+              "observed": "64 public aggregate views (#2 in opportunity-research.mjs shortlist; weak prioritization signal)"
+            },
+            {
+              "kind": "gap",
+              "url": "https://xunl.net/",
+              "checkedAt": "2026-12-25",
+              "observed": "Many free QR platforms lock SVG/transparent exports behind paid plans or dynamic redirect trials"
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/?tool=qr-code-generator",
+              "checkedAt": "2026-12-25",
+              "observed": "Search volume Not verified (Search Console credentials not configured in this host)"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/globalCompositeOperation",
+              "checkedAt": "2026-12-25",
+              "observed": "Uses local canvas destination-out cutouts and clean SVG path omission with zero uploads"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=qr-code-generator",
+              "checkedAt": "2026-12-25",
+              "observed": "Small self-contained change in drawQR() and buildSVG()"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=qr-code-generator",
+              "checkedAt": "2026-12-25",
+              "observed": "100% browser-side rendering with no redirect server"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/?tool=qr-code-generator",
+              "checkedAt": "2026-12-25",
+              "observed": "Covered by 4 deterministic Playwright release-test cases"
+            }
           ],
-          "scores": { "demand": 17, "gap": 18, "search": 10, "distinct": 13, "feasibility": 15, "privacy": 10, "maintenance": 5 }
+          "scores": {
+            "demand": 17,
+            "gap": 18,
+            "search": 10,
+            "distinct": 13,
+            "feasibility": 15,
+            "privacy": 10,
+            "maintenance": 5
+          }
         },
         {
           "mode": "upgrade",
@@ -110,11 +153,34 @@
           "acceptance": "Exact EMI calculation matches standard amortization formula in desktop and mobile Chromium.",
           "keyword": "loan emi calculator online",
           "evidence": [
-            { "kind": "demand", "url": "https://toolsmaya.com/?tool=emi-calculator", "checkedAt": "2026-12-25", "observed": "55 public aggregate views in opportunity-research.mjs" },
-            { "kind": "gap", "url": "https://toolsmaya.com/blog/emi-calculator", "checkedAt": "2026-12-25", "observed": "Missing release-gate test contract and current story assets" },
-            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=emi-calculator", "checkedAt": "2026-12-25", "observed": "Pure JS math tool easy to verify" }
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=emi-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "55 public aggregate views in opportunity-research.mjs"
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/emi-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Missing release-gate test contract and current story assets"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=emi-calculator",
+              "checkedAt": "2026-12-25",
+              "observed": "Pure JS math tool easy to verify"
+            }
           ],
-          "scores": { "demand": 13, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 13,
+            "gap": 10,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 0,
+            "maintenance": 0
+          }
         },
         {
           "mode": "upgrade",
@@ -125,11 +191,34 @@
           "acceptance": "Redacted PDF export removes target text region without uploading files.",
           "keyword": "local pdf redactor no upload",
           "evidence": [
-            { "kind": "demand", "url": "https://toolsmaya.com/?tool=local-pdf-redactor", "checkedAt": "2026-12-25", "observed": "55 public aggregate views in opportunity-research.mjs" },
-            { "kind": "gap", "url": "https://toolsmaya.com/blog/local-pdf-redactor", "checkedAt": "2026-12-25", "observed": "Missing release-gate browser test and story assets" },
-            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=local-pdf-redactor", "checkedAt": "2026-12-25", "observed": "Requires fixture PDF generation in Playwright" }
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=local-pdf-redactor",
+              "checkedAt": "2026-12-25",
+              "observed": "55 public aggregate views in opportunity-research.mjs"
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/local-pdf-redactor",
+              "checkedAt": "2026-12-25",
+              "observed": "Missing release-gate browser test and story assets"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=local-pdf-redactor",
+              "checkedAt": "2026-12-25",
+              "observed": "Requires fixture PDF generation in Playwright"
+            }
           ],
-          "scores": { "demand": 12, "gap": 12, "search": 0, "distinct": 0, "feasibility": 10, "privacy": 0, "maintenance": 0 }
+          "scores": {
+            "demand": 12,
+            "gap": 12,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 10,
+            "privacy": 0,
+            "maintenance": 0
+          }
         },
         {
           "mode": "new",
@@ -140,11 +229,34 @@
           "acceptance": "Minifies synthetic SVG and strips comments/script tags locally.",
           "keyword": "svg optimizer online free",
           "evidence": [
-            { "kind": "gap", "url": "https://jakearchibald.github.io/svgomg/", "checkedAt": "2026-12-25", "observed": "Popular tool focuses on SVGO flags rather than simple privacy-first sanitization" },
-            { "kind": "feasibility", "url": "https://developer.mozilla.org/en-US/docs/Web/API/DOMParser", "checkedAt": "2026-12-25", "observed": "DOMParser handles SVG cleanly in browser" },
-            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-25", "observed": "100% client-side with zero uploads" }
+            {
+              "kind": "gap",
+              "url": "https://jakearchibald.github.io/svgomg/",
+              "checkedAt": "2026-12-25",
+              "observed": "Popular tool focuses on SVGO flags rather than simple privacy-first sanitization"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/DOMParser",
+              "checkedAt": "2026-12-25",
+              "observed": "DOMParser handles SVG cleanly in browser"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "100% client-side with zero uploads"
+            }
           ],
-          "scores": { "demand": 0, "gap": 12, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 8, "maintenance": 0 }
+          "scores": {
+            "demand": 0,
+            "gap": 12,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 8,
+            "maintenance": 0
+          }
         },
         {
           "mode": "new",
@@ -155,11 +267,34 @@
           "acceptance": "Splits synthetic CSV full-name column into first and last name columns.",
           "keyword": "split csv column online",
           "evidence": [
-            { "kind": "gap", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-25", "observed": "Catalog lacks dedicated CSV column splitter" },
-            { "kind": "feasibility", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Blob", "checkedAt": "2026-12-25", "observed": "Pure JS CSV parsing and Blob download" },
-            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-25", "observed": "Runs entirely in browser memory" }
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "Catalog lacks dedicated CSV column splitter"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/Blob",
+              "checkedAt": "2026-12-25",
+              "observed": "Pure JS CSV parsing and Blob download"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "Runs entirely in browser memory"
+            }
           ],
-          "scores": { "demand": 0, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 8, "maintenance": 0 }
+          "scores": {
+            "demand": 0,
+            "gap": 10,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 8,
+            "maintenance": 0
+          }
         },
         {
           "mode": "new",
@@ -170,11 +305,34 @@
           "acceptance": "Computes exact WCAG contrast ratio for black-on-white as 21:1.",
           "keyword": "color blindness contrast checker",
           "evidence": [
-            { "kind": "gap", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-25", "observed": "Catalog has general color tools but no combined CVD simulator + contrast checker" },
-            { "kind": "feasibility", "url": "https://www.w3.org/TR/WCAG21/", "checkedAt": "2026-12-25", "observed": "Well-documented relative luminance formula" },
-            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-25", "observed": "Pure client-side math" }
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "Catalog has general color tools but no combined CVD simulator + contrast checker"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://www.w3.org/TR/WCAG21/",
+              "checkedAt": "2026-12-25",
+              "observed": "Well-documented relative luminance formula"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-25",
+              "observed": "Pure client-side math"
+            }
           ],
-          "scores": { "demand": 0, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 8, "maintenance": 0 }
+          "scores": {
+            "demand": 0,
+            "gap": 10,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 8,
+            "maintenance": 0
+          }
         }
       ]
     }
