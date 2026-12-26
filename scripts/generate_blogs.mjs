@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { buildContent, kitFor, cleanEnd } from './tool_content.mjs';
 import { humanizeHtmlFile } from './humanize_blog.mjs';
+import { processEditorialSlug } from './humanize_editorial.mjs';
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const GROQ_API_KEY = process.env.GROQ_API_KEY || '';
@@ -150,6 +151,18 @@ for (const tool of targetTools) {
   const needsUpdate =
     force || !fs.existsSync(outPath) || tool.updatedAt === today;
   if (!needsUpdate) continue;
+
+  const editorialFile = path.resolve('scripts', 'editorial', `${tool.slug}.json`);
+  if (fs.existsSync(editorialFile) && fs.existsSync(outPath)) {
+    if (!process.argv.includes('--no-humanize')) {
+      try {
+        await processEditorialSlug(tool.slug);
+      } catch (err) {
+        console.warn(`[Editorial] Skipped ${tool.slug}: ${err.message}`);
+      }
+    }
+    continue;
+  }
 
   const c = buildContent(tool);
   const kit = kitFor(tool);

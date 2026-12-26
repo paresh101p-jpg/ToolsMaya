@@ -28,7 +28,7 @@ Build or repair a useful US-focused tool, verify it in real browsers, publish a 
 - Include original value: a verified example, decision guidance, pitfalls, limitations and source links relevant to specific factual claims.
 - Validate every numerical example independently against the actual tool and documented assumptions. Verify linked references and attribution.
 - Editorial review should judge usefulness, clarity and authenticity; AI-detector scores are not a reliable proof of human authorship.
-- Before finalizing any new or updated guide (`blog/<slug>.html`), run the 2-pass humanizer (`scripts/humanize_blog.mjs` / `node scripts/generate_blogs.mjs --slug=<slug> --force` with `GEMINI_API_KEY` or `GROQ_API_KEY`) to eliminate AI clichés, enforce natural sentence-length burstiness and contractions, and target 95%+ human readability while preserving all facts, tables, and links.
+- For EVERY new tool OR old tool update, write `scripts/editorial/<slug>.json` with ZERO `—` em-dashes, natural contractions (`don't`/`it's`/`you'll`/`won't`), and varied sentence length, then run `node scripts/humanize_editorial.mjs --slug=<slug>` (or `node scripts/generate_blogs.mjs --slug=<slug> --force` for non-editorial guides) while preserving all `<figure>` screenshots and syncing `FAQPage` JSON-LD. If API keys are absent locally, trigger `gh workflow run daily-blog-sync.yml -f slug=<slug>` after merge.
 - If factual, readability or authenticity checks fail, revise and rerun the article build and tests.
 - For construction examples, distinguish illustrative input defaults from safe engineering dimensions; refer to local code, frost depth and soil/site requirements where applicable.
 
