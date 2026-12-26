@@ -68,4 +68,40 @@ export const cases = [
       check(hint.includes('Contrast '), true, 'numeric contrast ratio hint is restored');
     }
   }
+
+  ,
+  {
+    kind: 'invalid',
+    name: 'empty input shows validation message on download click and recovers when URL is entered',
+    async run({ page, check }) {
+      const urlInput = page.locator('#qr-url, #qr-content, input[type="url"], textarea').first();
+      await urlInput.fill('');
+      await page.locator('#qr-svg').click();
+      const errText = (await page.locator('#qr-status').innerText().catch(() => '')).trim();
+      check(errText.includes('Add some content'), true, 'empty input shows download validation prompt');
+
+      await urlInput.fill('https://toolsmaya.com/?tool=qr-code-generator');
+      const downloadPromise = page.waitForEvent('download');
+      await page.locator('#qr-svg').click();
+      const dl = await downloadPromise;
+      check(Boolean(dl.suggestedFilename()), true, 'valid URL recovers SVG download cleanly');
+    }
+  },
+  {
+    kind: 'boundary',
+    name: 'standard SVG export includes solid background rect when transparent background is unchecked',
+    async run({ page, check }) {
+      const urlInput = page.locator('#qr-url, #qr-content, input[type="url"], textarea').first();
+      await urlInput.fill('https://toolsmaya.com');
+      await page.locator('#qr-bg-transparent').uncheck();
+      const downloadPromise = page.waitForEvent('download');
+      await page.locator('#qr-svg').click();
+      const dl = await downloadPromise;
+      const stream = await dl.createReadStream();
+      const chunks = [];
+      for await (const c of stream) chunks.push(c);
+      const svgText = Buffer.concat(chunks).toString('utf8');
+      check(svgText.includes('fill="#ffffff"'), true, 'opaque SVG export includes solid background rect');
+    }
+  }
 ];

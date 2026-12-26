@@ -388,25 +388,39 @@
     "limitations": "Transparent QR codes still need strong contrast against the surface behind them. Avoid placing dark codes over busy photos or dark backgrounds."
   },
   "qualityReview": {
-    "userProblem": "Designers often need QR codes without a solid white box for slides, packaging, and colored flyers, while avoiding paid generators that hijack static codes with expiring redirects.",
-    "originalValue": "Adds real alpha-transparent PNG and SVG export with honest contrast guidance directly inside Tools Maya's existing local, no-expiry QR Code Generator.",
-    "limitations": "Transparent exports depend on the contrast of the background surface in the user's final layout; busy or low-contrast surfaces reduce scanner reliability.",
-    "intentDifference": "The tool landing page focuses on creating and exporting QR codes immediately, while the guide explains alpha cutouts, SVG structure, and scannability best practices.",
-    "testEvidence": "Verified on GitHub Actions Ubuntu 24.04 Chromium via scripts/release-tests/qr-code-generator.mjs (normal SVG omission & hint, invalid empty input, boundary PNG alpha=0 corner pixel, repeat toggle restore).",
-    "verifiedClaims": [
-      {
-        "claim": "Transparent PNG exports preserve real alpha=0 corner pixels using canvas cutouts.",
-        "evidence": "tools/qr-code-generator.js drawQR() + boundary release test case"
-      },
-      {
-        "claim": "Transparent SVG exports omit the solid white background rectangle.",
-        "evidence": "tools/qr-code-generator.js buildSVG() + normal release test case"
-      },
-      {
-        "claim": "All 5 real Chromium screenshots captured and verified via GitHub Actions.",
-        "evidence": "GitHub Actions Capture Tool Media run 51795111575 artifact tool-media-qr-code-generator"
-      }
-    ]
+    "userProblem": "Designers and print creators need QR codes with real alpha-transparent backgrounds without paying for redirect subscriptions.",
+    "originalValue": "Documents local Canvas alpha cutout and SVG background omission, surface contrast requirements, and static no-expiry encoding.",
+    "limitations": "Does not track remote scan analytics or support custom CMYK spot-color print separations.",
+    "intentDifference": "The guide covers design contrast, canvas/SVG export internals, and static encoding, while the tool landing page introduces quick generator presets.",
+    "testEvidence": "Six Playwright browser cases in scripts/release-tests/qr-code-generator.mjs covering transparent SVG/PNG alpha cutout, empty input recovery, opaque SVG export, and contrast ratio toggle.",
+    "readerReview": {
+      "problem": "Most free generators bake an opaque white square behind QR codes, forcing designers to mask backgrounds by hand or pay for dynamic plans.",
+      "practicalAction": "Check Transparent background (PNG/SVG), leave a clean quiet margin on a light plain surface, and export SVG vectors or alpha-0 PNGs locally.",
+      "limitations": "Transparent codes cannot add server scan analytics and still fail camera focus if placed over busy or dark photography.",
+      "troubleshooting": "Explains empty-content validation prompts on export, why the contrast warning switches wording under transparency, and toggling opacity back on.",
+      "sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/globalCompositeOperation",
+          "claim": "Canvas destination-out compositing punches transparent interior finder and badge cutouts on PNG exports."
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Element/rect",
+          "claim": "Omitting the outer solid <rect> element leaves SVG backgrounds clean and transparent for vector tools."
+        },
+        {
+          "url": "https://www.iso.org/standard/83389.html",
+          "claim": "ISO/IEC 18004 QR codes require quiet zones and strong module-to-background contrast for reliable scanning."
+        }
+      ],
+      "testCases": [
+        "transparent background toggle updates contrast hint and omits solid SVG background rect",
+        "empty input keeps status honest without crashing export",
+        "transparent PNG export keeps real alpha transparency on canvas corner pixel",
+        "toggling transparent background off restores numeric contrast ratio readout",
+        "empty input shows validation message on download click and recovers when URL is entered",
+        "standard SVG export includes solid background rect when transparent background is unchecked"
+      ]
+    }
   },
   "story": {
     "title": "Transparent PNG & SVG QR Codes",
