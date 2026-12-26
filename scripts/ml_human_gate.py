@@ -105,15 +105,16 @@ def evaluate_paragraphs(detector, paras: list[str], threshold: float):
 
 
 def call_llm_json(prompt: str) -> str:
+    ua = {"Content-Type": "application/json", "User-Agent": "ToolsMaya-Humanizer/1.0"}
     if GEMINI_KEY:
-        for model in ("gemini-2.5-flash", "gemini-2.5-flash-lite"):
+        for model in ("gemini-3.1-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-3.5-flash-lite"):
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_KEY}"
                 payload = json.dumps({
                     "contents": [{"parts": [{"text": prompt}]}],
                     "generationConfig": {"responseMimeType": "application/json", "temperature": 0.72},
                 }).encode("utf-8")
-                req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+                req = urllib.request.Request(url, data=payload, headers=ua)
                 with urllib.request.urlopen(req, timeout=60) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                     txt = data["candidates"][0]["content"]["parts"][0]["text"]
@@ -132,7 +133,7 @@ def call_llm_json(prompt: str) -> str:
         req = urllib.request.Request(
             url,
             data=payload,
-            headers={"Content-Type": "application/json", "Authorization": f"Bearer {GROQ_KEY}"},
+            headers={**ua, "Authorization": f"Bearer {GROQ_KEY}"},
         )
         with urllib.request.urlopen(req, timeout=60) as resp:
             data = json.loads(resp.read().decode("utf-8"))

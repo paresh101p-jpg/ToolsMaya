@@ -54,7 +54,7 @@ jobs:
           if [ -n "${{ github.event.inputs.slug }}" ]; then
             node scripts/generate_blogs.mjs --slug=${{ github.event.inputs.slug }} --force
           else
-            node scripts/generate_blogs.mjs --force
+            node scripts/generate_blogs.mjs
           fi
       - name: ML RoBERTa Human-Tone Gate & Auto-Rewrite (95%+ Target)
         env:
