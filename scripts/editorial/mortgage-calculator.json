@@ -14,13 +14,267 @@
     "checkedAt": "2026-12-26",
     "selection": {
       "chosenSlug": "mortgage-calculator",
-      "approvedAt": "2026-12-26T10:50:01+05:30",
+      "approvedAt": "2026-12-26",
       "approval": "approved",
       "candidates": [
-        "mortgage-calculator",
-        "compound-interest-calculator",
-        "percentage-calculator",
-        "subscription-money-leak-calculator"
+        {
+          "mode": "repair",
+          "slug": "mortgage-calculator",
+          "problem": "Legacy Mortgage Calculator silently clamped invalid inputs to 0, converted 0% rent/appreciation inputs to 3%, divided years by months in buyCostN, and plotted single-month principal instead of cumulative principal.",
+          "change": "Fix rentIncrease/homeAppreciation 0% fallback, fix buyCostN horizon calculation, fix cumulative principal chart line, add honest validation that clears stale results and disables CSV export, plus 6 Playwright browser tests and verified story assets.",
+          "benefit": "Homebuyers get accurate escrow/PMI/rent-vs-buy numbers and clear alerts instead of silent bad math or stale CSV exports.",
+          "acceptance": "30-year fixed $400k home with 20% down at 6.5% yields $2,698/mo total ($2,023 P&I + $675 escrow); empty price and down > price show alerts and disable CSV export; 0% rate yields $1,000/mo on $240k/20yr.",
+          "keyword": "mortgage calculator",
+          "evidence": [
+            {
+              "kind": "bug",
+              "url": "https://toolsmaya.com/?tool=mortgage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Code inspection confirmed rentIncrease/homeAppreciation 0% fallback to 3%, buyCostN years/months mismatch, and drawChart plotting row.principal instead of cumulative principal"
+            },
+            {
+              "kind": "demand",
+              "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/",
+              "checkedAt": "2026-12-26",
+              "observed": "High everyday US homebuyer utility; search volume Not verified"
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/mortgage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Missing release-gate browser tests, current editorial digest, and verified story assets"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=mortgage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Pure client-side amortization math with deterministic expected outputs"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=mortgage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "100% local in browser with zero uploads"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/?tool=mortgage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Covered by 6 deterministic Playwright browser cases"
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/?tool=mortgage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "US monthly search volume Not verified"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Combines P&I, escrow, PMI drop-off, bi-weekly payoff, DTI, rent-vs-buy, and refinance break-even locally"
+            }
+          ],
+          "scores": {
+            "demand": 18,
+            "gap": 18,
+            "search": 8,
+            "distinct": 12,
+            "feasibility": 15,
+            "privacy": 10,
+            "maintenance": 5
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "compound-interest-calculator",
+          "problem": "Legacy Compound Interest Calculator lacks browser release tests and verified story assets.",
+          "change": "Add validation repair, Playwright test contract, refreshed guide, and Web Story.",
+          "benefit": "Savers can verify compounding projections with zero uploads.",
+          "acceptance": "Principal and recurring contributions match independent compounding formula.",
+          "keyword": "compound interest calculator",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/compound-interest-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Missing release tests and verified story assets"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Pure client-side compounding math"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Runs locally in browser with zero uploads"
+            }
+          ],
+          "scores": {
+            "demand": 0,
+            "gap": 14,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 0
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "percentage-calculator",
+          "problem": "Legacy 8-mode Percentage Calculator lacks browser release tests and verified story assets.",
+          "change": "Add 8-mode Playwright tests, refreshed guide, and Web Story.",
+          "benefit": "Users get verified step-by-step percentage calculations locally.",
+          "acceptance": "All 8 modes compute exact expected outputs and handle empty input cleanly.",
+          "keyword": "percentage calculator",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/percentage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Missing release tests and verified story assets"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=percentage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Pure client-side arithmetic"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Runs locally in browser with zero uploads"
+            }
+          ],
+          "scores": {
+            "demand": 0,
+            "gap": 13,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 0
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "subscription-money-leak-calculator",
+          "problem": "Households lose track of small recurring subscriptions and their multi-year opportunity cost.",
+          "change": "Build client-side recurring subscription tracker with 5-year and 10-year investment opportunity cost.",
+          "benefit": "Shows total annual subscription spend and potential invested value locally.",
+          "acceptance": "Sum of monthly items matches annual total and 5/10-year compounded projection.",
+          "keyword": "subscription cost calculator",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "No dedicated money-leak opportunity cost calculator"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Simple local JS math"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Runs locally in browser with zero uploads"
+            }
+          ],
+          "scores": {
+            "demand": 0,
+            "gap": 14,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 0
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "csv-column-splitter",
+          "problem": "Office users frequently need to split a combined CSV column into separate fields locally.",
+          "change": "Build client-side CSV delimiter column splitter with preview and download.",
+          "benefit": "Splits spreadsheets cleanly without uploading private files.",
+          "acceptance": "Splits synthetic full-name column into first and last name columns.",
+          "keyword": "split csv column online",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Catalog lacks dedicated CSV column splitter"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/Blob",
+              "checkedAt": "2026-12-26",
+              "observed": "Pure JS CSV parsing and Blob download"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Runs locally in browser with zero uploads"
+            }
+          ],
+          "scores": {
+            "demand": 0,
+            "gap": 12,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 0
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "color-blindness-contrast-check",
+          "problem": "UI designers need quick WCAG contrast and color-vision simulation on palette pairs.",
+          "change": "Build local hex pair WCAG contrast checker with color-vision preview.",
+          "benefit": "Catches unreadable color pairs before shipping UI.",
+          "acceptance": "Computes exact WCAG contrast ratio for black-on-white as 21:1.",
+          "keyword": "color blindness contrast checker",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "No combined CVD simulator and WCAG contrast checker"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://www.w3.org/TR/WCAG21/",
+              "checkedAt": "2026-12-26",
+              "observed": "Documented relative luminance formula"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Runs locally in browser with zero uploads"
+            }
+          ],
+          "scores": {
+            "demand": 0,
+            "gap": 12,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 0
+          }
+        }
       ]
     }
   },
@@ -32,19 +286,52 @@
       "A lender quote often highlights principal and interest alone, leaving out the taxes, insurance, HOA dues, and PMI that shape your actual monthly bill. Tools Maya's mortgage calculator breaks down the full payment, amortization schedule, debt-to-income ratios, rent-vs-buy horizon, and refinance break-even right in your browser."
     ],
     "features": [
-      ["Full Payment Breakdown", "Monthly P&I, property tax, home insurance, HOA, and PMI combined."],
-      ["Honest Input Validation", "Alerts on invalid numbers, clears stale totals, and disables CSV export."],
-      ["Bi-Weekly & Extra Payoff", "Compare accelerated schedules and extra principal savings."],
-      ["Affordability & DTI", "Max purchase price estimate plus front-end and back-end DTI badges."],
-      ["Cumulative Chart", "Visualizes cumulative principal, cumulative interest, and remaining balance."],
-      ["CSV Export", "Download full monthly or yearly amortization schedules locally."]
+      [
+        "Full Payment Breakdown",
+        "Monthly P&I, property tax, home insurance, HOA, and PMI combined."
+      ],
+      [
+        "Honest Input Validation",
+        "Alerts on invalid numbers, clears stale totals, and disables CSV export."
+      ],
+      [
+        "Bi-Weekly & Extra Payoff",
+        "Compare accelerated schedules and extra principal savings."
+      ],
+      [
+        "Affordability & DTI",
+        "Max purchase price estimate plus front-end and back-end DTI badges."
+      ],
+      [
+        "Cumulative Chart",
+        "Visualizes cumulative principal, cumulative interest, and remaining balance."
+      ],
+      [
+        "CSV Export",
+        "Download full monthly or yearly amortization schedules locally."
+      ]
     ],
     "steps": [
-      ["Enter loan details", "Choose currency, home price, down payment, interest rate, and term."],
-      ["Add escrow costs", "Enter annual property tax, home insurance, HOA fee, and PMI rate."],
-      ["Inspect breakdown", "Review the monthly payment bar, summary cards, and amortization table."],
-      ["Test payoff speed", "Toggle bi-weekly payments or add extra monthly/annual principal."],
-      ["Export schedule", "Download the amortization table as CSV for offline budgeting."]
+      [
+        "Enter loan details",
+        "Choose currency, home price, down payment, interest rate, and term."
+      ],
+      [
+        "Add escrow costs",
+        "Enter annual property tax, home insurance, HOA fee, and PMI rate."
+      ],
+      [
+        "Inspect breakdown",
+        "Review the monthly payment bar, summary cards, and amortization table."
+      ],
+      [
+        "Test payoff speed",
+        "Toggle bi-weekly payments or add extra monthly/annual principal."
+      ],
+      [
+        "Export schedule",
+        "Download the amortization table as CSV for offline budgeting."
+      ]
     ],
     "limitations": "Estimates only; lenders round interest and manage escrow adjustments differently, and tax, insurance, and HOA costs change over time."
   },
