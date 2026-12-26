@@ -1,0 +1,159 @@
+{
+  "slug": "mortgage-calculator",
+  "title": "Mortgage Calculator Guide: Estimate P&I, Escrow, PMI & Payoff Savings | Tools Maya",
+  "description": "Learn how to calculate your real monthly mortgage payment including property tax, insurance, HOA, and PMI, plus how extra or bi-weekly payments cut interest.",
+  "headline": "How to Estimate Your Real Monthly Mortgage Payment (Beyond Principal and Interest)",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-26",
+  "sourceSha256": "ecf2e9f76b09ceafd44a180b6e246b80af8cdbcf096693e40f1380a2d282e90f",
+  "category": "US Finance & Tax",
+  "research": {
+    "selection": {
+      "chosenSlug": "mortgage-calculator",
+      "approvedAt": "2026-12-26T10:50:01+05:30",
+      "approval": "approved",
+      "candidates": [
+        "mortgage-calculator",
+        "compound-interest-calculator",
+        "percentage-calculator",
+        "subscription-money-leak-calculator"
+      ]
+    }
+  },
+  "landing": {
+    "title": "Mortgage Calculator — Free P&I, Escrow, PMI & Payoff Planner | Tools Maya",
+    "description": "Calculate monthly home loan payments with taxes, insurance, HOA, PMI, bi-weekly acceleration, rent vs. buy, DTI, and refinance break-even privately in your browser.",
+    "tagline": "Estimate your real monthly home payment, escrow, PMI drop-off, and payoff savings locally.",
+    "intro": "A lender quote often highlights principal and interest alone, leaving out the taxes, insurance, HOA dues, and PMI that shape your actual monthly bill. Tools Maya's mortgage calculator breaks down the full payment, amortization schedule, debt-to-income ratios, rent-vs-buy horizon, and refinance break-even right in your browser.",
+    "features": [
+      "Full monthly P&I, property tax, home insurance, HOA, and PMI breakdown",
+      "Instant validation that clears stale results and prevents exporting invalid schedules",
+      "Bi-weekly payment toggle and extra monthly/annual principal acceleration",
+      "Affordability estimate, DTI ratio badges, and refinance break-even calculator",
+      "Cumulative principal, cumulative interest, and remaining balance chart",
+      "Exportable CSV amortization schedule in monthly or yearly views"
+    ],
+    "steps": [
+      "Choose your currency and enter the home price, down payment, interest rate, and loan term.",
+      "Add annual property tax, home insurance, monthly HOA dues, and PMI rate if putting less than 20% down.",
+      "Review the payment breakdown bar, summary cards, and monthly or yearly amortization schedule.",
+      "Toggle bi-weekly payments or enter extra principal payments to compare interest saved and payoff date.",
+      "Export the full amortization table to CSV for offline budgeting or lender comparison."
+    ],
+    "limitations": [
+      "Estimates only; lenders round interest and manage escrow adjustments differently.",
+      "Property tax assessments, insurance premiums, and HOA dues change over time."
+    ]
+  },
+  "example": {
+    "title": "Worked Example: $400,000 Home with 20% Down at 6.5%",
+    "inputs": [
+      "Home price: $400,000",
+      "Down payment: $80,000 (20%, so no PMI)",
+      "Loan amount: $320,000",
+      "Annual interest rate: 6.5% fixed, 30-year term (360 payments)",
+      "Property tax: $4,800/year ($400/month)",
+      "Home insurance: $1,500/year ($125/month)",
+      "HOA fee: $150/month"
+    ],
+    "outputs": [
+      "Principal & interest: $2,023/month",
+      "Estimated total monthly payment: $2,698/month",
+      "PMI: Not required (20% equity reached at closing)"
+    ],
+    "takeaway": "Escrow items add $675 per month on top of the $2,023 loan payment—roughly 25% of the total monthly housing bill."
+  },
+  "sections": [
+    {
+      "heading": "Why the lender's headline payment is rarely what you pay",
+      "paragraphs": [
+        "Most home shoppers start with a quick principal-and-interest number, then feel surprised when the actual escrow statement lands hundreds of dollars higher. Property taxes, homeowners insurance, HOA fees, and private mortgage insurance (PMI) all sit inside your real monthly budget.",
+        "Use the breakdown bar at the top of the calculator to see how much of your payment goes toward loan repayment versus ongoing ownership costs. On a 30-year fixed loan, early payments lean heavily toward interest before gradually shifting toward equity."
+      ]
+    },
+    {
+      "heading": "How PMI works and when it drops off",
+      "paragraphs": [
+        "If your down payment is below 20% of the purchase price, conventional lenders typically charge PMI until your loan-to-value ratio reaches 80% (or 78% for automatic termination under federal rules). The calculator models PMI as a percentage of the loan amount and shows the estimated month when your balance crosses the 80% threshold.",
+        "Putting extra cash toward principal early speeds up that drop-off date, saving both PMI charges and compounding interest."
+      ]
+    },
+    {
+      "heading": "Bi-weekly payments vs. adding a fixed extra amount",
+      "paragraphs": [
+        "Checking the bi-weekly option splits your monthly P&I into half-payments made every two weeks, which equals 13 full payments a year instead of 12. Even if your lender charges a fee to administer bi-weekly billing, you can get the same payoff acceleration by simply adding one-twelfth of your monthly P&I as extra principal each month.",
+        "Pair extra monthly payments with an annual lump sum (such as a tax refund or bonus) to see how many years come off your loan term."
+      ]
+    },
+    {
+      "heading": "Common mistakes when comparing loans",
+      "paragraphs": [
+        "Comparing a 15-year quote to a 30-year quote solely on monthly payment hides the huge gap in lifetime interest. Similarly, forgetting to enter zero for rent growth or home appreciation—or leaving old invalid numbers on screen—can skew rent-vs-buy decisions.",
+        "If you clear the home price, enter a negative value, or set a down payment above the purchase price, the updated calculator displays an alert, clears stale summary figures, and disables CSV export until the inputs are valid again."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is PMI required if I put 20% down?",
+      "answer": "No. Conventional mortgages generally waive PMI when your down payment is at least 20% of the home purchase price."
+    },
+    {
+      "question": "Does the calculator send my financial numbers to a server?",
+      "answer": "No. All mortgage, escrow, DTI, and refinance calculations run locally inside your browser."
+    },
+    {
+      "question": "Why does my refinance break-even say no break-even?",
+      "answer": "If the new rate and term produce a monthly P&I payment that is equal to or higher than your current payment, closing costs cannot be recovered through monthly savings alone."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CFPB: What is private mortgage insurance?",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "title": "Investor.gov: Compound Interest Calculator",
+      "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+      "checkedAt": "2026-12-26"
+    }
+  ],
+  "qualityReview": {
+    "userProblem": "Homebuyers need an accurate monthly housing payment that includes escrow, PMI, and extra payments without silently masking invalid inputs.",
+    "originalValue": "Fixes rent-vs-buy zero-percent fallback and interest-horizon math, fixes cumulative principal chart plotting, and adds honest validation that disables stale CSV export.",
+    "limitations": "Does not model adjustable-rate resets, local tax reassessment caps, or lender-specific closing cost roll-ins.",
+    "intentDifference": "The guide explains escrow, PMI drop-off, and payoff strategy, while the landing page highlights calculator features and quick steps.",
+    "testEvidence": "Six Playwright browser cases authored in scripts/release-tests/mortgage-calculator.mjs covering normal 30-year P&I/escrow, empty price recovery, down payment > price recovery, 0% rate boundary, bi-weekly + extra savings, and yearly/EUR toggle.",
+    "verifiedClaims": [
+      {
+        "claim": "20% down on a $400,000 home ($320,000 loan) at 6.5% for 30 years yields $2,023 P&I and $2,698 total with $675 escrow.",
+        "evidence": "Standard amortization formula verified independently and tested in scripts/release-tests/mortgage-calculator.mjs."
+      }
+    ],
+    "readerReview": {
+      "problem": "Readers want to know why lender quotes differ from actual monthly mortgage bills and how extra payments cut loan length.",
+      "practicalAction": "Enter home price, down payment, rate, term, and escrow fields to inspect the full monthly payment and PMI drop-off date.",
+      "limitations": "Explains that estimates do not replace lender Loan Estimates, escrow reviews, or tax advice.",
+      "troubleshooting": "Explains what happens on empty/invalid inputs, down payments above home price, and refinance scenarios with no break-even.",
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/",
+          "claim": "PMI generally applies below 20% down on conventional loans and ends as equity reaches required thresholds."
+        },
+        {
+          "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+          "claim": "Compounding and payment timing shape long-term interest totals."
+        }
+      ],
+      "testCases": [
+        "30-year fixed $400k home with 20% down calculates exact P&I and escrow",
+        "empty home price shows validation error, disables CSV export, and recovers",
+        "down payment exceeding home price shows alert and clears stale results",
+        "zero percent interest rate computes exact principal-only monthly payment",
+        "bi-weekly toggle and extra monthly payment reduce payoff time and save interest",
+        "schedule toggles cleanly between monthly and yearly views and supports EUR currency"
+      ]
+    }
+  }
+}

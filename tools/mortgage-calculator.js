@@ -189,27 +189,34 @@ function buildModel(inputs, currency) {
 
   // ----- Rent vs Buy -----
   const rentMo = Math.max(0, Number(inputs.rentMo) || 0);
-  const rentIncrease = Math.max(0, Number(inputs.rentIncrease) || 3) / 100;
-  const homeAppreciation = Math.max(0, Number(inputs.homeAppreciation) || 3) / 100;
+  const rawRentInc = inputs.rentIncrease === '' || inputs.rentIncrease == null ? 3 : Number(inputs.rentIncrease);
+  const rentIncrease = Math.max(0, Number.isFinite(rawRentInc) ? rawRentInc : 3) / 100;
+  const rawHomeApp = inputs.homeAppreciation === '' || inputs.homeAppreciation == null ? 3 : Number(inputs.homeAppreciation);
+  const homeAppreciation = Math.max(0, Number.isFinite(rawHomeApp) ? rawHomeApp : 3) / 100;
   const buyVsRentYears = Math.max(1, Math.round(Number(inputs.buyVsRentYears) || 5));
   let rentTotal = 0;
-  let rentBal = 0;
   for (let y = 0; y < buyVsRentYears; y++) {
     rentTotal += rentMo * 12 * Math.pow(1 + rentIncrease, y);
   }
-  // Rough equity after N years of buying (balance remaining).
+  // Exact balance, interest, and PMI over the first N years of buying.
   let buyBalAfterN = principal;
   let buyBalTmp = principal;
-  for (let m = 1; m <= buyVsRentYears * 12 && buyBalTmp > 0.005; m++) {
+  let buyInterestN = 0;
+  let buyPmiN = 0;
+  const horizonMonths = buyVsRentYears * 12;
+  for (let m = 1; m <= horizonMonths && buyBalTmp > 0.005; m++) {
     const interest = buyBalTmp * r;
     const extra = extraMo + biweeklyExtra + (m % 12 === 0 ? extraYr : 0);
+    const pmi = pmiApplies && buyBalTmp > pmiThreshold ? pmiMonthly : 0;
     const sched = Math.max(0, pi - interest);
     const toward = Math.min(buyBalTmp, sched + extra);
     buyBalTmp = Math.max(0, buyBalTmp - toward);
+    buyInterestN += interest;
+    buyPmiN += pmi;
     buyBalAfterN = buyBalTmp;
   }
   const equityAfterN = Math.max(0, price * Math.pow(1 + homeAppreciation, buyVsRentYears) - buyBalAfterN);
-  const buyCostN = totalInterest * (buyVsRentYears / Math.max(months, 1)) + escrowMo * buyVsRentYears * 12 + (pmiApplies ? pmiMonthly * buyVsRentYears * 12 : 0);
+  const buyCostN = buyInterestN + escrowMo * Math.min(horizonMonths, months) + buyPmiN;
 
   // ----- DTI -----
   const front = incomeMo > 0 ? ((monthlyOutflow / incomeMo) * 100) : null;
@@ -240,6 +247,53 @@ function refiBreakEven(model, refiRate, refiTerm, refiCosts) {
   if (savings <= 0) return { newPi, savings: 0, months: null, never: true };
   const months = costs / savings;
   return { newPi, savings, months, never: false };
+}
+
+function validateInputs(inputs) {
+  const errors = [];
+  const parseField = (raw) => {
+    const s = String(raw ?? '').trim();
+    if (s === '') return { empty: true, num: NaN };
+    const n = Number(s);
+    return { empty: false, num: n };
+  };
+
+  const price = parseField(inputs.price);
+  if (price.empty || !Number.isFinite(price.num) || price.num <= 0) {
+    errors.push('Enter a home price greater than 0.');
+  }
+
+  const down = parseField(inputs.down);
+  if (down.empty || !Number.isFinite(down.num) || down.num < 0) {
+    errors.push('Enter a down payment of 0 or more.');
+  } else if (Number.isFinite(price.num) && price.num > 0 && down.num > price.num) {
+    errors.push('Down payment cannot exceed the home price.');
+  }
+
+  const rate = parseField(inputs.rate);
+  if (rate.empty || !Number.isFinite(rate.num) || rate.num < 0 || rate.num > 20) {
+    errors.push('Enter an annual interest rate between 0% and 20%.');
+  }
+
+  const nonNegFields = [
+    ['tax', 'Property tax'],
+    ['ins', 'Home insurance'],
+    ['hoa', 'HOA fee'],
+    ['pmiRate', 'PMI rate'],
+    ['extraMo', 'Extra monthly payment'],
+    ['extraYr', 'Extra yearly payment'],
+    ['income', 'Gross annual income'],
+    ['otherDebts', 'Other monthly debts']
+  ];
+  for (const [key, label] of nonNegFields) {
+    const raw = String(inputs[key] ?? '').trim();
+    if (raw === '') continue;
+    const n = Number(raw);
+    if (!Number.isFinite(n) || n < 0) {
+      errors.push(`${label} cannot be negative.`);
+    }
+  }
+  return errors;
 }
 
 export function mount(container) {
@@ -317,6 +371,9 @@ export function mount(container) {
           <input id="mc-other-debts" type="number" value="0" min="0" step="100" placeholder="car, student, cards" style="${inputStyle}" />
         </label>
       </div>
+
+      <!-- Validation error banner -->
+      <div id="mc-error" role="alert" style="display:none;padding:12px 14px;border-radius:10px;border:1px solid #fecaca;background:#fef2f2;color:#991b1b;font-size:0.84rem;line-height:1.45;"></div>
 
       <!-- Hero result -->
       <div id="mc-hero" style="${cardStyle}gap:10px;"></div>
@@ -631,7 +688,7 @@ export function mount(container) {
       ctx.stroke();
     };
     drawLine((row) => row.cumInterest, '#ef4444');
-    drawLine((row) => row.principal, '#2563eb');
+    drawLine((row) => Math.max(0, m.principal - row.balance), '#2563eb');
     drawLine((row) => row.balance, '#10b981');
     ctx.fillStyle = '#64748b'; ctx.font = '10px system-ui';
     ctx.fillText('Months →', x0 + plotW - 40, yBase + 18);
@@ -683,6 +740,36 @@ export function mount(container) {
     if (processing) el.textContent = `Processing… ${text}`;
   };
 
+  const clearResultsForError = (errors) => {
+    model = null;
+    const errEl = q('mc-error');
+    errEl.style.display = 'block';
+    errEl.innerHTML = errors.map((e) => `<div>${e}</div>`).join('');
+    q('mc-hero').innerHTML = `<div style="font-size:0.86rem;color:var(--muted);">Fix the input error${errors.length > 1 ? 's' : ''} above to see your mortgage payment.</div>`;
+    q('mc-summary').innerHTML = '';
+    q('mc-afford').innerHTML = '';
+    q('mc-rentvsbuy-result').innerHTML = '';
+    q('mc-refi-result').innerHTML = '';
+    q('mc-dti-front').textContent = '—';
+    q('mc-dti-back').textContent = '—';
+    q('mc-dti-front-badge').textContent = '—';
+    q('mc-dti-back-badge').textContent = '—';
+    q('mc-dti-verdict').textContent = '—';
+    q('mc-dti-verdict').style.color = 'var(--muted)';
+    q('mc-sched').querySelector('thead').innerHTML = '';
+    q('mc-sched').querySelector('tbody').innerHTML = '';
+    const canvas = q('mc-chart');
+    if (canvas && canvas.getContext) {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    q('mc-csv').disabled = true;
+    const dl = q('mc-download');
+    dl.style.display = 'none';
+    dl.removeAttribute('href');
+    setStatus('Invalid input — results cleared', false);
+  };
+
   const render = () => {
     const inputs = {
       price: q('mc-price').value, down: q('mc-down').value, rate: q('mc-rate').value, term: q('mc-term').value,
@@ -694,6 +781,14 @@ export function mount(container) {
       homeAppreciation: q('mc-home-app').value, buyVsRentYears: q('mc-buy-years').value,
       currency
     };
+    const errors = validateInputs(inputs);
+    if (errors.length) {
+      clearResultsForError(errors);
+      return;
+    }
+    q('mc-error').style.display = 'none';
+    q('mc-error').textContent = '';
+    q('mc-csv').disabled = false;
     setStatus('Processing… 0%', true);
     // Defer so the "Processing" text is visible, then compute synchronously.
     setTimeout(() => {
