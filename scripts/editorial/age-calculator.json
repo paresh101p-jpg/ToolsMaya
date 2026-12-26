@@ -9,50 +9,50 @@
     {
       "heading": "Why dividing days by 365 gives you the wrong age",
       "paragraphs": [
-        "Divide elapsed days by 365 and your answer drifts off by a week or two. Months swing between 28 and 31 days. Leap years throw in an extra Feb 29 too.",
-        "That small error breaks school paperwork, insurance tiers, and pension cutoffs.",
-        "We step across actual month counts first instead of trusting a rough average. When counting total days, we pull UTC integer day numbers rather than local clock timestamps. Honestly, raw local timestamps break way too often during Daylight Saving shifts (we learned not to rely on them)."
+        "Quick mental division almost always lands a week or two off the real mark. Some months hold 28 or 30 nights; others stretch to 31. Every fourth cycle sneaks Feb 29 onto the wall calendar too.",
+        "Doesn't sound huge. Tell that to a school registrar or an insurance underwriter checking an exact cutoff.",
+        "Here's how we fixed the math inside Tools Maya: the engine walks real month lengths before totaling anything else. Behind the scenes, elapsed span uses UTC integer steps instead of local clock timestamps. Local clocks trip way too often whenever Daylight Saving switches roll around (we learned that lesson early on)."
       ]
     },
     {
       "heading": "Three tabs for one quick lookup",
       "paragraphs": [
-        "Most visitors only need one quick figure, so we split the screen into three clear modes.",
-        "Pick Age from Birthdate when you want years, months, and remaining days from any starting milestone. It also prints hours, minutes, and seconds lived. You get your birth weekday and zodiac sign too. Even fun milestones like 10,000 days or 1 billion seconds pop up right below.",
-        "Switch to Date Difference to count working gaps between deadlines. Tick Exclude weekends if Saturdays and Sundays shouldn't count. Need to check who is older? Compare Two People sets two profiles side by side and prints the exact gap (or Same age if they match)."
+        "People drop by for different kinds of timeline puzzles, which is why three separate modes sit across the top row.",
+        "Age from Birthdate needs a birth marker plus an optional reference target. Beyond regular years and months, you see hours, minutes, and seconds lived, your birth weekday, and zodiac sign. Look slightly lower and fun targets like 10,000 days or 1 billion seconds appear too.",
+        "Want business timing between office deadlines? Open Date Difference and check Exclude weekends to drop Saturdays and Sundays automatically. There's also Compare Two People for settling who's older down to the single hour (unless birthdays match, where it prints Same age)."
       ]
     },
     {
       "heading": "How we keep calendar boundaries honest",
       "paragraphs": [
-        "Have you noticed other sites shifting US birthdays backward by one day? That happens when software treats an input as UTC midnight.",
-        "We parse every selection strictly as your local wall date so it never jumps timezones. Leave a field blank or pick a birthday after your target year and an alert clears stale output right away. No silent bad totals survive on screen."
+        "Ever typed your birth info on a random site and watched it jump backward by twenty-four hours? Software that treats a bare date string as UTC midnight causes that bug across US timezones.",
+        "We parse every choice as a pure wall value on your device. Leave an input empty, or flip start and end out of order, and an alert wipes stale output immediately."
       ]
     },
     {
       "heading": "Counting rules and things to watch out for",
       "paragraphs": [
-        "Elapsed gap and inclusive workdays don't count the same way.",
-        "Jan 1 to Jan 15 measures 14 days apart, yet our weekday tally includes both endpoints (giving 11 weekdays and 4 weekend days). Also note that public holidays vary wildly by state and employer, so subtract court or bank holidays yourself. Everything runs right in the active tab, keeping private family records off outside servers."
+        "One catch trips up first-time visitors: simple elapsed gaps and inclusive workweek counts use different endpoints.",
+        "Going from Jan 1 to Jan 15 leaves 14 full nights between them. Yet the weekday grid includes both boundary dates, giving 11 office sessions alongside 4 weekend slots. Also remember public holidays vary by state and employer, so pull regional bank closures out yourself. Everything stays inside browser memory with zero outside server logs."
       ]
     }
   ],
   "faqs": [
     [
       "How does the calculator handle leap years?",
-      "It walks true Gregorian months via UTC integer day math. Any Feb 29 falling in 1996, 2000, 2020, or 2024 automatically lands inside the total count."
+      "True Gregorian calendar steps run on integer UTC math. Every Feb 29 from 1996, 2000, 2020, or 2024 automatically joins the running total."
     ],
     [
       "Can I calculate days until a future event?",
-      "Pick Date Difference and enter any upcoming year you want. We don't put an artificial cap on future countdowns."
+      "Hop into Date Difference and plug in any upcoming year you need. There isn't any upper limit blocking long countdowns."
     ],
     [
       "Does the workday count exclude public holidays?",
-      "Ticking Exclude weekends strips Saturdays and Sundays out, though built-in holiday lists aren't included. Subtract your regional bank or state holidays manually."
+      "Checking Exclude weekends filters Saturdays and Sundays only, not regional bank closures. Pull local court or payroll holidays out on your own."
     ],
     [
       "Is my birthdate uploaded anywhere?",
-      "Your browser holds everything in temporary memory while you type. Names and birth details stay purely on your own machine."
+      "Nothing leaves your browser tab while you type or test scenarios. Family dates and names stay strictly inside local memory."
     ]
   ],
   "sources": [
