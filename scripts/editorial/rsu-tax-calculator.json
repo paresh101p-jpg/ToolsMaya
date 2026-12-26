@@ -562,7 +562,8 @@
         "vest exceeding 1M applies 22 percent below and 37 percent above threshold",
         "custom federal rate mode switches calculation and hides under-withholding alert when matched",
         "empty or zero shares clears stale outputs disables exports and recovers on valid input",
-        "negative YTD wages or out-of-range state rate shows error and clears stale results"
+        "negative YTD wages or out-of-range state rate shows error and clears stale results",
+        "reset button restores defaults and repeats exact calculation deterministically"
       ]
     }
   }

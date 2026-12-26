@@ -117,4 +117,18 @@ export const cases = [
       check(await page.locator('#rsu-csv-btn').isDisabled(), true, 'csv button disabled on invalid state rate');
     },
   },
+  {
+    kind: 'repeat',
+    name: 'reset button restores defaults and repeats exact calculation deterministically',
+    async run({ page, check }) {
+      await page.locator('#rsu-shares').fill('250');
+      await page.locator('#rsu-state-rate').fill('9.3');
+      await page.waitForTimeout(100);
+      await page.locator('#rsu-reset-btn').click();
+      await page.waitForTimeout(100);
+      check((await page.locator('#rsu-gross').innerText()).trim(), '$15,000.00', 'reset restores $15,000 gross');
+      check((await page.locator('#rsu-total-tax').innerText()).trim(), '$5,197.50', 'reset restores default 5% state total tax');
+      check((await page.locator('#rsu-shares-sold').innerText()).trim(), '35 sh', 'reset restores 35 shares sold to cover');
+    },
+  },
 ];
