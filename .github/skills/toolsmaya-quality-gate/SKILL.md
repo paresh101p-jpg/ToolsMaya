@@ -29,6 +29,7 @@ Build or repair a useful US-focused tool, verify it in real browsers, publish a 
 - Validate every numerical example independently against the actual tool and documented assumptions. Verify linked references and attribution.
 - Editorial review should judge usefulness, clarity and authenticity; AI-detector scores are not a reliable proof of human authorship.
 - For EVERY new tool OR old tool update, write `scripts/editorial/<slug>.json` with ZERO `—` em-dashes, natural contractions (`don't`/`it's`/`you'll`/`won't`), and varied sentence length, then run `node scripts/humanize_editorial.mjs --slug=<slug>` (or `node scripts/generate_blogs.mjs --slug=<slug> --force` for non-editorial guides) while preserving all `<figure>` screenshots and syncing `FAQPage` JSON-LD. If API keys are absent locally, trigger `gh workflow run daily-blog-sync.yml -f slug=<slug>` after merge.
+- **Uniform Web Story Card:** Every tool blog (`blog/<slug>.html`) MUST end `<article>` with the standard `📱 View Interactive Web Story` gradient promo card and `Open Web Story →` button (`href="/stories/<slug>"`), matching `image-compressor` and `paycheck-calculator`. Never emit a plain `<p><a href="/stories/...">View ... Web Story</a></p>` or `btn-ghost` link.
 - If factual, readability or authenticity checks fail, revise and rerun the article build and tests.
 - For construction examples, distinguish illustrative input defaults from safe engineering dimensions; refer to local code, frost depth and soil/site requirements where applicable.
 

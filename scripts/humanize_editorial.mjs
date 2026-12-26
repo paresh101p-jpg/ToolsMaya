@@ -63,15 +63,28 @@ export function syncEditorialBlogHtml(slug, editorialObj) {
   }
   let html = fs.readFileSync(blogPath, 'utf8');
   const body = renderEditorialBody(editorialObj);
-  const storyLink = `<p style="margin:16px 0"><a href="/stories/${slug}">View the ${editorialObj.title.replace(/\s+Guide$/i, '')} Web Story →</a></p>`;
+  const toolLabel = (editorialObj.title || slug).replace(/\s+Guide$/i, '').trim();
+  const storyCard = `<section style="margin-top:20px;padding:18px;border-radius:14px;background:linear-gradient(135deg,rgba(99,102,241,0.18),rgba(14,165,233,0.15));border:1px solid rgba(125,211,252,0.35);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div>
+          <strong style="font-size:1.05rem;display:block;margin-bottom:4px;">📱 View Interactive Web Story</strong>
+          <span style="font-size:0.9rem;opacity:0.85;">Explore a visual walkthrough of ${toolLabel}.</span>
+        </div>
+        <a href="/stories/${slug}" style="padding:10px 18px;border-radius:999px;background:#3b82f6;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;">Open Web Story →</a>
+      </section>`;
 
   if (/<div data-editorial="verified-source">[\s\S]*?<\/section><\/div>/.test(html)) {
     html = html.replace(/<div data-editorial="verified-source">[\s\S]*?<\/section><\/div>/, body);
   } else if (/<div data-editorial-body="true">[\s\S]*?<\/section><\/div>/.test(html)) {
     html = html.replace(/<div data-editorial-body="true">[\s\S]*?<\/section><\/div>/, body);
   } else {
-    html = html.replace(/(<\/figure>\s*)[\s\S]*?(<\/article>)/, `$1\n  ${body}\n  ${storyLink}\n  $2`);
+    html = html.replace(/(<\/figure>\s*)[\s\S]*?(<\/article>)/, `$1\n  ${body}\n  ${storyCard}\n  $2`);
   }
+
+  // Normalize any plain/ghost Web Story link to the standard promo card
+  html = html.replace(
+    new RegExp(`<p[^>]*>\\s*<a[^>]*href="/stories/${slug}"[^>]*>[\\s\\S]*?Web Story[\\s\\S]*?</a>\\s*</p>`, 'i'),
+    storyCard
+  );
 
   // Sync FAQPage JSON-LD schema so release-gate.mjs deepEqual passes 100%
   if (Array.isArray(editorialObj.faqs) && editorialObj.faqs.length > 0) {
