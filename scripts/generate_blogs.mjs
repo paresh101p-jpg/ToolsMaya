@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { buildContent, kitFor, cleanEnd } from './tool_content.mjs';
-import { humanizeHtmlFile } from './humanize_blog.mjs';
+import { humanizeHtmlFile, scoreHumanization } from './humanize_blog.mjs';
 import { processEditorialSlug } from './humanize_editorial.mjs';
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
@@ -151,13 +151,24 @@ const CAT_COLORS = {
 
 for (const tool of targetTools) {
   const outPath = path.join(blogDir, `${tool.slug}.html`);
-  const needsUpdate =
-    force || !fs.existsSync(outPath) || tool.updatedAt === today;
+  const exists = fs.existsSync(outPath);
+  const editorialFile = path.resolve('scripts', 'editorial', `${tool.slug}.json`);
+  const isNewOrUpdatedToday = !exists || tool.updatedAt === today;
+
+  // Never overwrite an already-humanized blog in bulk --force mode, and never overwrite beyond MAX_BULK_HUMANIZE
+  let alreadyHumanized = false;
+  if (exists && !targetSlug && !isNewOrUpdatedToday && !fs.existsSync(editorialFile)) {
+    const curScore = scoreHumanization(fs.readFileSync(outPath, 'utf8'));
+    alreadyHumanized = curScore.score >= 85 && curScore.foundBans.length === 0 && curScore.emDashCount <= 1;
+  }
+
+  const needsUpdate = targetSlug
+    ? true
+    : isNewOrUpdatedToday || (force && !alreadyHumanized && (fs.existsSync(editorialFile) || aiHumanizeCount < MAX_BULK_HUMANIZE));
   if (!needsUpdate) continue;
 
-  const editorialFile = path.resolve('scripts', 'editorial', `${tool.slug}.json`);
-  if (fs.existsSync(editorialFile) && fs.existsSync(outPath)) {
-    if (!process.argv.includes('--no-humanize') && (targetSlug || tool.updatedAt === today || aiHumanizeCount < MAX_BULK_HUMANIZE)) {
+  if (fs.existsSync(editorialFile) && exists) {
+    if (!process.argv.includes('--no-humanize') && (targetSlug || isNewOrUpdatedToday || aiHumanizeCount < MAX_BULK_HUMANIZE)) {
       try {
         const edRes = await processEditorialSlug(tool.slug);
         if (edRes?.changed) aiHumanizeCount++;
