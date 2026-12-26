@@ -6,7 +6,7 @@
   <description>Step-by-step guides, examples and FAQs for free privacy-first browser tools: PDF redaction, image conversion, US converters, passport photos and mortgage maths.</description>
   <language>en-US</language>
   <copyright>© 2026 Tools Maya</copyright>
-  <lastBuildDate>Fri, 25 Dec 2026 09:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 26 Dec 2026 09:00:00 GMT</lastBuildDate>
   <generator>Tools Maya build_seo.mjs</generator>
   <atom:link href="https://toolsmaya.com/feed.xml" rel="self" type="application/rss+xml" />
   <image>
@@ -24,6 +24,39 @@
     <description>Copy-paste 72+ trending 9:16 AI image prompts for Google Flow, Gemini, and Nano Banana. Keep your real face and body proportions from any reference photo.</description>
     <media:content url="https://files.catbox.moe/uu5sk8.webp" medium="image" width="1200" height="630" />
     <media:thumbnail url="https://files.catbox.moe/uu5sk8.webp" width="1200" height="630" />
+  </item>
+  <item>
+    <title>How to Calculate Your Debt-to-Income Ratio for Loans | Tools Maya</title>
+    <link>https://toolsmaya.com/blog/how-to-calculate-debt-to-income-ratio</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/how-to-calculate-debt-to-income-ratio</guid>
+    <pubDate>Thu, 24 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>100% Local</category>
+    <description>Learn how to calculate your debt-to-income (DTI) ratio, why lenders care about it, and how to improve it before applying for a mortgage or loan.</description>
+    <media:content url="https://toolsmaya.comnull" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.comnull" width="1200" height="630" />
+  </item>
+  <item>
+    <title>How to Quit Your Job and Go Freelance Without Going Broke | Tools Maya</title>
+    <link>https://toolsmaya.com/blog/freelance-transition-guide-financial-roadmap</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/freelance-transition-guide-financial-roadmap</guid>
+    <pubDate>Wed, 23 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>100% Local</category>
+    <description>A practical step-by-step financial and operational roadmap to leave your 9-to-5, handle 1099 taxes, build client invoices, and exit professionally.</description>
+    <media:content url="https://toolsmaya.comnull" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.comnull" width="1200" height="630" />
+  </item>
+  <item>
+    <title>RSU Tax Calculator: How Much You Keep After Vesting</title>
+    <link>https://toolsmaya.com/blog/rsu-tax-calculator</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/rsu-tax-calculator</guid>
+    <pubDate>Sat, 26 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>US Finance &amp; Tax</category>
+    <description>Estimate US RSU vesting taxes with 22%/37% supplemental withholding, the 2026 Social Security cap, Medicare surcharges, state tax, and sell-to-cover shares.</description>
+    <media:content url="https://toolsmaya.comnull" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.comnull" width="1200" height="630" />
   </item>
   <item>
     <title>Compress Images to a Target KB Size Locally | Tools Maya</title>
@@ -44,8 +77,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>General Utilities</category>
     <description>Estimate cubic yards, concrete bags, rebar, weight, and cost for slabs, footings, columns, stairs, post holes, and curbs in US or metric units with zero uploads.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-concrete-calculator.webp?v=39b0c61675ca" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-concrete-calculator.webp?v=39b0c61675ca" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/uper84.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/uper84.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Create Transparent PNG &amp; SVG QR Codes Locally | Tools Maya</title>
@@ -66,30 +99,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>General Utilities</category>
     <description>Work out your semester GPA, the final exam score you need, and whether your cumulative GPA goal is realistic. Includes formulas and tested examples.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-gpa-grade-calculator.webp?v=6aea3fafd168" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gpa-grade-calculator.webp?v=6aea3fafd168" width="1200" height="630" />
-  </item>
-  <item>
-    <title>How to Calculate Your Debt-to-Income Ratio for Loans | Tools Maya</title>
-    <link>https://toolsmaya.com/blog/how-to-calculate-debt-to-income-ratio</link>
-    <guid isPermaLink="true">https://toolsmaya.com/blog/how-to-calculate-debt-to-income-ratio</guid>
-    <pubDate>Thu, 24 Dec 2026 09:00:00 GMT</pubDate>
-    <dc:creator>Tools Maya</dc:creator>
-    <category>100% Local</category>
-    <description>Learn how to calculate your debt-to-income (DTI) ratio, why lenders care about it, and how to improve it before applying for a mortgage or loan.</description>
-    <media:content url="https://toolsmaya.com/assets/og/blog-cover-fallback.webp" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/blog-cover-fallback.webp" width="1200" height="630" />
-  </item>
-  <item>
-    <title>How to Quit Your Job and Go Freelance Without Going Broke | Tools Maya</title>
-    <link>https://toolsmaya.com/blog/freelance-transition-guide-financial-roadmap</link>
-    <guid isPermaLink="true">https://toolsmaya.com/blog/freelance-transition-guide-financial-roadmap</guid>
-    <pubDate>Wed, 23 Dec 2026 09:00:00 GMT</pubDate>
-    <dc:creator>Tools Maya</dc:creator>
-    <category>100% Local</category>
-    <description>A practical step-by-step financial and operational roadmap to leave your 9-to-5, handle 1099 taxes, build client invoices, and exit professionally.</description>
-    <media:content url="https://toolsmaya.com/assets/og/blog-cover-fallback.webp" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/blog-cover-fallback.webp" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/eejr5y.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/eejr5y.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Loan EMI Calculator with Bi-Weekly Payoff &amp; Global Currencies | Tools Maya</title>
@@ -110,8 +121,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Estimate 2026 US, UK, AU, and India take-home pay after federal, state, and payroll taxes. Compare two offers side by side and export a CSV summary.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-paycheck-calculator.webp?v=2cc835e3a8ea" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-paycheck-calculator.webp?v=2cc835e3a8ea" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/gsmqx1.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/gsmqx1.webp" width="1200" height="630" />
   </item>
   <item>
     <title>ACA Premium Tax Credit &amp; Health Subsidy Estimator Guide</title>
@@ -121,8 +132,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Estimate your ACA marketplace premium tax credit from household size, MAGI, and Silver plan premium. See FPL %, expected contribution, monthly subsidy.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-aca-premium-tax-credit-health-subsidy-estimator.webp?v=4f6891e25825" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-aca-premium-tax-credit-health-subsidy-estimator.webp?v=4f6891e25825" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/nv5gkf.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/nv5gkf.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Accounts Receivable Aging Calculator Guide | Tools Maya</title>
@@ -143,8 +154,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>AI Image &amp; Design</category>
     <description>Generate detailed AI image prompts for logo design. Enter your brand name, industry, and style preferences to get ready-to-use Midjourney, DALL-E, or Stable.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-ai-logo-prompt-generator.webp?v=bcc591c7769d" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-ai-logo-prompt-generator.webp?v=bcc591c7769d" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/8fy37k.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/8fy37k.webp" width="1200" height="630" />
   </item>
   <item>
     <title>AI Paragraph Generator: Free Tool, Examples, Tips &amp; FAQ</title>
@@ -154,8 +165,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>AI Writing &amp; Prompts</category>
     <description>Generate a well-written paragraph from your topic or prompt. Pick a tone (professional, casual, persuasive, informative, or creative) and get a ready-to-use.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-ai-paragraph-generator.webp?v=e71d1ece7761" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-ai-paragraph-generator.webp?v=e71d1ece7761" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/npk9zm.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/npk9zm.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Amazon FBA Restock &amp; Reorder Point Planner Guide | Tools</title>
@@ -176,8 +187,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Writing &amp; Content</category>
     <description>Generate a structured blog post outline from your topic or keyword. Includes introduction, H2/H3 headings, key points, and a conclusion. 100% client-side.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-blog-post-outline-generator.webp?v=6f51af69e12c" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-blog-post-outline-generator.webp?v=6f51af69e12c" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/cvmksr.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/cvmksr.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Color Blindness Simulator &amp; Palette Accessibility Checker</title>
@@ -209,8 +220,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Business &amp; Startup</category>
     <description>Calculate Customer Acquisition Cost (CAC) — total sales and marketing spend divided by new customers acquired. Shows CAC per customer, payback period.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-customer-acquisition-cost-calculator.webp?v=fe202e200495" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-customer-acquisition-cost-calculator.webp?v=fe202e200495" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/h8nksi.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/h8nksi.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Exam Study Time Allocator: Free Tool, Examples, Tips &amp; FAQ</title>
@@ -220,8 +231,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Study &amp; Exam Prep</category>
     <description>Split your total available study hours across subjects using weightage and difficulty, then see a day-by-day plan until the exam. 100% client-side.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-exam-study-time-allocator.webp?v=aa1fef567c00" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-exam-study-time-allocator.webp?v=aa1fef567c00" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/22yvco.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/22yvco.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Freelance Late Payment Fee &amp; Interest Calculator Guide</title>
@@ -242,8 +253,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Marketing &amp; SEO</category>
     <description>Calculate Google Ads return on investment — enter ad spend, clicks, conversion rate, and average order value. Shows ROAS, profit, cost per conversion.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-google-ads-roi-calculator.webp?v=bfd4e269b560" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-google-ads-roi-calculator.webp?v=bfd4e269b560" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/xyxsxs.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/xyxsxs.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Home Affordability Calculator: Free Tool, Examples &amp; FAQ</title>
@@ -264,8 +275,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Instagram &amp; Reels Tools</category>
     <description>Generate catchy Instagram captions from your photo or video topic. Pick a vibe (funny, aesthetic, motivational, short, or question) and get several caption.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-instagram-caption-generator.webp?v=88ba420e0938" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-instagram-caption-generator.webp?v=88ba420e0938" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/vt2za2.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/vt2za2.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Invoice Payment Reminder Schedule Planner Guide | Tools Maya</title>
@@ -363,8 +374,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Resume &amp; Career</category>
     <description>Swap weak resume verbs (helped, worked, did, responsible for) for strong action verbs (spearheaded, optimized, led, delivered). Paste a bullet, pick.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-resume-action-verb-finder.webp?v=89c4281f9030" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-resume-action-verb-finder.webp?v=89c4281f9030" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/co9s8d.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/co9s8d.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Salary Negotiation Email Generator Guide | Tools Maya</title>
@@ -374,8 +385,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Jobs &amp; Interview</category>
     <description>Generate a professional salary negotiation email — enter your current offer, target salary, and key achievements. Get a polite, confident email template you.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-salary-negotiation-email-generator.webp?v=aa30c325a2f0" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-salary-negotiation-email-generator.webp?v=aa30c325a2f0" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/yk93bj.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/yk93bj.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Scholarship Eligibility &amp; Award Impact Calculator Guide</title>
@@ -440,8 +451,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>TikTok &amp; Shorts Tools</category>
     <description>Generate catchy TikTok captions from your video topic. Pick a vibe (funny, aesthetic, motivational, short, or question) and get several caption options.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-tiktok-caption-generator.webp?v=beefd554b28e" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-tiktok-caption-generator.webp?v=beefd554b28e" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/88a2ym.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/88a2ym.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Timed Reading Speed (WPM) Test &amp; Fluency Tracker Guide</title>
@@ -473,8 +484,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Teachers &amp; Classroom</category>
     <description>Calculate weighted final grades by entering each assessment (assignments, quizzes, midterms, finals) with its weight percentage and score. Shows weighted.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-weighted-grade-calculator.webp?v=6133e3885201" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-weighted-grade-calculator.webp?v=6133e3885201" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/rwacgs.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/rwacgs.webp" width="1200" height="630" />
   </item>
   <item>
     <title>YouTube Description Generator: Free Tool, Examples &amp; FAQ</title>
@@ -484,8 +495,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>YouTube Tools</category>
     <description>Generate SEO-friendly YouTube video descriptions from your video title and topic. Includes timestamps placeholder, hashtags, and a call-to-action. 100%.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-youtube-description-generator.webp?v=c6c089de5f9b" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-youtube-description-generator.webp?v=c6c089de5f9b" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/6glb6p.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/6glb6p.webp" width="1200" height="630" />
   </item>
   <item>
     <title>YouTube Title Generator: Free Tool, Examples, Tips &amp; FAQ</title>
@@ -495,8 +506,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Social Media &amp; Creators</category>
     <description>Generate catchy, click-worthy YouTube video titles from your topic or keyword. Pick a tone (clickbait, listicle, how-to, question, or comparison) and get.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-youtube-title-generator.webp?v=ac10ad3ae3c1" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-youtube-title-generator.webp?v=ac10ad3ae3c1" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/tfznm5.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/tfznm5.webp" width="1200" height="630" />
   </item>
   <item>
     <title>BOGO &amp; Multi-Buy Deal Value Calculator Guide | Tools Maya</title>
@@ -506,8 +517,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Shopping &amp; Deals</category>
     <description>Calculate the real value of BOGO and multi-buy deals. See effective price per item, savings percent, and total cost with global currency support.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-bogo-deal-value-calculator.webp?v=2badb8fcf05f" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-bogo-deal-value-calculator.webp?v=2badb8fcf05f" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/jk38jz.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/jk38jz.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Breaking News Banner &amp; Live Ticker Maker Guide | Tools Maya</title>
@@ -517,8 +528,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>News &amp; Media Tools</category>
     <description>Create broadcast-style breaking news banners and animated scrolling tickers in your browser. Export PNG, SVG, or self-contained embed code — 100% private.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-breaking-news-banner-ticker-maker.webp?v=9fec538c5be2" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-breaking-news-banner-ticker-maker.webp?v=9fec538c5be2" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/7452cf.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/7452cf.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Bulk QR Code Generator — From CSV or List Guide | Tools Maya</title>
@@ -528,8 +539,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>QR &amp; Barcode Tools</category>
     <description>Generate QR codes in bulk from a CSV or list. Preview, download individual PNGs, or export all as a ZIP — 100% client-side, no upload. Free, private.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-bulk-qr-code-generator.webp?v=047c7fea4a5a" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-bulk-qr-code-generator.webp?v=047c7fea4a5a" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/rum2gn.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/rum2gn.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Business Hours Sign Generator: Free Tool, Examples &amp; FAQ</title>
@@ -539,8 +550,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Local Business &amp; Services</category>
     <description>Create a clean printable business hours sign for your shop or office. Edit weekly hours, preview instantly, and download a PNG sign. Free, private.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-business-hours-sign-generator.webp?v=a28a2741ae99" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-business-hours-sign-generator.webp?v=a28a2741ae99" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/iuwpyc.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/iuwpyc.webp" width="1200" height="630" />
   </item>
   <item>
     <title>BYO API Key Language Translator: Free Tool, Examples &amp; FAQ</title>
@@ -550,8 +561,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Language &amp; Translation</category>
     <description>Translate text using your own API key (Google Cloud Translation or LibreTranslate-compatible endpoint). Runs from your browser only — no ToolsMaya server.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-byo-api-language-translator.webp?v=c94ad9b13bfe" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-byo-api-language-translator.webp?v=c94ad9b13bfe" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/fvjyg3.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/fvjyg3.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Chess ELO Rating Calculator: Free Tool, Examples, Tips &amp; FAQ</title>
@@ -561,8 +572,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Board &amp; Card Games</category>
     <description>Calculate chess ELO rating change after one or more games. Enter your rating, opponent ratings, results, and K-factor to get expected score and new rating.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-chess-elo-rating-calculator.webp?v=d3782bb8d911" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-chess-elo-rating-calculator.webp?v=d3782bb8d911" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/kvs83a.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/kvs83a.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Coupon Stack Savings Calculator: Free Tool, Examples &amp; FAQ</title>
@@ -583,8 +594,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Spreadsheet &amp; CSV Tools</category>
     <description>Merge multiple CSV files into one clean CSV in your browser. Match columns by header, remove duplicates, and download the combined file — 100% private.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-csv-merger-combiner.webp?v=4e24edbf9a1e" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-csv-merger-combiner.webp?v=4e24edbf9a1e" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/hfqf9q.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/hfqf9q.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Easter Date Calculator &amp; Holy Week Countdown Guide | Tools</title>
@@ -594,8 +605,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Festival &amp; Holiday</category>
     <description>Find Easter Sunday and Holy Week dates for any year (1900–2100) with a live countdown, key observances, and a downloadable PNG summary — 100% client-side.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-easter-date-calculator.webp?v=389b8f1a8aab" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-easter-date-calculator.webp?v=389b8f1a8aab" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/9zys3s.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/9zys3s.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Fantasy Cricket Points Calculator: Free Tool, Examples &amp; FAQ</title>
@@ -605,8 +616,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Sports &amp; Cricket</category>
     <description>Calculate fantasy cricket points from batting, bowling, and fielding performance for T20, ODI, and Test matches. Uses editable point values with instant.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-fantasy-cricket-points-calculator.webp?v=1448fa626fd9" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-fantasy-cricket-points-calculator.webp?v=1448fa626fd9" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/xp82ct.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/xp82ct.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Fantasy Football Points Calculator Guide | Tools Maya</title>
@@ -616,8 +627,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Football &amp; Soccer</category>
     <description>Calculate fantasy football points from match performance for GK, DEF, MID, and FWD. Editable scoring for goals, assists, clean sheets, cards, and saves.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-fantasy-football-points-calculator.webp?v=e4a21cfe5d2d" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-fantasy-football-points-calculator.webp?v=e4a21cfe5d2d" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/lrvpep.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/lrvpep.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Gold &amp; Silver Price Calculator: Free Tool, Examples &amp; FAQ</title>
@@ -627,8 +638,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Calculator &amp; Converter Tools</category>
     <description>Calculate gold and silver prices by weight, purity, making charges, tax, and discount. Supports global currencies and countries with an instant transparent.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp?v=1b666b0c97ef" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-gold-silver-price-calculator.webp?v=1b666b0c97ef" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/dnzf13.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/dnzf13.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Group Gift Contribution Split Calculator Guide | Tools Maya</title>
@@ -649,8 +660,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Astrology &amp; Panchang</category>
     <description>Generate your Lo Shu Grid from date of birth to see Driver (Moolank), Conductor (Bhagyank), Kua number, missing and repeating numbers, and plane strengths.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-lo-shu-grid-numerology-calculator.webp?v=2b6e3648ebc7" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-lo-shu-grid-numerology-calculator.webp?v=2b6e3648ebc7" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/jloywq.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/jloywq.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Markdown to PDF Converter: Free Tool, Examples, Tips &amp; FAQ</title>
@@ -660,8 +671,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>File Conversion Tools</category>
     <description>Convert Markdown to a clean PDF or HTML file in your browser. Live preview, A4/Letter sizes, custom margins, and one-click export — 100% private, no upload.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-markdown-to-pdf-converter.webp?v=637e167ad8e6" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-markdown-to-pdf-converter.webp?v=637e167ad8e6" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/dkfpnx.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/dkfpnx.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Printable Calendar Maker &amp; PDF Generator Guide | Tools Maya</title>
@@ -671,8 +682,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Date &amp; Calendar Tools</category>
     <description>Create a printable monthly or yearly calendar with custom events, country locale, and colors. Download as PDF or PNG — 100% client-side, no signup.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp?v=fcf4ebc972da" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-printable-calendar-maker.webp?v=fcf4ebc972da" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/r8kauz.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/r8kauz.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Sign PDF Online — Draw &amp; Place Signature Guide | Tools Maya</title>
@@ -682,8 +693,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>PDF &amp; Document Tools</category>
     <description>Sign any PDF in your browser by drawing, typing, or uploading your signature. Place it on any page and download the signed PDF instantly — 100% private.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-sign-pdf-online-free.webp?v=164519257ecf" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-sign-pdf-online-free.webp?v=164519257ecf" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/63qnca.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/63qnca.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Twitch Streamer Earnings Calculator Guide | Tools Maya</title>
@@ -726,8 +737,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Religion &amp; Spirituality</category>
     <description>Estimate Zakat (2.5%) on gold, silver, cash, investments, and assets after liabilities. Set Nisab and currency for your country — 100% client-side.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-zakat-calculator.webp?v=dd18b1d307fc" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-zakat-calculator.webp?v=dd18b1d307fc" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/jf9nvl.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/jf9nvl.webp" width="1200" height="630" />
   </item>
   <item>
     <title>ZIP File Creator — Compress Files to ZIP Guide | Tools Maya</title>
@@ -737,8 +748,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Compression &amp; Zip Tools</category>
     <description>Create a ZIP file from multiple files in your browser. Fast local compression with live progress and one-click download — 100% private, no upload.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-zip-file-creator.webp?v=876745cf40bb" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-zip-file-creator.webp?v=876745cf40bb" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/sru2hl.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/sru2hl.webp" width="1200" height="630" />
   </item>
   <item>
     <title>App Store &amp; Play Store Screenshot Size Checker Guide</title>
@@ -759,8 +770,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Image &amp; Media</category>
     <description>Generate barcode images (Code128, EAN-13, UPC-A) from text or numbers. Download as PNG — 100% client-side, no upload, no storage. Useful for inventory.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-barcode-generator.webp?v=010e8aeefbff" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-barcode-generator.webp?v=010e8aeefbff" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/vxiurv.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/vxiurv.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Brand Color Palette Generator: Free Tool, Examples &amp; FAQ</title>
@@ -770,8 +781,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Design &amp; Branding</category>
     <description>Generate tints, shades and color harmonies (monochromatic, complementary, analogous, triadic, tetradic) from a base brand color — with WCAG contrast checks.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-brand-color-palette-generator.webp?v=065edb4e94ef" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-brand-color-palette-generator.webp?v=065edb4e94ef" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/3pv23d.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/3pv23d.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Color Blindness Simulator: Free Tool, Examples, Tips &amp; FAQ</title>
@@ -781,8 +792,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Accessibility &amp; UX</category>
     <description>Upload an image and simulate how it looks with protanopia, deuteranopia or tritanopia color blindness. Runs entirely in the browser via canvas — no server.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-color-blindness-simulator.webp?v=ca2483dab205" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-color-blindness-simulator.webp?v=ca2483dab205" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/483zdn.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/483zdn.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Color Tint &amp; Shade Generator: Free Tool, Examples &amp; FAQ</title>
@@ -792,8 +803,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Color &amp; Palette</category>
     <description>Generate a full tint (lighter) and shade (darker) scale from one base color — hex, RGB and HSL for every step. Choose 6, 8, 10 or 12 steps. Free.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-color-tint-shade-generator.webp?v=513c5585dfd6" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-color-tint-shade-generator.webp?v=513c5585dfd6" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/yuul5i.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/yuul5i.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Credit Card Validator: Free Tool, Examples, Tips &amp; FAQ</title>
@@ -803,8 +814,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>US Finance &amp; Tax</category>
     <description>Validate credit card numbers using the Luhn algorithm, detect the card brand (Visa, Mastercard, Amex, Discover, etc.), and check the IIN/BIN range — 100%.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-credit-card-validator.webp?v=3f0fb93cb20e" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-credit-card-validator.webp?v=3f0fb93cb20e" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/x9cnw9.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/x9cnw9.webp" width="1200" height="630" />
   </item>
   <item>
     <title>DNS Propagation &amp; Record Checker: Free Tool, Examples &amp; FAQ</title>
@@ -814,8 +825,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Hosting &amp; Performance</category>
     <description>Check DNS records (A, AAAA, CNAME, MX, TXT, NS, SOA) across multiple public resolvers — Cloudflare, Google, Quad9 — in your browser. Unlimited lookups.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-dns-propagation-checker.webp?v=37ddec2cdd0c" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-dns-propagation-checker.webp?v=37ddec2cdd0c" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/9hav1u.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/9hav1u.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Download Time &amp; Data Transfer Calculator Guide | Tools Maya</title>
@@ -847,8 +858,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Typography &amp; Fonts</category>
     <description>Pair a Google Fonts heading font with a body font, preview with sample text, and copy the embed link, @import or CSS font-family stack. Free, client-side.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-google-font-pair-generator.webp?v=af4c418b21ce" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-google-font-pair-generator.webp?v=af4c418b21ce" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/vdshj7.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/vdshj7.webp" width="1200" height="630" />
   </item>
   <item>
     <title>HTTP Header &amp; cURL Builder: Free Tool, Examples, Tips &amp; FAQ</title>
@@ -880,8 +891,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Developer &amp; Security</category>
     <description>Generate HTML meta tags for SEO and social sharing — title, description, keywords, Open Graph (Facebook/LinkedIn), and Twitter Card tags. Copy.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-meta-tag-generator.webp?v=7c791817ff7c" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-meta-tag-generator.webp?v=7c791817ff7c" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/luvp6k.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/luvp6k.webp" width="1200" height="630" />
   </item>
   <item>
     <title>PDF Page Numberer &amp; Bates Stamper: Free Tool, Examples &amp; FAQ</title>
@@ -891,8 +902,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>PDF &amp; Document Tools</category>
     <description>Add page numbers, Bates numbers, or a custom text stamp to every page of a PDF — right in your browser. Choose page, Bates or custom mode, set start number.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-pdf-page-numberer.webp?v=a54a164ac09d" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-pdf-page-numberer.webp?v=a54a164ac09d" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/hyf60d.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/hyf60d.webp" width="1200" height="630" />
   </item>
   <item>
     <title>RACI Matrix Generator &amp; Responsibility Chart Guide | Tools</title>
@@ -946,8 +957,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>General Utilities</category>
     <description>Convert page titles, headings, or any text into clean SEO-friendly URL slugs. Lowercases text, replaces spaces with hyphens, strips special characters.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-url-slug-generator.webp?v=7fd7cf6647dd" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-url-slug-generator.webp?v=7fd7cf6647dd" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/z611j3.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/z611j3.webp" width="1200" height="630" />
   </item>
   <item>
     <title>Username Generator: Free Tool, Examples, Tips &amp; FAQ</title>
@@ -990,8 +1001,8 @@
     <dc:creator>Tools Maya</dc:creator>
     <category>Domain &amp; Website Tools</category>
     <description>Generate a valid XML sitemap from your URL list in the browser. Unlimited URLs, no uploads, no paywall. Set priority, changefreq, and lastmod, then download.</description>
-    <media:content url="https://toolsmaya.com/assets/og/tool-xml-sitemap-generator.webp?v=74c2c505a885" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-xml-sitemap-generator.webp?v=74c2c505a885" width="1200" height="630" />
+    <media:content url="https://files.catbox.moe/z31ma1.webp" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://files.catbox.moe/z31ma1.webp" width="1200" height="630" />
   </item>
   <item>
     <title>AC Size &amp; Cooling Load Calculator: Free Tool, Examples &amp; FAQ</title>
