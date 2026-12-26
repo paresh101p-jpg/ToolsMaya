@@ -1,0 +1,498 @@
+{
+  "title": "Mortgage Calculator Guide: P&I, Escrow, PMI & Payoff",
+  "description": "Estimate your real monthly mortgage payment with property tax, insurance, HOA, and PMI, plus see how extra or bi-weekly payments cut interest.",
+  "headline": "How to Estimate Your Real Monthly Mortgage Payment (Beyond Principal and Interest)",
+  "published": "2026-12-12",
+  "updated": "2026-12-26",
+  "sourceSha256": "ecf2e9f76b09ceafd44a180b6e246b80af8cdbcf096693e40f1380a2d282e90f",
+  "research": {
+    "keyword": "mortgage calculator",
+    "market": "US",
+    "ideaSource": "https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/",
+    "volume": null,
+    "provider": null,
+    "checkedAt": "2026-12-26",
+    "selection": {
+      "chosenSlug": "mortgage-calculator",
+      "approvedAt": "2026-12-26",
+      "approval": "approved",
+      "candidates": [
+        {
+          "mode": "repair",
+          "slug": "mortgage-calculator",
+          "problem": "Legacy Mortgage Calculator silently clamped invalid inputs to 0, converted 0% rent/appreciation inputs to 3%, divided years by months in buyCostN, and plotted single-month principal instead of cumulative principal.",
+          "change": "Fix rentIncrease/homeAppreciation 0% fallback, fix buyCostN horizon calculation, fix cumulative principal chart line, add honest validation that clears stale results and disables CSV export, plus 6 Playwright browser tests and verified story assets.",
+          "benefit": "Homebuyers get accurate escrow/PMI/rent-vs-buy numbers and clear alerts instead of silent bad math or stale CSV exports.",
+          "acceptance": "30-year fixed $400k home with 20% down at 6.5% yields $2,698/mo total ($2,023 P&I + $675 escrow); empty price and down > price show alerts and disable CSV export; 0% rate yields $1,000/mo on $240k/20yr.",
+          "keyword": "mortgage calculator",
+          "evidence": [
+            {
+              "kind": "bug",
+              "url": "https://toolsmaya.com/?tool=mortgage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Code inspection confirmed rentIncrease/homeAppreciation 0% fallback to 3%, buyCostN years/months mismatch, and drawChart plotting row.principal instead of cumulative principal"
+            },
+            {
+              "kind": "demand",
+              "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/",
+              "checkedAt": "2026-12-26",
+              "observed": "High everyday US homebuyer utility; search volume Not verified"
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/mortgage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Missing release-gate browser tests, current editorial digest, and verified story assets"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=mortgage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Pure client-side amortization math with deterministic expected outputs"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=mortgage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "100% local in browser with zero uploads"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/?tool=mortgage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Covered by 6 deterministic Playwright browser cases"
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/?tool=mortgage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "US monthly search volume Not verified"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Combines P&I, escrow, PMI drop-off, bi-weekly payoff, DTI, rent-vs-buy, and refinance break-even locally"
+            }
+          ],
+          "scores": {
+            "demand": 18,
+            "gap": 18,
+            "search": 8,
+            "distinct": 12,
+            "feasibility": 15,
+            "privacy": 10,
+            "maintenance": 5
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "compound-interest-calculator",
+          "problem": "Legacy Compound Interest Calculator lacks browser release tests and verified story assets.",
+          "change": "Add validation repair, Playwright test contract, refreshed guide, and Web Story.",
+          "benefit": "Savers can verify compounding projections with zero uploads.",
+          "acceptance": "Principal and recurring contributions match independent compounding formula.",
+          "keyword": "compound interest calculator",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/compound-interest-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Missing release tests and verified story assets"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Pure client-side compounding math"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Runs locally in browser with zero uploads"
+            }
+          ],
+          "scores": {
+            "demand": 0,
+            "gap": 14,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 0
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "percentage-calculator",
+          "problem": "Legacy 8-mode Percentage Calculator lacks browser release tests and verified story assets.",
+          "change": "Add 8-mode Playwright tests, refreshed guide, and Web Story.",
+          "benefit": "Users get verified step-by-step percentage calculations locally.",
+          "acceptance": "All 8 modes compute exact expected outputs and handle empty input cleanly.",
+          "keyword": "percentage calculator",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/percentage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Missing release tests and verified story assets"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=percentage-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Pure client-side arithmetic"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Runs locally in browser with zero uploads"
+            }
+          ],
+          "scores": {
+            "demand": 0,
+            "gap": 13,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 0
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "subscription-money-leak-calculator",
+          "problem": "Households lose track of small recurring subscriptions and their multi-year opportunity cost.",
+          "change": "Build client-side recurring subscription tracker with 5-year and 10-year investment opportunity cost.",
+          "benefit": "Shows total annual subscription spend and potential invested value locally.",
+          "acceptance": "Sum of monthly items matches annual total and 5/10-year compounded projection.",
+          "keyword": "subscription cost calculator",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "No dedicated money-leak opportunity cost calculator"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+              "checkedAt": "2026-12-26",
+              "observed": "Simple local JS math"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Runs locally in browser with zero uploads"
+            }
+          ],
+          "scores": {
+            "demand": 0,
+            "gap": 14,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 0
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "csv-column-splitter",
+          "problem": "Office users frequently need to split a combined CSV column into separate fields locally.",
+          "change": "Build client-side CSV delimiter column splitter with preview and download.",
+          "benefit": "Splits spreadsheets cleanly without uploading private files.",
+          "acceptance": "Splits synthetic full-name column into first and last name columns.",
+          "keyword": "split csv column online",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Catalog lacks dedicated CSV column splitter"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/Blob",
+              "checkedAt": "2026-12-26",
+              "observed": "Pure JS CSV parsing and Blob download"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Runs locally in browser with zero uploads"
+            }
+          ],
+          "scores": {
+            "demand": 0,
+            "gap": 12,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 0
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "color-blindness-contrast-check",
+          "problem": "UI designers need quick WCAG contrast and color-vision simulation on palette pairs.",
+          "change": "Build local hex pair WCAG contrast checker with color-vision preview.",
+          "benefit": "Catches unreadable color pairs before shipping UI.",
+          "acceptance": "Computes exact WCAG contrast ratio for black-on-white as 21:1.",
+          "keyword": "color blindness contrast checker",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "No combined CVD simulator and WCAG contrast checker"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://www.w3.org/TR/WCAG21/",
+              "checkedAt": "2026-12-26",
+              "observed": "Documented relative luminance formula"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-26",
+              "observed": "Runs locally in browser with zero uploads"
+            }
+          ],
+          "scores": {
+            "demand": 0,
+            "gap": 12,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 0
+          }
+        }
+      ]
+    }
+  },
+  "landing": {
+    "title": "Mortgage Calculator — Free P&I, Escrow & Payoff Planner",
+    "description": "Calculate monthly home loan payments with taxes, insurance, HOA, PMI, bi-weekly acceleration, rent vs. buy, DTI, and refinance break-even privately in your browser.",
+    "tagline": "Estimate your real monthly home payment, escrow, PMI drop-off, and payoff savings locally.",
+    "intro": [
+      "A lender quote often highlights principal and interest alone, leaving out the taxes, insurance, HOA dues, and PMI that shape your actual monthly bill. Tools Maya's mortgage calculator breaks down the full payment, amortization schedule, debt-to-income ratios, rent-vs-buy horizon, and refinance break-even right in your browser."
+    ],
+    "features": [
+      [
+        "Full Payment Breakdown",
+        "Monthly P&I, property tax, home insurance, HOA, and PMI combined."
+      ],
+      [
+        "Honest Input Validation",
+        "Alerts on invalid numbers, clears stale totals, and disables CSV export."
+      ],
+      [
+        "Bi-Weekly & Extra Payoff",
+        "Compare accelerated schedules and extra principal savings."
+      ],
+      [
+        "Affordability & DTI",
+        "Max purchase price estimate plus front-end and back-end DTI badges."
+      ],
+      [
+        "Cumulative Chart",
+        "Visualizes cumulative principal, cumulative interest, and remaining balance."
+      ],
+      [
+        "CSV Export",
+        "Download full monthly or yearly amortization schedules locally."
+      ]
+    ],
+    "steps": [
+      [
+        "Enter loan details",
+        "Choose currency, home price, down payment, interest rate, and term."
+      ],
+      [
+        "Add escrow costs",
+        "Enter annual property tax, home insurance, HOA fee, and PMI rate."
+      ],
+      [
+        "Inspect breakdown",
+        "Review the monthly payment bar, summary cards, and amortization table."
+      ],
+      [
+        "Test payoff speed",
+        "Toggle bi-weekly payments or add extra monthly/annual principal."
+      ],
+      [
+        "Export schedule",
+        "Download the amortization table as CSV for offline budgeting."
+      ]
+    ],
+    "limitations": "Estimates only; lenders round interest and manage escrow adjustments differently, and tax, insurance, and HOA costs change over time."
+  },
+  "example": {
+    "input": "$400,000 home price, $80,000 down (20%), 6.5% fixed 30-year rate, $4,800/yr property tax, $1,500/yr insurance, $150/mo HOA",
+    "expected": "$2,698/mo total payment ($2,023 P&I + $675 escrow), $320,000 loan amount, PMI not required"
+  },
+  "story": {
+    "title": "Mortgage Payment & Escrow Walkthrough",
+    "description": "Quick visual guide showing real monthly mortgage P&I, escrow, PMI drop-off, and payoff savings.",
+    "poster": {
+      "src": "/assets/story/mortgage-calculator/poster-portrait.png",
+      "alt": "Tools Maya Mortgage Calculator preview rendered on a portrait card",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "See beyond principal and interest",
+        "body": "Property tax, insurance, and HOA fees can add hundreds of dollars on top of a lender's headline quote.",
+        "image": {
+          "src": "/assets/story/mortgage-calculator/result-390.png",
+          "alt": "Tools Maya Mortgage Calculator monthly payment breakdown on mobile",
+          "width": 312,
+          "height": 235
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Enter your loan and escrow numbers",
+        "body": "Tested input: $400,000 home price, $80,000 down (20%), 6.5% fixed 30-year rate, $4,800/yr property tax, $1,500/yr insurance, $150/mo HOA.",
+        "image": {
+          "src": "/assets/story/mortgage-calculator/input-1280.png",
+          "alt": "Mortgage Calculator input form with $400,000 home price and 20% down",
+          "width": 1042,
+          "height": 287
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Review the real monthly total",
+        "body": "Observed output: $2,698/mo total payment ($2,023 P&I + $675 escrow), $320,000 loan amount, PMI not required.",
+        "image": {
+          "src": "/assets/story/mortgage-calculator/result-1280.png",
+          "alt": "Mortgage Calculator hero result showing $2,698 monthly payment breakdown",
+          "width": 1042,
+          "height": 141
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Avoid invalid or stale exports",
+        "body": "Invalid inputs show a clear alert, clear stale totals, and disable CSV export until fixed.",
+        "image": {
+          "src": "/assets/story/mortgage-calculator/input-390.png",
+          "alt": "Mortgage Calculator mobile inputs with currency and loan fields",
+          "width": 312,
+          "height": 321
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Try the Mortgage Calculator",
+        "body": "Run private P&I, escrow, PMI, bi-weekly, and refinance checks locally on Tools Maya."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "heading": "Why the lender's headline payment is rarely what you pay",
+      "paragraphs": [
+        "Most home shoppers start with a quick principal-and-interest number, then feel surprised when the actual escrow statement lands hundreds of dollars higher. Property taxes, homeowners insurance, HOA fees, and private mortgage insurance (PMI) all sit inside your real monthly budget.",
+        "Use the breakdown bar at the top of the calculator to see how much of your payment goes toward loan repayment versus ongoing ownership costs. On a 30-year fixed loan, early payments lean heavily toward interest before gradually shifting toward equity."
+      ]
+    },
+    {
+      "heading": "How PMI works and when it drops off",
+      "paragraphs": [
+        "If your down payment is below 20% of the purchase price, conventional lenders typically charge PMI until your loan-to-value ratio reaches 80% (or 78% for automatic termination under federal rules). The calculator models PMI as a percentage of the loan amount and shows the estimated month when your balance crosses the 80% threshold.",
+        "Putting extra cash toward principal early speeds up that drop-off date, saving both PMI charges and compounding interest."
+      ]
+    },
+    {
+      "heading": "Bi-weekly payments vs. adding a fixed extra amount",
+      "paragraphs": [
+        "Checking the bi-weekly option splits your monthly P&I into half-payments made every two weeks, which equals 13 full payments a year instead of 12. Even if your lender charges a fee to administer bi-weekly billing, you can get the same payoff acceleration by simply adding one-twelfth of your monthly P&I as extra principal each month.",
+        "Pair extra monthly payments with an annual lump sum (such as a tax refund or bonus) to see how many years come off your loan term."
+      ]
+    },
+    {
+      "heading": "Common mistakes when comparing loans",
+      "paragraphs": [
+        "Comparing a 15-year quote to a 30-year quote solely on monthly payment hides the huge gap in lifetime interest. Similarly, forgetting to enter zero for rent growth or home appreciation—or leaving old invalid numbers on screen—can skew rent-vs-buy decisions.",
+        "If you clear the home price, enter a negative value, or set a down payment above the purchase price, the updated calculator displays an alert, clears stale summary figures, and disables CSV export until the inputs are valid again."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "Is PMI required if I put 20% down?",
+      "No. Conventional mortgages generally waive PMI when your down payment is at least 20% of the home purchase price."
+    ],
+    [
+      "Does the calculator send my financial numbers to a server?",
+      "No. All mortgage, escrow, DTI, and refinance calculations run locally inside your browser."
+    ],
+    [
+      "Why does my refinance break-even say no break-even?",
+      "If the new rate and term produce a monthly P&I payment that is equal to or higher than your current payment, closing costs cannot be recovered through monthly savings alone."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "CFPB: What is private mortgage insurance?",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/"
+    },
+    {
+      "label": "Investor.gov: Compound Interest Calculator",
+      "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
+    }
+  ],
+  "qualityReview": {
+    "userProblem": "Homebuyers need an accurate monthly housing payment that includes escrow, PMI, and extra payments without silently masking invalid inputs.",
+    "originalValue": "Fixes rent-vs-buy zero-percent fallback and interest-horizon math, fixes cumulative principal chart plotting, and adds honest validation that disables stale CSV export.",
+    "limitations": "Does not model adjustable-rate resets, local tax reassessment caps, or lender-specific closing cost roll-ins.",
+    "intentDifference": "The guide explains escrow, PMI drop-off, and payoff strategy, while the landing page highlights calculator features and quick steps.",
+    "testEvidence": "Six Playwright browser cases authored in scripts/release-tests/mortgage-calculator.mjs covering normal 30-year P&I/escrow, empty price recovery, down payment > price recovery, 0% rate boundary, bi-weekly + extra savings, and yearly/EUR toggle.",
+    "verifiedClaims": [
+      {
+        "claim": "20% down on a $400,000 home ($320,000 loan) at 6.5% for 30 years yields $2,023 P&I and $2,698 total with $675 escrow.",
+        "evidence": "Standard amortization formula verified independently and tested in scripts/release-tests/mortgage-calculator.mjs."
+      },
+      {
+        "claim": "Entering a 0% interest rate on a $240,000 loan over 20 years yields $1,000/month principal-only payment with zero interest.",
+        "evidence": "Verified in boundary test case in scripts/release-tests/mortgage-calculator.mjs."
+      }
+    ],
+    "readerReview": {
+      "problem": "Readers want to know why lender quotes differ from actual monthly mortgage bills and how extra payments cut loan length.",
+      "practicalAction": "Enter home price, down payment, rate, term, and escrow fields to inspect the full monthly payment and PMI drop-off date.",
+      "limitations": "Explains that estimates do not replace lender Loan Estimates, escrow reviews, or tax advice.",
+      "troubleshooting": "Explains what happens on empty/invalid inputs, down payments above home price, and refinance scenarios with no break-even.",
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/",
+          "claim": "PMI generally applies below 20% down on conventional loans and ends as equity reaches required thresholds."
+        },
+        {
+          "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+          "claim": "Compounding and payment timing shape long-term interest totals."
+        }
+      ],
+      "testCases": [
+        "30-year fixed $400k home with 20% down calculates exact P&I and escrow",
+        "empty home price shows validation error, disables CSV export, and recovers",
+        "down payment exceeding home price shows alert and clears stale results",
+        "zero percent interest rate computes exact principal-only monthly payment",
+        "bi-weekly toggle and extra monthly payment reduce payoff time and save interest",
+        "schedule toggles cleanly between monthly and yearly views and supports EUR currency"
+      ]
+    }
+  }
+}
