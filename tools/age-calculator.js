@@ -8,18 +8,18 @@
 const inputStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 const selectStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
 
-function fmt(n) {
-  return String(n).padStart(2, '0');
+function localDateStr(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
 
-function money(n) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(n || 0);
+function utcDayNumber(d) {
+  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
 }
 
 export function mount(container) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  const maxDate = today.toISOString().split('T')[0];
+  const maxDate = localDateStr(today);
 
   container.innerHTML = `
     <div style="display:grid;gap:16px;width:100%;min-width:0;">
@@ -30,10 +30,10 @@ export function mount(container) {
           <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           Mode
         </h3>
-        <div style="display:flex;gap:8px;min-width:0;">
-          <button id="ac-mode-age" class="btn-outline btn-sm" style="flex:1;">Age from Birthdate</button>
-          <button id="ac-mode-diff" class="btn-outline btn-sm" style="flex:1;">Date Difference</button>
-          <button id="ac-mode-compare" class="btn-outline btn-sm" style="flex:1;">Compare Two People</button>
+        <div style="display:flex;gap:8px;min-width:0;flex-wrap:wrap;">
+          <button type="button" id="ac-mode-age" aria-pressed="true" class="btn-outline btn-sm" style="flex:1;min-width:120px;">Age from Birthdate</button>
+          <button type="button" id="ac-mode-diff" aria-pressed="false" class="btn-outline btn-sm" style="flex:1;min-width:120px;">Date Difference</button>
+          <button type="button" id="ac-mode-compare" aria-pressed="false" class="btn-outline btn-sm" style="flex:1;min-width:120px;">Compare Two People</button>
         </div>
         <p style="font-size:0.8rem;color:var(--muted);margin:10px 0 0;">Pick a mode. Every result is computed locally in your browser.</p>
       </section>
@@ -42,10 +42,10 @@ export function mount(container) {
       <div id="ac-inputs-age" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;min-width:0;">
         <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
           <h4 style="margin:0 0 10px;font-size:0.95rem;color:var(--text);">Birth Date</h4>
-          <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Born on</label>
+          <label for="ac-birthdate" style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Born on</label>
           <input id="ac-birthdate" type="date" max="${maxDate}" style="${inputStyle}" />
-          <label style="font-size:0.82rem;color:var(--muted);display:block;margin-top:10px;margin-bottom:4px;">Age as of (optional, defaults to today)</label>
-          <input id="ac-asof" type="date" max="${maxDate}" style="${inputStyle}" />
+          <label for="ac-asof" style="font-size:0.82rem;color:var(--muted);display:block;margin-top:10px;margin-bottom:4px;">Age as of (optional, defaults to today)</label>
+          <input id="ac-asof" type="date" style="${inputStyle}" />
         </div>
       </div>
 
@@ -53,13 +53,13 @@ export function mount(container) {
       <div id="ac-inputs-diff" style="display:none;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;min-width:0;">
         <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
           <h4 style="margin:0 0 10px;font-size:0.95rem;color:var(--text);">From &amp; To Dates</h4>
-          <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">From Date</label>
-          <input id="ac-from" type="date" max="${maxDate}" style="${inputStyle}" />
-          <label style="font-size:0.82rem;color:var(--muted);display:block;margin-top:10px;margin-bottom:4px;">To Date</label>
-          <input id="ac-to" type="date" max="${maxDate}" style="${inputStyle}" />
+          <label for="ac-from" style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">From Date</label>
+          <input id="ac-from" type="date" style="${inputStyle}" />
+          <label for="ac-to" style="font-size:0.82rem;color:var(--muted);display:block;margin-top:10px;margin-bottom:4px;">To Date</label>
+          <input id="ac-to" type="date" style="${inputStyle}" />
           <div style="margin-top:10px;display:flex;align-items:center;gap:8px;min-width:0;">
             <input id="ac-exclude-weekends" type="checkbox" style="width:16px;height:16px;cursor:pointer;" />
-            <label style="font-size:0.82rem;color:var(--muted);margin:0;cursor:pointer;">Exclude weekends (workdays only)</label>
+            <label for="ac-exclude-weekends" style="font-size:0.82rem;color:var(--muted);margin:0;cursor:pointer;">Exclude weekends (workdays only)</label>
           </div>
         </div>
       </div>
@@ -191,12 +191,15 @@ export function mount(container) {
   const milestonesSection = q('#ac-milestones');
 
   let mode = 'age';
+  let hasValidResult = false;
 
   const setMode = (m) => {
     mode = m;
     [q('#ac-mode-age'), q('#ac-mode-diff'), q('#ac-mode-compare')].forEach((b, i) => {
       const modes = ['age', 'diff', 'compare'];
-      b.className = 'btn-outline btn-sm ' + (modes[i] === m ? 'active' : '');
+      const isActive = modes[i] === m;
+      b.className = 'btn-outline btn-sm ' + (isActive ? 'active' : '');
+      b.setAttribute('aria-pressed', String(isActive));
     });
     q('#ac-inputs-age').style.display = m === 'age' ? 'grid' : 'none';
     q('#ac-inputs-diff').style.display = m === 'diff' ? 'grid' : 'none';
@@ -244,7 +247,7 @@ export function mount(container) {
       months += 12;
     }
 
-    const totalDays = Math.floor((end - start) / (1000 * 60 * 60 * 24));
+    const totalDays = utcDayNumber(end) - utcDayNumber(start);
     const totalHours = totalDays * 24;
     const totalMinutes = totalHours * 60;
     const totalSeconds = totalMinutes * 60;
@@ -328,12 +331,12 @@ export function mount(container) {
       return { valid: false, message: 'From date cannot be after To date.' };
     }
 
-    const totalDays = Math.floor((end - start) / (1000 * 60 * 60 * 24));
+    const totalDays = utcDayNumber(end) - utcDayNumber(start);
     const weeks = Math.floor(totalDays / 7);
     const monthsApprox = Math.floor(totalDays / 30.4375);
     const yearsApprox = Math.floor(totalDays / 365.25);
 
-    const wd = countWorkdays(from, to, excludeWeekends);
+    const wd = countWorkdays(start, end, excludeWeekends);
 
     return {
       valid: true,
@@ -389,12 +392,12 @@ export function mount(container) {
     const bornDay = dayName(birthDate);
     const zodiac = zodiacSign(birthDate.getMonth() + 1, birthDate.getDate());
 
-    const asOfLabel = asOfDate ? ' as of ' + asOfDate.toISOString().split('T')[0] : '';
+    const asOfLabel = asOfDate ? ' as of ' + localDateStr(asOfDate) : '';
     status.style.color = 'var(--badge-text, #065f46)';
     status.textContent =
       r.years + ' years, ' + r.months + ' months, ' + r.days + ' days old' + asOfLabel +
       '. Total: ' + r.totalDays.toLocaleString() + ' days (' + r.totalHours.toLocaleString() + ' hours). ' +
-      daysUntil + ' days until next birthday.';
+      daysUntil + ' days until next birthday. Born on ' + bornDay + ' (' + zodiac + ').';
 
     // Milestones
     milestoneList.replaceChildren();
@@ -430,21 +433,25 @@ export function mount(container) {
     q('#res-cmp-label-b').textContent = q('#ac-name-b').value || 'Person B';
     q('#res-cmp-age-a').textContent = formatAge(a.years, a.months, a.days);
     q('#res-cmp-age-b').textContent = formatAge(b.years, b.months, b.days);
+    const nameA = q('#ac-name-a').value.trim() || 'Person A';
+    const nameB = q('#ac-name-b').value.trim() || 'Person B';
+    const isSameAge = a.totalDays === b.totalDays;
     const older = a.totalDays >= b.totalDays ? 'A' : 'B';
-    const younger = older === 'A' ? 'B' : 'A';
+    const olderName = older === 'A' ? nameA : nameB;
     const diffDays = Math.abs(a.totalDays - b.totalDays);
     const diffYears = Math.floor(diffDays / 365.25);
     const rem = diffDays - diffYears * 365.25;
     const diffMonths = Math.floor(rem / 30.4375);
     const diffDaysRem = Math.floor(rem - diffMonths * 30.4375);
     q('#res-cmp-diff').textContent = formatAge(diffYears, diffMonths, diffDaysRem);
-    q('#res-cmp-older').textContent = q('#ac-name-' + older.toLowerCase()).value || ('Person ' + older);
+    q('#res-cmp-older').textContent = isSameAge ? 'Same age' : olderName;
     q('#res-cmp-days-apart').textContent = diffDays.toLocaleString();
     status.style.color = 'var(--badge-text, #065f46)';
-    status.textContent =
-      (q('#ac-name-a').value || 'Person A') + ' is ' + formatAge(a.years, a.months, a.days) + ' old · ' +
-      (q('#ac-name-b').value || 'Person B') + ' is ' + formatAge(b.years, b.months, b.days) + ' old · ' +
-      'Person ' + older + ' is older by ' + diffDays.toLocaleString() + ' days.';
+    status.textContent = isSameAge
+      ? nameA + ' and ' + nameB + ' are the same age (' + formatAge(a.years, a.months, a.days) + ').'
+      : nameA + ' is ' + formatAge(a.years, a.months, a.days) + ' old · ' +
+        nameB + ' is ' + formatAge(b.years, b.months, b.days) + ' old · ' +
+        olderName + ' is older by ' + diffDays.toLocaleString() + ' days.';
   }
 
   function runAll() {
@@ -468,6 +475,7 @@ export function mount(container) {
         milestonesSection.style.display = 'none';
         return;
       }
+      hasValidResult = true;
       renderAgeResult(result, birthDate, asOfDate);
     } else if (mode === 'diff') {
       const from = q('#ac-from').value;
@@ -480,7 +488,7 @@ export function mount(container) {
         milestonesSection.style.display = 'none';
         return;
       }
-      const result = dateDiff(from, to, excludeWeekends);
+      const result = dateDiff(parseDate(from), parseDate(to), excludeWeekends);
       if (!result.valid) {
         clearResults();
         status.style.color = '#ef4444';
@@ -488,6 +496,7 @@ export function mount(container) {
         milestonesSection.style.display = 'none';
         return;
       }
+      hasValidResult = true;
       renderDiffResult(result, excludeWeekends);
       milestonesSection.style.display = 'none';
     } else {
@@ -511,12 +520,14 @@ export function mount(container) {
         milestonesSection.style.display = 'none';
         return;
       }
+      hasValidResult = true;
       renderCompareResult(a, b);
       milestonesSection.style.display = 'none';
     }
   }
 
   function clearResults() {
+    hasValidResult = false;
     [q('#res-years'), q('#res-months'), q('#res-days'), q('#res-total-days'),
      q('#res-hours'), q('#res-minutes'), q('#res-seconds'),
      q('#res-diff-days'), q('#res-weeks'), q(resWorkdaysId()), q(resWeekendsId()),
@@ -532,6 +543,11 @@ export function mount(container) {
   });
 
   q('#btn-copy').addEventListener('click', () => {
+    if (!hasValidResult) {
+      status.style.color = '#ef4444';
+      status.textContent = 'Enter valid dates before copying.';
+      return;
+    }
     let txt = '';
     if (mode === 'age') {
       txt = 'Age: ' + q('#res-years').textContent + 'y ' + q('#res-months').textContent + 'm ' + q('#res-days').textContent + 'd · ' +

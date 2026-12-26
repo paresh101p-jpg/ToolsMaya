@@ -1,0 +1,156 @@
+{
+  "slug": "age-calculator",
+  "title": "Age Calculator & Date Difference Guide — Exact Years, Days & Workdays",
+  "headline": "How to Calculate Exact Age, Leap-Year Days, and Workdays Between Dates",
+  "description": "Use our free client-side Age Calculator to find exact years, months, days, leap-year totals, weekday counts, and age gaps between two people.",
+  "publishedAt": "2026-12-06",
+  "updatedAt": "2026-12-26",
+  "sourceSha256": "64d45edc1b0551e39e7d745af0bda88f10ee4fbb442bc0495910d683e456e40c",
+  "primaryKeyword": "age calculator",
+  "research": {
+    "selection": {
+      "chosenSlug": "age-calculator",
+      "approvedAt": "2026-12-26T06:51:15Z",
+      "approval": "approved",
+      "candidates": [
+        {
+          "mode": "upgrade",
+          "slug": "age-calculator",
+          "note": "Top legacy migration shortlist item missing browser-test, current-editorial, and verified-story-assets. Fixed DST/UTC off-by-one bugs, stale copy guard, same-age comparison tie, and label accessibility."
+        },
+        {
+          "mode": "new",
+          "slug": "us-property-tax-escrow-calculator",
+          "note": "Alternative new US finance candidate."
+        }
+      ]
+    }
+  },
+  "example": {
+    "label": "Exact 31st Birthday Check",
+    "inputs": {
+      "mode": "Age from Birthdate",
+      "bornOn": "1995-06-15",
+      "ageAsOf": "2026-06-15"
+    },
+    "outputs": {
+      "age": "31 years, 0 months, 0 days",
+      "totalDays": "11,323 days",
+      "totalHours": "271,752 hours",
+      "bornDay": "Thursday (Gemini)"
+    },
+    "explanation": "Between June 15, 1995 and June 15, 2026 there are 31 standard years (11,315 days) plus 8 leap days (1996, 2000, 2004, 2008, 2012, 2016, 2020, and 2024) for 11,323 total days."
+  },
+  "sections": [
+    {
+      "heading": "Why calendar age is trickier than dividing by 365",
+      "body": "When a form asks for your exact age on a specific cutoff date—for school enrollment, insurance brackets, or retirement eligibility—dividing total days by 365 will quickly drift off by a week or more. Leap years add an extra day every four years, and months vary between 28 and 31 days.\n\nOur Age Calculator counts calendar years, months, and remaining days directly, then computes total elapsed days using UTC calendar day numbers so Daylight Saving Time transitions (23-hour and 25-hour days) never introduce an off-by-one error."
+    },
+    {
+      "heading": "Three modes in one local calculator",
+      "body": "Switch between modes using the buttons at the top of the tool:\n\n1. Age from Birthdate: Enter a birth date and an optional \"Age as of\" date (defaults to today) to see exact years, months, days, total hours/minutes/seconds, day of week born, zodiac sign, and life milestones like 10,000 days or 1 billion seconds.\n2. Date Difference: Pick any two dates—past or future—to count total calendar days, full weeks, approximate months/years, and inclusive weekdays vs. weekend days when \"Exclude weekends\" is checked.\n3. Compare Two People: Enter two names and birthdates to see each person's age today, the exact number of days apart, and who is older (or \"Same age\" for ties)."
+    },
+    {
+      "heading": "Handling leap-day birthdays and timezone safety",
+      "body": "People born on February 29 get an accurate day count across leap years. For example, from 2000-02-29 to 2024-03-01 is 24 years, 0 months, and 1 day—exactly 8,767 calendar days.\n\nAll date inputs are parsed in your browser's local calendar date rather than UTC midnight strings, preventing the common JavaScript bug where \"2026-01-01\" silently shifts back to December 31 in US timezones."
+    },
+    {
+      "heading": "Common mistakes to avoid",
+      "body": "Watch out for three frequent pitfalls when counting dates:\n\n- Mixing inclusive and exclusive counts: Date Difference shows the elapsed gap (Jan 1 to Jan 15 = 14 days apart), while the workday/weekend breakdown counts both endpoints inclusively (15 calendar days = 11 weekdays + 4 weekend days).\n- Using a future birth date in Age mode: The tool rejects birth dates after the \"Age as of\" date, clears stale numbers, and blocks copying until valid dates are entered.\n- Assuming approximate months match calendar months: Average months are 30.4375 days, which is why the Age mode uses true calendar month lengths while Date Difference labels months and years as approximate."
+    },
+    {
+      "heading": "Limitations and what to verify",
+      "body": "This tool calculates Gregorian calendar dates locally in your browser without public holiday calendars. If you are counting business days for legal deadlines, tax filings, or court notices, subtract federal/state holidays applicable to your jurisdiction. Everything runs 100% client-side—no birthdates or names are ever sent to a server."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How does the calculator handle leap years?",
+      "a": "It uses exact Gregorian calendar dates via UTC day numbers, so leap days (Feb 29) in years like 1996, 2000, 2020, and 2024 are always included in total day counts."
+    },
+    {
+      "q": "Can I calculate days until a future event?",
+      "a": "Yes. Switch to Date Difference mode and select any future To Date—there is no maximum date restriction in Date Difference mode."
+    },
+    {
+      "q": "Does the workday count exclude public holidays?",
+      "a": "No. Checking \"Exclude weekends\" removes Saturdays and Sundays only. Subtract local public holidays manually when needed for legal or business deadlines."
+    },
+    {
+      "q": "Is my birthdate uploaded anywhere?",
+      "a": "No. Every calculation runs locally in your browser with zero server requests."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MDN Web Docs — Date.UTC()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/UTC"
+    },
+    {
+      "title": "NIST — Leap Year Rules",
+      "url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/leap-years"
+    }
+  ],
+  "landing": {
+    "title": "Age Calculator & Date Difference — Free & Private | Tools Maya",
+    "description": "Calculate exact age in years, months, days, hours, and seconds, count workdays between dates, or compare two people's ages. 100% client-side.",
+    "tagline": "Exact age, leap-year day counts, workdays, and two-person comparisons—computed locally.",
+    "intro": "Calculate your exact age as of any date, measure the gap between two calendar dates with weekday/weekend breakdowns, or compare two birthdates side by side. Zero sign-up, zero uploads.",
+    "features": [
+      "Exact years, months, days, hours, minutes, and seconds from birthdate",
+      "DST-safe UTC day counting across leap years",
+      "Date Difference mode with optional weekend exclusion",
+      "Compare Two People mode with exact days apart and same-age detection",
+      "Life milestones including 10,000 days and 1 billion seconds",
+      "Validation guards that clear stale outputs and block invalid copying"
+    ],
+    "steps": [
+      "Choose a mode: Age from Birthdate, Date Difference, or Compare Two People.",
+      "Enter the required date(s) and optional As Of date or names.",
+      "Read the instant breakdown, milestones, and status summary.",
+      "Use Copy, Print, or Clear as needed."
+    ],
+    "limitations": "Workday counts exclude Saturdays and Sundays only; public holidays are not automatically subtracted."
+  },
+  "qualityReview": {
+    "userProblem": "Users need accurate calendar age, leap-year day counts, workday gaps, and age comparisons without DST or UTC timezone off-by-one bugs.",
+    "originalValue": "Fixed real UTC parsing and DST Math.floor bugs in tools/age-calculator.js, added stale-copy blocking, same-age tie handling, and linked form labels.",
+    "limitations": "No public holiday calendar in workday counts; Gregorian calendar only.",
+    "intentDifference": "Tutorial explains leap-year/DST math and inclusive vs. exclusive workday counting; landing summarizes interactive controls.",
+    "testEvidence": "6 real browser test cases written in scripts/release-tests/age-calculator.mjs covering normal, invalid/recovery, boundary, and repeat scenarios.",
+    "verifiedClaims": [
+      {
+        "claim": "1995-06-15 to 2026-06-15 is 31y 0m 0d and 11,323 days",
+        "evidence": "Verified independently via Date.UTC math and release test case"
+      },
+      {
+        "claim": "2000-02-29 to 2024-03-01 is 24y 0m 1d and 8,767 days",
+        "evidence": "Verified independently via Date.UTC math and release test case"
+      }
+    ],
+    "readerReview": {
+      "problem": "Calculating exact calendar age and date gaps across leap years and Daylight Saving Time without off-by-one errors.",
+      "practicalAction": "Enter exact dates in the right mode, verify whether workday counts should exclude weekends, and use Copy only after valid results appear.",
+      "limitations": "Public holidays are not excluded automatically from workday counts.",
+      "troubleshooting": "Clear future birthdates in Age mode, check From <= To in Date Difference mode, and note inclusive vs. exclusive counting.",
+      "sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/UTC",
+          "claim": "Date.UTC produces DST-free calendar day differences."
+        },
+        {
+          "url": "https://www.nist.gov/pml/time-and-frequency-division/popular-links/walk-through-time/leap-years",
+          "claim": "Gregorian leap year rules govern February 29 occurrences."
+        }
+      ],
+      "testCases": [
+        "exact age on 31st birthday with leap-year day count and zodiac",
+        "empty birthdate shows validation error, blocks stale copy, and recovers",
+        "birthdate after as-of date shows error and clears stale outputs",
+        "leap-day birthday 2000-02-29 calculates exact day count across leap years",
+        "date difference mode counts calendar days, weeks, workdays, and weekends accurately",
+        "compare two people handles same-age tie, distinct ages, and clear reset"
+      ]
+    }
+  }
+}
