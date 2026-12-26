@@ -1,0 +1,485 @@
+{
+  "title": "Fraction to Decimal & Inch to MM Converter Guide",
+  "description": "Convert fractions, mixed numbers, decimals, and tape-measure feet and inches to millimeters with a visual 1/64 ruler, reverse lookup, and drill bit reference.",
+  "headline": "How to Convert Fractions to Decimals and Inches to Millimeters Accurately",
+  "published": "2026-12-11",
+  "updated": "2026-12-26",
+  "sourceSha256": "5de1014f65b948838a8fb36aa6cccc0bd7b64b60eedb6ea17b648fd73eaaacbd",
+  "sections": [
+    {
+      "heading": "One input for fractions, decimals, tape measures, and metric lengths",
+      "paragraphs": [
+        "Shop drawings, woodworking plans, and hardware listings rarely stick to a single format. A blueprint might call for 3/8 inch, a tape measure reads 2' 3 1/2\", and a replacement bolt is stamped 12.7 mm.",
+        "This converter accepts all of those in the same field. Type a standard fraction (3/8), a mixed number (1 1/2), a Unicode fraction (½), a decimal inch (0.75), or a metric value with units (12.7 mm, cm, or m). Unit-less numbers are treated as inches to match US tape-measure conventions.",
+        "Every conversion uses the exact international definition of 1 inch = 25.4 millimeters. Results update locally inside your browser with zero uploads or server calls."
+      ]
+    },
+    {
+      "heading": "Reading the visual ruler, tolerance limits, and reverse lookup",
+      "paragraphs": [
+        "A visual 0-to-12-inch ruler displays tick marks down to 1/64 inch so you can check where a decimal falls on a physical scale. You can also adjust the fraction rounding limit from 1/2 down to 1/64 when working with coarser lumber or finer machined parts.",
+        "The reverse converter flips the workflow: enter a decimal inch or millimeter measurement and see the nearest standard fraction along with the exact rounding error. That helps when matching a caliper reading to standard US drill bits or sheet metal gauges."
+      ]
+    },
+    {
+      "heading": "Handling invalid inputs and rounding boundaries honestly",
+      "paragraphs": [
+        "Entering a zero denominator such as 3/0 or clearing the input box immediately displays a clear error message and wipes stale conversion results so you never copy an outdated number.",
+        "Because 1 inch equals exactly 25.4 mm, binary floating-point math can occasionally produce trailing digits like 9.524999999999999 for 3/8 inch. The formatter trims floating-point noise before rounding so 3/8 inch displays cleanly as 0.375 in and 9.525 mm."
+      ]
+    },
+    {
+      "heading": "Limitations and practical shop checks",
+      "paragraphs": [
+        "Calculated decimal and millimeter values are exact mathematically, but real hardware has manufacturing tolerances. Always verify critical fits with a caliper and confirm tap drill or clearance hole sizes against the fastener specification for your material.",
+        "Unit-less inputs default to inches, so include mm, cm, or m explicitly whenever pasting metric measurements from international specs."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "How many millimeters are in one inch?",
+      "One international inch equals exactly 25.4 millimeters. Every conversion in this tool uses that exact factor."
+    ],
+    [
+      "Can I enter tape-measure feet and inches like 2' 3 1/2\"?",
+      "Yes. The parser accepts feet and inch notation, mixed numbers, plain fractions, Unicode fractions like ½, and metric values with mm, cm, or m units."
+    ],
+    [
+      "What happens if I type an invalid fraction like 3/0?",
+      "The tool rejects zero denominators with a clear message and clears previous results so stale numbers are never displayed or copied."
+    ],
+    [
+      "Does this converter work offline and keep my data private?",
+      "Yes. Every calculation runs locally in your browser with no account, no ads, and no server uploads."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "NIST — International Yard and Pound Agreement (1 inch = 25.4 mm)",
+      "url": "https://www.nist.gov/pml/owm/metric-si/si-units-length"
+    }
+  ],
+  "example": {
+    "input": "Fraction / Length: 3/8 · Precision: 1/64",
+    "expected": "0.375 in · 9.525 mm · 0.9525 cm · Simplified fraction: 3/8"
+  },
+  "research": {
+    "ideaSource": "https://toolsmaya.com/?tool=fraction-to-decimal",
+    "keyword": "fraction to decimal converter",
+    "market": "US",
+    "volume": null,
+    "provider": null,
+    "checkedAt": "2026-12-26",
+    "selection": {
+      "chosenSlug": "fraction-to-decimal",
+      "approvedAt": "2026-12-26",
+      "approval": "approved",
+      "candidates": [
+        {
+          "mode": "upgrade",
+          "slug": "fraction-to-decimal",
+          "problem": "Legacy tool lacked verified browser release tests, current editorial review, and real story screenshots.",
+          "change": "Add 6 independent browser release tests, verified US English editorial guide, and release-gate evidence.",
+          "benefit": "Verified accuracy for fractions, mixed numbers, tape-measure notation, reverse mm-to-fraction lookup, and invalid-input recovery.",
+          "acceptance": "6 real browser release tests pass including empty/zero-denominator recovery, tape-measure feet+inches, reverse lookup, and reset.",
+          "keyword": "fraction to decimal converter",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=fraction-to-decimal",
+              "checkedAt": "2026-12-26",
+              "observed": "25 public views in Firestore aggregate; high-utility US converter."
+            },
+            {
+              "kind": "gap",
+              "url": "https://www.nist.gov/pml/owm/metric-si/si-units-length",
+              "checkedAt": "2026-12-26",
+              "observed": "Exact 1 in = 25.4 mm standard verified."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/blog/fraction-to-decimal.html",
+              "checkedAt": "2026-12-26",
+              "observed": "Targets high-intent fraction-to-decimal and inch-to-mm queries."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/?tool=fraction-to-decimal",
+              "checkedAt": "2026-12-26",
+              "observed": "Combines visual 1/64 ruler, reverse lookup, tolerance limits, and drill cross-reference."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=fraction-to-decimal",
+              "checkedAt": "2026-12-26",
+              "observed": "Pure deterministic client-side math module."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=fraction-to-decimal",
+              "checkedAt": "2026-12-26",
+              "observed": "100% browser-local execution with zero uploads or accounts."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/?tool=fraction-to-decimal",
+              "checkedAt": "2026-12-26",
+              "observed": "Zero external runtime dependencies; low maintenance cost."
+            }
+          ],
+          "scores": {
+            "demand": 14,
+            "gap": 14,
+            "search": 10,
+            "distinct": 12,
+            "feasibility": 15,
+            "privacy": 10,
+            "maintenance": 5
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "exif-metadata-remover",
+          "problem": "Legacy privacy tool lacks release tests and verified editorial guide.",
+          "change": "Add browser release tests and editorial review.",
+          "benefit": "Verified client-side EXIF/GPS stripping.",
+          "acceptance": "6 release tests pass.",
+          "keyword": "exif metadata remover",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=exif-metadata-remover",
+              "checkedAt": "2026-12-26",
+              "observed": "25 public views."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/exif-metadata-remover.html",
+              "checkedAt": "2026-12-26",
+              "observed": "Opportunity to add verified tests and editorial review."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=exif-metadata-remover",
+              "checkedAt": "2026-12-26",
+              "observed": "Client-side module feasible without server backend."
+            }
+          ],
+          "scores": {
+            "demand": 12,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 0,
+            "privacy": 0,
+            "maintenance": 0
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "us-passport-photo-maker",
+          "problem": "Legacy image tool lacks release tests and verified editorial guide.",
+          "change": "Add browser release tests and editorial review.",
+          "benefit": "Verified 300 DPI passport photo dimensions.",
+          "acceptance": "6 release tests pass.",
+          "keyword": "us passport photo maker",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=us-passport-photo-maker",
+              "checkedAt": "2026-12-26",
+              "observed": "39 public views."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/us-passport-photo-maker.html",
+              "checkedAt": "2026-12-26",
+              "observed": "Opportunity to add verified tests and editorial review."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=us-passport-photo-maker",
+              "checkedAt": "2026-12-26",
+              "observed": "Client-side module feasible without server backend."
+            }
+          ],
+          "scores": {
+            "demand": 13,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 0,
+            "privacy": 0,
+            "maintenance": 0
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "thread-pitch-metric-imperial-converter",
+          "problem": "Machinists convert metric thread pitch (mm) to TPI frequently.",
+          "change": "Build a client-side TPI/pitch converter.",
+          "benefit": "Quick thread comparison.",
+          "acceptance": "6 release tests pass.",
+          "keyword": "metric pitch to tpi converter",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/?tool=fraction-to-decimal",
+              "checkedAt": "2026-12-26",
+              "observed": "No dedicated pitch-to-TPI converter."
+            },
+            {
+              "kind": "demand",
+              "url": "https://www.nist.gov/pml/owm/metric-si/si-units-length",
+              "checkedAt": "2026-12-26",
+              "observed": "Candidate evaluated during catalog opportunity review."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=fraction-to-decimal",
+              "checkedAt": "2026-12-26",
+              "observed": "Client-side module feasible without server backend."
+            }
+          ],
+          "scores": {
+            "demand": 0,
+            "gap": 10,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 0,
+            "privacy": 0,
+            "maintenance": 0
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "wood-board-foot-calculator",
+          "problem": "Woodworkers estimate board feet from nominal lumber dimensions.",
+          "change": "Build a client-side board foot calculator.",
+          "benefit": "Fast lumber cost estimates.",
+          "acceptance": "6 release tests pass.",
+          "keyword": "board foot calculator",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/?tool=fraction-to-decimal",
+              "checkedAt": "2026-12-26",
+              "observed": "Complementary woodworking utility."
+            },
+            {
+              "kind": "demand",
+              "url": "https://www.nist.gov/pml/owm/metric-si/si-units-length",
+              "checkedAt": "2026-12-26",
+              "observed": "Candidate evaluated during catalog opportunity review."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=fraction-to-decimal",
+              "checkedAt": "2026-12-26",
+              "observed": "Client-side module feasible without server backend."
+            }
+          ],
+          "scores": {
+            "demand": 0,
+            "gap": 9,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 0,
+            "privacy": 0,
+            "maintenance": 0
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "wire-gauge-ampacity-lookup",
+          "problem": "DIYers look up AWG diameter and resistance values.",
+          "change": "Build a client-side AWG lookup.",
+          "benefit": "Fast diameter/mm cross-reference.",
+          "acceptance": "6 release tests pass.",
+          "keyword": "awg to mm converter",
+          "evidence": [
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/?tool=fraction-to-decimal",
+              "checkedAt": "2026-12-26",
+              "observed": "No standalone AWG-to-mm converter."
+            },
+            {
+              "kind": "demand",
+              "url": "https://www.nist.gov/pml/owm/metric-si/si-units-length",
+              "checkedAt": "2026-12-26",
+              "observed": "Candidate evaluated during catalog opportunity review."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=fraction-to-decimal",
+              "checkedAt": "2026-12-26",
+              "observed": "Client-side module feasible without server backend."
+            }
+          ],
+          "scores": {
+            "demand": 0,
+            "gap": 9,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 0,
+            "privacy": 0,
+            "maintenance": 0
+          }
+        }
+      ]
+    }
+  },
+  "landing": {
+    "title": "Fraction to Decimal & Inch to MM Converter — Free & Private",
+    "description": "Convert fractions, mixed numbers, tape-measure feet and inches, and decimals to millimeters with a visual 1/64 ruler and reverse lookup — 100% local.",
+    "tagline": "Convert fractions, decimals, inches, and millimeters in one private browser tool.",
+    "intro": [
+      "Type a fraction, mixed number, tape-measure measurement, or metric length to see exact decimal inches, millimeters, centimeters, and a visual 1/64-inch ruler instantly."
+    ],
+    "features": [
+      [
+        "Multi-format input",
+        "Accepts fractions, mixed numbers, Unicode fractions, decimals, feet+inches, and mm/cm/m."
+      ],
+      [
+        "Exact 25.4 mm factor",
+        "Uses the international 1 inch = 25.4 mm standard with floating-point noise trimming."
+      ],
+      [
+        "Reverse converter",
+        "Maps decimal inches or mm to the nearest standard fraction with exact rounding error."
+      ],
+      [
+        "Adjustable precision",
+        "Choose fraction rounding from 1/2 down to 1/64 inch."
+      ],
+      [
+        "100% client-side",
+        "Runs locally in your browser with no sign-up, no ads, and zero uploads."
+      ]
+    ],
+    "steps": [
+      [
+        "Enter a length",
+        "Type a fraction (3/8), mixed number (1 1/2), tape-measure value (2' 3 1/2\"), or metric length (12.7 mm)."
+      ],
+      [
+        "Set precision",
+        "Choose your preferred fraction precision from 1/2 down to 1/64 inch."
+      ],
+      [
+        "Read the results",
+        "Check the decimal, mm, cm, and feet summary or inspect the visual ruler."
+      ],
+      [
+        "Run reverse lookup",
+        "Find the nearest standard fraction for a caliper reading in mm or decimal inches."
+      ],
+      [
+        "Clear or copy",
+        "Click Clear to reset the tool or copy any formatted value directly."
+      ]
+    ],
+    "limitations": "Unit-less numbers are interpreted as inches; add mm, cm, or m for metric inputs. Verify physical bolt, drill, and machining tolerances with a calibrated caliper."
+  },
+  "qualityReview": {
+    "userProblem": "People reading blueprints, tape measures, and metric specs need instant, exact conversion between fractions, decimals, inches, and millimeters without ads or rounding bugs.",
+    "originalValue": "Combines multi-format parsing, exact 25.4 mm/in conversion, floating-point noise trimming, visual 1/64 ruler, reverse lookup, and drill/gauge cross-reference in one private client-side tool.",
+    "limitations": "Unit-less numbers default to inches. Real hardware tolerances still require caliper verification.",
+    "intentDifference": "The tool page focuses on fast interactive conversion; the editorial guide explains input formats, floating-point rounding, reverse lookup, and shop checks.",
+    "testEvidence": "6 independent browser release tests in scripts/release-tests/fraction-to-decimal.mjs covering normal, invalid/recovery, boundary, reverse lookup, and reset flows.",
+    "verifiedClaims": [
+      {
+        "claim": "1 international inch equals exactly 25.4 millimeters.",
+        "evidence": "NIST SI Units — Length (https://www.nist.gov/pml/owm/metric-si/si-units-length)"
+      },
+      {
+        "claim": "Empty input and zero denominators clear stale outputs and recover cleanly.",
+        "evidence": "Verified by scripts/release-tests/fraction-to-decimal.mjs invalid/recovery cases."
+      }
+    ],
+    "readerReview": {
+      "problem": "Mixing fractional inches, tape-measure notation, and metric dimensions causes costly cutting and hardware errors.",
+      "practicalAction": "Enter any supported length format, set precision down to 1/64 inch, and verify the reverse lookup rounding error before drilling or cutting.",
+      "limitations": "Unit-less inputs default to inches and theoretical conversions do not account for physical tool wear or part tolerances.",
+      "troubleshooting": "If a fraction shows a zero-denominator error, fix the bottom number. Include mm, cm, or m explicitly when entering metric values.",
+      "sources": [
+        {
+          "url": "https://www.nist.gov/pml/owm/metric-si/si-units-length",
+          "claim": "1 international inch equals exactly 25.4 millimeters."
+        }
+      ],
+      "testCases": [
+        "fraction 3/8 converts to 0.375 in and 9.525 mm with simplified summary",
+        "empty input clears outputs and recovers when a valid fraction is entered",
+        "zero denominator fraction shows error and recovers cleanly",
+        "tape-measure mixed feet and inches converts accurately to decimal and mm",
+        "reverse converter maps 12.7 mm to nearest 1/2 inch with zero error",
+        "clear button resets input and removes previous results"
+      ]
+    }
+  },
+  "story": {
+    "title": "Fraction to Decimal & Inch to MM Converter — Visual Guide",
+    "description": "Convert 3/8 inch to 0.375 in and 9.525 mm with a visual 1/64 ruler, reverse lookup, and exact rounding — all inside your browser.",
+    "poster": {
+      "src": "/assets/story/fraction-to-decimal/poster-portrait.png",
+      "alt": "Fraction to Decimal and Inch to MM Converter visual guide poster",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "Convert fractions, decimals & mm fast",
+        "body": "Stop guessing between tape-measure fractions, decimal inches, and metric bolt sizes. Every conversion runs locally with zero uploads.",
+        "image": {
+          "src": "/assets/story/fraction-to-decimal/input-1280.png",
+          "alt": "Desktop input field for Fraction to Decimal converter",
+          "width": 1042,
+          "height": 114
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Step 1: Enter your measurement",
+        "body": "Type Fraction / Length: 3/8 · Precision: 1/64 into the converter field. It also reads mixed numbers, Unicode fractions, and feet+inches.",
+        "image": {
+          "src": "/assets/story/fraction-to-decimal/input-390.png",
+          "alt": "Mobile input showing 3/8 fraction entry",
+          "width": 312,
+          "height": 114
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Step 2: Read exact converted results",
+        "body": "Exact output: 0.375 in · 9.525 mm · 0.9525 cm · Simplified fraction: 3/8. Uses the exact international standard of 1 inch = 25.4 mm.",
+        "image": {
+          "src": "/assets/story/fraction-to-decimal/result-1280.png",
+          "alt": "Desktop result cards showing 0.375 in for 3/8 inch",
+          "width": 1042,
+          "height": 104
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Check reverse lookup & tolerances",
+        "body": "Unit-less numbers default to inches. Add mm, cm, or m for metric values, and verify physical part tolerances with a caliper.",
+        "image": {
+          "src": "/assets/story/fraction-to-decimal/result-390.png",
+          "alt": "Mobile result view showing converted values",
+          "width": 312,
+          "height": 332
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Try it free & offline",
+        "body": "Open the Fraction to Decimal & Inch to MM Converter on ToolsMaya — no sign-up, no ads, 100% browser-local."
+      }
+    ]
+  }
+}

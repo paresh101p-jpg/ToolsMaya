@@ -160,7 +160,7 @@
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M4 7h16M4 17h16M9 3v4M15 3v4M9 13v4M15 13v4'/></svg>",
       "description": "Convert fractions, decimals, inches and millimeters with a visual 1/64 ruler, tolerance limits, sheet-metal gauges and a full unit summary — 100% local.",
       "status": "live",
-      "updatedAt": "2026-12-11",
+      "updatedAt": "2026-12-26",
       "features": [
         "Interactive visual ruler from 0 to 12 inches with ticks down to 1/64 in",
         "Automatic fraction simplification (4/8 becomes 1/2)",
