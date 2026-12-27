@@ -209,6 +209,8 @@ export function mount(container) {
       return;
     }
     if (!results.length) {
+      const dlAllBtn = q('#img-download-all');
+      if (dlAllBtn) dlAllBtn.disabled = true;
       summary.classList.add('hidden');
       actions.classList.remove('hidden');
       return;

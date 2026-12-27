@@ -4,7 +4,7 @@
   "headline": "How to Batch Convert Images to WebP or AVIF Without Silent Format Fallbacks",
   "published": "2026-12-06",
   "updated": "2026-12-27",
-  "sourceSha256": "afae5b7ce18ef29f7792f4217ec02e6bff23b1cbcbc09f3524ea77b5f92fd0b0",
+  "sourceSha256": "3b3e83b04925022967128d8160076430ac117d0e5e4997ec0564da82083535f9",
   "sections": [
     {
       "heading": "Why browsers sometimes fake AVIF exports (and how we catch it)",
@@ -87,15 +87,58 @@
           "benefit": "Users batch converting images get honest format/EXIF behavior, clear error feedback on bad files, and verified browser coverage.",
           "acceptance": "All 6 Playwright cases pass including batch WebP conversion, 800px resize, PNG lossless toggle, non-image rejection, corrupt PNG decode error, and preset CRUD + Clear All.",
           "keyword": "bulk webp avif converter",
-          "scores": { "demand": 18, "gap": 18, "search": 12, "distinct": 12, "feasibility": 14, "privacy": 10, "maintenance": 5 },
+          "scores": {
+            "demand": 18,
+            "gap": 18,
+            "search": 12,
+            "distinct": 12,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 5
+          },
           "evidence": [
-            { "kind": "demand", "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter", "checkedAt": "2026-12-27", "observed": "Top entry in scripts/legacy-migration.mjs shortlist missing browser-test, current-editorial, and verified-story-assets" },
-            { "kind": "gap", "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob", "checkedAt": "2026-12-27", "observed": "Canvas re-encoding strips EXIF and silently falls back to PNG for unsupported MIME types" },
-            { "kind": "search", "url": "https://web.dev/articles/choose-the-right-image-format", "checkedAt": "2026-12-27", "observed": "High evergreen developer and creator demand for WebP/AVIF conversion; US volume Not verified" },
-            { "kind": "distinct", "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter", "checkedAt": "2026-12-27", "observed": "Honest encoder probe and auto-strip EXIF notice differentiate it from misleading upload tools" },
-            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter", "checkedAt": "2026-12-27", "observed": "Existing client-side canvas tool needing targeted bug fixes and Playwright coverage" },
-            { "kind": "privacy", "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter", "checkedAt": "2026-12-27", "observed": "100% browser-side canvas processing with no uploads" },
-            { "kind": "maintenance", "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter", "checkedAt": "2026-12-27", "observed": "Zero external dependencies or server costs" }
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter",
+              "checkedAt": "2026-12-27",
+              "observed": "Top entry in scripts/legacy-migration.mjs shortlist missing browser-test, current-editorial, and verified-story-assets"
+            },
+            {
+              "kind": "gap",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+              "checkedAt": "2026-12-27",
+              "observed": "Canvas re-encoding strips EXIF and silently falls back to PNG for unsupported MIME types"
+            },
+            {
+              "kind": "search",
+              "url": "https://web.dev/articles/choose-the-right-image-format",
+              "checkedAt": "2026-12-27",
+              "observed": "High evergreen developer and creator demand for WebP/AVIF conversion; US volume Not verified"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter",
+              "checkedAt": "2026-12-27",
+              "observed": "Honest encoder probe and auto-strip EXIF notice differentiate it from misleading upload tools"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter",
+              "checkedAt": "2026-12-27",
+              "observed": "Existing client-side canvas tool needing targeted bug fixes and Playwright coverage"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter",
+              "checkedAt": "2026-12-27",
+              "observed": "100% browser-side canvas processing with no uploads"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter",
+              "checkedAt": "2026-12-27",
+              "observed": "Zero external dependencies or server costs"
+            }
           ]
         },
         {
@@ -106,15 +149,58 @@
           "benefit": "Users converting kitchen and workshop fractions get verified precision and rounding behavior.",
           "acceptance": "Six Playwright test cases pass across normal, invalid, and boundary fraction inputs.",
           "keyword": "fraction unit converter",
-          "scores": { "demand": 14, "gap": 12, "search": 10, "distinct": 10, "feasibility": 13, "privacy": 9, "maintenance": 4 },
+          "scores": {
+            "demand": 14,
+            "gap": 12,
+            "search": 10,
+            "distinct": 10,
+            "feasibility": 13,
+            "privacy": 9,
+            "maintenance": 4
+          },
           "evidence": [
-            { "kind": "demand", "url": "https://toolsmaya.com/?tool=fraction-unit-converter", "checkedAt": "2026-12-27", "observed": "Second entry in scripts/legacy-migration.mjs shortlist" },
-            { "kind": "gap", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math", "checkedAt": "2026-12-27", "observed": "Missing automated browser regression coverage" },
-            { "kind": "search", "url": "https://toolsmaya.com/?tool=fraction-unit-converter", "checkedAt": "2026-12-27", "observed": "Evergreen DIY utility; US volume Not verified" },
-            { "kind": "distinct", "url": "https://toolsmaya.com/?tool=fraction-unit-converter", "checkedAt": "2026-12-27", "observed": "Combines fraction and unit conversion locally" },
-            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=fraction-unit-converter", "checkedAt": "2026-12-27", "observed": "Small self-contained JS module" },
-            { "kind": "privacy", "url": "https://toolsmaya.com/?tool=fraction-unit-converter", "checkedAt": "2026-12-27", "observed": "100% client-side" },
-            { "kind": "maintenance", "url": "https://toolsmaya.com/?tool=fraction-unit-converter", "checkedAt": "2026-12-27", "observed": "Zero external dependencies" }
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=fraction-unit-converter",
+              "checkedAt": "2026-12-27",
+              "observed": "Second entry in scripts/legacy-migration.mjs shortlist"
+            },
+            {
+              "kind": "gap",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math",
+              "checkedAt": "2026-12-27",
+              "observed": "Missing automated browser regression coverage"
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/?tool=fraction-unit-converter",
+              "checkedAt": "2026-12-27",
+              "observed": "Evergreen DIY utility; US volume Not verified"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/?tool=fraction-unit-converter",
+              "checkedAt": "2026-12-27",
+              "observed": "Combines fraction and unit conversion locally"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=fraction-unit-converter",
+              "checkedAt": "2026-12-27",
+              "observed": "Small self-contained JS module"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=fraction-unit-converter",
+              "checkedAt": "2026-12-27",
+              "observed": "100% client-side"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/?tool=fraction-unit-converter",
+              "checkedAt": "2026-12-27",
+              "observed": "Zero external dependencies"
+            }
           ]
         },
         {
@@ -125,15 +211,58 @@
           "benefit": "Gamers estimating download times get clear disclaimer-backed outputs.",
           "acceptance": "Six Playwright cases pass across bandwidth and file-size inputs.",
           "keyword": "gta 6 download size calculator",
-          "scores": { "demand": 10, "gap": 10, "search": 8, "distinct": 8, "feasibility": 12, "privacy": 8, "maintenance": 4 },
+          "scores": {
+            "demand": 10,
+            "gap": 10,
+            "search": 8,
+            "distinct": 8,
+            "feasibility": 12,
+            "privacy": 8,
+            "maintenance": 4
+          },
           "evidence": [
-            { "kind": "demand", "url": "https://toolsmaya.com/?tool=gta-6-download-size-calculator", "checkedAt": "2026-12-27", "observed": "Listed in legacy-migration.mjs shortlist" },
-            { "kind": "gap", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Navigator/connection", "checkedAt": "2026-12-27", "observed": "Needs automated browser verification" },
-            { "kind": "search", "url": "https://toolsmaya.com/?tool=gta-6-download-size-calculator", "checkedAt": "2026-12-27", "observed": "Seasonal gaming query; US volume Not verified" },
-            { "kind": "distinct", "url": "https://toolsmaya.com/?tool=gta-6-download-size-calculator", "checkedAt": "2026-12-27", "observed": "Lightweight client-side estimator" },
-            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=gta-6-download-size-calculator", "checkedAt": "2026-12-27", "observed": "Simple arithmetic utility" },
-            { "kind": "privacy", "url": "https://toolsmaya.com/?tool=gta-6-download-size-calculator", "checkedAt": "2026-12-27", "observed": "100% client-side" },
-            { "kind": "maintenance", "url": "https://toolsmaya.com/?tool=gta-6-download-size-calculator", "checkedAt": "2026-12-27", "observed": "No backend required" }
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=gta-6-download-size-calculator",
+              "checkedAt": "2026-12-27",
+              "observed": "Listed in legacy-migration.mjs shortlist"
+            },
+            {
+              "kind": "gap",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/Navigator/connection",
+              "checkedAt": "2026-12-27",
+              "observed": "Needs automated browser verification"
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/?tool=gta-6-download-size-calculator",
+              "checkedAt": "2026-12-27",
+              "observed": "Seasonal gaming query; US volume Not verified"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/?tool=gta-6-download-size-calculator",
+              "checkedAt": "2026-12-27",
+              "observed": "Lightweight client-side estimator"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=gta-6-download-size-calculator",
+              "checkedAt": "2026-12-27",
+              "observed": "Simple arithmetic utility"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=gta-6-download-size-calculator",
+              "checkedAt": "2026-12-27",
+              "observed": "100% client-side"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/?tool=gta-6-download-size-calculator",
+              "checkedAt": "2026-12-27",
+              "observed": "No backend required"
+            }
           ]
         },
         {
@@ -144,15 +273,58 @@
           "benefit": "Users get exact months of financial runway without entering private financial data on ad-heavy sites.",
           "acceptance": "Six Playwright cases pass including zero-expense validation and severance edge cases.",
           "keyword": "emergency fund runway calculator",
-          "scores": { "demand": 15, "gap": 14, "search": 10, "distinct": 11, "feasibility": 12, "privacy": 10, "maintenance": 4 },
+          "scores": {
+            "demand": 15,
+            "gap": 14,
+            "search": 10,
+            "distinct": 11,
+            "feasibility": 12,
+            "privacy": 10,
+            "maintenance": 4
+          },
           "evidence": [
-            { "kind": "demand", "url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/", "checkedAt": "2026-12-27", "observed": "CFPB guidance highlights recurring US consumer need for emergency savings planning" },
-            { "kind": "gap", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Not currently present in ToolsMaya 633-tool catalog" },
-            { "kind": "search", "url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/", "checkedAt": "2026-12-27", "observed": "Evergreen personal finance intent; US volume Not verified" },
-            { "kind": "distinct", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Adds severance and unemployment offset inputs locally" },
-            { "kind": "feasibility", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Pure client-side financial arithmetic" },
-            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "100% local data handling" },
-            { "kind": "maintenance", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "No API dependencies" }
+            {
+              "kind": "demand",
+              "url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/",
+              "checkedAt": "2026-12-27",
+              "observed": "CFPB guidance highlights recurring US consumer need for emergency savings planning"
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Not currently present in ToolsMaya 633-tool catalog"
+            },
+            {
+              "kind": "search",
+              "url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/",
+              "checkedAt": "2026-12-27",
+              "observed": "Evergreen personal finance intent; US volume Not verified"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Adds severance and unemployment offset inputs locally"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Pure client-side financial arithmetic"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "100% local data handling"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "No API dependencies"
+            }
           ]
         },
         {
@@ -163,15 +335,58 @@
           "benefit": "Smaller inline SVGs with live byte-savings readout and safe local preview.",
           "acceptance": "Six Playwright cases pass including malformed XML rejection and precision rounding.",
           "keyword": "svg minifier client side",
-          "scores": { "demand": 13, "gap": 12, "search": 9, "distinct": 10, "feasibility": 11, "privacy": 10, "maintenance": 4 },
+          "scores": {
+            "demand": 13,
+            "gap": 12,
+            "search": 9,
+            "distinct": 10,
+            "feasibility": 11,
+            "privacy": 10,
+            "maintenance": 4
+          },
           "evidence": [
-            { "kind": "demand", "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Paths", "checkedAt": "2026-12-27", "observed": "Developers routinely optimize SVG path payloads for web performance" },
-            { "kind": "gap", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Dedicated SVG path minifier not currently in catalog" },
-            { "kind": "search", "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Paths", "checkedAt": "2026-12-27", "observed": "Developer utility query; US volume Not verified" },
-            { "kind": "distinct", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Pure browser DOMParser processing" },
-            { "kind": "feasibility", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Self-contained JS tool" },
-            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "No file uploads" },
-            { "kind": "maintenance", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Zero external deps" }
+            {
+              "kind": "demand",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Paths",
+              "checkedAt": "2026-12-27",
+              "observed": "Developers routinely optimize SVG path payloads for web performance"
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Dedicated SVG path minifier not currently in catalog"
+            },
+            {
+              "kind": "search",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Paths",
+              "checkedAt": "2026-12-27",
+              "observed": "Developer utility query; US volume Not verified"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Pure browser DOMParser processing"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Self-contained JS tool"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "No file uploads"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Zero external deps"
+            }
           ]
         },
         {
@@ -182,15 +397,58 @@
           "benefit": "Teams can benchmark meeting efficiency privately without sign-up.",
           "acceptance": "Six Playwright cases pass including negative rate validation and pause/reset state.",
           "keyword": "meeting cost calculator timer",
-          "scores": { "demand": 11, "gap": 10, "search": 8, "distinct": 9, "feasibility": 13, "privacy": 10, "maintenance": 5 },
+          "scores": {
+            "demand": 11,
+            "gap": 10,
+            "search": 8,
+            "distinct": 9,
+            "feasibility": 13,
+            "privacy": 10,
+            "maintenance": 5
+          },
           "evidence": [
-            { "kind": "demand", "url": "https://www.bls.gov/ooh/", "checkedAt": "2026-12-27", "observed": "BLS wage data supports interest in estimating team time costs" },
-            { "kind": "gap", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "No live meeting cost timer currently in catalog" },
-            { "kind": "search", "url": "https://www.bls.gov/ooh/", "checkedAt": "2026-12-27", "observed": "Workplace utility query; US volume Not verified" },
-            { "kind": "distinct", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Simple offline-ready ticker" },
-            { "kind": "feasibility", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Minimal state logic" },
-            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "100% client-side" },
-            { "kind": "maintenance", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Zero external deps" }
+            {
+              "kind": "demand",
+              "url": "https://www.bls.gov/ooh/",
+              "checkedAt": "2026-12-27",
+              "observed": "BLS wage data supports interest in estimating team time costs"
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "No live meeting cost timer currently in catalog"
+            },
+            {
+              "kind": "search",
+              "url": "https://www.bls.gov/ooh/",
+              "checkedAt": "2026-12-27",
+              "observed": "Workplace utility query; US volume Not verified"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Simple offline-ready ticker"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Minimal state logic"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "100% client-side"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Zero external deps"
+            }
           ]
         }
       ]
