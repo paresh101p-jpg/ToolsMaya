@@ -58,8 +58,11 @@ try {
   assert.equal(await page.locator('.tm-blog-pages [aria-current="page"]').innerText(),'2');
   await page.locator('.tm-blog-pages a[rel="prev"]').click();
   await page.waitForURL('**/blog/');
+  const navBtn=page.locator('#tm-nav-toggle');
+  if(await navBtn.isVisible())await navBtn.click();
   await page.locator('#theme-toggle').click();
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  if(await navBtn.isVisible()&&!(await page.locator('#theme-toggle').isVisible()))await navBtn.click();
   await page.locator('#theme-toggle').click();
   assert.equal(await page.locator('html').getAttribute('data-theme'),null);
   await context.close();
