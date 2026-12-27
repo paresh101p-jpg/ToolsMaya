@@ -6,7 +6,7 @@ export const cases = [
       await page.locator('#ac-mode-age').click();
       await page.locator('#ac-birthdate').fill('1995-06-15');
       await page.locator('#ac-asof').fill('2026-06-15');
-      await page.waitForTimeout(150);
+      await page.waitForFunction(() => (document.querySelector('#ac-status')?.textContent || '').includes('Thursday'), { timeout: 5000 });
       await capture?.('input', page.locator('#ac-inputs-age'));
 
       const years = (await page.locator('#res-years').innerText()).trim();
