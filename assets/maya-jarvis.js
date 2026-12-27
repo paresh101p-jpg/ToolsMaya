@@ -1049,9 +1049,51 @@
 
     document.body.appendChild(drawer);
 
+    var burstPlayed = false;
+    function launchMayaSparkleBurst() {
+      if (burstPlayed || !document.body) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      burstPlayed = true;
+      var orbEl = document.getElementById('tm-maya-orb');
+      var rect = orbEl ? orbEl.getBoundingClientRect() : null;
+      var ox = rect ? Math.round(rect.left + rect.width / 2) : Math.round(window.innerWidth / 2);
+      var oy = rect ? Math.round(rect.top + rect.height / 2) : 92;
+      var wrap = document.createElement('div');
+      wrap.id = 'tm-maya-burst';
+      wrap.className = 'tm-maya-burst';
+      wrap.setAttribute('aria-hidden', 'true');
+      var colors = ['#38bdf8', '#818cf8', '#ec4899', '#f59e0b', '#34d399', '#a855f7', '#fb7185', '#22d3ee'];
+      var maxR = Math.hypot(Math.max(ox, window.innerWidth - ox), Math.max(oy, window.innerHeight - oy));
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < 30; i++) {
+        var sp = document.createElement('span');
+        var angle = (Math.PI * 2 * i) / 30 + (Math.random() - 0.5) * 0.22;
+        var dist = maxR * (0.28 + Math.random() * 0.72);
+        var dx = Math.round(Math.cos(angle) * dist);
+        var dy = Math.round(Math.sin(angle) * dist);
+        var sz = Math.round(6 + Math.random() * 8);
+        sp.className = 'tm-maya-sparkle' + (i % 2 === 0 ? ' is-star' : '');
+        sp.style.setProperty('--ox', ox + 'px');
+        sp.style.setProperty('--oy', oy + 'px');
+        sp.style.setProperty('--dx', dx + 'px');
+        sp.style.setProperty('--dy', dy + 'px');
+        sp.style.setProperty('--sz', sz + 'px');
+        sp.style.setProperty('--c', colors[i % colors.length]);
+        sp.style.setProperty('--dur', (1.15 + Math.random() * 0.55).toFixed(2) + 's');
+        sp.style.setProperty('--del', Math.round(Math.random() * 140) + 'ms');
+        sp.style.setProperty('--sc', (0.75 + Math.random() * 0.9).toFixed(2));
+        sp.style.setProperty('--rot', Math.round(120 + Math.random() * 240) + 'deg');
+        frag.appendChild(sp);
+      }
+      wrap.appendChild(frag);
+      document.body.appendChild(wrap);
+      setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 1850);
+    }
+
     document.getElementById('tm-maya-orb').onclick = function () {
       state.expanded = !state.expanded;
       if (state.expanded) {
+        launchMayaSparkleBurst();
         if (state.paused) togglePause();
         else { saveSession(); updateUI(); }
       } else {

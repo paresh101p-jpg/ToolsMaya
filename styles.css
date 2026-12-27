@@ -2308,4 +2308,28 @@ html.tm-scrolling #tm-persistent-dock:not(:hover):not(:focus-within){opacity:.44
 @media(prefers-reduced-motion:reduce){
  .tm-neon-arrived,:where(.tool-card,.category-card,.blog-card,.article-card,.related-tool-card):hover{animation:none!important}
  html.tm-scrolling header.topbar,html.tm-scrolling #tm-float-dock,html.tm-scrolling #tm-float-share,html.tm-scrolling .hs-dock,html.tm-scrolling #tm-persistent-dock{opacity:1!important}
+ .tm-maya-burst{display:none!important}
+}
+.tm-maya-burst{
+ position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;
+}
+.tm-maya-sparkle{
+ position:fixed;left:var(--ox,50%);top:var(--oy,88px);
+ width:var(--sz,9px);height:var(--sz,9px);
+ margin-left:calc(var(--sz,9px) * -0.5);margin-top:calc(var(--sz,9px) * -0.5);
+ border-radius:50%;
+ background:radial-gradient(circle,#ffffff 18%,var(--c,#38bdf8) 72%,transparent 100%);
+ box-shadow:0 0 12px var(--c,#38bdf8),0 0 22px var(--c,#38bdf8);
+ will-change:transform,opacity;
+ animation:tmMayaSparkleFly var(--dur,1.45s) cubic-bezier(0.14,0.88,0.28,1) var(--del,0ms) forwards;
+}
+.tm-maya-sparkle.is-star{
+ border-radius:2px;
+ clip-path:polygon(50% 0%,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0% 50%,36% 36%);
+}
+@keyframes tmMayaSparkleFly{
+ 0%{transform:translate3d(0,0,0) scale(0.25) rotate(0deg);opacity:0}
+ 14%{opacity:1}
+ 75%{opacity:0.92}
+ 100%{transform:translate3d(var(--dx,0px),var(--dy,0px),0) scale(var(--sc,1.15)) rotate(var(--rot,180deg));opacity:0}
 }
