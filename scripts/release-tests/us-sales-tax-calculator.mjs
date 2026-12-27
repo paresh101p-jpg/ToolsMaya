@@ -1,6 +1,7 @@
 export const cases = [
   {
     name: 'Washington WA 6.5% exclusive tax with local rates',
+    kind: 'normal',
     async run({ page, check, capture }) {
       await page.selectOption('#st-state', 'WA');
       await page.fill('#st-county', '1.0');
@@ -18,6 +19,7 @@ export const cases = [
   },
   {
     name: 'Reverse tax-inclusive extraction mode',
+    kind: 'boundary',
     async run({ page, check }) {
       await page.selectOption('#st-state', 'WA');
       await page.fill('#st-county', '1.0');
@@ -32,6 +34,7 @@ export const cases = [
   },
   {
     name: 'Multi-item cart with mixed taxable and exempt items',
+    kind: 'repeat',
     async run({ page, check }) {
       await page.click('#tab-cart');
       await page.selectOption('#st-state', 'CA');
@@ -47,6 +50,7 @@ export const cases = [
   },
   {
     name: 'State reference table search and click-to-select',
+    kind: 'normal',
     async run({ page, check }) {
       await page.click('#tab-single');
       await page.fill('#st-table-search', 'Oregon');
@@ -59,6 +63,7 @@ export const cases = [
   },
   {
     name: 'Invalid empty amount clears outputs and shows alert',
+    kind: 'invalid',
     async run({ page, check }) {
       await page.click('#tab-single');
       await page.fill('#st-price', '');
@@ -70,6 +75,7 @@ export const cases = [
   },
   {
     name: 'Invalid negative county rate recovers cleanly',
+    kind: 'invalid',
     async run({ page, check }) {
       await page.fill('#st-price', '100');
       await page.selectOption('#st-state', 'TX');
