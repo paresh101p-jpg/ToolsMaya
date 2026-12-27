@@ -404,10 +404,24 @@
         "Daily Expenses & Utility Deductions: Factoring in mechanic fees, property taxes, and staff wages into the net profit calculation"
       ],
       "discoveredAt": "2026-12-27T19:42:12.584Z"
+    },
+    {
+      "slug": "gta-6-gta5-comparison-tool",
+      "name": "GTA 6 vs GTA 5 Comparison Tool",
+      "category": "Gaming & Fun",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Interactive Map Comparison: Side-by-side or overlay slider comparing the estimated GTA 6 Vice City map size and regions directly against the GTA 5 Los Santos map.",
+        "Vehicle & Physics Upgrade Breakdown: Detailed comparison matrix highlighting rumored and confirmed physics, vehicle handling, and AI behavior changes.",
+        "Release Date & Platform Countdown: Live interactive countdown timer to expected launch windows and platform availability tracking (PS5, Xbox Series X/S, PC).",
+        "System Requirements Estimator: Hardware speculation calculator comparing known PC specs of GTA 5 with estimated requirements for GTA 6."
+      ],
+      "discoveredAt": "2026-12-27T23:48:40.791Z"
     }
   ],
   "checkedToday": {
     "gta-6-vehicle-upgrade-cost-calculator": "2026-12-27",
-    "gta-6-business-profit-calculator": "2026-12-27"
+    "gta-6-business-profit-calculator": "2026-12-27",
+    "gta-6-gta5-comparison-tool": "2026-12-27"
   }
 }
