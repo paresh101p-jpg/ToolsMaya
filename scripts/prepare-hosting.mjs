@@ -49,7 +49,8 @@ body.tm-stories-index{padding:0 0 16px;background:var(--bg);color:var(--text)}
 body.tm-stories-index > h1{margin-top:30px}
 body.tm-stories-index .grid{padding:0 16px}
 body.tm-stories-index .sub{color:var(--muted)}
-@media(max-width:640px){body > header.topbar{top:6px!important}body > footer.site-footer .tm-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body > footer.site-footer nav a{overflow-wrap:anywhere}}
+@media(max-width:768px){body > header.topbar{position:relative!important;top:auto!important}.tm-float-dock{top:10px!important}}
+@media(max-width:640px){body > footer.site-footer .tm-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body > footer.site-footer nav a{overflow-wrap:anywhere}}
 </style>`;
 const script='<script src="'+clientPath+'" defer></script>';
 function transform(html,file){
@@ -58,10 +59,10 @@ function transform(html,file){
  const isHome=file==='index.html',storyIndex=file==='stories/index.html';
  if(!headerRE.test(html)&&!storyIndex)return html; // bespoke apps/extension pages keep own shell
  const stylesheet=/<link\b[^>]*href="[^"]*styles\.css[^"]*"[^>]*>/i;
- if(stylesheet.test(html))html=html.replace(stylesheet,'<link rel="stylesheet" href="/styles.css?v=20261227b" />');
- else html=html.replace('</head>','<link rel="stylesheet" href="/styles.css?v=20261227b" />\n</head>');
+ if(stylesheet.test(html))html=html.replace(stylesheet,'<link rel="stylesheet" href="/styles.css?v=20261227c" />');
+ else html=html.replace('</head>','<link rel="stylesheet" href="/styles.css?v=20261227c" />\n</head>');
  const analyticsRe=/<script\b[^>]*src="[^"]*\/assets\/analytics\.js(?:\?[^"]*)?"[^>]*><\/script>/i;
- if(analyticsRe.test(html))html=html.replace(analyticsRe,'<script src="/assets/analytics.js?v=20261227b" defer></script>');
+ if(analyticsRe.test(html))html=html.replace(analyticsRe,'<script src="/assets/analytics.js?v=20261227c" defer></script>');
  html=html.replace('</head>',style+'\n'+script+'\n</head>');
  if(storyIndex)html=html.replace(/<body([^>]*)>/i,'<body$1 class="tm-stories-index">'+standardHeader);
  else html=html.replace(headerRE,()=>isHome?header:standardHeader);
