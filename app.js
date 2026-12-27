@@ -1,4 +1,4 @@
-import { createHyperspace } from './hyperspace.js?v=neon-v7';
+import { createHyperspace } from './hyperspace.js?v=neon-v7c';
 const PAGE_SIZE = 12;
 const hs = createHyperspace({
   open: (t) => openTool(t),
@@ -311,14 +311,19 @@ async function init() {
   };
   loadSharedToolStats();
   loadSharedToolRatings();
-  document.querySelectorAll('[data-hs-slug]').forEach((a) => a.addEventListener('click', (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const t = catalog.tools.find((x) => x.slug === a.dataset.hsSlug && isToolVisible(x));
-    if (t) {
-      e.preventDefault();
-      openTool(t);
-    }
-  }));
+  renderTopSearchShortcuts();
+  const hsShortcuts = document.querySelector('.hs-shortcuts');
+  if (hsShortcuts) {
+    hsShortcuts.addEventListener('click', (e) => {
+      const a = e.target.closest('a[data-hs-slug]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const t = catalog.tools.find((x) => x.slug === a.dataset.hsSlug && isToolVisible(x));
+      if (t) {
+        e.preventDefault();
+        openTool(t);
+      }
+    });
+  }
 }
 
 function bindEvents() {
@@ -930,10 +935,34 @@ const FS_BASE = `https://firestore.googleapis.com/v1/projects/${FS_PROJECT}/data
 let sharedToolViews = {};
 try { sharedToolViews = JSON.parse(localStorage.getItem('tm_cached_stats') || '{}'); } catch {}
 
+function renderTopSearchShortcuts() {
+  const box = document.querySelector('.hs-shortcuts');
+  if (!box || !catalog || !Array.isArray(catalog.tools)) return;
+  let clicks = {};
+  try { clicks = JSON.parse(localStorage.getItem('toolsmaya_tool_clicks') || '{}'); } catch {}
+  const ranked = catalog.tools
+    .filter((t) => isToolVisible(t))
+    .map((t) => ({ tool: t, score: (sharedToolViews[t.slug] || 0) + (clicks[t.slug] || 0) }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 5);
+  if (!ranked.length) {
+    box.hidden = true;
+    box.innerHTML = '';
+    return;
+  }
+  box.hidden = false;
+  box.innerHTML = ranked.map(({ tool, score }) => {
+    const shortName = tool.name.replace(/\s*\([^)]*\)\s*/g, '').split(/\s*[—–|-]\s*/)[0].trim() || tool.name;
+    return `<a href="/?tool=${encodeURIComponent(tool.slug)}" data-hs-slug="${escapeHtml(tool.slug)}" title="${escapeHtml(tool.name)} (${score.toLocaleString()} views)">${escapeHtml(shortName)}</a>`;
+  }).join('');
+}
+
 async function loadSharedToolStats() {
   try {
     const cachedAt = Number(localStorage.getItem('tm_cached_stats_at') || 0);
-    if (cachedAt > 0 && (Date.now() - cachedAt) < 2 * 60 * 60 * 1000 && Object.keys(sharedToolViews).length > 0) {
+    if (cachedAt > 0 && (Date.now() - cachedAt) < 15 * 60 * 1000 && Object.keys(sharedToolViews).length > 0) {
+      renderTopSearchShortcuts();
       return;
     }
     const res = await fetch(`${FS_BASE}:runQuery?key=${encodeURIComponent(FS_KEY)}`, {
@@ -962,6 +991,7 @@ async function loadSharedToolStats() {
       localStorage.setItem('tm_cached_stats', JSON.stringify(map));
       localStorage.setItem('tm_cached_stats_at', String(Date.now()));
     } catch {}
+    renderTopSearchShortcuts();
     if (typeof renderGrid === 'function') renderGrid();
   } catch {}
 }

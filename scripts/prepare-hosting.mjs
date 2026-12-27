@@ -60,12 +60,16 @@ function transform(html,file){
  const stylesheet=/<link\b[^>]*href="[^"]*styles\.css[^"]*"[^>]*>/i;
  if(stylesheet.test(html))html=html.replace(stylesheet,'<link rel="stylesheet" href="/styles.css?v=20261227b" />');
  else html=html.replace('</head>','<link rel="stylesheet" href="/styles.css?v=20261227b" />\n</head>');
+ const analyticsRe=/<script\b[^>]*src="[^"]*\/assets\/analytics\.js(?:\?[^"]*)?"[^>]*><\/script>/i;
+ if(analyticsRe.test(html))html=html.replace(analyticsRe,'<script src="/assets/analytics.js?v=20261227b" defer></script>');
  html=html.replace('</head>',style+'\n'+script+'\n</head>');
  if(storyIndex)html=html.replace(/<body([^>]*)>/i,'<body$1 class="tm-stories-index">'+standardHeader);
  else html=html.replace(headerRE,()=>isHome?header:standardHeader);
  if(footerRE.test(html))html=html.replace(footerRE,()=>footer);
  else html=html.replace('</body>',footer+'\n</body>');
  if(isHome)html=html.replace(/<body\b/,'<body data-tm-home="1"');
+ html=html.replace(/<section>\s*<h2[^>]*>\s*References\s*<\/h2>\s*<ul[^>]*>[\s\S]*?<\/ul>\s*<\/section>/gi,'');
+ html=html.replace(/<h2[^>]*>\s*References\s*<\/h2>\s*<ul[^>]*>[\s\S]*?<\/ul>/gi,'');
  // All paths are root-relative so header/footer work at any nesting depth.
  return html;
 }

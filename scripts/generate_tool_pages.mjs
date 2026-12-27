@@ -213,7 +213,7 @@ function pageHtml(tool) {
   <link rel="stylesheet" href="/styles.css?v=20261206e" />
   <link rel="alternate" type="application/rss+xml" title="Tools Maya Blog RSS" href="${SITE}/feed.xml" />
   ${schema}
-  <script src="/assets/analytics.js" defer></script>
+  <script src="/assets/analytics.js?v=20261227b" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -325,7 +325,7 @@ ${tools
   <meta property="og:image" content="https://files.catbox.moe/sgz04i.webp" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css?v=20261206e" />
-  <script src="/assets/analytics.js" defer></script>
+  <script src="/assets/analytics.js?v=20261227b" defer></script>
   <script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
