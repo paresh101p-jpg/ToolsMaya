@@ -46,7 +46,16 @@
       "Yes. For traditional accounts, the entered state tax rate is added to your federal withdrawal tax rate."
     ]
   ],
-  "sources": [],
+  "sources": [
+    {
+      "label": "IRS — Retirement Topics: 401(k) and Profit-Sharing Plan Contribution Limits",
+      "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits"
+    },
+    {
+      "label": "Social Security Administration — Retirement Benefits",
+      "url": "https://www.ssa.gov/benefits/retirement/"
+    }
+  ],
   "landing": {
     "title": "401(k) & Roth IRA Retirement Visualizer | Tools Maya",
     "description": "Free client-side retirement calculator with employer match, catch-up limits, Social Security, spousal IRA, state tax, and 4% FIRE safe withdrawal rate.",
@@ -126,7 +135,16 @@
       "practicalAction": "Enter your savings, Social Security estimate, state tax rate, and target annual spending to compare your projected income against your FIRE number.",
       "limitations": "Assumes steady annual returns and fixed tax percentages.",
       "troubleshooting": "If a validation error appears, confirm your retirement age is strictly greater than your current age.",
-      "sources": [],
+      "sources": [
+    {
+      "label": "IRS — Retirement Topics: 401(k) and Profit-Sharing Plan Contribution Limits",
+      "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits"
+    },
+    {
+      "label": "Social Security Administration — Retirement Benefits",
+      "url": "https://www.ssa.gov/benefits/retirement/"
+    }
+  ],
       "testCases": [
         "Standard Roth 401k projection with FIRE SWR and Social Security",
         "Retirement age less than or equal to current age shows error",
