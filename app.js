@@ -279,13 +279,16 @@ async function init() {
   bindEvents();
 
   const params = new URLSearchParams(window.location.search);
-  const targetSlug = params.get('tool');
+  const pathToolMatch = window.location.pathname.match(/^\/tools\/([a-z0-9-]+)\/?$/i);
+  const targetSlug = params.get('tool') || (pathToolMatch ? pathToolMatch[1] : null);
   const targetCat = params.get('cat');
   hs.restore(catalog.tools.filter((t) => isToolVisible(t)));
   if (targetSlug) {
     const match = catalog.tools.find((t) => t.slug === targetSlug && isToolVisible(t));
     if (match) {
-      history.replaceState({ slug: match.slug, depth: 0 }, '', window.location.search || `?tool=${match.slug}`);
+      const cleanPath = `/tools/${match.slug}`;
+      const stateUrl = params.get('s') ? `${cleanPath}?s=${encodeURIComponent(params.get('s'))}` : cleanPath;
+      history.replaceState({ slug: match.slug, depth: 0 }, '', stateUrl);
       openTool(match, false);
     }
   } else if (targetCat) {
@@ -1577,13 +1580,13 @@ async function openTool(tool, push = true) {
   incrementSharedWebView(tool.slug);
   if (push) {
     toolHistoryDepth++;
-    history.pushState({ slug: tool.slug, depth: toolHistoryDepth }, '', `?tool=${tool.slug}`);
+    history.pushState({ slug: tool.slug, depth: toolHistoryDepth }, '', `/tools/${tool.slug}`);
   }
   bumpCatUsage(tool.category);
   bumpToolUsage(tool.slug);
   activeToolSlug = tool.slug;
   applyToolMeta(tool);
-  trackPageView(`${tool.name} — Tools Maya tool`, `/?tool=${tool.slug}`);
+  trackPageView(`${tool.name} — Tools Maya tool`, `/tools/${tool.slug}`);
   const selected = hs.select(tool);
   const toolView = el('tool-view');
   toolView.classList.remove('hidden');
