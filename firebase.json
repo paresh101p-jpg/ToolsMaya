@@ -26,14 +26,13 @@
         "regex": "^/tools/?$",
         "destination": "/blog/",
         "type": 301
-      },
-      {
-        "regex": "^/tools/([a-z0-9-]+)/?$",
-        "destination": "/blog/:1",
-        "type": 301
       }
     ],
     "rewrites": [
+      {
+        "regex": "^/tools/([a-z0-9-]+)/?$",
+        "destination": "/index.html"
+      },
       {
         "source": "/blog/",
         "destination": "/blog/index.html"

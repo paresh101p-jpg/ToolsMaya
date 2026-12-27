@@ -68,7 +68,7 @@ function isMobileDevice() {
 
 async function loadToolStatus() {
   try {
-    const res = await fetch('tool-status.json', { cache: 'no-store' });
+    const res = await fetch('/tool-status.json', { cache: 'no-store' });
     if (!res.ok) return;
     const data = await res.json();
     betaInfo = new Map(Object.entries(data.tools || {}));
@@ -227,7 +227,7 @@ async function init() {
   const docLang = typeof document !== 'undefined' && document.documentElement && document.documentElement.lang;
   const lang = (pathLangMatch && pathLangMatch[1]) || (docLang && !docLang.toLowerCase().startsWith('en') ? docLang : '');
   const [res, , i18nRes] = await Promise.all([
-    fetch('tools_catalog_lite.json'),
+    fetch('/tools_catalog_lite.json'),
     loadToolStatus(),
     lang ? fetch(`/i18n/${encodeURIComponent(lang)}.json`, { cache: 'no-store' }).catch(() => null) : Promise.resolve(null)
   ]);
@@ -279,13 +279,16 @@ async function init() {
   bindEvents();
 
   const params = new URLSearchParams(window.location.search);
-  const targetSlug = params.get('tool');
+  const pathToolMatch = window.location.pathname.match(/^\/tools\/([a-z0-9-]+)\/?$/i);
+  const targetSlug = params.get('tool') || (pathToolMatch ? pathToolMatch[1] : null);
   const targetCat = params.get('cat');
   hs.restore(catalog.tools.filter((t) => isToolVisible(t)));
   if (targetSlug) {
     const match = catalog.tools.find((t) => t.slug === targetSlug && isToolVisible(t));
     if (match) {
-      history.replaceState({ slug: match.slug, depth: 0 }, '', window.location.search || `?tool=${match.slug}`);
+      const cleanPath = `/tools/${match.slug}`;
+      const stateUrl = params.get('s') ? `${cleanPath}?s=${encodeURIComponent(params.get('s'))}` : cleanPath;
+      history.replaceState({ slug: match.slug, depth: 0 }, '', stateUrl);
       openTool(match, false);
     }
   } else if (targetCat) {
@@ -1170,7 +1173,7 @@ async function fetchToolReviews(slug) {
 let fullFeaturesMapPromise = null;
 function getToolFullFeatures(slug) {
   if (!fullFeaturesMapPromise) {
-    fullFeaturesMapPromise = fetch('tools_catalog.json')
+    fullFeaturesMapPromise = fetch('/tools_catalog.json')
       .then((r) => r.ok ? r.json() : null)
       .then((data) => {
         const map = {};
@@ -1577,13 +1580,13 @@ async function openTool(tool, push = true) {
   incrementSharedWebView(tool.slug);
   if (push) {
     toolHistoryDepth++;
-    history.pushState({ slug: tool.slug, depth: toolHistoryDepth }, '', `?tool=${tool.slug}`);
+    history.pushState({ slug: tool.slug, depth: toolHistoryDepth }, '', `/tools/${tool.slug}`);
   }
   bumpCatUsage(tool.category);
   bumpToolUsage(tool.slug);
   activeToolSlug = tool.slug;
   applyToolMeta(tool);
-  trackPageView(`${tool.name} — Tools Maya tool`, `/?tool=${tool.slug}`);
+  trackPageView(`${tool.name} — Tools Maya tool`, `/tools/${tool.slug}`);
   const selected = hs.select(tool);
   const toolView = el('tool-view');
   toolView.classList.remove('hidden');
@@ -1720,7 +1723,7 @@ function syncToolBreadcrumb(tool) {
     loading.textContent = 'Loading tool...';
     workspace.replaceChildren(loading);
     try {
-      const mod = await import(`./tools/${tool.slug}.js`);
+      const mod = await import(`/tools/${tool.slug}.js`);
       if (!hs.isCurrent(token)) return;
       workspace.replaceChildren();
       mod.mount(workspace);
@@ -2379,7 +2382,7 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
       try {
         let list = (typeof catalog !== 'undefined' && catalog && Array.isArray(catalog.tools) && catalog.tools.length) ? catalog.tools : null;
         if (!list) {
-          const res = await fetch('tools_catalog_lite.json');
+          const res = await fetch('/tools_catalog_lite.json');
           const data = await res.json();
           list = Array.isArray(data) ? data : (data.tools || []);
         }
