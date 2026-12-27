@@ -81,9 +81,9 @@ export function createHyperspace({open,home,getCatColors}) {
   function drawStrip(container,preferred,width,isDock){
     const entries=[...cache.entries()];
     const available=Math.max(160,width-24);
-    const minChip=innerWidth<661?117:143;
+    const minChip=innerWidth<661?78:143;
     let slots=Math.max(1,Math.floor(available/minChip));
-    if(entries.length>slots)slots=Math.max(1,Math.floor((available-78)/minChip));
+    if(entries.length>slots)slots=Math.max(1,Math.floor((available-(innerWidth<661?62:78))/minChip));
     const visible=entries.slice(0,slots);
     const priority=entries.find(([slug])=>slug===preferred);
     if(priority&&!visible.some(([slug])=>slug===preferred))visible[visible.length-1]=priority;
