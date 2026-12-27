@@ -3,8 +3,8 @@
   "description": "Work out your semester GPA, the final exam score you need, and whether your cumulative GPA goal is realistic. Includes formulas and tested examples.",
   "headline": "What GPA Will You Finish With? Calculate Grades, Finals, and Targets",
   "published": "2026-12-05",
-  "updated": "2026-12-25",
-  "sourceSha256": "500ccb6da710e14d81f6ffb7257a5fc11007b1df6a203bb6a8b913fa8d047f6d",
+  "updated": "2026-12-27",
+  "sourceSha256": "ef266cce9f4094330fb33d6a25fbb56dda60f2afc830dd992c99fcaee94c1df3",
   "sections": [
     {
       "heading": "Start with the question you need to answer",
