@@ -1,0 +1,27 @@
+{
+  "input-1280.png": {
+    "url": "/assets/story/archery-calculator/input-1280.png",
+    "fallback": "/assets/story/archery-calculator/input-1280.png",
+    "status": "local-fallback"
+  },
+  "input-390.png": {
+    "url": "/assets/story/archery-calculator/input-390.png",
+    "fallback": "/assets/story/archery-calculator/input-390.png",
+    "status": "local-fallback"
+  },
+  "poster-portrait.png": {
+    "url": "/assets/story/archery-calculator/poster-portrait.png",
+    "fallback": "/assets/story/archery-calculator/poster-portrait.png",
+    "status": "local-fallback"
+  },
+  "result-1280.png": {
+    "url": "/assets/story/archery-calculator/result-1280.png",
+    "fallback": "/assets/story/archery-calculator/result-1280.png",
+    "status": "local-fallback"
+  },
+  "result-390.png": {
+    "url": "/assets/story/archery-calculator/result-390.png",
+    "fallback": "/assets/story/archery-calculator/result-390.png",
+    "status": "local-fallback"
+  }
+}

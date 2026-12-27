@@ -53,7 +53,11 @@ for(const htmlPath of ['blog/'+slug+'.html','stories/'+slug+'.html','tools/'+slu
  let html=fs.readFileSync(htmlPath,'utf8'),original=html;
  for(const [file,item] of Object.entries(manifest)){
   const local='/assets/story/'+slug+'/'+file;
-  if(item.status==='catbox') html=html.split(local).join(item.url);
+  if(item.status==='catbox'){
+    // Replace absolute site URLs first so we never produce https://toolsmaya.comhttps://...
+    html=html.split('https://toolsmaya.com'+local).join(item.url);
+    html=html.split(local).join(item.url);
+  }
   else if(item.status==='local-fallback') {
    // Never strand an existing page on a failed upload.
    html=html.replaceAll(new RegExp('https://files\\.catbox\\.moe/[a-zA-Z0-9_-]+\\.'+file.split('.').pop()+'(?=["\\s])','g'),m=>m);

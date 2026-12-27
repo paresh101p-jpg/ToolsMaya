@@ -1,5 +1,5 @@
 /*
- * US Federal Income Tax Calculator 2026-27 — 100% client-side.
+ * US Federal Income Tax Calculator 2026 — 100% client-side.
  * Estimates federal + state tax liability, refund or amount owed using 2026 tax brackets,
  * standard deduction (incl. 65+/blind), Child Tax Credit, FICA (Social Security & Medicare),
  * capital gains tax, and a side-by-side filing-status comparison.
@@ -32,30 +32,30 @@ function pc(n) {
 // Tax Year 2026 federal brackets (filed in 2027). Source: IRS Rev. Proc. 2025-32.
 const BRACKETS = {
   single: [
-    { max: 11925, rate: 0.10 },
-    { max: 48475, rate: 0.12 },
-    { max: 103350, rate: 0.22 },
-    { max: 197300, rate: 0.24 },
-    { max: 250525, rate: 0.32 },
-    { max: 626350, rate: 0.35 },
+    { max: 12400, rate: 0.10 },
+    { max: 50400, rate: 0.12 },
+    { max: 105700, rate: 0.22 },
+    { max: 201775, rate: 0.24 },
+    { max: 256225, rate: 0.32 },
+    { max: 640600, rate: 0.35 },
     { max: Infinity, rate: 0.37 }
   ],
   married: [
-    { max: 23850, rate: 0.10 },
-    { max: 96950, rate: 0.12 },
-    { max: 206700, rate: 0.22 },
-    { max: 394600, rate: 0.24 },
-    { max: 501050, rate: 0.32 },
-    { max: 751600, rate: 0.35 },
+    { max: 24800, rate: 0.10 },
+    { max: 100800, rate: 0.12 },
+    { max: 211400, rate: 0.22 },
+    { max: 403550, rate: 0.24 },
+    { max: 512450, rate: 0.32 },
+    { max: 768700, rate: 0.35 },
     { max: Infinity, rate: 0.37 }
   ],
   hoh: [
-    { max: 17000, rate: 0.10 },
-    { max: 64850, rate: 0.12 },
-    { max: 103350, rate: 0.22 },
-    { max: 197300, rate: 0.24 },
-    { max: 250500, rate: 0.32 },
-    { max: 626350, rate: 0.35 },
+    { max: 17700, rate: 0.10 },
+    { max: 67450, rate: 0.12 },
+    { max: 105700, rate: 0.22 },
+    { max: 201750, rate: 0.24 },
+    { max: 256200, rate: 0.32 },
+    { max: 640600, rate: 0.35 },
     { max: Infinity, rate: 0.37 }
   ]
 };
@@ -93,22 +93,22 @@ const STATE_TAX = {
   WY: { name: 'Wyoming', rate: 0 }
 };
 
-// 2026 standard deduction.
-const STD_DED = { single: 15000, married: 30000, hoh: 22500 };
-const AGE_ADD = { single: 2000, married: 1600, hoh: 2000 }; // per 65+ / blind person
+// 2026 standard deduction and additional amount for age 65+ or blind. Source: IRS Rev. Proc. 2025-32.
+const STD_DED = { single: 16100, married: 32200, hoh: 24150 };
+const AGE_ADD = { single: 2050, married: 1650, hoh: 2050 }; // per 65+ / blind person
 
-// FICA 2026: Social Security 6.2% up to wage base; Medicare 1.45% all wages + 0.9% additional over $200k/$250k.
+// FICA 2026: Social Security 6.2% up to $184,500; Medicare 1.45% all wages + 0.9% additional over $200k/$250k.
 const FICA_SS_RATE = 0.062;
-const FICA_SS_WAGE_BASE = 176100; // 2026 estimate
+const FICA_SS_WAGE_BASE = 184500;
 const FICA_MED_RATE = 0.0145;
 const FICA_MED_ADD_RATE = 0.009;
 const FICA_MED_ADD_THRESHOLD = { single: 200000, married: 250000, hoh: 200000 };
 
-// Long-term capital gains brackets (taxable income thresholds) for 2026.
+// 2026 qualified dividends / long-term capital gains 0% and 15% ceilings. Source: IRS Rev. Proc. 2025-32.
 const LTCG_BRACKETS = {
-  single: [ { max: 47025, rate: 0 }, { max: 518900, rate: 0.15 }, { max: Infinity, rate: 0.20 } ],
-  married: [ { max: 94050, rate: 0 }, { max: 583750, rate: 0.15 }, { max: Infinity, rate: 0.20 } ],
-  hoh: [ { max: 63000, rate: 0 }, { max: 551350, rate: 0.15 }, { max: Infinity, rate: 0.20 } ]
+  single: [ { max: 49450, rate: 0 }, { max: 545500, rate: 0.15 }, { max: Infinity, rate: 0.20 } ],
+  married: [ { max: 98900, rate: 0 }, { max: 613700, rate: 0.15 }, { max: Infinity, rate: 0.20 } ],
+  hoh: [ { max: 66200, rate: 0 }, { max: 579600, rate: 0.15 }, { max: Infinity, rate: 0.20 } ]
 };
 const NIIT_RATE = 0.038;
 const NIIT_THRESHOLD = { single: 200000, married: 250000, hoh: 200000 };
@@ -123,7 +123,7 @@ function fedTax(taxable, status) {
     const amt = Math.min(taxable, b.max) - prev;
     if (amt > 0) {
       tax += amt * b.rate;
-      breakdown.push({ bracket: b, amount: amt, tax: amt * b.rate });
+      breakdown.push({ bracket: b, min: prev, amount: amt, tax: amt * b.rate });
     }
     prev = b.max;
   }
@@ -153,16 +153,16 @@ function ltgTax(lgcg, taxableOrdinary, status) {
   let remaining = lgcg;
   let tax = 0;
   const brackets = LTCG_BRACKETS[status] || LTCG_BRACKETS.single;
-  let prevOrd = taxableOrdinary;
+  let floor = taxableOrdinary;
   for (const b of brackets) {
     if (remaining <= 0) break;
-    const room = Math.max(0, b.max - prevOrd);
+    const room = Math.max(0, b.max - floor);
     const amt = Math.min(remaining, room);
     if (amt > 0) {
       tax += amt * b.rate;
       remaining -= amt;
     }
-    prevOrd = b.max;
+    floor = Math.max(floor, b.max);
   }
   // Any gains above the top bracket are taxed at the top rate.
   if (remaining > 0) {
@@ -487,11 +487,13 @@ export function mount(container) {
 
     const { tax: taxBeforeCredits, breakdown } = fedTax(taxableOrdinary, statusV);
 
-    // Credits: Child Tax Credit up to $2,000/child (phases out $200k single / $400k MFJ)
-    let ctcPhaseoutThreshold = statusV === 'married' ? 400000 : 200000;
-    let ctc = p.kids * 2000;
+    // Credits: 2026 Child Tax Credit up to $2,200/child (Rev. Proc. 2025-32),
+    // reduced by $50 for each $1,000 or fraction thereof over $200k / $400k MFJ.
+    const CTC_PER_CHILD = 2200;
+    const ctcPhaseoutThreshold = statusV === 'married' ? 400000 : 200000;
+    let ctc = p.kids * CTC_PER_CHILD;
     if (agi > ctcPhaseoutThreshold) {
-      ctc = Math.max(0, ctc - Math.floor((agi - ctcPhaseoutThreshold) / 1000) * 50);
+      ctc = Math.max(0, ctc - Math.ceil((agi - ctcPhaseoutThreshold) / 1000) * 50);
     }
     const odc = p.otherDep * 500;
     const totalCredits = ctc + odc;
@@ -595,7 +597,7 @@ export function mount(container) {
     const rows = r.breakdown.map((b) => {
       running += b.tax;
       return `<tr style="border-bottom:1px solid var(--border-outer);">
-        <td style="padding:6px 4px;color:var(--text);">${b.bracket.max === Infinity ? 'Over ' + money(Number(String(b.bracket.max).replace(/,/g,'')) - 1) : money(b.bracket.max)}</td>
+        <td style="padding:6px 4px;color:var(--text);">${b.bracket.max === Infinity ? 'Over ' + money(b.min) : money(b.bracket.max)}</td>
         <td style="padding:6px 4px;color:var(--muted);text-align:right;">${(b.bracket.rate * 100).toFixed(0)}%</td>
         <td style="padding:6px 4px;color:var(--muted);text-align:right;">${money(b.amount)}</td>
         <td style="padding:6px 4px;color:var(--muted);text-align:right;">${money(b.tax)}</td>
@@ -628,22 +630,12 @@ export function mount(container) {
     const ltcg = cur.ltcg;
     const qdiv = cur.qdiv;
     ALL_STATUSES.forEach(s => {
-      const age65 = s === 'single' || s === 'hoh' ? (q('#it-age65').checked ? 1 : 0) : (q('#it-age65').checked ? 1 : 0);
-      const spouse65 = s === 'married' ? (q('#it-spouse65').checked ? 1 : 0) : 0;
-      const r = calculate({
+      rows.push(calculate({
         status: s, income, contrib,
-        age65: s === 'married' ? (q('#it-spouse65').checked ? 1 : 0) : 0,
-        spouse65: s === 'married' ? (q('#it-spouse65').checked ? 1 : 0) : 0,
+        age65: q('#it-age65').checked ? 1 : 0,
+        spouse65: s === 'married' && q('#it-spouse65').checked ? 1 : 0,
         kids, otherDep, withheld, state: stateV, stg, ltcg, qdiv
-      });
-      // fix age65 handling for single/hoh: pass age65 properly
-      const r2 = calculate({
-        status: s, income, contrib,
-        age65: (s === 'married' ? 0 : (q('#it-age65').checked ? 1 : 0)),
-        spouse65: (s === 'married' ? (q('#it-spouse65').checked ? 1 : 0) : 0),
-        kids, otherDep, withheld, state: stateV, stg, ltcg, qdiv
-      });
-      rows.push(r2);
+      }));
     });
     const tbody = q('#status-table');
     const itemRows = [
@@ -677,11 +669,40 @@ export function mount(container) {
     }).join('');
   }
 
+  const NUMERIC_FIELDS = ['income', 'contrib', 'stg', 'ltcg', 'qdiv', 'kids', 'otherdep', 'withheld'];
+  function hasInvalidInput(suffix = '') {
+    for (const field of NUMERIC_FIELDS) {
+      const el = q('#it-' + field + suffix);
+      if (!el) continue;
+      const raw = el.value.trim();
+      const n = Number(raw);
+      if (raw === '' || !Number.isFinite(n) || n < 0 ||
+          ((field === 'kids' || field === 'otherdep') && !Number.isInteger(n))) return true;
+    }
+    return false;
+  }
+
+  function clearResults() {
+    for (const id of ['#res-taxable', '#res-tax', '#res-credits', '#res-net-tax',
+      '#res-fica', '#res-cg', '#res-state-tax', '#res-combined-tax', '#res-refund']) q(id).textContent = money(0);
+    q('#res-effective').textContent = pc(0);
+    q('#res-marginal').textContent = '0%';
+    q('#brk-table').innerHTML = '';
+    q('#status-table').innerHTML = '';
+  }
+
   function runAll() {
+    const panel = q('#compare-panel');
+    const comparing = panel && panel.style.display !== 'none';
+    if (hasInvalidInput() || (comparing && hasInvalidInput('-b'))) {
+      status.style.color = '#ef4444';
+      status.textContent = 'Enter a non-negative number in every field; dependent counts must be whole numbers.';
+      clearResults();
+      return;
+    }
     const a = compute();
     render(a);
-    const panel = q('#compare-panel');
-    if (panel && panel.style.display !== 'none') renderComparison(a, computeB());
+    if (comparing) renderComparison(a, computeB());
   }
 
   function renderComparison(a, b) {
@@ -716,13 +737,13 @@ export function mount(container) {
         if (r.key === 'totalRefund') return (o.totalRefund >= 0 ? '+' : '−') + money(Math.abs(o.totalRefund));
         if (r.key === 'effectiveRate') return pc(o.effectiveRate);
         if (r.key === 'marginal') return o.marginal ? (o.marginal.rate * 100).toFixed(0) + '%' : '—';
-        return r.fmt(o);
+        return r.fmt(num(o, r.key));
       };
       return `<tr style="border-bottom:1px solid var(--border-outer);">
         <td style="padding:6px 4px;color:var(--text);">${r.label}</td>
         <td style="padding:6px 4px;color:var(--muted);text-align:right;">${fmtV(a)}</td>
         <td style="padding:6px 4px;color:var(--muted);text-align:right;">${fmtV(b)}</td>
-        <td style="padding:6px 4px;color:var(--muted);text-align:right;font-weight:700;">${(diff >= 0 ? '+' : '−')}${r.key === 'effectiveRate' ? diff.toFixed(2) + ' pts' : r.key === 'marginal' ? diff.toFixed(0) + ' pts' : money(Math.abs(diff))}</td>
+        <td style="padding:6px 4px;color:var(--muted);text-align:right;font-weight:700;">${(diff >= 0 ? '+' : '−')}${r.key === 'effectiveRate' ? Math.abs(diff).toFixed(2) + ' pts' : r.key === 'marginal' ? Math.abs(diff).toFixed(0) + ' pts' : money(Math.abs(diff))}</td>
       </tr>`;
     }).join('');
   }
@@ -787,6 +808,7 @@ export function mount(container) {
   });
 
   q('#btn-copy').addEventListener('click', () => {
+    if (hasInvalidInput()) return;
     const r = compute();
     const txt = `US Tax 2026: Gross ${money(r.income)} | Taxable ${money(r.taxableOrdinary)} | Ordinary Tax ${money(r.netOrdinaryTax)} | FICA ${money(r.fica.total)} | Cap Gains ${money(r.cgTax)} | NIIT ${money(r.niitTax)} | State ${money(r.stateTax)} | Combined ${money(r.totalTaxAll)} | Refund/Owed ${money(Math.abs(r.totalRefund))}`;
     navigator.clipboard.writeText(txt).then(() => {

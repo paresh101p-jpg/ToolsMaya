@@ -64,7 +64,11 @@ for(const dir of ['blog','stories','tools']){
   const p=path.join(dir,name);let html=fs.readFileSync(p,'utf8'),before=html;
   for(const [file,item] of Object.entries(manifest)){
    const local='/'+file;
-   if(item.status==='catbox')html=html.split(local).join(item.url);
+   if(item.status==='catbox'){
+    // Replace both root-relative and absolute site URLs; never concatenate two origins.
+    html=html.split('https://toolsmaya.com'+local).join(item.url);
+    html=html.split(local).join(item.url);
+   }
    // If remote upload fails for a newly generated image, keep local URL.
   }
   if(html!==before)fs.writeFileSync(p,html);
