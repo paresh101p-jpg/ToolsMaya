@@ -59,10 +59,10 @@ function transform(html,file){
  const isHome=file==='index.html',storyIndex=file==='stories/index.html';
  if(!headerRE.test(html)&&!storyIndex)return html; // bespoke apps/extension pages keep own shell
  const stylesheet=/<link\b[^>]*href="[^"]*styles\.css[^"]*"[^>]*>/i;
- if(stylesheet.test(html))html=html.replace(stylesheet,'<link rel="stylesheet" href="/styles.css?v=20261227c" />');
- else html=html.replace('</head>','<link rel="stylesheet" href="/styles.css?v=20261227c" />\n</head>');
+ if(stylesheet.test(html))html=html.replace(stylesheet,'<link rel="stylesheet" href="/styles.css?v=20261227d" />');
+ else html=html.replace('</head>','<link rel="stylesheet" href="/styles.css?v=20261227d" />\n</head>');
  const analyticsRe=/<script\b[^>]*src="[^"]*\/assets\/analytics\.js(?:\?[^"]*)?"[^>]*><\/script>/i;
- if(analyticsRe.test(html))html=html.replace(analyticsRe,'<script src="/assets/analytics.js?v=20261227c" defer></script>');
+ if(analyticsRe.test(html))html=html.replace(analyticsRe,'<script src="/assets/analytics.js?v=20261227d" defer></script>');
  html=html.replace('</head>',style+'\n'+script+'\n</head>');
  if(storyIndex)html=html.replace(/<body([^>]*)>/i,'<body$1 class="tm-stories-index">'+standardHeader);
  else html=html.replace(headerRE,()=>isHome?header:standardHeader);

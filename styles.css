@@ -2312,6 +2312,7 @@ html.tm-scrolling #tm-persistent-dock:not(:hover):not(:focus-within){opacity:.44
 }
 .tm-nav-toggle{display:none}
 @media(max-width:768px){
+ .tm-scroll-nav{display:none!important}
  header.topbar,body[data-hyper] .topbar{position:relative!important;top:auto!important}
  .tm-float-dock{top:10px!important}
  header.topbar .topbar-inner{flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:8px;padding:8px 12px!important}
@@ -2319,6 +2320,27 @@ html.tm-scrolling #tm-persistent-dock:not(:hover):not(:focus-within){opacity:.44
  header.topbar:has(#tm-nav-toggle) .topbar-actions{display:none!important;width:100%!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:6px!important;padding-top:8px;border-top:1px solid var(--border-outer,rgba(148,163,184,.2))}
  header.topbar:has(#tm-nav-toggle).is-nav-open .topbar-actions{display:flex!important}
 }
+.tm-scroll-nav{
+ position:fixed;right:16px;bottom:74px;z-index:789;
+ display:inline-flex;flex-direction:column;gap:5px;padding:5px;
+ border-radius:999px;border:1px solid rgba(99,102,241,.28);
+ background:rgba(255,255,255,.86);backdrop-filter:blur(16px) saturate(170%);
+ -webkit-backdrop-filter:blur(16px) saturate(170%);
+ box-shadow:0 10px 26px -8px rgba(79,70,229,.26);
+}
+[data-theme="dark"] .tm-scroll-nav{
+ background:rgba(15,23,42,.78);border-color:rgba(129,140,248,.34);
+ box-shadow:0 10px 26px -8px rgba(0,0,0,.55);
+}
+.tm-scroll-nav button{
+ width:32px;height:32px;border-radius:50%;border:1px solid rgba(99,102,241,.25);
+ background:rgba(99,102,241,.1);color:var(--text,#0f172a);
+ display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+ transition:transform .15s ease,background .15s ease,border-color .15s ease;
+}
+[data-theme="dark"] .tm-scroll-nav button{color:#f8fafc;background:rgba(99,102,241,.18)}
+.tm-scroll-nav button:hover{background:rgba(56,189,248,.22);border-color:#38bdf8;transform:scale(1.08)}
+body.hs-open .tm-scroll-nav{display:none!important}
 .tm-maya-burst{
  position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;
 }
