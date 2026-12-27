@@ -198,17 +198,57 @@ export function mount(container) {
           <button id="add-item" class="btn-ghost btn-sm" style="padding:6px 10px;font-size:0.82rem;">+ Add Item</button>
         </div>
         <div id="items-list" style="display:grid;gap:10px;min-width:0;"></div>
+
+        <!-- Hourly Time Tracker -->
+        <div style="margin-top:14px;padding:12px;border:1px solid var(--border-outer);border-radius:10px;background:var(--bg);display:grid;gap:10px;min-width:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:0.88rem;">Hourly Time Tracker</strong>
+            <span id="tm-display" style="font-family:ui-monospace,monospace;font-size:1.1rem;font-weight:700;">00:00:00</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;min-width:0;">
+            <input id="tm-task" type="text" placeholder="Task (e.g. Consulting)" style="${inputStyle}font-size:0.86rem;" />
+            <input id="tm-rate" type="number" min="0" step="0.01" value="75" placeholder="Hourly rate" style="${inputStyle}font-size:0.86rem;" />
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button id="tm-toggle" type="button" class="btn-ghost btn-sm">Start Timer</button>
+            <button id="tm-add" type="button" class="btn-ghost btn-sm">Add Hours to Invoice</button>
+            <button id="tm-reset" type="button" class="btn-ghost btn-sm">Reset Timer</button>
+          </div>
+        </div>
       </section>
 
       <!-- Totals -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px;min-width:0;">
+          <div>
+            <label style="font-size:0.8rem;color:var(--muted);display:block;margin-bottom:4px;">Discount Type</label>
+            <select id="inv-disc-type" style="${selectStyle}width:100%;">
+              <option value="pct">Percent (%)</option>
+              <option value="flat">Flat Amount</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.8rem;color:var(--muted);display:block;margin-bottom:4px;">Discount Value</label>
+            <input id="inv-disc-val" type="number" min="0" step="0.01" value="0" style="${inputStyle}" />
+          </div>
+          <div>
+            <label style="font-size:0.8rem;color:var(--muted);display:block;margin-bottom:4px;">Shipping / Handling</label>
+            <input id="inv-shipping" type="number" min="0" step="0.01" value="0" style="${inputStyle}" />
+          </div>
+        </div>
         <div style="display:flex;justify-content:space-between;gap:16px;min-width:0;">
           <div style="flex:1;">
             <div style="display:flex;justify-content:space-between;font-size:0.9rem;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border-outer);">
               <span>Subtotal</span><span id="tot-subtotal">${money(0)}</span>
             </div>
             <div style="display:flex;justify-content:space-between;font-size:0.9rem;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border-outer);">
+              <span>Discount</span><span id="tot-discount">-${money(0)}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.9rem;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border-outer);">
               <span>Sales Tax</span><span id="tot-tax">${money(0)}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.9rem;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border-outer);">
+              <span>Shipping / Handling</span><span id="tot-shipping">${money(0)}</span>
             </div>
             <div style="display:flex;justify-content:space-between;font-size:1.1rem;font-weight:700;color:var(--text);padding:8px 0;">
               <span>Total</span><span id="tot-total">${money(0)}</span>
@@ -394,17 +434,70 @@ export function mount(container) {
   // ----- totals -----
   function calcTotals() {
     const subtotal = items.reduce((s, it) => s + (it.qty * it.rate), 0);
+    const discType = q('#inv-disc-type')?.value || 'pct';
+    const discVal = Math.max(0, Number(q('#inv-disc-val')?.value || 0));
+    const rawDisc = discType === 'pct' ? subtotal * (Math.min(100, discVal) / 100) : discVal;
+    const discount = Math.min(subtotal, rawDisc);
+    const taxable = Math.max(0, subtotal - discount);
     const state = q('#inv-state').value;
     const rate = STATE_TAX[state] || 0;
-    const tax = subtotal * (rate / 100);
-    const total = subtotal + tax;
+    const tax = taxable * (rate / 100);
+    const shipping = Math.max(0, Number(q('#inv-shipping')?.value || 0));
+    const total = taxable + tax + shipping;
 
     q('#tot-subtotal').textContent = money(subtotal);
+    const discEl = q('#tot-discount');
+    if (discEl) discEl.textContent = `-${money(discount)}`;
     q('#tot-tax').textContent = money(tax);
+    const shipEl = q('#tot-shipping');
+    if (shipEl) shipEl.textContent = money(shipping);
     q('#tot-total').textContent = money(total);
   }
 
-  [q('#inv-state')].forEach(el => el.addEventListener('change', calcTotals));
+  [q('#inv-state'), q('#inv-disc-type')].forEach(el => el?.addEventListener('change', calcTotals));
+  [q('#inv-disc-val'), q('#inv-shipping')].forEach(el => el?.addEventListener('input', calcTotals));
+
+  // ----- hourly time tracker -----
+  let tmSeconds = 0;
+  let tmTimer = null;
+  const fmtTimer = (sec) => {
+    const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+    const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${h}:${m}:${s}`;
+  };
+  const tmDisplay = q('#tm-display');
+  const tmToggle = q('#tm-toggle');
+  const tmAdd = q('#tm-add');
+  const tmReset = q('#tm-reset');
+  if (tmToggle && tmDisplay) {
+    tmToggle.addEventListener('click', () => {
+      if (tmTimer) {
+        clearInterval(tmTimer);
+        tmTimer = null;
+        tmToggle.textContent = 'Resume Timer';
+      } else {
+        tmTimer = setInterval(() => {
+          tmSeconds += 1;
+          tmDisplay.textContent = fmtTimer(tmSeconds);
+        }, 1000);
+        tmToggle.textContent = 'Pause Timer';
+      }
+    });
+  }
+  tmReset?.addEventListener('click', () => {
+    if (tmTimer) { clearInterval(tmTimer); tmTimer = null; }
+    tmSeconds = 0;
+    if (tmDisplay) tmDisplay.textContent = '00:00:00';
+    if (tmToggle) tmToggle.textContent = 'Start Timer';
+  });
+  tmAdd?.addEventListener('click', () => {
+    const hours = Number((tmSeconds / 3600).toFixed(2)) || 1;
+    const rate = Math.max(0, Number(q('#tm-rate')?.value || 0));
+    const task = (q('#tm-task')?.value || '').trim() || 'Billable Time';
+    items.push({ desc: `${task} (${hours} hr)`, qty: hours, rate });
+    renderItems();
+  });
 
   // ----- quarterly tax estimator -----
   function calcQuarterly() {
