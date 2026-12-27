@@ -1,60 +1,6 @@
 {
   "tools": [
     {
-      "slug": "gpa-grade-calculator",
-      "name": "GPA & Final Grade Calculator",
-      "category": "General Utilities",
-      "updatedAt": "2026-12-05",
-      "missingFeatures": [
-        "Semester archiving: save and manage multiple semesters or terms locally in the browser to track cumulative GPA over a full degree path",
-        "What-if scenario builder: dynamically toggle or simulate hypothetical future course grades to test different academic pathways",
-        "Custom grading scales: allow users to define custom letter-grade thresholds (e.g. A+ = 97%, A = 93%) rather than relying only on preset scales",
-        "Export options: export academic records and grade breakdowns directly to CSV or PDF formats in addition to print and clipboard"
-      ],
-      "discoveredAt": "2026-12-18T18:52:04.479Z"
-    },
-    {
-      "slug": "paycheck-calculator",
-      "name": "Paycheck & Take-Home Pay Calculator",
-      "category": "US Finance & Tax",
-      "updatedAt": "2026-12-05",
-      "missingFeatures": [
-        "Paycheck comparison tool: Side-by-side comparison of different pay structures, locations, or tax years to visualize financial impact.",
-        "Custom tax bracket override: Manual entry fields for specific state tax rates, local/city taxes (e.g., NYC, Yonkers), or custom pre-tax deduction limits beyond standard defaults.",
-        "Employer cost breakdown: Calculation of total employer payroll expenses, including employer FICA matching, FUTA, SUTA, and workers' compensation insurance.",
-        "Hourly to salaried converter with annualized variable hours: Support for fluctuating weekly hours, irregular overtime multipliers, and shifting hourly rates within the same pay period.",
-        "Year-to-date (YTD) cumulative tracking: Input field for earnings already accumulated this calendar year to accurately calculate phase-outs for Social Security wage bases and additional Medicare taxes."
-      ],
-      "discoveredAt": "2026-12-18T22:45:01.521Z"
-    },
-    {
-      "slug": "concrete-calculator",
-      "name": "Concrete Calculator",
-      "category": "General Utilities",
-      "updatedAt": "2026-12-05",
-      "missingFeatures": [
-        "Post-Hole / Fence Post Calculator: Specific volume and bag estimation tailored for setting fence posts with gravel allowance.",
-        "Curb and Gutter Estimator: Specialized shape calculator for calculating volume and materials for concrete curbs, gutters, and sidewalks with aprons.",
-        "Dry Mix vs Wet Yield Conversion: Adjusting yield calculations based on the actual water-to-cement ratio and volume loss from dry mix to mixed concrete.",
-        "Delivery Truck Minimum Load Fee Estimator: Calculates whether the required cubic yards/meters fall below standard supplier minimums and adds extra delivery charges.",
-        "Project Cost Breakdown by Zip Code/Region: Regional cost adjustment factors for ready-mix concrete and bags based on location."
-      ],
-      "discoveredAt": "2026-12-19T02:05:53.868Z"
-    },
-    {
-      "slug": "us-freelance-invoice-generator",
-      "name": "US 1099 Freelance Invoice PDF Maker",
-      "category": "US Finance & Tax",
-      "updatedAt": "2026-12-06",
-      "missingFeatures": [
-        "Hourly vs. Fixed Rate Tracker: built-in time tracker to automatically convert billable hours and rates into invoice line items",
-        "Multi-Currency Support: ability to generate invoices in non-USD currencies with live or manual exchange rates for international clients",
-        "Custom Branding & Color Themes: ability to customize invoice accent colors, fonts, and upload custom company logos or watermarks",
-        "Itemized Discount & Shipping Fields: dedicated fields for applying percentage or flat-rate discounts, shipping fees, and handling charges"
-      ],
-      "discoveredAt": "2026-12-19T07:50:37.976Z"
-    },
-    {
       "slug": "mortgage-hoa-simulator",
       "name": "Mortgage & HOA Payment Simulator",
       "category": "US Finance & Tax",
@@ -65,20 +11,6 @@
         "Cost of Selling vs. Staying: Factor in realtor commissions and closing costs to evaluate long-term financial returns of selling"
       ],
       "discoveredAt": "2026-12-19T14:06:38.784Z"
-    },
-    {
-      "slug": "roth-ira-401k-visualizer",
-      "name": "401(k) & Roth IRA Retirement Visualizer",
-      "category": "US Finance & Tax",
-      "updatedAt": "2026-12-06",
-      "missingFeatures": [
-        "Monte Carlo Simulation: run probability-based success rates for portfolio longevity against market volatility",
-        "Social Security Integration: estimate and factor in monthly Social Security benefits based on past earnings and claiming age",
-        "Spousal IRA & Multi-Account Modeling: combine contributions and projections for married filing jointly scenarios",
-        "State Tax Bracket Inclusion: factor in state-level income taxes alongside federal taxes for traditional vs Roth withdrawal comparisons",
-        "Early Retirement (FIRE) Safe Withdrawal Rate Analyzer: model SWR percentages like the 4% rule for early retirement timelines"
-      ],
-      "discoveredAt": "2026-12-19T18:23:01.481Z"
     },
     {
       "slug": "hourly-to-salary-overtime",
