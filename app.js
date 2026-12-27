@@ -1,4 +1,4 @@
-import { createHyperspace } from './hyperspace.js?v=neon-v7c';
+import { createHyperspace } from './hyperspace.js?v=neon-v7f';
 const PAGE_SIZE = 12;
 const hs = createHyperspace({
   open: (t) => openTool(t),
@@ -2351,7 +2351,11 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
     applyLayout(btn.getAttribute('data-mode'), btn.getAttribute('data-cols'));
   });
 
-  applyLayout(savedMode, savedCols);
+  if (window.innerWidth <= 768 && savedCols !== '1' && savedCols !== '2') {
+    applyLayout('list', '2');
+  } else {
+    applyLayout(savedMode, savedCols);
+  }
   document.addEventListener('click', (e) => {
     if (e.target.closest('#header-bug-idea-btn')) {
       const curTool = activeToolSlug ? catalog.tools.find((t) => t.slug === activeToolSlug) || null : null;
