@@ -18,7 +18,7 @@ function scope(raw){
 }
 function paths(slugs){
   const entries=[{file:'index.html',route:'/'}];
-  for(const s of slugs)entries.push({file:'index.html',route:'/?tool='+s},{file:'tools/'+s+'.js',route:'/tools/'+s+'.js'},{file:'tools/'+s+'.html',route:'/tools/'+s},{file:'blog/'+s+'.html',route:'/blog/'+s},{file:'stories/'+s+'.html',route:'/stories/'+s});
+  for(const s of slugs)entries.push({file:'index.html',route:'/?tool='+s},{file:'tools/'+s+'.js',route:'/tools/'+s+'.js'},{file:'blog/'+s+'.html',route:'/blog/'+s},{file:'stories/'+s+'.html',route:'/stories/'+s});
   return entries;
 }
 function manifest(sha,slugs){
