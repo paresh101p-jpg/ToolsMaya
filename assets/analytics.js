@@ -162,6 +162,32 @@
       if (e.target && e.target.id === 'tool-view') onScroll();
     }, { passive: true, capture: true });
   })();
+
+  function initMobileNavToggle() {
+    var btn = document.getElementById('tm-nav-toggle');
+    var hdr = btn && btn.closest('header.topbar');
+    if (!btn || !hdr) return;
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = hdr.classList.toggle('is-nav-open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', function (e) {
+      if (!hdr.classList.contains('is-nav-open')) return;
+      if (!hdr.contains(e.target) || e.target.closest('.topbar-actions a, .topbar-actions button')) {
+        hdr.classList.remove('is-nav-open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && hdr.classList.contains('is-nav-open')) {
+        hdr.classList.remove('is-nav-open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMobileNavToggle);
+  else initMobileNavToggle();
 })();
 
 

@@ -2310,6 +2310,13 @@ html.tm-scrolling #tm-persistent-dock:not(:hover):not(:focus-within){opacity:.44
  html.tm-scrolling header.topbar,html.tm-scrolling #tm-float-dock,html.tm-scrolling #tm-float-share,html.tm-scrolling .hs-dock,html.tm-scrolling #tm-persistent-dock{opacity:1!important}
  .tm-maya-burst{display:none!important}
 }
+.tm-nav-toggle{display:none}
+@media(max-width:768px){
+ header.topbar .topbar-inner{flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:8px;padding:8px 12px!important}
+ .tm-nav-toggle{display:inline-flex!important;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--border-outer,rgba(148,163,184,.35));background:var(--surface-variant,rgba(148,163,184,.12));color:var(--text,#0f172a);cursor:pointer;flex-shrink:0}
+ header.topbar .topbar-actions{display:none!important;width:100%!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:6px!important;padding-top:8px;border-top:1px solid var(--border-outer,rgba(148,163,184,.2))}
+ header.topbar.is-nav-open .topbar-actions{display:flex!important}
+}
 .tm-maya-burst{
  position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;
 }
