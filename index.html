@@ -22,9 +22,9 @@
   <script
     type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tools Maya","url":"https://toolsmaya.com/","description":"Free, privacy-first browser tools for US finance, PDF redaction, image conversion and everyday converters. Many tools process inputs locally; check each tool's requirements.","inLanguage":"en-US","publisher":{"@type":"Organization","name":"Tools Maya","url":"https://toolsmaya.com/","logo":{"@type":"ImageObject","url":"https://files.catbox.moe/5y07r0.webp","width":600,"height":600}}}</script>
   <link rel="stylesheet" href="styles.css?v=20261227b" />
-  <link rel="stylesheet" href="hyperspace.css?v=neon-v7" />
+  <link rel="stylesheet" href="hyperspace.css?v=neon-v7c" />
   <link rel="preload" href="tools_catalog_lite.json" as="fetch" crossorigin />
-  <link rel="modulepreload" href="app.js?v=neon-v7" />
+  <link rel="modulepreload" href="app.js?v=neon-v7c" />
   <link rel="stylesheet" href="maya-magic-scroll.css?v=7" />
   <script src="maya-magic-scroll.js?v=7" defer></script>
 
@@ -328,6 +328,26 @@
   <main class="container" style="position:relative;z-index:1;">
     <section id="directory-view">
       <div class="hero hs-hero">
+        <div class="hs-hero-fx" aria-hidden="true">
+          <svg class="hs-ribbons" viewBox="0 0 1200 400" preserveAspectRatio="none">
+            <path class="hs-wave-beam" stroke="#38bdf8" d="M-40 280 Q280 90 600 220 T1240 150"/>
+            <path class="hs-wave-beam" stroke="#a855f7" style="animation-delay:-1.2s" d="M-40 320 Q320 140 640 265 T1240 210"/>
+            <path class="hs-wave-beam" stroke="#ec4899" style="animation-delay:-2.3s" d="M-40 150 Q260 320 620 145 T1240 260"/>
+          </svg>
+          <div class="hs-hero-glow"></div>
+          <div class="hs-rise-layer">
+            <span class="hs-rise-icon" style="left:8%;--dur:11s;--del:-1s;--sway:14px">📄 PDF</span>
+            <span class="hs-rise-icon" style="left:19%;--dur:13s;--del:-6s;--sway:-16px">✨ AI</span>
+            <span class="hs-rise-icon" style="left:31%;--dur:10.5s;--del:-3.5s;--sway:12px">🖼️ Image</span>
+            <span class="hs-rise-icon" style="left:44%;--dur:12.5s;--del:-8.5s;--sway:-14px">📲 QR</span>
+            <span class="hs-rise-icon" style="left:56%;--dur:11.5s;--del:-2s;--sway:18px">🧮 Calc</span>
+            <span class="hs-rise-icon" style="left:66%;--dur:14s;--del:-10s;--sway:-12px">💻 Code</span>
+            <span class="hs-rise-icon" style="left:75%;--dur:10s;--del:-5s;--sway:15px">💵 Tax</span>
+            <span class="hs-rise-icon" style="left:83%;--dur:12s;--del:-9s;--sway:-16px">🔒 Lock</span>
+            <span class="hs-rise-icon" style="left:90%;--dur:13.5s;--del:-4s;--sway:12px">📦 Zip</span>
+            <span class="hs-rise-icon" style="left:61%;--dur:11.8s;--del:-7.2s;--sway:-15px">{} JSON</span>
+          </div>
+        </div>
         <div class="hs-hero-copy">
           <div class="hs-kicker">Your browser workspace</div>
           <h1>Every tool.<br><span>One space.</span></h1>
@@ -342,17 +362,13 @@
               style="position:absolute;top:48px;left:0;right:0;max-height:320px;overflow-y:auto;background:var(--surface);backdrop-filter:blur(16px);border:1px solid var(--border-outer);border-radius:10px;box-shadow:var(--shadow-3d);z-index:50;">
             </div>
           </div>
-          <div class="hs-shortcuts" aria-label="Popular tools">
-            <a href="/?tool=percentage-calculator" data-hs-slug="percentage-calculator">Calculator</a>
-            <a href="/?tool=pdf-merger" data-hs-slug="pdf-merger">Merge PDF</a>
-            <a href="/?tool=image-resizer" data-hs-slug="image-resizer">Resize image</a>
-            <a href="/?tool=qr-code-generator" data-hs-slug="qr-code-generator">QR code</a>
-          </div>
+          <div class="hs-shortcuts" aria-label="Top live searches" hidden></div>
         </div>
         <div class="hs-art" aria-hidden="true">
-          <div class="hs-orbit"></div><div class="hs-orbit o2"></div><div class="hs-floor"></div>
-          <div class="hs-object"><div class="hs-face"><img src="/assets/og/logo-64.webp" alt=""></div><div class="hs-face">✦</div><div class="hs-face"><img src="/assets/og/logo-64.webp" alt=""></div><div class="hs-face">◈</div><div class="hs-face"></div><div class="hs-face"></div><div class="hs-core"></div></div>
-          <div class="hs-float-icon a">%</div><div class="hs-float-icon b">⌘</div><div class="hs-float-icon c">⇄</div>
+          <div class="hs-warp-ring" style="border-color:rgba(56,189,248,.68)"></div>
+          <div class="hs-warp-ring" style="border-color:rgba(168,85,247,.68);animation-delay:-.95s"></div>
+          <div class="hs-warp-ring" style="border-color:rgba(236,72,153,.68);animation-delay:-1.9s"></div>
+          <div class="hs-warp-core">⚡</div>
         </div>
       </div>
       <div class="hs-directory-heading"><h2>Explore tools</h2><span>Free browser utilities</span></div>
@@ -1914,7 +1930,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="app.js?v=neon-v7" type="module"></script>
+  <script src="app.js?v=neon-v7c" type="module"></script>
   <script src="grammar-assistant.js?v=20261204g" defer></script>
   <script src="/ai-provider.js?v=20261223" defer></script>
 </body>
