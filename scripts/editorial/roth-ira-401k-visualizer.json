@@ -1,0 +1,154 @@
+{
+  "title": "401(k) & Roth IRA Visualizer: FIRE, Social Security & Tax | Tools Maya",
+  "description": "Project your 401(k) and Roth IRA growth with employer match, catch-up contributions, Social Security, state tax, and a 4% FIRE safe withdrawal target.",
+  "headline": "Plan Your Retirement Balance, FIRE Number, and Monthly Income",
+  "published": "2026-12-05",
+  "updated": "2026-12-27",
+  "sourceSha256": "33fb3bfef4e45fcf9f7d117768a1dcf3597000d6833f45ed07e1314e15771c64",
+  "sections": [
+    {
+      "heading": "Model your full retirement picture in one place",
+      "paragraphs": [
+        "A simple compound-interest estimate leaves out the numbers that matter most when you actually retire. Employer matching, age 50+ catch-up contributions, federal and state taxes, and Social Security all shift your real monthly income.",
+        "Enter your current age, retirement age, starting balance, and monthly contribution. You can toggle between Roth after-tax accounts and traditional pre-tax accounts to compare how taxes affect your final withdrawal."
+      ]
+    },
+    {
+      "heading": "Add Social Security, spousal savings, and state taxes",
+      "paragraphs": [
+        "Use the Social Security field to add an estimated monthly benefit alongside your portfolio drawdown. If you file jointly and save together, add a spousal annual contribution to see the combined compounding effect over time.",
+        "Traditional withdrawals are taxed at both your federal retirement bracket and your entered state tax rate. Roth withdrawals stay tax-free in the model, so switching account types makes the after-tax gap immediately visible."
+      ]
+    },
+    {
+      "heading": "Check your FIRE target with the Safe Withdrawal Rate",
+      "paragraphs": [
+        "Your FIRE target number is the portfolio size needed to cover annual spending minus Social Security at your chosen withdrawal rate. At $40,000 in annual spending with zero Social Security and a 4% withdrawal rate, the target is $1,000,000.",
+        "If your entered retirement age is less than or equal to your current age, the calculator displays a clear validation error instead of producing misleading numbers."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "How is the FIRE target number calculated?",
+      "It subtracts annual Social Security income from your target annual spending and divides the remainder by your safe withdrawal rate."
+    ],
+    [
+      "Does the calculator keep my financial inputs private?",
+      "Yes. Every projection runs locally in your browser and nothing is sent to a server."
+    ],
+    [
+      "What happens if retirement age is not greater than current age?",
+      "The calculator shows a validation message asking you to enter a retirement age higher than your current age."
+    ],
+    [
+      "Are state taxes included in the monthly income estimate?",
+      "Yes. For traditional accounts, the entered state tax rate is added to your federal withdrawal tax rate."
+    ]
+  ],
+  "sources": [],
+  "landing": {
+    "title": "401(k) & Roth IRA Retirement Visualizer | Tools Maya",
+    "description": "Free client-side retirement calculator with employer match, catch-up limits, Social Security, spousal IRA, state tax, and 4% FIRE safe withdrawal rate.",
+    "tagline": "Project your retirement balance, tax impact, and monthly FIRE income privately in your browser.",
+    "intro": "Model 401(k) and Roth IRA growth with employer matching, age 50+ catch-up contributions, inflation adjustment, Social Security, spousal savings, and state tax estimates.",
+    "features": [
+      "401(k) employer match and age 50+ catch-up contributions",
+      "Nominal and inflation-adjusted retirement balance",
+      "Estimated monthly Social Security integration",
+      "Spousal annual contribution modeling",
+      "Federal plus state tax estimate for traditional vs Roth",
+      "FIRE safe withdrawal rate (4% rule) analyzer"
+    ],
+    "steps": [
+      "Enter your current age, retirement age, starting balance, and monthly contribution.",
+      "Add employer match details, expected return rate, and inflation assumption.",
+      "Optionally enter Social Security, spousal contribution, state tax rate, and target FIRE spending.",
+      "Review your projected balance, monthly after-tax income, and FIRE target number."
+    ],
+    "limitations": "Projections are educational estimates based on constant annual return and tax assumptions."
+  },
+  "story": {
+    "pages": [
+      {
+        "kind": "cover",
+        "title": "401(k) & Roth IRA Visualizer",
+        "text": "Plan your balance, FIRE target, and monthly retirement income."
+      },
+      {
+        "kind": "step",
+        "title": "Add Your Numbers",
+        "text": "Enter Social Security, spousal savings, state tax, and FIRE spending.",
+        "image": {
+          "src": "/assets/story/roth-ira-401k-visualizer/input-1280.png",
+          "width": 1020,
+          "height": 198,
+          "alt": "Social Security, Spousal IRA and State Tax inputs in 401(k) & Roth IRA Retirement Visualizer"
+        }
+      },
+      {
+        "kind": "result",
+        "title": "See Your Retirement Income",
+        "text": "View your nominal balance, real value, and 4% FIRE target.",
+        "image": {
+          "src": "/assets/story/roth-ira-401k-visualizer/result-1280.png",
+          "width": 1020,
+          "height": 226,
+          "alt": "Projected retirement balance and FIRE Safe Withdrawal summary"
+        }
+      },
+      {
+        "kind": "tip",
+        "title": "Check State Taxes",
+        "text": "Switch between Roth and Traditional to compare after-tax withdrawals."
+      },
+      {
+        "kind": "cta",
+        "title": "Try It Free",
+        "text": "Open the calculator at toolsmaya.com."
+      }
+    ]
+  },
+  "qualityReview": {
+    "userProblem": "Retirement planners need a single private tool that combines 401(k)/Roth growth with Social Security, spousal contributions, state tax, and a 4% FIRE target.",
+    "originalValue": "Combines employer match, catch-up contributions, Social Security, spousal savings, federal plus state taxes, and FIRE SWR in one browser-only calculator.",
+    "limitations": "Uses constant return and tax-rate assumptions rather than Monte Carlo sequence-of-returns simulation.",
+    "intentDifference": "The tool page runs interactive projections while the guide explains how Social Security, state tax, and the 4% rule shape the result.",
+    "testEvidence": "6 real Chromium browser cases passed via GitHub Ubuntu CI capture run 52132867604.",
+    "verifiedClaims": [
+      {
+        "claim": "Zero Social Security and 0% state tax at $40,000 annual spend with 4% SWR produces a $1,000,000 FIRE target.",
+        "evidence": "Verified in browser release test case: Zero Social Security and zero state tax computes pure 4% FIRE number."
+      }
+    ],
+    "readerReview": {
+      "problem": "Readers want to know how much monthly income their retirement savings can support after taxes and Social Security.",
+      "practicalAction": "Enter your savings, Social Security estimate, state tax rate, and target annual spending to compare your projected income against your FIRE number.",
+      "limitations": "Assumes steady annual returns and fixed tax percentages.",
+      "troubleshooting": "If a validation error appears, confirm your retirement age is strictly greater than your current age.",
+      "sources": [],
+      "testCases": [
+        "Standard Roth 401k projection with FIRE SWR and Social Security",
+        "Retirement age less than or equal to current age shows error",
+        "Equal current and retirement age shows validation error",
+        "Zero Social Security and zero state tax computes pure 4% FIRE number",
+        "Spousal contribution increases total projected balance",
+        "Recovery from invalid retirement age recalculates cleanly"
+      ]
+    }
+  },
+  "research": {
+    "selection": {
+      "chosenSlug": "roth-ira-401k-visualizer",
+      "approvedAt": "2026-12-27",
+      "approval": "approved",
+      "candidates": [
+        {
+          "slug": "roth-ira-401k-visualizer",
+          "mode": "upgrade",
+          "note": "Verified missing FIRE SWR, Social Security, Spousal IRA, and State Tax features."
+        }
+      ]
+    }
+  }
+}
