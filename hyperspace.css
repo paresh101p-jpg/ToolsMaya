@@ -92,6 +92,18 @@ body[data-hyper] #tools-grid .tc-chip {max-width:100%;height:auto;line-height:1.
 body[data-hyper] #tools-grid .tc-open {font-size:.68rem;align-self:center}
 body[data-hyper] #tools-grid h3 {font-size:1rem;font-weight:700;line-height:1.32;margin-top:6px}
 body[data-hyper] #tools-grid p {font-size:.82rem;line-height:1.5}
+body[data-hyper] #tools-grid[data-mode="list"] .tool-card {display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:space-between!important;gap:6px!important;min-height:0!important;height:auto!important;padding:14px 16px!important}
+body[data-hyper] #tools-grid[data-mode="list"] .tool-card .tc-top {display:grid!important;grid-template-columns:40px minmax(0,1fr) auto!important;align-items:center!important;gap:10px!important}
+body[data-hyper] #tools-grid[data-mode="list"] .tool-card h3 {white-space:normal!important;margin-top:2px!important}
+body[data-hyper] #tools-grid[data-mode="list"] .tool-card p {-webkit-line-clamp:2;margin:0!important}
+body[data-hyper] #tools-grid[data-cols="6"] .tool-card {min-height:172px!important;padding:13px!important;gap:6px!important}
+body[data-hyper] #tools-grid[data-cols="6"] .tc-top {grid-template-columns:34px minmax(0,1fr)!important;gap:7px!important;align-items:center!important}
+body[data-hyper] #tools-grid[data-cols="6"] .tc-ico {width:34px!important;height:34px!important}
+body[data-hyper] #tools-grid[data-cols="6"] .tc-ico svg {width:18px;height:18px}
+body[data-hyper] #tools-grid[data-cols="6"] .tc-chip {white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:.62rem!important}
+body[data-hyper] #tools-grid[data-cols="6"] .tc-open {grid-column:1/-1!important;justify-self:start!important;margin-left:0!important}
+body[data-hyper] #tools-grid[data-cols="6"] h3 {font-size:.92rem!important;line-height:1.28!important}
+body[data-hyper] #tools-grid[data-cols="6"] p {font-size:.76rem!important;line-height:1.38!important}
 body[data-hyper] .site-footer {padding-bottom:90px!important}
 body[data-hyper] .badge-local {white-space:nowrap}
 .hs-stage {position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:clamp(8px,2vw,26px);perspective:1300px;isolation:isolate}
