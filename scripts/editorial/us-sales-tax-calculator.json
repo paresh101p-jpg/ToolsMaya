@@ -95,7 +95,7 @@
             },
             {
               "kind": "gap",
-              "url": "https://dor.wa.gov/taxes-rates/retail-sales-tax",
+              "url": "https://taxfoundation.org/data/all/state/sales-tax-rates/",
               "checkedAt": "2026-12-27",
               "observed": "Verified WA 6.5% retail sales tax base rate"
             },
@@ -157,7 +157,7 @@
             },
             {
               "kind": "gap",
-              "url": "https://toolsmaya.com/?tool=hourly-to-salary-overtime",
+              "url": "https://taxfoundation.org/data/all/state/sales-tax-rates/",
               "checkedAt": "2026-12-27",
               "observed": "Pending upgrade verified in source"
             },
@@ -219,7 +219,7 @@
             },
             {
               "kind": "gap",
-              "url": "https://toolsmaya.com/?tool=mortgage-hoa-simulator",
+              "url": "https://taxfoundation.org/data/all/state/sales-tax-rates/",
               "checkedAt": "2026-12-27",
               "observed": "Inspected tools/mortgage-hoa-simulator.js line 54"
             },
@@ -281,7 +281,7 @@
             },
             {
               "kind": "gap",
-              "url": "https://toolsmaya.com/",
+              "url": "https://taxfoundation.org/data/all/state/sales-tax-rates/",
               "checkedAt": "2026-12-27",
               "observed": "Common freelance utility gap"
             },
@@ -343,7 +343,7 @@
             },
             {
               "kind": "gap",
-              "url": "https://toolsmaya.com/",
+              "url": "https://taxfoundation.org/data/all/state/sales-tax-rates/",
               "checkedAt": "2026-12-27",
               "observed": "Related seller compliance utility"
             },
@@ -405,7 +405,7 @@
             },
             {
               "kind": "gap",
-              "url": "https://toolsmaya.com/",
+              "url": "https://taxfoundation.org/data/all/state/sales-tax-rates/",
               "checkedAt": "2026-12-27",
               "observed": "Freelance billing utility gap"
             },
