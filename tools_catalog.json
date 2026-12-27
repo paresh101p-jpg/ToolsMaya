@@ -386,15 +386,16 @@
       "slug": "us-sales-tax-calculator",
       "name": "US Sales Tax Calculator",
       "category": "US Finance & Tax",
-      "description": "Calculate state sales tax for any US state and Washington DC, with tax-inclusive or tax-exclusive pricing — instant tax amount and final total, 100% local, no uploads.",
+      "description": "Calculate US sales tax for all 50 states and DC (including Washington 6.5%), reverse tax-inclusive totals, multi-item carts with exempt items, and origin vs. destination sourcing — instant CSV export.",
       "status": "live",
-      "updatedAt": "2026-12-06",
+      "updatedAt": "2026-12-27",
       "features": [
-        "Reverse tax calculation: find pre-tax base price from a tax-inclusive total.",
-        "Local jurisdiction rates: combined state, county and municipal tax by zip code.",
-        "Tax exemption toggle: exclude groceries, clothing and other exempt categories.",
-        "Export & copy results: copy breakdown or export as CSV.",
-        "Runs 100% in your browser — no uploads, no sign-up."
+        "Accurate 50-state + DC base sales tax rates (including Washington 6.5%).",
+        "Exclusive (price + tax) and reverse (tax-inclusive) calculation modes.",
+        "Multi-item cart with per-item quantity, price, and tax-exempt toggles.",
+        "Origin vs. destination sourcing toggle with typical state rule notice.",
+        "Searchable 50-state reference table — click any row to apply its rate.",
+        "Strict input validation, CSV export, and summary copy."
       ],
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"23\"/><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>",
       "imageUrl": "https://files.catbox.moe/ya577u.webp"
