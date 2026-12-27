@@ -95,11 +95,10 @@ export function mount(container) {
         <input id="img-q" type="range" min="10" max="100" step="5" value="80" style="width:100%;margin-top:6px;" />
       </label>
 
-      <label style="font-size:0.82rem;min-width:0;display:flex;align-items:center;gap:8px;">
-        <input id="img-keep-exif" type="checkbox" style="width:16px;height:16px;cursor:pointer;" />
-        <span>Preserve EXIF metadata</span>
-        <small style="color:var(--muted);font-size:0.72rem;">(canvas re-encode strips EXIF by default)</small>
-      </label>
+      <div style="font-size:0.8rem;color:var(--muted);display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--border-outer);border-radius:10px;background:var(--bg);">
+        <span aria-hidden="true">🔒</span>
+        <span><strong>EXIF &amp; GPS stripped automatically:</strong> canvas re-encoding removes camera and location metadata from every output file.</span>
+      </div>
 
       <!-- Preset Manager -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;margin-top:10px;min-width:0;">
@@ -210,11 +209,20 @@ export function mount(container) {
       return;
     }
     if (!results.length) {
+      const dlAllBtn = q('#img-download-all');
+      if (dlAllBtn) dlAllBtn.disabled = true;
       summary.classList.add('hidden');
       actions.classList.remove('hidden');
       return;
     }
     const done = results.filter((r) => r.blob);
+    const dlAllBtn = q('#img-download-all');
+    if (dlAllBtn) dlAllBtn.disabled = done.length === 0;
+    if (!done.length) {
+      summary.classList.add('hidden');
+      actions.classList.remove('hidden');
+      return;
+    }
     const before = done.reduce((n, r) => n + r.originalSize, 0);
     const after = done.reduce((n, r) => n + r.blob.size, 0);
     const saved = before ? Math.round((1 - after / before) * 100) : 0;
@@ -407,9 +415,27 @@ export function mount(container) {
   };
 
   fileInput.addEventListener('change', (e) => {
-    files = Array.from(e.target.files || []).filter((f) => f.type.startsWith('image/'));
-    if (!files.length) return;
-    convert();
+    const picked = Array.from(e.target.files || []);
+    const valid = picked.filter((f) => f.type.startsWith('image/'));
+    if (!valid.length) {
+      files = [];
+      revokeResults();
+      revokeThumbs();
+      list.innerHTML = '';
+      summary.classList.add('hidden');
+      actions.classList.add('hidden');
+      if (picked.length) {
+        setHint('No supported image files found. Please select PNG, JPG, WebP, GIF, or BMP images.', true);
+      }
+      return;
+    }
+    const skipped = picked.length - valid.length;
+    files = valid;
+    convert().then(() => {
+      if (skipped > 0) {
+        setHint(`Converted ${valid.length} image${valid.length === 1 ? '' : 's'}. Skipped ${skipped} unsupported non-image file${skipped === 1 ? '' : 's'}.`, true);
+      }
+    });
   });
 
   ['dragenter', 'dragover'].forEach((evt) =>
@@ -425,13 +451,16 @@ export function mount(container) {
     })
   );
   drop.addEventListener('drop', (e) => {
-    const dropped = Array.from((e.dataTransfer && e.dataTransfer.files) || []).filter((f) =>
-      f.type.startsWith('image/')
-    );
-    if (dropped.length) {
-      files = dropped;
-      convert();
+    const picked = Array.from((e.dataTransfer && e.dataTransfer.files) || []);
+    const dropped = picked.filter((f) => f.type.startsWith('image/'));
+    if (!dropped.length) {
+      if (picked.length) {
+        setHint('Dropped files are not supported images. Please drop PNG, JPG, WebP, GIF, or BMP files.', true);
+      }
+      return;
     }
+    files = dropped;
+    convert();
   });
 
   quality.addEventListener('input', () => {
@@ -449,7 +478,6 @@ export function mount(container) {
   const presetName = q('#preset-name');
   const presetList = q('#preset-list');
   const presetStatus = q('#preset-status');
-  const keepExif = q('#img-keep-exif');
 
   const loadPresets = () => {
     try { return JSON.parse(localStorage.getItem(PRESET_KEY) || '[]'); } catch (e) { return []; }
@@ -471,7 +499,6 @@ export function mount(container) {
     formatSel.value = p.format || formatSel.value;
     quality.value = p.quality ?? quality.value;
     maxWidthSel.value = p.maxWidth ?? maxWidthSel.value;
-    keepExif.checked = !!p.keepExif;
     updateQualityState();
     scheduleConvert();
   };
@@ -485,7 +512,6 @@ export function mount(container) {
       format: formatSel.value,
       quality: Number(quality.value),
       maxWidth: Number(maxWidthSel.value),
-      keepExif: keepExif.checked,
       updatedAt: new Date().toISOString()
     };
     if (idx >= 0) presets[idx] = preset; else presets.push(preset);
