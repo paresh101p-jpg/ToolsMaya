@@ -390,9 +390,24 @@
         "FSR/DLSS Upscaling Simulator: Projecting frame rate boosts when enabling upscaling technologies"
       ],
       "discoveredAt": "2026-12-26T20:50:07.781Z"
+    },
+    {
+      "slug": "gta-6-business-profit-calculator",
+      "name": "GTA 6 Business Profit Calculator",
+      "category": "Gaming & Fun",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Passive vs Active Income Split: Breakdown of earnings requiring active missions versus purely passive generation",
+        "Supply Chain & Upgrade Cost Calculator: Toggling equipment and staff upgrades to see exact impact on net profit and break-even time",
+        "Time-to-Max-Capacity Timer: Live countdown and alerts for when businesses reach full inventory requiring a sale mission",
+        "Custom Business Creator: Ability to input custom payout rates, production times, and overhead costs for unlisted or future DLC ventures",
+        "Daily Expenses & Utility Deductions: Factoring in mechanic fees, property taxes, and staff wages into the net profit calculation"
+      ],
+      "discoveredAt": "2026-12-27T19:42:12.584Z"
     }
   ],
   "checkedToday": {
-    "gta-6-vehicle-upgrade-cost-calculator": "2026-12-27"
+    "gta-6-vehicle-upgrade-cost-calculator": "2026-12-27",
+    "gta-6-business-profit-calculator": "2026-12-27"
   }
 }
