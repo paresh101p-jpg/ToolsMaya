@@ -34,8 +34,8 @@ export const cases = [
       await capture?.('input', page.locator('#img-drop').locator('xpath=ancestor::div[1]'));
       await page.locator('#img-files').setInputFiles([f1, f2]);
       await page.waitForFunction(() => document.querySelectorAll('#img-list a[download]').length === 2);
-      const summaryText = (await page.locator('#img-summary').innerText()).trim();
-      check(summaryText.includes('2 images ready'), true, 'summary shows 2 images ready');
+      const summaryText = ((await page.locator('#img-summary').textContent()) || '').trim();
+      check(summaryText.toLowerCase().includes('2 images ready'), true, 'summary shows 2 images ready');
       const dlLinks = await page.locator('#img-list a[download]').evaluateAll((els) =>
         els.map((el) => el.getAttribute('download'))
       );
