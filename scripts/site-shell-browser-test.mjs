@@ -31,9 +31,9 @@ try {
    assert.ok((await page.goto(baseURL+r,{waitUntil:'domcontentloaded'}))?.ok(),'Missing route '+r);
    await page.locator('body > header.topbar').waitFor({state:'visible'});await page.locator('body > footer.site-footer').waitFor({state:'attached'});
    const info=await page.evaluate(()=>({position:getComputedStyle(document.querySelector('body > header.topbar')).position,overflow:document.documentElement.scrollWidth>innerWidth+2,links:[...document.querySelectorAll('body > footer.site-footer a')].map(a=>a.getAttribute('href'))}));
-   assert.equal(info.position,'sticky',r);assert.equal(info.overflow,false,r+' overflow');
+   assert.equal(info.position,viewport.width<=768?'relative':'sticky',r);assert.equal(info.overflow,false,r+' overflow');
    if(!footer)footer=info.links;else assert.deepEqual(info.links,footer,'Footer differs '+r);
-   if(r!=='/'){
+   if(r!=='/'&&viewport.width>768){
     assert.equal(await page.locator('header.topbar a[href="/blog/"]').count(),1);
     await page.evaluate(()=>window.scrollTo(0,Math.min(800,document.documentElement.scrollHeight-innerHeight)));
     await page.waitForTimeout(100);
