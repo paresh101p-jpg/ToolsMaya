@@ -1,0 +1,171 @@
+{
+  "title": "Bulk Image Converter: WebP, AVIF, JPEG & PNG | Tools Maya",
+  "description": "Convert and resize multiple PNG, JPG, or WebP images to AVIF, WebP, JPEG, or PNG right on your device. Honest format checks, custom presets, and EXIF stripping.",
+  "headline": "How to Batch Convert Images to WebP or AVIF Without Silent Format Fallbacks",
+  "published": "2026-12-06",
+  "updated": "2026-12-27",
+  "sourceSha256": "afae5b7ce18ef29f7792f4217ec02e6bff23b1cbcbc09f3524ea77b5f92fd0b0",
+  "sections": [
+    {
+      "heading": "Why browsers sometimes fake AVIF exports (and how we catch it)",
+      "paragraphs": [
+        "When a web converter calls canvas.toBlob() for AVIF on an older browser engine, the browser doesn't always throw an error. Often it silently hands back a huge PNG file instead.",
+        "Our Bulk Image Converter tests each encoder with a tiny 4x4 probe canvas on load and checks the returned MIME type on every finished image. If your browser can't actually encode AVIF or WebP, we disable that option and point you to the smallest format that genuinely works."
+      ]
+    },
+    {
+      "heading": "Choosing the right format and max width for a batch",
+      "paragraphs": [
+        "WebP is usually the safest pick for websites, WordPress posts, and social uploads because every modern browser accepts it and files stay compact. AVIF can trim even more bytes when your browser supports it, while JPEG works everywhere if you don't need transparency.",
+        "If you're converting oversized camera shots, pick a max width like 1280 px or 800 px in the Resize dropdown. The tool scales height proportionally so your images never stretch or clip."
+      ]
+    },
+    {
+      "heading": "Automatic EXIF stripping and saved presets",
+      "paragraphs": [
+        "Every image gets redrawn onto an HTML5 Canvas before encoding. That process automatically strips camera model tags, timestamps, and GPS location data from the exported files, which protects your privacy when sharing photos online.",
+        "We also removed the old preserve-EXIF checkbox that didn't actually copy metadata through a canvas redraw, so the UI matches what really happens. If you use the same format, quality, and max width every week, save it in the Preset Manager and reload it in one click."
+      ]
+    },
+    {
+      "heading": "Handling bad files and downloading your results",
+      "paragraphs": [
+        "Drop a mix of PNGs and a stray text file and the tool converts the valid images while telling you exactly how many unsupported files were skipped. If a corrupt image fails to decode, that row shows a clear error and Download All stays disabled whenever zero files succeed.",
+        "When you're ready, grab individual files from each row or click Download All to save every finished image in sequence."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "Why is AVIF disabled in my browser?",
+      "Not every browser engine supports AVIF encoding via canvas. Our converter checks real encoder support on load and disables AVIF instead of silently exporting a PNG file labeled as AVIF."
+    ],
+    [
+      "Does resizing distort my photos?",
+      "No. When you select a max width such as 800 px or 1280 px, the converter calculates the matching height from the original aspect ratio."
+    ],
+    [
+      "Why is the quality slider disabled when I choose PNG?",
+      "PNG is a lossless format, so browser encoders ignore quality percentages for PNG output. Switch to WebP, AVIF, or JPEG whenever you want to adjust compression quality."
+    ],
+    [
+      "Are EXIF and GPS tags removed from converted images?",
+      "Yes, canvas re-encoding strips embedded camera and location metadata automatically from every output file."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "MDN Web Docs — HTMLCanvasElement.toBlob()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob"
+    },
+    {
+      "label": "web.dev — Choose the right image format",
+      "url": "https://web.dev/articles/choose-the-right-image-format"
+    }
+  ],
+  "example": {
+    "input": "Two synthetic PNG files (banner-a.png 800x600 and banner-b.png 640x480), output format WebP, quality 80%",
+    "expected": "Summary shows 2 images ready with .webp download links and Download All enabled"
+  },
+  "research": {
+    "keyword": "bulk webp avif converter",
+    "market": "US",
+    "ideaSource": "https://toolsmaya.com/?tool=bulk-webp-avif-converter",
+    "volume": null,
+    "provider": "Not verified",
+    "checkedAt": "2026-12-27",
+    "selection": {
+      "chosenSlug": "bulk-webp-avif-converter",
+      "approvedAt": "2026-12-27",
+      "approval": "approved",
+      "candidates": [
+        {
+          "mode": "upgrade",
+          "slug": "bulk-webp-avif-converter",
+          "problem": "Legacy shortlist #1 tool had a misleading EXIF preservation checkbox ignored by convert(), silent failure on non-image files, active Download All when 0 files succeeded, and lacked release browser tests and verified story assets.",
+          "change": "Replace fake EXIF checkbox with honest auto-strip notice, add clear unsupported file errors and skipped count, disable Download All when zero files succeed, add 6 real Playwright browser cases, rewrite editorial digest, and capture verified story screenshots.",
+          "benefit": "Users batch converting images get honest format/EXIF behavior, clear error feedback on bad files, and verified browser coverage.",
+          "acceptance": "All 6 Playwright cases pass including batch WebP conversion, 800px resize, PNG lossless toggle, non-image rejection, corrupt PNG decode error, and preset CRUD + Clear All.",
+          "keyword": "bulk webp avif converter",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter",
+              "checkedAt": "2026-12-27",
+              "observed": "Top entry in scripts/legacy-migration.mjs shortlist missing browser-test, current-editorial, and verified-story-assets"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "landing": {
+    "title": "Bulk Image Compressor & WebP/AVIF Converter | Tools Maya",
+    "description": "Batch convert PNG, JPG, and WebP images to AVIF, WebP, JPEG, or PNG with proportional resizing, quality presets, and automatic EXIF stripping.",
+    "tagline": "Convert and resize batches of images on your own device with verified format support.",
+    "intro": "Drop multiple PNG, JPG, WebP, GIF, or BMP files to convert them to AVIF, WebP, JPEG, or PNG right on your device. Every output format is verified against your browser's real encoder before conversion.",
+    "features": [
+      "Real browser encoder detection for AVIF and WebP with no silent PNG fallbacks.",
+      "Proportional max-width resizing (2560, 1920, 1280, 800, or 480 px).",
+      "Automatic EXIF and GPS metadata stripping via HTML5 Canvas re-encoding.",
+      "Preset Manager to save, load, and delete repeat conversion profiles.",
+      "Clear error handling for non-image and corrupt files plus one-click Download All."
+    ],
+    "steps": [
+      "Drop images onto the upload zone or tap to pick multiple files.",
+      "Choose an output format (AVIF, WebP, JPEG, or PNG) and optional max width.",
+      "Adjust the quality slider for lossy formats, or use a saved preset.",
+      "Review each file's new dimensions and size savings, then download individually or all at once."
+    ],
+    "limitations": [
+      "AVIF encoding depends on your browser engine; unsupported browsers disable the option.",
+      "Canvas re-encoding strips EXIF metadata automatically and does not preserve camera tags.",
+      "Download All triggers sequential browser downloads, so your browser may ask permission for multiple files."
+    ]
+  },
+  "qualityReview": {
+    "userProblem": "Batch image converters on the web often upload private photos to third-party servers, hide browser AVIF fallbacks, or fail silently on invalid files.",
+    "originalValue": "Verifies real canvas encoder support, replaces a misleading EXIF toggle with honest auto-strip behavior, reports skipped/corrupt files clearly, and disables Download All when zero files succeed.",
+    "limitations": "AVIF availability depends on the user's browser; EXIF metadata is always stripped during canvas re-encoding; batch downloads fire sequentially.",
+    "intentDifference": "The landing page focuses on launching the batch converter and selecting presets, while the guide explains silent canvas fallbacks, format trade-offs, and error handling.",
+    "testEvidence": "Six Playwright release test cases covering batch WebP conversion, proportional resize, PNG lossless slider lock, non-image rejection, corrupt PNG decode error, and preset CRUD with Clear All.",
+    "verifiedClaims": [
+      {
+        "claim": "Unsupported AVIF or WebP encoders are detected via a probe canvas MIME check.",
+        "evidence": "tools/bulk-webp-avif-converter.js detectEncoders()"
+      },
+      {
+        "claim": "Quality slider is disabled and labeled lossless when PNG is selected.",
+        "evidence": "scripts/release-tests/bulk-webp-avif-converter.mjs case: switching to PNG disables quality slider and reports lossless mode"
+      },
+      {
+        "claim": "Corrupt PNG payloads report a decode error and disable Download All.",
+        "evidence": "scripts/release-tests/bulk-webp-avif-converter.mjs case: corrupt PNG payload shows decode error and disables Download All"
+      }
+    ],
+    "readerReview": {
+      "problem": "Users need a fast, private way to batch convert and resize images to WebP or AVIF without silent PNG fallbacks or misleading EXIF options.",
+      "practicalAction": "Select multiple images, pick WebP or AVIF with an optional max width, save repeat settings as a preset, and download verified outputs.",
+      "limitations": "Browser encoder support varies for AVIF, and canvas re-encoding always strips EXIF metadata.",
+      "troubleshooting": "If a file is rejected or fails to decode, check its extension and integrity; if AVIF is disabled, switch to WebP.",
+      "sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+          "claim": "canvas.toBlob() accepts a MIME type and quality parameter for image encoding."
+        },
+        {
+          "url": "https://web.dev/articles/choose-the-right-image-format",
+          "claim": "WebP and AVIF provide smaller modern web image formats compared to legacy JPEG and PNG."
+        }
+      ],
+      "testCases": [
+        "batch convert two synthetic PNG images to WebP at 80% quality",
+        "resize 1600x1200 image to max 800 px width keeping aspect ratio",
+        "switching to PNG disables quality slider and reports lossless mode",
+        "selecting a non-image text file shows honest error and keeps list empty",
+        "corrupt PNG payload shows decode error and disables Download All",
+        "preset manager saves, loads, deletes profile and Clear All resets UI"
+      ]
+    }
+  }
+}
