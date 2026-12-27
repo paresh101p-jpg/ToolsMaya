@@ -13,12 +13,12 @@ export const cases = [
       await page.locator('#state-tax-rate').fill('5');
       await page.locator('#fire-spend').fill('60000');
       await page.waitForTimeout(150);
-      await capture?.('input', page.locator('#tool-root').first());
+      await capture?.('input', page.locator('#ss-monthly').locator('xpath=ancestor::section[1]'));
       const nom = (await page.locator('#res-nominal').innerText()).trim();
       const fire = (await page.locator('#fire-summary').innerText()).trim();
       check(nom.startsWith('$') && nom !== '$0', true, 'Nominal balance is positive dollar value');
       check(fire.includes('FIRE Target Number:') && fire.includes('Social Security'), true, 'FIRE summary shows target and Social Security');
-      await capture?.('result', page.locator('#fire-summary'));
+      await capture?.('result', page.locator('#res-nominal').locator('xpath=ancestor::section[1]'));
     }
   },
   {
