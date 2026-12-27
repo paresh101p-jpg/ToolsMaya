@@ -208,8 +208,22 @@
 
       <section>
         <h2>Verified Tool Screenshots</h2>
-        <figure style="margin:16px 0"><img loading="lazy" decoding="async" src="/assets/story/roth-ira-401k-visualizer/input-1280.png" alt="Social Security, Spousal IRA and State Tax inputs in 401(k) &amp; Roth IRA Retirement Visualizer" width="1020" height="198" style="max-width:100%;height:auto;border-radius:12px;display:block"><figcaption>Social Security, Spousal IRA, State Tax, and FIRE target spend inputs.</figcaption></figure>
-        <figure style="margin:16px 0"><img loading="lazy" decoding="async" src="/assets/story/roth-ira-401k-visualizer/result-1280.png" alt="Projected retirement balance and FIRE Safe Withdrawal summary" width="1020" height="226" style="max-width:100%;height:auto;border-radius:12px;display:block"><figcaption>Projected nominal balance, inflation-adjusted value, and FIRE monthly income summary.</figcaption></figure>
+        <style>
+          .tm-shot{position:relative;margin:16px 0;padding:3px;border-radius:16px;background:rgba(125,211,252,0.18);overflow:hidden}
+          .tm-shot::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0deg,#38bdf8 60deg,#818cf8 110deg,transparent 180deg);opacity:0;pointer-events:none}
+          .tm-shot.tm-glow::before{animation:tmShotSweep 1.6s ease-out 1 forwards}
+          .tm-shot picture,.tm-shot img{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:13px;background:var(--surface,#0f172a)}
+          @keyframes tmShotSweep{0%{opacity:1;transform:rotate(0deg)}80%{opacity:1}100%{opacity:0;transform:rotate(360deg)}}
+        </style>
+        <figure style="margin:16px 0">
+          <div class="tm-shot"><picture><source media="(max-width: 768px)" srcset="/assets/story/roth-ira-401k-visualizer/input-390.png"><img loading="lazy" decoding="async" src="/assets/story/roth-ira-401k-visualizer/input-1280.png" alt="Social Security, Spousal IRA and State Tax inputs in 401(k) &amp; Roth IRA Retirement Visualizer" width="1020" height="198"></picture></div>
+          <figcaption>Social Security, Spousal IRA, State Tax, and FIRE target spend inputs (auto mobile/desktop view).</figcaption>
+        </figure>
+        <figure style="margin:16px 0">
+          <div class="tm-shot"><picture><source media="(max-width: 768px)" srcset="/assets/story/roth-ira-401k-visualizer/result-390.png"><img loading="lazy" decoding="async" src="/assets/story/roth-ira-401k-visualizer/result-1280.png" alt="Projected retirement balance and FIRE Safe Withdrawal summary" width="1020" height="226"></picture></div>
+          <figcaption>Projected nominal balance, inflation-adjusted value, and FIRE monthly income summary (auto mobile/desktop view).</figcaption>
+        </figure>
+        <script>(function(){if(!('IntersectionObserver'in window))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('tm-glow');o.unobserve(e.target);}});},{threshold:0.35});document.querySelectorAll('.tm-shot').forEach(function(el){o.observe(el);});})();</script>
       </section>
 
       <section style="margin-top:20px;padding:18px;border-radius:14px;background:linear-gradient(135deg,rgba(99,102,241,0.18),rgba(14,165,233,0.15));border:1px solid rgba(125,211,252,0.35);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
