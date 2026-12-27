@@ -938,6 +938,8 @@
     }
     if (orb) {
       orb.setAttribute('aria-expanded', String(Boolean(state.expanded)));
+      orb.title = state.expanded ? 'Pause / Stop Maya' : 'Start Maya';
+      orb.setAttribute('aria-label', orb.title);
       orb.classList.toggle('is-listening', state.listening && !state.paused);
       orb.classList.toggle('is-speaking', state.speaking && !state.paused);
       orb.classList.toggle('is-paused', state.paused);
@@ -950,7 +952,7 @@
     if (dockPause) {
       dockPause.innerHTML = state.paused ? ICON_PLAY : ICON_PAUSE;
       dockPause.classList.toggle('is-paused', state.paused);
-      dockPause.title = state.paused ? 'Resume Maya AI' : 'Pause / Stop Maya AI';
+      dockPause.title = state.paused ? 'Resume Maya' : 'Pause / Stop Maya';
       dockPause.setAttribute('aria-label', dockPause.title);
     }
     if (muteBtn) muteBtn.textContent = state.muted ? '🔇' : '🔊';
@@ -974,7 +976,7 @@
 
     dock.innerHTML =
       '<div class="tm-maya-wrap">' +
-      '<button id="tm-maya-orb" type="button" class="tm-maya-orb" aria-label="Maya AI Smart Assistant">' +
+      '<button id="tm-maya-orb" type="button" class="tm-maya-orb" aria-label="Maya Smart Assistant">' +
       '<span class="tm-maya-spark-ring" aria-hidden="true"></span>' +
       '<span class="tm-maya-ai-core" aria-hidden="true">' +
       '<svg class="tm-maya-spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
@@ -984,12 +986,11 @@
       '</button>' +
       '<div class="tm-maya-expand-body">' +
       '<div class="tm-maya-expand-inner">' +
-      '<span class="tm-maya-name">Maya AI</span>' +
+      '<span class="tm-maya-name">Maya</span>' +
       '<span id="tm-hw-badge" class="tm-hw-badge" hidden></span>' +
       '<div class="tm-maya-mini-ctrls">' +
-      '<button id="tm-dock-chat" type="button" class="tm-btn-chat" title="Chat with Maya AI" aria-label="Chat with Maya AI">' + ICON_CHAT + '</button>' +
+      '<button id="tm-dock-chat" type="button" class="tm-btn-chat" title="Chat with Maya" aria-label="Chat with Maya">' + ICON_CHAT + '</button>' +
       '<button id="tm-dock-mic" type="button" class="tm-btn-mic" title="Voice Mic" aria-label="Voice Mic">' + ICON_MIC + '</button>' +
-      '<button id="tm-dock-pause" type="button" class="tm-btn-pause" title="Pause / Stop Maya AI" aria-label="Pause / Stop Maya AI">' + ICON_PAUSE + '</button>' +
       '</div>' +
       '</div>' +
       '</div>' +
@@ -1018,7 +1019,7 @@
       '<div style="display:flex;align-items:center;gap:10px;">' +
       '<span class="tm-maya-hdr-ai" aria-hidden="true"><span class="tm-ai-bars"><i></i><i></i><i></i><i></i></span></span>' +
       '<div>' +
-      '<div style="font-weight:800;font-size:0.95rem;display:flex;align-items:center;gap:6px;">Maya AI</div>' +
+      '<div style="font-weight:800;font-size:0.95rem;display:flex;align-items:center;gap:6px;">Maya</div>' +
       '<div id="tm-maya-status" style="font-size:0.74rem;opacity:0.9;">' + (cfg.apiKey ? ('🟢 Connected (' + cfg.provider + ')') : '⚪ API Key Not Set — Tap 🔑') + '</div>' +
       '</div>' +
       '</div>' +
@@ -1050,13 +1051,19 @@
 
     document.getElementById('tm-maya-orb').onclick = function () {
       state.expanded = !state.expanded;
-      if (!state.expanded) {
+      if (state.expanded) {
+        if (state.paused) togglePause();
+        else { saveSession(); updateUI(); }
+      } else {
         state.chatOpen = false;
-        stopListening();
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (!state.paused) togglePause();
+        else {
+          stopListening();
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+          saveSession();
+          updateUI();
+        }
       }
-      saveSession();
-      updateUI();
     };
     document.getElementById('tm-dock-chat').onclick = function () {
       state.chatOpen = !state.chatOpen;
@@ -1067,7 +1074,6 @@
       if (state.paused) togglePause();
       toggleListening();
     };
-    document.getElementById('tm-dock-pause').onclick = togglePause;
     document.getElementById('tm-maya-pause').onclick = togglePause;
     document.getElementById('tm-maya-mute').onclick = toggleMute;
     document.getElementById('tm-maya-mic').onclick = toggleListening;
