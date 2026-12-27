@@ -87,13 +87,110 @@
           "benefit": "Users batch converting images get honest format/EXIF behavior, clear error feedback on bad files, and verified browser coverage.",
           "acceptance": "All 6 Playwright cases pass including batch WebP conversion, 800px resize, PNG lossless toggle, non-image rejection, corrupt PNG decode error, and preset CRUD + Clear All.",
           "keyword": "bulk webp avif converter",
+          "scores": { "demand": 18, "gap": 18, "search": 12, "distinct": 12, "feasibility": 14, "privacy": 10, "maintenance": 5 },
           "evidence": [
-            {
-              "kind": "demand",
-              "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter",
-              "checkedAt": "2026-12-27",
-              "observed": "Top entry in scripts/legacy-migration.mjs shortlist missing browser-test, current-editorial, and verified-story-assets"
-            }
+            { "kind": "demand", "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter", "checkedAt": "2026-12-27", "observed": "Top entry in scripts/legacy-migration.mjs shortlist missing browser-test, current-editorial, and verified-story-assets" },
+            { "kind": "gap", "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob", "checkedAt": "2026-12-27", "observed": "Canvas re-encoding strips EXIF and silently falls back to PNG for unsupported MIME types" },
+            { "kind": "search", "url": "https://web.dev/articles/choose-the-right-image-format", "checkedAt": "2026-12-27", "observed": "High evergreen developer and creator demand for WebP/AVIF conversion; US volume Not verified" },
+            { "kind": "distinct", "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter", "checkedAt": "2026-12-27", "observed": "Honest encoder probe and auto-strip EXIF notice differentiate it from misleading upload tools" },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter", "checkedAt": "2026-12-27", "observed": "Existing client-side canvas tool needing targeted bug fixes and Playwright coverage" },
+            { "kind": "privacy", "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter", "checkedAt": "2026-12-27", "observed": "100% browser-side canvas processing with no uploads" },
+            { "kind": "maintenance", "url": "https://toolsmaya.com/?tool=bulk-webp-avif-converter", "checkedAt": "2026-12-27", "observed": "Zero external dependencies or server costs" }
+          ]
+        },
+        {
+          "mode": "upgrade",
+          "slug": "fraction-unit-converter",
+          "problem": "Legacy shortlist #2 converter lacks release browser tests, current editorial digest, and verified story assets.",
+          "change": "Add Playwright browser tests, refresh editorial guide, and capture verified story media.",
+          "benefit": "Users converting kitchen and workshop fractions get verified precision and rounding behavior.",
+          "acceptance": "Six Playwright test cases pass across normal, invalid, and boundary fraction inputs.",
+          "keyword": "fraction unit converter",
+          "scores": { "demand": 14, "gap": 12, "search": 10, "distinct": 10, "feasibility": 13, "privacy": 9, "maintenance": 4 },
+          "evidence": [
+            { "kind": "demand", "url": "https://toolsmaya.com/?tool=fraction-unit-converter", "checkedAt": "2026-12-27", "observed": "Second entry in scripts/legacy-migration.mjs shortlist" },
+            { "kind": "gap", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math", "checkedAt": "2026-12-27", "observed": "Missing automated browser regression coverage" },
+            { "kind": "search", "url": "https://toolsmaya.com/?tool=fraction-unit-converter", "checkedAt": "2026-12-27", "observed": "Evergreen DIY utility; US volume Not verified" },
+            { "kind": "distinct", "url": "https://toolsmaya.com/?tool=fraction-unit-converter", "checkedAt": "2026-12-27", "observed": "Combines fraction and unit conversion locally" },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=fraction-unit-converter", "checkedAt": "2026-12-27", "observed": "Small self-contained JS module" },
+            { "kind": "privacy", "url": "https://toolsmaya.com/?tool=fraction-unit-converter", "checkedAt": "2026-12-27", "observed": "100% client-side" },
+            { "kind": "maintenance", "url": "https://toolsmaya.com/?tool=fraction-unit-converter", "checkedAt": "2026-12-27", "observed": "Zero external dependencies" }
+          ]
+        },
+        {
+          "mode": "upgrade",
+          "slug": "gta-6-download-size-calculator",
+          "problem": "Legacy gaming utility lacks release browser tests and verified story assets.",
+          "change": "Add browser release tests, honest estimate disclaimers, and story media.",
+          "benefit": "Gamers estimating download times get clear disclaimer-backed outputs.",
+          "acceptance": "Six Playwright cases pass across bandwidth and file-size inputs.",
+          "keyword": "gta 6 download size calculator",
+          "scores": { "demand": 10, "gap": 10, "search": 8, "distinct": 8, "feasibility": 12, "privacy": 8, "maintenance": 4 },
+          "evidence": [
+            { "kind": "demand", "url": "https://toolsmaya.com/?tool=gta-6-download-size-calculator", "checkedAt": "2026-12-27", "observed": "Listed in legacy-migration.mjs shortlist" },
+            { "kind": "gap", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Navigator/connection", "checkedAt": "2026-12-27", "observed": "Needs automated browser verification" },
+            { "kind": "search", "url": "https://toolsmaya.com/?tool=gta-6-download-size-calculator", "checkedAt": "2026-12-27", "observed": "Seasonal gaming query; US volume Not verified" },
+            { "kind": "distinct", "url": "https://toolsmaya.com/?tool=gta-6-download-size-calculator", "checkedAt": "2026-12-27", "observed": "Lightweight client-side estimator" },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/?tool=gta-6-download-size-calculator", "checkedAt": "2026-12-27", "observed": "Simple arithmetic utility" },
+            { "kind": "privacy", "url": "https://toolsmaya.com/?tool=gta-6-download-size-calculator", "checkedAt": "2026-12-27", "observed": "100% client-side" },
+            { "kind": "maintenance", "url": "https://toolsmaya.com/?tool=gta-6-download-size-calculator", "checkedAt": "2026-12-27", "observed": "No backend required" }
+          ]
+        },
+        {
+          "mode": "new",
+          "slug": "emergency-fund-runway-calculator",
+          "problem": "US households estimating layoff runway often lack a simple local planner combining savings, severance, unemployment benefits, and essential expenses.",
+          "change": "Build a client-side runway calculator with monthly burn breakdown, buffer scenarios, and CSV export.",
+          "benefit": "Users get exact months of financial runway without entering private financial data on ad-heavy sites.",
+          "acceptance": "Six Playwright cases pass including zero-expense validation and severance edge cases.",
+          "keyword": "emergency fund runway calculator",
+          "scores": { "demand": 15, "gap": 14, "search": 10, "distinct": 11, "feasibility": 12, "privacy": 10, "maintenance": 4 },
+          "evidence": [
+            { "kind": "demand", "url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/", "checkedAt": "2026-12-27", "observed": "CFPB guidance highlights recurring US consumer need for emergency savings planning" },
+            { "kind": "gap", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Not currently present in ToolsMaya 633-tool catalog" },
+            { "kind": "search", "url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/", "checkedAt": "2026-12-27", "observed": "Evergreen personal finance intent; US volume Not verified" },
+            { "kind": "distinct", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Adds severance and unemployment offset inputs locally" },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Pure client-side financial arithmetic" },
+            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "100% local data handling" },
+            { "kind": "maintenance", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "No API dependencies" }
+          ]
+        },
+        {
+          "mode": "new",
+          "slug": "svg-path-minifier",
+          "problem": "Developers pasting inline SVGs often bloat HTML with unnecessary decimal precision and editor metadata.",
+          "change": "Build a client-side SVG whitespace and coordinate precision reducer.",
+          "benefit": "Smaller inline SVGs with live byte-savings readout and safe local preview.",
+          "acceptance": "Six Playwright cases pass including malformed XML rejection and precision rounding.",
+          "keyword": "svg minifier client side",
+          "scores": { "demand": 13, "gap": 12, "search": 9, "distinct": 10, "feasibility": 11, "privacy": 10, "maintenance": 4 },
+          "evidence": [
+            { "kind": "demand", "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Paths", "checkedAt": "2026-12-27", "observed": "Developers routinely optimize SVG path payloads for web performance" },
+            { "kind": "gap", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Dedicated SVG path minifier not currently in catalog" },
+            { "kind": "search", "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Paths", "checkedAt": "2026-12-27", "observed": "Developer utility query; US volume Not verified" },
+            { "kind": "distinct", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Pure browser DOMParser processing" },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Self-contained JS tool" },
+            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "No file uploads" },
+            { "kind": "maintenance", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Zero external deps" }
+          ]
+        },
+        {
+          "mode": "new",
+          "slug": "meeting-cost-timer",
+          "problem": "Remote teams scheduling recurring meetings rarely see the live dollar cost based on attendees and hourly rates.",
+          "change": "Build a live client-side meeting cost ticker with pause, reset, and summary copy.",
+          "benefit": "Teams can benchmark meeting efficiency privately without sign-up.",
+          "acceptance": "Six Playwright cases pass including negative rate validation and pause/reset state.",
+          "keyword": "meeting cost calculator timer",
+          "scores": { "demand": 11, "gap": 10, "search": 8, "distinct": 9, "feasibility": 13, "privacy": 10, "maintenance": 5 },
+          "evidence": [
+            { "kind": "demand", "url": "https://www.bls.gov/ooh/", "checkedAt": "2026-12-27", "observed": "BLS wage data supports interest in estimating team time costs" },
+            { "kind": "gap", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "No live meeting cost timer currently in catalog" },
+            { "kind": "search", "url": "https://www.bls.gov/ooh/", "checkedAt": "2026-12-27", "observed": "Workplace utility query; US volume Not verified" },
+            { "kind": "distinct", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Simple offline-ready ticker" },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Minimal state logic" },
+            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "100% client-side" },
+            { "kind": "maintenance", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Zero external deps" }
           ]
         }
       ]
@@ -103,25 +200,51 @@
     "title": "Bulk Image Compressor & WebP/AVIF Converter | Tools Maya",
     "description": "Batch convert PNG, JPG, and WebP images to AVIF, WebP, JPEG, or PNG with proportional resizing, quality presets, and automatic EXIF stripping.",
     "tagline": "Convert and resize batches of images on your own device with verified format support.",
-    "intro": "Drop multiple PNG, JPG, WebP, GIF, or BMP files to convert them to AVIF, WebP, JPEG, or PNG right on your device. Every output format is verified against your browser's real encoder before conversion.",
+    "intro": [
+      "Drop multiple PNG, JPG, WebP, GIF, or BMP files to convert them to AVIF, WebP, JPEG, or PNG right on your device.",
+      "Every output format is verified against your browser's real encoder before conversion so you never get a silent PNG fallback."
+    ],
     "features": [
-      "Real browser encoder detection for AVIF and WebP with no silent PNG fallbacks.",
-      "Proportional max-width resizing (2560, 1920, 1280, 800, or 480 px).",
-      "Automatic EXIF and GPS metadata stripping via HTML5 Canvas re-encoding.",
-      "Preset Manager to save, load, and delete repeat conversion profiles.",
-      "Clear error handling for non-image and corrupt files plus one-click Download All."
+      [
+        "Verified encoder detection",
+        "Tests real AVIF and WebP support on load with no silent PNG fallbacks."
+      ],
+      [
+        "Proportional resizing",
+        "Scale oversized photos down to 2560, 1920, 1280, 800, or 480 px wide without distortion."
+      ],
+      [
+        "Automatic EXIF stripping",
+        "HTML5 Canvas re-encoding removes camera and GPS metadata from every output file."
+      ],
+      [
+        "Preset Manager",
+        "Save, load, and delete repeat format, quality, and max-width profiles."
+      ],
+      [
+        "Honest error handling",
+        "Reports skipped non-image files and corrupt decode errors clearly, keeping Download All disabled when zero files succeed."
+      ]
     ],
     "steps": [
-      "Drop images onto the upload zone or tap to pick multiple files.",
-      "Choose an output format (AVIF, WebP, JPEG, or PNG) and optional max width.",
-      "Adjust the quality slider for lossy formats, or use a saved preset.",
-      "Review each file's new dimensions and size savings, then download individually or all at once."
+      [
+        "Add images",
+        "Drop images onto the upload zone or tap to pick multiple files."
+      ],
+      [
+        "Pick format and resize",
+        "Choose AVIF, WebP, JPEG, or PNG and an optional max width."
+      ],
+      [
+        "Set quality or preset",
+        "Adjust the quality slider for lossy formats, or load a saved preset."
+      ],
+      [
+        "Download outputs",
+        "Review each file's new dimensions and size savings, then download individually or all at once."
+      ]
     ],
-    "limitations": [
-      "AVIF encoding depends on your browser engine; unsupported browsers disable the option.",
-      "Canvas re-encoding strips EXIF metadata automatically and does not preserve camera tags.",
-      "Download All triggers sequential browser downloads, so your browser may ask permission for multiple files."
-    ]
+    "limitations": "AVIF encoding depends on your browser engine; unsupported browsers disable the option. Canvas re-encoding always strips EXIF metadata and Download All fires sequential browser downloads."
   },
   "qualityReview": {
     "userProblem": "Batch image converters on the web often upload private photos to third-party servers, hide browser AVIF fallbacks, or fail silently on invalid files.",
@@ -167,5 +290,66 @@
         "preset manager saves, loads, deletes profile and Clear All resets UI"
       ]
     }
+  },
+  "story": {
+    "title": "Batch Convert Images to WebP or AVIF Locally",
+    "description": "Convert and resize multiple PNG, JPG, or WebP images right on your device with real encoder checks and automatic EXIF stripping.",
+    "poster": {
+      "src": "/assets/story/bulk-webp-avif-converter/poster-portrait.png",
+      "alt": "Tools Maya Bulk Image Converter showing converted WebP outputs and quality controls",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "Tired of fake AVIF downloads?",
+        "body": "Many web converters silently fall back to huge PNG files when a browser lacks AVIF support. Our tool checks real encoders first.",
+        "image": {
+          "src": "/assets/story/bulk-webp-avif-converter/input-1280.png",
+          "alt": "Desktop view of Bulk Image Converter upload zone, format picker, and quality slider",
+          "width": 1020,
+          "height": 514
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Drop images and pick your format",
+        "body": "Tested input: Two synthetic PNG files (banner-a.png 800x600 and banner-b.png 640x480), output format WebP, quality 80%.",
+        "image": {
+          "src": "/assets/story/bulk-webp-avif-converter/input-390.png",
+          "alt": "Mobile view of format selector, resize dropdown, and preset manager",
+          "width": 346,
+          "height": 608
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Two images ready to download",
+        "body": "Summary shows 2 images ready with .webp download links and Download All enabled.",
+        "image": {
+          "src": "/assets/story/bulk-webp-avif-converter/result-1280.png",
+          "alt": "Desktop result showing 2 images ready with WebP download buttons",
+          "width": 1020,
+          "height": 765
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "EXIF stripped automatically",
+        "body": "Canvas re-encoding removes camera and GPS tags from every output, and bad files report clear errors instead of failing silently.",
+        "image": {
+          "src": "/assets/story/bulk-webp-avif-converter/result-390.png",
+          "alt": "Mobile result view with converted image rows and size badges",
+          "width": 346,
+          "height": 934
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Convert your own batch now",
+        "body": "Save repeat profiles in the Preset Manager and download verified WebP, AVIF, JPEG, or PNG files. Open the tool or read our guide."
+      }
+    ]
   }
 }
