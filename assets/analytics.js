@@ -188,6 +188,32 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMobileNavToggle);
   else initMobileNavToggle();
+
+  function initDesktopScrollShortcuts() {
+    if (!document.body || document.getElementById('tm-scroll-nav')) return;
+    if (/^\/stories\//.test(location.pathname)) return;
+    var box = document.createElement('div');
+    box.id = 'tm-scroll-nav';
+    box.className = 'tm-scroll-nav';
+    box.setAttribute('aria-label', 'Scroll shortcuts');
+    box.innerHTML =
+      '<button type="button" id="tm-scroll-up" title="Scroll up" aria-label="Scroll up">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>' +
+      '</button>' +
+      '<button type="button" id="tm-scroll-dn" title="Scroll down" aria-label="Scroll down">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>' +
+      '</button>';
+    document.body.appendChild(box);
+    var step = function () { return Math.max(260, Math.round(window.innerHeight * 0.62)); };
+    document.getElementById('tm-scroll-up').onclick = function () {
+      window.scrollBy({ top: -step(), behavior: 'smooth' });
+    };
+    document.getElementById('tm-scroll-dn').onclick = function () {
+      window.scrollBy({ top: step(), behavior: 'smooth' });
+    };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDesktopScrollShortcuts);
+  else initDesktopScrollShortcuts();
 })();
 
 
