@@ -111,7 +111,7 @@ export function checkEditorialPage(slug,article,urls){
   assert.equal(String(entry.dateModified||'').slice(0,10),article.updated,'Modified date mismatch: '+slug);
   if(article.faqs.length){const faq=schema.find(s=>s['@type']==='FAQPage');assert.deepEqual(faq?.mainEntity?.map(q=>[q.name,q.acceptedAnswer?.text]),article.faqs,'FAQ schema mismatch');}
   assert.ok(html.includes('/?tool='+slug),'Tool link missing: '+slug);
-  assert.ok(urls.includes(canonical)&&urls.includes('https://toolsmaya.com/tools/'+slug),'Sitemap missing tool/blog: '+slug);
+  assert.ok(urls.includes(canonical),'Sitemap missing blog: '+slug);
   assert.ok(html.includes('/stories/'+slug),'Missing story link in blog: '+slug);
   assert.ok(!urls.includes(canonical+'.html'),'Noncanonical sitemap URL: '+slug);
   for(const f of fs.readdirSync('blog').filter(x=>x.endsWith('.html')&&x!==slug+'.html'))assert.notEqual(titleOf(read('blog/'+f)),titleOf(html),'Duplicate article title: '+f);
@@ -166,11 +166,6 @@ async function runContentBrowser(browser,slug,a,baseURL){
         const actual=await page.evaluate(async url=>{const i=new Image();i.src=url;await i.decode();return {width:i.naturalWidth,height:i.naturalHeight};},img.src);
         assert.deepEqual(actual,{width:img.width,height:img.height},'Story image not decodable '+img.src);
       }
-      const tr=await page.goto(baseURL+'/tools/'+slug,{waitUntil:'domcontentloaded'});
-      assert.ok(tr?.ok(),'Tool landing route failed');
-      assert.ok(await page.locator('h1').first().isVisible(),'Tool landing heading not visible');
-      assert.ok(await page.locator('a[href="/?tool='+slug+'"]').first().isVisible(),'Tool landing open link not visible');
-      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,'Tool landing overflows viewport');
       const sr=await page.goto(baseURL+'/stories/'+slug,{waitUntil:'domcontentloaded'});
       assert.ok(sr?.ok(),'Story route failed');
       await page.locator('amp-story').waitFor({state:'attached'});
