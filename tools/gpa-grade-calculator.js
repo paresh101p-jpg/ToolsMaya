@@ -32,14 +32,24 @@ const GRADE_TABLES = {
     { label: 'C+', points: 77 }, { label: 'C', points: 73 }, { label: 'C-', points: 70 },
     { label: 'D+', points: 67 }, { label: 'D', points: 63 }, { label: 'D-', points: 60 },
     { label: 'F', points: 0 }
+  ],
+  custom: [
+    { label: 'A+', points: 4.3 }, { label: 'A', points: 4.0 }, { label: 'A-', points: 3.7 },
+    { label: 'B+', points: 3.3 }, { label: 'B', points: 3.0 }, { label: 'B-', points: 2.7 },
+    { label: 'C+', points: 2.3 }, { label: 'C', points: 2.0 }, { label: 'C-', points: 1.7 },
+    { label: 'D', points: 1.0 }, { label: 'F', points: 0 }
   ]
 };
 
 const SCALES = {
   us4: { label: 'US 4.0 scale', max: 4, unit: 'GPA' },
   ten: { label: '10-point scale', max: 10, unit: 'GPA' },
-  pct: { label: 'Percentage', max: 100, unit: '%' }
+  pct: { label: 'Percentage', max: 100, unit: '%' },
+  custom: { label: 'Custom scale', max: 4.3, unit: 'GPA' }
 };
+
+const STORAGE_SEMESTERS = 'toolsmaya_gpa_semesters_v1';
+const STORAGE_CUSTOM = 'toolsmaya_gpa_custom_scale_v1';
 
 const fmt = (value, digits = 2) =>
   Number.isFinite(value) ? value.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits }) : '—';
@@ -47,6 +57,10 @@ const fmt = (value, digits = 2) =>
 const usEquivalent = (points, scale) => {
   if (!Number.isFinite(points)) return null;
   if (scale === 'us4') return points;
+  if (scale === 'custom') {
+    const max = Math.max(1, SCALES.custom.max || 4);
+    return Math.min(4, Math.max(0, (points / max) * 4));
+  }
   if (scale === 'ten') return (points / 10) * 4;
   // Percentage → US 4.0 letter bands.
   if (points >= 93) return 4.0;
@@ -90,6 +104,7 @@ export function mount(container) {
                 <option value="us4">US 4.0 scale (A = 4.0)</option>
                 <option value="ten">10-point scale (A+ = 10)</option>
                 <option value="pct">Percentage (A = 93%)</option>
+                <option value="custom">Custom scale (editable)</option>
               </select>
             </label>
             <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;">
@@ -98,10 +113,18 @@ export function mount(container) {
             </div>
           </div>
 
+          <div id="gpa-custom-panel" class="hidden" style="margin-top:10px;padding:10px;border:1px solid var(--border-outer);border-radius:10px;background:var(--bg);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <span style="font-size:0.78rem;font-weight:700;color:var(--muted);">Custom grade points (max 4.0–100 scale)</span>
+              <button id="gpa-custom-reset" class="btn-ghost btn-sm" type="button">Reset custom</button>
+            </div>
+            <div id="gpa-custom-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:6px;"></div>
+          </div>
+
           <div style="overflow-x:auto;margin-top:12px;min-width:0;">
-            <div style="min-width:320px;">
-              <div style="display:grid;grid-template-columns:minmax(0,1.7fr) 70px minmax(90px,1fr) 34px;gap:6px;font-size:0.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;padding:0 0 6px;">
-                <span>Course</span><span>Credits</span><span>Grade</span><span></span>
+            <div style="min-width:340px;">
+              <div style="display:grid;grid-template-columns:28px minmax(0,1.6fr) 70px minmax(90px,1fr) 34px;gap:6px;font-size:0.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;padding:0 0 6px;">
+                <span title="Toggle course for What-If simulation">On</span><span>Course</span><span>Credits</span><span>Grade</span><span></span>
               </div>
               <div id="gpa-rows" style="display:grid;gap:6px;min-width:0;"></div>
             </div>
@@ -136,8 +159,21 @@ export function mount(container) {
 
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
           <button id="gpa-copy" class="btn-ghost btn-sm" type="button">Copy result</button>
+          <button id="gpa-csv" class="btn-ghost btn-sm" type="button">Export CSV</button>
           <button id="gpa-print" class="btn-ghost btn-sm" type="button">Print</button>
         </div>
+
+        <details id="gpa-archive-box" style="border:1px solid var(--border-outer);border-radius:12px;padding:10px 12px;min-width:0;background:var(--surface);">
+          <summary style="cursor:pointer;font-weight:700;font-size:0.88rem;">Saved semesters &amp; cumulative GPA</summary>
+          <div style="display:grid;gap:10px;margin-top:10px;min-width:0;">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+              <input id="gpa-sem-name" type="text" maxlength="40" placeholder="e.g. Fall 2026" aria-label="Semester name" style="${inputStyle}margin-top:0;flex:1 1 160px;max-width:260px;" />
+              <button id="gpa-sem-save" class="btn-ghost btn-sm" type="button">Save semester</button>
+            </div>
+            <div id="gpa-cum-summary" style="font-size:0.82rem;color:var(--muted);"></div>
+            <div id="gpa-sem-list" style="display:grid;gap:6px;"></div>
+          </div>
+        </details>
 
         <details style="border:1px solid var(--border-outer);border-radius:12px;padding:10px 12px;min-width:0;background:var(--surface);">
           <summary style="cursor:pointer;font-weight:700;font-size:0.88rem;">Grade scale reference</summary>
@@ -274,12 +310,20 @@ export function mount(container) {
     select.replaceChildren(frag);
   };
 
-  const addRow = (course = '', credits = '3', grade = '') => {
+  const addRow = (course = '', credits = '3', grade = '', included = true) => {
     const scale = scaleSelect.value;
     const selected = grade;
     const row = document.createElement('div');
     row.className = 'gpa-row';
-    row.style.cssText = 'display:grid;grid-template-columns:minmax(0,1.7fr) 70px minmax(90px,1fr) 34px;gap:6px;align-items:center;min-width:0;';
+    row.style.cssText = 'display:grid;grid-template-columns:28px minmax(0,1.6fr) 70px minmax(90px,1fr) 34px;gap:6px;align-items:center;min-width:0;';
+
+    const toggle = document.createElement('input');
+    toggle.type = 'checkbox';
+    toggle.className = 'gpa-include';
+    toggle.checked = included !== false;
+    toggle.title = 'Include in GPA calculation (What-If toggle)';
+    toggle.setAttribute('aria-label', 'Include course in GPA');
+    toggle.style.cssText = 'width:16px;height:16px;cursor:pointer;accent-color:var(--cat-color,#6366f1);margin:0 auto;';
 
     const name = document.createElement('input');
     name.type = 'text';
@@ -312,7 +356,7 @@ export function mount(container) {
     remove.setAttribute('aria-label', 'Remove course');
     remove.style.cssText = 'padding:6px 8px;justify-self:end;';
 
-    row.append(name, credit, gradeSel, remove);
+    row.append(toggle, name, credit, gradeSel, remove);
     rowsWrap.appendChild(row);
     calcGpa();
   };
@@ -347,6 +391,10 @@ export function mount(container) {
     });
 
     rowsWrap.querySelectorAll('.gpa-row').forEach((row) => {
+      const inc = row.querySelector('.gpa-include');
+      const isIncluded = !inc || inc.checked;
+      row.style.opacity = isIncluded ? '1' : '0.55';
+      if (!isIncluded) return; // Excluded via What-If toggle.
       const selection = row.querySelector('.gpa-grade');
       if (selection.value === '') return; // Not a grade, including the blank default.
       const credit = readNumber(row.querySelector('.gpa-credit'));
@@ -525,6 +573,8 @@ export function mount(container) {
   };
 
   scaleSelect.addEventListener('change', () => {
+    const customPanel = q('#gpa-custom-panel');
+    if (customPanel) customPanel.classList.toggle('hidden', scaleSelect.value !== 'custom');
     refreshGradeOptions();
     message.textContent = 'Scale changed. Course names and credits are kept; choose grades on the new scale.';
   });
@@ -538,7 +588,7 @@ export function mount(container) {
     if (event.target.matches('.gpa-credit, .gpa-course')) calcGpa();
   });
   rowsWrap.addEventListener('change', (event) => {
-    if (event.target.matches('.gpa-grade')) calcGpa();
+    if (event.target.matches('.gpa-grade, .gpa-include')) calcGpa();
   });
   rowsWrap.addEventListener('click', (event) => {
     const button = event.target.closest('.gpa-remove');
@@ -548,12 +598,210 @@ export function mount(container) {
       rows[0].querySelector('.gpa-course').value = '';
       rows[0].querySelector('.gpa-credit').value = '3';
       rows[0].querySelector('.gpa-grade').value = '';
+      const inc = rows[0].querySelector('.gpa-include');
+      if (inc) inc.checked = true;
       calcGpa();
       return;
     }
     button.closest('.gpa-row').remove();
     calcGpa();
   });
+
+  // --- Custom Grading Scale Editor ---
+  const defaultCustom = GRADE_TABLES.custom.map((g) => ({ ...g }));
+  const loadCustomScale = () => {
+    try {
+      const raw = localStorage.getItem(STORAGE_CUSTOM);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) {
+          GRADE_TABLES.custom = parsed.map((g) => ({ label: String(g.label), points: Number(g.points) }));
+          SCALES.custom.max = Math.max(1, ...GRADE_TABLES.custom.map((g) => g.points || 0));
+        }
+      }
+    } catch {}
+  };
+  const renderCustomGrid = () => {
+    const grid = q('#gpa-custom-grid');
+    if (!grid) return;
+    grid.replaceChildren();
+    GRADE_TABLES.custom.forEach((g, idx) => {
+      const wrap = document.createElement('label');
+      wrap.style.cssText = 'display:grid;gap:2px;font-size:0.74rem;font-weight:700;color:var(--muted);';
+      wrap.textContent = g.label;
+      const inp = document.createElement('input');
+      inp.type = 'number';
+      inp.step = '0.1';
+      inp.min = '0';
+      inp.max = '100';
+      inp.value = String(g.points);
+      inp.style.cssText = `${inputStyle}margin-top:0;padding:6px;font-size:0.82rem;`;
+      inp.addEventListener('input', () => {
+        const val = inp.valueAsNumber;
+        if (!Number.isFinite(val) || val < 0 || val > 100) return;
+        GRADE_TABLES.custom[idx].points = val;
+        SCALES.custom.max = Math.max(1, ...GRADE_TABLES.custom.map((item) => item.points || 0));
+        try { localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(GRADE_TABLES.custom)); } catch {}
+        if (scaleSelect.value === 'custom') {
+          rowsWrap.querySelectorAll('.gpa-grade').forEach((sel) => {
+            const prev = sel.value;
+            fillGradeOptions(sel, 'custom', prev);
+          });
+          calcGpa();
+        }
+      });
+      wrap.appendChild(inp);
+      grid.appendChild(wrap);
+    });
+  };
+  loadCustomScale();
+  renderCustomGrid();
+  const customResetBtn = q('#gpa-custom-reset');
+  if (customResetBtn) {
+    customResetBtn.addEventListener('click', () => {
+      GRADE_TABLES.custom = defaultCustom.map((g) => ({ ...g }));
+      SCALES.custom.max = Math.max(1, ...GRADE_TABLES.custom.map((g) => g.points));
+      try { localStorage.removeItem(STORAGE_CUSTOM); } catch {}
+      renderCustomGrid();
+      if (scaleSelect.value === 'custom') refreshGradeOptions();
+    });
+  }
+
+  // --- CSV Export ---
+  const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const csvBtn = q('#gpa-csv');
+  if (csvBtn) {
+    csvBtn.addEventListener('click', () => {
+      const scale = scaleSelect.value;
+      const lines = [['Course', 'Credits', 'Grade Points', 'Scale', 'Included'].map(csvEscape).join(',')];
+      let hasData = false;
+      rowsWrap.querySelectorAll('.gpa-row').forEach((row) => {
+        const name = row.querySelector('.gpa-course').value.trim() || 'Untitled Course';
+        const credits = row.querySelector('.gpa-credit').value.trim();
+        const gradeSel = row.querySelector('.gpa-grade');
+        const grade = gradeSel.value;
+        const inc = row.querySelector('.gpa-include');
+        if (grade !== '') hasData = true;
+        lines.push([name, credits, grade, SCALES[scale].label, (!inc || inc.checked) ? 'Yes' : 'No'].map(csvEscape).join(','));
+      });
+      if (!hasData) {
+        message.textContent = 'Select at least one course grade before exporting CSV.';
+        message.style.color = '#ef4444';
+        return;
+      }
+      lines.push('');
+      lines.push([csvEscape('Summary'), csvEscape(q('#gpa-credits').textContent), csvEscape(q('#gpa-value').textContent), csvEscape(SCALES[scale].label), csvEscape('Weighted')].join(','));
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `toolsmaya-gpa-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  }
+
+  // --- Semester Archiving (localStorage) ---
+  const loadSemesters = () => {
+    try {
+      const raw = localStorage.getItem(STORAGE_SEMESTERS);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch { return []; }
+  };
+  const saveSemesters = (list) => {
+    try { localStorage.setItem(STORAGE_SEMESTERS, JSON.stringify(list)); } catch {}
+  };
+  const renderSemesters = () => {
+    const listEl = q('#gpa-sem-list');
+    const cumEl = q('#gpa-cum-summary');
+    if (!listEl || !cumEl) return;
+    const list = loadSemesters();
+    listEl.replaceChildren();
+    if (!list.length) {
+      cumEl.textContent = 'No saved semesters yet. Enter a term name above to archive your current courses locally.';
+      return;
+    }
+    let totalCred = 0, totalPts = 0;
+    list.forEach((sem) => {
+      totalCred += Number(sem.credits) || 0;
+      totalPts += Number(sem.points) || 0;
+    });
+    const cumGpa = totalCred > 0 ? totalPts / totalCred : 0;
+    cumEl.textContent = `Cumulative across ${list.length} saved term${list.length === 1 ? '' : 's'}: ${fmt(cumGpa, 2)} GPA (${fmt(totalCred, totalCred % 1 ? 1 : 0)} total credits).`;
+    list.forEach((sem, idx) => {
+      const item = document.createElement('div');
+      item.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);font-size:0.82rem;';
+      const info = document.createElement('span');
+      const g = sem.credits > 0 ? fmt(sem.points / sem.credits, 2) : '—';
+      info.textContent = `${sem.name} · ${sem.courses.length} courses · ${fmt(sem.credits, 1)} cr · ${g} (${sem.scale})`;
+      const actions = document.createElement('div');
+      actions.style.cssText = 'display:flex;gap:6px;';
+      const loadBtn = document.createElement('button');
+      loadBtn.type = 'button';
+      loadBtn.className = 'btn-ghost btn-sm';
+      loadBtn.textContent = 'Load';
+      loadBtn.addEventListener('click', () => {
+        scaleSelect.value = sem.scale && SCALES[sem.scale] ? sem.scale : 'us4';
+        const cp = q('#gpa-custom-panel');
+        if (cp) cp.classList.toggle('hidden', scaleSelect.value !== 'custom');
+        rowsWrap.replaceChildren();
+        sem.courses.forEach((c) => addRow(c.name, c.credits, c.grade, c.included !== false));
+        calcGpa();
+        message.textContent = `Loaded saved semester "${sem.name}".`;
+      });
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn-ghost btn-sm';
+      delBtn.textContent = 'Delete';
+      delBtn.addEventListener('click', () => {
+        const next = loadSemesters().filter((_, i) => i !== idx);
+        saveSemesters(next);
+        renderSemesters();
+      });
+      actions.append(loadBtn, delBtn);
+      item.append(info, actions);
+      listEl.appendChild(item);
+    });
+  };
+  const saveSemBtn = q('#gpa-sem-save');
+  if (saveSemBtn) {
+    saveSemBtn.addEventListener('click', () => {
+      const nameInput = q('#gpa-sem-name');
+      const semName = (nameInput.value || '').trim() || `Term ${loadSemesters().length + 1}`;
+      const scale = scaleSelect.value;
+      const courses = [];
+      let credits = 0, points = 0;
+      rowsWrap.querySelectorAll('.gpa-row').forEach((row) => {
+        const cName = row.querySelector('.gpa-course').value.trim();
+        const cCred = row.querySelector('.gpa-credit').value.trim();
+        const cGrade = row.querySelector('.gpa-grade').value;
+        const inc = row.querySelector('.gpa-include');
+        const isInc = !inc || inc.checked;
+        courses.push({ name: cName, credits: cCred, grade: cGrade, included: isInc });
+        const nCred = Number(cCred), nGrade = Number(cGrade);
+        if (isInc && cGrade !== '' && Number.isFinite(nCred) && nCred > 0 && Number.isFinite(nGrade)) {
+          credits += nCred;
+          points += nGrade * nCred;
+        }
+      });
+      if (credits <= 0) {
+        message.textContent = 'Add at least one graded course with positive credits before saving a semester.';
+        message.style.color = '#ef4444';
+        return;
+      }
+      const list = loadSemesters();
+      list.unshift({ name: semName, scale, credits, points, courses, savedAt: new Date().toISOString().slice(0, 10) });
+      saveSemesters(list);
+      nameInput.value = '';
+      renderSemesters();
+      message.textContent = `Saved semester "${semName}" locally in your browser.`;
+      message.style.color = 'var(--muted)';
+    });
+  }
+  renderSemesters();
 
   container.querySelectorAll('button[data-gpa-mode]').forEach((btn) => {
     btn.addEventListener('click', () => setMode(btn.dataset.gpaMode));
