@@ -80,6 +80,24 @@ for (const k of Object.keys(pendingData.checkedToday)) {
   if (pendingData.checkedToday[k] !== today) delete pendingData.checkedToday[k];
 }
 
+// Auto-prune pending upgrades for tools updated in tools_catalog.json after discovery
+const catalogBySlug = new Map(tools.map(t => [t.slug, t]));
+const beforePrune = pendingData.tools.length;
+pendingData.tools = pendingData.tools.filter(entry => {
+  const cat = catalogBySlug.get(entry.slug);
+  if (!cat) return false;
+  const discoveredDate = (entry.discoveredAt || entry.updatedAt || '').slice(0, 10);
+  const currentUpdated = (cat.updatedAt || '').slice(0, 10);
+  if (discoveredDate && currentUpdated && currentUpdated > discoveredDate) {
+    console.log(`Auto-pruned completed upgrade: ${entry.slug} (updated ${currentUpdated} > discovered ${discoveredDate})`);
+    return false;
+  }
+  return true;
+});
+if (pendingData.tools.length !== beforePrune) {
+  console.log(`Auto-pruned ${beforePrune - pendingData.tools.length} stale entry(s) from pending-upgrades.json.`);
+}
+
 const pendingSlugs = new Set(pendingData.tools.map(t => t.slug));
 
 // Find oldest-updated tool not already pending and not already checked today
