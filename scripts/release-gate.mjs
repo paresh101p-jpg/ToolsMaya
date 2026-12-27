@@ -37,7 +37,10 @@ export function affectedTools(before,after,changed,managed=[]){
     else if(blog||story||visual||toolPage){const s=(blog||story||visual||toolPage)[1];if(live(now.get(s)))targets.add(s);}
     else if(/^tools\/.+\.(?:js|mjs|wasm|css)$/.test(f)||/^(?:app\.js|styles\.css|sw\.js|ai-provider\.js|package(?:-lock)?\.json|firebase\.json)$/.test(f)||/^assets\/.+\.(?:js|mjs|wasm|css)$/.test(f)||(/^scripts\/release-tests\/(?![^/]+\.mjs$).+/.test(f)&&f!=='scripts/release-tests/README.md'))shared=true;
   }
-  if(shared)for(const [s,t] of now)if(live(t))targets.add(s);
+  if(shared){
+    const pool=managed.length?new Set(managed):null;
+    for(const [s,t] of now)if(live(t)&&(!pool||pool.has(s)))targets.add(s);
+  }
   return [...targets].sort();
 }
 function scope(base,allManaged){

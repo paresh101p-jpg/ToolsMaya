@@ -1,0 +1,30 @@
+/* ToolsMaya V7 3D Magic Scroll — appended without changing original V6 components */
+html,body { scrollbar-width:none !important; -ms-overflow-style:none; }
+html::-webkit-scrollbar,body::-webkit-scrollbar { width:0 !important;height:0 !important;display:none !important; }
+.maya-reveal {
+  transition: opacity .58s cubic-bezier(.2,.7,.2,1),transform .72s cubic-bezier(.18,.76,.23,1),filter .6s ease;
+  transform-origin:center center;
+  will-change:opacity,transform;
+}
+.maya-reveal:not(.maya-revealed) {
+  opacity:0.025;
+  transform:perspective(1100px) translate3d(0,42px,-80px) rotateX(7deg) scale(.965);
+  filter:blur(6px);
+  pointer-events:none;
+}
+.maya-reveal.maya-revealed {
+  opacity:1;
+  transform:perspective(1100px) translate3d(0,0,0) rotateX(0) scale(1);
+  filter:none;
+}
+.maya-reveal.maya-revealed:not(.hs-window):not(.hs-stage) {
+  animation:maya-arrival-glow .95s ease-out both;
+}
+@keyframes maya-arrival-glow {
+  0% { filter:drop-shadow(0 0 0 rgba(103,201,255,0)); }
+  42% { filter:drop-shadow(0 0 9px rgba(103,201,255,.32)); }
+  100% { filter:drop-shadow(0 0 0 rgba(103,201,255,0)); }
+}
+@media(prefers-reduced-motion:reduce){
+ .maya-reveal,.maya-reveal:not(.maya-revealed){opacity:1!important;transform:none!important;filter:none!important;transition:none!important;animation:none!important;pointer-events:auto!important;}
+}

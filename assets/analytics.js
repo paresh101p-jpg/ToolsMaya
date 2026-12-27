@@ -94,12 +94,7 @@
       lbl.textContent = 'Copied!';
       setTimeout(function () { lbl.textContent = 'Share'; }, 1800);
     });
-    var dock = document.getElementById('tm-float-dock');
-    if (dock) {
-      dock.appendChild(btn);
-    } else {
-      document.body.appendChild(btn);
-    }
+    document.body.appendChild(btn);
   }
   function loadMayaJarvis() {
     if (document.getElementById('tm-maya-script') || window.__tmMayaJarvisLoaded) return;
@@ -110,11 +105,63 @@
     document.head.appendChild(s);
   }
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { mountFloatingShare(); loadMayaJarvis(); });
+    document.addEventListener('DOMContentLoaded', function () { mountFloatingShare(); loadMayaJarvis(); mountPersistentDock(); });
   } else {
     mountFloatingShare();
     loadMayaJarvis();
+    mountPersistentDock();
   }
+  function mountPersistentDock() {
+    if (!document.body || document.getElementById('tool-view')) return;
+    var DOCK_KEY = 'toolsmaya_minimized_dock';
+    function renderDock() {
+      var list = [];
+      try {
+        var raw = JSON.parse(localStorage.getItem(DOCK_KEY) || '[]');
+        if (Array.isArray(raw)) list = raw.filter(function (x) { return x && typeof x.slug === 'string' && typeof x.name === 'string'; });
+      } catch (_) {}
+      var dock = document.getElementById('tm-persistent-dock');
+      if (!list.length) {
+        if (dock) dock.remove();
+        return;
+      }
+      if (!dock) {
+        dock = document.createElement('nav');
+        dock.id = 'tm-persistent-dock';
+        dock.className = 'hs-dock tm-cross-dock';
+        dock.setAttribute('aria-label', 'Minimized tools');
+        document.body.appendChild(dock);
+      }
+      dock.textContent = '';
+      list.slice(0, 6).forEach(function (item) {
+        var a = document.createElement('a');
+        a.className = 'hs-tool-tab';
+        a.href = '/?tool=' + encodeURIComponent(item.slug);
+        a.textContent = item.name;
+        a.title = 'Open ' + item.name;
+        a.style.setProperty('--cat-color', item.c1 || '#6366f1');
+        a.style.setProperty('--cat-color-2', item.c2 || '#ec4899');
+        dock.appendChild(a);
+      });
+    }
+    renderDock();
+    window.addEventListener('storage', function (e) { if (e.key === DOCK_KEY) renderDock(); });
+    window.addEventListener('pageshow', renderDock);
+  }
+  (function initScrollFade() {
+    var timer = 0;
+    var onScroll = function () {
+      document.documentElement.classList.add('tm-scrolling');
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        document.documentElement.classList.remove('tm-scrolling');
+      }, 320);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('scroll', function (e) {
+      if (e.target && e.target.id === 'tool-view') onScroll();
+    }, { passive: true, capture: true });
+  })();
 })();
 
 

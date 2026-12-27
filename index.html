@@ -22,8 +22,9 @@
   <script
     type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tools Maya","url":"https://toolsmaya.com/","description":"Free, privacy-first browser tools for US finance, PDF redaction, image conversion and everyday converters. Many tools process inputs locally; check each tool's requirements.","inLanguage":"en-US","publisher":{"@type":"Organization","name":"Tools Maya","url":"https://toolsmaya.com/","logo":{"@type":"ImageObject","url":"https://files.catbox.moe/5y07r0.webp","width":600,"height":600}}}</script>
   <link rel="stylesheet" href="styles.css?v=20261224" />
+  <link rel="stylesheet" href="hyperspace.css?v=neon-v7" />
   <link rel="preload" href="tools_catalog_lite.json" as="fetch" crossorigin />
-  <link rel="modulepreload" href="app.js?v=20261223e" />
+  <link rel="modulepreload" href="app.js?v=neon-v7" />
 
   <!-- seo:enhanced -->
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
@@ -41,9 +42,11 @@
   <link rel="alternate" type="application/rss+xml" title="Tools Maya Blog RSS" href="https://toolsmaya.com/feed.xml" />
   <link rel="alternate" type="application/feed+json" title="Tools Maya Blog JSON Feed" href="https://toolsmaya.com/feed.json" />
   <!-- /seo:enhanced -->
+  <link rel="stylesheet" href="maya-magic-scroll.css?v=7" />
+  <script src="maya-magic-scroll.js?v=7" defer></script>
 </head>
 
-<body>
+<body data-hyper data-hs-build="neon-v7">
   <style>
     .tm-bg-bubbles {
       display: none;
@@ -323,25 +326,36 @@
   </style>
 
   <main class="container" style="position:relative;z-index:1;">
-    <div class="search-wrap" style="position:relative;margin:18px 0 6px;">
-      <div class="search-bar-box">
-        <span class="search-count-badge" id="search-tool-count">Tools</span>
-        <input type="search" id="search-input" placeholder="Search tools (e.g. password, fraction, PDF, passport)..."
-          autocomplete="off" />
-      </div>
-      <div id="search-dropdown" class="hidden"
-        style="position:absolute;top:48px;left:0;right:0;max-height:320px;overflow-y:auto;background:var(--surface);backdrop-filter:blur(16px);border:1px solid var(--border-outer);border-radius:10px;box-shadow:var(--shadow-3d);z-index:50;">
-      </div>
-    </div>
-
     <section id="directory-view">
-      <div class="hero"
-        style="position:relative;padding-top:16px;text-align:center;margin-left:auto;margin-right:auto;">
-        <h1 style="position:relative;z-index:1;margin-left:auto;margin-right:auto;">Free online tools for everyday tasks</h1>
-        <p
-          style="position:relative;z-index:1;margin-left:auto;margin-right:auto;max-width:100%;font-size:clamp(0.72rem,0.98vw,0.85rem);">
-          Edit a PDF, convert an image, check a calculation or format code. Find the right tool and see how it works.</p>
+      <div class="hero hs-hero">
+        <div class="hs-hero-copy">
+          <div class="hs-kicker">Your browser workspace</div>
+          <h1>Every tool.<br><span>One space.</span></h1>
+          <p>Find the right tool, open it instantly and work without losing your place.</p>
+          <div class="search-wrap" style="position:relative;margin:18px 0 6px;">
+            <div class="search-bar-box">
+              <span class="search-count-badge" id="search-tool-count">Tools</span>
+              <input type="search" id="search-input" placeholder="Search tools (e.g. password, fraction, PDF, passport)..."
+                autocomplete="off" />
+            </div>
+            <div id="search-dropdown" class="hidden"
+              style="position:absolute;top:48px;left:0;right:0;max-height:320px;overflow-y:auto;background:var(--surface);backdrop-filter:blur(16px);border:1px solid var(--border-outer);border-radius:10px;box-shadow:var(--shadow-3d);z-index:50;">
+            </div>
+          </div>
+          <div class="hs-shortcuts" aria-label="Popular tools">
+            <a href="/?tool=percentage-calculator" data-hs-slug="percentage-calculator">Calculator</a>
+            <a href="/?tool=pdf-merger" data-hs-slug="pdf-merger">Merge PDF</a>
+            <a href="/?tool=image-resizer" data-hs-slug="image-resizer">Resize image</a>
+            <a href="/?tool=qr-code-generator" data-hs-slug="qr-code-generator">QR code</a>
+          </div>
+        </div>
+        <div class="hs-art" aria-hidden="true">
+          <div class="hs-orbit"></div><div class="hs-orbit o2"></div><div class="hs-floor"></div>
+          <div class="hs-object"><div class="hs-face"><img src="/assets/og/logo-64.webp" alt=""></div><div class="hs-face">✦</div><div class="hs-face"><img src="/assets/og/logo-64.webp" alt=""></div><div class="hs-face">◈</div><div class="hs-face"></div><div class="hs-face"></div><div class="hs-core"></div></div>
+          <div class="hs-float-icon a">%</div><div class="hs-float-icon b">⌘</div><div class="hs-float-icon c">⇄</div>
+        </div>
       </div>
+      <div class="hs-directory-heading"><h2>Explore tools</h2><span>Free browser utilities</span></div>
 
 
 
@@ -1900,7 +1914,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="app.js?v=20261223e" type="module"></script>
+  <script src="app.js?v=neon-v7" type="module"></script>
   <script src="grammar-assistant.js?v=20261204g" defer></script>
   <script src="/ai-provider.js?v=20261223" defer></script>
 </body>
