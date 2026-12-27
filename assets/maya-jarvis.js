@@ -1018,7 +1018,7 @@
       '<div style="display:flex;align-items:center;gap:10px;">' +
       '<span class="tm-maya-hdr-ai" aria-hidden="true"><span class="tm-ai-bars"><i></i><i></i><i></i><i></i></span></span>' +
       '<div>' +
-      '<div style="font-weight:800;font-size:0.95rem;display:flex;align-items:center;gap:6px;">Maya AI <canvas id="tm-maya-hdr-canvas" class="tm-maya-hdr-canvas" width="90" height="22" aria-hidden="true"></canvas></div>' +
+      '<div style="font-weight:800;font-size:0.95rem;display:flex;align-items:center;gap:6px;">Maya AI</div>' +
       '<div id="tm-maya-status" style="font-size:0.74rem;opacity:0.9;">' + (cfg.apiKey ? ('🟢 Connected (' + cfg.provider + ')') : '⚪ API Key Not Set — Tap 🔑') + '</div>' +
       '</div>' +
       '</div>' +
