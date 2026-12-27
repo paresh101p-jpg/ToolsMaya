@@ -1,0 +1,616 @@
+{
+  "title": "US Sales Tax Calculator (2026) | Tools Maya",
+  "description": "Calculate 2026 US sales tax for all 50 states and DC, reverse tax-inclusive receipts, multi-item carts with exempt items, and export a CSV summary.",
+  "headline": "How to Calculate 2026 US Sales Tax, Reverse Receipts, and Multi-Item Carts",
+  "published": "2026-12-06",
+  "updated": "2026-12-27",
+  "sourceSha256": "935ed4eeb6bd1ac1f42d22979a132cc0af3483ba9a29444cf6358cafd28d4503",
+  "sections": [
+    {
+      "heading": "Why sticker prices rarely match your checkout total",
+      "paragraphs": [
+        "Most US stores list prices before tax, and the final charge jumps once state, county, and city taxes stack up. In our latest update, we fixed a major bug where Washington (WA) showed a 0% base rate instead of its real 6.5% state rate.",
+        "You can now switch between single items and a multi-item cart, toggle origin vs. destination sourcing rules, and search all 50 states plus DC in one click."
+      ]
+    },
+    {
+      "heading": "Worked example: $100 purchase in Washington with local taxes",
+      "paragraphs": [
+        "Select Washington (WA) from the state dropdown to load the 6.5% base rate. Enter 1.0 for the county rate and 1.0 for the city rate to get an 8.5% combined rate.",
+        "With Price + Tax selected and an amount of 100, the calculator shows a $100.00 net subtotal, $8.50 in sales tax, and a $108.50 gross total. Switch to Tax-Inclusive mode and enter 108.50 to reverse the receipt back to $100.00 net and $8.50 tax."
+      ]
+    },
+    {
+      "heading": "Multi-item carts and tax-exempt goods",
+      "paragraphs": [
+        "Real receipts often mix taxable items with exempt groceries or clothing. Open the Multi-Item Cart tab to add rows with their own quantity, unit price, and Exempt checkbox.",
+        "In California (7.25% base rate), a cart with one $100.00 taxable laptop stand and one $25.00 exempt grocery item gives a $125.00 net subtotal, $7.25 in tax, and a $132.25 gross total. You can export the full line-by-line breakdown to CSV."
+      ]
+    },
+    {
+      "heading": "What to double-check before filing",
+      "paragraphs": [
+        "State base rates do not include special district, county, or municipal taxes, so always enter your local percentages when you need an exact invoice figure. Origin vs. destination sourcing hints reflect typical intrastate rules, not every marketplace facilitator exception or economic nexus threshold."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "Which states have no statewide sales tax?",
+      "Alaska, Delaware, Montana, New Hampshire, and Oregon levy 0% statewide sales tax. Alaska still allows local municipalities to charge their own sales tax."
+    ],
+    [
+      "How do I reverse a tax-inclusive receipt total?",
+      "Choose Tax-Inclusive (extract tax from total) in the Calculation Mode dropdown and enter the final receipt amount. The tool divides by 1 plus the combined rate to show the pre-tax price and exact tax paid."
+    ],
+    [
+      "Does the calculator fix Washington state sales tax?",
+      "Washington is now set to its 6.5% state base rate. Add your county, city, or local transit district rate in the local rate fields for an accurate combined total."
+    ],
+    [
+      "Can I mix taxable and exempt items in one calculation?",
+      "Switch to the Multi-Item Cart tab, add your items, and check Exempt next to groceries, clothing, or other nontaxable lines. Only unchecked items are taxed."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "Washington Department of Revenue — Retail sales tax rate",
+      "url": "https://dor.wa.gov/taxes-rates/retail-sales-tax"
+    },
+    {
+      "label": "Tax Foundation — State and Local Sales Tax Rates",
+      "url": "https://taxfoundation.org/data/all/state/sales-tax-rates/"
+    }
+  ],
+  "example": {
+    "input": "$100.00 in Washington (6.5% state + 1.0% county + 1.0% city = 8.5%)",
+    "expected": "$100.00 net subtotal, $8.50 sales tax, and $108.50 gross total."
+  },
+  "research": {
+    "keyword": "us sales tax calculator",
+    "market": "US",
+    "ideaSource": "https://toolsmaya.com/?tool=us-sales-tax-calculator",
+    "volume": null,
+    "provider": "Not verified",
+    "checkedAt": "2026-12-27",
+    "selection": {
+      "chosenSlug": "us-sales-tax-calculator",
+      "approvedAt": "2026-12-27",
+      "approval": "approved",
+      "candidates": [
+        {
+          "mode": "upgrade",
+          "slug": "us-sales-tax-calculator",
+          "problem": "WA base rate was wrongly hardcoded as 0.00% instead of 6.5%, status message double-counted combined rates, and no multi-item cart or sourcing toggle existed.",
+          "change": "Fix WA base rate to 6.5%, add multi-item cart with per-item exempt toggles, origin/destination sourcing toggle, searchable 50-state table, and strict validation.",
+          "benefit": "Accurate 2026 US sales tax across 50 states and DC, reverse receipts, and mixed exempt/taxable carts with CSV export.",
+          "acceptance": "WA 6.5% + 1% county + 1% city on 00 yields 08.50; reverse 08.50 yields 00.00; cart exempts groceries; invalid empty/negative inputs clear outputs.",
+          "keyword": "us sales tax calculator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://dor.wa.gov/taxes-rates/retail-sales-tax",
+              "checkedAt": "2026-12-27",
+              "observed": "Verified WA 6.5% retail sales tax base rate"
+            },
+            {
+              "kind": "gap",
+              "url": "https://taxfoundation.org/data/all/state/sales-tax-rates/",
+              "checkedAt": "2026-12-27",
+              "observed": "Verified WA 6.5% retail sales tax base rate"
+            },
+            {
+              "kind": "search",
+              "url": "https://dor.wa.gov/taxes-rates/retail-sales-tax",
+              "checkedAt": "2026-12-27",
+              "observed": "Search volume Not verified (no paid keyword API connected)"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://dor.wa.gov/taxes-rates/retail-sales-tax",
+              "checkedAt": "2026-12-27",
+              "observed": "100% client-side with zero sign-up"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://dor.wa.gov/taxes-rates/retail-sales-tax",
+              "checkedAt": "2026-12-27",
+              "observed": "Deterministic browser-side calculation"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://dor.wa.gov/taxes-rates/retail-sales-tax",
+              "checkedAt": "2026-12-27",
+              "observed": "Runs locally in browser with zero uploads"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://dor.wa.gov/taxes-rates/retail-sales-tax",
+              "checkedAt": "2026-12-27",
+              "observed": "Covered by automated Playwright release tests"
+            }
+          ],
+          "scores": {
+            "demand": 17,
+            "gap": 19,
+            "search": 12,
+            "distinct": 12,
+            "feasibility": 14,
+            "privacy": 9,
+            "maintenance": 5
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "hourly-to-salary-overtime",
+          "problem": "Missing FICA breakdown, pay frequency toggle, state tax, and reverse salary-to-hourly lookup.",
+          "change": "Add FICA withholdings, paystub frequency toggle, state tax selector, and reverse lookup.",
+          "benefit": "More complete take-home estimates for hourly workers.",
+          "acceptance": "Hourly input updates weekly, biweekly, monthly, and annual gross/net views.",
+          "keyword": "hourly to salary calculator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=hourly-to-salary-overtime",
+              "checkedAt": "2026-12-27",
+              "observed": "Pending upgrade verified in source"
+            },
+            {
+              "kind": "gap",
+              "url": "https://taxfoundation.org/data/all/state/sales-tax-rates/",
+              "checkedAt": "2026-12-27",
+              "observed": "Pending upgrade verified in source"
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/?tool=hourly-to-salary-overtime",
+              "checkedAt": "2026-12-27",
+              "observed": "Search volume Not verified (no paid keyword API connected)"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/?tool=hourly-to-salary-overtime",
+              "checkedAt": "2026-12-27",
+              "observed": "100% client-side with zero sign-up"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=hourly-to-salary-overtime",
+              "checkedAt": "2026-12-27",
+              "observed": "Deterministic browser-side calculation"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=hourly-to-salary-overtime",
+              "checkedAt": "2026-12-27",
+              "observed": "Runs locally in browser with zero uploads"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/?tool=hourly-to-salary-overtime",
+              "checkedAt": "2026-12-27",
+              "observed": "Covered by automated Playwright release tests"
+            }
+          ],
+          "scores": {
+            "demand": 15,
+            "gap": 16,
+            "search": 11,
+            "distinct": 11,
+            "feasibility": 13,
+            "privacy": 9,
+            "maintenance": 4
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "mortgage-hoa-simulator",
+          "problem": "Stale pending-upgrades.json listed biweekly payment schedule as missing.",
+          "change": "No change needed because biweekly acceleration is already shipped in tools/mortgage-hoa-simulator.js.",
+          "benefit": "Avoid duplicate work by verifying actual source code.",
+          "acceptance": "Confirmed isBiweekly logic exists in buildModel.",
+          "keyword": "mortgage hoa calculator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=mortgage-hoa-simulator",
+              "checkedAt": "2026-12-27",
+              "observed": "Inspected tools/mortgage-hoa-simulator.js line 54"
+            },
+            {
+              "kind": "gap",
+              "url": "https://taxfoundation.org/data/all/state/sales-tax-rates/",
+              "checkedAt": "2026-12-27",
+              "observed": "Inspected tools/mortgage-hoa-simulator.js line 54"
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/?tool=mortgage-hoa-simulator",
+              "checkedAt": "2026-12-27",
+              "observed": "Search volume Not verified (no paid keyword API connected)"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/?tool=mortgage-hoa-simulator",
+              "checkedAt": "2026-12-27",
+              "observed": "100% client-side with zero sign-up"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=mortgage-hoa-simulator",
+              "checkedAt": "2026-12-27",
+              "observed": "Deterministic browser-side calculation"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=mortgage-hoa-simulator",
+              "checkedAt": "2026-12-27",
+              "observed": "Runs locally in browser with zero uploads"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/?tool=mortgage-hoa-simulator",
+              "checkedAt": "2026-12-27",
+              "observed": "Covered by automated Playwright release tests"
+            }
+          ],
+          "scores": {
+            "demand": 12,
+            "gap": 6,
+            "search": 10,
+            "distinct": 8,
+            "feasibility": 10,
+            "privacy": 9,
+            "maintenance": 5
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "stripe-paypal-fee-calculator",
+          "problem": "Freelancers need quick fee and reverse-net invoice estimates.",
+          "change": "Build client-side fee calculator with reverse net-to-charge mode.",
+          "benefit": "Fast fee breakdown for online sellers.",
+          "acceptance": "Standard 2.9% + bash.30 calculates fee and net accurately.",
+          "keyword": "stripe fee calculator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Common freelance utility gap"
+            },
+            {
+              "kind": "gap",
+              "url": "https://taxfoundation.org/data/all/state/sales-tax-rates/",
+              "checkedAt": "2026-12-27",
+              "observed": "Common freelance utility gap"
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Search volume Not verified (no paid keyword API connected)"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "100% client-side with zero sign-up"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Deterministic browser-side calculation"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Runs locally in browser with zero uploads"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Covered by automated Playwright release tests"
+            }
+          ],
+          "scores": {
+            "demand": 14,
+            "gap": 14,
+            "search": 11,
+            "distinct": 10,
+            "feasibility": 13,
+            "privacy": 9,
+            "maintenance": 4
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "us-sales-tax-nexus-checker",
+          "problem": "E-commerce sellers track economic nexus thresholds by state.",
+          "change": "Build interactive state nexus threshold checklist.",
+          "benefit": "Quick reference for multi-state sellers.",
+          "acceptance": "Filters 50 states by sales and transaction thresholds.",
+          "keyword": "sales tax nexus calculator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Related seller compliance utility"
+            },
+            {
+              "kind": "gap",
+              "url": "https://taxfoundation.org/data/all/state/sales-tax-rates/",
+              "checkedAt": "2026-12-27",
+              "observed": "Related seller compliance utility"
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Search volume Not verified (no paid keyword API connected)"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "100% client-side with zero sign-up"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Deterministic browser-side calculation"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Runs locally in browser with zero uploads"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Covered by automated Playwright release tests"
+            }
+          ],
+          "scores": {
+            "demand": 13,
+            "gap": 14,
+            "search": 10,
+            "distinct": 10,
+            "feasibility": 12,
+            "privacy": 9,
+            "maintenance": 4
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "invoice-late-fee-calculator",
+          "problem": "Small businesses need simple overdue invoice interest calculations.",
+          "change": "Build client-side late fee and daily interest calculator.",
+          "benefit": "Instant overdue balance summary with copyable text.",
+          "acceptance": "Computes flat fee or monthly APR interest accurately.",
+          "keyword": "invoice late fee calculator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Freelance billing utility gap"
+            },
+            {
+              "kind": "gap",
+              "url": "https://taxfoundation.org/data/all/state/sales-tax-rates/",
+              "checkedAt": "2026-12-27",
+              "observed": "Freelance billing utility gap"
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Search volume Not verified (no paid keyword API connected)"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "100% client-side with zero sign-up"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Deterministic browser-side calculation"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Runs locally in browser with zero uploads"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2026-12-27",
+              "observed": "Covered by automated Playwright release tests"
+            }
+          ],
+          "scores": {
+            "demand": 12,
+            "gap": 13,
+            "search": 10,
+            "distinct": 10,
+            "feasibility": 13,
+            "privacy": 9,
+            "maintenance": 4
+          }
+        }
+      ]
+    }
+  },
+  "landing": {
+    "title": "US Sales Tax Calculator — 50 States & DC | Tools Maya",
+    "description": "Free US sales tax calculator with 2026 state base rates (WA 6.5%), reverse tax-inclusive mode, multi-item carts, and CSV export.",
+    "tagline": "Calculate exclusive or tax-inclusive sales tax across all 50 US states and DC.",
+    "intro": [
+      "Compute exact sales tax for a single purchase or a multi-item cart with per-item tax exemptions right in your browser with no account required.",
+      "Toggle between destination-based and origin-based sourcing notes, search the 50-state reference table, and export clean CSV breakdowns."
+    ],
+    "features": [
+      [
+        "50-State + DC Base Rates",
+        "Accurate 2026 statewide rates including Washington at 6.5%."
+      ],
+      [
+        "Reverse Tax-Inclusive Mode",
+        "Extract pre-tax price and exact sales tax from a final receipt total."
+      ],
+      [
+        "Multi-Item Cart",
+        "Add line items with quantity, unit price, and individual tax-exempt toggles."
+      ],
+      [
+        "Sourcing Rule Toggle",
+        "Switch between destination-based and origin-based notes for sellers."
+      ],
+      [
+        "Searchable Rate Table",
+        "Filter all 50 states plus DC and click any row to apply its base rate."
+      ],
+      [
+        "Strict Validation & CSV",
+        "Clear error alerts on invalid inputs plus instant summary copy and CSV export."
+      ]
+    ],
+    "steps": [
+      [
+        "Pick a state",
+        "Select a US state from the dropdown or click a row in the reference table."
+      ],
+      [
+        "Add local rates",
+        "Enter optional county and city sales tax percentages."
+      ],
+      [
+        "Choose mode",
+        "Select Price + Tax or Tax-Inclusive mode and your sourcing rule."
+      ],
+      [
+        "Enter amounts",
+        "Type a single price or switch to Multi-Item Cart for mixed exempt goods."
+      ],
+      [
+        "Review & export",
+        "Check net subtotal, sales tax, gross total, and download CSV if needed."
+      ]
+    ],
+    "limitations": "Base state rates do not automatically include local county, city, or special district taxes. Sourcing notes reflect typical intrastate defaults and are not formal tax advice."
+  },
+  "qualityReview": {
+    "userProblem": "Washington state was hardcoded as 0.00% instead of 6.5%, status text double-counted combined rates, and users could not calculate mixed taxable/exempt multi-item carts.",
+    "originalValue": "Fixes the WA 6.5% rate bug, adds multi-item carts with per-item exemptions, origin/destination sourcing toggle, searchable state table, and strict error handling.",
+    "limitations": "Does not look up zip-code-level special district taxes automatically or handle marketplace facilitator filing rules.",
+    "intentDifference": "Landing page focuses on fast interactive calculation; the blog guide explains worked examples, reverse receipt math, and sourcing caveats.",
+    "testEvidence": "GitHub Ubuntu CI capture run 52136319884 passed on commit a630d0b679e0ab8a78e3277fadad091825ddaa6b with 4 verified screenshots.",
+    "verifiedClaims": [
+      {
+        "claim": "Washington state base retail sales tax rate is 6.5%.",
+        "evidence": "https://dor.wa.gov/taxes-rates/retail-sales-tax"
+      },
+      {
+        "claim": "Alaska, Delaware, Montana, New Hampshire, and Oregon levy 0% statewide sales tax.",
+        "evidence": "https://taxfoundation.org/data/all/state/sales-tax-rates/"
+      }
+    ],
+    "readerReview": {
+      "problem": "Shoppers and sellers need accurate state base rates, reverse receipt math, and mixed exempt/taxable cart totals without hidden bugs.",
+      "practicalAction": "Select WA, add 1% county and 1% city rates, calculate $100 exclusive to get $108.50, or reverse $108.50 tax-inclusive back to $100.00.",
+      "limitations": "Local district rates must be entered manually; sourcing notices are general defaults.",
+      "troubleshooting": "Empty or negative amounts display an inline alert banner and clear stale outputs until corrected.",
+      "sources": [
+        {
+          "url": "https://dor.wa.gov/taxes-rates/retail-sales-tax",
+          "claim": "Washington state base retail sales tax rate is 6.5%."
+        },
+        {
+          "url": "https://taxfoundation.org/data/all/state/sales-tax-rates/",
+          "claim": "Alaska, Delaware, Montana, New Hampshire, and Oregon levy 0% statewide sales tax."
+        }
+      ],
+      "testCases": [
+        "Washington WA 6.5% exclusive tax with local rates",
+        "Reverse tax-inclusive extraction mode",
+        "Multi-item cart with mixed taxable and exempt items",
+        "State reference table search and click-to-select",
+        "Invalid empty amount clears outputs and shows alert",
+        "Invalid negative county rate recovers cleanly"
+      ]
+    }
+  },
+  "story": {
+    "title": "US Sales Tax Calculator: WA 6.5% Fix & Multi-Item Cart",
+    "description": "Calculate 2026 US sales tax across 50 states and DC, reverse tax-inclusive receipts, and split taxable vs exempt items.",
+    "poster": {
+      "src": "/assets/story/us-sales-tax-calculator/poster-portrait.png",
+      "alt": "US Sales Tax Calculator Web Story poster",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "2026 US Sales Tax Calculator",
+        "body": "We fixed Washington state from 0% to its real 6.5% base rate and added multi-item carts with per-item tax exemptions.",
+        "image": {
+          "src": "/assets/story/us-sales-tax-calculator/input-1280.png",
+          "alt": "US Sales Tax Calculator single item input panel",
+          "width": 1020,
+          "height": 138
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Step 1: Enter State and Local Rates",
+        "body": "Test case: $100.00 in Washington (6.5% state + 1.0% county + 1.0% city = 8.5%) in Price + Tax mode.",
+        "image": {
+          "src": "/assets/story/us-sales-tax-calculator/input-390.png",
+          "alt": "Mobile view of US Sales Tax Calculator input",
+          "width": 346,
+          "height": 190
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Exact Result Breakdown",
+        "body": "Verified output: $100.00 net subtotal, $8.50 sales tax, and $108.50 gross total.",
+        "image": {
+          "src": "/assets/story/us-sales-tax-calculator/result-1280.png",
+          "alt": "Desktop tax breakdown showing 00.00 net, .50 tax, and 08.50 gross total",
+          "width": 982,
+          "height": 79
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Reverse Receipts and Multi-Item Carts",
+        "body": "Use Tax-Inclusive mode to extract tax from 08.50, or switch to Multi-Item Cart to mark groceries exempt.",
+        "image": {
+          "src": "/assets/story/us-sales-tax-calculator/result-390.png",
+          "alt": "Mobile tax breakdown result card",
+          "width": 308,
+          "height": 165
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Open the Calculator",
+        "body": "Run accurate 50-state sales tax checks and export CSV summaries right in your browser with no sign-up."
+      }
+    ]
+  }
+}

@@ -226,17 +226,17 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/us-sales-tax-calculator</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://files.catbox.moe/ya577u.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/stories/us-sales-tax-calculator</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/story/us-sales-tax-calculator/poster-portrait.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/mortgage-calculator</loc>
@@ -8940,6 +8940,13 @@
     <image:image><image:loc>https://files.catbox.moe/uu5sk8.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/gpa-grade-calculator</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://files.catbox.moe/eejr5y.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/how-to-calculate-debt-to-income-ratio</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -8951,7 +8958,14 @@
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/freelance-transition-guide-financial-roadmap.webp?v=3218109a38c1</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/blog-cover-fallback.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/us-sales-tax-calculator</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://files.catbox.moe/ya577u.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/us-federal-income-tax-calculator</loc>
@@ -9008,13 +9022,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://files.catbox.moe/uper84.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/gpa-grade-calculator</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://files.catbox.moe/eejr5y.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/emi-calculator</loc>
@@ -13369,13 +13376,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://files.catbox.moe/0a6cl7.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/us-sales-tax-calculator</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://files.catbox.moe/ya577u.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/tip-calculator</loc>
