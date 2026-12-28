@@ -138,6 +138,24 @@ export async function runBrowser(browser,slug,cases,baseURL,{minChecks=1}={}){
       try{
         const r=await page.goto(baseURL+'/?tool='+slug,{waitUntil:'domcontentloaded'});
         assert.ok(r?.ok(),'Tool route failed');
+        // SPA tool modules mount asynchronously. Wait for the actual input instead
+        // of racing DOMContentLoaded, and surface actionable diagnostics if absent.
+        const firstSelector = slug === 'archery-calculator' ? '#arch-round' : null;
+        if(firstSelector){
+          try{
+            await page.locator(firstSelector).waitFor({state:'visible',timeout:20000});
+            await page.locator('#arch-end-size').waitFor({state:'visible',timeout:5000});
+          }catch(error){
+            const details=await page.evaluate(()=>({
+              title:document.title,
+              url:location.href,
+              readyState:document.readyState,
+              visibleText:document.body?.innerText?.slice(0,500),
+              scripts:[...document.scripts].map(x=>x.src).filter(Boolean).slice(-12)
+            }));
+            throw new Error('Tool did not mount '+slug+' at '+viewport.width+'px: '+JSON.stringify({details,errors,cause:error.message}));
+          }
+        }
         await c.run({page,context,check,assert,baseURL,slug,viewport});
         assert.ok(checks>=minChecks,'Case must verify at least '+minChecks+' independent output assertion(s) via check(): '+c.name);
         assert.deepEqual(errors,[],'Browser runtime/network errors');
