@@ -156,15 +156,15 @@
       "limitations": "Assumes steady annual returns and fixed tax percentages.",
       "troubleshooting": "If a validation error appears, confirm your retirement age is strictly greater than your current age.",
       "sources": [
-    {
-      "label": "IRS — Retirement Topics: 401(k) and Profit-Sharing Plan Contribution Limits",
-      "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits"
-    },
-    {
-      "label": "Social Security Administration — Retirement Benefits",
-      "url": "https://www.ssa.gov/benefits/retirement/"
-    }
-  ],
+        {
+          "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits",
+          "claim": "401(k) contribution limits and age 50+ catch-up rules follow IRS retirement plan guidance."
+        },
+        {
+          "url": "https://www.ssa.gov/benefits/retirement/",
+          "claim": "Estimated monthly Social Security retirement benefits complement portfolio withdrawals in retirement income planning."
+        }
+      ],
       "testCases": [
         "Standard Roth 401k projection with FIRE SWR and Social Security",
         "Retirement age less than or equal to current age shows error",
