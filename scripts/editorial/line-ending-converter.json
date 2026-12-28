@@ -1,0 +1,605 @@
+{
+  "title": "CRLF to LF Converter: Fix Mixed Line Endings",
+  "description": "Find LF, CRLF and CR line endings in UTF-8 text, convert to a consistent format, and download exact bytes without uploading your file.",
+  "headline": "How to Convert CRLF, LF and CR Without Changing Your Text",
+  "published": "2026-12-28",
+  "updated": "2026-12-28",
+  "sourceSha256": "5e6dea302a6b396c19cfc344b45525c5d096f312f8e23dc5d961970cb7ddf536",
+  "sections": [
+    {
+      "heading": "Choose the format your project expects",
+      "paragraphs": [
+        "Line endings are the invisible characters that mark a new line in a text file. A Windows file often uses CRLF, while Unix-style files use LF.",
+        "When a project expects LF, a file saved with CRLF can show every line as changed in a diff. Converting the line endings lets you fix that mismatch without rewriting the visible text.",
+        "Check your project settings before changing files. Git supports the text and eol attributes in .gitattributes, so a repository can define its own line-ending policy."
+      ]
+    },
+    {
+      "heading": "Check an actual file instead of the pasted text",
+      "paragraphs": [
+        "Open the converter and choose a UTF-8 file. Use the Convert to menu to select LF, CRLF or CR, then press Convert.",
+        "The three input counters tell you how many of each kind appeared in the original file. A CRLF pair counts once, not as two separate breaks.",
+        "If you only have copied text, paste it instead. Your browser may already have normalized those line breaks, so the counters cannot tell you what existed in the original file."
+      ]
+    },
+    {
+      "heading": "Read the output bytes before downloading",
+      "paragraphs": [
+        "The Output bytes number includes the converted line endings and all other bytes. CRLF occupies two bytes per break, while LF and CR each occupy one.",
+        "Download converted file for the exact target format. The text preview is useful for reading, but a browser text area may display different newline conventions in the same way.",
+        "The converter leaves the other accepted bytes alone, including an existing UTF-8 byte-order mark. It does not insert a final newline if your file did not have one."
+      ]
+    },
+    {
+      "heading": "Recover when a file cannot be converted",
+      "paragraphs": [
+        "This utility accepts nonempty UTF-8 text files up to 2 MiB. It rejects invalid UTF-8 and unsupported control characters instead of guessing at an encoding.",
+        "If you encounter an error, check the file encoding in your editor and save a separate UTF-8 copy. Do not use the tool for binary formats, UTF-16 files or compressed archives.",
+        "Changing the target clears the old result. Press Convert again before downloading, or choose Clear to start over."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "Which format should I use for a Linux project?",
+      "LF is commonly used on Linux. Follow the repository or application settings if they require a different format."
+    ],
+    [
+      "Can this normalize mixed LF and CRLF in one file?",
+      "All three supported break sequences are counted separately and rewritten to the selected target."
+    ],
+    [
+      "Will my original file be overwritten?",
+      "The tool creates a new download whose name starts with converted-. The original selected file is not modified."
+    ],
+    [
+      "Why are my pasted line-ending counts different?",
+      "A browser text field may normalize the breaks before the tool sees them. Choose the original file to measure its bytes."
+    ],
+    [
+      "Does this convert character encodings?",
+      "It validates UTF-8 and changes only newline bytes. It does not convert UTF-16 or other character encodings."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "Git documentation: gitattributes and line endings",
+      "url": "https://git-scm.com/docs/gitattributes"
+    }
+  ],
+  "example": {
+    "input": "Try mixed sample: A followed by CRLF, B followed by LF, and C followed by CR. Select LF.",
+    "expected": "Input LF: 1; input CRLF: 1; input CR: 1. Output: 6 bytes containing A, B and C, each followed by LF."
+  },
+  "story": {
+    "title": "Convert Mixed Line Endings",
+    "description": "Spot LF, CRLF and CR breaks and download a consistent UTF-8 file.",
+    "poster": {
+      "src": "/assets/story/line-ending-converter/poster-portrait.png",
+      "alt": "Line Ending Converter portrait cover showing the sample result",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "Fix mixed line endings",
+        "body": "Make a text file match the newline format your project expects.",
+        "image": {
+          "src": "/assets/story/line-ending-converter/poster-portrait.png",
+          "alt": "Line Ending Converter cover with sample output",
+          "width": 720,
+          "height": 960
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Load the mixed sample",
+        "body": "Try mixed sample: A followed by CRLF, B followed by LF, and C followed by CR. Select LF.",
+        "image": {
+          "src": "/assets/story/line-ending-converter/input-1280.png",
+          "alt": "Mixed sample selected with LF target",
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Check exact LF bytes",
+        "body": "Input LF: 1; input CRLF: 1; input CR: 1. Output: 6 bytes containing A, B and C, each followed by LF.",
+        "image": {
+          "src": "/assets/story/line-ending-converter/result-1280.png",
+          "alt": "All three original newline types counted once and output six bytes",
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Use the file download",
+        "body": "A text preview may normalize breaks. Download the result to keep exact newline bytes.",
+        "image": {
+          "src": "/assets/story/line-ending-converter/result-390.png",
+          "alt": "Mobile output byte count and download button",
+          "width": 1,
+          "height": 1
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Try the converter",
+        "body": "Choose your UTF-8 text file and the desired LF, CRLF or CR format."
+      }
+    ]
+  },
+  "landing": {
+    "title": "Line Ending Converter (LF, CRLF, CR) | Tools Maya",
+    "description": "Normalize mixed UTF-8 file newlines with byte counts, three target formats and a local file download.",
+    "tagline": "Detect mixed newlines and export a consistent file.",
+    "intro": [
+      "Choose a file or paste text, select an output convention, and inspect newline counts before exporting. The original file remains unchanged."
+    ],
+    "features": [
+      [
+        "Three target formats",
+        "Select LF, CRLF or legacy CR."
+      ],
+      [
+        "Input break counts",
+        "See each original newline type separately."
+      ],
+      [
+        "Byte-preserving conversion",
+        "Keep accepted UTF-8 bytes outside the newline sequences."
+      ],
+      [
+        "Local download",
+        "Save the selected newline bytes as a new file."
+      ]
+    ],
+    "steps": [
+      [
+        "Load input",
+        "Choose a UTF-8 file or paste text."
+      ],
+      [
+        "Select target",
+        "Choose the desired newline type."
+      ],
+      [
+        "Convert",
+        "Inspect the original counts and output size."
+      ],
+      [
+        "Download",
+        "Save the converted file for use in your project."
+      ]
+    ],
+    "limitations": "Nonempty UTF-8 text up to 2 MiB; unsupported controls and invalid UTF-8 are rejected. Paste and clipboard may normalize breaks."
+  },
+  "research": {
+    "ideaSource": "https://freetoolcabin.com/line-ending-converter/",
+    "keyword": "CRLF to LF converter",
+    "market": "US",
+    "volume": null,
+    "provider": "Not verified",
+    "checkedAt": "2026-12-28",
+    "selection": {
+      "chosenSlug": "line-ending-converter",
+      "approvedAt": "2026-12-28",
+      "approval": "approved",
+      "candidates": [
+        {
+          "mode": "new",
+          "slug": "line-ending-converter",
+          "problem": "Mixed Windows and Unix file line endings cause unwanted diffs.",
+          "change": "Detect and convert LF/CRLF/CR in UTF-8 files; report exact newline counts and preserve other bytes.",
+          "benefit": "Clean source files without upload.",
+          "acceptance": "Known byte fixtures, mixed endings, UTF-8, BOM, invalid binary, re-conversion and download.",
+          "keyword": "CRLF to LF converter",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://freetoolcabin.com/line-ending-converter/",
+              "observed": "Existing published utility or pending feature indicates use case; no verified US search volume.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "gap",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools_catalog.json",
+              "observed": "Catalog contains no line-ending converter; independent examples confirm distinct file-normalization intent.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "search",
+              "url": "https://www.a1toolhub.com/tools/line-ending-converter",
+              "observed": "Exact task has identifiable search intent; volume unverified.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools_catalog.json",
+              "observed": "Catalog contains no line-ending converter; independent examples confirm distinct file-normalization intent.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://git-scm.com/docs/gitattributes",
+              "observed": "Relevant existing code or documentation supports a bounded deterministic implementation; not yet tested.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://freetoolcabin.com/line-ending-converter/",
+              "observed": "Task can be designed client-side without external upload.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://git-scm.com/docs/gitattributes",
+              "observed": "Scope is limited to known file or UI behavior; maintenance score is a qualitative estimate.",
+              "checkedAt": "2026-12-28"
+            }
+          ],
+          "scores": {
+            "demand": 11,
+            "gap": 20,
+            "search": 15,
+            "distinct": 12,
+            "feasibility": 15,
+            "privacy": 10,
+            "maintenance": 5
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "subtitle-srt-vtt-converter",
+          "problem": "Caption file timestamps and headers differ.",
+          "change": "Convert SRT and VTT in both directions with cue validation and download; report lost styling.",
+          "benefit": "Prepare captions for a compatible video player without upload.",
+          "acceptance": "Exact cues, milliseconds, malformed ranges, settings warning, repeat conversion and file output.",
+          "keyword": "SRT to VTT converter",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://www.moovly.com/features/srt-vtt-converter",
+              "observed": "Existing published utility or pending feature indicates use case; no verified US search volume.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "gap",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools_catalog.json",
+              "observed": "Catalog contains no subtitle converter; timestamp format and style loss are real distinctions.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "search",
+              "url": "https://subtitledoctor.com/srt-to-vtt/",
+              "observed": "Exact task has identifiable search intent; volume unverified.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools_catalog.json",
+              "observed": "Catalog contains no subtitle converter; timestamp format and style loss are real distinctions.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format",
+              "observed": "Relevant existing code or documentation supports a bounded deterministic implementation; not yet tested.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://www.moovly.com/features/srt-vtt-converter",
+              "observed": "Task can be designed client-side without external upload.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format",
+              "observed": "Scope is limited to known file or UI behavior; maintenance score is a qualitative estimate.",
+              "checkedAt": "2026-12-28"
+            }
+          ],
+          "scores": {
+            "demand": 10,
+            "gap": 20,
+            "search": 14,
+            "distinct": 10,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 4
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "css-sprite-sheet-generator",
+          "problem": "Developers need sprite coordinates and a combined sheet.",
+          "change": "Pack images into a local PNG with CSS coordinates and padding.",
+          "benefit": "Generate a usable sprite atlas without upload.",
+          "acceptance": "Pixel exact source geometry, layout, invalid files, oversized canvas, CSS output and download.",
+          "keyword": "CSS sprite sheet generator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://cloudinary.com/tools/image-sprite-sheet-generator",
+              "observed": "Existing published utility or pending feature indicates use case; no verified US search volume.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "gap",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools_catalog.json",
+              "observed": "Catalog contains no sprite tool; exact coordinates are a distinct job.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "search",
+              "url": "https://www.devswitch.net/en/sprite-sheet-generator",
+              "observed": "Exact task has identifiable search intent; volume unverified.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools_catalog.json",
+              "observed": "Catalog contains no sprite tool; exact coordinates are a distinct job.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://photobull.in/sprite",
+              "observed": "Relevant existing code or documentation supports a bounded deterministic implementation; not yet tested.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://cloudinary.com/tools/image-sprite-sheet-generator",
+              "observed": "Task can be designed client-side without external upload.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://photobull.in/sprite",
+              "observed": "Scope is limited to known file or UI behavior; maintenance score is a qualitative estimate.",
+              "checkedAt": "2026-12-28"
+            }
+          ],
+          "scores": {
+            "demand": 9,
+            "gap": 20,
+            "search": 13,
+            "distinct": 9,
+            "feasibility": 11,
+            "privacy": 10,
+            "maintenance": 3
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "bulk-webp-avif-converter",
+          "problem": "Bulk conversion has no watermark option.",
+          "change": "Optional local text watermark, opacity and position without modifying original files.",
+          "benefit": "Export branded images in the existing conversion batch.",
+          "acceptance": "Unchanged default pixels, watermark coordinates, transparency, invalid files and repeated conversion.",
+          "keyword": "bulk image watermark converter",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://www.yiketools.com/en/image/30.html",
+              "observed": "Existing published utility or pending feature indicates use case; no verified US search volume.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "gap",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/bulk-webp-avif-converter.js",
+              "observed": "Actual source has no watermark control; catalog already has image converter.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "search",
+              "url": "https://povura.com/batch-image-watermarker",
+              "observed": "Exact task has identifiable search intent; volume unverified.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/bulk-webp-avif-converter.js",
+              "observed": "Actual source has no watermark control; catalog already has image converter.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/bulk-webp-avif-converter.js",
+              "observed": "Relevant existing code or documentation supports a bounded deterministic implementation; not yet tested.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://www.yiketools.com/en/image/30.html",
+              "observed": "Task can be designed client-side without external upload.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/bulk-webp-avif-converter.js",
+              "observed": "Scope is limited to known file or UI behavior; maintenance score is a qualitative estimate.",
+              "checkedAt": "2026-12-28"
+            }
+          ],
+          "scores": {
+            "demand": 10,
+            "gap": 18,
+            "search": 13,
+            "distinct": 10,
+            "feasibility": 12,
+            "privacy": 10,
+            "maintenance": 4
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "tip-calculator",
+          "problem": "Amount splits cannot assign individual meal items.",
+          "change": "Add optional item assignment and exact cent allocation.",
+          "benefit": "Split shared checks without losing the original equal split.",
+          "acceptance": "Known cent allocations, invalid inputs, shared dishes, tax/tip, rounding, existing equal split.",
+          "keyword": "itemized bill splitter",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://ezysplit.com/split-bill-calculator",
+              "observed": "Existing published utility or pending feature indicates use case; no verified US search volume.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "gap",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/tip-calculator.js",
+              "observed": "Actual source has custom tip percentage but no explicit item assignment table.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "search",
+              "url": "https://blog.petpooja.com/free-tools/tip-calculator-free/",
+              "observed": "Exact task has identifiable search intent; volume unverified.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/tip-calculator.js",
+              "observed": "Actual source has custom tip percentage but no explicit item assignment table.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/tip-calculator.js",
+              "observed": "Relevant existing code or documentation supports a bounded deterministic implementation; not yet tested.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://ezysplit.com/split-bill-calculator",
+              "observed": "Task can be designed client-side without external upload.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/tip-calculator.js",
+              "observed": "Scope is limited to known file or UI behavior; maintenance score is a qualitative estimate.",
+              "checkedAt": "2026-12-28"
+            }
+          ],
+          "scores": {
+            "demand": 9,
+            "gap": 17,
+            "search": 12,
+            "distinct": 10,
+            "feasibility": 12,
+            "privacy": 10,
+            "maintenance": 4
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "age-calculator",
+          "problem": "No calendar-file export for next birthday.",
+          "change": "Optional local calendar event export with verified date.",
+          "benefit": "Save date reminder without reentering inputs.",
+          "acceptance": "Leap-day policy, dates, invalid inputs, event file, existing calculations.",
+          "keyword": "birthday calendar export",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/scripts/pending-upgrades.json",
+              "observed": "Existing published utility or pending feature indicates use case; no verified US search volume.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "gap",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/age-calculator.js",
+              "observed": "Actual source offers copy and no calendar-file export.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "search",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/blog/age-calculator.html",
+              "observed": "Exact task has identifiable search intent; volume unverified.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "distinct",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/age-calculator.js",
+              "observed": "Actual source offers copy and no calendar-file export.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/age-calculator.js",
+              "observed": "Relevant existing code or documentation supports a bounded deterministic implementation; not yet tested.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "privacy",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/scripts/pending-upgrades.json",
+              "observed": "Task can be designed client-side without external upload.",
+              "checkedAt": "2026-12-28"
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya/blob/master/tools/age-calculator.js",
+              "observed": "Scope is limited to known file or UI behavior; maintenance score is a qualitative estimate.",
+              "checkedAt": "2026-12-28"
+            }
+          ],
+          "scores": {
+            "demand": 4,
+            "gap": 15,
+            "search": 8,
+            "distinct": 7,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 4
+          }
+        }
+      ]
+    }
+  },
+  "qualityReview": {
+    "userProblem": "Developers need to inspect exact file newlines and normalize mixed conventions without changing other bytes.",
+    "originalValue": "Client-side byte conversion, exact LF and CRLF pair counting, local download and explicit pasted-input caveat.",
+    "limitations": "UTF-8 only, maximum input 2 MiB, rejects invalid UTF-8 and unsupported C0 controls.",
+    "intentDifference": "The guide explains file newline behavior and interpretation; the landing describes controls.",
+    "testEvidence": "Local deterministic byte assertions passed; the seven real browser scenarios are specified and await CI execution.",
+    "verifiedClaims": [
+      {
+        "claim": "A CRLF pair counts once and a mixed sample becomes six bytes with LF.",
+        "evidence": "Independent local byte fixture A CR LF B LF C CR, expected [65,10,66,10,67,10], passed."
+      },
+      {
+        "claim": "UTF-8 BOM and multibyte data are preserved outside newline bytes.",
+        "evidence": "Local deterministic fixture [239,187,191,195,169,13,10] expected [239,187,191,195,169,10], passed."
+      }
+    ],
+    "readerReview": {
+      "problem": "Mixed file line endings can create unexpected diffs or a file format mismatch.",
+      "practicalAction": "Load the original UTF-8 file, select the target newline type, convert and download the exact bytes.",
+      "limitations": "UTF-8 only up to 2 MiB; pasted text may normalize newline types.",
+      "troubleshooting": "Use a file for exact counts, choose the required target, and convert again after changes.",
+      "sources": [
+        {
+          "url": "https://git-scm.com/docs/gitattributes",
+          "claim": "Git gitattributes text and eol attributes define newline normalization and working-tree conventions."
+        }
+      ],
+      "testCases": [
+        "mixed sample converts to LF with exact byte counts",
+        "CRLF output downloads exact Windows bytes",
+        "CR target writes exact legacy newline bytes",
+        "UTF-8 BOM and multibyte text stay byte exact without added final newline",
+        "invalid UTF-8 file clears stale download then valid text recovers",
+        "empty and binary files reject conversion and recover from mixed sample",
+        "target change and clear invalidate old output before reconversion"
+      ]
+    }
+  }
+}

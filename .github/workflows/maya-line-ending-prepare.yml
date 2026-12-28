@@ -1,0 +1,94 @@
+name: Prepare Line Ending Converter candidate (no deployment)
+on:
+  push:
+    branches: [maya/line-ending-converter-20261228]
+    paths:
+      - '.github/workflows/maya-line-ending-prepare.yml'
+      - 'tools/line-ending-converter.js'
+      - 'scripts/release-tests/line-ending-converter.mjs'
+permissions:
+  contents: write
+concurrency:
+  group: maya-line-ending-prepare
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/maya/line-ending-converter-20261228'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare scoped catalog and install free test tools
+        run: |
+          set -euo pipefail
+          node scripts/maya-line-ending-prepare.mjs
+          npm ci
+          npm install --no-save --package-lock=false playwright@1.62.1 amphtml-validator@1.0.38
+          npx playwright install --with-deps chromium
+          python -m pip install Pillow==11.3.0
+      - name: Capture real verified tool results
+        run: |
+          set -euo pipefail
+          node scripts/capture-tool-media.mjs --slug=line-ending-converter --case='mixed sample converts to LF with exact byte counts' --label=result
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          d=Path('assets/story/line-ending-converter')
+          im=Image.open(d/'result-390.png').convert('RGBA')
+          im.thumbnail((680,900),Image.Resampling.LANCZOS)
+          canvas=Image.new('RGBA',(720,960),(20,42,50,255))
+          canvas.paste(im,((720-im.width)//2,(960-im.height)//2),im)
+          canvas.convert('RGB').save(d/'poster-portrait.png',optimize=True)
+          for f in d.glob('*.png'):
+              with Image.open(f) as src:
+                  src.load()
+                  src.save(f,optimize=True)
+              assert f.stat().st_size<=450*1024,f
+          PY
+          python scripts/make_og_images.py --slug=line-ending-converter --screenshot=assets/story/line-ending-converter/result-1280.png --force
+      - name: Publish only new images with verified Catbox fallback
+        env:
+          CATBOX_USERHASH: ${{ secrets.CATBOX_USERHASH }}
+        run: |
+          set -euo pipefail
+          stage="$(mktemp -d)"
+          mkdir -p "$stage/assets/story" "$stage/assets/og"
+          cp -r assets/story/line-ending-converter "$stage/assets/story/"
+          cp assets/og/tool-line-ending-converter.webp "$stage/assets/og/"
+          cp assets/image-cdn-manifest.json assets/og_cdn_map.json "$stage/assets/"
+          cp firebase.json "$stage/"
+          publisher="$PWD/scripts/publish-all-images.mjs"
+          (cd "$stage" && node "$publisher")
+          cp "$stage"/assets/{image-cdn-manifest.json,og_cdn_map.json} assets/
+      - name: Generate only approved article, tool landing, story and SEO
+        run: |
+          set -euo pipefail
+          node scripts/maya-line-ending-finalize.mjs
+          node scripts/verify_seo.mjs
+          node scripts/site-quality.mjs
+          node scripts/legacy-quality-audit.mjs
+          node scripts/release-gate.mjs --base origin/master
+          npm test
+      - name: Save validated candidate on this branch only
+        run: |
+          set -euo pipefail
+          git diff --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add tools_catalog.json tools_catalog_lite.json scripts/seo_content.mjs scripts/editorial/line-ending-converter.json
+          git add assets/story/line-ending-converter assets/og/tool-line-ending-converter.webp assets/image-cdn-manifest.json assets/og_cdn_map.json
+          git add tools/line-ending-converter.html tools/index.html blog/line-ending-converter.html blog/index.html stories/line-ending-converter.html stories/index.html
+          git add index.html sitemap.xml sitemap.html feed.xml feed.json llms.txt llms-full.txt
+          git diff --cached --check
+          git diff --cached --stat
+          git commit -m 'Build and validate Line Ending Converter pages, real media and SEO'
+          git push origin HEAD:refs/heads/maya/line-ending-converter-20261228
