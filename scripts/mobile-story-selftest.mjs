@@ -1,0 +1,30 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {mobileStoryScreenshots,assertMobileStoryMarkup} from './story-content.mjs';
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'maya-mobile-story-')),slug='fixture',prefix='/assets/story/'+slug+'/';
+const dir=root+prefix;
+const png=(name,w,h)=>{const b=Buffer.alloc(33);Buffer.from([137,80,78,71,13,10,26,10]).copy(b);b.write('IHDR',12);b.writeUInt32BE(w,16);b.writeUInt32BE(h,20);fs.writeFileSync(path.join(dir,name),b);};
+const visual=(name,w,h)=>'<amp-img src="'+prefix+name+'" alt="Screenshot" width="'+w+'" height="'+h+'" layout="responsive" class="visual"></amp-img>';
+const page=(n,visual,copy)=>'<amp-story-page id="page-'+n+'"><amp-story-grid-layer template="vertical"><h1>Panel '+n+'</h1>'+visual+'<p>'+copy+'</p></amp-story-grid-layer></amp-story-page>';
+try{
+ fs.mkdirSync(dir,{recursive:true});
+ png('input-390.png',346,495);png('result-390.png',346,593);png('poster.png',720,960);
+ const html='<amp-story poster-portrait-src="https://toolsmaya.com'+prefix+'poster.png">'+page(1,visual('input-1280.png',1020,192),'Hook text')+page(2,visual('input-390.png',346,495),'Exact input')+page(3,visual('result-1280.png',1020,575),'Exact result')+page(4,visual('result-390.png',346,593),'Tip')+page(5,'','Next')+'</amp-story>';
+ const out=mobileStoryScreenshots(slug,html,{root,strict:true});
+ assert.equal(out.replaced,2);assert.equal(out.removed,0);
+ assertMobileStoryMarkup(slug,out.html);
+ assert.ok(!out.html.includes('-1280.png'));
+ for(const text of ['Hook text','Exact input','Exact result','Tip','Next'])assert.ok(out.html.includes(text));
+ assert.ok(out.html.includes('src="'+prefix+'result-390.png" alt="Mobile tool result for the worked example" width="346" height="593"'));
+ assert.ok(out.html.includes('src="'+prefix+'poster.png"'));
+ assert.equal(mobileStoryScreenshots(slug,out.html,{root,strict:true}).html,out.html);
+ const cdn='https://files.catbox.moe/fixture.png';
+ assert.equal(mobileStoryScreenshots(slug,html.replace(prefix+'result-1280.png',cdn),{root,strict:true,cdn:{[(prefix+'result-1280.png').slice(1)]:{url:cdn}}}).html,out.html);
+ fs.unlinkSync(path.join(dir,'result-390.png'));
+ assert.throws(()=>mobileStoryScreenshots(slug,html,{root,strict:true}),/requires real mobile screenshot/);
+ const legacy=mobileStoryScreenshots(slug,html,{root});
+ assert.equal(legacy.removed,2);assert.ok(!legacy.html.includes('result-1280.png'));assert.ok(legacy.html.includes('Exact result'));
+ console.log('PASS mobile Web Story normalization, dimensions, cover, CDN, idempotency, text preservation and missing-capture gate');
+}finally{fs.rmSync(root,{recursive:true,force:true});}
