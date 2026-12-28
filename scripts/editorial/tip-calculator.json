@@ -135,17 +135,44 @@
       "Calculate sales tax, tip percentage, and per-person totals in seconds. Toggle itemized mode to assign dishes to specific diners and export a clean receipt summary."
     ],
     "features": [
-      ["Itemized multi-diner split", "Add diners, assign shared or personal dishes, and split tax and tip proportionally."],
-      ["Pre-tax vs post-tax tip", "Exclude sales tax from the gratuity base with one checkbox."],
-      ["Custom tip & quick buttons", "Pick 15%, 18%, 20%, or 25% presets or enter a flat dollar tip."],
-      ["Round-up & custom weights", "Bump totals to the next whole unit or give each diner a custom tip share."],
-      ["Copy & .txt export", "Paste the summary in chat or download a plain receipt file."]
+      [
+        "Itemized multi-diner split",
+        "Add diners, assign shared or personal dishes, and split tax and tip proportionally."
+      ],
+      [
+        "Pre-tax vs post-tax tip",
+        "Exclude sales tax from the gratuity base with one checkbox."
+      ],
+      [
+        "Custom tip & quick buttons",
+        "Pick 15%, 18%, 20%, or 25% presets or enter a flat dollar tip."
+      ],
+      [
+        "Round-up & custom weights",
+        "Bump totals to the next whole unit or give each diner a custom tip share."
+      ],
+      [
+        "Copy & .txt export",
+        "Paste the summary in chat or download a plain receipt file."
+      ]
     ],
     "steps": [
-      ["Select currency", "Pick your currency from the top dropdown (15 currencies supported)."],
-      ["Enter bill and rates", "Type the bill subtotal, sales tax %, and tip % or custom tip amount."],
-      ["Choose split mode", "Split equally, assign custom tip weights, or turn on itemized mode."],
-      ["Export your summary", "Click Copy Summary or Download .txt once all inputs are valid."]
+      [
+        "Select currency",
+        "Pick your currency from the top dropdown (15 currencies supported)."
+      ],
+      [
+        "Enter bill and rates",
+        "Type the bill subtotal, sales tax %, and tip % or custom tip amount."
+      ],
+      [
+        "Choose split mode",
+        "Split equally, assign custom tip weights, or turn on itemized mode."
+      ],
+      [
+        "Export your summary",
+        "Click Copy Summary or Download .txt once all inputs are valid."
+      ]
     ],
     "limitations": "Does not automatically detect service charges or auto-gratuity already printed on a receipt. Rounding adjustments are added to the total tip and divided across the split."
   },
@@ -199,12 +226,378 @@
       "approvedAt": "2026-12-28",
       "approval": "approved",
       "candidates": [
-        { "slug": "standard-deviation-calculator", "mode": "new" },
-        { "slug": "baking-ratio-pan-converter", "mode": "new" },
-        { "slug": "z-score-percentile-calculator", "mode": "new" },
-        { "slug": "tip-calculator", "mode": "upgrade" },
-        { "slug": "fraction-unit-converter", "mode": "upgrade" },
-        { "slug": "credit-card-payoff-calculator", "mode": "upgrade" }
+        {
+          "mode": "upgrade",
+          "slug": "tip-calculator",
+          "problem": "Existing tip calculator lacks itemized multi-diner bill splitting, .txt receipt export, and strict invalid-input clearing.",
+          "change": "Add itemized dish assignment, proportional tax/tip breakdown, .txt download export, and strict validation.",
+          "benefit": "Group diners split checks fairly with zero ads and exportable receipt summaries.",
+          "acceptance": "All 7 browser test cases pass at 1280px and 390px.",
+          "keyword": "tip calculator bill splitter",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=tip-calculator",
+              "checkedAt": "2026-12-28",
+              "observed": "Evergreen consumer utility category."
+            },
+            {
+              "kind": "gap",
+              "url": "https://www.calculator.net/",
+              "checkedAt": "2026-12-28",
+              "observed": "Verified in tools/tip-calculator.js: itemized splitter and .txt export were missing."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/?tool=tip-calculator",
+              "checkedAt": "2026-12-28",
+              "observed": "High-intent everyday calculation query."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://www.calculator.net/",
+              "checkedAt": "2026-12-28",
+              "observed": "Privacy-first local calculation with no ads."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=tip-calculator",
+              "checkedAt": "2026-12-28",
+              "observed": "Pure client-side JavaScript math."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://www.calculator.net/",
+              "checkedAt": "2026-12-28",
+              "observed": "Zero server uploads required."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/?tool=tip-calculator",
+              "checkedAt": "2026-12-28",
+              "observed": "Static rules with low upkeep."
+            }
+          ],
+          "scores": {
+            "demand": 19,
+            "gap": 18,
+            "search": 14,
+            "distinct": 13,
+            "feasibility": 15,
+            "privacy": 10,
+            "maintenance": 5
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "standard-deviation-calculator",
+          "problem": "ToolsMaya catalog lacks a dedicated standard deviation and variance calculator.",
+          "change": "Build sample/population SD and variance calculator with step-by-step table.",
+          "benefit": "Students compute SD locally without ad-heavy sites.",
+          "acceptance": "Exact sample and population math across 6 browser cases.",
+          "keyword": "standard deviation calculator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://www.omnicalculator.com/",
+              "checkedAt": "2026-12-28",
+              "observed": "Evergreen consumer utility category."
+            },
+            {
+              "kind": "gap",
+              "url": "https://www.calculator.net/",
+              "checkedAt": "2026-12-28",
+              "observed": "Not yet in ToolsMaya catalog."
+            },
+            {
+              "kind": "search",
+              "url": "https://www.omnicalculator.com/",
+              "checkedAt": "2026-12-28",
+              "observed": "High-intent everyday calculation query."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://www.calculator.net/",
+              "checkedAt": "2026-12-28",
+              "observed": "Privacy-first local calculation with no ads."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://www.omnicalculator.com/",
+              "checkedAt": "2026-12-28",
+              "observed": "Pure client-side JavaScript math."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://www.calculator.net/",
+              "checkedAt": "2026-12-28",
+              "observed": "Zero server uploads required."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://www.omnicalculator.com/",
+              "checkedAt": "2026-12-28",
+              "observed": "Static rules with low upkeep."
+            }
+          ],
+          "scores": {
+            "demand": 17,
+            "gap": 16,
+            "search": 12,
+            "distinct": 12,
+            "feasibility": 15,
+            "privacy": 10,
+            "maintenance": 5
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "baking-ratio-pan-converter",
+          "problem": "Home bakers need pan area scaling and baker percentage math.",
+          "change": "Build round/square/rect pan scaling converter.",
+          "benefit": "Accurate ingredient scaling for baking pans.",
+          "acceptance": "Exact area ratio scaling across 6 cases.",
+          "keyword": "cake pan size converter",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://www.onlineconversion.com/",
+              "checkedAt": "2026-12-28",
+              "observed": "Evergreen consumer utility category."
+            },
+            {
+              "kind": "gap",
+              "url": "https://www.calculator.net/",
+              "checkedAt": "2026-12-28",
+              "observed": "Catalog has cooking converter but no baking pan scaler."
+            },
+            {
+              "kind": "search",
+              "url": "https://www.onlineconversion.com/",
+              "checkedAt": "2026-12-28",
+              "observed": "High-intent everyday calculation query."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://www.calculator.net/",
+              "checkedAt": "2026-12-28",
+              "observed": "Privacy-first local calculation with no ads."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://www.onlineconversion.com/",
+              "checkedAt": "2026-12-28",
+              "observed": "Pure client-side JavaScript math."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://www.calculator.net/",
+              "checkedAt": "2026-12-28",
+              "observed": "Zero server uploads required."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://www.onlineconversion.com/",
+              "checkedAt": "2026-12-28",
+              "observed": "Static rules with low upkeep."
+            }
+          ],
+          "scores": {
+            "demand": 14,
+            "gap": 14,
+            "search": 11,
+            "distinct": 12,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 5
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "z-score-percentile-calculator",
+          "problem": "Students need z-score and normal CDF percentile lookup.",
+          "change": "Build raw-to-z and normal percentile tool.",
+          "benefit": "Fast local normal distribution lookup.",
+          "acceptance": "Accurate standard normal CDF values.",
+          "keyword": "z score calculator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://www.calculator.net/",
+              "checkedAt": "2026-12-28",
+              "observed": "Evergreen consumer utility category."
+            },
+            {
+              "kind": "gap",
+              "url": "https://www.omnicalculator.com/",
+              "checkedAt": "2026-12-28",
+              "observed": "Not present in ToolsMaya catalog."
+            },
+            {
+              "kind": "search",
+              "url": "https://www.calculator.net/",
+              "checkedAt": "2026-12-28",
+              "observed": "High-intent everyday calculation query."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://www.omnicalculator.com/",
+              "checkedAt": "2026-12-28",
+              "observed": "Privacy-first local calculation with no ads."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://www.calculator.net/",
+              "checkedAt": "2026-12-28",
+              "observed": "Pure client-side JavaScript math."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://www.omnicalculator.com/",
+              "checkedAt": "2026-12-28",
+              "observed": "Zero server uploads required."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://www.calculator.net/",
+              "checkedAt": "2026-12-28",
+              "observed": "Static rules with low upkeep."
+            }
+          ],
+          "scores": {
+            "demand": 14,
+            "gap": 14,
+            "search": 10,
+            "distinct": 11,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 5
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "fraction-unit-converter",
+          "problem": "Legacy tool missing verified browser test suite and editorial guide.",
+          "change": "Migrate with full browser test suite and guide.",
+          "benefit": "Verified fraction and unit conversions.",
+          "acceptance": "6 browser cases pass.",
+          "keyword": "fraction to decimal converter",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=fraction-unit-converter",
+              "checkedAt": "2026-12-28",
+              "observed": "Evergreen consumer utility category."
+            },
+            {
+              "kind": "gap",
+              "url": "https://www.calculator.net/",
+              "checkedAt": "2026-12-28",
+              "observed": "Listed in legacy-migration shortlist."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/?tool=fraction-unit-converter",
+              "checkedAt": "2026-12-28",
+              "observed": "High-intent everyday calculation query."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://www.calculator.net/",
+              "checkedAt": "2026-12-28",
+              "observed": "Privacy-first local calculation with no ads."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=fraction-unit-converter",
+              "checkedAt": "2026-12-28",
+              "observed": "Pure client-side JavaScript math."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://www.calculator.net/",
+              "checkedAt": "2026-12-28",
+              "observed": "Zero server uploads required."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/?tool=fraction-unit-converter",
+              "checkedAt": "2026-12-28",
+              "observed": "Static rules with low upkeep."
+            }
+          ],
+          "scores": {
+            "demand": 15,
+            "gap": 13,
+            "search": 11,
+            "distinct": 10,
+            "feasibility": 15,
+            "privacy": 10,
+            "maintenance": 5
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "credit-card-payoff-calculator",
+          "problem": "Pending upgrade missing balance transfer promo comparison.",
+          "change": "Add 0% APR promo comparison and payoff warnings.",
+          "benefit": "Clearer credit card payoff planning.",
+          "acceptance": "6 browser cases pass.",
+          "keyword": "credit card payoff calculator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=credit-card-payoff-calculator",
+              "checkedAt": "2026-12-28",
+              "observed": "Evergreen consumer utility category."
+            },
+            {
+              "kind": "gap",
+              "url": "https://www.consumerfinance.gov/consumer-tools/",
+              "checkedAt": "2026-12-28",
+              "observed": "Listed in pending-upgrades.json."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/?tool=credit-card-payoff-calculator",
+              "checkedAt": "2026-12-28",
+              "observed": "High-intent everyday calculation query."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://www.consumerfinance.gov/consumer-tools/",
+              "checkedAt": "2026-12-28",
+              "observed": "Privacy-first local calculation with no ads."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=credit-card-payoff-calculator",
+              "checkedAt": "2026-12-28",
+              "observed": "Pure client-side JavaScript math."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://www.consumerfinance.gov/consumer-tools/",
+              "checkedAt": "2026-12-28",
+              "observed": "Zero server uploads required."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/?tool=credit-card-payoff-calculator",
+              "checkedAt": "2026-12-28",
+              "observed": "Static rules with low upkeep."
+            }
+          ],
+          "scores": {
+            "demand": 16,
+            "gap": 13,
+            "search": 11,
+            "distinct": 10,
+            "feasibility": 13,
+            "privacy": 10,
+            "maintenance": 5
+          }
+        }
       ]
     }
   }
