@@ -163,7 +163,7 @@ export function mount(container) {
     max: '12',
     step: '1',
     value: '6',
-    style: 'width:100%;padding:10px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;',
+    style: 'display:block;visibility:visible;opacity:1;min-height:42px;width:100%;padding:10px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;',
   });
 
   const windInput = el('input', {
