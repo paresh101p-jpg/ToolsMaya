@@ -2,70 +2,70 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://toolsmaya.com/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://files.catbox.moe/brq1qj.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/about</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/contact</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/privacy-policy</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/terms</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/disclaimer</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/faq</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og/home.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/stories/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
@@ -8934,10 +8934,31 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/trending-ai-image-prompts-guide</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://files.catbox.moe/uu5sk8.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/how-to-calculate-debt-to-income-ratio</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/blog-cover-fallback.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/freelance-transition-guide-financial-roadmap</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://toolsmaya.com/assets/og/blog-cover-fallback.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://toolsmaya.com/blog/bulk-webp-avif-converter</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://files.catbox.moe/lcmllz.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/gpa-grade-calculator</loc>
@@ -8945,20 +8966,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://files.catbox.moe/eejr5y.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/how-to-calculate-debt-to-income-ratio</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/blog-cover-fallback.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/freelance-transition-guide-financial-roadmap</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og/blog-cover-fallback.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/us-sales-tax-calculator</loc>
@@ -13047,13 +13054,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://files.catbox.moe/h2ozy4.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/bulk-webp-avif-converter</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://files.catbox.moe/lcmllz.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/fraction-unit-converter</loc>
