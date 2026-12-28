@@ -582,39 +582,70 @@ function lockStudio(msg) {
   document.getElementById("authErr").textContent = msg || "";
 }
 
-document.getElementById("authForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const email = document.getElementById("authEmail").value.trim().toLowerCase();
-  const password = document.getElementById("authPass").value;
-  const apiKey = document.getElementById("authApiKey").value.trim();
-  const errEl = document.getElementById("authErr");
-  const btn = document.getElementById("authSubmitBtn");
-  errEl.textContent = "";
-  if (!ADMIN_EMAILS.includes(email)) { errEl.textContent = "Access denied: unauthorized email."; return; }
-  btn.disabled = true; btn.textContent = "Verifying...";
+const isLocalhost = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+let auth = null;
+let firebaseApiKey = "";
+
+async function initFirebaseAuth() {
+  if (typeof firebase === "undefined") return;
   try {
-    const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(apiKey)}`, {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password, returnSecureToken: true })
+    const res = await fetch("/__/firebase/init.json", { cache: "no-store" });
+    if (!res.ok) {
+      if (!isLocalhost) document.getElementById("authErr").textContent = "Firebase init config unavailable.";
+      return;
+    }
+    const cfg = await res.json();
+    firebaseApiKey = cfg.apiKey || "";
+    if (!firebase.apps.length) firebase.initializeApp(cfg);
+    auth = firebase.auth();
+    auth.onAuthStateChanged(async (user) => {
+      if (!user) {
+        if (!isLocalhost) lockStudio("");
+        return;
+      }
+      const email = (user.email || "").toLowerCase();
+      if (!ADMIN_EMAILS.includes(email)) {
+        await auth.signOut();
+        lockStudio("Access denied: unauthorized Gmail account (" + email + ").");
+        return;
+      }
+      const token = await user.getIdToken(true);
+      unlockStudio(token, firebaseApiKey);
     });
-    const data = await res.json();
-    if (!res.ok) { errEl.textContent = data.error?.message || "Login failed"; return; }
-    if (!ADMIN_EMAILS.includes((data.email || "").toLowerCase())) { errEl.textContent = "Access denied."; return; }
-    unlockStudio(data.idToken, apiKey);
   } catch (err) {
-    errEl.textContent = "Network error while signing in.";
+    if (!isLocalhost) document.getElementById("authErr").textContent = "Failed to initialize Google Sign-In.";
+  }
+}
+
+initFirebaseAuth();
+
+document.getElementById("googleSignInBtn").addEventListener("click", async () => {
+  const errEl = document.getElementById("authErr");
+  const btn = document.getElementById("googleSignInBtn");
+  errEl.textContent = "";
+  if (!auth) { errEl.textContent = "Firebase Auth SDK not ready yet. Please wait a second and retry."; return; }
+  btn.disabled = true; btn.textContent = "Opening Google Sign-In...";
+  try {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    await auth.signInWithPopup(provider);
+  } catch (err) {
+    errEl.textContent = err?.message || "Google sign-in failed.";
   } finally {
-    btn.disabled = false; btn.textContent = "Unlock Admin Studio";
+    btn.disabled = false; btn.textContent = "Continue with Google";
   }
 });
 
-if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+if (isLocalhost) {
   const lb = document.getElementById("localBypassBtn");
   lb.classList.remove("hidden");
   lb.onclick = () => unlockStudio("", "");
 }
 
-document.getElementById("logoutBtn").onclick = () => lockStudio("Signed out.");
+document.getElementById("logoutBtn").onclick = async () => {
+  if (auth && auth.currentUser) await auth.signOut();
+  lockStudio("Signed out.");
+};
 document.getElementById("themeBtn").onclick = () => {
   previewDark = !previewDark;
   document.body.classList.toggle("light-preview", !previewDark);
