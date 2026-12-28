@@ -472,7 +472,7 @@ for (const tool of targetTools) {
 </html>`;
 
   let finalHtml = html;
-  const shouldHumanize = (GEMINI_API_KEY || GROQ_API_KEY) &&
+  const shouldHumanize = (GEMINI_API_KEY || GROQ_API_KEY || process.env.OPENROUTER_API_KEY || process.env.MAYA_OLLAMA_MODEL) &&
     !process.argv.includes('--no-humanize') &&
     (targetSlug || tool.updatedAt === today || aiHumanizeCount < MAX_BULK_HUMANIZE);
   if (shouldHumanize) {

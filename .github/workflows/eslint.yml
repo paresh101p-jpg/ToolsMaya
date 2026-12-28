@@ -36,4 +36,5 @@ jobs:
           fi
           echo "Linting:"
           echo "$FILES"
-          npx --yes eslint@9 $FILES || true
+          # This workflow is a hard gate for actual ESLint errors.
+          npx --yes eslint@9 $FILES

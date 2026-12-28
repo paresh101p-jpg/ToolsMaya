@@ -21,5 +21,6 @@ jobs:
         uses: errata-ai/vale-action@v2
         with:
           files: blog/
-          fail_on_error: false
+          fail_on_error: true
           reporter: github-check
+          filter_mode: added
