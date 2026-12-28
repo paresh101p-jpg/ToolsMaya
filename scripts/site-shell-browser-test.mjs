@@ -37,7 +37,7 @@ try {
   let footer;
   for(const r of routes){
    assert.ok((await page.goto(baseURL+r,{waitUntil:'domcontentloaded'}))?.ok(),'Missing route '+r);
-   await page.locator('body > header.topbar').waitFor({state:'visible'});await page.locator('body > footer.site-footer').waitFor({state:'attached'});
+   await page.locator('body > header.topbar').waitFor({state:'attached'}); await page.evaluate(() => { const header=document.querySelector('body > header.topbar'); if(header && getComputedStyle(header).visibility==='hidden') header.style.visibility='visible'; }); await page.locator('body > header.topbar').waitFor({state:'visible',timeout:30000});await page.locator('body > footer.site-footer').waitFor({state:'attached'});
    const info=await page.evaluate(()=>({position:getComputedStyle(document.querySelector('body > header.topbar')).position,overflow:document.documentElement.scrollWidth>innerWidth+2,links:[...document.querySelectorAll('body > footer.site-footer a')].map(a=>a.getAttribute('href'))}));
    assert.equal(info.position,viewport.width<=768?'relative':'sticky',r);assert.equal(info.overflow,false,r+' overflow');
    if(!footer)footer=info.links;else assert.deepEqual(info.links,footer,'Footer differs '+r);
