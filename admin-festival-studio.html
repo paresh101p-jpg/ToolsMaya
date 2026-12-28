@@ -1,159 +1,151 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="robots" content="noindex, nofollow" />
-<title>Tools Maya Admin - 108+ World Festival Nav Studio</title>
-<style>
-  :root {
-    --bg: #0b111b; --panel: #131c2b; --panel2: #192438; --border: rgba(148,163,184,.2);
-    --text: #f1f5f9; --muted: #94a3b8; --accent: #10b981; --accent2: #f59e0b;
-  }
-  * { box-sizing: border-box; font-family: Inter, system-ui, -apple-system, sans-serif; }
-  body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
-  .wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 18px; }
-  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
-  h1 { margin: 0; font-size: 22px; }
-  .sub { color: var(--muted); font-size: 13px; }
-  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 18px; }
-  .preview-shell { border-radius: 22px; padding: 24px 16px 18px; transition: background .3s; position: relative; overflow: hidden; }
-  .preview-shell.dark { background: linear-gradient(180deg, #070d16, #101b2c); color: #f8fafc; }
-  .preview-shell.light { background: linear-gradient(180deg, #e7f7f2, #f8fcfa); color: #0f172a; }
-  .nav-pill-wrap { position: relative; max-width: 440px; margin: 22px auto 0; height: 78px; }
-  .nav-badge {
-    position: absolute; left: 50%; top: -13px; transform: translateX(-50%); z-index: 5;
-    padding: 3px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
-    border: 1px solid rgba(245,158,11,.75); box-shadow: 0 4px 14px rgba(0,0,0,.22);
-    white-space: nowrap; transition: all .3s;
-  }
-  .dark .nav-badge { background: #16140c; color: #fde68a; }
-  .light .nav-badge { background: #fffdf5; color: #1e293b; }
-  .nav-pill {
-    position: relative; width: 100%; height: 100%; border-radius: 999px; overflow: hidden;
-    display: flex; align-items: center; justify-content: space-around; padding: 0 12px;
-    border: 1.5px solid rgba(255,255,255,.32); box-shadow: 0 14px 36px rgba(0,0,0,.25);
-  }
-  .dark .nav-pill { background: linear-gradient(180deg, rgba(30,41,59,.94), rgba(15,23,42,.96)); }
-  .light .nav-pill { background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(241,245,249,.95)); border-color: rgba(16,185,129,.28); }
-  #fxCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .tab { position: relative; z-index: 2; border: 0; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: inherit; opacity: .68; padding: 8px 14px; }
-  .tab.active { opacity: 1; font-weight: 800; }
-  .tab .dot { width: 0; height: 3px; border-radius: 99px; background: #10b981; transition: width .25s; }
-  .tab.active .dot { width: 10px; }
-  .controls, .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  input, select, button { border-radius: 12px; border: 1px solid var(--border); background: var(--panel2); color: var(--text); padding: 9px 12px; font-size: 13px; }
-  button { cursor: pointer; font-weight: 600; }
-  button.primary { background: var(--accent); color: #052e1e; border: 0; }
-  button.amber { background: var(--accent2); color: #1e1300; border: 0; }
-  button.danger { background: rgba(239,68,68,.18); color: #fca5a5; border-color: rgba(239,68,68,.35); }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .chip { padding: 6px 12px; border-radius: 99px; font-size: 12px; background: var(--panel2); border: 1px solid var(--border); }
-  .chip.active { background: rgba(16,185,129,.22); border-color: var(--accent); color: #6ee7b7; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 12px; max-height: 460px; overflow-y: auto; padding-right: 4px; }
-  .fest { background: var(--panel2); border: 1px solid var(--border); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-  .fest.selected { border-color: var(--accent2); box-shadow: 0 0 0 1px rgba(245,158,11,.35); }
-  .dots { display: flex; gap: 4px; }
-  .dot-c { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); }
-  .sched-item { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; margin-top: 8px; }
-  .live-tag { background: rgba(16,185,129,.22); color: #6ee7b7; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px; }
-  .status { font-size: 12px; color: #6ee7b7; margin-top: 8px; }
-  textarea { width: 100%; min-height: 110px; background: #0a1019; color: #93c5fd; border: 1px solid var(--border); border-radius: 12px; padding: 10px; font-family: ui-monospace, monospace; font-size: 12px; }
+<meta name="robots" content="noindex, nofollow" />
+<title>Tools Maya Admin - 108+ Festival Glassy Wave Studio</title>
+<style>
+  :root {
+    --bg: #070d16; --panel: #101928; --panel2: #162235; --border: rgba(148,163,184,.2);
+    --text: #f1f5f9; --muted: #94a3b8; --accent: #10b981; --accent2: #f59e0b;
+  }
+  * { box-sizing: border-box; font-family: Inter, system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding: 18px; }
+  .wrap { max-width: 1280px; margin: 0 auto; display: grid; gap: 16px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  h1 { margin: 0; font-size: 21px; }
+  .sub { color: var(--muted); font-size: 12.5px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  input, select, button { border-radius: 11px; border: 1px solid var(--border); background: var(--panel2); color: var(--text); padding: 8px 11px; font-size: 12.5px; }
+  button { cursor: pointer; font-weight: 600; }
+  button.primary { background: var(--accent); color: #052e1e; border: 0; }
+  button.danger { background: rgba(239,68,68,.18); color: #fca5a5; border-color: rgba(239,68,68,.35); }
+  .sync-pill { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(16,185,129,.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,.35); }
+  .sync-pill.warn { background: rgba(245,158,11,.15); color: #fcd34d; border-color: rgba(245,158,11,.35); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip { padding: 6px 12px; border-radius: 99px; font-size: 12px; background: var(--panel2); border: 1px solid var(--border); }
+  .chip.active { background: rgba(16,185,129,.22); border-color: var(--accent); color: #6ee7b7; }
+
+  /* Glassy Wave 3D Navigation Pill (matched to GlassyWaveNavigationBar.kt) */
+  .glassy-wrap { position: relative; height: 76px; margin: 22px 0 8px; perspective: 650px; overflow: visible; }
+  .glassy-pill {
+    position: relative; width: 100%; height: 100%; border-radius: 999px; overflow: hidden;
+    display: flex; align-items: center; justify-content: space-around; padding: 0 10px;
+    background: linear-gradient(165deg, rgba(35,48,70,.95), rgba(12,19,34,.97));
+    border: 1.2px solid rgba(255,255,255,.36);
+    box-shadow: 0 16px 30px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.42), inset 0 -10px 22px rgba(0,0,0,.35);
+    transform-style: preserve-3d;
+    transition: transform .18s ease-out;
+  }
+  .fest-card:hover .glassy-pill { transform: rotateX(8deg) rotateY(-4deg) translateZ(6px); }
+  .fx-overflow { position: absolute; inset: -22px -12px; width: calc(100% + 24px); height: calc(100% + 44px); pointer-events: none; z-index: 4; }
+  .mascot-walker {
+    position: absolute; top: -30px; left: 10%; z-index: 6; width: 30px; height: 34px;
+    pointer-events: none; filter: drop-shadow(0 4px 5px rgba(0,0,0,.5));
+    will-change: transform, left;
+  }
+  .mascot-walker svg { width: 100%; height: 100%; overflow: visible; }
+  @keyframes legSwingA { 0%,100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
+  @keyframes legSwingB { 0%,100% { transform: rotate(22deg); } 50% { transform: rotate(-22deg); } }
+  .m-leg-a { transform-origin: 12px 24px; animation: legSwingA .46s ease-in-out infinite; }
+  .m-leg-b { transform-origin: 18px 24px; animation: legSwingB .46s ease-in-out infinite; }
+  .m-arm-a { transform-origin: 9px 17px; animation: legSwingB .46s ease-in-out infinite; }
+  .m-arm-b { transform-origin: 21px 17px; animation: legSwingA .46s ease-in-out infinite; }
+  .mascot-walker.is-running .m-leg-a,
+  .mascot-walker.is-running .m-leg-b,
+  .mascot-walker.is-running .m-arm-a,
+  .mascot-walker.is-running .m-arm-b { animation-duration: .19s; }
+  .mascot-walker.is-sitting .m-leg-a { animation: none; transform: rotate(62deg) translate(-1px, -2px); }
+  .mascot-walker.is-sitting .m-leg-b { animation: none; transform: rotate(62deg) translate(-1px, -2px); }
+  .mascot-walker.is-sitting .m-arm-a,
+  .mascot-walker.is-sitting .m-arm-b { animation: none; transform: rotate(8deg); }
+  .date-2027 { font-size: 11px; font-weight: 700; color: #93c5fd; margin-top: 2px; }
+  body.light-preview .glassy-pill {
+    background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(241,245,249,.95));
+    border-color: rgba(16,185,129,.32);
+    color: #0f172a;
+    box-shadow: 0 8px 20px rgba(15,118,110,.15);
+  }
+  .glassy-pill canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .g-tab { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; font-weight: 600; opacity: .66; color: inherit; }
+  .g-tab.active { opacity: 1; font-weight: 800; }
+  .g-tab .g-dot { width: 0; height: 2.5px; border-radius: 99px; background: #10b981; transition: width .2s; }
+  .g-tab.active .g-dot { width: 10px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; margin-top: 14px; }
+  .fest-card {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 18px; padding: 14px;
+    display: flex; flex-direction: column; gap: 10px; transition: border-color .2s, box-shadow .2s;
+  }
+  .fest-card.live { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(16,185,129,.35); }
+  .fest-card.scheduled { border-color: var(--accent2); }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card-title { font-weight: 800; font-size: 14.5px; }
+  .live-tag { background: rgba(16,185,129,.22); color: #6ee7b7; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+  .sched-tag { background: rgba(245,158,11,.2); color: #fcd34d; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+  .dots { display: flex; gap: 4px; align-items: center; }
+  .dot-c { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); }
+  .date-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; }
+  .date-row input[type="date"] { width: 100%; font-size: 12px; padding: 6px 8px; }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .toggle-lbl { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+
   .auth-gate { position: fixed; inset: 0; z-index: 9999; background: #070d16; display: flex; align-items: center; justify-content: center; padding: 20px; }
-  .auth-card { width: 100%; max-width: 400px; background: var(--panel); border: 1px solid var(--border); border-radius: 22px; padding: 28px 24px; display: grid; gap: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+  .auth-card { width: 100%; max-width: 400px; background: var(--panel); border: 1px solid var(--border); border-radius: 22px; padding: 28px 24px; display: grid; gap: 13px; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
   .auth-card h2 { margin: 0; font-size: 20px; }
   .auth-card input { width: 100%; padding: 11px 13px; }
   .auth-err { color: #fca5a5; font-size: 12px; min-height: 16px; }
   .hidden { display: none !important; }
-</style>
-</head>
-<body>
+  textarea { width: 100%; min-height: 100px; background: #0a1019; color: #93c5fd; border: 1px solid var(--border); border-radius: 12px; padding: 10px; font-family: ui-monospace, monospace; font-size: 12px; }
+</style>
+</head>
+<body>
 <div class="auth-gate" id="authGate">
   <form class="auth-card" id="authForm">
     <h2>🔒 Admin Login Required</h2>
-    <div class="sub">Sign in with your authorized Firebase admin account to open Festival Nav Studio.</div>
+    <div class="sub">Sign in with your authorized Firebase admin account to open Festival Glassy Wave Studio.</div>
     <input id="authEmail" type="email" placeholder="Admin email (e.g. paresh10p@gmail.com)" required autocomplete="username" />
     <input id="authPass" type="password" placeholder="Firebase Auth password" required autocomplete="current-password" />
     <input id="authApiKey" type="password" placeholder="Firebase Web API Key" required />
     <button type="submit" class="primary" id="authSubmitBtn">Unlock Admin Studio</button>
+    <button type="button" id="localBypassBtn" class="hidden">Preview Locally (Skip Login)</button>
     <div class="auth-err" id="authErr"></div>
   </form>
 </div>
-<div class="wrap hidden" id="adminApp">
-  <header>
-    <div>
-      <h1>Tools Maya Admin - 108+ World Festival Nav Studio</h1>
-      <div class="sub">Embed or open inside <b>toolsmaya.com/admin-analytics</b>  |  Publishes to Firestore <code>app_config/festival_nav</code>  |  Auto-rotates overlapping festivals every 2 minutes</div>
-    </div>
-    <div class="controls">
-      <button id="themeBtn">Switch Light / Dark Preview</button>
-      <button class="primary" id="copyBtn">Copy JSON for Firestore</button>
-      <button class="danger" id="logoutBtn">Logout</button>
-    </div>
-  </header>
-
-  <div class="card">
-    <div class="preview-shell dark" id="previewShell">
-      <div class="row" style="justify-content:space-between;">
-        <div>
-          <div style="font-size:11px;font-weight:700;letter-spacing:.7px;opacity:.7;">LIVE USER NAVIGATION PREVIEW</div>
-          <div id="previewTitle" style="font-size:16px;font-weight:800;">No active festival for today&#39;s date</div>
-        </div>
-        <div class="controls">
-          <span id="rotationStatus" class="live-tag" style="display:none;"></span>
-          <button id="skipBtn" style="display:none;padding:5px 10px;font-size:11px;">Skip Next to</button>
-        </div>
-      </div>
-      <div class="nav-pill-wrap">
-        <div class="nav-badge" id="navBadge" style="display:none;">Normal Mode</div>
-        <div class="nav-pill">
-          <canvas id="fxCanvas"></canvas>
-          <button class="tab active" data-t="0"><span>🏠</span><span>Home</span><div class="dot"></div></button>
-          <button class="tab" data-t="1"><span>🧭</span><span>Explore</span><div class="dot"></div></button>
-          <button class="tab" data-t="2"><span>🔖</span><span>Saved</span><div class="dot"></div></button>
-          <button class="tab" data-t="3"><span>⚙️</span><span>Settings</span><div class="dot"></div></button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="row" style="justify-content:space-between;">
-      <b>Firebase Firestore Sync (<code>app_config/festival_nav</code>)</b>
-      <span class="sub">Note: Keep admin auth enabled in Firestore rules.</span>
-    </div>
-    <div class="controls" style="margin-top:10px;">
-      <input id="projId" value="toolsmaya-web-46cb8" placeholder="Firebase Project ID" />
-      <input id="apiKey" type="password" placeholder="Firebase Web API Key (optional for direct sync)" style="min-width:260px;" />
-      <button id="pullBtn">Pull Cloud</button>
-      <button class="amber" id="pushBtn">Push to Cloud</button>
-    </div>
-    <div class="status" id="statusMsg">Ready. Animations only show on scheduled festival dates.</div>
-  </div>
-
-  <div class="card">
-    <div class="row" style="justify-content:space-between;">
-      <b>Scheduled Festivals (<span id="schedCount">0</span>)</b>
-      <span class="sub">2+ active on same dates to automatically rotate 2 min each</span>
-    </div>
-    <div id="schedList" style="margin-top:8px;"></div>
-    <div style="margin-top:12px;">
-      <div class="sub" style="margin-bottom:6px;">Generated <code>JSON payload</code> for Firestore <code>app_config/festival_nav</code>:</div>
-      <textarea id="jsonOut" readonly></textarea>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="row" style="justify-content:space-between;">
-      <b>World Festival Catalog (<span id="catCount">108</span>)</b>
-      <input id="searchBox" placeholder="Search Diwali, July 4th, Christmas, Eid, Sakura..." style="min-width:280px;" />
-    </div>
-    <div class="chips" id="regionChips"></div>
-    <div class="grid" id="catalogGrid"></div>
-  </div>
-</div>
-
-<script src="/assets/js/admin-festival-studio.js?v=20261228e"></script>
-</body>
-</html>
 
+<div class="wrap hidden" id="adminApp">
+  <header>
+    <div>
+      <h1>Tools Maya — 108+ Festival Glassy Wave Studio</h1>
+      <div class="sub">Matched to <code>GlassyWaveNavigationBar.kt</code> • Every card has its own live preview • Date changes auto-sync to Firestore (no Save button needed)</div>
+    </div>
+    <div class="row">
+      <span class="sync-pill" id="syncPill">Auto-Sync Ready</span>
+      <button id="themeBtn">Light / Dark Pill</button>
+      <button class="danger" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between;">
+      <b>All Festival Cards (<span id="catCount">0</span>) • Scheduled: <span id="schedCount">0</span></b>
+      <input id="searchBox" placeholder="Search Diwali, New Year, July 4th, Eid, Christmas..." style="min-width:280px;" />
+    </div>
+    <div class="chips" id="regionChips"></div>
+    <div class="grid" id="catalogGrid"></div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between; margin-bottom:6px;">
+      <b>Auto-Generated Firestore JSON (<code>app_config/festival_nav</code>)</b>
+      <button id="copyBtn">Copy JSON</button>
+    </div>
+    <textarea id="jsonOut" readonly></textarea>
+  </div>
+</div>
+
+<script src="/assets/js/admin-festival-studio.js?v=20261228local1"></script>
+</body>
+</html>

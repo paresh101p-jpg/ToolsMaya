@@ -117,164 +117,460 @@ const FESTIVALS = [
 ].map(([id,name,badge,emoji,region,style,startMmDd,endMmDd,primary,palette]) => ({id,name,badgeText:`${emoji} ${badge}`,emoji,region,style,startMmDd,endMmDd,primary,palette}));
 
 const REGIONS = ["All","Global","USA & Americas","India & South Asia","Europe","Asia-Pacific","Middle East & Africa","Seasons & Fun"];
-let regionFilter = "All", previewDark = true, manualOffset = 0;
+const ADMIN_EMAILS = ["paresh10p@gmail.com", "paresh101p@gmail.com"];
+const FIREBASE_PROJECT_ID = "toolsmaya-web-46cb8";
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+let regionFilter = "All", previewDark = true;
 let schedules = JSON.parse(localStorage.getItem("tm_admin_fest_schedules") || "[]");
+let adminIdToken = sessionStorage.getItem("tm_fest_id_token") || "";
+let adminApiKey = sessionStorage.getItem("tm_fest_api_key") || "";
+let syncTimer = null;
 
-function toStartMs(dateStr) { return new Date(dateStr + "T00:00:00").getTime(); }
-function toEndMs(dateStr) { return new Date(dateStr + "T23:59:59.999").getTime(); }
-function isoDate(ms) { const d = new Date(ms); return d.toISOString().slice(0,10); }
+function toStartMs(d) { return new Date(d + "T00:00:00").getTime(); }
+function toEndMs(d) { return new Date(d + "T23:59:59.999").getTime(); }
+function isoDate(ms) { return new Date(ms).toISOString().slice(0, 10); }
 function getPreset(id) { return FESTIVALS.find(f => f.id === id) || FESTIVALS[0]; }
+function getSchedule(id) { return schedules.find(s => s.festivalId === id) || null; }
+
+function fmtShort(dStr) {
+  const [y, m, d] = dStr.split("-").map(Number);
+  return `${String(d).padStart(2, "0")} ${MONTHS[m - 1]} ${y}`;
+}
+
+// Compute the festival's 2027 occurrence date range (cross-year handled for Dec -> Jan)
+function get2027Range(f) {
+  const sYear = f.endMmDd < f.startMmDd ? 2026 : 2027;
+  return { startDate: `${sYear}-${f.startMmDd}`, endDate: `2027-${f.endMmDd}` };
+}
+
+// Sort by closest upcoming date from today
+function daysUntilNext(f) {
+  const now = new Date();
+  const todayMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const r27 = get2027Range(f);
+  const sMs = toStartMs(r27.startDate);
+  const eMs = toEndMs(r27.endDate);
+  if (todayMs >= sMs && todayMs <= eMs) return -1; // Currently happening right now -> very top!
+  if (sMs >= todayMs) return Math.round((sMs - todayMs) / 86400000);
+  // If already passed in 2027, roll forward to 2028 for sorting
+  const nextStart = toStartMs(`${2028}-${f.startMmDd}`);
+  return Math.round((nextStart - todayMs) / 86400000);
+}
 
 function buildPayload() {
   return {
     version: 1,
     rotationIntervalSeconds: 120,
     updatedAtMs: Date.now(),
-    schedules: schedules.map(s => {
+    schedules: schedules.filter(s => s.enabled).map(s => {
       const p = getPreset(s.festivalId);
       return { ...s, name: p.name, effectStyle: p.style, primaryColor: p.primary, palette: p.palette, startDate: isoDate(s.startMs), endDate: isoDate(s.endMs) };
     })
   };
 }
 
-function saveLocal() {
+function setSyncStatus(text, isWarn) {
+  const el = document.getElementById("syncPill");
+  el.textContent = text;
+  el.className = "sync-pill" + (isWarn ? " warn" : "");
+}
+
+function saveAndAutoSync() {
   localStorage.setItem("tm_admin_fest_schedules", JSON.stringify(schedules));
   document.getElementById("jsonOut").value = JSON.stringify(buildPayload(), null, 2);
-  renderSchedules();
-}
-
-function activeNow() {
-  const now = Date.now();
-  return schedules.filter(s => s.enabled && now >= s.startMs && now <= s.endMs);
-}
-
-function getPreviewFestival() {
-  const act = activeNow();
-  if (act.length) {
-    const slot = (Math.floor(Date.now()/120000) + manualOffset) % act.length;
-    const e = act[slot];
-    const p = getPreset(e.festivalId);
-    return { ...p, badgeText: e.customBadgeText || p.badgeText, rotLabel: act.length > 1 ? ` • ${slot+1}/${act.length}` : "" };
+  document.getElementById("schedCount").textContent = schedules.filter(s => s.enabled).length;
+  if (!adminIdToken || !adminApiKey) {
+    setSyncStatus("Saved locally (Sign in to auto-sync)", true);
+    return;
   }
-  return null;
+  setSyncStatus("Syncing...", true);
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(async () => {
+    try {
+      const res = await fetch(`https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/app_config/festival_nav?key=${encodeURIComponent(adminApiKey)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${adminIdToken}` },
+        body: JSON.stringify({ fields: { payloadJson: { stringValue: JSON.stringify(buildPayload(), null, 2) }, updatedAtMs: { integerValue: String(Date.now()) } } })
+      });
+      if (res.status === 401 || res.status === 403) {
+        lockStudio("Session expired. Sign in again to auto-sync.");
+        return;
+      }
+      setSyncStatus(res.ok ? "Auto-Synced to App" : `Sync failed (HTTP ${res.status})`, !res.ok);
+    } catch (e) {
+      setSyncStatus("Offline — saved locally", true);
+    }
+  }, 600);
 }
+
+window.updateFestivalDate = (id, field, val) => {
+  if (!val) return;
+  const p = getPreset(id);
+  const def = get2027Range(p);
+  let s = getSchedule(id);
+  if (!s) {
+    s = { id: `${id}_${Date.now()}`, festivalId: id, customBadgeText: p.badgeText, startMs: toStartMs(def.startDate), endMs: toEndMs(def.endDate), enabled: true };
+    schedules.push(s);
+  }
+  s[field] = field === "startMs" ? toStartMs(val) : toEndMs(val);
+  s.enabled = true;
+  saveAndAutoSync();
+  renderCatalog();
+};
+
+window.toggleFestival = (id, checked) => {
+  const p = getPreset(id);
+  const def = get2027Range(p);
+  let s = getSchedule(id);
+  if (!s) {
+    s = { id: `${id}_${Date.now()}`, festivalId: id, customBadgeText: p.badgeText, startMs: toStartMs(def.startDate), endMs: toEndMs(def.endDate), enabled: checked };
+    schedules.push(s);
+  } else {
+    s.enabled = checked;
+  }
+  saveAndAutoSync();
+  renderCatalog();
+};
+
+window.setRegion = (r) => { regionFilter = r; renderRegions(); renderCatalog(); };
 
 function renderRegions() {
-  document.getElementById("regionChips").innerHTML = REGIONS.map(r => `<button class="chip ${r===regionFilter?'active':''}" onclick="setRegion('${r}')">${r}</button>`).join("");
+  document.getElementById("regionChips").innerHTML = REGIONS.map(r =>
+    `<button class="chip ${r === regionFilter ? "active" : ""}" onclick="setRegion('${r}')">${r}</button>`
+  ).join("");
 }
-function setRegion(r) { regionFilter = r; renderRegions(); renderCatalog(); }
+
+function buildMascotSvg(f) {
+  const n = (f.id + " " + f.name).toLowerCase();
+  const coat = f.primary || "#10b981";
+  const accent = (f.palette && f.palette[0]) || "#fde047";
+  const trim = (f.palette && f.palette[2]) || "#ffffff";
+  let hat = `<path d="M8 10 Q15 1 22 10 Z" fill="${coat}" stroke="#0f172a" stroke-width="1"/><circle cx="15" cy="2.5" r="2" fill="${accent}"/>`;
+  if (n.includes("christmas") || n.includes("winter")) {
+    hat = `<path d="M7 11 Q13 0 24 9 L22 11 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width=".8"/><rect x="7" y="9.5" width="16" height="3" rx="1.5" fill="#ffffff"/><circle cx="24" cy="9" r="2.2" fill="#ffffff"/>`;
+  } else if (n.includes("diwali") || n.includes("dipavali") || f.style === "DIYA_LANTERNS") {
+    hat = `<path d="M8 10 Q15 3 22 10 Z" fill="#f59e0b" stroke="#92400e" stroke-width=".8"/><circle cx="15" cy="6.2" r="2" fill="#fef08a"/><rect x="8" y="9.2" width="14" height="2" rx="1" fill="#fde68a"/>`;
+  } else if (n.includes("halloween")) {
+    hat = `<ellipse cx="15" cy="10.5" rx="9" ry="2" fill="#1e1b4b"/><path d="M10 10.5 L15 0.5 L20 10.5 Z" fill="#312e81"/><rect x="11" y="8" width="8" height="2" fill="#f97316"/>`;
+  } else if (n.includes("easter")) {
+    hat = `<ellipse cx="11.5" cy="5.5" rx="2.2" ry="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width=".7"/><ellipse cx="18.5" cy="5.5" rx="2.2" ry="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width=".7"/><ellipse cx="11.5" cy="5.8" rx="1" ry="3" fill="#f9a8d4"/><ellipse cx="18.5" cy="5.8" rx="1" ry="3" fill="#f9a8d4"/>`;
+  } else if (n.includes("new_year") || n.includes("new year") || f.style === "FIREWORKS_BURST") {
+    hat = `<path d="M9.5 10.5 L15 1 L20.5 10.5 Z" fill="${coat}" stroke="#ffffff" stroke-width=".7"/><circle cx="15" cy="1.2" r="2" fill="#fde047"/><path d="M11 7 L19 7" stroke="${accent}" stroke-width="1.3"/>`;
+  } else if (n.includes("eid") || n.includes("ramadan")) {
+    hat = `<path d="M8.5 10.5 Q15 4 21.5 10.5 Z" fill="#059669" stroke="#fde68a" stroke-width=".8"/><circle cx="15" cy="6.8" r="1.8" fill="#fde047"/>`;
+  }
+  return `<svg viewBox="0 0 30 34" aria-hidden="true">
+    <g class="m-leg-a"><rect x="10.5" y="24" width="3.6" height="7" rx="1.8" fill="#1e293b"/><ellipse cx="12.3" cy="31" rx="2.8" ry="1.4" fill="${accent}"/></g>
+    <g class="m-leg-b"><rect x="15.9" y="24" width="3.6" height="7" rx="1.8" fill="#1e293b"/><ellipse cx="17.7" cy="31" rx="2.8" ry="1.4" fill="${accent}"/></g>
+    <g class="m-arm-a"><rect x="6.2" y="16.5" width="3.2" height="7" rx="1.6" fill="${coat}"/></g>
+    <g class="m-arm-b"><rect x="20.6" y="16.5" width="3.2" height="7" rx="1.6" fill="${coat}"/></g>
+    <rect x="9" y="15.5" width="12" height="10" rx="4" fill="${coat}" stroke="rgba(255,255,255,.55)" stroke-width=".8"/>
+    <rect x="9" y="20.5" width="12" height="2" fill="${accent}"/>
+    <circle cx="15" cy="12" r="5.6" fill="#fde2c4" stroke="#d97706" stroke-width=".5"/>
+    <circle cx="13.2" cy="12" r=".85" fill="#0f172a"/>
+    <circle cx="16.8" cy="12" r=".85" fill="#0f172a"/>
+    <circle cx="11.8" cy="13.2" r="1" fill="#fb7185" opacity=".6"/>
+    <circle cx="18.2" cy="13.2" r="1" fill="#fb7185" opacity=".6"/>
+    <path d="M13.6 14.2 Q15 15.6 16.4 14.2" fill="none" stroke="#92400e" stroke-width=".8" stroke-linecap="round"/>
+    <rect x="10.2" y="15.3" width="9.6" height="1.8" rx=".9" fill="${trim}" opacity=".85"/>
+    ${hat}
+  </svg>`;
+}
 
 function renderCatalog() {
   const q = document.getElementById("searchBox").value.trim().toLowerCase();
-  const list = FESTIVALS.filter(f => (regionFilter==="All" || f.region===regionFilter) && (!q || f.name.toLowerCase().includes(q) || f.region.toLowerCase().includes(q) || f.style.toLowerCase().includes(q)));
+  const list = FESTIVALS
+    .filter(f => (regionFilter === "All" || f.region === regionFilter) && (!q || f.name.toLowerCase().includes(q) || f.region.toLowerCase().includes(q) || f.style.toLowerCase().includes(q)))
+    .sort((a, b) => daysUntilNext(a) - daysUntilNext(b));
   document.getElementById("catCount").textContent = `${list.length}/${FESTIVALS.length}`;
-  document.getElementById("catalogGrid").innerHTML = list.map(f => `
-    <div class="fest">
-      <div class="row" style="justify-content:space-between;">
-        <b>${f.emoji} ${f.name}</b>
-        <span class="sub">${f.style.replace('_',' ')}</span>
-      </div>
-      <div class="sub">${f.region} • Default: ${f.startMmDd} to ${f.endMmDd}</div>
-      <div class="dots">${f.palette.map(c=>`<span class="dot-c" style="background:${c}"></span>`).join("")}</div>
-      <div class="controls">
-        <button class="primary" onclick="quickSchedule('${f.id}')">+ Schedule Date</button>
-      </div>
-    </div>`).join("");
-}
-
-function quickSchedule(id) {
-  const p = getPreset(id);
-  const today = isoDate(Date.now());
-  const nextWeek = isoDate(Date.now() + 6*86400000);
-  schedules.unshift({ id: id+"_"+Date.now(), festivalId: id, customBadgeText: p.badgeText, startMs: toStartMs(today), endMs: toEndMs(nextWeek), enabled: true });
-  saveLocal();
-  renderCatalog();
-  document.getElementById("statusMsg").textContent = `Scheduled ${p.name} (${today} to ${nextWeek}). Edit dates below anytime!`;
-}
-
-function updateSchedDate(id, field, val) {
-  schedules = schedules.map(s => s.id===id ? { ...s, [field]: field==="startMs" ? toStartMs(val) : toEndMs(val) } : s);
-  saveLocal();
-}
-function toggleSched(id) { schedules = schedules.map(s => s.id===id ? { ...s, enabled: !s.enabled } : s); saveLocal(); }
-function removeSched(id) { schedules = schedules.filter(s => s.id!==id); saveLocal(); }
-
-function renderSchedules() {
-  document.getElementById("schedCount").textContent = schedules.length;
   const now = Date.now();
-  document.getElementById("schedList").innerHTML = schedules.length ? schedules.map(s => {
-    const p = getPreset(s.festivalId);
-    const live = s.enabled && now >= s.startMs && now <= s.endMs;
-    return `<div class="sched-item">
-      <div>
-        <b>${p.emoji} ${s.customBadgeText || p.name}</b> ${live ? '<span class="live-tag">LIVE NOW</span>' : ''}
-        <div class="sub">${p.style} • Auto ON at 00:00, OFF after 23:59</div>
+  document.getElementById("catalogGrid").innerHTML = list.map(f => {
+    const s = getSchedule(f.id);
+    const r27 = get2027Range(f);
+    const startVal = s ? isoDate(s.startMs) : r27.startDate;
+    const endVal = s ? isoDate(s.endMs) : r27.endDate;
+    const isOn = !!(s && s.enabled);
+    const isLive = isOn && now >= s.startMs && now <= s.endMs;
+    const dLeft = daysUntilNext(f);
+    const countdown = dLeft < 0 ? "Happening now" : dLeft === 0 ? "Today" : `In ${dLeft} day${dLeft === 1 ? "" : "s"}`;
+    const cls = isLive ? "fest-card live" : (isOn ? "fest-card scheduled" : "fest-card");
+    const tag = isLive ? `<span class="live-tag">LIVE NOW</span>` : (isOn ? `<span class="sched-tag">SCHEDULED</span>` : `<span class="sub">${countdown}</span>`);
+    return `<div class="${cls}">
+      <div class="card-head">
+        <div>
+          <div class="card-title">${f.emoji} ${f.name}</div>
+          <div class="sub">${f.region} • ${f.style.replace("_", " ")}</div>
+          <div class="date-2027">2027: ${fmtShort(r27.startDate)} – ${fmtShort(r27.endDate)}</div>
+        </div>
+        ${tag}
       </div>
-      <div class="controls">
-        <input type="date" value="${isoDate(s.startMs)}" onchange="updateSchedDate('${s.id}','startMs',this.value)" />
-        <span>to</span>
-        <input type="date" value="${isoDate(s.endMs)}" onchange="updateSchedDate('${s.id}','endMs',this.value)" />
-        <button onclick="toggleSched('${s.id}')">${s.enabled ? 'ON' : 'OFF'}</button>
-        <button class="danger" onclick="removeSched('${s.id}')">Delete</button>
+      <div class="glassy-wrap">
+        <div class="mascot-walker" data-id="${f.id}">${buildMascotSvg(f)}</div>
+        <canvas class="fx-overflow mini-fx" data-id="${f.id}"></canvas>
+        <div class="glassy-pill">
+          <div class="g-tab active"><span>🏠</span><span>Home</span><div class="g-dot" style="background:${f.primary}"></div></div>
+          <div class="g-tab"><span>🧭</span><span>Explore</span><div class="g-dot"></div></div>
+          <div class="g-tab"><span>🔖</span><span>Saved</span><div class="g-dot"></div></div>
+          <div class="g-tab"><span>⚙️</span><span>Settings</span><div class="g-dot"></div></div>
+        </div>
+      </div>
+      <div class="date-row">
+        <input type="date" value="${startVal}" onchange="updateFestivalDate('${f.id}','startMs',this.value)" />
+        <span class="sub">to</span>
+        <input type="date" value="${endVal}" onchange="updateFestivalDate('${f.id}','endMs',this.value)" />
+      </div>
+      <div class="card-foot">
+        <div class="dots">${f.palette.map(c => `<span class="dot-c" style="background:${c}"></span>`).join("")}</div>
+        <label class="toggle-lbl"><input type="checkbox" ${isOn ? "checked" : ""} onchange="toggleFestival('${f.id}',this.checked)" /> ${isOn ? "Auto ON" : "Off"}</label>
       </div>
     </div>`;
-  }).join("") : `<div class="sub">No custom schedules yet. Click <b>+ Schedule Date</b> on any festival below.</div>`;
-  updatePreviewUI();
+  }).join("");
+  observeCanvases();
 }
 
-function updatePreviewUI() {
-  const f = getPreviewFestival();
-  const titleEl = document.getElementById("previewTitle");
-  const badge = document.getElementById("navBadge");
-  if (!f) {
-    titleEl.textContent = "No active festival for today's date";
-    badge.textContent = "Normal Mode";
-    badge.style.display = "none";
-  } else {
-    titleEl.textContent = `${f.badgeText} • ${f.style}`;
-    badge.style.display = "block";
-    badge.textContent = f.badgeText + (f.rotLabel || "");
-    badge.style.borderColor = f.primary;
-  }
-  const act = activeNow();
-  const rotEl = document.getElementById("rotationStatus");
-  const skipBtn = document.getElementById("skipBtn");
-  if (act.length > 1) {
-    const left = Math.max(0, Math.floor((120000 - (Date.now()%120000))/1000));
-    rotEl.style.display = "inline-block";
-    skipBtn.style.display = "inline-block";
-    rotEl.textContent = `${act.length} ON • 2m Rotate (${Math.floor(left/60)}:${String(left%60).padStart(2,'0')})`;
-  } else {
-    rotEl.style.display = "none"; skipBtn.style.display = "none";
-  }
+const visibleCanvases = new Set();
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) visibleCanvases.add(en.target);
+    else visibleCanvases.delete(en.target);
+  });
+}, { rootMargin: "160px" });
+
+function observeCanvases() {
+  visibleCanvases.clear();
+  io.disconnect();
+  document.querySelectorAll("canvas.mini-fx").forEach(c => io.observe(c));
 }
 
-document.getElementById("themeBtn").onclick = () => {
-  previewDark = !previewDark;
-  document.getElementById("previewShell").className = "preview-shell " + (previewDark ? "dark" : "light");
-};
-document.getElementById("skipBtn").onclick = () => { manualOffset++; updatePreviewUI(); };
-document.getElementById("searchBox").oninput = renderCatalog;
-document.querySelectorAll(".tab").forEach(btn => btn.onclick = () => {
-  document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-});
-document.getElementById("copyBtn").onclick = async () => {
-  await navigator.clipboard.writeText(JSON.stringify(buildPayload(), null, 2));
-  document.getElementById("statusMsg").textContent = "Copied JSON! Paste into Firestore app_config/festival_nav (payloadJson field).";
-};
-const ADMIN_EMAILS = ["paresh10p@gmail.com", "paresh101p@gmail.com"];
-let adminIdToken = sessionStorage.getItem("tm_fest_id_token") || "";
-let adminApiKey = sessionStorage.getItem("tm_fest_api_key") || "";
+// 3D depth particles for every distinct festival engine
+const seeds = Array.from({ length: 18 }, (_, i) => ({
+  x: 0.05 + (i * 0.053) % 0.9,
+  z: 0.35 + ((i * 0.37) % 0.65), // 3D depth layer
+  s: 0.7 + (i % 5) * 0.14,
+  o: (i * 0.19) % 1,
+  r: 2.0 + (i % 3) * 0.9,
+  c: i % 5
+}));
+
+const mascotState = new Map();
+function updateMascot(walker, id, dt) {
+  let st = mascotState.get(id);
+  if (!st) {
+    const seed = (id.charCodeAt(0) || 1) * 13 % 70;
+    st = { x: 10 + seed, dir: Math.random() > 0.5 ? 1 : -1, mode: "walk", timer: 1.5 + Math.random() * 2, phase: Math.random() * 6 };
+    mascotState.set(id, st);
+  }
+  st.timer -= dt;
+  st.phase += dt;
+  if (st.timer <= 0) {
+    const r = Math.random();
+    if (r < 0.42) { st.mode = "walk"; st.timer = 2.6 + Math.random() * 2.5; }
+    else if (r < 0.72) { st.mode = "run"; st.timer = 1.4 + Math.random() * 1.4; }
+    else { st.mode = "sit"; st.timer = 1.8 + Math.random() * 2.2; }
+    if (st.mode !== "sit" && Math.random() < 0.3) st.dir *= -1;
+  }
+  let y = 0, lean = 0;
+  if (st.mode === "walk") {
+    st.x += st.dir * 16 * dt;
+    y = -Math.abs(Math.sin(st.phase * 7.5)) * 3.5;
+  } else if (st.mode === "run") {
+    st.x += st.dir * 42 * dt;
+    y = -Math.abs(Math.sin(st.phase * 14)) * 7;
+    lean = 10;
+  } else {
+    y = 6 + Math.sin(st.phase * 2.4) * 0.8; // sits down gently on the pill rim!
+  }
+  if (st.x < 6) { st.x = 6; st.dir = 1; }
+  if (st.x > 84) { st.x = 84; st.dir = -1; }
+  walker.classList.toggle("is-running", st.mode === "run");
+  walker.classList.toggle("is-sitting", st.mode === "sit");
+  walker.style.left = st.x.toFixed(1) + "%";
+  walker.style.transform = `translateY(${y.toFixed(1)}px) scaleX(${st.dir}) rotate(${lean}deg)`;
+}
+
+let lastTs = 0;
+function drawAll(ts) {
+  const dt = lastTs ? Math.min(0.05, (ts - lastTs) * 0.001) : 0.016;
+  lastTs = ts;
+  const t = ts * 0.001;
+  visibleCanvases.forEach((canvas) => {
+    const f = getPreset(canvas.dataset.id);
+    const walker = canvas.parentElement.querySelector(".mascot-walker");
+    if (walker) updateMascot(walker, f.id, dt);
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    // 3D glass wave & ambient rim glow under active tab
+    const waveX = w * (0.16 + Math.sin(t * 1.1) * 0.04);
+    const bgGlow = ctx.createRadialGradient(waveX, h * 0.95, 2, waveX, h * 0.75, w * 0.34);
+    bgGlow.addColorStop(0, f.primary + "66");
+    bgGlow.addColorStop(0.55, f.primary + "18");
+    bgGlow.addColorStop(1, "transparent");
+    ctx.fillStyle = bgGlow;
+    ctx.fillRect(0, 0, w, h);
+
+    // Distinct 3D effect engine per festival style
+    if (f.style === "AURORA_STARS") {
+      // Flowing 3D northern lights ribbons + 4-point twinkling star flares
+      for (let b = 0; b < 3; b++) {
+        ctx.beginPath();
+        const col = f.palette[b % f.palette.length];
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = 0.28;
+        ctx.lineWidth = 10 - b * 2;
+        for (let x = 0; x <= w; x += 6) {
+          const y = h * (0.38 + b * 0.14) + Math.sin(x * 0.025 + t * (1.2 + b * 0.3) + b) * 11;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      seeds.slice(0, 10).forEach((s, i) => {
+        const px = w * s.x, py = h * (0.18 + s.o * 0.65);
+        const tw = 0.3 + 0.7 * Math.abs(Math.sin(t * 2.5 + i));
+        const r = (3 + s.z * 3) * tw;
+        ctx.globalAlpha = tw * 0.95;
+        ctx.fillStyle = f.palette[s.c % f.palette.length];
+        ctx.beginPath();
+        ctx.moveTo(px, py - r); ctx.lineTo(px + r * 0.28, py - r * 0.28);
+        ctx.lineTo(px + r, py); ctx.lineTo(px + r * 0.28, py + r * 0.28);
+        ctx.lineTo(px, py + r); ctx.lineTo(px - r * 0.28, py + r * 0.28);
+        ctx.lineTo(px - r, py); ctx.lineTo(px - r * 0.28, py - r * 0.28);
+        ctx.closePath(); ctx.fill();
+      });
+    } else if (f.style === "FIREWORKS_BURST") {
+      // 3D starburst trails + shockwave rings
+      for (let b = 0; b < 3; b++) {
+        const loc = (t * 0.62 + b * 0.33) % 1;
+        const bx = w * [0.22, 0.54, 0.80][b];
+        const by = h * [0.40, 0.30, 0.44][b];
+        const rad = 4 + loc * 26;
+        const fade = Math.max(0, 1 - loc);
+        // Shockwave ring
+        ctx.strokeStyle = f.palette[b % f.palette.length];
+        ctx.globalAlpha = fade * 0.35;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(bx, by, rad * 0.75, 0, Math.PI * 2); ctx.stroke();
+        // 3D spark rays
+        for (let k = 0; k < 12; k++) {
+          const a = k * (Math.PI * 2 / 12) + b * 0.3;
+          const x1 = bx + Math.cos(a) * rad * 0.35;
+          const y1 = by + Math.sin(a) * rad * 0.35 + loc * loc * 5;
+          const x2 = bx + Math.cos(a) * rad;
+          const y2 = by + Math.sin(a) * rad + loc * loc * 10;
+          ctx.strokeStyle = f.palette[(k + b) % f.palette.length];
+          ctx.globalAlpha = fade * 0.95;
+          ctx.lineWidth = 1.8 * fade + 0.5;
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        }
+      }
+    } else if (f.style === "DIYA_LANTERNS") {
+      // 3D rising glowing lanterns with warm flame core
+      seeds.slice(0, 9).forEach((s, i) => {
+        const life = (t * 0.18 * s.s + s.o) % 1;
+        const px = w * s.x + Math.sin(life * Math.PI * 2 + i) * 7 * s.z;
+        const py = h * (1.05 - life * 1.15);
+        const sz = (3.5 + s.z * 3.5);
+        const alpha = Math.sin(life * Math.PI);
+        const halo = ctx.createRadialGradient(px, py, 0.5, px, py, sz * 2.4);
+        halo.addColorStop(0, "#fff7ed");
+        halo.addColorStop(0.35, f.palette[s.c % f.palette.length] + "cc");
+        halo.addColorStop(1, "transparent");
+        ctx.globalAlpha = alpha * 0.95;
+        ctx.fillStyle = halo;
+        ctx.beginPath(); ctx.arc(px, py, sz * 2.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fef3c7";
+        ctx.beginPath(); ctx.ellipse(px, py, sz * 0.55, sz * 0.78, 0, 0, Math.PI * 2); ctx.fill();
+      });
+    } else if (f.style === "CONFETTI_RAIN") {
+      // 3D tumbling metallic ribbons (simulated X/Y flip!)
+      seeds.forEach((s, i) => {
+        const life = (t * 0.28 * s.s + s.o) % 1;
+        const px = w * s.x + Math.sin(life * Math.PI * 3 + i) * 8 * s.z;
+        const py = h * (-0.1 + life * 1.2);
+        const flip = Math.cos(t * 5 + i * 1.7);
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(t * 2.2 + i);
+        ctx.scale(flip, 1);
+        ctx.globalAlpha = 0.9 * s.z;
+        ctx.fillStyle = Math.abs(flip) > 0.7 ? "#ffffff" : f.palette[s.c % f.palette.length];
+        ctx.fillRect(-s.r * 1.3 * s.z, -s.r * 0.45 * s.z, s.r * 2.6 * s.z, s.r * 0.9 * s.z);
+        ctx.restore();
+      });
+    } else if (f.style === "SNOW_FLAKES") {
+      // 3D crystalline rotating snowflakes with depth
+      seeds.slice(0, 14).forEach((s, i) => {
+        const life = (t * 0.22 * s.s + s.o) % 1;
+        const px = w * s.x + Math.sin(life * Math.PI * 2 + i) * 9 * s.z;
+        const py = h * (-0.08 + life * 1.16);
+        const r = s.r * 1.45 * s.z;
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(t * (0.6 + s.z) + i);
+        ctx.strokeStyle = previewDark ? "#ffffff" : f.primary;
+        ctx.globalAlpha = 0.45 + s.z * 0.5;
+        ctx.lineWidth = 1.1;
+        for (let k = 0; k < 3; k++) {
+          ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.stroke();
+          ctx.rotate(Math.PI / 3);
+        }
+        ctx.restore();
+      });
+    } else if (f.style === "HEARTS_BUBBLES") {
+      // 3D glossy iridescent bubbles & floating hearts
+      seeds.slice(0, 11).forEach((s, i) => {
+        const life = (t * 0.22 * s.s + s.o) % 1;
+        const px = w * s.x + Math.sin(life * Math.PI * 2 + i) * 7 * s.z;
+        const py = h * (1.05 - life * 1.15);
+        const r = (3 + s.z * 4.5);
+        const alpha = Math.sin(life * Math.PI);
+        ctx.globalAlpha = alpha * 0.9;
+        const grad = ctx.createRadialGradient(px - r * 0.3, py - r * 0.3, r * 0.1, px, py, r);
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(0.45, f.palette[s.c % f.palette.length] + "aa");
+        grad.addColorStop(1, f.palette[s.c % f.palette.length] + "22");
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#ffffff88"; ctx.lineWidth = 0.8; ctx.stroke();
+      });
+    } else {
+      // PETALS_FLOAT / LEAVES_DRIFT: 3D fluttering figure-8 petals
+      seeds.slice(0, 14).forEach((s, i) => {
+        const life = (t * 0.24 * s.s + s.o) % 1;
+        const px = w * s.x + Math.sin(life * Math.PI * 3 + i) * 12 * s.z;
+        const py = h * (-0.1 + life * 1.2);
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(Math.sin(t * 2 + i) * 0.9);
+        ctx.scale(1, 0.55 + 0.45 * Math.cos(t * 3 + i));
+        ctx.globalAlpha = 0.45 + s.z * 0.5;
+        ctx.fillStyle = f.palette[s.c % f.palette.length];
+        ctx.beginPath();
+        ctx.moveTo(0, -s.r * 1.8 * s.z);
+        ctx.quadraticCurveTo(s.r * 1.8 * s.z, 0, 0, s.r * 1.8 * s.z);
+        ctx.quadraticCurveTo(-s.r * 1.8 * s.z, 0, 0, -s.r * 1.8 * s.z);
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+    ctx.globalAlpha = 1;
+  });
+  requestAnimationFrame(drawAll);
+}
 
 function unlockStudio(token, apiKey) {
-  adminIdToken = token;
-  adminApiKey = apiKey;
-  sessionStorage.setItem("tm_fest_id_token", token);
-  sessionStorage.setItem("tm_fest_api_key", apiKey);
-  document.getElementById("apiKey").value = apiKey;
+  adminIdToken = token || "";
+  adminApiKey = apiKey || "";
+  if (token) sessionStorage.setItem("tm_fest_id_token", token);
+  if (apiKey) sessionStorage.setItem("tm_fest_api_key", apiKey);
   document.getElementById("authGate").classList.add("hidden");
   document.getElementById("adminApp").classList.remove("hidden");
+  setSyncStatus(token ? "Auto-Sync Connected" : "Local Preview Mode", !token);
 }
 
 function lockStudio(msg) {
@@ -294,123 +590,44 @@ document.getElementById("authForm").addEventListener("submit", async (e) => {
   const errEl = document.getElementById("authErr");
   const btn = document.getElementById("authSubmitBtn");
   errEl.textContent = "";
-  if (!ADMIN_EMAILS.includes(email)) {
-    errEl.textContent = "Access denied: unauthorized email.";
-    return;
-  }
-  btn.disabled = true;
-  btn.textContent = "Verifying...";
+  if (!ADMIN_EMAILS.includes(email)) { errEl.textContent = "Access denied: unauthorized email."; return; }
+  btn.disabled = true; btn.textContent = "Verifying...";
   try {
     const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(apiKey)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+      method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password, returnSecureToken: true })
     });
     const data = await res.json();
-    if (!res.ok) {
-      errEl.textContent = data.error?.message || `Login failed (HTTP ${res.status})`;
-      return;
-    }
-    if (!ADMIN_EMAILS.includes((data.email || "").toLowerCase())) {
-      errEl.textContent = "Access denied: unauthorized account.";
-      return;
-    }
+    if (!res.ok) { errEl.textContent = data.error?.message || "Login failed"; return; }
+    if (!ADMIN_EMAILS.includes((data.email || "").toLowerCase())) { errEl.textContent = "Access denied."; return; }
     unlockStudio(data.idToken, apiKey);
   } catch (err) {
     errEl.textContent = "Network error while signing in.";
   } finally {
-    btn.disabled = false;
-    btn.textContent = "Unlock Admin Studio";
+    btn.disabled = false; btn.textContent = "Unlock Admin Studio";
   }
 });
 
-document.getElementById("logoutBtn").onclick = () => lockStudio("Signed out.");
-if (adminIdToken && adminApiKey) unlockStudio(adminIdToken, adminApiKey);
-
-document.getElementById("pullBtn").onclick = async () => {
-  const pid = document.getElementById("projId").value.trim();
-  const key = document.getElementById("apiKey").value.trim() || adminApiKey;
-  if (!key) { document.getElementById("statusMsg").textContent = "Enter Firebase Web API Key to pull directly."; return; }
-  const headers = adminIdToken ? { "Authorization": `Bearer ${adminIdToken}` } : {};
-  const res = await fetch(`https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents/app_config/festival_nav?key=${encodeURIComponent(key)}`, { headers });
-  if (res.status === 401 || res.status === 403) { lockStudio("Session expired or unauthorized. Please sign in again."); return; }
-  if (!res.ok) { document.getElementById("statusMsg").textContent = `Pull failed (HTTP ${res.status}). Check Firestore quota/rules.`; return; }
-  const doc = await res.json();
-  const payload = JSON.parse(doc.fields?.payloadJson?.stringValue || '{"schedules":[]}');
-  schedules = payload.schedules || [];
-  saveLocal();
-  document.getElementById("statusMsg").textContent = `Pulled ${schedules.length} schedule(s) from cloud.`;
-};
-document.getElementById("pushBtn").onclick = async () => {
-  const pid = document.getElementById("projId").value.trim();
-  const key = document.getElementById("apiKey").value.trim() || adminApiKey;
-  if (!key) { document.getElementById("statusMsg").textContent = "Enter Firebase Web API Key to push directly, or click Copy JSON."; return; }
-  const headers = { "Content-Type": "application/json" };
-  if (adminIdToken) headers["Authorization"] = `Bearer ${adminIdToken}`;
-  const res = await fetch(`https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents/app_config/festival_nav?key=${encodeURIComponent(key)}`, {
-    method: "PATCH",
-    headers,
-    body: JSON.stringify({ fields: { payloadJson: { stringValue: JSON.stringify(buildPayload(), null, 2) }, updatedAtMs: { integerValue: String(Date.now()) } } })
-  });
-  if (res.status === 401 || res.status === 403) { lockStudio("Session expired or unauthorized. Please sign in again."); return; }
-  document.getElementById("statusMsg").textContent = res.ok ? "Published to Firestore! User apps auto-sync within 6h." : `Push failed (HTTP ${res.status}). Check Firestore quota/admin rules.`;
-};
-
-// Live HTML5 Canvas rendering all 8 festival effect engines inside the nav pill
-const canvas = document.getElementById("fxCanvas"), ctx = canvas.getContext("2d");
-const seeds = Array.from({length:14}, (_,i)=>({x:0.08+(i*0.064), s:0.8+(i%4)*0.15, o:(i*0.23)%1, r:2+(i%3)*0.9, c:i%5}));
-function draw(ts) {
-  const dpr = window.devicePixelRatio || 1;
-  const w = canvas.clientWidth, h = canvas.clientHeight;
-  if (canvas.width !== w*dpr || canvas.height !== h*dpr) { canvas.width = w*dpr; canvas.height = h*dpr; }
-  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
-  const f = getPreviewFestival();
-  if (!f) {
-    requestAnimationFrame(draw);
-    return;
-  }
-  const phase = (ts % 5200) / 5200;
-  // top shimmer
-  const sx = (-w*0.25) + w*1.5*((1-phase)%1);
-  const grad = ctx.createLinearGradient(sx-90,0,sx+90,0);
-  grad.addColorStop(0,"transparent"); grad.addColorStop(.5,f.primary); grad.addColorStop(1,"transparent");
-  ctx.strokeStyle = grad; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0,1.5); ctx.lineTo(w,1.5); ctx.stroke();
-
-  seeds.forEach((s,i)=>{
-    const life = (phase*s.s + s.o) % 1;
-    const alpha = Math.sin(life*Math.PI) * (previewDark ? .85 : .68);
-    let col = f.palette[s.c % f.palette.length];
-    if (!previewDark && col.toLowerCase()==="#ffffff") col = f.primary;
-    ctx.globalAlpha = Math.max(0, alpha); ctx.fillStyle = col; ctx.strokeStyle = col;
-    if (f.style==="SNOW_FLAKES") {
-      const px = w*s.x + Math.sin(life*Math.PI*2)*8, py = h*(0.08+life*0.86);
-      ctx.beginPath(); ctx.arc(px,py,s.r,0,Math.PI*2); ctx.fill();
-    } else if (f.style==="DIYA_LANTERNS") {
-      const px = w*s.x + Math.sin(life*Math.PI*2)*7, py = h*(0.92-life*0.82);
-      ctx.beginPath(); ctx.ellipse(px,py,s.r*1.1,s.r*1.5,0,0,Math.PI*2); ctx.fill();
-    } else if (f.style==="CONFETTI_RAIN") {
-      const px = w*s.x + Math.cos(life*Math.PI*3)*9, py = h*(0.06+life*0.9);
-      ctx.save(); ctx.translate(px,py); ctx.rotate(life*Math.PI*3); ctx.fillRect(-s.r*1.2,-s.r*.5,s.r*2.4,s.r); ctx.restore();
-    } else if (f.style==="PETALS_FLOAT" || f.style==="LEAVES_DRIFT") {
-      const px = w*s.x + Math.sin(life*Math.PI*2.4)*14, py = h*(0.06+life*0.88);
-      ctx.save(); ctx.translate(px,py); ctx.rotate(life*Math.PI*2); ctx.beginPath(); ctx.ellipse(0,0,s.r*1.4,s.r*.7,0,0,Math.PI*2); ctx.fill(); ctx.restore();
-    } else if (f.style==="HEARTS_BUBBLES") {
-      const px = w*s.x + Math.sin(life*Math.PI*2)*6, py = h*(0.9-life*0.8);
-      ctx.beginPath(); ctx.arc(px,py,s.r*1.1,0,Math.PI*2); ctx.fill();
-    } else if (f.style==="FIREWORKS_BURST") {
-      if (i < 3) {
-        const cx = w*[.22,.54,.8][i], cy = h*[.38,.3,.42][i], loc = (phase*1.4 + i*.33)%1, rad = 4+loc*22;
-        for(let k=0;k<8;k++){ const a=k*Math.PI/4; ctx.beginPath(); ctx.arc(cx+Math.cos(a)*rad, cy+Math.sin(a)*rad, 1.8, 0, Math.PI*2); ctx.fill(); }
-      }
-    } else {
-      const px = w*s.x, py = h*(0.2 + s.o*0.65);
-      ctx.beginPath(); ctx.arc(px,py,s.r*.9,0,Math.PI*2); ctx.fill();
-    }
-  });
-  ctx.globalAlpha = 1;
-  requestAnimationFrame(draw);
+if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+  const lb = document.getElementById("localBypassBtn");
+  lb.classList.remove("hidden");
+  lb.onclick = () => unlockStudio("", "");
 }
 
-renderRegions(); renderCatalog(); saveLocal();
-setInterval(updatePreviewUI, 1000);
-requestAnimationFrame(draw);
+document.getElementById("logoutBtn").onclick = () => lockStudio("Signed out.");
+document.getElementById("themeBtn").onclick = () => {
+  previewDark = !previewDark;
+  document.body.classList.toggle("light-preview", !previewDark);
+};
+document.getElementById("searchBox").oninput = renderCatalog;
+document.getElementById("copyBtn").onclick = async () => {
+  await navigator.clipboard.writeText(JSON.stringify(buildPayload(), null, 2));
+  setSyncStatus("JSON Copied!");
+};
+
+if (adminIdToken && adminApiKey) unlockStudio(adminIdToken, adminApiKey);
+renderRegions();
+renderCatalog();
+document.getElementById("jsonOut").value = JSON.stringify(buildPayload(), null, 2);
+document.getElementById("schedCount").textContent = schedules.filter(s => s.enabled).length;
+requestAnimationFrame(drawAll);
