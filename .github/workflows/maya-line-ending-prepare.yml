@@ -64,7 +64,9 @@ jobs:
           mkdir -p "$stage/assets/story" "$stage/assets/og"
           cp -r assets/story/line-ending-converter "$stage/assets/story/"
           cp assets/og/tool-line-ending-converter.webp "$stage/assets/og/"
-          cp assets/image-cdn-manifest.json assets/og_cdn_map.json "$stage/assets/"
+          for map in image-cdn-manifest.json og_cdn_map.json; do
+            if [ -f "assets/$map" ]; then cp "assets/$map" "$stage/assets/"; else printf '{}\n' > "$stage/assets/$map"; fi
+          done
           cp firebase.json "$stage/"
           publisher="$PWD/scripts/publish-all-images.mjs"
           (cd "$stage" && node "$publisher")
