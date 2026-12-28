@@ -216,7 +216,7 @@ function renderSchedules() {
       </div>
       <div class="controls">
         <input type="date" value="${isoDate(s.startMs)}" onchange="updateSchedDate('${s.id}','startMs',this.value)" />
-        <span>→</span>
+        <span>to</span>
         <input type="date" value="${isoDate(s.endMs)}" onchange="updateSchedDate('${s.id}','endMs',this.value)" />
         <button onclick="toggleSched('${s.id}')">${s.enabled ? 'ON' : 'OFF'}</button>
         <button class="danger" onclick="removeSched('${s.id}')">Delete</button>
