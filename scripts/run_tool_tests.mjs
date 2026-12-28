@@ -2293,6 +2293,13 @@ export async function testTool(tool) {
   const { window } = dom;
   const { document } = window;
 
+  // jsdom omits the standard Encoding API. Use Node's real UTF-8 codecs,
+  // returning a typed array in the browser realm, rather than mocking conversion.
+  window.TextEncoder ??= class extends TextEncoder {
+    encode(input) { return new window.Uint8Array(super.encode(input)); }
+  };
+  window.TextDecoder ??= TextDecoder;
+
   // Browser stubs so tools don't throw on unavailable APIs.
   window.navigator.clipboard = { writeText: () => Promise.resolve() };
   window.navigator.share = () => Promise.resolve();

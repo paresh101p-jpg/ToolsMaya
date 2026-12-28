@@ -6,6 +6,7 @@ on:
       - '.github/workflows/maya-line-ending-prepare.yml'
       - 'tools/line-ending-converter.js'
       - 'scripts/release-tests/line-ending-converter.mjs'
+      - 'scripts/run_tool_tests.mjs'
 permissions:
   contents: write
 concurrency:
