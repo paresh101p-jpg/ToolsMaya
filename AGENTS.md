@@ -133,22 +133,14 @@ node scripts/verify_seo.mjs
 ```
 सभी URLs valid होने चाहिए, कोई Devanagari नहीं होना चाहिए blog में।
 
-### Step 7: Git Commit + Batched Push (10-Tool Batch Rule)
-- Har tool ke baad sirf local `git add` aur `git commit` karein.
-- `git pull --rebase --autostash origin master && git push origin master` **sirf har 10 tools complete hone ke baad** (ya jab user bole) ek saath karein, taaki Firebase Hosting ka daily storage quota (`429 RESOURCE_EXHAUSTED`) hit na ho.
-```bash
-git add .
-git commit -m "Add <tool-name> tool with SEO content"
-# Push only every 10 tools:
-git pull --rebase --autostash origin master
-git push origin master
-```
+### Step 7: Verified GitHub release (desktop or mobile)
+- Use the latest `.agents/skills/toolsmaya/SKILL.md` for the complete approved release. Start from current master in an isolated `maya/` branch, commit only scoped changes, and open a non-draft PR.
+- The main Firebase workflow requires the original quality and browser gates plus changed-file security, lint, internal link, prose, and candidate Lighthouse checks. A mobile client delegates browser/CLI work to GitHub Ubuntu; it does not need a desktop or a local Ollama server.
+- Never push unapproved tool changes directly to master, never bypass a failed gate, and never run a direct Firebase CLI upload. The verified Maya PR is merged and the main deployment workflow performs live verification.
+- AI is optional; use only approved free-tier providers and secrets. Never commit API keys, authorize paid fallback, or claim a detector proves human authorship.
 
 ### Step 8: Firebase Deploy
-```bash
-firebase deploy --only hosting:toolsmaya-web
-```
-लाइव हो जाएगा: `https://toolsmaya.com`
+Only `.github/workflows/firebase-deploy.yml` may deploy the website. Confirm its actual live verification before reporting success.
 
 ---
 
@@ -158,7 +150,7 @@ firebase deploy --only hosting:toolsmaya-web
 
 1. `tools_catalog.json` में `updatedAt` आज की तारीख कर दें
 2. `npm run build` चलाएं — सभी tool pages, blogs, sitemap, feeds auto-regenerate होंगे
-3. Commit, push, deploy
+3. Open an approved Maya PR; wait for the required gates, merge and live verification
 
 **यह सारा workflow हर नए टूल और हर टूल अपडेट पर follow करना अनिवार्य है।**
 
