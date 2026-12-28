@@ -12,7 +12,7 @@
 import fs from 'fs';
 import path from 'path';
 import { buildContent, landingTitle, metaFor } from './tool_content.mjs';
-import {readEditorial} from './editorial-content.mjs';
+import {readEditorial,escapeHtml} from './editorial-content.mjs';
 import {validateLanding,renderLandingDetails} from './release-quality.mjs';
 
 const SITE = 'https://toolsmaya.com';
@@ -22,15 +22,10 @@ const today = new Date().toISOString().split('T')[0];
 const catalog = JSON.parse(fs.readFileSync('tools_catalog.json', 'utf8'));
 const liveTools = catalog.tools.filter((t) => t.status === 'live');
 
-const esc = (v = '') =>
-  String(v)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+const esc = (v = '') => escapeHtml(v);
 
 const jsonld = (data) =>
-  `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+  `<script type="application/ld+json">${JSON.stringify(data).replace(/</g,'\\u003c')}</script>`;
 
 const CAT_COLORS = {
   'Developer & Security': ['#6366f1', '#8b5cf6'],
