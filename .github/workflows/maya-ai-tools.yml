@@ -1,5 +1,7 @@
 name: Free AI CLI diagnostics (no deployment)
 on:
+  push:
+    branches: [maya/openrouter-secret-compat-20261228]
   workflow_dispatch:
     inputs:
       engine:
@@ -14,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   diagnostic:
-    if: github.ref == 'refs/heads/master'
+    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/maya/openrouter-secret-compat-20261228'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -26,17 +28,17 @@ jobs:
           node-version: '22'
       - run: node --test scripts/free-ai.test.mjs
       - name: Check live free OpenRouter (no paid fallback)
-        if: inputs.engine == 'openrouter'
+        if: github.event_name == 'push' || inputs.engine == 'openrouter'
         env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER }}
           MAYA_AI_MAX_REQUESTS: '1'
         run: |
-          test -n "$OPENROUTER_API_KEY" || { echo "BLOCKED: OPENROUTER_API_KEY is not configured"; exit 1; }
+          test -n "$OPENROUTER_API_KEY" || { echo "BLOCKED: OPENROUTER_API_KEY or OPENROUTER is not configured"; exit 1; }
           node --input-type=module -e 'import {freeAI} from "./scripts/free-ai.mjs"; const result=JSON.parse(await freeAI("Return a JSON object with ok true.")); if(result.ok!==true)throw Error("Unexpected AI response"); console.log("OpenRouter response validated")'
       - name: Install and verify OpenCode CLI (free model only, isolated workspace)
         if: inputs.engine == 'opencode'
         env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER }}
         run: |
           npm install --global @opencode/cli
           opencode --version
