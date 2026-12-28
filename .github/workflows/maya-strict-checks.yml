@@ -72,7 +72,7 @@ jobs:
         run: |
           set -euo pipefail
           git diff --name-only "$BASE" HEAD > "$RUNNER_TEMP/maya-ai-changed.txt"
-          if ! grep -Eq '^scripts/free-ai\.mjs$|^\.github/workflows/maya-ai-tools\.yml$' "$RUNNER_TEMP/maya-ai-changed.txt"; then
+          if ! grep -Eq '^scripts/free-ai\.mjs$|^\.github/workflows/maya-ai-tools\.yml$|^\.github/workflows/maya-strict-checks\.yml$' "$RUNNER_TEMP/maya-ai-changed.txt"; then
             echo "No AI CLI changes"; exit 0
           fi
           npm install --global @opencode/cli
@@ -80,4 +80,10 @@ jobs:
           opencode run --help
           curl --fail --silent --show-error --location https://ollama.com/install.sh | sh
           ollama --version
-          # Model inference is opt-in in the diagnostic workflow; no models ever ship to Hosting.
+          # CPU-only model on a standard free runner; no files are kept or shipped to Hosting.
+          ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
+          for i in {1..30}; do if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then break; fi; sleep 2; done
+          ollama pull gemma4:e2b
+          response="$(timeout 180 ollama run gemma4:e2b "Answer with only the digit: what is 2+2?")"
+          echo "$response" | grep -Eq '(^|[^0-9])4([^0-9]|$)'
+          echo "Local Ollama inference verified"
