@@ -117,7 +117,7 @@ const FESTIVALS = [
 ].map(([id,name,badge,emoji,region,style,startMmDd,endMmDd,primary,palette]) => ({id,name,badgeText:`${emoji} ${badge}`,emoji,region,style,startMmDd,endMmDd,primary,palette}));
 
 const REGIONS = ["All","Global","USA & Americas","India & South Asia","Europe","Asia-Pacific","Middle East & Africa","Seasons & Fun"];
-let regionFilter = "All", previewDark = true, manualPresetId = "new_year_2027", manualOffset = 0;
+let regionFilter = "All", previewDark = true, manualOffset = 0;
 let schedules = JSON.parse(localStorage.getItem("tm_admin_fest_schedules") || "[]");
 
 function toStartMs(dateStr) { return new Date(dateStr + "T00:00:00").getTime(); }
@@ -149,7 +149,6 @@ function activeNow() {
 }
 
 function getPreviewFestival() {
-  if (manualPresetId) return getPreset(manualPresetId);
   const act = activeNow();
   if (act.length) {
     const slot = (Math.floor(Date.now()/120000) + manualOffset) % act.length;
@@ -157,7 +156,7 @@ function getPreviewFestival() {
     const p = getPreset(e.festivalId);
     return { ...p, badgeText: e.customBadgeText || p.badgeText, rotLabel: act.length > 1 ? ` • ${slot+1}/${act.length}` : "" };
   }
-  return getPreset("new_year_2027");
+  return null;
 }
 
 function renderRegions() {
@@ -170,7 +169,7 @@ function renderCatalog() {
   const list = FESTIVALS.filter(f => (regionFilter==="All" || f.region===regionFilter) && (!q || f.name.toLowerCase().includes(q) || f.region.toLowerCase().includes(q) || f.style.toLowerCase().includes(q)));
   document.getElementById("catCount").textContent = `${list.length}/${FESTIVALS.length}`;
   document.getElementById("catalogGrid").innerHTML = list.map(f => `
-    <div class="fest ${manualPresetId===f.id?'selected':''}">
+    <div class="fest">
       <div class="row" style="justify-content:space-between;">
         <b>${f.emoji} ${f.name}</b>
         <span class="sub">${f.style.replace('_',' ')}</span>
@@ -178,19 +177,16 @@ function renderCatalog() {
       <div class="sub">${f.region} • Default: ${f.startMmDd} to ${f.endMmDd}</div>
       <div class="dots">${f.palette.map(c=>`<span class="dot-c" style="background:${c}"></span>`).join("")}</div>
       <div class="controls">
-        <button onclick="previewFest('${f.id}')">Preview</button>
         <button class="primary" onclick="quickSchedule('${f.id}')">+ Schedule Date</button>
       </div>
     </div>`).join("");
 }
 
-function previewFest(id) { manualPresetId = id; renderCatalog(); updatePreviewUI(); }
 function quickSchedule(id) {
   const p = getPreset(id);
   const today = isoDate(Date.now());
   const nextWeek = isoDate(Date.now() + 6*86400000);
   schedules.unshift({ id: id+"_"+Date.now(), festivalId: id, customBadgeText: p.badgeText, startMs: toStartMs(today), endMs: toEndMs(nextWeek), enabled: true });
-  manualPresetId = null;
   saveLocal();
   renderCatalog();
   document.getElementById("statusMsg").textContent = `Scheduled ${p.name} (${today} to ${nextWeek}). Edit dates below anytime!`;
@@ -228,14 +224,22 @@ function renderSchedules() {
 
 function updatePreviewUI() {
   const f = getPreviewFestival();
-  document.getElementById("previewTitle").textContent = `${f.badgeText} • ${f.style}`;
+  const titleEl = document.getElementById("previewTitle");
   const badge = document.getElementById("navBadge");
-  badge.textContent = f.badgeText + (f.rotLabel || "");
-  badge.style.borderColor = f.primary;
+  if (!f) {
+    titleEl.textContent = "No active festival for today's date";
+    badge.textContent = "Normal Mode";
+    badge.style.display = "none";
+  } else {
+    titleEl.textContent = `${f.badgeText} • ${f.style}`;
+    badge.style.display = "block";
+    badge.textContent = f.badgeText + (f.rotLabel || "");
+    badge.style.borderColor = f.primary;
+  }
   const act = activeNow();
   const rotEl = document.getElementById("rotationStatus");
   const skipBtn = document.getElementById("skipBtn");
-  if (!manualPresetId && act.length > 1) {
+  if (act.length > 1) {
     const left = Math.max(0, Math.floor((120000 - (Date.now()%120000))/1000));
     rotEl.style.display = "inline-block";
     skipBtn.style.display = "inline-block";
@@ -267,7 +271,6 @@ document.getElementById("pullBtn").onclick = async () => {
   const doc = await res.json();
   const payload = JSON.parse(doc.fields?.payloadJson?.stringValue || '{"schedules":[]}');
   schedules = payload.schedules || [];
-  manualPresetId = null;
   saveLocal();
   document.getElementById("statusMsg").textContent = `Pulled ${schedules.length} schedule(s) from cloud.`;
 };
@@ -291,6 +294,10 @@ function draw(ts) {
   if (canvas.width !== w*dpr || canvas.height !== h*dpr) { canvas.width = w*dpr; canvas.height = h*dpr; }
   ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
   const f = getPreviewFestival();
+  if (!f) {
+    requestAnimationFrame(draw);
+    return;
+  }
   const phase = (ts % 5200) / 5200;
   // top shimmer
   const sx = (-w*0.25) + w*1.5*((1-phase)%1);

@@ -48,6 +48,10 @@
       {
         "source": "/stories/:slug",
         "destination": "/stories/:slug.html"
+      },
+      {
+        "source": "/admin-festival",
+        "destination": "/admin-festival-studio.html"
       }
     ],
     "headers": [

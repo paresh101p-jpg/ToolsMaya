@@ -2,6 +2,21 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isFestivalAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['paresh10p@gmail.com', 'paresh101p@gmail.com'];
+    }
+
+    function isValidFestivalNav(data) {
+      return data.keys().hasAll(['payloadJson', 'updatedAtMs'])
+        && data.keys().hasOnly(['payloadJson', 'updatedAtMs'])
+        && data.payloadJson is string
+        && data.payloadJson.size() <= 100000
+        && data.updatedAtMs is int
+        && data.updatedAtMs > 0;
+    }
+
     match /tool_stats/{slug} {
       allow read: if true;
 
@@ -98,6 +113,13 @@ service cloud.firestore {
         && request.resource.data.ratingSum <= resource.data.ratingSum + 5
         && request.resource.data.updatedAt == request.time;
 
+      allow delete: if false;
+    }
+
+    match /app_config/festival_nav {
+      allow read: if isFestivalAdmin();
+      allow create, update: if isFestivalAdmin()
+        && isValidFestivalNav(request.resource.data);
       allow delete: if false;
     }
 
