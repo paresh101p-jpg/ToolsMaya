@@ -7,7 +7,9 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { readEditorial, renderEditorialBody, validateEditorial } from './editorial-content.mjs';
+import { readEditorial, validateEditorial } from './editorial-content.mjs';
+import {renderApprovedGuide} from './render-approved-guide.mjs';
+import {imageChoices} from './og-resolver.mjs';
 import { callHumanizerModel, humanizeEditorialJson, scoreHumanization } from './humanize_blog.mjs';
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
@@ -19,54 +21,11 @@ export function syncEditorialBlogHtml(slug, editorialObj) {
   if (!fs.existsSync(blogPath)) {
     throw new Error(`Missing blog file: ${blogPath}`);
   }
-  let html = fs.readFileSync(blogPath, 'utf8');
-  const body = renderEditorialBody(editorialObj);
-  const toolLabel = (editorialObj.title || slug).replace(/\s+Guide$/i, '').trim();
-  const storyCard = `<section style="margin-top:20px;padding:18px;border-radius:14px;background:linear-gradient(135deg,rgba(99,102,241,0.18),rgba(14,165,233,0.15));border:1px solid rgba(125,211,252,0.35);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
-        <div>
-          <strong style="font-size:1.05rem;display:block;margin-bottom:4px;">📱 View Interactive Web Story</strong>
-          <span style="font-size:0.9rem;opacity:0.85;">Explore a visual walkthrough of ${toolLabel}.</span>
-        </div>
-        <a href="/stories/${slug}" style="padding:10px 18px;border-radius:999px;background:#3b82f6;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;">Open Web Story →</a>
-      </section>`;
-
-  if (/<div data-editorial="verified-source">[\s\S]*?<\/section><\/div>/.test(html)) {
-    html = html.replace(/<div data-editorial="verified-source">[\s\S]*?<\/section><\/div>/, body);
-  } else if (/<div data-editorial-body="true">[\s\S]*?<\/section><\/div>/.test(html)) {
-    html = html.replace(/<div data-editorial-body="true">[\s\S]*?<\/section><\/div>/, body);
-  } else {
-    html = html.replace(/(<\/figure>\s*)[\s\S]*?(<\/article>)/, `$1\n  ${body}\n  ${storyCard}\n  $2`);
-  }
-
-  // Normalize any plain/ghost Web Story link to the standard promo card
-  html = html.replace(
-    new RegExp(`<p[^>]*>\\s*<a[^>]*href="/stories/${slug}"[^>]*>[\\s\\S]*?Web Story[\\s\\S]*?</a>\\s*</p>`, 'i'),
-    storyCard
-  );
-
-  // Sync FAQPage JSON-LD schema so release-gate.mjs deepEqual passes 100%
-  if (Array.isArray(editorialObj.faqs) && editorialObj.faqs.length > 0) {
-    html = html.replace(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/g, (full, jsonStr) => {
-      try {
-        const obj = JSON.parse(jsonStr);
-        if (obj && obj['@type'] === 'Article' && editorialObj.updated) {
-          obj.dateModified = editorialObj.updated;
-          return `<script type="application/ld+json">${JSON.stringify(obj)}</script>`;
-        }
-        if (obj && obj['@type'] === 'FAQPage') {
-          obj.mainEntity = editorialObj.faqs.map(([q, ans]) => ({
-            '@type': 'Question',
-            name: q,
-            acceptedAnswer: { '@type': 'Answer', text: ans }
-          }));
-          return `<script type="application/ld+json">${JSON.stringify(obj)}</script>`;
-        }
-      } catch {}
-      return full;
-    });
-  }
-
-  fs.writeFileSync(blogPath, html, 'utf8');
+  const catalog=JSON.parse(fs.readFileSync('tools_catalog.json','utf8'));
+  const tool=catalog.tools.find(t=>t.slug===slug&&t.status==='live');
+  if(!tool)throw Error('Missing live catalog entry '+slug);
+  const html=renderApprovedGuide(fs.readFileSync(blogPath,'utf8'),slug,editorialObj,tool,imageChoices(slug,tool.imageUrl));
+  fs.writeFileSync(blogPath,html,'utf8');
   return blogPath;
 }
 
