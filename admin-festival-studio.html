@@ -59,10 +59,27 @@
   .live-tag { background: rgba(16,185,129,.22); color: #6ee7b7; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px; }
   .status { font-size: 12px; color: #6ee7b7; margin-top: 8px; }
   textarea { width: 100%; min-height: 110px; background: #0a1019; color: #93c5fd; border: 1px solid var(--border); border-radius: 12px; padding: 10px; font-family: ui-monospace, monospace; font-size: 12px; }
+  .auth-gate { position: fixed; inset: 0; z-index: 9999; background: #070d16; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .auth-card { width: 100%; max-width: 400px; background: var(--panel); border: 1px solid var(--border); border-radius: 22px; padding: 28px 24px; display: grid; gap: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+  .auth-card h2 { margin: 0; font-size: 20px; }
+  .auth-card input { width: 100%; padding: 11px 13px; }
+  .auth-err { color: #fca5a5; font-size: 12px; min-height: 16px; }
+  .hidden { display: none !important; }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="auth-gate" id="authGate">
+  <form class="auth-card" id="authForm">
+    <h2>🔒 Admin Login Required</h2>
+    <div class="sub">Sign in with your authorized Firebase admin account to open Festival Nav Studio.</div>
+    <input id="authEmail" type="email" placeholder="Admin email (e.g. paresh10p@gmail.com)" required autocomplete="username" />
+    <input id="authPass" type="password" placeholder="Firebase Auth password" required autocomplete="current-password" />
+    <input id="authApiKey" type="password" placeholder="Firebase Web API Key" required />
+    <button type="submit" class="primary" id="authSubmitBtn">Unlock Admin Studio</button>
+    <div class="auth-err" id="authErr"></div>
+  </form>
+</div>
+<div class="wrap hidden" id="adminApp">
   <header>
     <div>
       <h1>Tools Maya Admin - 108+ World Festival Nav Studio</h1>
@@ -70,7 +87,8 @@
     </div>
     <div class="controls">
       <button id="themeBtn">Switch Light / Dark Preview</button>
-      <button class="primary" id="copyBtn">Copy JSON for Firestore</button>
+      <button class="primary" id="copyBtn">Copy JSON for Firestore</button>
+      <button class="danger" id="logoutBtn">Logout</button>
     </div>
   </header>
 
@@ -135,7 +153,7 @@
   </div>
 </div>
 
-<script src="/assets/js/admin-festival-studio.js?v=20261228d"></script>
+<script src="/assets/js/admin-festival-studio.js?v=20261228e"></script>
 </body>
 </html>
 

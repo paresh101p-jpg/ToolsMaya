@@ -263,10 +263,77 @@ document.getElementById("copyBtn").onclick = async () => {
   await navigator.clipboard.writeText(JSON.stringify(buildPayload(), null, 2));
   document.getElementById("statusMsg").textContent = "Copied JSON! Paste into Firestore app_config/festival_nav (payloadJson field).";
 };
+const ADMIN_EMAILS = ["paresh10p@gmail.com", "paresh101p@gmail.com"];
+let adminIdToken = sessionStorage.getItem("tm_fest_id_token") || "";
+let adminApiKey = sessionStorage.getItem("tm_fest_api_key") || "";
+
+function unlockStudio(token, apiKey) {
+  adminIdToken = token;
+  adminApiKey = apiKey;
+  sessionStorage.setItem("tm_fest_id_token", token);
+  sessionStorage.setItem("tm_fest_api_key", apiKey);
+  document.getElementById("apiKey").value = apiKey;
+  document.getElementById("authGate").classList.add("hidden");
+  document.getElementById("adminApp").classList.remove("hidden");
+}
+
+function lockStudio(msg) {
+  adminIdToken = "";
+  sessionStorage.removeItem("tm_fest_id_token");
+  sessionStorage.removeItem("tm_fest_api_key");
+  document.getElementById("adminApp").classList.add("hidden");
+  document.getElementById("authGate").classList.remove("hidden");
+  document.getElementById("authErr").textContent = msg || "";
+}
+
+document.getElementById("authForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = document.getElementById("authEmail").value.trim().toLowerCase();
+  const password = document.getElementById("authPass").value;
+  const apiKey = document.getElementById("authApiKey").value.trim();
+  const errEl = document.getElementById("authErr");
+  const btn = document.getElementById("authSubmitBtn");
+  errEl.textContent = "";
+  if (!ADMIN_EMAILS.includes(email)) {
+    errEl.textContent = "Access denied: unauthorized email.";
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = "Verifying...";
+  try {
+    const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(apiKey)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password, returnSecureToken: true })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      errEl.textContent = data.error?.message || `Login failed (HTTP ${res.status})`;
+      return;
+    }
+    if (!ADMIN_EMAILS.includes((data.email || "").toLowerCase())) {
+      errEl.textContent = "Access denied: unauthorized account.";
+      return;
+    }
+    unlockStudio(data.idToken, apiKey);
+  } catch (err) {
+    errEl.textContent = "Network error while signing in.";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Unlock Admin Studio";
+  }
+});
+
+document.getElementById("logoutBtn").onclick = () => lockStudio("Signed out.");
+if (adminIdToken && adminApiKey) unlockStudio(adminIdToken, adminApiKey);
+
 document.getElementById("pullBtn").onclick = async () => {
-  const pid = document.getElementById("projId").value.trim(), key = document.getElementById("apiKey").value.trim();
+  const pid = document.getElementById("projId").value.trim();
+  const key = document.getElementById("apiKey").value.trim() || adminApiKey;
   if (!key) { document.getElementById("statusMsg").textContent = "Enter Firebase Web API Key to pull directly."; return; }
-  const res = await fetch(`https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents/app_config/festival_nav?key=${encodeURIComponent(key)}`);
+  const headers = adminIdToken ? { "Authorization": `Bearer ${adminIdToken}` } : {};
+  const res = await fetch(`https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents/app_config/festival_nav?key=${encodeURIComponent(key)}`, { headers });
+  if (res.status === 401 || res.status === 403) { lockStudio("Session expired or unauthorized. Please sign in again."); return; }
   if (!res.ok) { document.getElementById("statusMsg").textContent = `Pull failed (HTTP ${res.status}). Check Firestore quota/rules.`; return; }
   const doc = await res.json();
   const payload = JSON.parse(doc.fields?.payloadJson?.stringValue || '{"schedules":[]}');
@@ -275,13 +342,17 @@ document.getElementById("pullBtn").onclick = async () => {
   document.getElementById("statusMsg").textContent = `Pulled ${schedules.length} schedule(s) from cloud.`;
 };
 document.getElementById("pushBtn").onclick = async () => {
-  const pid = document.getElementById("projId").value.trim(), key = document.getElementById("apiKey").value.trim();
+  const pid = document.getElementById("projId").value.trim();
+  const key = document.getElementById("apiKey").value.trim() || adminApiKey;
   if (!key) { document.getElementById("statusMsg").textContent = "Enter Firebase Web API Key to push directly, or click Copy JSON."; return; }
+  const headers = { "Content-Type": "application/json" };
+  if (adminIdToken) headers["Authorization"] = `Bearer ${adminIdToken}`;
   const res = await fetch(`https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents/app_config/festival_nav?key=${encodeURIComponent(key)}`, {
     method: "PATCH",
-    headers: {"Content-Type":"application/json"},
+    headers,
     body: JSON.stringify({ fields: { payloadJson: { stringValue: JSON.stringify(buildPayload(), null, 2) }, updatedAtMs: { integerValue: String(Date.now()) } } })
   });
+  if (res.status === 401 || res.status === 403) { lockStudio("Session expired or unauthorized. Please sign in again."); return; }
   document.getElementById("statusMsg").textContent = res.ok ? "Published to Firestore! User apps auto-sync within 6h." : `Push failed (HTTP ${res.status}). Check Firestore quota/admin rules.`;
 };
 
