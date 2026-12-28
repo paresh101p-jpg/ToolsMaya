@@ -50,7 +50,7 @@ export function mount(container) {
           </div>
           <div>
             <label for="tip-tax-rate" style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Sales Tax Rate (%)</label>
-            <input id="tip-tax-rate" type="number" min="0" max="100" step="0.01" value="8" style="${inputStyle}" />
+            <input id="tip-tax-rate" type="number" min="0" max="100" step="0.01" value="0" style="${inputStyle}" />
           </div>
           <div style="display:flex;align-items:end;gap:8px;min-width:0;padding-bottom:8px;">
             <input id="tip-pre-tax" type="checkbox" style="width:16px;height:16px;cursor:pointer;" />
