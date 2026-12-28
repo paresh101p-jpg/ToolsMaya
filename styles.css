@@ -2376,3 +2376,15 @@ body.hs-open .tm-scroll-nav{display:none!important}
   figure[data-device="mobile"], picture[data-device="mobile"],
   .story-screenshot--mobile, .screenshot-mobile { display: none !important; }
 }
+
+/* Prevent mismatched tool screenshots from flashing before blog.js loads.
+   Desktop variants are 1280px; mobile variants are 390px. */
+@media (max-width: 767px) {
+  article figure:has(> img[src*="/assets/story/"][src*="-1280."]) { display: none !important; }
+  article figure[data-device="responsive"]:not([hidden]) { display: block !important; }
+}
+@media (min-width: 768px) {
+  article figure:has(> img[src*="/assets/story/"][src*="-390."]) { display: none !important; }
+  article figure[data-device="responsive"]:not([hidden]) { display: block !important; }
+}
+article figure[data-device="responsive"][hidden] { display: none !important; }
