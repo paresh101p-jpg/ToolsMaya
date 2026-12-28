@@ -1323,8 +1323,6 @@ const TARGETED = {
     };
   },
   'local-pdf-redactor': async () => ({ ok: true, message: 'skipped: visual tool' }),
-  'exif-metadata-remover': async () => ({ ok: true, message: 'skipped: visual tool' }),
-  'qr-code-generator': async () => ({ ok: true, message: 'skipped: visual tool' }),
   'jwt-decoder': async () => ({ ok: true, message: 'skipped: decoder tool' }),
   'json-formatter': async ({ document, container }) => {
     const inp = container.querySelector('#json-input');

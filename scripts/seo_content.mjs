@@ -1859,33 +1859,6 @@ export const TOOL_CONTENT = {
     ]
   },
 
-  'jet-lag-recovery-planner': {
-    tagline: 'Calculate your time shift and get a day-by-day sleep and light-exposure jet lag plan, entirely in your browser.',
-    intro: 'Crossing several time zones leaves your body clock out of sync with the local clock. This planner reads the timezone data already built into your browser, works out the exact hour difference between your departure and arrival cities, and tells you whether you are flying east or west. From there it builds a practical adjustment plan with suggested bedtimes, wake times and light-exposure windows for the days before and after your flight.\n\nThe guidance follows a simple principle: eastward travel calls for earlier sleep and morning daylight, while westward travel calls for later sleep and evening daylight. The plan is a general wellness guide, not medical advice, and it never sends your route or dates to a server. Pick your timezones, choose a travel date and build your plan in seconds.',
-    features: [
-      '17 common IANA timezone presets across the Americas, Europe, Africa, Asia and Oceania',
-      'Automatic east or west time-shift detection with daylight-saving awareness',
-      'Day-by-day bedtime and wake-time schedule before and after travel',
-      'Morning versus evening light-exposure recommendations',
-      'Live 0-100% progress indicator and quick travel tips',
-      '100% client-side with no API, account or upload'
-    ],
-    steps: [
-      'Choose the timezone you are departing from and the one you are travelling to.',
-      'Select your travel date so daylight-saving differences are handled correctly.',
-      'Click Build My Jet Lag Plan and watch the live progress reach 100%.',
-      'Read the time shift, adjustment days and personalized quick advice.',
-      'Follow the day-by-day bedtime, wake and light schedule in the table.'
-    ],
-    faqs: [
-      { q: 'How is the time shift calculated?', a: 'The tool reads the UTC offset of both selected timezones on your travel date using your browser\'s built-in timezone database, then finds the shortest difference between them.' },
-      { q: 'Do I need an API key or internet connection?', a: 'No. Timezone data comes from the browser itself, so the whole planner works offline once the page is loaded.' },
-      { q: 'How many days does it take to recover from jet lag?', a: 'A common rule is about one day per hour of time shift. This planner uses a slightly gentler estimate and spreads the adjustment across the days before and after travel.' },
-      { q: 'Should I seek morning or evening light?', a: 'Generally seek morning light after flying east and evening light after flying west. The plan shows the right window for each day.' },
-      { q: 'Is this medical advice?', a: 'No. It is a general wellness guide. For sleep disorders or medication questions, speak to a doctor before travelling.' },
-      { q: 'Is my travel data uploaded?', a: 'No. Your route and dates stay in your browser and nothing is stored or shared.' }
-    ]
-  },
 
   'passport-validity-visa-expiry-checker': {
     tagline: 'Check passport validity against destination rules and travel dates, plus visa expiry overlap, right in your browser.',
@@ -2573,33 +2546,6 @@ export const TOOL_CONTENT = {
     ]
   },
 
-  'unit-converter': {
-    tagline: 'Unit converter — length, weight, temperature, volume, area, speed, and time with instant results.',
-    intro: [
-      'Converting units should not require a dozen browser tabs or an app install. This converter handles length, weight, temperature, volume, area, speed, and time in one place, with results that update as you type. Everything is calculated in your browser — no values are uploaded or stored.',
-      'Pick the category, enter your value, choose the input and output units, and read the converted result instantly. Common conversions such as kilometres to miles, Celsius to Fahrenheit, kilograms to pounds, and litres to gallons are all covered.'
-    ],
-    features: [
-      ['Seven unit categories', 'Length, weight, temperature, volume, area, speed, and time — all in one converter.'],
-      ['Instant conversion', 'Results update immediately as you type or change units.'],
-      ['Common conversions', 'Kilometres to miles, Celsius to Fahrenheit, kilograms to pounds, litres to gallons, and more.'],
-      ['Nothing uploaded', 'All calculations run in your browser tab — nothing is uploaded or stored.'],
-      ['No sign-up', 'Open and use instantly. No account, no email, no watermark.'],
-    ],
-    steps: [
-      'Choose a unit category (length, weight, temperature, volume, area, speed, or time).',
-      'Enter the value you want to convert.',
-      'Select the input unit and the output unit.',
-      'Read the converted result instantly.',
-    ],
-    faqs: [
-      ['Is the unit converter free?', 'Yes. There is no account, no watermark and no daily limit.'],
-      ['Does it upload my values?', 'No. The conversion runs entirely in your browser tab. Nothing is sent to a server.'],
-      ['Does it work on a phone?', 'Yes. The layout is responsive and Tools Maya can be installed as a web app.'],
-      ['Can I use it offline?', 'Yes. Once loaded, the page works offline as a PWA.'],
-      ['How many unit categories are supported?', 'Seven: length, weight, temperature, volume, area, speed, and time.']
-    ]
-  },
 
   'bmi-calculator': {
     tagline: 'BMI calculator — adult and child BMI, pregnancy weight-gain ranges, waist risk and trend tracking.',
@@ -3535,69 +3481,6 @@ export const TOOL_CONTENT = {
       ["Can I estimate the student loan interest tax deduction?", "Yes. The calculator estimates deductible interest up to $2,500 per year and applies an approximate AGI phaseout (Single/HOH $80k–$95k, MFJ $165k–$195k; MFS generally not eligible). Confirm with a tax professional."],
       ["Is my loan data uploaded or stored?", "No. All calculations run locally in your browser. Tools Maya does not upload your balances, income, or results to a server."],
       ["Is the US Student Loan Payoff Calculator free?", "Yes. It is 100% free to use with no sign-up, no ads, and no paywall."]
-    ]
-  },
-  'tdee-calorie-calculator': {
-    tagline: "TDEE & Calorie Macro Calculator — free, private, and instant browser tool by Tools Maya.",
-    intro: [
-      "TDEE & Calorie Macro Calculator is a focused, no-nonsense utility for a task that should not need an app install or an account. Enter your values, read the answer, and copy it where you need it — all on your device.",
-      "Everything is calculated locally in your browser, so you can try as many variations as you like without worrying about privacy. No values are uploaded or stored anywhere."
-    ],
-    features: [
-      "BMR via Mifflin-St Jeor, Harris-Benedict (revised) or Katch-McArdle formula — pick the equation that fits your data.",
-      "Body fat percentage input for Katch-McArdle lean mass calculation (more accurate for athletic builds).",
-      "Metric (kg/cm) and Imperial (lbs/ft) unit toggle with automatic conversion.",
-      "Customizable macro ratios (protein / carbs / fat % and grams) — type your own or use a preset.",
-      "Goal presets for fat loss (-500 kcal), maintenance, and lean muscle gain (+300 kcal), plus a custom offset.",
-      "Per-meal calorie and macro split for 1–8 meals/day.",
-      "Macro preset quick buttons: Balanced, High Protein, Low Carb, Keto.",
-      "Shareable result link and embeddable iframe widget — send your numbers to anyone.",
-    ],
-    steps: [
-      "Open TDEE & Calorie Macro Calculator — nothing to install, no sign-up, everything runs in your browser.",
-      "Enter your sex, age, weight, height, and choose metric or imperial units.",
-      "Pick your activity level and a BMR formula (Mifflin-St Jeor is the default).",
-      "Choose a goal preset or set a custom calorie offset, then set your macro split and meals per day.",
-      "Read BMR, maintenance TDEE, daily target, macro grams, and the per-meal split — then copy or share the result link.",
-    ],
-    faqs: [
-      ["What is TDEE?", "TDEE (Total Daily Energy Expenditure) is the total number of calories you burn in a day, including your resting metabolism (BMR) and daily activity."],
-      ["Which BMR formula should I use?", "Mifflin-St Jeor is the most widely used and accurate for most people. Katch-McArdle is better if you know your body fat percentage; Harris-Benedict is the older revised standard."],
-      ["Is my data uploaded anywhere?", "No. All calculations run locally in your browser. Nothing is sent to a server and no account is required."],
-      ["Can I share my result?", "Yes. Use 'Copy Result Link' to generate a shareable URL that recreates your exact inputs, or embed it with the iframe code."],
-      ["Do macro percentages have to add to 100%?", "Not strictly — if they don't, grams are still calculated from your daily target, and a warning appears."],
-      ["Is this tool free?", "Yes. It is 100% free with no sign-up, no ads, and no paywall."]
-    ]
-  },
-  'compound-interest-calculator': {
-    tagline: "Compound Interest Calculator — free, private, and instant browser tool by Tools Maya.",
-    intro: [
-      "Compound Interest Calculator helps you make smarter money decisions without handing your numbers to a third party. Enter your own figures and get instant totals, schedules, and trade-offs — all calculated locally in your browser.",
-      "No sign-up, no quote forms, and no data uploaded. Whether you are comparing loan offers, planning tax, or estimating monthly payments, everything stays on your device and nothing is stored on a server."
-    ],
-    features: [
-      "Recurring contributions: monthly, annual, or one-time deposits alongside your initial principal.",
-      "Tax rate on gains with after-tax and inflation-adjusted (real) values.",
-      "Milestone timeline ($100k / $250k / $500k / $1M) plus custom targets you define.",
-      "Side-by-side scenario comparison of two different rates or contribution amounts.",
-      "Withdrawal / decumulation phase projection to see how long your money lasts in retirement.",
-      "Currency selector (USD, EUR, GBP, INR, CAD, AUD) saved in your browser.",
-      "Year-by-year schedule with CSV export.",
-      "Shareable result link and embeddable iframe widget.",
-    ],
-    steps: [
-      "Open Compound Interest Calculator — no sign-up, everything calculated in your browser.",
-      "Enter your initial principal, regular contribution, interest rate, time horizon, and compounding frequency.",
-      "Add an estimated inflation rate and tax on gains to see net, real-world results.",
-      "Review the future value, taxes, inflation-adjusted value, milestone years, and year-by-year table.",
-      "Export CSV, copy the summary, compare two scenarios side by side, or share the result link.",
-    ],
-    faqs: [
-      ["What is compound interest?", "It's interest earned on both your original principal and the interest already accumulated — so your money grows faster over time."],
-      ["Does the calculator account for taxes and inflation?", "Yes. You can enter a tax rate on gains and an inflation rate to see after-tax and inflation-adjusted (real) values."],
-      ["Can I compare two scenarios?", "Yes. The side-by-side comparison lets you test two different interest rates or contribution amounts at once."],
-      ["Is my financial data uploaded?", "No. All calculations run locally in your browser. Nothing is stored or sent to a server."],
-      ["Is this tool free?", "Yes. It is 100% free with no sign-up, no ads, and no paywall."]
     ]
   },
   'us-rmd-calculator': {
