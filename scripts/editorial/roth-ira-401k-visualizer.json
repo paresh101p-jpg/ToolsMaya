@@ -155,7 +155,17 @@
       ]
     }
   },
+  "example": {
+    "input": "Target annual retirement spending of $40,000, estimated Social Security of $0/month, state tax rate of 0%, and safe withdrawal rate of 4%.",
+    "expected": "FIRE target portfolio of $1,000,000 ($40,000 divided by 0.04)."
+  },
   "research": {
+    "ideaSource": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits",
+    "keyword": "401k roth ira calculator fire",
+    "market": "US",
+    "volume": null,
+    "provider": null,
+    "checkedAt": "2026-12-27",
     "selection": {
       "chosenSlug": "roth-ira-401k-visualizer",
       "approvedAt": "2026-12-27",
