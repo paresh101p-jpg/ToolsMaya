@@ -1255,11 +1255,18 @@ const TARGETED = {
     const bill = container.querySelector('#tip-bill');
     const pct = container.querySelector('#tip-percent');
     const out = container.querySelector('#res-tip');
-    if (!bill || !pct || !out) return { ok: true, message: 'skipped: missing tip controls' };
-    bill.value = '100'; pct.value = '20';
-    bill.dispatchEvent(new windowEvent(document, 'input'));
-    pct.dispatchEvent(new windowEvent(document, 'input'));
-    return { ok: /20/.test(out.textContent || ''), message: 'tip 20% of 100', actual: out.textContent };
+    const tax = container.querySelector('#tip-tax-rate');
+    const pre = container.querySelector('#tip-pre-tax');
+    const total = container.querySelector('#res-total');
+    if (!bill || !pct || !out || !tax || !pre || !total) return { ok: false, message: 'missing tip controls' };
+    bill.value = '100'; pct.value = '20'; tax.value = '10'; pre.checked = true;
+    for (const el of [bill,pct,tax]) el.dispatchEvent(new windowEvent(document, 'input'));
+    pre.dispatchEvent(new windowEvent(document, 'change'));
+    const preTip=out.textContent.trim(),preTotal=total.textContent.trim();
+    pre.checked=false;
+    pre.dispatchEvent(new windowEvent(document, 'change'));
+    const postTip=out.textContent.trim(),postTotal=total.textContent.trim();
+    return { ok: preTip==='$20.00'&&preTotal==='$130.00'&&postTip==='$22.00'&&postTotal==='$132.00', message: 'explicit $100 bill, 10% sales tax and 20% pre/post-tax tip', actual: [preTip,preTotal,postTip,postTotal].join(', ') };
   },
   'hourly-to-salary-overtime': async ({ document, container }) => {
     const rate = container.querySelector('#hr-rate');
