@@ -77,6 +77,18 @@ async function verify(expected){
   }
   throw last;
 }
+// Public network and browser startup can intermittently delay tool rendering.
+// A single fresh-context retry is permitted only for Playwright timeouts;
+// incorrect results, browser errors and persistent timeouts still fail release.
+async function runLiveCase(run,slug,name){
+  try{return await run();}
+  catch(error){
+    if(error?.name!=='TimeoutError')throw error;
+    console.warn('LIVE BROWSER RETRY '+slug+' '+name+': '+error.message);
+    await wait(2000);
+    return await run();
+  }
+}
 async function liveBrowser(slugs){
   if(!slugs.length){console.log('No managed tool cases in this release scope; exact homepage verified only.');return;}
   const {chromium}=await import('playwright');
@@ -89,7 +101,9 @@ async function liveBrowser(slugs){
       validateCases(cases);
       // The complete contract already ran before deployment; recheck the real
       // normal expected-result scenario against the actual live site at both sizes.
-      count+=await runBrowser(browser,slug,cases.filter(c=>c.kind==='normal'),SITE);
+      for(const c of cases.filter(c=>c.kind==='normal')){
+        count+=await runLiveCase(()=>runBrowser(browser,slug,[c],SITE),slug,c.name);
+      }
     }
     console.log('LIVE BROWSER PASS '+count+' primary desktop/mobile cases');
   }finally{await browser.close();}
@@ -106,7 +120,17 @@ async function main(){
     assert.equal(canonicalDigest(Buffer.from(transformed),sha256(original)),sha256(original));
     assert.notEqual(canonicalDigest(Buffer.from(transformed+'<script>bad()</script>'),sha256(original)),sha256(original));
     assert.throws(()=>canonicalDigest(Buffer.from(transformed.replace(encode(SUPPORT,18),encode('other@example.com',18))),sha256(original)));
-    console.log('PASS live manifest, exact hashes and narrowly verified Cloudflare email transform');return;
+    let attempts=0;
+    const transient=Object.assign(new Error('test-only timeout'),{name:'TimeoutError'});
+    assert.equal(await runLiveCase(async()=>{if(++attempts===1)throw transient;return 2;},'self-test','retry'),2);
+    assert.equal(attempts,2);
+    attempts=0;
+    await assert.rejects(runLiveCase(async()=>{attempts++;throw new Error('incorrect result');},'self-test','assertion'),/incorrect result/);
+    assert.equal(attempts,1);
+    attempts=0;
+    await assert.rejects(runLiveCase(async()=>{attempts++;throw transient;},'self-test','persistent timeout'),/test-only timeout/);
+    assert.equal(attempts,2);
+    console.log('PASS live manifest, exact hashes, narrowly verified Cloudflare email transform and bounded timeout retry');return;
   }
   const sha=val('--sha'),slugs=scope(val('--scope')??'null');
   const expected=manifest(sha,slugs);

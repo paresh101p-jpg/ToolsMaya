@@ -56,13 +56,34 @@ jobs:
         run: |
           set -euo pipefail
           git diff --name-only "$BASE" HEAD > "$RUNNER_TEMP/maya-changed.txt"
-          if ! grep -Eq '^blog/[a-z0-9-]+\.html$|^scripts/editorial/[a-z0-9-]+\.json$' "$RUNNER_TEMP/maya-changed.txt"; then
+          if ! grep -Eq '^blog/[a-z0-9-]+\.html$|^scripts/editorial/[a-z0-9-]+\.json$|^scripts/ci-prose\.mjs$' "$RUNNER_TEMP/maya-changed.txt"; then
             echo "No article prose changed"; exit 0
           fi
           go install github.com/errata-ai/vale/v3/cmd/vale@v3.12.0
           curl --fail --retry 2 --location https://languagetool.org/download/LanguageTool-6.6.zip -o "$RUNNER_TEMP/lt.zip"
           unzip -q "$RUNNER_TEMP/lt.zip" -d "$RUNNER_TEMP"
           export MAYA_LT_JAR="$RUNNER_TEMP/LanguageTool-6.6/languagetool-commandline.jar"
-          node scripts/ci-prose.mjs "$BASE"
+          node scripts/ci-prose.mjs "$BASE" --self-test
       - name: Free AI router unit tests (no API calls)
         run: node --test scripts/free-ai.test.mjs
+      - name: Verify OpenCode and local Ollama CLI installation
+        env:
+          BASE: ${{ steps.scope.outputs.base }}
+        run: |
+          set -euo pipefail
+          git diff --name-only "$BASE" HEAD > "$RUNNER_TEMP/maya-ai-changed.txt"
+          if ! grep -Eq '^scripts/free-ai\.mjs$|^\.github/workflows/maya-ai-tools\.yml$|^\.github/workflows/maya-strict-checks\.yml$' "$RUNNER_TEMP/maya-ai-changed.txt"; then
+            echo "No AI CLI changes"; exit 0
+          fi
+          npm install --global @opencode/cli
+          opencode --version
+          opencode run --help
+          curl --fail --silent --show-error --location https://ollama.com/install.sh | sh
+          ollama --version
+          # CPU-only model on a standard free runner; no files are kept or shipped to Hosting.
+          ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
+          for i in {1..30}; do if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then break; fi; sleep 2; done
+          ollama pull gemma4:e2b
+          response="$(timeout 180 ollama run gemma4:e2b "Answer with only the digit: what is 2+2?")"
+          echo "$response" | grep -Eq '(^|[^0-9])4([^0-9]|$)'
+          echo "Local Ollama inference verified"
