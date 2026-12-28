@@ -57,7 +57,7 @@
   ],
   "sources": [
     {
-      "label": "Consumer Financial Protection Bureau — Everyday Budgeting & Spending Tips",
+      "label": "Consumer Financial Protection Bureau: Everyday Budgeting & Spending Tips",
       "url": "https://www.consumerfinance.gov/consumer-tools/",
       "claim": "General consumer guidance on reviewing bills and managing everyday spending accurately."
     }
@@ -128,7 +128,7 @@
     ]
   },
   "landing": {
-    "title": "US Tip Calculator & Itemized Bill Splitter — Free | Tools Maya",
+    "title": "US Tip Calculator & Itemized Bill Splitter: Free | Tools Maya",
     "description": "Calculate pre-tax or post-tax tips, split checks equally or by dish, round totals up, and download a .txt summary.",
     "tagline": "Fast tip math and fair itemized bill splitting for any table size.",
     "intro": [
