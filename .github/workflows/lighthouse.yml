@@ -9,7 +9,9 @@ on:
     paths:
       - 'index.html'
       - 'app.js'
-      - 'style.css'
+      - 'styles.css'
+      - 'blog/**'
+      - 'tools/**'
       - 'firebase.json'
       - '.lighthouserc.json'
 
@@ -33,5 +35,6 @@ jobs:
         with:
           name: lighthouse-report
           path: .lighthouseci/
+          include-hidden-files: true
           if-no-files-found: warn
           retention-days: 14

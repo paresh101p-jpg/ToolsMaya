@@ -85,7 +85,7 @@ export async function processEditorialSlug(slug, { force = false, syncOnly = fal
     return { slug, score: before.score, changed: false };
   }
 
-  if (!GEMINI_API_KEY && !GROQ_API_KEY) {
+  if (!GEMINI_API_KEY && !GROQ_API_KEY && !process.env.OPENROUTER_API_KEY && !process.env.MAYA_OLLAMA_MODEL) {
     console.log(`[Editorial] ${slug}: skipped AI rewrite (no API key set); current score=${before.score}%.`);
     return { slug, score: before.score, changed: false };
   }

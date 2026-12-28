@@ -12,6 +12,12 @@ permissions:
   contents: read
 
 jobs:
+  strict-checks:
+    name: Required changed-files quality and security
+    uses: ./.github/workflows/maya-strict-checks.yml
+    with:
+      base: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before || '' }}
+
   quality-gate:
     name: Required Quality Gate before Firebase
     runs-on: ubuntu-24.04
@@ -76,15 +82,19 @@ jobs:
         with:
           python-version: '3.12'
       - name: Prepare and test exact Hosting presentation
+        env:
+          RELEASE_SCOPE: ${{ steps.release-scope.outputs.slugs }}
+          RELEASE_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before || '' }}
         run: |
           python -m pip install Pillow==11.3.0
           python scripts/make_og_images.py --repair-missing --local-only
           node scripts/prepare-hosting.mjs
           node scripts/site-shell-browser-test.mjs
+          node scripts/ci-lighthouse.mjs "$RELEASE_SCOPE"
 
 
   deploy:
-    needs: [validate, quality-gate]
+    needs: [validate, quality-gate, strict-checks]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
     permissions:
       contents: write
@@ -162,7 +172,7 @@ jobs:
 
   release-status:
     name: Report master release outcome
-    needs: [quality-gate, validate, deploy]
+    needs: [quality-gate, validate, strict-checks, deploy]
     if: ${{ always() && github.ref == 'refs/heads/master' && github.event_name != 'pull_request' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5

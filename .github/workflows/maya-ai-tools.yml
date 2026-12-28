@@ -1,0 +1,55 @@
+name: Free AI CLI diagnostics (no deployment)
+on:
+  workflow_dispatch:
+    inputs:
+      engine:
+        description: Choose an optional free AI diagnostic
+        type: choice
+        options: [openrouter, opencode, ollama]
+        default: openrouter
+permissions:
+  contents: read
+concurrency:
+  group: maya-free-ai-diagnostics
+  cancel-in-progress: false
+jobs:
+  diagnostic:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/free-ai.test.mjs
+      - name: Check live free OpenRouter (no paid fallback)
+        if: inputs.engine == 'openrouter'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MAYA_AI_MAX_REQUESTS: '1'
+        run: |
+          test -n "$OPENROUTER_API_KEY" || { echo "BLOCKED: OPENROUTER_API_KEY is not configured"; exit 1; }
+          node --input-type=module -e 'import {freeAI} from "./scripts/free-ai.mjs"; const result=JSON.parse(await freeAI("Return a JSON object with ok true.")); if(result.ok!==true)throw Error("Unexpected AI response"); console.log("OpenRouter response validated")'
+      - name: Install and verify OpenCode CLI (free model only, isolated workspace)
+        if: inputs.engine == 'opencode'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          npm install --global @opencode/cli
+          opencode --version
+          test -n "$OPENROUTER_API_KEY" || { echo 'BLOCKED: OPENROUTER_API_KEY not configured'; exit 1; }
+          cd "$(mktemp -d)"
+          printf '%s\n' '{"permission":{"*":"deny"}}' > opencode.json
+          timeout 180 opencode run --standalone --model openrouter/openrouter/free 'Reply with only the word READY. Do not call tools.'
+      - name: Test local Ollama CLI without cloud API key
+        if: inputs.engine == 'ollama'
+        run: |
+          curl --fail --silent --show-error --location https://ollama.com/install.sh | sh
+          ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
+          for i in {1..30}; do if curl -fsS http://127.0.0.1:11434/api/tags > /dev/null; then break; fi; sleep 2; done
+          ollama pull gemma4:e2b
+          result="$(ollama run gemma4:e2b \"Answer with only the digit: what is 2+2?\")"
+          echo "$result" | grep -Eq '(^|[^0-9])4([^0-9]|$)'

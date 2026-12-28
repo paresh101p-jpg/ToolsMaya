@@ -1,3 +1,4 @@
+import {freeAI,hasFreeAI} from './free-ai.mjs';
 // Shared Blog Humanizer, Unified LLM Caller & 5-Pill Anti-AI Scorer for ToolsMaya
 // Used across:
 //   1. Trending blog pipeline (daily_trending_blog.mjs -> humanizeArticleJson)
@@ -99,6 +100,7 @@ export function sanitizeDashes(text = '') {
 }
 
 export async function callHumanizerModel(prompt, responseMimeType = 'application/json') {
+  if(hasFreeAI()) return freeAI(prompt,{json:responseMimeType==='application/json'});
   const geminiKey = process.env.GEMINI_API_KEY || '';
   const groqKey = process.env.GROQ_API_KEY || '';
 

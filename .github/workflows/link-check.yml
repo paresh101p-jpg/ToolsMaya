@@ -32,7 +32,7 @@ jobs:
             index.html
             blog/
             stories/
-          fail: false
+          fail: true
       - name: Publish report to job summary
         if: always()
         run: |
