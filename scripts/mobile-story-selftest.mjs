@@ -26,9 +26,9 @@ try{
  const cdn='https://files.catbox.moe/fixture.png';
  assert.equal(mobileStoryScreenshots(slug,html.replace(prefix+'result-1280.png',cdn),{root,strict:true,cdn:{[(prefix+'result-1280.png').slice(1)]:{url:cdn}}}).html,out.html);
  // New Discover assets must match the current capture bytes and dimensions.
- png('discover-cover.png',1080,1440);png('discover-preview.png',1200,675);
+ png('discover-cover.png',1080,1440);png('discover-preview.png',1200,675);png('discover-landscape.png',960,720);png('discover-square.png',720,720);
  const digest=name=>createHash('sha256').update(fs.readFileSync(path.join(dir,name))).digest('hex');
- fs.writeFileSync(path.join(dir,'discover-media.json'),JSON.stringify({version:1,captures:Object.fromEntries(['input-390.png','result-390.png'].map(name=>[name,digest(name)])),assets:Object.fromEntries(['discover-cover.png','discover-preview.png'].map(name=>[name,digest(name)]))}));
+ fs.writeFileSync(path.join(dir,'discover-media.json'),JSON.stringify({version:1,captures:Object.fromEntries(['input-390.png','result-390.png'].map(name=>[name,digest(name)])),assets:Object.fromEntries(['discover-cover.png','discover-preview.png','discover-landscape.png','discover-square.png'].map(name=>[name,digest(name)]))}));
  const cwd=process.cwd();try{
    process.chdir(root);assert.equal(requireDiscoverMedia(slug).preview,prefix+'discover-preview.png');
    png('input-390.png',345,495);assert.throws(()=>requireDiscoverMedia(slug),/Stale Discover source/);

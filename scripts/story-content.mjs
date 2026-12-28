@@ -95,14 +95,16 @@ export async function verifyMobileStoryScreenshots(page,slug,{discoverRequired=f
   }
   const preview=SITE+prefix+'discover-preview.png';
   const cover=SITE+prefix+'discover-cover.png';
+  const landscape=SITE+prefix+'discover-landscape.png',square=SITE+prefix+'discover-square.png';
   const meta=await page.evaluate(()=>document.querySelector('meta[property="og:image"]')?.getAttribute('content'));
   if(discoverRequired||meta===preview){
     assert.equal(meta,preview,'Discover landscape preview missing '+slug);
     assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute('content'),preview);
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),storyURL(slug));
     assert.equal(await page.locator('amp-story').getAttribute('poster-portrait-src'),cover);
-    assert.equal(await page.locator('amp-story').getAttribute('poster-landscape-src'),preview);
-    for(const [url,width,height] of [[cover,1080,1440],[preview,1200,675]]){
+    assert.equal(await page.locator('amp-story').getAttribute('poster-landscape-src'),landscape);
+    assert.equal(await page.locator('amp-story').getAttribute('poster-square-src'),square);
+    for(const [url,width,height] of [[cover,1080,1440],[preview,1200,675],[landscape,960,720],[square,720,720]]){
       const actual=await page.evaluate(async u=>{const img=new Image();img.src=new URL(u).pathname;await img.decode();return [img.naturalWidth,img.naturalHeight];},url);
       assert.deepEqual(actual,[width,height],'Discover image decode/dimensions '+url);
     }
@@ -149,11 +151,11 @@ export function requireDiscoverMedia(slug){
     assert.ok(pngSize(file(name)).width<=390,'Discover source must be a real mobile capture');
     assert.equal(manifest.captures?.[name],digest(name),'Stale Discover source '+name);
   }
-  for(const [name,width,height] of [['discover-cover.png',1080,1440],['discover-preview.png',1200,675]]){
+  for(const [name,width,height] of [['discover-cover.png',1080,1440],['discover-preview.png',1200,675],['discover-landscape.png',960,720],['discover-square.png',720,720]]){
     assert.deepEqual(pngSize(file(name)),{width,height},'Wrong Discover dimensions '+name);
     assert.equal(manifest.assets?.[name],digest(name),'Stale Discover image '+name);
   }
-  return {cover:prefix+'discover-cover.png',preview:prefix+'discover-preview.png'};
+  return {cover:prefix+'discover-cover.png',preview:prefix+'discover-preview.png',landscape:prefix+'discover-landscape.png',square:prefix+'discover-square.png'};
 }
 export function validateDiscoverStory(slug,s){
   assert.ok(s.title.length<=70,slug+' story title must be concise (70 characters maximum)');
@@ -223,7 +225,7 @@ export function buildEditorialStory(slug,a){
   </style>
 </head>
 <body>
-  <amp-story standalone title="${e(s.title)}" publisher="Tools Maya" publisher-logo-src="${SITE}/assets/icon-192.png" poster-portrait-src="${SITE+media.cover}" poster-landscape-src="${SITE+media.preview}">
+  <amp-story standalone title="${e(s.title)}" publisher="Tools Maya" publisher-logo-src="${SITE}/assets/icon-192.png" poster-portrait-src="${SITE+media.cover}" poster-landscape-src="${SITE+media.landscape}" poster-square-src="${SITE+media.square}">
 ${slides}
   </amp-story>
 </body>

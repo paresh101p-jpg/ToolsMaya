@@ -9,7 +9,8 @@ import tempfile
 from PIL import Image, ImageDraw, ImageOps, ImageFilter
 
 CAPTURES = ("input-390.png", "result-390.png")
-SIZES = {"discover-cover.png": (1080, 1440), "discover-preview.png": (1200, 675)}
+SIZES = {"discover-cover.png": (1080, 1440), "discover-preview.png": (1200, 675),
+         "discover-landscape.png": (960, 720), "discover-square.png": (720, 720)}
 
 
 def digest(file):
@@ -71,11 +72,19 @@ def generate(directory, slug):
     place(wide, result, (618, 42, 542, 591))
     write_png(card, directory / "discover-cover.png")
     write_png(wide, directory / "discover-preview.png")
+    # AMP landscape and square posters use their own official aspect ratios.
+    landscape = background(SIZES["discover-landscape.png"], slug)
+    place(landscape, first, (24, 36, 444, 648))
+    place(landscape, result, (492, 36, 444, 648))
+    write_png(landscape, directory / "discover-landscape.png")
+    square = background(SIZES["discover-square.png"], slug)
+    place(square, result, (36, 36, 648, 648))
+    write_png(square, directory / "discover-square.png")
     manifest = {"version": 1,
                 "captures": {name: digest(directory / name) for name in CAPTURES},
                 "assets": {name: digest(directory / name) for name in SIZES}}
     (directory / "discover-media.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    print(f"Discover media ready: {slug} (1080x1440 portrait, 1200x675 landscape)")
+    print(f"Discover media ready: {slug} (1080x1440 portrait, 1200x675 Discover preview, 960x720 AMP landscape, 720x720 square)")
 
 
 def self_test():

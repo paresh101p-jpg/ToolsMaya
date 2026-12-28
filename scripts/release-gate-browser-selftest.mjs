@@ -42,14 +42,14 @@ try{
         await page.screenshot({path:path.join(assets,stage+'-'+width+'.png')});
       }
     }
-    for(const [name,width,height] of [['discover-cover',1080,1440],['discover-preview',1200,675]]){
+    for(const [name,width,height] of [['discover-cover',1080,1440],['discover-preview',1200,675],['discover-landscape',960,720],['discover-square',720,720]]){
       await page.setViewportSize({width,height});
       await page.setContent('<h1>Fixture mobile captures</h1><input value="3"><output>6</output>');
       await page.screenshot({path:path.join(assets,name+'.png')});
     }
   }finally{await browser.close();}
   const digest=name=>crypto.createHash('sha256').update(fs.readFileSync(path.join(assets,name))).digest('hex');
-  put('assets/story/double/discover-media.json',JSON.stringify({version:1,captures:Object.fromEntries(['input-390.png','result-390.png'].map(name=>[name,digest(name)])),assets:Object.fromEntries(['discover-cover.png','discover-preview.png'].map(name=>[name,digest(name)]))}));
+  put('assets/story/double/discover-media.json',JSON.stringify({version:1,captures:Object.fromEntries(['input-390.png','result-390.png'].map(name=>[name,digest(name)])),assets:Object.fromEntries(['discover-cover.png','discover-preview.png','discover-landscape.png','discover-square.png'].map(name=>[name,digest(name)]))}));
   const image=name=>({src:'/assets/story/double/'+name+'.png',alt:name+' visual',width:Number(name.match(/-(390|1280)$/)?.[1]??640),height:/-(390|1280)$/.test(name)?600:854});
   a.story={title:'Double a number visually',description:'A short visual walkthrough of a doubling calculator.',poster:image('poster'),pages:[
     {kind:'hook',heading:'Need twice a number?',body:'Here is the calculator.',image:image('poster')},

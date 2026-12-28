@@ -73,7 +73,7 @@ for(const dir of ['blog','stories','tools']){
    if(item.status==='catbox'){
     // Keep real screenshots same-origin for responsive guides and mobile Web Stories. Posters and other images still use Catbox.
     if(dir==='blog'&&/^assets\/story\/[a-z0-9-]+\/(input|result)-(390|1280)\.png$/.test(file))continue;
-    if(dir==='stories'&&/^assets\/story\/[a-z0-9-]+\/(?:[a-z0-9-]+-390|discover-cover|discover-preview)\.png$/.test(file))continue;
+    if(dir==='stories'&&/^assets\/story\/[a-z0-9-]+\/(?:[a-z0-9-]+-390|discover-(?:cover|preview|landscape|square))\.png$/.test(file))continue;
     // Replace both root-relative and absolute site URLs; never concatenate two origins.
     html=html.split('https://toolsmaya.com'+local).join(item.url);
     html=html.split(local).join(item.url);
