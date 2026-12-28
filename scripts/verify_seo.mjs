@@ -59,14 +59,15 @@ function checkPage(file, { article = false } = {}) {
 
   const ld = [...head.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   if (!ld.length) errors.push(`${file}: no JSON-LD`);
+  const parsed=[];
   for (const [, raw] of ld) {
     try {
-      JSON.parse(raw);
+      parsed.push(JSON.parse(raw));
     } catch (e) {
       errors.push(`${file}: invalid JSON-LD (${e.message})`);
     }
   }
-  const types = ld.map(([, raw]) => JSON.parse(raw)['@type']).flat();
+  const types = parsed.map(obj=>obj?.['@type']).flat();
   if (article) {
     if (!types.includes('Article')) errors.push(`${file}: no Article schema`);
     if (!types.includes('BreadcrumbList')) errors.push(`${file}: no BreadcrumbList`);
