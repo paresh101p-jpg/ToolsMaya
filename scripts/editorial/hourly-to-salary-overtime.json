@@ -151,6 +151,67 @@
       ]
     }
   },
+  "story": {
+    "title": "Hourly to Salary & Overtime Calculator (2026 Taxes)",
+    "description": "See how $25 an hour translates into 2026 federal tax, FICA, and bi-weekly take-home pay.",
+    "poster": {
+      "src": "/assets/story/hourly-to-salary-overtime/poster-portrait.png",
+      "alt": "Tools Maya US Hourly to Salary and Overtime Calculator preview",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "What is $25/hr after 2026 taxes?",
+        "body": "Quick hourly times 2,080 math skips federal brackets, FICA payroll taxes, and 401(k) deductions.",
+        "image": {
+          "src": "/assets/story/hourly-to-salary-overtime/input-1280.png",
+          "alt": "Hourly to salary input panel on desktop",
+          "width": 1020,
+          "height": 215
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Enter your real work schedule",
+        "body": "$25/hr, 40 regular hours/week, 0 overtime hours, 52 weeks/year, Single filing status, no state tax, bi-weekly pay frequency.",
+        "image": {
+          "src": "/assets/story/hourly-to-salary-overtime/input-390.png",
+          "alt": "Hourly to salary input panel on mobile",
+          "width": 346,
+          "height": 586
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Exact 2026 take-home breakdown",
+        "body": "$52,000 gross annual pay, $4,060 federal income tax, $3,978 FICA tax, $43,962 net take-home, and $1,691 per bi-weekly paycheck.",
+        "image": {
+          "src": "/assets/story/hourly-to-salary-overtime/result-1280.png",
+          "alt": "Hourly to salary result cards showing 2026 tax and paycheck",
+          "width": 1020,
+          "height": 346
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Check mobile paystub details",
+        "body": "Pre-tax 401(k) savings lower federal taxable income, and state estimates use approximate flat rates for planning.",
+        "image": {
+          "src": "/assets/story/hourly-to-salary-overtime/result-390.png",
+          "alt": "Hourly to salary mobile result summary",
+          "width": 346,
+          "height": 924
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Try reverse Salary to Hourly mode",
+        "body": "Open the calculator to compare hourly wages with salaried job offers right in your browser."
+      }
+    ]
+  },
   "research": {
     "ideaSource": "https://toolsmaya.com/tools/hourly-to-salary-overtime",
     "keyword": "hourly to salary calculator",
