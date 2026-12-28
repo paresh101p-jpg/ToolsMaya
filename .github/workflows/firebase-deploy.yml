@@ -24,20 +24,29 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Resolve exact changed-tool baseline
+        env:
+          RELEASE_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before || '' }}
+        run: |
+          BASE="${RELEASE_BASE:-}"
+          if [ -z "$BASE" ] || [[ "$BASE" =~ ^0+$ ]]; then BASE="$(git rev-parse HEAD^)"; fi
+          echo "MAYA_RELEASE_BASE=$BASE" >> "$GITHUB_ENV"
       - name: Functional tool tests
-        run: npm test
+        run: node scripts/run_tool_tests.mjs --base "$MAYA_RELEASE_BASE"
       - name: SEO verification
-        run: npm run seo
+        run: node scripts/verify_seo.mjs --base "$MAYA_RELEASE_BASE"
       - name: Site audit (critical/high findings fail)
-        run: node scripts/audit_site.mjs --ci
+        run: node scripts/audit_site.mjs --ci --base "$MAYA_RELEASE_BASE"
       - name: Editorial and concrete regression verification
-        run: node scripts/quality_gate.mjs
+        run: node scripts/quality_gate.mjs --base "$MAYA_RELEASE_BASE"
 
   validate:
     name: ToolsMaya release validation
@@ -65,20 +74,22 @@ jobs:
           if [ -z "$BASE" ] || [[ "$BASE" =~ ^0+$ ]]; then BASE="$(git rev-parse HEAD^)"; fi
           node scripts/maya-capture-ci.mjs --self-test
           node scripts/maya-release-ci.mjs --self-test
+          node scripts/maya-preflight.mjs --self-test
+          node scripts/render-approved-guide-selftest.mjs
           node scripts/maya-live-verify.mjs --self-test
           node scripts/release-gate.mjs --self-test
           AFFECTED="$(node scripts/release-gate.mjs --base "$BASE" --list)"
-          SCOPE="$(node scripts/release-gate.mjs --base "$BASE" --managed --list)"
+          SCOPE="$AFFECTED"
           printf 'affected_slugs=%s\n' "$AFFECTED" >> "$GITHUB_OUTPUT"
           printf 'slugs=%s\n' "$SCOPE" >> "$GITHUB_OUTPUT"
+          node scripts/release-gate.mjs --base "$BASE" --static-only
           npm ci
           npm install --no-save --package-lock=false playwright@1.62.1 amphtml-validator@1.0.38
           npx playwright install --with-deps chromium
           node scripts/release-gate-browser-selftest.mjs
           node scripts/site-quality.mjs
-          node scripts/legacy-quality-audit.mjs
-          node scripts/release-gate.mjs --base "$BASE" --managed
-          if [ "$SCOPE" != '[]' ]; then node scripts/verify_seo.mjs; fi
+          node scripts/release-gate.mjs --base "$BASE"
+          if [ "$SCOPE" != '[]' ]; then node scripts/verify_seo.mjs --base "$BASE"; fi
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

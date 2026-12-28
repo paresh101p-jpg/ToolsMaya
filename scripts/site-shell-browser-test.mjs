@@ -6,7 +6,10 @@ import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import path from 'node:path';
 import {validateCases} from './release-gate.mjs';
-import {managedLiveSlugs,assertCompleteScope} from './managed-release-scope.mjs';
+import {assertCompleteScope} from './managed-release-scope.mjs';
+assert.ok(process.env.RELEASE_SCOPE!==undefined,'Explicit diff-derived RELEASE_SCOPE required');
+ const scope=assertCompleteScope(JSON.parse(process.env.RELEASE_SCOPE));
+ if(process.env.AFFECTED_SCOPE!==undefined)assertCompleteScope(scope,JSON.parse(process.env.AFFECTED_SCOPE));
 const dirs=fs.existsSync('blog/page')?fs.readdirSync('blog/page').filter(n=>/^\d+$/.test(n)).map(Number).sort((a,b)=>a-b):[];
 const pages=[1,...dirs];
 const route=n=>n===1?'/blog/':'/blog/page/'+n+'/';
@@ -30,7 +33,7 @@ try {
   const context=await browser.newContext({viewport,serviceWorkers:'block'});
   const page=await context.newPage();page.setDefaultTimeout(15000);
   await page.route('**/*',r=>r.request().url().startsWith(baseURL+'/')?r.continue():r.abort());
-  const routes=['/','/about','/contact','/privacy-policy','/tools/','/tools/fraction-to-decimal','/blog/','/blog/fraction-to-decimal','/stories/',route(2),route(pages.at(-1))];
+  const routes=['/','/about','/contact','/privacy-policy','/tools/','/blog/',...scope.flatMap(slug=>['/tools/'+slug,'/blog/'+slug]),'/stories/',route(2),route(pages.at(-1))];
   let footer;
   for(const r of routes){
    assert.ok((await page.goto(baseURL+r,{waitUntil:'domcontentloaded'}))?.ok(),'Missing route '+r);
@@ -76,8 +79,7 @@ try {
  assert.ok(version,'Missing generated runtime version');
  const digest=f=>createHash('sha256').update(fs.readFileSync(f)).digest('hex');
  assert.ok(fs.readFileSync('sw.js','utf8').includes('app.js?v='+version),'Worker precache version mismatch');
- const managed=managedLiveSlugs();
- const scope=assertCompleteScope(process.env.RELEASE_SCOPE?JSON.parse(process.env.RELEASE_SCOPE):managed,managed);
+
  const app=digest('app.js');
  let passed=0;
  for(const slug of scope){

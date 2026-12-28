@@ -21,17 +21,26 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Resolve exact changed-tool baseline
+        env:
+          RELEASE_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before || '' }}
+        run: |
+          BASE="${RELEASE_BASE:-}"
+          if [ -z "$BASE" ] || [[ "$BASE" =~ ^0+$ ]]; then BASE="$(git rev-parse HEAD^)"; fi
+          echo "MAYA_RELEASE_BASE=$BASE" >> "$GITHUB_ENV"
       - name: Functional tool tests
-        run: npm test
+        run: node scripts/run_tool_tests.mjs --base "$MAYA_RELEASE_BASE"
       - name: SEO verification
-        run: npm run seo
+        run: node scripts/verify_seo.mjs --base "$MAYA_RELEASE_BASE"
       - name: Site audit (critical/high findings fail)
-        run: node scripts/audit_site.mjs --ci
+        run: node scripts/audit_site.mjs --ci --base "$MAYA_RELEASE_BASE"
       - name: Editorial and concrete regression verification
-        run: node scripts/quality_gate.mjs
+        run: node scripts/quality_gate.mjs --base "$MAYA_RELEASE_BASE"

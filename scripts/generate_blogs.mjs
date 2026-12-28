@@ -132,7 +132,14 @@ for (const tool of targetTools) {
     : isNewOrUpdatedToday || (force && !alreadyHumanized && (fs.existsSync(editorialFile) || aiHumanizeCount < MAX_BULK_HUMANIZE));
   if (!needsUpdate) continue;
 
-  if (fs.existsSync(editorialFile) && exists) {
+  const managed=fs.existsSync(editorialFile);
+  if (managed && exists && targetSlug) {
+    // A selected guide is an approved source, not a request to rewrite it.
+    // Sync even with --no-humanize; never silently skip stale generated HTML.
+    await processEditorialSlug(tool.slug,{syncOnly:true});
+    continue;
+  }
+  if (managed && exists) {
     if (!process.argv.includes('--no-humanize') && (targetSlug || isNewOrUpdatedToday || aiHumanizeCount < MAX_BULK_HUMANIZE)) {
       try {
         const edRes = await processEditorialSlug(tool.slug);
@@ -473,7 +480,7 @@ for (const tool of targetTools) {
 </html>`;
 
   let finalHtml = html;
-  const shouldHumanize = (GEMINI_API_KEY || GROQ_API_KEY || process.env.OPENROUTER_API_KEY || process.env.MAYA_OLLAMA_MODEL) &&
+  const shouldHumanize = !managed && (GEMINI_API_KEY || GROQ_API_KEY || process.env.OPENROUTER_API_KEY || process.env.MAYA_OLLAMA_MODEL) &&
     !process.argv.includes('--no-humanize') &&
     (targetSlug || tool.updatedAt === today || aiHumanizeCount < MAX_BULK_HUMANIZE);
   if (shouldHumanize) {
@@ -484,6 +491,7 @@ for (const tool of targetTools) {
   }
 
   fs.writeFileSync(outPath, finalHtml, 'utf8');
+  if(managed)await processEditorialSlug(tool.slug,{syncOnly:true});
   console.log(`Generated/Updated blog: blog/${tool.slug}.html`);
 }
 

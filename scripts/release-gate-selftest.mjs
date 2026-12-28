@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import {selectTools} from './run_tool_tests.mjs';
+import {assertCompleteScope} from './managed-release-scope.mjs';
 import { affectedTools, validateCases } from './release-gate.mjs';
 import {rankCandidates,validateSelection} from './opportunity-score.mjs';
 import {aggregate,shortlist} from './opportunity-research.mjs';
@@ -8,6 +10,16 @@ import { validateEditorial, renderEditorialBody } from './editorial-content.mjs'
 const t={slug:'legacy-tool',status:'live',name:'Legacy'};
 const n={slug:'new-tool',status:'live',name:'New'};
 assert.deepEqual(affectedTools([t],[t,n],['tools/new-tool.js']),['new-tool']);
+const other={slug:'other-tool',status:'live',name:'Unrelated'};
+const selected=affectedTools([t,n,other],[t,n,other],['tools/new-tool.js'],[t.slug,n.slug,other.slug]);
+assert.deepEqual(selected,[n.slug],'Existing unrelated managed tools must not join normal release');
+assert.deepEqual(selectTools([t,n,other],selected),[n]);
+assert.deepEqual(selectTools([t,n,other],[]),[]);
+assert.throws(()=>selectTools([t,n,other],['missing']),/Unknown or pending/);
+assert.deepEqual(assertCompleteScope(selected,selected),selected);
+assert.throws(()=>assertCompleteScope([t.slug,n.slug],selected),/exact affected/);
+assert.throws(()=>assertCompleteScope([],selected),/exact affected/);
+console.log('PASS selected existing/new tool only; unrelated managed tests excluded');
 assert.deepEqual(affectedTools([t],[{...t,name:'Changed'}],['tools_catalog.json']),['legacy-tool']);
 assert.deepEqual(affectedTools([t],[t],['app.js']),['legacy-tool']);
 for(const f of ['blog/legacy-tool.html','tools/legacy-tool.html','stories/legacy-tool.html','assets/story/legacy-tool/cover.png'])assert.deepEqual(affectedTools([t],[t],[f]),['legacy-tool']);

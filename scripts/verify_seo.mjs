@@ -6,6 +6,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import {affectedReleaseSlugs} from './release-gate.mjs';
 
 const SITE = 'https://toolsmaya.com';
 const errors = [];
@@ -59,14 +60,15 @@ function checkPage(file, { article = false } = {}) {
 
   const ld = [...head.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   if (!ld.length) errors.push(`${file}: no JSON-LD`);
+  const parsed=[];
   for (const [, raw] of ld) {
     try {
-      JSON.parse(raw);
+      parsed.push(JSON.parse(raw));
     } catch (e) {
       errors.push(`${file}: invalid JSON-LD (${e.message})`);
     }
   }
-  const types = ld.map(([, raw]) => JSON.parse(raw)['@type']).flat();
+  const types = parsed.map(obj=>obj?.['@type']).flat();
   if (article) {
     if (!types.includes('Article')) errors.push(`${file}: no Article schema`);
     if (!types.includes('BreadcrumbList')) errors.push(`${file}: no BreadcrumbList`);
@@ -174,9 +176,11 @@ if (!fs.existsSync(keyFile) || read(keyFile).trim() !== '8f3c1d7a9b2e4f6c8a1d3e5
 }
 
 /* -------------------------------- pages --------------------------------- */
+const baseIndex=process.argv.indexOf('--base');
+const selected=baseIndex<0?null:new Set(affectedReleaseSlugs(process.argv[baseIndex+1]));
 const blogFiles = fs
   .readdirSync('blog')
-  .filter((f) => f.endsWith('.html') && f !== 'index.html');
+  .filter((f) => f.endsWith('.html') && f !== 'index.html' && (!selected||selected.has(f.slice(0,-5))));
 const blogList = read('blog/index.html');
 for (const f of blogFiles) {
   const page = checkPage(path.join('blog', f), { article: true });
@@ -200,7 +204,7 @@ for (const core of [
 }
 
 /* ------------------------------- summary -------------------------------- */
-console.log(`Checked ${locs.length} sitemap URLs: ${blogFiles.length} guides and ${toolCount} tool pages.`);
+console.log(`Checked shared sitemap (${locs.length} URLs) and ${blogFiles.length} ${selected?"selected":"catalog"} guide(s); ${toolCount} tool routes in inventory.`);
 if (ok.length) console.log(ok.join('\n'));
 if (warns.length) console.log(`\nWarnings (${warns.length}):\n- ${warns.join('\n- ')}`);
 if (errors.length) {

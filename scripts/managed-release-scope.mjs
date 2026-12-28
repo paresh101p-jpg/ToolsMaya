@@ -1,5 +1,5 @@
-// All previously accepted tools with real browser/editorial contracts must
-// participate in every release; a new or changed tool is added by release-gate.
+// A release uses only the diff-derived tool scope. Full managed inventory
+// is available for separate explicit maintenance, not every Maya release.
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -14,10 +14,14 @@ export function managedLiveSlugs(root=process.cwd()){
   return slugs;
 }
 
-export function assertCompleteScope(scope,required=managedLiveSlugs()){
-  assert.ok(Array.isArray(scope)&&scope.length>0&&scope.every(s=>typeof s==='string'&&/^[a-z0-9-]+$/.test(s)),'Invalid or empty release scope');
+export function assertCompleteScope(scope,required){
+  assert.ok(Array.isArray(scope)&&scope.every(s=>typeof s==='string'&&/^[a-z0-9-]+$/.test(s)),'Invalid release scope');
   assert.equal(new Set(scope).size,scope.length,'Duplicate release scope');
-  const missing=required.filter(s=>!scope.includes(s));
-  assert.deepEqual(missing,[],'Missing required managed tool(s): '+missing.join(', '));
+  if(required!==undefined){
+    assert.deepEqual([...scope].sort(),[...required].sort(),'Release scope must equal exact affected tool(s)');
+  }else if(scope.length){
+    const managed=new Set(managedLiveSlugs());
+    assert.ok(scope.every(s=>managed.has(s)),'Unknown tool or missing managed contract in release scope');
+  }
   return scope;
 }

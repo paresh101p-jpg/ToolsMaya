@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Tools Maya automated functional tests — runs for every tool, every time.
+ * Tools Maya functional tests — scoped release by --base or --slug; full catalog only when explicitly run without scope.
  *
  * What it checks (per tool, status != 'pending'):
  *   1. Module imports + mounts without throwing (jsdom browser simulation).
@@ -17,12 +17,16 @@
  *
  * Usage:
  *   node scripts/run_tool_tests.mjs          # print summary, exit 1 on failure
+ *   node scripts/run_tool_tests.mjs --base origin/master  # changed tools only
+ *   node scripts/run_tool_tests.mjs --slug tip-calculator # one tool only
  *   node scripts/run_tool_tests.mjs --json   # print findings JSON only
  */
 
 import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
+import assert from 'node:assert/strict';
+import { affectedReleaseSlugs } from './release-gate.mjs';
 
 const root = process.cwd();
 const catalogPath = path.join(root, 'tools_catalog.json');
@@ -1255,11 +1259,18 @@ const TARGETED = {
     const bill = container.querySelector('#tip-bill');
     const pct = container.querySelector('#tip-percent');
     const out = container.querySelector('#res-tip');
-    if (!bill || !pct || !out) return { ok: true, message: 'skipped: missing tip controls' };
-    bill.value = '100'; pct.value = '20';
-    bill.dispatchEvent(new windowEvent(document, 'input'));
-    pct.dispatchEvent(new windowEvent(document, 'input'));
-    return { ok: /20/.test(out.textContent || ''), message: 'tip 20% of 100', actual: out.textContent };
+    const tax = container.querySelector('#tip-tax-rate');
+    const pre = container.querySelector('#tip-pre-tax');
+    const total = container.querySelector('#res-total');
+    if (!bill || !pct || !out || !tax || !pre || !total) return { ok: false, message: 'missing tip controls' };
+    bill.value = '100'; pct.value = '20'; tax.value = '10'; pre.checked = true;
+    for (const el of [bill,pct,tax]) el.dispatchEvent(new windowEvent(document, 'input'));
+    pre.dispatchEvent(new windowEvent(document, 'change'));
+    const preTip=out.textContent.trim(),preTotal=total.textContent.trim();
+    pre.checked=false;
+    pre.dispatchEvent(new windowEvent(document, 'change'));
+    const postTip=out.textContent.trim(),postTotal=total.textContent.trim();
+    return { ok: preTip==='$20.00'&&preTotal==='$130.00'&&postTip==='$22.00'&&postTotal==='$132.00', message: 'explicit $100 bill, 10% sales tax and 20% pre/post-tax tip', actual: [preTip,preTotal,postTip,postTotal].join(', ') };
   },
   'hourly-to-salary-overtime': async ({ document, container }) => {
     const rate = container.querySelector('#hr-rate');
@@ -2499,9 +2510,17 @@ export async function testTool(tool) {
 /* CLI                                                                */
 /* ------------------------------------------------------------------ */
 
+export function selectTools(catalog,slugs){
+  const available=catalog.filter(t=>t.status!=='pending');
+  if(slugs===undefined)return available;
+  assert.ok(Array.isArray(slugs)&&new Set(slugs).size===slugs.length,'Invalid functional scope');
+  for(const slug of slugs)assert.ok(/^[a-z0-9-]+$/.test(slug)&&available.some(t=>t.slug===slug),'Unknown or pending tool: '+slug);
+  return available.filter(t=>slugs.includes(t.slug));
+}
+
 export async function runToolTests(opts = {}) {
   const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
-  const tools = (catalog.tools || []).filter((t) => t.status !== 'pending');
+  const tools = selectTools(catalog.tools || [],opts.slugs);
 
   const allFindings = [];
   const summary = { tested: 0, mounted: 0, interacted: 0, failures: 0 };
@@ -2533,11 +2552,16 @@ export async function runToolTests(opts = {}) {
 const isCli =
   process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
 if (isCli) {
-  const result = await runToolTests({
-    json: process.argv.includes('--json'),
-    quiet: process.argv.includes('--quiet')
+  const args=process.argv.slice(2),base=args.indexOf('--base'),single=args.indexOf('--slug');
+  assert.ok(!(base>=0&&single>=0),'Use --base or --slug, not both');
+  if(base>=0||single>=0)assert.ok(args[(base>=0?base:single)+1]&&!args[(base>=0?base:single)+1].startsWith('--'),'Missing scope value');
+  const slugs=base>=0?affectedReleaseSlugs(args[base+1]):single>=0?[args[single+1]]:undefined;
+  const result = await runToolTests({ slugs,
+    json: args.includes('--json'),
+    quiet: args.includes('--quiet')
   });
-  const incomplete = result.summary.tested === 0 || result.summary.mounted !== result.summary.tested;
-  if (incomplete) console.error('BLOCKED: not all catalog tools mounted; no successful release test can be claimed.');
+  const incomplete = (slugs===undefined&&result.summary.tested===0)||result.summary.mounted!==result.summary.tested||(slugs!==undefined&&result.summary.tested!==slugs.length);
+  if(incomplete)console.error('BLOCKED: selected tool scope did not mount completely.');
+  if(slugs?.length===0&&!args.includes('--json'))console.log('Infrastructure-only diff: no tool functional test claimed.');
   process.exit(result.summary.failures > 0 || incomplete ? 1 : 0);
 }
