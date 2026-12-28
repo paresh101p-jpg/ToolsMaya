@@ -19,6 +19,7 @@ import path from 'path';
 import { CORE_PAGES } from './seo_content.mjs';
 import {readEditorial} from './editorial-content.mjs';
 import {imageChoices} from './og-resolver.mjs';
+import {replaceGuideHero} from './render-approved-guide.mjs';
 
 const ROOT = process.cwd();
 const SITE = 'https://toolsmaya.com';
@@ -382,20 +383,8 @@ function patchBlogBody(blog) {
         <img src="${imageUrl}" alt="${esc(blog.h1)}" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border-outer);" />
       </figure>`;
 
-  // Drop an earlier hero so the patch stays idempotent.
-  html = html.replace(/\s*<figure data-seo-hero[\s\S]*?<\/figure>/, '');
-
-  const marker = /<\/div>(\s*)<section>/;
-  if (html.includes('<div data-editorial="verified-source">')) {
-    html = html.replace('<div data-editorial="verified-source">', () => figure+'\n      <div data-editorial="verified-source">');
-  } else if (marker.test(html)) {
-    html = html.replace(marker, (_,gap) => '</div>\n\n      '+figure+gap+'<section>');
-  } else {
-    // Hand-written guides do not use the generated <section> layout.
-    // Put the hero right after the opening <article> so they stay compliant.
-    const articleOpen = /(<article\b[^>]*>)/;
-    if (articleOpen.test(html)) html = html.replace(articleOpen, (_,open) => open+'\n      '+figure);
-  }
+  // Repair all duplicate hero figures and keep subsequent builds idempotent.
+  html = replaceGuideHero(html,figure);
   fs.writeFileSync(file, html);
 
   patchHead(file, {

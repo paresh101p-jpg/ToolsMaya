@@ -25,6 +25,18 @@ export function guideStructureErrors(html,slug){
  return errors;
 }
 
+// Normalize all old hero copies, including legacy pages with two or more.
+// Keep the approved body and unrelated figure/screenshot content untouched.
+export function replaceGuideHero(html,figure){
+ html=html.replace(/\s*<figure\b[^>]*\bdata-seo-hero\b[^>]*>[\s\S]*?<\/figure>/gi,'');
+ const marker=/<\/div>(\s*)<section>/;
+ if(html.includes('<div data-editorial="verified-source">')){
+  return html.replace('<div data-editorial="verified-source">',()=>figure+'\n      <div data-editorial="verified-source">');
+ }
+ if(marker.test(html))return html.replace(marker,(_,gap)=>'</div>\n\n      '+figure+gap+'<section>');
+ return html.replace(/(<article\b[^>]*>)/,(_,open)=>open+'\n      '+figure);
+}
+
 export function renderApprovedGuide(html,slug,a,tool,images){
  assert.match(slug,/^[a-z0-9-]+$/);
  assert.equal(tool.slug,slug,'Wrong catalog entry');
