@@ -7,6 +7,7 @@ import crypto from 'node:crypto';
 import {setTimeout as wait} from 'node:timers/promises';
 import {pathToFileURL} from 'node:url';
 import path from 'node:path';
+import {assertCompleteScope} from './managed-release-scope.mjs';
 
 const SITE='https://toolsmaya.com',ORIGIN='https://toolsmaya-web-46cb8.web.app',MANIFEST='release-proof.json';
 const sha256=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
@@ -90,7 +91,7 @@ async function runLiveCase(run,slug,name){
   }
 }
 async function liveBrowser(slugs){
-  if(!slugs.length){console.log('No managed tool cases in this release scope; exact homepage verified only.');return;}
+  assertCompleteScope(slugs);
   const {chromium}=await import('playwright');
   const {runBrowser,validateCases}=await import('./release-gate.mjs');
   const version=fs.readFileSync('index.html','utf8').match(/app\.js\?v=([0-9a-f]{24})/i)?.[1];
@@ -116,6 +117,9 @@ async function main(){
   const args=process.argv.slice(2),val=k=>args.find(x=>x.startsWith(k+'='))?.slice(k.length+1);
   if(args.includes('--self-test')){
     assert.deepEqual(scope('["example"]'),['example']);assert.throws(()=>scope('["../bad"]'));assert.throws(()=>scope('["a","a"]'));
+    assert.deepEqual(assertCompleteScope(['new-tool','old-tool'],['old-tool']),['new-tool','old-tool']);
+    assert.throws(()=>assertCompleteScope(['new-tool'],['old-tool']),/Missing required managed/);
+    assert.throws(()=>assertCompleteScope([],['old-tool']),/empty release scope/);
     assert.equal(paths(['example']).length,5);assert.ok(paths(['example']).some(x=>x.route==='/stories/example'));
     assert.equal(sha256('abc'),'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
     const original='<a href="mailto:'+SUPPORT+'">'+SUPPORT+'</a>';
@@ -136,7 +140,7 @@ async function main(){
     assert.equal(attempts,2);
     console.log('PASS live manifest, exact hashes, narrowly verified Cloudflare email transform and bounded timeout retry');return;
   }
-  const sha=val('--sha'),slugs=scope(val('--scope')??'null');
+  const sha=val('--sha'),slugs=assertCompleteScope(scope(val('--scope')??'null'));
   const expected=manifest(sha,slugs);
   if(args.includes('--prepare')){fs.writeFileSync(MANIFEST,JSON.stringify(expected,null,2)+'\n');console.log('Prepared public deployment proof '+sha);return;}
   assert.ok(args.includes('--verify'),'Use --prepare before deployment or --verify after deployment');
