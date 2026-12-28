@@ -1,7 +1,5 @@
 name: Free AI CLI diagnostics (no deployment)
 on:
-  push:
-    branches: [maya/openrouter-secret-compat-20261228]
   workflow_dispatch:
     inputs:
       engine:
@@ -16,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   diagnostic:
-    if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/maya/openrouter-secret-compat-20261228'
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -28,7 +26,7 @@ jobs:
           node-version: '22'
       - run: node --test scripts/free-ai.test.mjs
       - name: Check live free OpenRouter (no paid fallback)
-        if: github.event_name == 'push' || inputs.engine == 'openrouter'
+        if: inputs.engine == 'openrouter'
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER }}
           MAYA_AI_MAX_REQUESTS: '1'
@@ -42,7 +40,7 @@ jobs:
         run: |
           npm install --global @opencode/cli
           opencode --version
-          test -n "$OPENROUTER_API_KEY" || { echo 'BLOCKED: OPENROUTER_API_KEY not configured'; exit 1; }
+          test -n "$OPENROUTER_API_KEY" || { echo 'BLOCKED: OPENROUTER_API_KEY or OPENROUTER not configured'; exit 1; }
           cd "$(mktemp -d)"
           printf '%s\n' '{"permission":{"*":"deny"}}' > opencode.json
           timeout 180 opencode run --standalone --model openrouter/openrouter/free 'Reply with only the word READY. Do not call tools.'
