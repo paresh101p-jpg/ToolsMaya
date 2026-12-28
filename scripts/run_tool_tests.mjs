@@ -2269,7 +2269,7 @@ export async function testTool(tool) {
   const mod = await ensureJSDOM();
   if (!mod) {
     findings.push({
-      type: 'tool', severity: 'low', rule: 'functional-tests-skipped',
+      type: 'tool', severity: 'high', rule: 'functional-tests-skipped',
       title: 'Functional tests skipped (jsdom not installed)',
       file: `tools/${tool.slug}.js`,
       evidence: 'Install devDependencies to run mount + interaction tests.',
@@ -2537,5 +2537,7 @@ if (isCli) {
     json: process.argv.includes('--json'),
     quiet: process.argv.includes('--quiet')
   });
-  process.exit(result.summary.failures > 0 ? 1 : 0);
+  const incomplete = result.summary.tested === 0 || result.summary.mounted !== result.summary.tested;
+  if (incomplete) console.error('BLOCKED: not all catalog tools mounted; no successful release test can be claimed.');
+  process.exit(result.summary.failures > 0 || incomplete ? 1 : 0);
 }
