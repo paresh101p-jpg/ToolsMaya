@@ -6,6 +6,10 @@ export const cases = [
       await page.locator('#ac-mode-age').click();
       await page.locator('#ac-birthdate').fill('1995-06-15');
       await page.locator('#ac-asof').fill('2026-06-15');
+      // Recalculate after both dates are committed. A browser date input can emit
+      // intermediate input events while its value is still being normalized.
+      await page.locator('#ac-asof').dispatchEvent('change');
+      await page.locator('#ac-birthdate').dispatchEvent('change');
       try {
         await page.waitForFunction(() => {
           const status = document.querySelector('#ac-status')?.textContent || '';
