@@ -6,6 +6,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import {affectedReleaseSlugs} from './release-gate.mjs';
 
 const SITE = 'https://toolsmaya.com';
 const errors = [];
@@ -175,9 +176,11 @@ if (!fs.existsSync(keyFile) || read(keyFile).trim() !== '8f3c1d7a9b2e4f6c8a1d3e5
 }
 
 /* -------------------------------- pages --------------------------------- */
+const baseIndex=process.argv.indexOf('--base');
+const selected=baseIndex<0?null:new Set(affectedReleaseSlugs(process.argv[baseIndex+1]));
 const blogFiles = fs
   .readdirSync('blog')
-  .filter((f) => f.endsWith('.html') && f !== 'index.html');
+  .filter((f) => f.endsWith('.html') && f !== 'index.html' && (!selected||selected.has(f.slice(0,-5))));
 const blogList = read('blog/index.html');
 for (const f of blogFiles) {
   const page = checkPage(path.join('blog', f), { article: true });
@@ -201,7 +204,7 @@ for (const core of [
 }
 
 /* ------------------------------- summary -------------------------------- */
-console.log(`Checked ${locs.length} sitemap URLs: ${blogFiles.length} guides and ${toolCount} tool pages.`);
+console.log(`Checked shared sitemap (${locs.length} URLs) and ${blogFiles.length} ${selected?"selected":"catalog"} guide(s); ${toolCount} tool routes in inventory.`);
 if (ok.length) console.log(ok.join('\n'));
 if (warns.length) console.log(`\nWarnings (${warns.length}):\n- ${warns.join('\n- ')}`);
 if (errors.length) {

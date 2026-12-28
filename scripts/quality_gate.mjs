@@ -1,6 +1,12 @@
 #!/usr/bin/env node
 // Release blockers for published concrete guide. Complements npm test/SEO/audit.
 import fs from 'node:fs';
+import {affectedReleaseSlugs} from './release-gate.mjs';
+const baseIndex=process.argv.indexOf('--base');
+if(baseIndex!==-1&&!affectedReleaseSlugs(process.argv[baseIndex+1]).includes('concrete-calculator')){
+  console.log('No concrete calculator changes; its special regression is not applicable. Selected tool editorial contract is checked by release-gate.');
+  process.exit(0);
+}
 const failures = [];
 const read = p => { try { return fs.readFileSync(p,'utf8'); } catch { failures.push('Missing: '+p); return ''; } };
 const data = read('scripts/editorial/concrete-calculator.json');

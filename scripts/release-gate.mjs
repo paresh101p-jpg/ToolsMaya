@@ -45,7 +45,7 @@ export function affectedTools(before,after,changed,managed=[]){
   }
   return [...targets].sort();
 }
-function scope(base,allManaged){
+export function affectedReleaseSlugs(base,allManaged=false){
   const after=catalog(read('tools_catalog.json'));
   const managed=fs.existsSync('scripts/editorial')?fs.readdirSync('scripts/editorial').filter(x=>x.endsWith('.json')).map(x=>x.slice(0,-5)):[];
   if(allManaged && !base)return managed.filter(s=>after.some(t=>t.slug===s&&live(t)));
@@ -229,7 +229,7 @@ async function main(){
   if(args.includes('--self-test')){await import('./release-gate-selftest.mjs');return;}
   const i=args.indexOf('--base');
   if(!args.includes('--managed')&&(i<0||!args[i+1]))throw Error('Usage: node scripts/release-gate.mjs --base <commit> | --managed');
-  const slugs=scope(args[i+1],args.includes('--managed'));
+  const slugs=affectedReleaseSlugs(i>=0?args[i+1]:undefined,args.includes('--managed'));
   if(args.includes('--list')){console.log(JSON.stringify(slugs));return;}
   if(!slugs.length){console.log('No affected live tools in scope; no functional test claimed.');return;}
   const urls=sitemapUrls();const tests=[];const storyFiles=[];const failures=[];

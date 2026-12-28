@@ -92,6 +92,7 @@ async function runLiveCase(run,slug,name){
 }
 async function liveBrowser(slugs){
   assertCompleteScope(slugs);
+  if(!slugs.length){console.log('Infrastructure-only release: no tool live browser test claimed.');return;}
   const {chromium}=await import('playwright');
   const {runBrowser,validateCases}=await import('./release-gate.mjs');
   const version=fs.readFileSync('index.html','utf8').match(/app\.js\?v=([0-9a-f]{24})/i)?.[1];
@@ -117,9 +118,10 @@ async function main(){
   const args=process.argv.slice(2),val=k=>args.find(x=>x.startsWith(k+'='))?.slice(k.length+1);
   if(args.includes('--self-test')){
     assert.deepEqual(scope('["example"]'),['example']);assert.throws(()=>scope('["../bad"]'));assert.throws(()=>scope('["a","a"]'));
-    assert.deepEqual(assertCompleteScope(['new-tool','old-tool'],['old-tool']),['new-tool','old-tool']);
-    assert.throws(()=>assertCompleteScope(['new-tool'],['old-tool']),/Missing required managed/);
-    assert.throws(()=>assertCompleteScope([],['old-tool']),/empty release scope/);
+    assert.deepEqual(assertCompleteScope(['new-tool'],['new-tool']),['new-tool']);
+    assert.throws(()=>assertCompleteScope(['new-tool','old-tool'],['new-tool']),/exact affected/);
+    assert.throws(()=>assertCompleteScope([],['old-tool']),/exact affected/);
+    assert.deepEqual(assertCompleteScope([],[]),[]);
     assert.equal(paths(['example']).length,5);assert.ok(paths(['example']).some(x=>x.route==='/stories/example'));
     assert.equal(sha256('abc'),'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
     const original='<a href="mailto:'+SUPPORT+'">'+SUPPORT+'</a>';

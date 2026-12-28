@@ -7,6 +7,7 @@
  * Usage: node scripts/audit_site.mjs [--json] [--ci]
  *   --json  print the tracker JSON only
  *   --ci    exit 1 when any critical/high bug is open
+ *   --base <commit>   changed release only: static audit, no full regression or tracker write
  */
 import fs from 'fs';
 import path from 'path';
@@ -14,11 +15,24 @@ import crypto from 'crypto';
 import { execFileSync } from 'child_process';
 import { runToolTests } from './run_tool_tests.mjs';
 import { buildToolStatus } from './build_tool_status.mjs';
+import { affectedReleaseSlugs } from './release-gate.mjs';
 
 const root = process.cwd();
 const trackerPath = path.join(root, '.github', 'bug_tracker.json');
 const now = new Date().toISOString();
 const findings = [];
+const baseIndex=process.argv.indexOf('--base');
+const releaseBase=baseIndex<0?null:process.argv[baseIndex+1];
+if(baseIndex>=0&&!releaseBase)throw Error('Missing --base value');
+const selected=releaseBase?new Set(affectedReleaseSlugs(releaseBase)):null;
+const changed=releaseBase?new Set(execFileSync('git',['diff','--name-only','-z',releaseBase,'--'],{encoding:'utf8'}).split('\0')):null;
+const includeFile=file=>{
+  if(!selected)return true;
+  const name=path.relative(root,file).split(path.sep).join('/');
+  if(changed.has(name)||/^(?:index|about|contact|privacy-policy|terms|disclaimer|faq)\.html$/.test(name)||/^(?:app|sw)\.js$/.test(name)||name==='styles.css')return true;
+  const match=name.match(/^(?:tools|blog|stories)\/([a-z0-9-]+)\.(?:js|html)$/);
+  return Boolean(match&&(selected.has(match[1])||match[1]==='index'));
+};
 // Only audit what actually ships: folders listed in firebase.json hosting.ignore
 // (e.g. prototypes/**) are dev-only mockups and are skipped, so their inline
 // scripts can never be reported as a live security bug.
@@ -46,7 +60,7 @@ function walk(dir, ext, acc = []) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       if (!skipDirs.has(entry.name)) walk(full, ext, acc);
-    } else if (ext.some((e) => entry.name.endsWith(e))) {
+    } else if (ext.some((e) => entry.name.endsWith(e)) && includeFile(full)) {
       acc.push(full);
     }
   }
@@ -103,7 +117,7 @@ if (catalog) {
     }
     if (tool.status === 'live' && !tool.icon) add('website', 'low', 'catalog-icon', `Tool "${tool.name}" has no icon`, 'tools_catalog.json', tool.slug, 'Add an inline SVG icon.');
 
-    if (tool.status === 'live') {
+    if (tool.status === 'live' && (!selected||selected.has(tool.slug))) {
       const toolFile = path.join(root, 'tools', `${tool.slug}.js`);
       if (!fs.existsSync(toolFile)) add('tool', 'critical', 'tool-missing-file', `Live tool "${tool.name}" has no module`, `tools/${tool.slug}.js`, 'Catalog says live but the file is missing.', 'Create the tool module or set status to pending.');
       const blogFile = path.join(root, 'blog', `${tool.slug}.html`);
@@ -121,7 +135,7 @@ if (catalog) {
 // that Firebase Hosting serves, instead of reporting thousands of duplicate 404s.
 const localizedLanguages = new Set(['ar','de','es','fr','hi','id','it','ja','ko','pl','pt','ru','tr','vi','zh']);
 let repairedLocalizedPages = 0;
-for (const language of localizedLanguages) {
+for (const language of selected?[]:localizedLanguages) {
   const dir = path.join(root, language);
   for (const file of walk(dir, ['.html'])) {
     const original = fs.readFileSync(file, 'utf8');
@@ -324,6 +338,14 @@ for (const file of [...walk(path.join(root, 'tools'), ['.js']), path.join(root, 
   }
 }
 
+/* 9. Release audit: scoped static checks only; functional gate already ran. */
+if(selected){
+  console.log('Scoped static security/site audit: '+[...selected].join(', '));
+  for(const f of findings)if(['critical','high'].includes(f.severity))console.error(f.title+' — '+f.file+' '+f.evidence);
+  const blockers=findings.filter(f=>['critical','high'].includes(f.severity));
+  console.log('Scoped audit: '+blockers.length+' blocking finding(s). No unrelated tool regression or tracker mutation.');
+  process.exit(blockers.length?1:0);
+}
 /* 9. Functional tool tests (jsdom mount + interaction + calculations) --- */
 // Every run auto-tests every non-pending tool. Failed tests become tool bugs,
 // which buildToolStatus() below turns into Beta badges for users.

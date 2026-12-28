@@ -62,7 +62,7 @@ async function main(){
   let pr=prs.find(p=>eligible(p,branch,sha));
   if(!pr||pr.state==='open'){
     git('fetch','origin','master');
-    requirePreflightReceipt(sha,git('rev-parse','origin/master'));
+    requirePreflightReceipt(sha,git('rev-parse','origin/master'),slug);
   }
   if(pr&&pr.state==='closed'&&!pr.merged_at)throw Error('Release was closed unmerged; do not restart without authorization');
   if(!pr){
