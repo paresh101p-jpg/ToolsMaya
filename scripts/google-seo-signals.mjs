@@ -52,5 +52,5 @@ if(key){
  report.crux={status:rows.some(x=>x.status==='Available')?'Available':'Not verified',source:'Chrome UX Report real-user 28-day field data',rows};
 }else report.crux.reason='CRUX_API_KEY not configured; use local Lighthouse lab diagnostics instead.';
 if(args.includes('--summary-only')){
- console.log(JSON.stringify({checkedAt:report.checkedAt,searchConsole:report.searchConsole.status,sitemap:report.searchConsole.sitemap??'Not requested',crux:report.crux.status,note:'Private query metrics not printed in public CI logs.'},null,2));
+ console.log(JSON.stringify({checkedAt:report.checkedAt,searchConsole:report.searchConsole.status,sitemap:report.searchConsole.sitemap??'Not requested',crux:report.crux.status,...(slug?{storyIndex:report.searchConsole.inspection?.find(x=>x.url===origin+'/stories/'+slug)?.verdict??'Not verified',note:'Index inspection is not a Discover placement guarantee; private metrics not printed.'}:{note:'Private query metrics not printed in public CI logs.'})},null,2));
 }else console.log(JSON.stringify(report,null,2));

@@ -129,7 +129,7 @@ async function liveBrowser(slugs){
           if(width===390){
             const story=await page.goto(SITE+'/stories/'+slug,{waitUntil:'domcontentloaded'});
             assert.ok(story?.ok(),'Missing live story '+slug);
-            await verifyMobileStoryScreenshots(page,slug);
+            await verifyMobileStoryScreenshots(page,slug,{discoverRequired:slugs.includes(slug)});
           }
         }finally{await context.close();}
       },slug,'responsive blog screenshots '+width);

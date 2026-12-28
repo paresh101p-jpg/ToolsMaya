@@ -42,7 +42,14 @@ try{
         await page.screenshot({path:path.join(assets,stage+'-'+width+'.png')});
       }
     }
+    for(const [name,width,height] of [['discover-cover',1080,1440],['discover-preview',1200,675],['discover-landscape',960,720],['discover-square',720,720]]){
+      await page.setViewportSize({width,height});
+      await page.setContent('<h1>Fixture mobile captures</h1><input value="3"><output>6</output>');
+      await page.screenshot({path:path.join(assets,name+'.png')});
+    }
   }finally{await browser.close();}
+  const digest=name=>crypto.createHash('sha256').update(fs.readFileSync(path.join(assets,name))).digest('hex');
+  put('assets/story/double/discover-media.json',JSON.stringify({version:1,captures:Object.fromEntries(['input-390.png','result-390.png'].map(name=>[name,digest(name)])),assets:Object.fromEntries(['discover-cover.png','discover-preview.png','discover-landscape.png','discover-square.png'].map(name=>[name,digest(name)]))}));
   const image=name=>({src:'/assets/story/double/'+name+'.png',alt:name+' visual',width:Number(name.match(/-(390|1280)$/)?.[1]??640),height:/-(390|1280)$/.test(name)?600:854});
   a.story={title:'Double a number visually',description:'A short visual walkthrough of a doubling calculator.',poster:image('poster'),pages:[
     {kind:'hook',heading:'Need twice a number?',body:'Here is the calculator.',image:image('poster')},
@@ -56,7 +63,7 @@ try{
   put('stories/index.html','<a href="/stories/double">Story</a>');
   put('tools/double.html','<!doctype html><html><head><title>'+a.landing.title+'</title><meta name="description" content="'+a.landing.description+'"><link rel="canonical" href="https://toolsmaya.com/tools/double"></head><body><h1>Double</h1><a href="/?tool=double">Tool</a><a href="/blog/double">Guide</a>'+renderLandingDetails(a)+'</body></html>');
   put('blog/double.html','<!doctype html><html><head><title>'+a.title+'</title><meta name="description" content="'+a.description+'"><link rel="canonical" href="https://toolsmaya.com/blog/double"><meta property="og:url" content="https://toolsmaya.com/blog/double"><script type="application/ld+json">'+JSON.stringify({'@type':'Article',headline:a.headline,datePublished:a.published,dateModified:a.updated})+'</script></head><body><article><h1>'+a.headline+'</h1><figure data-seo-hero><img src="/assets/story/double/poster.png" width="1200" height="630" style="max-width:100%;height:auto;display:block" /></figure><a href="/?tool=double">Tool</a><a href="/stories/double">Story</a>'+renderEditorialBody(a)+'</article></body></html>');
-  put('sitemap.xml','<urlset><url><loc>https://toolsmaya.com/blog/double</loc></url><url><loc>https://toolsmaya.com/tools/double</loc></url><url><loc>https://toolsmaya.com/stories/double</loc></url></urlset>');
+  put('sitemap.xml','<urlset><url><loc>https://toolsmaya.com/blog/double</loc></url><url><loc>https://toolsmaya.com/tools/double</loc></url><url><loc>https://toolsmaya.com/stories/double</loc><lastmod>2026-01-01</lastmod><image:image><image:loc>https://toolsmaya.com/assets/story/double/discover-preview.png</image:loc></image:image></url></urlset>');
   const spec=`export const cases=[
     {kind:'normal',name:'normal',async run({page,check,capture}){await page.locator('#n').fill('3');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'6');await capture?.('verified',page.locator('#result'));await page.locator('#n').fill('5');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'10');}},
     {kind:'invalid',name:'invalid',async run({page,check}){await page.locator('#calc').click();check(await page.locator('#result').innerText(),'Invalid');await page.locator('#n').fill('2');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'4');}},
@@ -71,7 +78,7 @@ try{
   const staticFail=run('--static-only');assert.equal(staticFail.status,1);assert.match(staticFail.stderr,/Stale title/);assert.match(staticFail.stderr,/Hero must have 1200 x 630/);
   put('blog/double.html',guide);
   const staticPass=run('--static-only');assert.equal(staticPass.status,0,staticPass.stderr);assert.match(staticPass.stdout,/STATIC GATE PASS/);assert.ok(!staticPass.stdout.includes('AMP PASS'));
-  const positive=run();assert.equal(positive.status,0,positive.stdout+'\n'+positive.stderr);assert.match(positive.stdout,/12 real-browser cases/);assert.match(positive.stdout,/AMP PASS/);assert.match(positive.stdout,/CONTENT PASS double 390px/);
+  const positive=run();assert.equal(positive.status,0,positive.stdout+'\n'+positive.stderr);assert.match(positive.stdout,/12 real-browser cases/);assert.match(positive.stdout,/AMP PASS/);assert.match(positive.stdout,/CONTENT PASS double 390px/);assert.match(positive.stdout,/DISCOVER STORY PASS double/);
   const captureScript=fileURLToPath(new URL('./capture-tool-media.mjs',import.meta.url));
   const captured=spawnSync(process.execPath,[captureScript,'--slug=double','--case=normal'],{cwd:root,encoding:'utf8',timeout:120000});
   assert.equal(captured.status,0,captured.stdout+'\n'+captured.stderr);

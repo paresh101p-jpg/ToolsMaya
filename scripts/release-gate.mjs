@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import { readEditorial, renderEditorialBody } from './editorial-content.mjs';
-import {checkStoryPage, validateStory} from './story-content.mjs';
+import {checkStoryPage, validateStory, verifyMobileStoryScreenshots} from './story-content.mjs';
 import {checkQuality,checkPublicScope,checkLandingPage,checkAdvancedReview} from './release-quality.mjs';
 import {guideStructureErrors} from './render-approved-guide.mjs';
 import {requireGuidePairs} from './responsive-guide-screenshots.mjs';
@@ -250,6 +250,7 @@ async function runContentBrowser(browser,slug,a,baseURL){
       assert.ok(sr?.ok(),'Story route failed');
       await page.locator('amp-story').waitFor({state:'attached'});
       assert.equal(await page.locator('amp-story-page').count(),story.pages.length,'Story panel count');
+      await verifyMobileStoryScreenshots(page,slug,{discoverRequired:true});
       assert.equal(await page.locator('amp-story a[href="https://toolsmaya.com/blog/'+slug+'"]').count(),1,'Story blog link missing');
       assert.equal(await page.locator('amp-story a[href="https://toolsmaya.com/?tool='+slug+'"]').count(),1,'Story tool link missing');
       console.log('CONTENT PASS '+slug+' '+viewport.width+'px (blog UI, story route, images, links; AMP separately)');

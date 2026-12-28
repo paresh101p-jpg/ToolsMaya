@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {readEditorial} from './editorial-content.mjs';
 import {buildEditorialStory} from './story-content.mjs';
 
@@ -51,13 +53,14 @@ function main() {
 
   fs.mkdirSync(STORIES_DIR, { recursive: true });
 
-  const targets = slugArg ? tools.filter((t) => t.slug === slugArg) : tools;
+  const targets = slugArg ? tools.filter((t) => t.slug === slugArg) : []; // Without explicit selection, rebuild only the archive index.
   if (slugArg && !targets.length) throw Error('Unknown live tool '+slugArg);
   for (const t of targets) {
     const file=path.join(STORIES_DIR, t.slug+'.html');
     const editorial=readEditorial(t.slug);
-    if(editorial) fs.writeFileSync(file,buildEditorialStory(t.slug,editorial),'utf8');
-    else if(!fs.existsSync(file)) throw Error('New or missing story needs tool-specific editorial source: '+t.slug);
+    if(!editorial) throw Error('Selected story needs tool-specific editorial source: '+t.slug);
+    execFileSync(process.env.PYTHON||'python3',[fileURLToPath(new URL('./make_story_discover_assets.py',import.meta.url)),'--slug='+t.slug],{stdio:'inherit'});
+    fs.writeFileSync(file,buildEditorialStory(t.slug,editorial),'utf8');
     // Legacy stories remain untouched until their tool is selected for upgrade.
   }
 

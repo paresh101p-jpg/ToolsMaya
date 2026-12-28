@@ -151,6 +151,7 @@ jobs:
           RELEASE_BASE: ${{ needs.release-baseline.outputs.base }}
         run: |
           python -m pip install Pillow==11.3.0
+          python scripts/make_story_discover_assets.py --self-test
           python scripts/make_og_images.py --repair-missing --local-only
           node scripts/prepare-hosting.mjs
           node scripts/site-shell-browser-test.mjs
@@ -220,7 +221,17 @@ jobs:
         run: |
           if [ -n "$GOOGLE_SERVICE_ACCOUNT_JSON" ] || [ -n "$CRUX_API_KEY" ]; then
             npm ci
-            node scripts/google-seo-signals.mjs --submit-sitemap --summary-only
+            # Submit once; inspect only current release URLs.
+            if [ "$RELEASE_SCOPE" = '[]' ]; then
+              node scripts/google-seo-signals.mjs --submit-sitemap --summary-only
+            else
+              submit=(--submit-sitemap)
+              while IFS= read -r slug; do
+                [ -n "$slug" ] || continue
+                node scripts/google-seo-signals.mjs --slug="$slug" --summary-only "${submit[@]}"
+                submit=()
+              done < <(node -e 'for (const slug of JSON.parse(process.env.RELEASE_SCOPE)) console.log(slug)')
+            fi
           else
             echo "Google Search Console/CrUX credentials unavailable; status Not verified."
           fi

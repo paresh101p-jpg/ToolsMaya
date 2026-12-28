@@ -477,12 +477,16 @@ function writeSitemap(blogs) {
       priority: '0.8',
       image: toolImage
     });
+    const storyEditorial=readEditorial(tool.slug);
+    const storyPreview='/assets/story/'+tool.slug+'/discover-preview.png';
+    const storyFile='stories/'+tool.slug+'.html';
+    const enhanced=storyEditorial&&fs.existsSync(storyFile)&&fs.existsSync(storyPreview.slice(1))&&fs.readFileSync(storyFile,'utf8').includes('property="og:image" content="'+SITE+storyPreview+'"');
     urls.push({
       loc: `${SITE}/stories/${tool.slug}`,
-      lastmod: tool.updatedAt || TODAY,
+      lastmod: enhanced?storyEditorial.updated:(tool.updatedAt || TODAY),
       changefreq: 'monthly',
       priority: '0.6',
-      image: readEditorial(tool.slug)?.story?.poster?.src ? SITE+readEditorial(tool.slug).story.poster.src : `${SITE}/assets/og-default.png`
+      image: enhanced?SITE+storyPreview:storyEditorial?.story?.poster?.src?SITE+storyEditorial.story.poster.src:`${SITE}/assets/og-default.png`
     });
   }
 
