@@ -13,20 +13,6 @@
       "discoveredAt": "2026-12-19T14:06:38.784Z"
     },
     {
-      "slug": "hourly-to-salary-overtime",
-      "name": "US Hourly to Salary & Overtime Calculator",
-      "category": "US Finance & Tax",
-      "updatedAt": "2026-12-06",
-      "missingFeatures": [
-        "State and Local Tax Integration: State income tax and local/city tax estimations based on US state selection.",
-        "Pay Frequency Toggle: Flexible breakdown view allowing users to switch instantly between weekly, bi-weekly, semi-monthly, and monthly paystub estimates.",
-        "Standard vs. Itemized Deductions: Estimated tax deductions tailored for standard versus itemized filing statuses (Single, Married Filing Jointly, Head of Household).",
-        "FICA Tax Breakdown: Detailed calculations explicitly showing Social Security (6.2%) and Medicare (1.45%) withholdings.",
-        "Annual vs. Hourly Reverse Lookup: Ability to input a target annual salary to instantly calculate the required hourly rate and overtime needed to reach it."
-      ],
-      "discoveredAt": "2026-12-19T22:05:00.228Z"
-    },
-    {
       "slug": "bulk-webp-avif-converter",
       "name": "Bulk Image Compressor & WebP/AVIF Converter",
       "category": "Image & Media",
@@ -39,20 +25,6 @@
         "Animated WebP/GIF Support: Optimize, resize, and convert animated WebP and GIF files."
       ],
       "discoveredAt": "2026-12-20T00:54:39.970Z"
-    },
-    {
-      "slug": "tip-calculator",
-      "name": "US Tip Calculator & Bill Splitter",
-      "category": "US Finance & Tax",
-      "updatedAt": "2026-12-06",
-      "missingFeatures": [
-        "Tax Rate Adjustment: Input local sales tax percentage to automatically separate pre-tax and post-tax calculations.",
-        "Itemized Bill Splitter: Assign specific menu items to individual diners before calculating tax and tip per person.",
-        "Currency & Region Adaptation: Support for different currency symbols ($, €, £) and international tipping conventions.",
-        "Export Options: Download the bill breakdown as a text file or shareable image.",
-        "Dark Mode Toggle: Switch between light and dark themes for comfortable viewing in dim restaurant settings."
-      ],
-      "discoveredAt": "2026-12-20T21:31:42.019Z"
     },
     {
       "slug": "jwt-decoder",
@@ -283,9 +255,23 @@
         "Pumping Truck Surcharge Estimator: Cost adjustments and warnings for whether a concrete pump truck is needed based on volume and site accessibility."
       ],
       "discoveredAt": "2026-12-28T06:17:03.623Z"
+    },
+    {
+      "slug": "us-freelance-invoice-generator",
+      "name": "US 1099 Freelance Invoice PDF Maker",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Multi-currency & Exchange Rate Support: Invoice in USD or international currencies with instant conversion notes for global 100% remote contractors",
+        "Custom Invoice Numbering & Sequential Tracking: Auto-incrementing invoice numbers with customizable prefixes and due-date logic (Net 15, Net 30, Net 60)",
+        "Hourly Rate & Time Tracker Integration: Built-in billable hours logger that auto-calculates total line items based on hours worked and hourly rates",
+        "Itemized Discount & Shipping Fields: Support for percentage or flat-rate discounts, shipping/handling fees, and deposit deductions"
+      ],
+      "discoveredAt": "2026-12-28T16:47:21.977Z"
     }
   ],
   "checkedToday": {
-    "concrete-calculator": "2026-12-28"
+    "concrete-calculator": "2026-12-28",
+    "us-freelance-invoice-generator": "2026-12-28"
   }
 }
