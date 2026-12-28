@@ -12,14 +12,62 @@ permissions:
   contents: read
 
 jobs:
+  release-baseline:
+    name: Resolve exact release baseline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      base: ${{ steps.baseline.outputs.base }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select PR base or last live-verified master commit
+        id: baseline
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const {owner,repo}=context.repo;
+            const {execFileSync}=require('node:child_process');
+            const valid=sha=>/^[0-9a-f]{40}$/.test(sha??'');
+            const ancestor=sha=>{
+              if(!valid(sha))return false;
+              try{execFileSync('git',['merge-base','--is-ancestor',sha,'HEAD'],{stdio:'ignore'});return true;}catch{return false;}
+            };
+            let base;
+            if(context.eventName==='pull_request'){
+              base=context.payload.pull_request.base.sha;
+            }else{
+              // A prior master deployment may have failed after merge. Include
+              // all still-unpublished changes, not just the latest merge diff.
+              const {data}=await github.rest.actions.listWorkflowRuns({owner,repo,workflow_id:'firebase-deploy.yml',branch:'master',status:'success',per_page:30});
+              for(const run of data.workflow_runs){
+                if(run.id===context.runId||!['push','workflow_dispatch'].includes(run.event)||!ancestor(run.head_sha))continue;
+                const jobs=await github.paginate(github.rest.actions.listJobsForWorkflowRun,{owner,repo,run_id:run.id,per_page:100});
+                if(jobs.some(job=>job.name==='deploy'&&job.conclusion==='success'&&job.steps?.some(step=>step.name==='Verify live release'&&step.conclusion==='success'))){
+                  base=run.head_sha;
+                  core.info('Using previous verified deployment '+run.id+' '+base);
+                  break;
+                }
+              }
+            }
+            if(!ancestor(base)){core.setFailed('No valid live-verified deployment baseline or PR ancestor');return;}
+            core.setOutput('base',base);
+
   strict-checks:
     name: Required changed-files quality and security
+    needs: release-baseline
     uses: ./.github/workflows/maya-strict-checks.yml
     with:
-      base: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before || '' }}
+      base: ${{ needs.release-baseline.outputs.base }}
 
   quality-gate:
     name: Required Quality Gate before Firebase
+    needs: release-baseline
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -34,10 +82,10 @@ jobs:
         run: npm ci
       - name: Resolve exact changed-tool baseline
         env:
-          RELEASE_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before || '' }}
+          RELEASE_BASE: ${{ needs.release-baseline.outputs.base }}
         run: |
           BASE="${RELEASE_BASE:-}"
-          if [ -z "$BASE" ] || [[ "$BASE" =~ ^0+$ ]]; then BASE="$(git rev-parse HEAD^)"; fi
+          if [[ ! "$BASE" =~ ^[0-9a-f]{40}$ ]]; then echo "Missing verified release baseline"; exit 1; fi
           echo "MAYA_RELEASE_BASE=$BASE" >> "$GITHUB_ENV"
       - name: Functional tool tests
         run: node scripts/run_tool_tests.mjs --base "$MAYA_RELEASE_BASE"
@@ -50,6 +98,7 @@ jobs:
 
   validate:
     name: ToolsMaya release validation
+    needs: release-baseline
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     outputs:
@@ -67,11 +116,11 @@ jobs:
       - name: Validate changes
         id: release-scope
         env:
-          RELEASE_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          RELEASE_BASE: ${{ needs.release-baseline.outputs.base }}
         run: |
           set -euo pipefail
           BASE="${RELEASE_BASE:-}"
-          if [ -z "$BASE" ] || [[ "$BASE" =~ ^0+$ ]]; then BASE="$(git rev-parse HEAD^)"; fi
+          if [[ ! "$BASE" =~ ^[0-9a-f]{40}$ ]]; then echo "Missing verified release baseline"; exit 1; fi
           node scripts/maya-capture-ci.mjs --self-test
           node scripts/maya-release-ci.mjs --self-test
           node scripts/maya-preflight.mjs --self-test
@@ -97,7 +146,7 @@ jobs:
         env:
           RELEASE_SCOPE: ${{ steps.release-scope.outputs.slugs }}
           AFFECTED_SCOPE: ${{ steps.release-scope.outputs.affected_slugs }}
-          RELEASE_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before || '' }}
+          RELEASE_BASE: ${{ needs.release-baseline.outputs.base }}
         run: |
           python -m pip install Pillow==11.3.0
           python scripts/make_og_images.py --repair-missing --local-only

@@ -124,10 +124,25 @@ export function validateCases(cases){
   for(const c of cases)assert.ok(typeof c.name==='string'&&c.name.trim()&&typeof c.run==='function','Invalid case definition');
   assert.equal(new Set(cases.map(c=>c.name)).size,cases.length,'Duplicate case names');
 }
+// Snapshot each actual browser response as it is delivered, before a tool case
+// can navigate, load large images, or let Chromium evict the inspector cache.
+export async function snapshotRuntimeResponse(response){
+  try{
+    const body=await response.body();
+    return {url:response.url(),hash:createHash('sha256').update(body).digest('hex')};
+  }catch(error){
+    // Store errors, rather than leaving an unhandled rejection in an event listener.
+    return {url:response.url(),error};
+  }
+}
+export function inspectorCacheEvicted(error){
+  return /Network\.getResponseBody[^\n]*Request content was evicted from inspector cache/i.test(error?.message??'');
+}
 export async function runBrowser(browser,slug,cases,baseURL,{minChecks=1,runtime=null,collectFailures=false}={}){
   let n=0;const failures=[];
   for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
     for(const c of cases){
+      for(let attempt=1;attempt<=2;attempt++){
       const context=await browser.newContext({viewport,acceptDownloads:true,serviceWorkers:'block'});
       const page=await context.newPage();
       page.setDefaultTimeout(12000);page.setDefaultNavigationTimeout(30000);
@@ -136,7 +151,11 @@ export async function runBrowser(browser,slug,cases,baseURL,{minChecks=1,runtime
       page.on('response',r=>{
         if(!runtime)return;
         const u=new URL(r.url());
-        if(u.origin===baseURL&&(u.pathname==='/app.js'||u.pathname==='/tools/'+slug+'.js'))runtimeResponses.set(u.pathname,r);
+        if(u.origin===baseURL&&(u.pathname==='/app.js'||u.pathname==='/tools/'+slug+'.js')){
+          const snapshots=runtimeResponses.get(u.pathname)??[];
+          snapshots.push(snapshotRuntimeResponse(r)); // body read starts immediately
+          runtimeResponses.set(u.pathname,snapshots);
+        }
       });
       page.on('pageerror',e=>errors.push(e.message));
       page.on('response',r=>{if(r.url().startsWith(baseURL+'/')&&r.status()>=400)errors.push('HTTP '+r.status()+' '+r.url());});
@@ -175,10 +194,13 @@ export async function runBrowser(browser,slug,cases,baseURL,{minChecks=1,runtime
         await c.run({page,context,check,assert,baseURL,slug,viewport});
         if(runtime){
           for(const [file,expected] of [['/app.js',runtime.app],['/tools/'+slug+'.js',runtime.tool]]){
-            const response=runtimeResponses.get(file);
-            assert.ok(response,'Browser did not request '+file);
-            assert.equal(new URL(response.url()).searchParams.get('v'),runtime.version,'Browser loaded stale/unversioned '+file);
-            assert.equal(createHash('sha256').update(await response.body()).digest('hex'),expected,'Browser loaded different deployed bytes: '+file);
+            const snapshots=runtimeResponses.get(file);
+            assert.ok(snapshots?.length,'Browser did not request '+file);
+            for(const proof of await Promise.all(snapshots)){
+              assert.equal(new URL(proof.url).searchParams.get('v'),runtime.version,'Browser loaded stale/unversioned '+file);
+              if(proof.error)throw proof.error;
+              assert.equal(proof.hash,expected,'Browser loaded different deployed bytes: '+file);
+            }
           }
         }
         assert.ok(checks>=minChecks,'Case must verify at least '+minChecks+' independent output assertion(s) via check(): '+c.name);
@@ -186,12 +208,21 @@ export async function runBrowser(browser,slug,cases,baseURL,{minChecks=1,runtime
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
         assert.equal(overflow,false,'Page overflows viewport');
         n++;console.log('PASS '+slug+' '+viewport.width+'px '+c.name+' ('+checks+' assertions)');
+        break;
       }catch(e){
+        // Retry only this one case with a fresh context for the documented
+        // Chromium inspector eviction, not a wrong output, stale URL or hash.
+        if(runtime&&attempt===1&&inspectorCacheEvicted(e)){
+          console.warn('BROWSER RESPONSE CACHE RETRY '+slug+' '+viewport.width+'px '+c.name);
+          continue;
+        }
         if(!collectFailures)throw e;
         const detail=e.message+(e.expected!==undefined?' | expected '+JSON.stringify(e.expected)+' actual '+JSON.stringify(e.actual):'');
         const failure=slug+' '+viewport.width+'px '+c.name+': '+detail;
         failures.push(failure);console.error('BROWSER CASE FAIL '+failure);
+        break;
       }finally{await context.close();}
+      }
     }
   }
   if(failures.length)throw Error('Browser cases failed:\n - '+failures.join('\n - '));

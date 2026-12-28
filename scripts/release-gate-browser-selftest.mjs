@@ -9,6 +9,7 @@ import { renderEditorialBody } from './editorial-content.mjs';
 import {renderLandingDetails} from './release-quality.mjs';
 import {buildEditorialStory} from './story-content.mjs';
 import {chromium} from 'playwright';
+import {startServer,runBrowser} from './release-gate.mjs';
 import {fixtureSelection,fixtureReview,fixtureLanding} from './release-fixture-research.mjs';
 const root=fs.mkdtempSync(path.join(os.tmpdir(),'toolsmaya-release-fixture-'));
 const gate=fileURLToPath(new URL('./release-gate.mjs',import.meta.url));
@@ -76,5 +77,27 @@ try{
   const negative=run();assert.equal(negative.status,1);assert.match(negative.stderr,/999/);
   fs.unlinkSync(path.join(root,'scripts/release-tests/double.mjs'));
   const missing=run();assert.equal(missing.status,1);assert.match(missing.stderr,/missing real-browser test contract/);
+  // Exercise real versioned browser response proof across navigation, where
+  // a late response.body() call can no longer recover the original bytes.
+  const version='a'.repeat(24),appSource='window.fixtureApp=true;';
+  put('app.js',appSource);
+  const originalIndex=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  put('index.html',originalIndex.replace('src="/tools/double.js"','src="/tools/double.js?v='+version+'"').replace('</body>','<script src="/app.js?v='+version+'"></script></body>'));
+  put('next.html','<!doctype html><html><body>Next page</body></html>');
+  const previousCwd=process.cwd();let server,browserProof;
+  try{
+    process.chdir(root);
+    const started=await startServer();server=started.server;
+    browserProof=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{})});
+    const runtime={version,app:crypto.createHash('sha256').update(appSource).digest('hex'),tool:crypto.createHash('sha256').update(source).digest('hex')};
+    const proofCase={kind:'normal',name:'exact response across navigation',async run({page,check,baseURL}){
+      await page.locator('#n').fill('9');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'18');
+      check(await page.evaluate(()=>window.fixtureApp),true);
+      await page.goto(baseURL+'/next.html',{waitUntil:'domcontentloaded'});
+    }};
+    assert.equal(await runBrowser(browserProof,'double',[proofCase],started.baseURL,{runtime,minChecks:2}),2);
+    await assert.rejects(runBrowser(browserProof,'double',[proofCase],started.baseURL,{runtime:{...runtime,tool:'0'.repeat(64)}}),/Browser loaded different deployed bytes/);
+    console.log('Exact runtime fixture PASS: browser bytes captured before navigation, wrong hash rejected');
+  }finally{await browserProof?.close();if(server)await new Promise(resolve=>server.close(resolve));process.chdir(previousCwd);}
   console.log('Browser fixture PASS: 12 desktop/mobile cases; wrong expected output and missing spec both blocked.');
 }finally{fs.rmSync(root,{recursive:true,force:true});}
