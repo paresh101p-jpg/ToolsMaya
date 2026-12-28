@@ -3,8 +3,8 @@
   "description": "Compare debt avalanche and snowball payoff timelines, see how extra monthly payments or lump-sum windfalls cut interest, and avoid compounding math mistakes.",
   "headline": "How to Compare Credit Card Payoff Strategies Accurately",
   "published": "2026-12-06",
-  "updated": "2026-12-26",
-  "sourceSha256": "ca144313c15a2be387b9ad3b2d91275d6bb55e1c333534d7aad4bc0d696d3931",
+  "updated": "2026-12-28",
+  "sourceSha256": "79be64ad60c87dd320cb7bc083b4faa0ec935caf46f586f8117f692851d5fa28",
   "sections": [
     {
       "heading": "Avalanche versus snowball: pick a path you will actually finish",
@@ -19,14 +19,15 @@
       "paragraphs": [
         "You don't need a huge raise to shorten your timeline. Every extra dollar above your minimums hits the principal immediately, stopping growth for the next cycle.",
         "Raising your budget to $600 cuts the Avalanche timeline to 18 months and drops total fees to $1,589.14.",
-        "If a tax refund arrives, try the Lump-Sum Windfall field. A $1,000 windfall added in month 1 trims three months off the plan and drops total costs to $1,527.70. Simple math."
+        "If a tax refund arrives, try the Lump-Sum Windfall field. A $1,000 windfall added in month 1 trims three months off the plan and drops total costs to $1,527.70. Simple math.",
+        "We also added a 0% APR Balance Transfer section so you can test intro offers against Avalanche. On the same $9,200 balance with a 3% fee, 18 promo months, and a 24.99% post-promo APR, you'd pay a $276.00 fee and $9.91 in interest over 19 months. That's $285.91 total, saving $1,706.54 compared with Avalanche."
       ]
     },
     {
       "heading": "Why we verify every digit in our payoff logic",
       "paragraphs": [
-        "Some tools add hidden fees, making your debt look worse. We calculate based on your pre-fee balance. The table shows your payment, principal, and ending balance so you can verify the numbers yourself.",
-        "Check everything. Trust math."
+        "Some tools add hidden fees, making your debt look worse. We calculate based on your pre-fee balance. The remaining balance chart plots Avalanche and Snowball side by side, and the table shows your payment, principal, and ending balance so you can verify the numbers yourself.",
+        "If any card's minimum payment doesn't cover its first month of interest, a warning banner alerts you right away. Check everything. Trust math."
       ]
     },
     {

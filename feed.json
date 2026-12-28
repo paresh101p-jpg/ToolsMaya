@@ -33,6 +33,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/credit-card-payoff-calculator",
+      "url": "https://toolsmaya.com/blog/credit-card-payoff-calculator",
+      "title": "Credit Card Payoff Guide: Avalanche vs Snowball & Windfall Math",
+      "summary": "Compare debt avalanche and snowball payoff timelines, see how extra monthly payments or lump-sum windfalls cut interest, and avoid compounding math mistakes.",
+      "image": "https://files.catbox.moe/36ypvv.webp",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-28T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/line-ending-converter",
       "url": "https://toolsmaya.com/blog/line-ending-converter",
       "title": "CRLF to LF Converter: Fix Mixed Line Endings",
@@ -78,6 +96,24 @@
       "date_modified": "2026-12-28T09:00:00Z",
       "tags": [
         "100% Local"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/tip-calculator",
+      "url": "https://toolsmaya.com/blog/tip-calculator",
+      "title": "Tip Calculator & Itemized Bill Splitter Guide",
+      "summary": "Calculate pre-tax or post-tax tips, split checks equally or by individual dish, round totals up, and download a clean text receipt locally.",
+      "image": "https://files.catbox.moe/kp4t28.webp",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-28T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
       ],
       "authors": [
         {
@@ -195,24 +231,6 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/credit-card-payoff-calculator",
-      "url": "https://toolsmaya.com/blog/credit-card-payoff-calculator",
-      "title": "Credit Card Payoff Guide: Avalanche vs Snowball & Windfall Math",
-      "summary": "Compare debt avalanche and snowball payoff timelines, see how extra monthly payments or lump-sum windfalls cut interest, and avoid compounding math mistakes.",
-      "image": "https://files.catbox.moe/36ypvv.webp",
-      "date_published": "2026-12-06T09:00:00Z",
-      "date_modified": "2026-12-26T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
       "id": "https://toolsmaya.com/blog/ev-charging-cost-calculator",
       "url": "https://toolsmaya.com/blog/ev-charging-cost-calculator",
       "title": "EV Charging Cost Calculator Guide: Rates, Loss & Gas Savings",
@@ -222,6 +240,24 @@
       "date_modified": "2026-12-26T09:00:00Z",
       "tags": [
         "General Utilities"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/mortgage-calculator",
+      "url": "https://toolsmaya.com/blog/mortgage-calculator",
+      "title": "Mortgage Calculator Guide: P&I, Escrow, PMI & Payoff",
+      "summary": "Estimate your real monthly mortgage payment with property tax, insurance, HOA, and PMI, plus see how extra or bi-weekly payments cut interest.",
+      "image": "https://files.catbox.moe/sbat0p.webp",
+      "date_published": "2026-12-12T09:00:00Z",
+      "date_modified": "2026-12-26T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
       ],
       "authors": [
         {
@@ -7809,24 +7845,6 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/mortgage-calculator",
-      "url": "https://toolsmaya.com/blog/mortgage-calculator",
-      "title": "Mortgage Calculator Guide: P&I, Escrow, PMI & Payoff",
-      "summary": "Estimate your real monthly mortgage payment with property tax, insurance, HOA, and PMI, plus see how extra or bi-weekly payments cut interest.",
-      "image": "https://files.catbox.moe/sbat0p.webp",
-      "date_published": "2026-12-12T09:00:00Z",
-      "date_modified": "2026-12-12T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
       "id": "https://toolsmaya.com/blog/paint-quantity-cost-calculator",
       "url": "https://toolsmaya.com/blog/paint-quantity-cost-calculator",
       "title": "Paint Quantity & Cost Calculator: Free Tool, Examples & FAQ",
@@ -11450,24 +11468,6 @@
       "title": "US Hourly to Salary & Overtime Calculator Guide | Tools Maya",
       "summary": "Convert hourly pay to annual salary or reverse salary to hourly with 2026 IRS federal brackets, FICA taxes, 1.5x overtime, and pre-tax 401(k) deductions.",
       "image": "https://files.catbox.moe/0a6cl7.webp",
-      "date_published": "2026-12-06T09:00:00Z",
-      "date_modified": "2026-12-06T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/tip-calculator",
-      "url": "https://toolsmaya.com/blog/tip-calculator",
-      "title": "US Tip Calculator & Bill Splitter: Free Tool, Examples & FAQ",
-      "summary": "Calculate tip amount, total bill, and per-person split — enter bill amount, tip percentage, and number of people. 100% local, no uploads. Free, private.",
-      "image": "https://files.catbox.moe/kp4t28.webp",
       "date_published": "2026-12-06T09:00:00Z",
       "date_modified": "2026-12-06T09:00:00Z",
       "tags": [
