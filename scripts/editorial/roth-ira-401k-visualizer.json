@@ -80,16 +80,24 @@
     "limitations": "Projections are educational estimates based on constant annual return and tax assumptions."
   },
   "story": {
+    "title": "401(k) & Roth IRA Visualizer: FIRE & Income",
+    "description": "See how Social Security, spousal savings, state tax, and the 4% rule shape your retirement balance and FIRE target.",
+    "poster": {
+      "src": "/assets/story/roth-ira-401k-visualizer/poster-portrait.png",
+      "width": 720,
+      "height": 960,
+      "alt": "401(k) and Roth IRA Retirement Visualizer portrait preview"
+    },
     "pages": [
       {
-        "kind": "cover",
-        "title": "401(k) & Roth IRA Visualizer",
-        "text": "Plan your balance, FIRE target, and monthly retirement income."
+        "kind": "hook",
+        "heading": "Plan Your FIRE Number",
+        "body": "Combine 401(k) and Roth IRA growth with Social Security, spousal savings, state tax, and the 4% rule in one private calculator."
       },
       {
         "kind": "step",
-        "title": "Add Your Numbers",
-        "text": "Enter Social Security, spousal savings, state tax, and FIRE spending.",
+        "heading": "Enter Your Numbers",
+        "body": "Target annual retirement spending of $40,000, estimated Social Security of $0/month, state tax rate of 0%, and safe withdrawal rate of 4%.",
         "image": {
           "src": "/assets/story/roth-ira-401k-visualizer/input-1280.png",
           "width": 1020,
@@ -99,8 +107,8 @@
       },
       {
         "kind": "result",
-        "title": "See Your Retirement Income",
-        "text": "View your nominal balance, real value, and 4% FIRE target.",
+        "heading": "See Your Retirement Income",
+        "body": "FIRE target portfolio of $1,000,000 ($40,000 divided by 0.04).",
         "image": {
           "src": "/assets/story/roth-ira-401k-visualizer/result-1280.png",
           "width": 1020,
@@ -110,13 +118,19 @@
       },
       {
         "kind": "tip",
-        "title": "Check State Taxes",
-        "text": "Switch between Roth and Traditional to compare after-tax withdrawals."
+        "heading": "Check State Taxes",
+        "body": "Switch between Roth and Traditional accounts to compare after-tax withdrawals on desktop or mobile.",
+        "image": {
+          "src": "/assets/story/roth-ira-401k-visualizer/result-390.png",
+          "width": 346,
+          "height": 493,
+          "alt": "Mobile view of projected retirement balance and FIRE target"
+        }
       },
       {
-        "kind": "cta",
-        "title": "Try It Free",
-        "text": "Open the calculator at toolsmaya.com."
+        "kind": "next",
+        "heading": "Try It Free",
+        "body": "Open the calculator at toolsmaya.com to model your own retirement numbers privately in your browser."
       }
     ]
   },
