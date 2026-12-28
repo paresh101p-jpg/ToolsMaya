@@ -40,6 +40,11 @@ function lint(text){
 }
 let failures=0;
 try{
+ if(process.argv.includes('--self-test')){
+  const result=lint('They is happy. This is a game changer.');
+  if(!Object.keys(result).some(k=>k.startsWith('Vale:'))||!Object.keys(result).some(k=>k.startsWith('LanguageTool:')))throw new Error('Offline prose diagnostic did not flag both deliberately incorrect samples');
+  console.log('Vale and LanguageTool deliberate-error self-test passed');
+ }
  for(const slug of slugs){
   const before=lint(article(slug,true)),after=lint(article(slug,false));
   for(const [rule,num] of Object.entries(after)){const prior=before[rule]||0;if(num>prior){console.error(slug+': new '+rule+' findings: '+(num-prior));failures++;}}
