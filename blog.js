@@ -19,6 +19,9 @@
   // Preserve one figure per input/result and avoid hiding unrelated images.
   const screenshotPattern = /\/assets\/story\/[^"'?#]+\/(input|result)-(1280|390)\.(png|webp)$/i;
   const screenshotFigures = [...document.querySelectorAll('figure')].filter((figure) => {
+    // Hosting supplies native responsive pictures or device-gated legacy figures.
+    // Never probe or overwrite their selected source; that also avoids loading both variants.
+    if (figure.matches('[data-maya-screenshot], [data-maya-screenshot-device]') || figure.querySelector('picture')) return false;
     const img = figure.querySelector('img[src]');
     return img && screenshotPattern.test(new URL(img.getAttribute('src'), location.href).pathname);
   });

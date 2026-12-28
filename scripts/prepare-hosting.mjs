@@ -9,6 +9,7 @@ import {imageChoices} from './og-resolver.mjs';
 import {responsiveGuideScreenshots} from './responsive-guide-screenshots.mjs';
 const imageCDN=fs.existsSync('assets/image-cdn-manifest.json')?JSON.parse(fs.readFileSync('assets/image-cdn-manifest.json','utf8')):{};
 let screenshotPairs=0,screenshotSingles=0;
+const blogScriptVersion=fs.existsSync('blog.js')?createHash('sha256').update(fs.readFileSync('blog.js')).digest('hex').slice(0,12):null;
 const SITE='https://toolsmaya.com';
 const read=p=>fs.readFileSync(p,'utf8');
 const write=(p,s)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,s);};
@@ -104,6 +105,7 @@ function articleImages(html,slug){
  // Fix OG and schema only when the old local URL points at a nonexistent file.
  const wrong=SITE+'/assets/og/tool-'+slug+'.webp';
  if(!fs.existsSync('assets/og/tool-'+slug+'.webp'))html=html.replaceAll(wrong,c.meta);
+ if(blogScriptVersion)html=html.replace(/\bsrc="\/blog\.js(?:\?[^"\s]*)?"/g,'src="/blog.js?v='+blogScriptVersion+'"');
  const responsive=responsiveGuideScreenshots(html,slug,{cdn:imageCDN});
  screenshotPairs+=responsive.paired;screenshotSingles+=responsive.single;
  return responsive.html;
