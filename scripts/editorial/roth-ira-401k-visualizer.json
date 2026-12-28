@@ -60,20 +60,22 @@
     "title": "401(k) & Roth IRA Retirement Visualizer | Tools Maya",
     "description": "Free client-side retirement calculator with employer match, catch-up limits, Social Security, spousal IRA, state tax, and 4% FIRE safe withdrawal rate.",
     "tagline": "Project your retirement balance, tax impact, and monthly FIRE income privately in your browser.",
-    "intro": "Model 401(k) and Roth IRA growth with employer matching, age 50+ catch-up contributions, inflation adjustment, Social Security, spousal savings, and state tax estimates.",
+    "intro": [
+      "Model 401(k) and Roth IRA growth with employer matching, age 50+ catch-up contributions, inflation adjustment, Social Security, spousal savings, and state tax estimates."
+    ],
     "features": [
-      "401(k) employer match and age 50+ catch-up contributions",
-      "Nominal and inflation-adjusted retirement balance",
-      "Estimated monthly Social Security integration",
-      "Spousal annual contribution modeling",
-      "Federal plus state tax estimate for traditional vs Roth",
-      "FIRE safe withdrawal rate (4% rule) analyzer"
+      ["Employer match & catch-up", "Includes 401(k) employer match and age 50+ catch-up contributions."],
+      ["Real vs nominal balance", "Shows both nominal and inflation-adjusted retirement balances."],
+      ["Social Security integration", "Adds estimated monthly Social Security benefits to retirement income."],
+      ["Spousal contributions", "Models combined household growth with spousal annual contributions."],
+      ["Federal & state taxes", "Compares after-tax Roth vs pre-tax Traditional withdrawals with state tax."],
+      ["FIRE 4% rule target", "Calculates your FIRE portfolio target at your chosen safe withdrawal rate."]
     ],
     "steps": [
-      "Enter your current age, retirement age, starting balance, and monthly contribution.",
-      "Add employer match details, expected return rate, and inflation assumption.",
-      "Optionally enter Social Security, spousal contribution, state tax rate, and target FIRE spending.",
-      "Review your projected balance, monthly after-tax income, and FIRE target number."
+      ["Enter core savings", "Enter your current age, retirement age, starting balance, and monthly contribution."],
+      ["Set growth assumptions", "Add employer match details, expected return rate, and inflation assumption."],
+      ["Add income & taxes", "Optionally enter Social Security, spousal contribution, state tax rate, and target FIRE spending."],
+      ["Review your projection", "Check your projected balance, monthly after-tax income, and FIRE target number."]
     ],
     "limitations": "Projections are educational estimates based on constant annual return and tax assumptions."
   },
@@ -128,6 +130,10 @@
       {
         "claim": "Zero Social Security and 0% state tax at $40,000 annual spend with 4% SWR produces a $1,000,000 FIRE target.",
         "evidence": "Verified in browser release test case: Zero Social Security and zero state tax computes pure 4% FIRE number."
+      },
+      {
+        "claim": "Entering a retirement age less than or equal to current age displays a validation error instead of a misleading projection.",
+        "evidence": "Verified in browser release test cases: Retirement age less than or equal to current age shows error; Equal current and retirement age shows validation error."
       }
     ],
     "readerReview": {
