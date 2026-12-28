@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {startServer,runBrowser} from './release-gate.mjs';
 import {createHash} from 'node:crypto';
-import {cases as ageCases} from './release-tests/age-calculator.mjs';
+import {pathToFileURL} from 'node:url';
+import path from 'node:path';
+import {validateCases} from './release-gate.mjs';
+import {managedLiveSlugs,assertCompleteScope} from './managed-release-scope.mjs';
 const dirs=fs.existsSync('blog/page')?fs.readdirSync('blog/page').filter(n=>/^\d+$/.test(n)).map(Number).sort((a,b)=>a-b):[];
 const pages=[1,...dirs];
 const route=n=>n===1?'/blog/':'/blog/page/'+n+'/';
@@ -73,6 +76,16 @@ try {
  assert.ok(version,'Missing generated runtime version');
  const digest=f=>createHash('sha256').update(fs.readFileSync(f)).digest('hex');
  assert.ok(fs.readFileSync('sw.js','utf8').includes('app.js?v='+version),'Worker precache version mismatch');
- await runBrowser(browser,'age-calculator',ageCases.filter(c=>c.kind==='normal'),baseURL,{runtime:{version,app:digest('app.js'),tool:digest('tools/age-calculator.js')}});
+ const managed=managedLiveSlugs();
+ const scope=assertCompleteScope(process.env.RELEASE_SCOPE?JSON.parse(process.env.RELEASE_SCOPE):managed,managed);
+ const app=digest('app.js');
+ let passed=0;
+ for(const slug of scope){
+  const {cases}=await import(pathToFileURL(path.resolve('scripts/release-tests/'+slug+'.mjs')).href);
+  validateCases(cases);
+  const runtime={version,app,tool:digest('tools/'+slug+'.js')};
+  passed+=await runBrowser(browser,slug,cases.filter(c=>c.kind==='normal'),baseURL,{runtime});
+ }
+ console.log('EXACT HOSTING RUNTIME PASS: '+scope.length+' tools, '+passed+' primary desktop/mobile browser cases.');
  console.log('Hosting presentation PASS: '+all.size+' unique blog links, '+pages.length+' paginated routes, shared sticky header/footer, real image decode and navigation.');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
