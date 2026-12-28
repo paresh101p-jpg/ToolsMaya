@@ -1,5 +1,5 @@
 ---
-name: toolsmaya
+name: Maya
 description: Research, improve or build one ToolsMaya utility, test actual results, publish a useful original English guide and Web Story, and complete the verified GitHub/Firebase release after one scoped approval.
 ---
 
@@ -29,7 +29,7 @@ Repository: `paresh101p-jpg/ToolsMaya`, branch `master`, site `https://toolsmaya
 
 - Always fetch `origin master` and verify remote URL, `git status --porcelain`, branch, HEAD and `origin/master` SHA before work. Use a fresh isolated `maya/<release-name>` branch/worktree from current master. Clone if missing. Never overwrite, silently stash/drop, hard-reset, clean or force-push user work. Stop if safe isolation or GitHub freshness cannot be established.
 - Read the current repository catalog, actual tool source, app loader, existing article and story, relevant scripts and workflow. Inspect live behavior where available; live site is deployment evidence, not source of truth.
-- Before final push, fetch master again. Reconcile upstream changes safely, regenerate impacted files and rerun required checks. Seek new approval only if the approved scope materially changes.
+- Before final push, fetch master again. Reconcile upstream changes safely, regenerate impacted files and rerun required checks. Also check the latest `link-check.yml` (`lychee`) and `vale.yml` (prose/style) reports when available and fix any real broken internal links or cliché/em-dash warnings in the approved blog. Seek new approval only if the approved scope materially changes.
 
 ## 3. Discover and approve one valuable change
 
@@ -65,7 +65,7 @@ Read and apply the entire mandatory Article pipeline in `.github/skills/toolsmay
 - Finish/commit actual PNGs under `assets/story/<slug>/` (not only ephemeral artifacts). Story JSON: 5–8 short panels (concrete hook, input step, exact result, tip/limit, next action), >=3 distinct verified PNGs, actual alt/dimensions, <=2 MB each, portrait poster >=640x853 at 3:4 ratio. Step/result text must match article example exactly. Reuse existing verified screenshots only if depicted UI/inputs/results/claims remain unchanged; otherwise recapture. Avoid generic images or unrelated tips. Build real OG WebP, local fallback and existing free Catbox integration; do not upload private data.
 
 - **Uniform Web Story Card:** Every tool blog (`blog/<slug>.html`) MUST end `<article>` with the standard `📱 View Interactive Web Story` gradient promo card and `Open Web Story →` button (`href="/stories/<slug>"`), matching `image-compressor` and `paycheck-calculator`. Never emit a plain `<p><a href="/stories/...">View ... Web Story</a></p>` or `btn-ghost` link.
-- Use existing scripts in this order as applicable: `node scripts/build_lite_catalog.mjs`; `node scripts/update_home_seo.mjs`; `python3 scripts/make_og_images.py --slug=<slug> --screenshot=<verified-desktop-png> --force`; `node scripts/generate_stories.mjs --slug=<slug>`; `node scripts/generate_blogs.mjs --slug=<slug> --force` using an available documented no-rewrite option when needed to preserve approved text; generate selected tool landing using `scripts/generate_tool_pages.mjs`; `node scripts/update_home_seo.mjs`; `node scripts/split_sitemap.mjs`. Inspect script usage before executing, update accurate `scripts/seo_content.mjs` as needed, limit diffs to approved slug and necessary indexes. No bulk legacy rewrites. Validate story AMP, images, links, desktop/mobile view and public canonicals.
+- Use existing scripts in this order as applicable: `node scripts/build_lite_catalog.mjs`; `node scripts/update_home_seo.mjs`; `python3 scripts/make_og_images.py --slug=<slug> --screenshot=<verified-desktop-png> --force`; `node scripts/generate_stories.mjs --slug=<slug>`; `node scripts/generate_blogs.mjs --slug=<slug> --force` using an available documented no-rewrite option when needed to preserve approved text; `node scripts/update_home_seo.mjs`; `node scripts/split_sitemap.mjs`. Inspect script usage before executing, update accurate `scripts/seo_content.mjs` as needed, limit diffs to approved slug and necessary indexes. No bulk legacy rewrites. Validate story AMP, images, links, desktop/mobile view and public canonicals.
 - Homepage is the only source for shared shell; deployment preparation generates the common header/footer and crawlable archive. In an isolated checkout use `python3 scripts/make_og_images.py --repair-missing --local-only`, `node scripts/prepare-hosting.mjs`, `node scripts/site-shell-browser-test.mjs`. Never commit Hosting-only generated copies. GitHub validates and deploys the same transformation.
 
 ## 7. Release on GitHub, without ChatGPT or extra manual steps
