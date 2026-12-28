@@ -83,7 +83,7 @@ try {
     const html=fs.readFileSync('stories/'+slug+'.html','utf8'),result=amp.validateString(html);
     assert.equal(result.status,'PASS',slug+' mobile story AMP '+JSON.stringify(result.errors));
     assert.ok((await page.goto(baseURL+'/stories/'+slug,{waitUntil:'domcontentloaded'}))?.ok(),'Missing story '+slug);
-    await verifyMobileStoryScreenshots(page,slug);
+    await verifyMobileStoryScreenshots(page,slug,{discoverRequired:scope.includes(slug)});
    }
   }
   await context.close();

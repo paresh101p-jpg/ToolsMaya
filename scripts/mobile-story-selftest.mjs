@@ -2,7 +2,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import {mobileStoryScreenshots,assertMobileStoryMarkup} from './story-content.mjs';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {mobileStoryScreenshots,assertMobileStoryMarkup,requireDiscoverMedia,validateDiscoverStory} from './story-content.mjs';
 const root=fs.mkdtempSync(path.join(os.tmpdir(),'maya-mobile-story-')),slug='fixture',prefix='/assets/story/'+slug+'/';
 const dir=root+prefix;
 const png=(name,w,h)=>{const b=Buffer.alloc(33);Buffer.from([137,80,78,71,13,10,26,10]).copy(b);b.write('IHDR',12);b.writeUInt32BE(w,16);b.writeUInt32BE(h,20);fs.writeFileSync(path.join(dir,name),b);};
@@ -22,6 +25,24 @@ try{
  assert.equal(mobileStoryScreenshots(slug,out.html,{root,strict:true}).html,out.html);
  const cdn='https://files.catbox.moe/fixture.png';
  assert.equal(mobileStoryScreenshots(slug,html.replace(prefix+'result-1280.png',cdn),{root,strict:true,cdn:{[(prefix+'result-1280.png').slice(1)]:{url:cdn}}}).html,out.html);
+ // New Discover assets must match the current capture bytes and dimensions.
+ png('discover-cover.png',1080,1440);png('discover-preview.png',1200,675);
+ const digest=name=>createHash('sha256').update(fs.readFileSync(path.join(dir,name))).digest('hex');
+ fs.writeFileSync(path.join(dir,'discover-media.json'),JSON.stringify({version:1,captures:Object.fromEntries(['input-390.png','result-390.png'].map(name=>[name,digest(name)])),assets:Object.fromEntries(['discover-cover.png','discover-preview.png'].map(name=>[name,digest(name)]))}));
+ const cwd=process.cwd();try{
+   process.chdir(root);assert.equal(requireDiscoverMedia(slug).preview,prefix+'discover-preview.png');
+   png('input-390.png',345,495);assert.throws(()=>requireDiscoverMedia(slug),/Stale Discover source/);
+   png('input-390.png',346,495);
+   const compact={title:'A useful tool',pages:Array.from({length:5},()=>({heading:'Verified example',body:'See the output.'}))};
+   validateDiscoverStory(slug,compact);
+   assert.throws(()=>validateDiscoverStory(slug,{...compact,title:'a'.repeat(71)}),/70 characters/);
+   assert.throws(()=>validateDiscoverStory(slug,{...compact,pages:compact.pages.map(p=>({...p,body:'a'.repeat(181)}))}),/180 characters/);
+   fs.mkdirSync('stories');fs.writeFileSync('stories/legacy.html','legacy bytes');
+   fs.writeFileSync('tools_catalog.json',JSON.stringify({tools:[{slug:'legacy',status:'live',name:'Legacy'}]}));
+   execFileSync(process.execPath,[fileURLToPath(new URL('./generate_stories.mjs',import.meta.url))],{stdio:'pipe'});
+   assert.equal(fs.readFileSync('stories/legacy.html','utf8'),'legacy bytes');
+ }finally{process.chdir(cwd);}
+ console.log('PASS Discover dimensions, stale-source rejection, concise copy and legacy preservation');
  fs.unlinkSync(path.join(dir,'result-390.png'));
  assert.throws(()=>mobileStoryScreenshots(slug,html,{root,strict:true}),/requires real mobile screenshot/);
  const legacy=mobileStoryScreenshots(slug,html,{root});
