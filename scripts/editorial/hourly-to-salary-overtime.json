@@ -1,0 +1,518 @@
+{
+  "title": "US Hourly to Salary & Overtime Calculator Guide | Tools Maya",
+  "description": "Convert hourly pay to annual salary or reverse salary to hourly with 2026 IRS federal brackets, FICA taxes, 1.5x overtime, and pre-tax 401(k) deductions.",
+  "headline": "How to Convert Hourly Pay to Salary with 2026 Overtime and Tax Breakdowns",
+  "published": "2026-12-06",
+  "updated": "2026-12-28",
+  "sourceSha256": "f1f2499b059952de1802d5634134da0241021f9b84daa0ee24c7d35ce5872f4d",
+  "sections": [
+    {
+      "heading": "Why multiplying your hourly rate by 2,080 rarely matches your paycheck",
+      "paragraphs": [
+        "Most quick online estimates multiply an hourly wage by 2,080 hours and stop there. That skips overtime premiums, FICA payroll taxes, filing status brackets, and pre-tax 401(k) contributions.",
+        "In this update, we fixed several calculation bugs in our converter. Married Filing Jointly and Head of Household now use their own 2026 IRS brackets, pre-tax 401(k) savings reduce taxable income properly, and annual regular plus overtime pay now reflect unpaid time off."
+      ]
+    },
+    {
+      "heading": "Worked example: $25 per hour for 40 hours a week",
+      "paragraphs": [
+        "Enter $25 as the hourly rate, 40 regular hours per week, 0 overtime hours, and 52 weeks per year with Single filing status. Gross annual pay comes out to $52,000.",
+        "After the $16,100 standard deduction for 2026, taxable income is $35,900. Federal income tax totals $4,060, and FICA payroll tax (6.2% Social Security plus 1.45% Medicare) adds $3,978. Without state tax, annual take-home pay is $43,962, or about $1,691 per bi-weekly paycheck."
+      ]
+    },
+    {
+      "heading": "Adding overtime and switching to reverse salary lookup",
+      "paragraphs": [
+        "When you work 10 extra overtime hours at $30 per hour with a 1.5x multiplier, overtime pays $45 per hour. Over 52 weeks, regular pay is $62,400 and overtime adds $23,400 for an $85,800 gross total.",
+        "If you already have a salary offer and want to know your effective hourly rate, switch to the Salary to Hourly tab. A $60,000 target across 2,080 hours returns $28.85 per hour."
+      ]
+    },
+    {
+      "heading": "What to double-check before negotiating an offer",
+      "paragraphs": [
+        "State tax options here use approximate flat or effective rates for quick planning, so they won't match every local city tax or state bracket nuance. Employer-specific deductions like HSA contributions, dental premiums, or union dues also lower your actual bank deposit."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "How much is $25 an hour annually after 2026 federal and FICA taxes?",
+      "At 40 hours a week for 52 weeks, $25 an hour equals $52,000 gross. For a Single filer with no state tax, 2026 federal income tax is about $4,060 and FICA is $3,978, leaving $43,962 net per year."
+    ],
+    [
+      "Does pre-tax 401(k) reduce my federal income tax estimate?",
+      "Yes. Entering a 10% pre-tax 401(k) contribution on a $52,000 gross salary subtracts $5,200 before calculating federal income tax, lowering federal tax from $4,060 to $3,436 for a Single filer."
+    ],
+    [
+      "How does the Salary to Hourly reverse lookup work?",
+      "Click the Salary to Hourly tab and enter your target annual salary, regular hours, overtime hours, and weeks worked. The tool divides the salary (minus bonus and commission) by your total equivalent weekly hours multiplied by paid weeks."
+    ],
+    [
+      "Are Married Filing Jointly and Head of Household brackets supported?",
+      "Both are included with 2026 IRS standard deductions of $32,200 for Married Filing Jointly and $24,150 for Head of Household, plus their respective progressive tax brackets."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "IRS Revenue Procedure 2025-32: 2026 Tax Year Inflation Adjustments",
+      "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026"
+    },
+    {
+      "label": "SSA: 2026 Social Security Contribution and Benefit Base",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    }
+  ],
+  "example": {
+    "input": "$25/hr, 40 regular hours/week, 0 overtime hours, 52 weeks/year, Single filing status, no state tax, bi-weekly pay frequency.",
+    "expected": "$52,000 gross annual pay, $4,060 federal income tax, $3,978 FICA tax, $43,962 net take-home, and $1,691 per bi-weekly paycheck."
+  },
+  "testedExample": {
+    "inputs": {
+      "mode": "hourly",
+      "rate": 25,
+      "regularHours": 40,
+      "overtimeHours": 0,
+      "weeksPerYear": 52,
+      "unpaidDays": 0,
+      "filingStatus": "single",
+      "state": "",
+      "payFrequency": "biweekly"
+    },
+    "outputs": {
+      "grossAnnual": "$52,000",
+      "federalTax": "$4,060",
+      "ficaTax": "$3,978",
+      "netTakeHome": "$43,962",
+      "paycheck": "$1,691"
+    }
+  },
+  "landing": {
+    "title": "US Hourly to Salary & Overtime Calculator: Free 2026 Tool",
+    "description": "Convert hourly wages to annual salary or reverse salary to hourly with 2026 IRS federal brackets, FICA taxes, overtime multipliers, and 401(k) deductions.",
+    "tagline": "Turn hourly pay and overtime into a clear 2026 take-home paycheck estimate.",
+    "intro": [
+      "Compare job offers accurately by converting hourly wages to annual salary or reversing a salary target back to an hourly rate.",
+      "The calculator applies 2026 IRS tax brackets, Social Security and Medicare taxes, overtime premiums, and pre-tax 401(k) contributions right in your browser."
+    ],
+    "features": [
+      [
+        "Bidirectional lookup",
+        "Switch instantly between Hourly to Salary and Salary to Hourly reverse lookup."
+      ],
+      [
+        "2026 IRS tax brackets",
+        "Progressive federal brackets for Single, Married Filing Jointly, and Head of Household."
+      ],
+      [
+        "FICA payroll taxes",
+        "Includes 6.2% Social Security (up to $184,500) and 1.45% Medicare plus Additional Medicare."
+      ],
+      [
+        "Pre-tax 401(k) math",
+        "Subtracts pre-tax 401(k) savings before calculating federal taxable income."
+      ],
+      [
+        "Strict validation",
+        "Clears stale results and disables copying whenever an input is empty or invalid."
+      ]
+    ],
+    "steps": [
+      [
+        "Pick mode",
+        "Choose Hourly to Salary or Salary to Hourly at the top of the tool."
+      ],
+      [
+        "Enter pay and hours",
+        "Type your hourly rate or target salary, regular hours, overtime hours, and weeks per year."
+      ],
+      [
+        "Set filing and state",
+        "Select pay frequency, state tax estimate, and 2026 IRS filing status."
+      ],
+      [
+        "Add deductions",
+        "Include optional bonus, commission, pre-tax 401(k) percentage, or monthly health insurance."
+      ],
+      [
+        "Review or copy",
+        "Check annual take-home pay, the paystub table, and your per-period paycheck."
+      ]
+    ],
+    "limitations": "State tax options use approximate flat or effective rates for quick planning rather than full multi-bracket state withholding tables."
+  },
+  "qualityReview": {
+    "userProblem": "Workers comparing hourly roles with overtime against salaried offers need accurate 2026 take-home estimates rather than naive hourly × 2,080 math.",
+    "originalValue": "Fixes stale 2025 brackets, MFJ bracket bug, unapplied 401(k) tax reduction, and unpaid-time-off gross mismatch, while adding FICA and reverse salary-to-hourly lookup.",
+    "limitations": "State taxes are simplified flat/effective estimates; local municipal taxes and itemized deductions are not modeled.",
+    "intentDifference": "The tool landing gives quick controls and outputs; the guide walks through concrete 2026 tax examples and pre-tax 401(k) math.",
+    "testEvidence": "6 Playwright browser cases including 2 invalid-input/recovery checks covering standard, overtime MFJ, reverse lookup, 401(k), empty rate, and negative weeks.",
+    "verifiedClaims": [
+      {
+        "claim": "2026 Single standard deduction is $16,100 and MFJ is $32,200.",
+        "evidence": "Verified against IRS 2026 inflation adjustments (Rev. Proc. 2025-32)."
+      },
+      {
+        "claim": "2026 Social Security wage base is $184,500 at 6.2%.",
+        "evidence": "Verified against SSA Contribution and Benefit Base announcement."
+      }
+    ],
+    "readerReview": {
+      "problem": "Hourly workers struggle to compare job offers accurately once overtime, filing status, FICA, and 401(k) deductions are factored in.",
+      "practicalAction": "Shows side-by-side annual, weekly, and bi-weekly take-home totals with a reverse salary-to-hourly tab.",
+      "limitations": "State tax estimates are approximate flat/effective rates and exclude local city taxes.",
+      "troubleshooting": "Empty or negative inputs show an inline error banner, clear stale results, and disable copying until fixed.",
+      "sources": [
+        {
+          "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026",
+          "claim": "2026 IRS standard deductions and progressive federal income tax brackets."
+        },
+        {
+          "url": "https://www.ssa.gov/oact/cola/cbb.html",
+          "claim": "2026 Social Security wage base cap of $184,500."
+        }
+      ],
+      "testCases": [
+        "Standard $25/hr 40h/wk Single 2026 federal and FICA calculation",
+        "Overtime 1.5x with Married Filing Jointly brackets",
+        "Reverse Salary to Hourly lookup mode",
+        "Pre-tax 401(k) reduces federal taxable income",
+        "Invalid empty hourly rate clears outputs and shows alert",
+        "Invalid negative weeks per year recovers cleanly on reset"
+      ]
+    }
+  },
+  "story": {
+    "title": "Hourly to Salary & Overtime Calculator (2026 Taxes)",
+    "description": "See how $25 an hour translates into 2026 federal tax, FICA, and bi-weekly take-home pay.",
+    "poster": {
+      "src": "/assets/story/hourly-to-salary-overtime/poster-portrait.png",
+      "alt": "Tools Maya US Hourly to Salary and Overtime Calculator preview",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "What is $25/hr after 2026 taxes?",
+        "body": "Quick hourly times 2,080 math skips federal brackets, FICA payroll taxes, and 401(k) deductions.",
+        "image": {
+          "src": "/assets/story/hourly-to-salary-overtime/input-1280.png",
+          "alt": "Hourly to salary input panel on desktop",
+          "width": 1020,
+          "height": 215
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Enter your real work schedule",
+        "body": "$25/hr, 40 regular hours/week, 0 overtime hours, 52 weeks/year, Single filing status, no state tax, bi-weekly pay frequency.",
+        "image": {
+          "src": "/assets/story/hourly-to-salary-overtime/input-390.png",
+          "alt": "Hourly to salary input panel on mobile",
+          "width": 346,
+          "height": 586
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Exact 2026 take-home breakdown",
+        "body": "$52,000 gross annual pay, $4,060 federal income tax, $3,978 FICA tax, $43,962 net take-home, and $1,691 per bi-weekly paycheck.",
+        "image": {
+          "src": "/assets/story/hourly-to-salary-overtime/result-1280.png",
+          "alt": "Hourly to salary result cards showing 2026 tax and paycheck",
+          "width": 1020,
+          "height": 346
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Check mobile paystub details",
+        "body": "Pre-tax 401(k) savings lower federal taxable income, and state estimates use approximate flat rates for planning.",
+        "image": {
+          "src": "/assets/story/hourly-to-salary-overtime/result-390.png",
+          "alt": "Hourly to salary mobile result summary",
+          "width": 346,
+          "height": 924
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Try reverse Salary to Hourly mode",
+        "body": "Open the calculator to compare hourly wages with salaried job offers right in your browser."
+      }
+    ]
+  },
+  "research": {
+    "ideaSource": "https://toolsmaya.com/tools/hourly-to-salary-overtime",
+    "keyword": "hourly to salary calculator",
+    "market": "US",
+    "volume": null,
+    "provider": null,
+    "checkedAt": "2026-12-28",
+    "selection": {
+      "chosenSlug": "hourly-to-salary-overtime",
+      "approvedAt": "2026-12-28",
+      "approval": "approved",
+      "candidates": [
+        {
+          "slug": "hourly-to-salary-overtime",
+          "mode": "upgrade",
+          "keyword": "hourly to salary calculator",
+          "problem": "Existing calculator used 2025 IRS brackets labeled as 2026, ignored Married Filing Jointly brackets, failed to subtract pre-tax 401(k) from taxable income, lacked FICA and reverse salary lookup.",
+          "change": "Fix 2026 IRS brackets (Single/MFJ/HoH), add FICA breakdown, apply pre-tax 401(k) deduction properly, align paid weeks, add Salary to Hourly reverse lookup and strict validation.",
+          "benefit": "Workers comparing hourly overtime roles and salaried offers get accurate 2026 take-home pay estimates in their browser.",
+          "acceptance": "6 Playwright browser cases including 2 invalid-input/recovery checks pass at 1280px and 390px.",
+          "evidence": [
+            {
+              "kind": "bug",
+              "url": "https://toolsmaya.com/tools/hourly-to-salary-overtime",
+              "checkedAt": "2026-12-28",
+              "observed": "Code inspection showed MFJ used Single brackets and 401(k) did not reduce taxable income."
+            },
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/tools/hourly-to-salary-overtime",
+              "checkedAt": "2026-12-28",
+              "observed": "Core US Finance & Tax utility already live on ToolsMaya."
+            },
+            {
+              "kind": "gap",
+              "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026",
+              "checkedAt": "2026-12-28",
+              "observed": "2026 IRS Rev. Proc. 2025-32 standard deductions are 6,100 Single, 2,200 MFJ, 4,150 HoH."
+            },
+            {
+              "kind": "search",
+              "url": "https://www.ssa.gov/oact/cola/cbb.html",
+              "checkedAt": "2026-12-28",
+              "observed": "2026 Social Security wage base is 84,500 at 6.2%."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026",
+              "checkedAt": "2026-12-28",
+              "observed": "Combines bidirectional lookup, 2026 IRS brackets, FICA, and 401(k) tax reduction."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/tools/hourly-to-salary-overtime",
+              "checkedAt": "2026-12-28",
+              "observed": "Pure client-side JS upgrade using existing mount pattern."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/tools/hourly-to-salary-overtime",
+              "checkedAt": "2026-12-28",
+              "observed": "Runs locally in the browser with no data upload."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/tools/hourly-to-salary-overtime",
+              "checkedAt": "2026-12-28",
+              "observed": "Zero external dependencies; single self-contained ES module."
+            }
+          ],
+          "scores": {
+            "demand": 18,
+            "gap": 18,
+            "search": 12,
+            "distinct": 12,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 5
+          }
+        },
+        {
+          "slug": "fraction-unit-converter",
+          "mode": "upgrade",
+          "keyword": "fraction unit converter",
+          "problem": "Legacy utility lacks modern browser release tests and current editorial metadata.",
+          "change": "Add release tests and updated editorial guide.",
+          "benefit": "Verified fraction and unit conversion reliability.",
+          "acceptance": "6 Playwright browser cases pass.",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/tools/fraction-unit-converter",
+              "checkedAt": "2026-12-28",
+              "observed": "Existing live utility in US Converters."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/fraction-unit-converter",
+              "checkedAt": "2026-12-28",
+              "observed": "Listed in legacy-migration.mjs shortlist missing browser tests."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/tools/fraction-unit-converter",
+              "checkedAt": "2026-12-28",
+              "observed": "Small client-side JS module."
+            }
+          ],
+          "scores": {
+            "demand": 10,
+            "gap": 10,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 0,
+            "maintenance": 0
+          }
+        },
+        {
+          "slug": "mortgage-hoa-simulator",
+          "mode": "upgrade",
+          "keyword": "mortgage hoa calculator",
+          "problem": "Listed in pending-upgrades.json for biweekly payment support.",
+          "change": "Audit confirmed biweekly acceleration is already implemented.",
+          "benefit": "Avoid duplicate work on already-shipped features.",
+          "acceptance": "Already live.",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/tools/mortgage-hoa-simulator",
+              "checkedAt": "2026-12-28",
+              "observed": "Existing US Finance & Tax simulator."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/mortgage-hoa-simulator",
+              "checkedAt": "2026-12-28",
+              "observed": "Code inspection found biweekly frequency already present."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/tools/mortgage-hoa-simulator",
+              "checkedAt": "2026-12-28",
+              "observed": "Low priority because core feature already exists."
+            }
+          ],
+          "scores": {
+            "demand": 10,
+            "gap": 2,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 10,
+            "privacy": 0,
+            "maintenance": 0
+          }
+        },
+        {
+          "slug": "tip-and-split-bill-calculator",
+          "mode": "new",
+          "keyword": "tip and split bill calculator",
+          "problem": "Diners need a fast ad-free bill splitter with tax and rounding.",
+          "change": "Build a new client-side restaurant tip and group split calculator.",
+          "benefit": "Instant per-person total with custom tip and tax split.",
+          "acceptance": "6 Playwright browser cases pass.",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/tools/",
+              "checkedAt": "2026-12-28",
+              "observed": "Common everyday utility not yet bundled in a dedicated splitter."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/tip-and-split-bill-calculator",
+              "checkedAt": "2026-12-28",
+              "observed": "Catalog check shows opportunity for a focused tip-and-split tool."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/tools/",
+              "checkedAt": "2026-12-28",
+              "observed": "Simple arithmetic client-side module."
+            }
+          ],
+          "scores": {
+            "demand": 10,
+            "gap": 8,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 0,
+            "maintenance": 0
+          }
+        },
+        {
+          "slug": "unit-price-comparator",
+          "mode": "new",
+          "keyword": "unit price comparator",
+          "problem": "Shoppers compare mixed package sizes across stores.",
+          "change": "Build a client-side unit price comparator.",
+          "benefit": "Quickly identify the lowest cost per ounce, pound, or gram.",
+          "acceptance": "6 Playwright browser cases pass.",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/tools/",
+              "checkedAt": "2026-12-28",
+              "observed": "Practical grocery savings utility."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/unit-price-comparator",
+              "checkedAt": "2026-12-28",
+              "observed": "Not currently present in US Converters."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/tools/",
+              "checkedAt": "2026-12-28",
+              "observed": "Simple client-side comparison table."
+            }
+          ],
+          "scores": {
+            "demand": 8,
+            "gap": 8,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 0,
+            "maintenance": 0
+          }
+        },
+        {
+          "slug": "subscription-burn-calculator",
+          "mode": "new",
+          "keyword": "subscription cost calculator",
+          "problem": "Users lose track of recurring monthly and annual subscriptions.",
+          "change": "Build a client-side subscription cost calculator.",
+          "benefit": "Shows total monthly and annual recurring spend privately.",
+          "acceptance": "6 Playwright browser cases pass.",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/tools/",
+              "checkedAt": "2026-12-28",
+              "observed": "Personal finance budgeting utility."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/subscription-burn-calculator",
+              "checkedAt": "2026-12-28",
+              "observed": "Not currently present in US Finance & Tax."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/tools/",
+              "checkedAt": "2026-12-28",
+              "observed": "Simple client-side list and sum module."
+            }
+          ],
+          "scores": {
+            "demand": 8,
+            "gap": 8,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 0,
+            "maintenance": 0
+          }
+        }
+      ]
+    }
+  }
+}
