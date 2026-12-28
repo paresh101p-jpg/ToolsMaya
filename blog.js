@@ -22,7 +22,7 @@
    * Never show a desktop screenshot on a mobile viewport or vice versa.
    * Missing assets are hidden instead of displaying broken screenshots.
    */
-  const screenshotPattern = /\\/assets\\/story\\/[^"'?#]+\\/(input|result)-(1280|390)\\.(png|webp)$/i;
+  const screenshotPattern = /\/assets\/story\/[^"'?#]+\/(input|result)-(1280|390)\.(png|webp)$/i;
   const screenshotFigures = [...document.querySelectorAll('figure')].filter((figure) => {
     const img = figure.querySelector('img[src]');
     return img && screenshotPattern.test(new URL(img.getAttribute('src'), location.href).pathname);
@@ -33,7 +33,7 @@
       const img = figure.querySelector('img[src]');
       const source = new URL(img.getAttribute('src'), location.href);
       const match = source.pathname.match(screenshotPattern);
-      const base = source.pathname.replace(/-(1280|390)\\.(png|webp)$/i, '');
+      const base = source.pathname.replace(/-(1280|390)\.(png|webp)$/i, '');
       figure.dataset.storyScreenshot = match[1];
       figure.dataset.device = 'responsive';
       const desktopUrl = base + '-1280.' + match[3];
