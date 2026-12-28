@@ -1,0 +1,211 @@
+{
+  "title": "Tip Calculator & Itemized Bill Splitter Guide",
+  "description": "Calculate pre-tax or post-tax tips, split checks equally or by individual dish, round totals up, and download a clean text receipt locally.",
+  "headline": "How to Calculate Tips, Split Itemized Bills, and Avoid Overpaying Tax on Gratuity",
+  "published": "2026-12-06",
+  "updated": "2026-12-28",
+  "sourceSha256": "8380f628ea7d1c37d02df21477ac425d2f21c1f01f30465ef710c5998938003b",
+  "sections": [
+    {
+      "heading": "Why pre-tax and post-tax tipping give different numbers",
+      "paragraphs": [
+        "Most dinner checks list a food subtotal first, add sales tax underneath, and print one bold total at the bottom. Tipping on that final total means you're tipping on government tax too.",
+        "On a $100 meal with 10% sales tax, a 20% post-tax tip comes to $22.00 for a $132.00 total. Switch to pre-tax mode and the tip is $20.00 instead.",
+        "We built a single checkbox right under the bill field so you can compare both numbers side by side before signing the slip."
+      ]
+    },
+    {
+      "heading": "Itemized splitting for group dinners",
+      "paragraphs": [
+        "Equal splits feel unfair when one friend orders a salad and water while someone else orders steak and two drinks. Turn on the itemized bill splitter toggle to add diners and individual dishes.",
+        "Each dish can stay assigned to Shared (All) or go to a single diner. Tax and tip are then divided proportionally based on what each person actually ordered.",
+        "Say Alex and Jordan split an $18 appetizer ($9 each), Alex has a $24 entree, and Jordan has a $28 entree. The subtotal adds up to $70.00, tax at 10% is $7.00, and a 20% pre-tax tip is $14.00 for a $91.00 total."
+      ]
+    },
+    {
+      "heading": "Custom tip weights, rounding, and clean exports",
+      "paragraphs": [
+        "If someone insists on paying a bigger share of the gratuity, check Assign custom tip share per person to enter custom weights. You can also toggle round-up mode to bump the final total to the next whole dollar.",
+        "Once the math looks right, click Copy Summary for a quick group chat paste or Download .txt to save a plain receipt breakdown. Every button stays disabled whenever an input is blank, negative, or out of range so stale numbers never slip through."
+      ]
+    },
+    {
+      "heading": "What to double-check before you pay",
+      "paragraphs": [
+        "Some restaurants automatically add a service charge or gratuity for large tables. Always scan the printed check first so you don't tip twice by mistake.",
+        "Also keep in mind that tipping customs vary by country. You can switch between 15 currencies including USD, EUR, GBP, CAD, AUD, and INR directly from the dropdown at the top."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "Should I tip on the pre-tax or post-tax total?",
+      "Standard etiquette in the US recommends tipping on the pre-tax subtotal. Checking the pre-tax box excludes sales tax from the gratuity base."
+    ],
+    [
+      "How does the itemized bill splitter divide tax and tip?",
+      "Shared dishes are split evenly across all diners, and personal dishes count only toward their owner. Tax and tip are then distributed proportionally to each diner's subtotal."
+    ],
+    [
+      "Can I enter a flat dollar tip instead of a percentage?",
+      "Check Use custom tip amount to type any exact tip value. The percentage field disables automatically so both modes never conflict."
+    ],
+    [
+      "What happens if I type a negative bill or tax rate above 100%?",
+      "The calculator immediately clears old results, shows a clear error message, and disables Copy, Download, and Print until you fix the input."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "Consumer Financial Protection Bureau — Everyday Budgeting & Spending Tips",
+      "url": "https://www.consumerfinance.gov/consumer-tools/",
+      "claim": "General consumer guidance on reviewing bills and managing everyday spending accurately."
+    }
+  ],
+  "example": {
+    "input": "$100.00 bill, 10% sales tax, 20% post-tax tip, split equally between 2 people.",
+    "expected": "$10.00 tax, $22.00 tip, $132.00 total bill, and $66.00 per person."
+  },
+  "story": {
+    "title": "How to Split a Check & Tip Fairly",
+    "description": "See how pre-tax vs post-tax tipping and itemized multi-diner splits change what everyone pays at the table.",
+    "poster": {
+      "src": "/assets/story/tip-calculator/poster-portrait.png",
+      "width": 720,
+      "height": 960,
+      "alt": "ToolsMaya Tip Calculator Web Story cover"
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "Split any check in seconds",
+        "body": "Compare pre-tax vs post-tax tips and divide dishes fairly with zero guesswork.",
+        "image": {
+          "src": "/assets/story/tip-calculator/poster-portrait.png",
+          "width": 720,
+          "height": 960,
+          "alt": "ToolsMaya Tip Calculator Web Story cover"
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Enter bill, tax, and tip",
+        "body": "Try this example: $100.00 bill, 10% sales tax, 20% post-tax tip, split equally between 2 people.",
+        "image": {
+          "src": "/assets/story/tip-calculator/input-1280.png",
+          "width": 210,
+          "height": 39,
+          "alt": "Bill amount input set to 100 on desktop"
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Exact total and split",
+        "body": "Result: $10.00 tax, $22.00 tip, $132.00 total bill, and $66.00 per person.",
+        "image": {
+          "src": "/assets/story/tip-calculator/result-1280.png",
+          "width": 126,
+          "height": 37,
+          "alt": "Calculated total bill showing $132.00 on desktop"
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Works cleanly on mobile too",
+        "body": "Toggle pre-tax tipping or switch on itemized mode to assign shared appetizers and personal entrees.",
+        "image": {
+          "src": "/assets/story/tip-calculator/result-390.png",
+          "width": 119,
+          "height": 37,
+          "alt": "Calculated total bill showing $132.00 on mobile"
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Try the upgraded tool",
+        "body": "Copy your split summary or download a clean .txt receipt right from the calculator."
+      }
+    ]
+  },
+  "landing": {
+    "title": "US Tip Calculator & Itemized Bill Splitter — Free | Tools Maya",
+    "description": "Calculate pre-tax or post-tax tips, split checks equally or by dish, round totals up, and download a .txt summary.",
+    "tagline": "Fast tip math and fair itemized bill splitting for any table size.",
+    "intro": [
+      "Calculate sales tax, tip percentage, and per-person totals in seconds. Toggle itemized mode to assign dishes to specific diners and export a clean receipt summary."
+    ],
+    "features": [
+      ["Itemized multi-diner split", "Add diners, assign shared or personal dishes, and split tax and tip proportionally."],
+      ["Pre-tax vs post-tax tip", "Exclude sales tax from the gratuity base with one checkbox."],
+      ["Custom tip & quick buttons", "Pick 15%, 18%, 20%, or 25% presets or enter a flat dollar tip."],
+      ["Round-up & custom weights", "Bump totals to the next whole unit or give each diner a custom tip share."],
+      ["Copy & .txt export", "Paste the summary in chat or download a plain receipt file."]
+    ],
+    "steps": [
+      ["Select currency", "Pick your currency from the top dropdown (15 currencies supported)."],
+      ["Enter bill and rates", "Type the bill subtotal, sales tax %, and tip % or custom tip amount."],
+      ["Choose split mode", "Split equally, assign custom tip weights, or turn on itemized mode."],
+      ["Export your summary", "Click Copy Summary or Download .txt once all inputs are valid."]
+    ],
+    "limitations": "Does not automatically detect service charges or auto-gratuity already printed on a receipt. Rounding adjustments are added to the total tip and divided across the split."
+  },
+  "qualityReview": {
+    "userProblem": "Group diners need an accurate way to split checks with sales tax, tip, and individual dishes without ad-heavy apps or spreadsheet math.",
+    "originalValue": "Combines pre-tax/post-tax tipping, itemized multi-diner splitting, custom tip weights, strict invalid-input clearing, and .txt receipt export in one free page.",
+    "limitations": "Users must verify whether a restaurant already added an automatic gratuity or service charge.",
+    "intentDifference": "The tool landing gives instant calculators and controls; this guide explains pre-tax vs post-tax math and itemized allocation rules.",
+    "testEvidence": "GitHub Actions capture run 52274893870 verified desktop (1280px) and mobile (390px) screenshots and 4 assertions on the primary case.",
+    "verifiedClaims": [
+      {
+        "claim": "A $100 bill with 10% tax and 20% post-tax tip produces $10.00 tax, $22.00 tip, $132.00 total, and $66.00 per person for 2 diners.",
+        "evidence": "Verified in scripts/release-tests/tip-calculator.mjs and GitHub capture run 52274893870."
+      },
+      {
+        "claim": "Default itemized dishes ($18 shared, $24 Alex, $28 Jordan) sum to $70.00 subtotal, $7.00 tax at 10%, $14.00 pre-tax tip at 20%, and $91.00 total.",
+        "evidence": "Verified by scripts/release-tests/tip-calculator.mjs itemized case."
+      }
+    ],
+    "readerReview": {
+      "problem": "Dividing restaurant checks fairly when tax and shared appetizers are mixed with individual orders.",
+      "practicalAction": "Use pre-tax tipping to avoid tipping on sales tax and switch to itemized mode when orders vary in price.",
+      "limitations": "Does not parse receipt photos or detect auto-gratuity lines automatically.",
+      "troubleshooting": "If outputs show a dash, check for blank fields, negative prices, tax over 100%, or a split outside 1 to 100.",
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/consumer-tools/",
+          "claim": "General consumer guidance on reviewing bills and managing everyday spending accurately."
+        }
+      ],
+      "testCases": [
+        "post-tax 20% tip split equally between 2 people",
+        "pre-tax 15% tip calculation with tax excluded from tip base",
+        "itemized bill splitter allocates shared and personal dishes",
+        "negative bill clears stale outputs and recovers when fixed",
+        "out-of-range tax rate shows error and clears output",
+        "zero tip and round-up mode with reset",
+        "quick tip buttons switch percentage accurately"
+      ]
+    }
+  },
+  "research": {
+    "ideaSource": "https://toolsmaya.com/?tool=tip-calculator",
+    "keyword": "tip calculator bill splitter",
+    "market": "US",
+    "volume": null,
+    "provider": null,
+    "checkedAt": "2026-12-28",
+    "selection": {
+      "chosenSlug": "tip-calculator",
+      "approvedAt": "2026-12-28",
+      "approval": "approved",
+      "candidates": [
+        { "slug": "standard-deviation-calculator", "mode": "new" },
+        { "slug": "baking-ratio-pan-converter", "mode": "new" },
+        { "slug": "z-score-percentile-calculator", "mode": "new" },
+        { "slug": "tip-calculator", "mode": "upgrade" },
+        { "slug": "fraction-unit-converter", "mode": "upgrade" },
+        { "slug": "credit-card-payoff-calculator", "mode": "upgrade" }
+      ]
+    }
+  }
+}
