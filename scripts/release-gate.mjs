@@ -9,6 +9,7 @@ import {createHash} from 'node:crypto';
 import { readEditorial, renderEditorialBody } from './editorial-content.mjs';
 import {checkStoryPage, validateStory} from './story-content.mjs';
 import {checkQuality,checkPublicScope,checkLandingPage,checkAdvancedReview} from './release-quality.mjs';
+import {guideStructureErrors} from './render-approved-guide.mjs';
 
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:64*1024*1024});
 const read=p=>fs.readFileSync(p,'utf8');
@@ -91,31 +92,30 @@ function sitemapUrls(){
   return locs(root);
 }
 export function checkEditorialPage(slug,article,urls){
-  const file='blog/'+slug+'.html';const html=read(file);
-  const canonical='https://toolsmaya.com/blog/'+slug;
-  assert.ok(html.includes(renderEditorialBody(article)),'Missing/stale rendered editorial body: '+slug);
-  const count=(re)=>[...html.matchAll(re)].length;
-  assert.equal(count(/<link\s+rel="canonical"\s+href="/g),1,'Canonical count: '+slug);
-  assert.ok(html.includes('rel="canonical" href="'+canonical+'"'),'Incorrect canonical: '+slug);
-  assert.ok(html.includes('property="og:url" content="'+canonical+'"'),'Incorrect OG URL: '+slug);
-  assert.equal(count(/<h1(?:\s|>)/gi),1,'H1 count: '+slug);
-  assert.ok(!/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(html),'Article noindex: '+slug);
+  const file='blog/'+slug+'.html',html=read(file),canonical='https://toolsmaya.com/blog/'+slug;
+  const failures=guideStructureErrors(html,slug);
+  const check=fn=>{try{return fn();}catch(e){failures.push(e.message);}};
+  const count=re=>[...html.matchAll(re)].length;
   const decoded=s=>s?.replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
-  assert.equal(decoded(titleOf(html)),article.title,'Stale title: '+slug);
+  check(()=>assert.ok(html.includes(renderEditorialBody(article)),'Missing/stale rendered editorial body: '+slug));
+  check(()=>assert.equal(count(/<link\s+rel="canonical"\s+href="/g),1,'Canonical count: '+slug));
+  check(()=>assert.ok(html.includes('rel="canonical" href="'+canonical+'"'),'Incorrect canonical: '+slug));
+  check(()=>assert.ok(html.includes('property="og:url" content="'+canonical+'"'),'Incorrect OG URL: '+slug));
+  check(()=>assert.equal(count(/<h1(?:\s|>)/gi),1,'H1 count: '+slug));
+  check(()=>assert.ok(!/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(html),'Article noindex: '+slug));
+  check(()=>assert.equal(decoded(titleOf(html)),article.title,'Stale title: '+slug));
   const desc=html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1];
-  assert.equal(decoded(desc),article.description,'Stale description: '+slug);
-  assert.ok(html.includes('data-seo-hero'),'Missing hero: '+slug);
-  const schema=[...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+  check(()=>assert.equal(decoded(desc),article.description,'Stale description: '+slug));
+  const schema=check(()=>[...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1])))??[];
   const entry=schema.find(s=>s['@type']==='Article');
-  assert.ok(entry&&entry.headline===article.headline,'Article schema/headline mismatch: '+slug);
-  assert.equal(String(entry.datePublished||'').slice(0,10),article.published,'Published date mismatch: '+slug);
-  assert.equal(String(entry.dateModified||'').slice(0,10),article.updated,'Modified date mismatch: '+slug);
-  if(article.faqs.length){const faq=schema.find(s=>s['@type']==='FAQPage');assert.deepEqual(faq?.mainEntity?.map(q=>[q.name,q.acceptedAnswer?.text]),article.faqs,'FAQ schema mismatch');}
-  assert.ok(html.includes('/?tool='+slug),'Tool link missing: '+slug);
-  assert.ok(urls.includes(canonical),'Sitemap missing blog: '+slug);
-  assert.ok(html.includes('/stories/'+slug),'Missing story link in blog: '+slug);
-  assert.ok(!urls.includes(canonical+'.html'),'Noncanonical sitemap URL: '+slug);
-  for(const f of fs.readdirSync('blog').filter(x=>x.endsWith('.html')&&x!==slug+'.html'))assert.notEqual(titleOf(read('blog/'+f)),titleOf(html),'Duplicate article title: '+f);
+  check(()=>assert.ok(entry&&entry.headline===article.headline,'Article schema/headline mismatch: '+slug));
+  check(()=>assert.equal(String(entry?.datePublished||'').slice(0,10),article.published,'Published date mismatch: '+slug));
+  check(()=>assert.equal(String(entry?.dateModified||'').slice(0,10),article.updated,'Modified date mismatch: '+slug));
+  if(article.faqs.length){const faq=schema.find(s=>s['@type']==='FAQPage');check(()=>assert.deepEqual(faq?.mainEntity?.map(q=>[q.name,q.acceptedAnswer?.text]),article.faqs,'FAQ schema mismatch: '+slug));}
+  check(()=>assert.ok(urls.includes(canonical),'Sitemap missing blog: '+slug));
+  check(()=>assert.ok(!urls.includes(canonical+'.html'),'Noncanonical sitemap URL: '+slug));
+  for(const f of fs.readdirSync('blog').filter(x=>x.endsWith('.html')&&x!==slug+'.html'))check(()=>assert.notEqual(titleOf(read('blog/'+f)),titleOf(html),'Duplicate article title: '+f));
+  if(failures.length)throw Error('Guide validation '+slug+':\n - '+failures.join('\n - '));
 }
 const required=['normal','invalid','boundary','repeat'];
 export function validateCases(cases){
@@ -124,8 +124,8 @@ export function validateCases(cases){
   for(const c of cases)assert.ok(typeof c.name==='string'&&c.name.trim()&&typeof c.run==='function','Invalid case definition');
   assert.equal(new Set(cases.map(c=>c.name)).size,cases.length,'Duplicate case names');
 }
-export async function runBrowser(browser,slug,cases,baseURL,{minChecks=1,runtime=null}={}){
-  let n=0;
+export async function runBrowser(browser,slug,cases,baseURL,{minChecks=1,runtime=null,collectFailures=false}={}){
+  let n=0;const failures=[];
   for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
     for(const c of cases){
       const context=await browser.newContext({viewport,acceptDownloads:true,serviceWorkers:'block'});
@@ -186,9 +186,15 @@ export async function runBrowser(browser,slug,cases,baseURL,{minChecks=1,runtime
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
         assert.equal(overflow,false,'Page overflows viewport');
         n++;console.log('PASS '+slug+' '+viewport.width+'px '+c.name+' ('+checks+' assertions)');
+      }catch(e){
+        if(!collectFailures)throw e;
+        const detail=e.message+(e.expected!==undefined?' | expected '+JSON.stringify(e.expected)+' actual '+JSON.stringify(e.actual):'');
+        const failure=slug+' '+viewport.width+'px '+c.name+': '+detail;
+        failures.push(failure);console.error('BROWSER CASE FAIL '+failure);
       }finally{await context.close();}
     }
   }
+  if(failures.length)throw Error('Browser cases failed:\n - '+failures.join('\n - '));
   return n;
 }
 async function runContentBrowser(browser,slug,a,baseURL){
@@ -226,13 +232,15 @@ async function main(){
   const slugs=scope(args[i+1],args.includes('--managed'));
   if(args.includes('--list')){console.log(JSON.stringify(slugs));return;}
   if(!slugs.length){console.log('No affected live tools in scope; no functional test claimed.');return;}
-  const urls=sitemapUrls();const tests=[];const storyFiles=[];
+  const urls=sitemapUrls();const tests=[];const storyFiles=[];const failures=[];
+  const check=(slug,label,fn)=>{try{return fn();}catch(e){failures.push(slug+' / '+label+': '+e.message);}};
   for(const slug of slugs){
-    execFileSync(process.execPath,['--check','tools/'+slug+'.js'],{stdio:'inherit'});
-    const article=readEditorial(slug,{required:true});
-    const chosen=checkQuality(slug,article);
+    check(slug,'module syntax',()=>execFileSync(process.execPath,['--check','tools/'+slug+'.js'],{stdio:'inherit'}));
+    const article=check(slug,'editorial source and digest',()=>readEditorial(slug,{required:true}));
+    if(!article)continue;
+    const chosen=check(slug,'editorial and research quality',()=>checkQuality(slug,article));
     let advanced=Boolean(article.qualityReview?.readerReview);
-    if(i>=0&&args[i+1]){
+    if(i>=0&&args[i+1])check(slug,'approval and history',()=>{
       const base=args[i+1],prior=catalog(git('show',base+':tools_catalog.json'));
       const wasLive=prior.some(t=>t.slug===slug&&live(t));
       // A previously approved record is reusable only when the editorial itself is unchanged.
@@ -246,7 +254,7 @@ async function main(){
       const changedTool=git('diff','--name-only',base,'--','tools/'+slug+'.js').trim();
       if(changedSpec||changedTool)advanced=true;
       if(!previousEditor||!same(previousEditor,article)){
-        assert.equal(chosen.mode==='new',!wasLive,'Approved mode disagrees with existing tool status '+slug);
+        if(chosen)assert.equal(chosen.mode==='new',!wasLive,'Approved mode disagrees with existing tool status '+slug);
         if(previousEditor){
           assert.equal(article.published,previousEditor.published,'Original publication date changed '+slug);
           const oldContent={sections:previousEditor.sections,faqs:previousEditor.faqs,example:previousEditor.example,landing:previousEditor.landing,story:previousEditor.story,sourceSha256:previousEditor.sourceSha256};
@@ -257,17 +265,22 @@ async function main(){
           if(oldDate)assert.equal(article.published,oldDate,'Retain original legacy publication date '+slug);
         }
       }
-    }
-    checkLandingPage(slug,article);
-    checkEditorialPage(slug,article,urls);
-    storyFiles.push(checkStoryPage(slug,article,urls));
+    });
+    check(slug,'tool landing',()=>checkLandingPage(slug,article));
+    check(slug,'article, metadata, hero and links',()=>checkEditorialPage(slug,article,urls));
+    const story=check(slug,'story assets and HTML',()=>checkStoryPage(slug,article,urls));
+    if(story)storyFiles.push(story);
     const spec='scripts/release-tests/'+slug+'.mjs';
-    if(!fs.existsSync(spec))throw Error('BLOCKED: missing real-browser test contract '+spec);
-    const {cases}=await import(pathToFileURL(path.resolve(spec)).href);
-    validateCases(cases);
-    if(advanced)checkAdvancedReview(article,cases);
-    tests.push({slug,cases,article,advanced});
+    try{
+      if(!fs.existsSync(spec))throw Error('BLOCKED: missing real-browser test contract '+spec);
+      const {cases}=await import(pathToFileURL(path.resolve(spec)).href);
+      validateCases(cases);
+      if(advanced)checkAdvancedReview(article,cases);
+      tests.push({slug,cases,article,advanced});
+    }catch(e){failures.push(slug+' / test contract: '+e.message);}
   }
+  if(failures.length)throw Error('STATIC GATE BLOCKED: '+failures.length+' issue groups\n - '+failures.join('\n - '));
+  if(args.includes('--static-only')){console.log('STATIC GATE PASS: '+slugs.length+' tools; browser and AMP validation still required.');return;}
   const validator=(await import('amphtml-validator')).default;
   const amp=await validator.getInstance();
   for(const f of storyFiles){const r=amp.validateString(read(f));assert.equal(r.status,'PASS',f+' AMP validation: '+JSON.stringify(r.errors));console.log('AMP PASS '+f);}
@@ -276,8 +289,12 @@ async function main(){
   let browser;
   try{
     browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{})});
-    let passed=0;
-    for(const t of tests){passed+=await runBrowser(browser,t.slug,t.cases,baseURL,{minChecks:t.advanced?2:1});await runContentBrowser(browser,t.slug,t.article,baseURL);}
+    let passed=0;const browserFailures=[];
+    for(const t of tests){
+      try{passed+=await runBrowser(browser,t.slug,t.cases,baseURL,{minChecks:t.advanced?2:1,collectFailures:true});}catch(e){browserFailures.push(t.slug+' tool: '+e.message);}
+      try{await runContentBrowser(browser,t.slug,t.article,baseURL);}catch(e){browserFailures.push(t.slug+' content: '+e.message);}
+    }
+    if(browserFailures.length)throw Error('BROWSER GATE BLOCKED; fix all failed cases before next upload:\n - '+browserFailures.join('\n - '));
     console.log('Release gate PASS: '+slugs.length+' affected tools, '+passed+' real-browser cases; scoped editorial and SEO checks passed.');
   }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
 }
