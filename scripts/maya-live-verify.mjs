@@ -93,16 +93,20 @@ async function liveBrowser(slugs){
   if(!slugs.length){console.log('No managed tool cases in this release scope; exact homepage verified only.');return;}
   const {chromium}=await import('playwright');
   const {runBrowser,validateCases}=await import('./release-gate.mjs');
+  const version=fs.readFileSync('index.html','utf8').match(/app\.js\?v=([0-9a-f]{24})/i)?.[1];
+  assert.ok(version,'Missing generated runtime version');
+  const app=sha256(fs.readFileSync('app.js'));
   const browser=await chromium.launch({headless:true});
   try{
     let count=0;
     for(const slug of slugs){
       const {cases}=await import(pathToFileURL(path.resolve('scripts/release-tests/'+slug+'.mjs')).href);
       validateCases(cases);
+      const runtime={version,app,tool:sha256(fs.readFileSync('tools/'+slug+'.js'))};
       // The complete contract already ran before deployment; recheck the real
       // normal expected-result scenario against the actual live site at both sizes.
       for(const c of cases.filter(c=>c.kind==='normal')){
-        count+=await runLiveCase(()=>runBrowser(browser,slug,[c],SITE),slug,c.name);
+        count+=await runLiveCase(()=>runBrowser(browser,slug,[c],SITE,{runtime}),slug,c.name);
       }
     }
     console.log('LIVE BROWSER PASS '+count+' primary desktop/mobile cases');

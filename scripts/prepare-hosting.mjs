@@ -12,7 +12,22 @@ const write=(p,s)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileS
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const headerRE=/<header\b[^>]*class=["'][^"']*\btopbar\b[^"']*["'][^>]*>[\s\S]*?<\/header>/i;
 const footerRE=/<footer\b[^>]*class=["'][^"']*\bsite-footer\b[^"']*["'][^>]*>[\s\S]*?<\/footer>/i;
-const home=read('index.html');
+// Bind shell and dynamic module requests to a deterministic runtime digest.
+// Changing any tool module creates a distinct URL for browsers/CDNs with old caches.
+const runtimeFiles=['app.js','hyperspace.js','sw.js',...fs.readdirSync('tools',{recursive:true}).filter(f=>/\.(?:js|mjs|wasm)$/.test(f)).map(f=>'tools/'+f)].sort();
+const runtimeHash=createHash('sha256');
+for(const f of runtimeFiles)runtimeHash.update(f+'\0').update(fs.readFileSync(f)).update('\0');
+const runtimeVersion=runtimeHash.digest('hex').slice(0,24);
+const appVersion=/app\.js\?v=[a-z0-9-]+/gi;
+const sourceHome=read('index.html'),sourceWorker=read('sw.js');
+assert.equal([...sourceHome.matchAll(appVersion)].length,2,'Expected app script and preload');
+assert.equal([...sourceWorker.matchAll(appVersion)].length,1,'Expected worker app precache');
+const home=sourceHome.replace(appVersion,'app.js?v='+runtimeVersion);
+write('index.html',home);
+write('sw.js',sourceWorker.replace(appVersion,'app.js?v='+runtimeVersion)
+ .replace('toolsmaya-shell-v73','toolsmaya-shell-'+runtimeVersion)
+ .replace('toolsmaya-tools-v73','toolsmaya-tools-'+runtimeVersion));
+console.log('Runtime version '+runtimeVersion);
 const header=home.match(headerRE)?.[0], originalFooter=home.match(footerRE)?.[0];
 assert.ok(header&&originalFooter,'Homepage shell missing');
 const catalog=JSON.parse(read('tools_catalog.json')).tools;

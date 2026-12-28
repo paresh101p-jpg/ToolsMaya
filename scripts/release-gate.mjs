@@ -5,6 +5,7 @@ import http from 'node:http';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import { readEditorial, renderEditorialBody } from './editorial-content.mjs';
 import {checkStoryPage, validateStory} from './story-content.mjs';
 import {checkQuality,checkPublicScope,checkLandingPage,checkAdvancedReview} from './release-quality.mjs';
@@ -123,7 +124,7 @@ export function validateCases(cases){
   for(const c of cases)assert.ok(typeof c.name==='string'&&c.name.trim()&&typeof c.run==='function','Invalid case definition');
   assert.equal(new Set(cases.map(c=>c.name)).size,cases.length,'Duplicate case names');
 }
-export async function runBrowser(browser,slug,cases,baseURL,{minChecks=1}={}){
+export async function runBrowser(browser,slug,cases,baseURL,{minChecks=1,runtime=null}={}){
   let n=0;
   for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
     for(const c of cases){
@@ -131,6 +132,12 @@ export async function runBrowser(browser,slug,cases,baseURL,{minChecks=1}={}){
       const page=await context.newPage();
       page.setDefaultTimeout(12000);page.setDefaultNavigationTimeout(30000);
       const errors=[];
+      const runtimeResponses=new Map();
+      page.on('response',r=>{
+        if(!runtime)return;
+        const u=new URL(r.url());
+        if(u.origin===baseURL&&(u.pathname==='/app.js'||u.pathname==='/tools/'+slug+'.js'))runtimeResponses.set(u.pathname,r);
+      });
       page.on('pageerror',e=>errors.push(e.message));
       page.on('response',r=>{if(r.url().startsWith(baseURL+'/')&&r.status()>=400)errors.push('HTTP '+r.status()+' '+r.url());});
       let checks=0;
@@ -166,6 +173,14 @@ export async function runBrowser(browser,slug,cases,baseURL,{minChecks=1}={}){
           }
         }
         await c.run({page,context,check,assert,baseURL,slug,viewport});
+        if(runtime){
+          for(const [file,expected] of [['/app.js',runtime.app],['/tools/'+slug+'.js',runtime.tool]]){
+            const response=runtimeResponses.get(file);
+            assert.ok(response,'Browser did not request '+file);
+            assert.equal(new URL(response.url()).searchParams.get('v'),runtime.version,'Browser loaded stale/unversioned '+file);
+            assert.equal(createHash('sha256').update(await response.body()).digest('hex'),expected,'Browser loaded different deployed bytes: '+file);
+          }
+        }
         assert.ok(checks>=minChecks,'Case must verify at least '+minChecks+' independent output assertion(s) via check(): '+c.name);
         assert.deepEqual(errors,[],'Browser runtime/network errors');
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);

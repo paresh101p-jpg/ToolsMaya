@@ -3,32 +3,32 @@
  *
  * Precaches the app shell (index.html, CSS, JS, manifest, icons) so the app
  * installs and loads without a network. Tool modules and the catalog are
- * cached at runtime (cache-first) so each opened tool works offline too.
+ * cached at runtime (network-first) so each opened tool works offline too.
  * Unknown navigation requests fall back to index.html so ?tool=<slug> deep
  * links keep working when offline.
  */
 
-const CACHE_NAME = 'toolsmaya-v72-neon';
-const TOOLS_CACHE = 'toolsmaya-tools-v60';
+const CACHE_NAME = 'toolsmaya-shell-v73';
+const TOOLS_CACHE = 'toolsmaya-tools-v73';
 
 // App shell: everything needed to show the directory + install prompt.
 const SHELL_URLS = [
   './',
   './index.html',
-  './styles.css?v=20261224',
-  './hyperspace.css?v=neon-v7',
-  './hyperspace.js?v=neon-v7',
-  './preview-effects.js?v=neon-v7',
+  './styles.css?v=20261227d',
+  './hyperspace.css?v=neon-v7f',
+  './hyperspace.js?v=neon-v7f',
+  './preview-effects.js?v=neon-v7f',
   './maya-magic-scroll.css?v=7',
   './maya-magic-scroll.js?v=7',
-  './app.js?v=neon-v7',
+  './app.js?v=neon-v7f',
   './grammar-assistant.js?v=20261204g',
   './manifest.webmanifest',
   './favicon.svg',
   './apple-touch-icon.png',
   './icon-192.png',
   './icon-512.png',
-  '/assets/analytics.js?v=20261224b',
+  '/assets/analytics.js?v=20261227d',
 ];
 
 // Strip query strings / origin for cache-key matching.
@@ -43,7 +43,7 @@ function normalize(url) {
 
 async function precacheShell() {
   const cache = await caches.open(CACHE_NAME);
-  return cache.addAll(SHELL_URLS);
+  return cache.addAll(SHELL_URLS.map(url => new Request(url, { cache: 'reload' })));
 }
 
 async function cacheFirst(request, cacheName = CACHE_NAME) {
@@ -63,7 +63,7 @@ async function cacheFirst(request, cacheName = CACHE_NAME) {
 
 async function networkFirst(request, cacheName = TOOLS_CACHE) {
   try {
-    const fresh = await fetch(request);
+    const fresh = await fetch(request, { cache: 'no-cache' });
     if (fresh.ok) {
       const cache = await caches.open(cacheName);
       cache.put(request, fresh.clone());
@@ -115,7 +115,23 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // App shell: cache-first.
+  // HTML navigations: try network, then cache, then shell fallback (SPA).
+  if (e.request.mode === 'navigate' || url.endsWith('.html')) {
+    e.respondWith(
+      (async () => {
+        try {
+          return await networkFirst(e.request, CACHE_NAME);
+        } catch {
+          const shell = await caches.match('./index.html');
+          if (shell) return shell;
+          throw new Error('offline');
+        }
+      })()
+    );
+    return;
+  }
+
+  // App shell: cache-first for non-navigation requests.
   if (SHELL_URLS.some((s) => normalize(new URL(s, location.origin).href) === url)) {
     e.respondWith(cacheFirst(e.request, CACHE_NAME));
     return;
@@ -147,22 +163,6 @@ self.addEventListener('fetch', (e) => {
         } catch {
           const cached = await caches.match(e.request);
           if (cached) return cached;
-          throw new Error('offline');
-        }
-      })()
-    );
-    return;
-  }
-
-  // HTML navigations: try network, then cache, then shell fallback (SPA).
-  if (e.request.mode === 'navigate' || url.endsWith('.html')) {
-    e.respondWith(
-      (async () => {
-        try {
-          return await networkFirst(e.request, CACHE_NAME);
-        } catch {
-          const shell = await caches.match('./index.html');
-          if (shell) return shell;
           throw new Error('offline');
         }
       })()
