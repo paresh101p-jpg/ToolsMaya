@@ -445,7 +445,7 @@
         "image": {
           "src": "/assets/story/credit-card-payoff-calculator/input-1280.png",
           "alt": "Credit Card Payoff Calculator input panel",
-          "width": 1042,
+          "width": 1020,
           "height": 192
         }
       },
@@ -456,7 +456,7 @@
         "image": {
           "src": "/assets/story/credit-card-payoff-calculator/input-390.png",
           "alt": "Mobile view of credit card payoff inputs",
-          "width": 312,
+          "width": 346,
           "height": 495
         }
       },
@@ -467,8 +467,8 @@
         "image": {
           "src": "/assets/story/credit-card-payoff-calculator/result-1280.png",
           "alt": "Credit Card Payoff Calculator strategy comparison cards",
-          "width": 1042,
-          "height": 225
+          "width": 1020,
+          "height": 575
         }
       },
       {
@@ -478,8 +478,8 @@
         "image": {
           "src": "/assets/story/credit-card-payoff-calculator/result-390.png",
           "alt": "Mobile result cards showing payoff months and interest saved",
-          "width": 312,
-          "height": 673
+          "width": 346,
+          "height": 593
         }
       },
       {
@@ -489,8 +489,8 @@
         "image": {
           "src": "/assets/story/credit-card-payoff-calculator/result-1280.png",
           "alt": "Credit Card Payoff Calculator summary and actions",
-          "width": 1042,
-          "height": 225
+          "width": 1020,
+          "height": 575
         }
       }
     ]
