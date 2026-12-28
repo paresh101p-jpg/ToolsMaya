@@ -682,7 +682,7 @@ const TARGETED = {
     const compact = container.querySelector('#qr-compact-on');
     const utmOn = container.querySelector('#qr-utm-on');
     const finalLink = container.querySelector('#qr-final-link');
-    if (!url || !compact || !utmOn || !finalLink) return { ok: true, message: 'skipped: missing QR controls' };
+    if (!url || !compact || !utmOn || !finalLink) return { ok: false, message: 'missing required QR controls' };
     const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
     const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -692,8 +692,10 @@ const TARGETED = {
     fire(compact);
     await wait(220);
     const compacted = finalLink.value;
-    if (compacted !== 'https://example.com/') {
-      return { ok: false, message: 'compact link', actual: compacted };
+    // Compact mode intentionally omits an empty root-path slash. The expected
+    // literal also confirms all tracking parameters and www were removed.
+    if (compacted !== 'https://example.com') {
+      return { ok: false, message: `compact link: expected https://example.com, actual ${JSON.stringify(compacted)}`, actual: compacted };
     }
 
     utmOn.checked = true;
