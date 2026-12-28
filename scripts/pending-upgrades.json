@@ -41,45 +41,6 @@
       "discoveredAt": "2026-12-20T00:54:39.970Z"
     },
     {
-      "slug": "us-sales-tax-calculator",
-      "name": "US Sales Tax Calculator",
-      "category": "US Finance & Tax",
-      "updatedAt": "2026-12-06",
-      "missingFeatures": [
-        "State-by-state reference guide: quick-lookup table showing base state sales tax rates and average local rates for all 50 states.",
-        "Destination-sourcing vs. origin-sourcing toggle: advanced calculation mode for e-commerce sellers based on state shipping rules.",
-        "Multi-item cart calculation: ability to add multiple line items with different tax exemptions to calculate a single cumulative total."
-      ],
-      "discoveredAt": "2026-12-20T06:15:42.658Z"
-    },
-    {
-      "slug": "credit-card-payoff-calculator",
-      "name": "US Credit Card Payoff Calculator",
-      "category": "US Finance & Tax",
-      "updatedAt": "2026-12-06",
-      "missingFeatures": [
-        "Balance Transfer Savings Analysis: Compare current high-APR cards against 0% APR introductory balance transfer offers including transfer fees and promo periods.",
-        "Minimum Payment Warning Alert: Highlights negative amortization risks when minimum payments only cover accruing interest and principal barely moves.",
-        "Dynamic Multi-Card Input Table: Add, remove, and edit multiple credit cards simultaneously with individual APR, balance, and minimum payment controls.",
-        "Visual Payoff Amortization Chart: Interactive timeline graphs showing the declining balance curve over months for both avalanche and snowball methods."
-      ],
-      "discoveredAt": "2026-12-20T12:19:06.459Z"
-    },
-    {
-      "slug": "age-calculator",
-      "name": "Age Calculator & Date Difference",
-      "category": "General Utilities",
-      "updatedAt": "2026-12-06",
-      "missingFeatures": [
-        "Dog Age Calculator: convert human years into dog years based on breed size",
-        "Cat Age Calculator: convert human years into cat years for accurate feline age estimation",
-        "Chronological Age vs Mental Age: fun questionnaire to determine mental age versus actual age",
-        "Time Zone Date Difference: calculate age and time between dates across different global time zones",
-        "Export & Share: download your age report or milestone countdown as an image or ICS calendar file"
-      ],
-      "discoveredAt": "2026-12-20T17:43:26.681Z"
-    },
-    {
       "slug": "tip-calculator",
       "name": "US Tip Calculator & Bill Splitter",
       "category": "US Finance & Tax",
@@ -92,46 +53,6 @@
         "Dark Mode Toggle: Switch between light and dark themes for comfortable viewing in dim restaurant settings."
       ],
       "discoveredAt": "2026-12-20T21:31:42.019Z"
-    },
-    {
-      "slug": "us-federal-income-tax-calculator",
-      "name": "US Federal Income Tax Calculator 2026-27",
-      "category": "US Finance & Tax",
-      "updatedAt": "2026-12-06",
-      "missingFeatures": [
-        "State-Specific Local Taxes: Estimate local, county, or city income taxes alongside state taxes.",
-        "Paycheck/Per-Pay-Period Breakdown: Convert annual tax estimates down to bi-weekly, monthly, or semi-monthly paycheck impacts.",
-        "Alternative Minimum Tax (AMT) Estimator: Calculate potential exposure to the AMT for higher-income filers.",
-        "Retirement Contribution Impact: Simulate how pre-tax contributions to 401(k), traditional IRA, or HSA reduce taxable income.",
-        "Self-Employment Tax Estimator: Calculate SE tax (Schedule SE) for freelancers, independent contractors, and sole proprietors."
-      ],
-      "discoveredAt": "2026-12-21T01:14:15.731Z"
-    },
-    {
-      "slug": "ev-charging-cost-calculator",
-      "name": "EV Charging Cost Calculator",
-      "category": "General Utilities",
-      "updatedAt": "2026-12-06",
-      "missingFeatures": [
-        "Battery Degradation & Efficiency Loss: factor in temperature, battery health, and charging loss (efficiency percentage)",
-        "Carbon Footprint & Emissions Offset: compare CO2 emissions saved versus a standard gasoline vehicle",
-        "Trip Cost Planner: calculate charging stops, time, and cost for custom road trip distances"
-      ],
-      "discoveredAt": "2026-12-21T07:16:03.514Z"
-    },
-    {
-      "slug": "emi-calculator",
-      "name": "Loan EMI Calculator",
-      "category": "General Utilities",
-      "updatedAt": "2026-12-06",
-      "missingFeatures": [
-        "Tax Benefit Calculator: Estimate income tax savings under Section 24 and 80C for home loans.",
-        "Inflation-Adjusted Real Cost: Calculate the actual purchasing power impact of total loan payments over time.",
-        "Loan Eligibility Checker: Determine maximum loan amount based on monthly income and existing liabilities.",
-        "Balance Transfer Savings: Compare existing loan against a new lower interest rate to calculate net savings after processing fees.",
-        "Currency Converter & Multi-Currency Support: Real-time or manual conversion for international property buyers."
-      ],
-      "discoveredAt": "2026-12-21T16:53:32.620Z"
     },
     {
       "slug": "jwt-decoder",
@@ -349,11 +270,22 @@
         "System Requirements Estimator: Hardware speculation calculator comparing known PC specs of GTA 5 with estimated requirements for GTA 6."
       ],
       "discoveredAt": "2026-12-27T23:48:40.791Z"
+    },
+    {
+      "slug": "concrete-calculator",
+      "name": "Concrete Calculator",
+      "category": "General Utilities",
+      "updatedAt": "2026-12-05",
+      "missingFeatures": [
+        "Post Hole / Fence Post Calculator: Specific volume and bag estimator tailored for setting wooden or metal posts with gravel base calculations.",
+        "Curb and Gutter Estimator: Dedicated shape calculation for street curbs, gutters, and sidewalk combinations.",
+        "Concrete Cost per Unit / Area: Advanced cost breakdowns calculating total project cost per square foot, cubic yard, and linear foot.",
+        "Pumping Truck Surcharge Estimator: Cost adjustments and warnings for whether a concrete pump truck is needed based on volume and site accessibility."
+      ],
+      "discoveredAt": "2026-12-28T06:17:03.623Z"
     }
   ],
   "checkedToday": {
-    "gta-6-vehicle-upgrade-cost-calculator": "2026-12-27",
-    "gta-6-business-profit-calculator": "2026-12-27",
-    "gta-6-gta5-comparison-tool": "2026-12-27"
+    "concrete-calculator": "2026-12-28"
   }
 }
