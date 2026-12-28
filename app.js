@@ -1,4 +1,6 @@
 import { createHyperspace } from './hyperspace.js?v=neon-v7f';
+// Hosting assigns a new content-derived version to the app for each runtime change.
+const RUNTIME_VERSION = new URL(import.meta.url).searchParams.get('v');
 const PAGE_SIZE = 12;
 const hs = createHyperspace({
   open: (t) => openTool(t),
@@ -439,7 +441,7 @@ function bindEvents() {
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => {});
   }
 
   const isStandaloneApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
@@ -1724,7 +1726,9 @@ function syncToolBreadcrumb(tool) {
     loading.textContent = 'Loading tool...';
     workspace.replaceChildren(loading);
     try {
-      const mod = await import(`/tools/${tool.slug}.js`);
+      const moduleURL = new URL(`/tools/${tool.slug}.js`, location.origin);
+      if (RUNTIME_VERSION) moduleURL.searchParams.set('v', RUNTIME_VERSION);
+      const mod = await import(moduleURL.href);
       if (!hs.isCurrent(token)) return;
       workspace.replaceChildren();
       mod.mount(workspace);
