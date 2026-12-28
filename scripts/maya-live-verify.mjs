@@ -9,6 +9,7 @@ import {pathToFileURL} from 'node:url';
 import path from 'node:path';
 import {assertCompleteScope} from './managed-release-scope.mjs';
 import {screenshotCheckScope,verifyGuideScreenshots} from './responsive-guide-screenshots.mjs';
+import {verifyMobileStoryScreenshots} from './story-content.mjs';
 
 const SITE='https://toolsmaya.com',ORIGIN='https://toolsmaya-web-46cb8.web.app',MANIFEST='release-proof.json';
 const sha256=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
@@ -26,7 +27,7 @@ function paths(slugs){
 function manifest(sha,slugs){
   assert.match(sha,/^[0-9a-f]{40}$/);
   const entries=paths(slugs);
-  for(const s of screenshotCheckScope(slugs))if(!slugs.includes(s))entries.push({file:'blog/'+s+'.html',route:'/blog/'+s});
+  for(const s of screenshotCheckScope(slugs))if(!slugs.includes(s))entries.push({file:'blog/'+s+'.html',route:'/blog/'+s},{file:'stories/'+s+'.html',route:'/stories/'+s});
   return {commit:sha,slugs,entries:entries.map(x=>({route:x.route,sha256:sha256(fs.readFileSync(x.file))}))};
 }
 async function liveBytes(route,sha,origin=SITE){
@@ -125,6 +126,11 @@ async function liveBrowser(slugs){
           const response=await page.goto(SITE+'/blog/'+slug,{waitUntil:'domcontentloaded'});
           assert.ok(response?.ok(),'Missing live guide '+slug);
           await verifyGuideScreenshots(page,slug,width);
+          if(width===390){
+            const story=await page.goto(SITE+'/stories/'+slug,{waitUntil:'domcontentloaded'});
+            assert.ok(story?.ok(),'Missing live story '+slug);
+            await verifyMobileStoryScreenshots(page,slug);
+          }
         }finally{await context.close();}
       },slug,'responsive blog screenshots '+width);
     }

@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {imageChoices} from './og-resolver.mjs';
 import {responsiveGuideScreenshots} from './responsive-guide-screenshots.mjs';
+import {mobileStoryScreenshots} from './story-content.mjs';
 const imageCDN=fs.existsSync('assets/image-cdn-manifest.json')?JSON.parse(fs.readFileSync('assets/image-cdn-manifest.json','utf8')):{};
 let screenshotPairs=0,screenshotSingles=0;
 const blogScriptVersion=fs.existsSync('blog.js')?createHash('sha256').update(fs.readFileSync('blog.js')).digest('hex').slice(0,12):null;
@@ -161,7 +162,16 @@ paginate();
 const files=[...entries('.'),...entries('blog').filter(f=>f!=='blog/index.html'),...entries('tools'),...entries('stories').filter(f=>f==='stories/index.html'),...entries('prompts'),...entries('extensions')];
 let patched=0;
 for(const f of files){let html=read(f),next=transform(html,f);if(/^blog\/[a-z0-9-]+\.html$/.test(f)&&f!=='blog/index.html')next=articleImages(next,path.basename(f,'.html'));if(next!==html){write(f,next);patched++;}}
-console.log('SHARED CHROME PASS: '+patched+' English pages; all AMP story source untouched.');
+console.log('SHARED CHROME PASS: '+patched+' English pages; AMP layout untouched.');
+// Upgrade previously published story presentation without touching approved source or running unrelated tool tests.
+let storiesUpdated=0,storyReplaced=0,storyRemoved=0;
+for(const f of entries('stories').filter(f=>f!=='stories/index.html')){
+ const slug=path.basename(f,'.html');if(!/^[a-z0-9-]+$/.test(slug))continue;
+ const original=read(f),story=mobileStoryScreenshots(slug,original,{cdn:imageCDN});
+ if(story.html!==original){write(f,story.html);storiesUpdated++;}
+ storyReplaced+=story.replaced;storyRemoved+=story.removed;
+}
+console.log('MOBILE WEB STORIES: '+storiesUpdated+' stories updated, '+storyReplaced+' mobile capture substitutions, '+storyRemoved+' unavailable captures omitted.');
 console.log('RESPONSIVE GUIDE SCREENSHOTS: '+screenshotPairs+' pairs, '+screenshotSingles+' legacy single-device captures.');
 
 for(const f of [...fs.readdirSync('.').filter(f=>/^sitemap[\w-]*\.xml$/.test(f)),...['feed.xml','feed.json'].filter(f=>fs.existsSync(f))]){

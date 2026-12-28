@@ -8,6 +8,7 @@ import path from 'node:path';
 import {validateCases} from './release-gate.mjs';
 import {assertCompleteScope} from './managed-release-scope.mjs';
 import {screenshotCheckScope,verifyGuideScreenshots} from './responsive-guide-screenshots.mjs';
+import {verifyMobileStoryScreenshots} from './story-content.mjs';
 assert.ok(process.env.RELEASE_SCOPE!==undefined,'Explicit diff-derived RELEASE_SCOPE required');
  const scope=assertCompleteScope(JSON.parse(process.env.RELEASE_SCOPE));
  if(process.env.AFFECTED_SCOPE!==undefined)assertCompleteScope(scope,JSON.parse(process.env.AFFECTED_SCOPE));
@@ -76,6 +77,15 @@ try {
   if(await navBtn.isVisible()&&!(await page.locator('#theme-toggle').isVisible()))await navBtn.click();
   await page.locator('#theme-toggle').click();
   assert.equal(await page.locator('html').getAttribute('data-theme'),null);
+  if(viewport.width===390){
+   const validator=(await import('amphtml-validator')).default,amp=await validator.getInstance();
+   for(const slug of screenshotSlugs){
+    const html=fs.readFileSync('stories/'+slug+'.html','utf8'),result=amp.validateString(html);
+    assert.equal(result.status,'PASS',slug+' mobile story AMP '+JSON.stringify(result.errors));
+    assert.ok((await page.goto(baseURL+'/stories/'+slug,{waitUntil:'domcontentloaded'}))?.ok(),'Missing story '+slug);
+    await verifyMobileStoryScreenshots(page,slug);
+   }
+  }
   await context.close();
  }
  const version=fs.readFileSync('index.html','utf8').match(/app\.js\?v=([0-9a-f]{24})/i)?.[1];

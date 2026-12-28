@@ -12,6 +12,89 @@ export function pngSize(file){
   assert.ok(width>0&&height>0&&width<=2400&&height<=2400,'Invalid image dimensions '+file);
   return {width,height};
 }
+
+// A portrait Web Story always uses the real 390px capture even on desktop.
+// This is shared by the generator and the disposable Hosting preparation.
+const ampImages=()=>/<amp-img\b[^>]*>[\s\S]*?<\/amp-img>/gi;
+const attr=(tag,key)=>tag.match(new RegExp('\\b'+key+'="([^"]*)"','i'))?.[1];
+const setAttr=(tag,key,value)=>tag.replace(new RegExp('\\b'+key+'="[^"]*"','i'),()=>key+'="'+value+'"');
+const storyImagePaths=html=>[...html.matchAll(ampImages())].map(m=>attr(m[0],'src')).filter(Boolean);
+export function mobileStoryScreenshots(slug,html,{strict=false,root='.',cdn={}}={}){
+  assert.match(slug,/^[a-z0-9-]+$/);
+  if(!/<amp-story\b/i.test(html))return {html,replaced:0,removed:0,recognized:0};
+  const prefix='/assets/story/'+slug+'/';
+  const local=src=>src?.startsWith(SITE+prefix)?src.slice(SITE.length):src;
+  const stagePattern=new RegExp('^'+prefix+'([a-z0-9-]+)-(390|1280)\\.png$');
+  const remote=new Map();
+  for(const [file,item] of Object.entries(cdn)){
+    if(stagePattern.test('/'+file)&&/^https:\/\/files\.catbox\.moe\/[a-zA-Z0-9_-]+\.png$/i.test(item?.url??''))remote.set(item.url,'/'+file);
+  }
+  let recognized=0,replaced=0,removed=0;
+  const asset=src=>root+'/'+src.slice(1);
+  let next=html.replace(ampImages(),tag=>{
+    const original=attr(tag,'src'),src=local(remote.get(original)??original),match=src?.match(stagePattern);
+    if(!match)return tag;
+    recognized++;
+    const stage=match[1],mobile=prefix+stage+'-390.png';
+    let size;
+    try{size=pngSize(asset(mobile));assert.ok(size.width<=390,'Mobile capture wider than 390px '+mobile);}
+    catch(error){
+      if(strict)throw Error(slug+' requires real mobile screenshot '+mobile+': '+error.message);
+      removed++;return ''; // Keep the text, never show a desktop fallback.
+    }
+    let out=setAttr(setAttr(setAttr(tag,'src',mobile),'width',size.width),'height',size.height);
+    if(match[2]==='1280'){
+      const caption=stage==='input'?'Mobile tool input for the worked example':stage==='result'?'Mobile tool result for the worked example':'Mobile view of the tool';
+      out=setAttr(out,'alt',caption);
+    }
+    if(out!==tag)replaced++;
+    return out;
+  });
+  // When four device views collapse into two real states, use the existing
+  // portrait cover as the hook visual. Preserve input/result panels and text.
+  if(recognized&&new Set(storyImagePaths(next)).size<3){
+    const poster=local(attr(next.match(/<amp-story\b[^>]*>/i)?.[0]??'','poster-portrait-src'));
+    if(poster?.startsWith(prefix)&&/^[a-z0-9-]+\.png$/.test(poster.slice(prefix.length))){
+      try{
+        const size=pngSize(asset(poster));
+        assert.ok(size.width>=640&&size.height>=853&&Math.abs(size.width/size.height-.75)<.01,'Invalid portrait cover');
+        if(!storyImagePaths(next).includes(poster)){
+          const cover='<amp-img src="'+poster+'" alt="Tools Maya portrait story cover" width="'+size.width+'" height="'+size.height+'" layout="responsive" class="visual"></amp-img>';
+          next=next.replace(/<amp-story-page\b[^>]*>[\s\S]*?<\/amp-story-page>/i,page=>/<amp-img\b/i.test(page)?page.replace(ampImages(),()=>cover):page.replace(/<\/h1>/i,()=>'</h1>\n        '+cover));
+        }
+      }catch(error){if(strict)throw error;}
+    }
+  }
+  if(strict)assertMobileStoryMarkup(slug,next);
+  return {html:next,replaced,removed,recognized};
+}
+export function assertMobileStoryMarkup(slug,html){
+  const prefix='/assets/story/'+slug+'/';
+  const sources=storyImagePaths(html);
+  for(const stage of ['input','result'])assert.ok(sources.includes(prefix+stage+'-390.png'),slug+' story missing genuine mobile '+stage+' screenshot');
+  assert.ok(!sources.some(src=>/\/assets\/story\/[^/]+\/[^/]+-1280\.png(?:[?#]|$)/i.test(src)),slug+' story still has a desktop screenshot');
+  assert.ok(new Set(sources).size>=3,slug+' needs three distinct story visuals including mobile input/result and portrait cover');
+}
+export async function verifyMobileStoryScreenshots(page,slug){
+  assertMobileStoryMarkup(slug,await page.content());
+  const prefix='/assets/story/'+slug+'/';
+  const images=await page.locator('amp-story-page amp-img').evaluateAll(async nodes=>{
+    const selected=nodes.map(n=>({src:n.getAttribute('src'),width:Number(n.getAttribute('width')),height:Number(n.getAttribute('height'))})).filter(n=>/\/assets\/story\/[^/]+\/[a-z0-9-]+-390\.png$/.test(n.src??''));
+    const distinct=[...new Map(selected.map(n=>[n.src,n])).values()];
+    return Promise.all(distinct.map(async n=>{
+      const img=new Image();img.src=n.src;
+      try{await img.decode();return {...n,actualWidth:img.naturalWidth,actualHeight:img.naturalHeight};}catch{return {...n,actualWidth:0,actualHeight:0};}
+    }));
+  });
+  for(const stage of ['input','result'])assert.ok(images.some(i=>i.src===prefix+stage+'-390.png'),slug+' story mobile '+stage+' element missing');
+  for(const i of images){
+    assert.ok(i.actualWidth>0&&i.actualWidth<=390,'Broken or non-mobile story screenshot '+i.src);
+    assert.equal(i.actualWidth,i.width,'Wrong story image width '+i.src);
+    assert.equal(i.actualHeight,i.height,'Wrong story image height '+i.src);
+  }
+  console.log('MOBILE WEB STORY PASS '+slug+' (mobile input/result, real image decode, no desktop screenshot)');
+}
+
 export function validateStory(slug,a,{checkAssets=true}={}){
   const s=a.story;
   assert.match(slug,/^[a-z0-9-]+$/);
@@ -40,6 +123,8 @@ export function validateStory(slug,a,{checkAssets=true}={}){
 }
 export function buildEditorialStory(slug,a){
   const s=validateStory(slug,a);
+  // Step/result must use the corresponding real captured state.
+  for(const [kind,stage] of [['step','input'],['result','result']])assert.ok(s.pages.some(p=>p.kind===kind&&new RegExp('^/assets/story/'+slug+'/'+stage+'-(390|1280)\\.png$').test(p.image?.src??'')),slug+' story '+kind+' must use the captured '+stage+' image');
   const canonical=storyURL(slug);
   const schema=JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:s.title,description:s.description,image:SITE+s.poster.src,datePublished:a.published,dateModified:a.updated,author:{'@type':'Organization',name:'Tools Maya'},publisher:{'@type':'Organization',name:'Tools Maya'},mainEntityOfPage:canonical}).replace(/</g,'\\u003c');
   const slides=s.pages.map((p,i)=>`    <amp-story-page id="page-${i+1}">
@@ -91,7 +176,8 @@ ${slides}
 </html>
 `;
   // New stories opt into clean blank-line formatting; preserve exact legacy bytes.
-  return s.formatVersion===2?html.replace(/[ \t]+$/gm,''):html;
+  const formatted=s.formatVersion===2?html.replace(/[ \t]+$/gm,''):html;
+  return mobileStoryScreenshots(slug,formatted,{strict:true}).html;
 }
 export function checkStoryPage(slug,a,urls){
   const expected=buildEditorialStory(slug,a);
