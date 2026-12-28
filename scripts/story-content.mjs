@@ -51,7 +51,7 @@ export function buildEditorialStory(slug,a){
         ${i===s.pages.length-1?`<a class="cta" href="${SITE}/?tool=${slug}">Try the tool</a><a class="guide" href="${SITE}/blog/${slug}">Read the full guide</a>`:''}
       </amp-story-grid-layer>
     </amp-story-page>`).join('\n');
-  return `<!doctype html>
+  const html=`<!doctype html>
 <html amp lang="en-US">
 <head>
   <meta charset="utf-8">
@@ -90,6 +90,8 @@ ${slides}
 </body>
 </html>
 `;
+  // New stories opt into clean blank-line formatting; preserve exact legacy bytes.
+  return s.formatVersion===2?html.replace(/[ \t]+$/gm,''):html;
 }
 export function checkStoryPage(slug,a,urls){
   const expected=buildEditorialStory(slug,a);

@@ -130,7 +130,8 @@
         "heading": "Try the converter",
         "body": "Choose your UTF-8 text file and the desired LF, CRLF or CR format."
       }
-    ]
+    ],
+    "formatVersion": 2
   },
   "landing": {
     "title": "Line Ending Converter (LF, CRLF, CR) | Tools Maya",

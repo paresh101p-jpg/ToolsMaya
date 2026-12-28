@@ -27,3 +27,4 @@ fs.writeFileSync(blog,html);
 run('scripts/build_seo.mjs','--slug='+slug);
 run('scripts/update_home_seo.mjs');
 run('scripts/split_sitemap.mjs');
+fs.writeFileSync(blog,fs.readFileSync(blog,'utf8').replace(/[ \t]+$/gm,''));

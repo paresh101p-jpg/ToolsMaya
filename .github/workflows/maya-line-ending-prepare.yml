@@ -7,6 +7,7 @@ on:
       - 'tools/line-ending-converter.js'
       - 'scripts/release-tests/line-ending-converter.mjs'
       - 'scripts/run_tool_tests.mjs'
+      - 'scripts/story-content.mjs'
 permissions:
   contents: write
 concurrency:
