@@ -65,12 +65,15 @@ jobs:
           if [ -z "$BASE" ] || [[ "$BASE" =~ ^0+$ ]]; then BASE="$(git rev-parse HEAD^)"; fi
           node scripts/maya-capture-ci.mjs --self-test
           node scripts/maya-release-ci.mjs --self-test
+          node scripts/maya-preflight.mjs --self-test
+          node scripts/render-approved-guide-selftest.mjs
           node scripts/maya-live-verify.mjs --self-test
           node scripts/release-gate.mjs --self-test
           AFFECTED="$(node scripts/release-gate.mjs --base "$BASE" --list)"
           SCOPE="$(node scripts/release-gate.mjs --base "$BASE" --managed --list)"
           printf 'affected_slugs=%s\n' "$AFFECTED" >> "$GITHUB_OUTPUT"
           printf 'slugs=%s\n' "$SCOPE" >> "$GITHUB_OUTPUT"
+          node scripts/release-gate.mjs --base "$BASE" --managed --static-only
           npm ci
           npm install --no-save --package-lock=false playwright@1.62.1 amphtml-validator@1.0.38
           npx playwright install --with-deps chromium
