@@ -394,10 +394,17 @@ export function mount(container) {
 
     const asOfLabel = asOfDate ? ' as of ' + localDateStr(asOfDate) : '';
     status.style.color = 'var(--badge-text, #065f46)';
-    status.textContent =
-      r.years + ' years, ' + r.months + ' months, ' + r.days + ' days old' + asOfLabel +
+    const ageSummary = r.years + ' years, ' + r.months + ' months, ' + r.days + ' days old' + asOfLabel +
       '. Total: ' + r.totalDays.toLocaleString() + ' days (' + r.totalHours.toLocaleString() + ' hours). ' +
-      daysUntil + ' days until next birthday. Born on ' + bornDay + ' (' + zodiac + ').';
+      daysUntil + ' days until next birthday.';
+    // Keep weekday/zodiac in their own stable element. The live site has shown
+    // the numeric summary while omitting this suffix; separate rendering makes
+    // the missing detail observable and testable instead of hiding it in one string.
+    status.replaceChildren(document.createTextNode(ageSummary + ' '));
+    const birthDetails = document.createElement('span');
+    birthDetails.id = 'ac-birth-details';
+    birthDetails.textContent = 'Born on ' + bornDay + ' (' + zodiac + ').';
+    status.appendChild(birthDetails);
 
     // Milestones
     milestoneList.replaceChildren();
