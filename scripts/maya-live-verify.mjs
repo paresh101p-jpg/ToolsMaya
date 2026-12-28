@@ -8,6 +8,7 @@ import {setTimeout as wait} from 'node:timers/promises';
 import {pathToFileURL} from 'node:url';
 import path from 'node:path';
 import {assertCompleteScope} from './managed-release-scope.mjs';
+import {screenshotCheckScope,verifyGuideScreenshots} from './responsive-guide-screenshots.mjs';
 
 const SITE='https://toolsmaya.com',ORIGIN='https://toolsmaya-web-46cb8.web.app',MANIFEST='release-proof.json';
 const sha256=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
@@ -24,7 +25,9 @@ function paths(slugs){
 }
 function manifest(sha,slugs){
   assert.match(sha,/^[0-9a-f]{40}$/);
-  return {commit:sha,slugs,entries:paths(slugs).map(x=>({route:x.route,sha256:sha256(fs.readFileSync(x.file))}))};
+  const entries=paths(slugs);
+  for(const s of screenshotCheckScope(slugs))if(!slugs.includes(s))entries.push({file:'blog/'+s+'.html',route:'/blog/'+s});
+  return {commit:sha,slugs,entries:entries.map(x=>({route:x.route,sha256:sha256(fs.readFileSync(x.file))}))};
 }
 async function liveBytes(route,sha,origin=SITE){
   const url=new URL(route,origin);url.searchParams.set('maya_release_verify',sha);
@@ -92,7 +95,9 @@ async function runLiveCase(run,slug,name){
 }
 async function liveBrowser(slugs){
   assertCompleteScope(slugs);
-  if(!slugs.length){console.log('Infrastructure-only release: no tool live browser test claimed.');return;}
+  const screenshotSlugs=screenshotCheckScope(slugs);
+  if(!slugs.length)console.log('Infrastructure-only release: no tool live browser test claimed.');
+  if(!slugs.length&&!screenshotSlugs.length)return;
   const {chromium}=await import('playwright');
   const {runBrowser,validateCases}=await import('./release-gate.mjs');
   const version=fs.readFileSync('index.html','utf8').match(/app\.js\?v=([0-9a-f]{24})/i)?.[1];
@@ -112,6 +117,17 @@ async function liveBrowser(slugs){
       }
     }
     console.log('LIVE BROWSER PASS '+count+' primary desktop/mobile cases');
+    for(const slug of screenshotSlugs)for(const width of [1280,390]){
+      await runLiveCase(async()=>{
+        const context=await browser.newContext({viewport:{width,height:844},serviceWorkers:'block'});
+        try{
+          const page=await context.newPage();
+          const response=await page.goto(SITE+'/blog/'+slug,{waitUntil:'domcontentloaded'});
+          assert.ok(response?.ok(),'Missing live guide '+slug);
+          await verifyGuideScreenshots(page,slug,width);
+        }finally{await context.close();}
+      },slug,'responsive blog screenshots '+width);
+    }
   }finally{await browser.close();}
 }
 async function main(){

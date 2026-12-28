@@ -7,9 +7,11 @@ import {pathToFileURL} from 'node:url';
 import path from 'node:path';
 import {validateCases} from './release-gate.mjs';
 import {assertCompleteScope} from './managed-release-scope.mjs';
+import {screenshotCheckScope,verifyGuideScreenshots} from './responsive-guide-screenshots.mjs';
 assert.ok(process.env.RELEASE_SCOPE!==undefined,'Explicit diff-derived RELEASE_SCOPE required');
  const scope=assertCompleteScope(JSON.parse(process.env.RELEASE_SCOPE));
  if(process.env.AFFECTED_SCOPE!==undefined)assertCompleteScope(scope,JSON.parse(process.env.AFFECTED_SCOPE));
+const screenshotSlugs=screenshotCheckScope(scope);
 const dirs=fs.existsSync('blog/page')?fs.readdirSync('blog/page').filter(n=>/^\d+$/.test(n)).map(Number).sort((a,b)=>a-b):[];
 const pages=[1,...dirs];
 const route=n=>n===1?'/blog/':'/blog/page/'+n+'/';
@@ -33,7 +35,7 @@ try {
   const context=await browser.newContext({viewport,serviceWorkers:'block'});
   const page=await context.newPage();page.setDefaultTimeout(15000);
   await page.route('**/*',r=>r.request().url().startsWith(baseURL+'/')?r.continue():r.abort());
-  const routes=['/','/about','/contact','/privacy-policy','/tools/','/blog/',...scope.flatMap(slug=>['/tools/'+slug,'/blog/'+slug]),'/stories/',route(2),route(pages.at(-1))];
+  const routes=[...new Set(['/','/about','/contact','/privacy-policy','/tools/','/blog/',...scope.flatMap(slug=>['/tools/'+slug,'/blog/'+slug]),...screenshotSlugs.map(slug=>'/blog/'+slug),'/stories/',route(2),route(pages.at(-1))])];
   let footer;
   for(const r of routes){
    assert.ok((await page.goto(baseURL+r,{waitUntil:'domcontentloaded'}))?.ok(),'Missing route '+r);
@@ -41,6 +43,7 @@ try {
    const info=await page.evaluate(()=>({position:getComputedStyle(document.querySelector('body > header.topbar')).position,overflow:document.documentElement.scrollWidth>innerWidth+2,links:[...document.querySelectorAll('body > footer.site-footer a')].map(a=>a.getAttribute('href'))}));
    assert.equal(info.position,viewport.width<=768?'relative':'sticky',r);assert.equal(info.overflow,false,r+' overflow');
    if(!footer)footer=info.links;else assert.deepEqual(info.links,footer,'Footer differs '+r);
+   if(r.startsWith('/blog/')&&screenshotSlugs.includes(r.slice(6)))await verifyGuideScreenshots(page,r.slice(6),viewport.width);
    if(r!=='/'&&viewport.width>768){
     assert.equal(await page.locator('header.topbar a[href="/blog/"]').count(),1);
     await page.evaluate(()=>window.scrollTo(0,Math.min(800,document.documentElement.scrollHeight-innerHeight)));

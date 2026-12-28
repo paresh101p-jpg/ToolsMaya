@@ -34,12 +34,20 @@ try{
       await page.setContent('<h1>'+name+'</h1><p>Fixture visual for a doubling calculator</p>');
       await page.screenshot({path:path.join(assets,name+'.png')});
     }
+    // The fixture must exercise the same four-capture contract as a real release.
+    for(const width of [390,1280]){
+      await page.setViewportSize({width,height:600});
+      for(const stage of ['input','result']){
+        await page.setContent('<h1>'+stage+'</h1><input value="3"><output>6</output>');
+        await page.screenshot({path:path.join(assets,stage+'-'+width+'.png')});
+      }
+    }
   }finally{await browser.close();}
-  const image=name=>({src:'/assets/story/double/'+name+'.png',alt:name+' visual',width:640,height:854});
+  const image=name=>({src:'/assets/story/double/'+name+'.png',alt:name+' visual',width:Number(name.match(/-(390|1280)$/)?.[1]??640),height:/-(390|1280)$/.test(name)?600:854});
   a.story={title:'Double a number visually',description:'A short visual walkthrough of a doubling calculator.',poster:image('poster'),pages:[
     {kind:'hook',heading:'Need twice a number?',body:'Here is the calculator.',image:image('poster')},
-    {kind:'step',heading:'Enter the value',body:'Type 3 in the input.',image:image('input')},
-    {kind:'result',heading:'Read the answer',body:'The answer is 6.',image:image('result')},
+    {kind:'step',heading:'Enter the value',body:'Type 3 in the input.',image:image('input-390')},
+    {kind:'result',heading:'Read the answer',body:'The answer is 6.',image:image('result-1280')},
     {kind:'tip',heading:'Try a different number',body:'The reset button clears the result.',image:image('tip')},
     {kind:'next',heading:'Try it yourself',body:'Open the tool or full guide.'}
   ]};
