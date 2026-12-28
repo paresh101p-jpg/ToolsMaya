@@ -6,10 +6,25 @@ export const cases = [
       await page.locator('#ac-mode-age').click();
       await page.locator('#ac-birthdate').fill('1995-06-15');
       await page.locator('#ac-asof').fill('2026-06-15');
-      await page.waitForFunction(() => {
-        const s = document.querySelector('#ac-status')?.textContent || '';
-        return s.includes('Born on ') && document.querySelector('#res-years')?.textContent?.trim() === '31';
-      }, { timeout: 5000 });
+      try {
+        await page.waitForFunction(() => {
+          const status = document.querySelector('#ac-status')?.textContent || '';
+          return status.includes('Born on ') && document.querySelector('#res-years')?.textContent?.trim() === '31';
+        }, null, { timeout: 5000 });
+      } catch (error) {
+        const state = await page.evaluate(() => {
+          const get = id => {
+            const el = document.getElementById(id);
+            if (!el) return { found: false };
+            const rect = el.getBoundingClientRect();
+            return { found: true, value: el.value ?? null, text: el.textContent?.slice(0, 400), visible: rect.width > 0 && rect.height > 0 };
+          };
+          return { url: location.href, title: document.title, readyState: document.readyState,
+            birth: get('ac-birthdate'), asof: get('ac-asof'), mode: get('ac-mode-age'),
+            status: get('ac-status'), years: get('res-years'), toolRoot: get('tool-workspace') };
+        });
+        throw new Error('Age calculator did not reach expected 31-year result: ' + JSON.stringify({ state, cause: error.message }));
+      }
       await capture?.('input', page.locator('#ac-inputs-age'));
 
       const years = (await page.locator('#res-years').innerText()).trim();
