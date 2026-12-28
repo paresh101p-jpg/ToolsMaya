@@ -56,13 +56,20 @@ jobs:
               core.info('No eligible, non-draft, exact-SHA owner PR; no merge');
               return;
             }
-            // Confirm the named release-validation job really succeeded.
+            // Require named passing jobs AND real gate steps; a skipped job or
+            // a success with omitted tests must never publish a Maya candidate.
             const { data: jobs } = await github.rest.actions.listJobsForWorkflowRun({
               owner, repo, run_id: run.id, per_page: 100
             });
-            const validation = jobs.jobs.find(j => j.name === 'ToolsMaya release validation');
-            if (!validation || validation.conclusion !== 'success') {
-              core.setFailed('Required release validation did not pass');
+            const passed = (name, steps) => {
+              const job = jobs.jobs.find(j => j.name === name);
+              return job?.conclusion === 'success' &&
+                steps.every(name => job.steps?.some(s => s.name === name && s.conclusion === 'success'));
+            };
+            if (!passed('ToolsMaya release validation', ['Validate changes', 'Prepare and test exact Hosting presentation']) ||
+                !passed('Required Quality Gate before Firebase', ['Functional tool tests', 'SEO verification', 'Site audit (critical/high findings fail)', 'Editorial and concrete regression verification']) ||
+                !passed('Required changed-files quality and security / strict', ['Run strict changed-files validation'])) {
+              core.setFailed('Required sitewide, candidate, Hosting or security gate did not pass');
               return;
             }
             const { data: fresh } = await github.rest.pulls.get({owner, repo, pull_number: pr.number});

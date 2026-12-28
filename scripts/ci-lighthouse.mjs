@@ -11,7 +11,7 @@ const files=execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf
 const shell=files.some(f=>/^(?:index\.html|app\.js|styles\.css|firebase\.json|maya-magic-scroll\.(?:js|css))$/.test(f));
 if(!scope.length&&!shell&&process.env.MAYA_LIGHTHOUSE_FORCE!=='1'){console.log('No candidate page changed; Lighthouse not needed for this diff');process.exit(0);}
 const routes=new Set(['/']);
-for(const slug of scope.slice(0,1)){routes.add('/tools/'+slug);if(fs.existsSync('blog/'+slug+'.html'))routes.add('/blog/'+slug);}
+for(const slug of scope){routes.add('/tools/'+slug);if(fs.existsSync('blog/'+slug+'.html'))routes.add('/blog/'+slug);}
 const {server,baseURL}=await startServer();const temp=fs.mkdtempSync(path.join(os.tmpdir(),'maya-lighthouse-'));
 const thresholds=JSON.parse(fs.readFileSync('.lighthouserc.json','utf8')).ci.assert.assertions;
 try{
