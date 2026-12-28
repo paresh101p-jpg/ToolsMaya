@@ -257,7 +257,7 @@ document.querySelectorAll(".tab").forEach(btn => btn.onclick = () => {
 });
 document.getElementById("copyBtn").onclick = async () => {
   await navigator.clipboard.writeText(JSON.stringify(buildPayload(), null, 2));
-  document.getElementById("statusMsg").textContent = "Copied JSON! Paste into Firestore app_config/festival_nav to JSON payload.";
+  document.getElementById("statusMsg").textContent = "Copied JSON! Paste into Firestore app_config/festival_nav (payloadJson field).";
 };
 document.getElementById("pullBtn").onclick = async () => {
   const pid = document.getElementById("projId").value.trim(), key = document.getElementById("apiKey").value.trim();
@@ -265,7 +265,7 @@ document.getElementById("pullBtn").onclick = async () => {
   const res = await fetch(`https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents/app_config/festival_nav?key=${encodeURIComponent(key)}`);
   if (!res.ok) { document.getElementById("statusMsg").textContent = `Pull failed (HTTP ${res.status}). Check Firestore quota/rules.`; return; }
   const doc = await res.json();
-  const payload = JSON.parse(doc.fields?.JSON payload?.stringValue || '{"schedules":[]}');
+  const payload = JSON.parse(doc.fields?.payloadJson?.stringValue || '{"schedules":[]}');
   schedules = payload.schedules || [];
   manualPresetId = null;
   saveLocal();
@@ -277,7 +277,7 @@ document.getElementById("pushBtn").onclick = async () => {
   const res = await fetch(`https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents/app_config/festival_nav?key=${encodeURIComponent(key)}`, {
     method: "PATCH",
     headers: {"Content-Type":"application/json"},
-    body: JSON.stringify({ fields: { JSON payload: { stringValue: JSON.stringify(buildPayload(), null, 2) }, updatedAtMs: { integerValue: String(Date.now()) } } })
+    body: JSON.stringify({ fields: { payloadJson: { stringValue: JSON.stringify(buildPayload(), null, 2) }, updatedAtMs: { integerValue: String(Date.now()) } } })
   });
   document.getElementById("statusMsg").textContent = res.ok ? "Published to Firestore! User apps auto-sync within 6h." : `Push failed (HTTP ${res.status}). Check Firestore quota/admin rules.`;
 };
