@@ -423,7 +423,8 @@
         "lump sum windfall of 1000 in month 1 cuts total interest accurately",
         "empty monthly payment shows alert clears stale outputs and disables copy",
         "budget below minimum payments blocks calculation and recovers when raised",
-        "reset button restores default cards payment and strategy cleanly"
+        "reset button restores default cards payment and strategy cleanly",
+        "minimum payment below first month interest triggers negative amortization warning"
       ]
     }
   },
