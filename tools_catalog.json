@@ -321,16 +321,16 @@
       "slug": "hourly-to-salary-overtime",
       "name": "US Hourly to Salary & Overtime Calculator",
       "category": "US Finance & Tax",
-      "description": "Convert hourly wage to annual salary with 1.5x overtime pay, weekly and monthly breakdown plus federal tax bracket estimates — 100% local, no uploads.",
+      "description": "Convert hourly wage to annual salary or reverse salary to hourly with 1.5x/2x overtime, 2026 IRS federal brackets, FICA taxes, and pre-tax 401(k) deductions.",
       "status": "live",
-      "updatedAt": "2026-12-06",
+      "updatedAt": "2026-12-28",
       "features": [
-        "Hourly wage to annual salary conversion with weekly and monthly breakdown.",
-        "1.5x overtime pay plus custom overtime multiplier (double time or custom).",
-        "Federal tax bracket estimates on gross annual income.",
-        "PTO and holiday adjustments for accurate paid working days.",
-        "Bonus, commission and tips integration for total compensation.",
-        "Pre-tax and post-tax paycheck deductions (401(k), health insurance)."
+        "Bidirectional Hourly to Salary and Salary to Hourly reverse lookup.",
+        "2026 IRS federal brackets for Single, Married Filing Jointly, and Head of Household.",
+        "FICA breakdown (6.2% Social Security up to 84,500 + 1.45% Medicare).",
+        "1.5x and 2.0x overtime multipliers with custom weekly OT threshold.",
+        "Pre-tax 401(k) deductions that properly lower federal taxable income.",
+        "Strict input validation that clears stale results on invalid entries."
       ],
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><line x1=\"8\" y1=\"8\" x2=\"16\" y2=\"16\"/><line x1=\"16\" y1=\"8\" x2=\"8\" y2=\"16\"/></svg>",
       "imageUrl": "https://files.catbox.moe/0a6cl7.webp"

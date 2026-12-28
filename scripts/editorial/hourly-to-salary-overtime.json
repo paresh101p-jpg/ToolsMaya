@@ -1,0 +1,199 @@
+{
+  "title": "US Hourly to Salary & Overtime Calculator (2026) | Tools Maya",
+  "description": "Convert hourly pay to annual salary or reverse salary to hourly with 2026 IRS federal brackets, FICA taxes, 1.5x overtime, and pre-tax 401(k) deductions.",
+  "headline": "How to Convert Hourly Pay to Salary with 2026 Overtime and Tax Breakdowns",
+  "published": "2026-12-06",
+  "updated": "2026-12-28",
+  "sourceSha256": "f1f2499b059952de1802d5634134da0241021f9b84daa0ee24c7d35ce5872f4d",
+  "sections": [
+    {
+      "heading": "Why multiplying your hourly rate by 2,080 rarely matches your paycheck",
+      "paragraphs": [
+        "Most quick online estimates multiply an hourly wage by 2,080 hours and stop there. That skips overtime premiums, FICA payroll taxes, filing status brackets, and pre-tax 401(k) contributions.",
+        "In this update, we fixed several calculation bugs in our converter. Married Filing Jointly and Head of Household now use their own 2026 IRS brackets, pre-tax 401(k) savings reduce taxable income properly, and annual regular plus overtime pay now reflect unpaid time off."
+      ]
+    },
+    {
+      "heading": "Worked example: $25 per hour for 40 hours a week",
+      "paragraphs": [
+        "Enter $25 as the hourly rate, 40 regular hours per week, 0 overtime hours, and 52 weeks per year with Single filing status. Gross annual pay comes out to $52,000.",
+        "After the $16,100 standard deduction for 2026, taxable income is $35,900. Federal income tax totals $4,060, and FICA payroll tax (6.2% Social Security plus 1.45% Medicare) adds $3,978. Without state tax, annual take-home pay is $43,962, or about $1,691 per bi-weekly paycheck."
+      ]
+    },
+    {
+      "heading": "Adding overtime and switching to reverse salary lookup",
+      "paragraphs": [
+        "When you work 10 extra overtime hours at $30 per hour with a 1.5x multiplier, overtime pays $45 per hour. Over 52 weeks, regular pay is $62,400 and overtime adds $23,400 for an $85,800 gross total.",
+        "If you already have a salary offer and want to know your effective hourly rate, switch to the Salary to Hourly tab. A $60,000 target across 2,080 hours returns $28.85 per hour."
+      ]
+    },
+    {
+      "heading": "What to double-check before negotiating an offer",
+      "paragraphs": [
+        "State tax options here use approximate flat or effective rates for quick planning, so they won't match every local city tax or state bracket nuance. Employer-specific deductions like HSA contributions, dental premiums, or union dues also lower your actual bank deposit."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "How much is $25 an hour annually after 2026 federal and FICA taxes?",
+      "At 40 hours a week for 52 weeks, $25 an hour equals $52,000 gross. For a Single filer with no state tax, 2026 federal income tax is about $4,060 and FICA is $3,978, leaving $43,962 net per year."
+    ],
+    [
+      "Does pre-tax 401(k) reduce my federal income tax estimate?",
+      "Yes. Entering a 10% pre-tax 401(k) contribution on a $52,000 gross salary subtracts $5,200 before calculating federal income tax, lowering federal tax from $4,060 to $3,436 for a Single filer."
+    ],
+    [
+      "How does the Salary to Hourly reverse lookup work?",
+      "Click the Salary to Hourly tab and enter your target annual salary, regular hours, overtime hours, and weeks worked. The tool divides the salary (minus bonus and commission) by your total equivalent weekly hours multiplied by paid weeks."
+    ],
+    [
+      "Are Married Filing Jointly and Head of Household brackets supported?",
+      "Both are included with 2026 IRS standard deductions of $32,200 for Married Filing Jointly and $24,150 for Head of Household, plus their respective progressive tax brackets."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "IRS Revenue Procedure 2025-32 — 2026 Tax Year Inflation Adjustments",
+      "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026"
+    },
+    {
+      "label": "SSA — 2026 Social Security Contribution and Benefit Base",
+      "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    }
+  ],
+  "example": {
+    "input": "$25/hr, 40 regular hours/week, 0 overtime hours, 52 weeks/year, Single filing status, no state tax, bi-weekly pay frequency.",
+    "expected": "$52,000 gross annual pay, $4,060 federal income tax, $3,978 FICA tax, $43,962 net take-home, and $1,691 per bi-weekly paycheck."
+  },
+  "testedExample": {
+    "inputs": {
+      "mode": "hourly",
+      "rate": 25,
+      "regularHours": 40,
+      "overtimeHours": 0,
+      "weeksPerYear": 52,
+      "unpaidDays": 0,
+      "filingStatus": "single",
+      "state": "",
+      "payFrequency": "biweekly"
+    },
+    "outputs": {
+      "grossAnnual": "$52,000",
+      "federalTax": "$4,060",
+      "ficaTax": "$3,978",
+      "netTakeHome": "$43,962",
+      "paycheck": "$1,691"
+    }
+  },
+  "landing": {
+    "title": "US Hourly to Salary & Overtime Calculator — Free 2026 Tool",
+    "description": "Convert hourly wages to annual salary or reverse salary to hourly with 2026 IRS federal brackets, FICA taxes, overtime multipliers, and 401(k) deductions.",
+    "tagline": "Turn hourly pay and overtime into a clear 2026 take-home paycheck estimate.",
+    "intro": [
+      "Compare job offers accurately by converting hourly wages to annual salary or reversing a salary target back to an hourly rate.",
+      "The calculator applies 2026 IRS tax brackets, Social Security and Medicare taxes, overtime premiums, and pre-tax 401(k) contributions right in your browser."
+    ],
+    "features": [
+      ["Bidirectional lookup", "Switch instantly between Hourly to Salary and Salary to Hourly reverse lookup."],
+      ["2026 IRS tax brackets", "Progressive federal brackets for Single, Married Filing Jointly, and Head of Household."],
+      ["FICA payroll taxes", "Includes 6.2% Social Security (up to $184,500) and 1.45% Medicare plus Additional Medicare."],
+      ["Pre-tax 401(k) math", "Subtracts pre-tax 401(k) savings before calculating federal taxable income."],
+      ["Strict validation", "Clears stale results and disables copying whenever an input is empty or invalid."]
+    ],
+    "steps": [
+      ["Pick mode", "Choose Hourly to Salary or Salary to Hourly at the top of the tool."],
+      ["Enter pay and hours", "Type your hourly rate or target salary, regular hours, overtime hours, and weeks per year."],
+      ["Set filing and state", "Select pay frequency, state tax estimate, and 2026 IRS filing status."],
+      ["Add deductions", "Include optional bonus, commission, pre-tax 401(k) percentage, or monthly health insurance."],
+      ["Review or copy", "Check annual take-home pay, the paystub table, and your per-period paycheck."]
+    ],
+    "limitations": "State tax options use approximate flat or effective rates for quick planning rather than full multi-bracket state withholding tables."
+  },
+  "qualityReview": {
+    "userProblem": "Workers comparing hourly roles with overtime against salaried offers need accurate 2026 take-home estimates rather than naive hourly × 2,080 math.",
+    "originalValue": "Fixes stale 2025 brackets, MFJ bracket bug, unapplied 401(k) tax reduction, and unpaid-time-off gross mismatch, while adding FICA and reverse salary-to-hourly lookup.",
+    "limitations": "State taxes are simplified flat/effective estimates; local municipal taxes and itemized deductions are not modeled.",
+    "intentDifference": "The tool landing gives quick controls and outputs; the guide walks through concrete 2026 tax examples and pre-tax 401(k) math.",
+    "testEvidence": "6 Playwright browser cases including 2 invalid-input/recovery checks covering standard, overtime MFJ, reverse lookup, 401(k), empty rate, and negative weeks.",
+    "verifiedClaims": [
+      {
+        "claim": "2026 Single standard deduction is $16,100 and MFJ is $32,200.",
+        "evidence": "Verified against IRS 2026 inflation adjustments (Rev. Proc. 2025-32)."
+      },
+      {
+        "claim": "2026 Social Security wage base is $184,500 at 6.2%.",
+        "evidence": "Verified against SSA Contribution and Benefit Base announcement."
+      }
+    ],
+    "readerReview": {
+      "problem": "Hourly workers struggle to compare job offers accurately once overtime, filing status, FICA, and 401(k) deductions are factored in.",
+      "practicalAction": "Shows side-by-side annual, weekly, and bi-weekly take-home totals with a reverse salary-to-hourly tab.",
+      "limitations": "State tax estimates are approximate flat/effective rates and exclude local city taxes.",
+      "troubleshooting": "Empty or negative inputs show an inline error banner, clear stale results, and disable copying until fixed.",
+      "sources": [
+        {
+          "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026",
+          "claim": "2026 IRS standard deductions and progressive federal income tax brackets."
+        },
+        {
+          "url": "https://www.ssa.gov/oact/cola/cbb.html",
+          "claim": "2026 Social Security wage base cap of $184,500."
+        }
+      ],
+      "testCases": [
+        "Standard $25/hr 40h/wk Single 2026 federal and FICA calculation",
+        "Overtime 1.5x with Married Filing Jointly brackets",
+        "Reverse Salary to Hourly lookup mode",
+        "Pre-tax 401(k) reduces federal taxable income",
+        "Invalid empty hourly rate clears outputs and shows alert",
+        "Invalid negative weeks per year recovers cleanly on reset"
+      ]
+    }
+  },
+  "research": {
+    "ideaSource": "https://toolsmaya.com/tools/hourly-to-salary-overtime",
+    "keyword": "hourly to salary calculator",
+    "market": "US",
+    "volume": null,
+    "provider": null,
+    "checkedAt": "2026-12-28",
+    "selection": {
+      "chosenSlug": "hourly-to-salary-overtime",
+      "approvedAt": "2026-12-28",
+      "approval": "approved",
+      "candidates": [
+        {
+          "slug": "hourly-to-salary-overtime",
+          "mode": "upgrade",
+          "reason": "Fixes 2025/2026 bracket mismatch, MFJ filing bug, 401(k) deduction bug, and adds FICA + reverse salary-to-hourly lookup."
+        },
+        {
+          "slug": "fraction-unit-converter",
+          "mode": "upgrade",
+          "reason": "Legacy migration candidate lacking release tests and current editorial."
+        },
+        {
+          "slug": "mortgage-hoa-simulator",
+          "mode": "upgrade",
+          "reason": "Checked pending-upgrades.json; biweekly acceleration already shipped."
+        },
+        {
+          "slug": "tip-and-split-bill-calculator",
+          "mode": "new",
+          "reason": "Common client-side restaurant tip and group split utility."
+        },
+        {
+          "slug": "unit-price-comparator",
+          "mode": "new",
+          "reason": "Grocery unit price comparison utility."
+        },
+        {
+          "slug": "subscription-burn-calculator",
+          "mode": "new",
+          "reason": "Monthly/annual recurring subscription cost tracker."
+        }
+      ]
+    }
+  }
+}
