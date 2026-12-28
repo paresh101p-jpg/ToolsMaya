@@ -151,7 +151,16 @@ export async function runBrowser(browser,slug,cases,baseURL,{minChecks=1}={}){
               url:location.href,
               readyState:document.readyState,
               visibleText:document.body?.innerText?.slice(0,500),
-              scripts:[...document.scripts].map(x=>x.src).filter(Boolean).slice(-12)
+              scripts:[...document.scripts].map(x=>x.src).filter(Boolean).slice(-12),
+              archeryFields:['#arch-round','#arch-end-size','#arch-wind','#arch-scores'].map(selector=>{
+                const el=document.querySelector(selector);
+                if(!el)return {selector,found:false};
+                const style=getComputedStyle(el);
+                const rect=el.getBoundingClientRect();
+                const parent=el.parentElement;
+                const parentStyle=parent?getComputedStyle(parent):null;
+                return {selector,found:true,connected:el.isConnected,rect:{width:rect.width,height:rect.height},display:style.display,visibility:style.visibility,opacity:style.opacity,parentDisplay:parentStyle?.display,parentVisibility:parentStyle?.visibility};
+              })
             }));
             throw new Error('Tool did not mount '+slug+' at '+viewport.width+'px: '+JSON.stringify({details,errors,cause:error.message}));
           }
