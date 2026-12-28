@@ -13,7 +13,9 @@ export const cases = [
       try {
         await page.waitForFunction(() => {
           const status = document.querySelector('#ac-status')?.textContent || '';
-          return status.includes('Born on ') && document.querySelector('#res-years')?.textContent?.trim() === '31';
+          const details = document.querySelector('#ac-birth-details')?.textContent || '';
+          return status.includes('31 years') && details.includes('Born on Thursday (Gemini)') &&
+            document.querySelector('#res-years')?.textContent?.trim() === '31';
         }, null, { timeout: 5000 });
       } catch (error) {
         const state = await page.evaluate(() => {
@@ -25,7 +27,7 @@ export const cases = [
           };
           return { url: location.href, title: document.title, readyState: document.readyState,
             birth: get('ac-birthdate'), asof: get('ac-asof'), mode: get('ac-mode-age'),
-            status: get('ac-status'), years: get('res-years'), toolRoot: get('tool-workspace') };
+            status: get('ac-status'), birthDetails: get('ac-birth-details'), years: get('res-years'), toolRoot: get('tool-workspace') };
         });
         throw new Error('Age calculator did not reach expected 31-year result: ' + JSON.stringify({ state, cause: error.message }));
       }
