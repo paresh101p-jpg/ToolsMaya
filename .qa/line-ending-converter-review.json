@@ -1,0 +1,32 @@
+{
+  "slug": "line-ending-converter",
+  "approved": "2026-12-28",
+  "sourceSha256": "5e6dea302a6b396c19cfc344b45525c5d096f312f8e23dc5d961970cb7ddf536",
+  "independentReview": {
+    "method": "Separate fresh-context editorial reviewer; reviewed exact approved article source, tool implementation, browser test spec and official Git documentation.",
+    "criteria": {
+      "natural US English": "PASS — precise ordinary vocabulary and clear sentences",
+      "reader usefulness": "PASS — actionable format, byte counts and error recovery guidance",
+      "factual accuracy": "PASS — reviewer independently ran nine byte/error assertions and checked Git documentation",
+      "originality and trust": "PASS — no invented metrics or first-hand claims",
+      "clarity and presentation": "PASS — clear headings, reproducible example and appropriate FAQs",
+      "search intent": "PASS — direct line-ending conversion topic"
+    },
+    "rewriteCount": 0
+  },
+  "candidateEvidence": {
+    "run": "https://github.com/paresh101p-jpg/ToolsMaya/actions/runs/52234439894",
+    "browserCases": 14,
+    "independentAssertions": 58,
+    "siteFunctional": {
+      "mounted": 634,
+      "interacted": 634,
+      "failures": 0
+    },
+    "seo": "PASS",
+    "ampStory": "PASS",
+    "contentBrowser": "PASS at 1280 and 390",
+    "media": "Real Chromium screenshots; verified local Firebase image fallback after Catbox rejected uploads."
+  },
+  "status": "Candidate passed; final PR and Firebase release not yet verified."
+}
