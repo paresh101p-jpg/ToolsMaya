@@ -1,0 +1,5 @@
+extends: existence
+message: "Avoid em-dash ('—'). Use a comma, colon, or period instead."
+level: suggestion
+raw:
+  - "—"
