@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {setTimeout as wait} from 'node:timers/promises';
+import {requirePreflightReceipt} from './maya-preflight.mjs';
 
 const REPO='paresh101p-jpg/ToolsMaya',OWNER='paresh101p-jpg';
 const workflow='firebase-deploy.yml';
@@ -31,7 +32,9 @@ function selfTest(){
   console.log('PASS exact owner PR, stale SHA rejection, exact CI run, verified deployment requirement');
 }
 function failed(run){
-  try{const logs=command('gh',['run','view',String(run.id),'--log-failed','-R',REPO],120000);console.error(logs.slice(-18000));}catch(e){console.error('GH log retrieval unavailable: '+e.message);}
+  try{const logs=command('gh',['run','view',String(run.id),'--log-failed','-R',REPO],120000);fs.writeFileSync(git('rev-parse','--git-path','maya-failed-'+run.id+'.log'),logs+'\n');
+    const findings=logs.split('\n').filter(l=>/FAIL|BLOCKED|AssertionError|error|missing|mismatch/i.test(l)&&!/download|install|warning:|set -euo/i.test(l));
+    console.error('FAILED CHECKS (all jobs):\n'+findings.slice(-150).join('\n')+'\nFull failed logs saved in Git metadata.\n'+logs.slice(-6000));}catch(e){console.error('GH log retrieval unavailable: '+e.message);}
   throw Error('Required CI failed; repair the verified root cause on the same branch, regenerate affected outputs and run this helper again. '+run.html_url);
 }
 async function main(){
@@ -49,12 +52,18 @@ async function main(){
   assert.equal(editorial.research?.selection?.chosenSlug,slug);
   assert.equal(editorial.research?.selection?.approval,'approved','Actual scoped approval must already exist; never fabricate');
   assert.ok(fs.existsSync('scripts/release-tests/'+slug+'.mjs'),'Required browser contract missing');
+  // Do not require a new receipt when merely reading an already merged release.
+  // A new/open PR must have the exact pre-push local gates.
   assert.equal(git('ls-remote','origin','refs/heads/'+branch).split(/\s+/)[0],sha,'Push the exact committed candidate on its isolated branch first');
   const endpoint='repos/'+REPO;
   const listPR=()=>api(endpoint+'/pulls?state=all&base=master&head='+encodeURIComponent(OWNER+':'+branch)+'&per_page=30');
   const byNumber=n=>api(endpoint+'/pulls/'+n);
   const prs=listPR();
   let pr=prs.find(p=>eligible(p,branch,sha));
+  if(!pr||pr.state==='open'){
+    git('fetch','origin','master');
+    requirePreflightReceipt(sha,git('rev-parse','origin/master'));
+  }
   if(pr&&pr.state==='closed'&&!pr.merged_at)throw Error('Release was closed unmerged; do not restart without authorization');
   if(!pr){
     assert.ok(!prs.some(p=>p.state==='open'),'Existing PR head changed or is ineligible; inspect before proceeding');
@@ -70,6 +79,11 @@ async function main(){
   const until=Date.now()+45*60*1000;
   const runs=(branch,sha,event)=>api(endpoint+'/actions/workflows/'+workflow+'/runs?branch='+encodeURIComponent(branch)+'&head_sha='+sha+'&event='+event+'&per_page=30').workflow_runs??[];
   const jobs=id=>api(endpoint+'/actions/runs/'+id+'/jobs?per_page=100').jobs;
+  if(args.includes('--handoff')&&pr.state==='open'){
+    const existing=exactRun(runs(branch,sha,'pull_request'),sha,branch,'pull_request');
+    if(existing?.status==='completed'&&existing.conclusion!=='success')failed(existing);
+    console.log(JSON.stringify({status:'RELEASE_QUEUED',pr:pr.html_url,headSha:sha,note:'GitHub continues exact CI, auto-merge, deploy and live checks without the phone. Not a verified release yet.'},null,2));return;
+  }
   let last='';
   const progress=msg=>{if(msg!==last){console.log(msg);last=msg;}};
   while(Date.now()<until){
