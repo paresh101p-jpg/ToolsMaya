@@ -1,0 +1,15 @@
+extends: existence
+message: "Avoid cliché or boilerplate phrasing: '%s'. Rewrite naturally."
+ignorecase: true
+level: warning
+tokens:
+  - with zero uploads
+  - runs locally in your browser
+  - game-changer
+  - game changer
+  - seamless
+  - delve
+  - unlock the power
+  - look no further
+  - in today's digital
+  - elevate your
