@@ -164,7 +164,7 @@
     "keyword": "401k roth ira calculator fire",
     "market": "US",
     "volume": null,
-    "provider": null,
+    "provider": "Not verified",
     "checkedAt": "2026-12-27",
     "selection": {
       "chosenSlug": "roth-ira-401k-visualizer",
@@ -172,9 +172,98 @@
       "approval": "approved",
       "candidates": [
         {
-          "slug": "roth-ira-401k-visualizer",
           "mode": "upgrade",
-          "note": "Verified missing FIRE SWR, Social Security, Spousal IRA, and State Tax features."
+          "slug": "roth-ira-401k-visualizer",
+          "problem": "Missing FIRE safe withdrawal rate target, monthly Social Security integration, spousal annual contribution, and state tax estimate.",
+          "change": "Add Social Security monthly benefit, spousal annual contribution, state tax rate, and FIRE 4% safe withdrawal rate analyzer with strict validation.",
+          "benefit": "Shows realistic after-tax retirement income and exact FIRE target portfolio in one private browser-only calculator.",
+          "acceptance": "Zero Social Security and 0% state tax at $40,000 spend with 4% SWR yields $1,000,000 FIRE target; invalid retirement age shows error.",
+          "keyword": "401k roth ira calculator fire",
+          "evidence": [
+            { "kind": "demand", "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits", "checkedAt": "2026-12-27", "observed": "IRS official 401(k) contribution limit guidance used by US savers." },
+            { "kind": "gap", "url": "https://www.ssa.gov/benefits/retirement/", "checkedAt": "2026-12-27", "observed": "Existing tool omitted Social Security benefit integration and state tax." },
+            { "kind": "search", "url": "https://toolsmaya.com/?tool=roth-ira-401k-visualizer", "checkedAt": "2026-12-27", "observed": "Live tool route supports retirement modeling without FIRE SWR." },
+            { "kind": "distinct", "url": "https://toolsmaya.com/blog/roth-ira-401k-visualizer", "checkedAt": "2026-12-27", "observed": "Combines Roth/Traditional tax comparison with FIRE SWR locally." },
+            { "kind": "feasibility", "url": "https://github.com/paresh101p-jpg/ToolsMaya", "checkedAt": "2026-12-27", "observed": "Pure client-side JS upgrade with 6 verified browser test cases." },
+            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "Runs 100% in browser with no server uploads." },
+            { "kind": "maintenance", "url": "https://github.com/paresh101p-jpg/ToolsMaya", "checkedAt": "2026-12-27", "observed": "Self-contained tool module with automated release tests." }
+          ],
+          "scores": { "demand": 18, "gap": 18, "search": 13, "distinct": 13, "feasibility": 14, "privacy": 10, "maintenance": 4 }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "us-freelance-invoice-generator",
+          "problem": "Freelancers need hourly time tracking, discounts, and shipping lines on invoices.",
+          "change": "Add hourly timer, discount, and shipping line-item fields.",
+          "benefit": "Faster invoice creation with fewer manual calculations.",
+          "acceptance": "Discount and shipping adjust invoice total accurately.",
+          "keyword": "us freelance invoice generator",
+          "evidence": [
+            { "kind": "demand", "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator", "checkedAt": "2026-12-27", "observed": "Live invoicing utility in catalog." },
+            { "kind": "gap", "url": "https://github.com/paresh101p-jpg/ToolsMaya", "checkedAt": "2026-12-27", "observed": "Missing integrated hourly time tracker and shipping." },
+            { "kind": "feasibility", "url": "https://github.com/paresh101p-jpg/ToolsMaya", "checkedAt": "2026-12-27", "observed": "Separate open PR #52 already in progress." }
+          ],
+          "scores": { "demand": 12, "gap": 12, "search": 0, "distinct": 0, "feasibility": 10, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "fraction-unit-converter",
+          "problem": "Legacy tool lacks automated browser release tests and verified editorial guide.",
+          "change": "Add release tests and verified editorial guide.",
+          "benefit": "Verified conversion accuracy and documentation.",
+          "acceptance": "Fraction to decimal and unit conversions pass browser tests.",
+          "keyword": "fraction unit converter",
+          "evidence": [
+            { "kind": "demand", "url": "https://toolsmaya.com/?tool=fraction-unit-converter", "checkedAt": "2026-12-27", "observed": "Listed in legacy migration shortlist." },
+            { "kind": "gap", "url": "https://github.com/paresh101p-jpg/ToolsMaya", "checkedAt": "2026-12-27", "observed": "Missing browser-test and current-editorial artifacts." },
+            { "kind": "feasibility", "url": "https://github.com/paresh101p-jpg/ToolsMaya", "checkedAt": "2026-12-27", "observed": "Small self-contained converter module." }
+          ],
+          "scores": { "demand": 10, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "rmd-calculator-us",
+          "problem": "Retirees need a dedicated Required Minimum Distribution estimator by age.",
+          "change": "Build a client-side RMD calculator using IRS Uniform Lifetime Table.",
+          "benefit": "Quick annual RMD estimate without sign-up.",
+          "acceptance": "Accurate RMD calculation for ages 73+.",
+          "keyword": "rmd calculator",
+          "evidence": [
+            { "kind": "demand", "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-required-minimum-distributions-rmds", "checkedAt": "2026-12-27", "observed": "IRS publishes official annual RMD rules." },
+            { "kind": "gap", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "No standalone RMD calculator currently in catalog." },
+            { "kind": "feasibility", "url": "https://github.com/paresh101p-jpg/ToolsMaya", "checkedAt": "2026-12-27", "observed": "Simple table lookup in client-side JS." }
+          ],
+          "scores": { "demand": 12, "gap": 12, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "hsa-contribution-calculator",
+          "problem": "Workers with HDHPs need to check annual HSA contribution limits.",
+          "change": "Build a client-side HSA limit and tax-savings estimator.",
+          "benefit": "Helps plan self-only vs family HSA contributions.",
+          "acceptance": "Shows correct limit with age 55+ catch-up.",
+          "keyword": "hsa contribution calculator",
+          "evidence": [
+            { "kind": "demand", "url": "https://www.irs.gov/publications/p969", "checkedAt": "2026-12-27", "observed": "IRS Publication 969 covers HSA rules and limits." },
+            { "kind": "gap", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "No standalone HSA limit calculator in catalog." },
+            { "kind": "feasibility", "url": "https://github.com/paresh101p-jpg/ToolsMaya", "checkedAt": "2026-12-27", "observed": "Pure client-side arithmetic." }
+          ],
+          "scores": { "demand": 11, "gap": 11, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "roth-conversion-estimator",
+          "problem": "Savers comparing Roth conversions need a simple tax-bracket impact estimate.",
+          "change": "Build a client-side Roth conversion tax estimator.",
+          "benefit": "Estimates immediate tax cost of converting traditional funds.",
+          "acceptance": "Shows added tax and net converted balance.",
+          "keyword": "roth conversion calculator",
+          "evidence": [
+            { "kind": "demand", "url": "https://www.irs.gov/retirement-plans/roth-iras", "checkedAt": "2026-12-27", "observed": "IRS Roth IRA page documents conversion rules." },
+            { "kind": "gap", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-27", "observed": "No standalone Roth conversion estimator in catalog." },
+            { "kind": "feasibility", "url": "https://github.com/paresh101p-jpg/ToolsMaya", "checkedAt": "2026-12-27", "observed": "Straightforward bracket math." }
+          ],
+          "scores": { "demand": 10, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 0, "maintenance": 0 }
         }
       ]
     }
