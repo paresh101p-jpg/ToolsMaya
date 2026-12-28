@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
-import {startServer} from './release-gate.mjs';
+import {startServer,runBrowser} from './release-gate.mjs';
+import {createHash} from 'node:crypto';
+import {cases as ageCases} from './release-tests/age-calculator.mjs';
 const dirs=fs.existsSync('blog/page')?fs.readdirSync('blog/page').filter(n=>/^\d+$/.test(n)).map(Number).sort((a,b)=>a-b):[];
 const pages=[1,...dirs];
 const route=n=>n===1?'/blog/':'/blog/page/'+n+'/';
@@ -67,5 +69,10 @@ try {
   assert.equal(await page.locator('html').getAttribute('data-theme'),null);
   await context.close();
  }
+ const version=fs.readFileSync('index.html','utf8').match(/app\.js\?v=([0-9a-f]{24})/i)?.[1];
+ assert.ok(version,'Missing generated runtime version');
+ const digest=f=>createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+ assert.ok(fs.readFileSync('sw.js','utf8').includes('app.js?v='+version),'Worker precache version mismatch');
+ await runBrowser(browser,'age-calculator',ageCases.filter(c=>c.kind==='normal'),baseURL,{runtime:{version,app:digest('app.js'),tool:digest('tools/age-calculator.js')}});
  console.log('Hosting presentation PASS: '+all.size+' unique blog links, '+pages.length+' paginated routes, shared sticky header/footer, real image decode and navigation.');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
