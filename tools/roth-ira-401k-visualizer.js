@@ -134,6 +134,30 @@ export function mount(container) {
         </div>
       </section>
 
+      <!-- Social Security, Spousal & State Tax -->
+      <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">Social Security, Spousal IRA &amp; State Tax</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;min-width:0;">
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Est. Monthly Social Security ($)</label>
+            <input id="ss-monthly" type="number" min="0" step="100" value="0" style="${inputStyle}" />
+          </div>
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Spousal Annual Contrib. ($/yr)</label>
+            <input id="spousal-contrib" type="number" min="0" step="500" value="0" style="${inputStyle}" />
+          </div>
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">State Tax Rate (%)</label>
+            <input id="state-tax-rate" type="number" min="0" max="15" step="0.5" value="0" style="${inputStyle}" />
+          </div>
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Target Annual FIRE Spend ($)</label>
+            <input id="fire-spend" type="number" min="0" step="5000" value="60000" style="${inputStyle}" />
+          </div>
+        </div>
+        <div id="fire-summary" style="margin-top:12px;padding:10px 12px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);font-size:0.86rem;color:var(--muted);"></div>
+      </section>
+
       <!-- Results -->
       <section style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
         <h3 style="margin:0 0 14px;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
@@ -358,6 +382,11 @@ export function mount(container) {
       }
 
       // Catch-up contribution (age 50+, added once per year)
+      const spousalAnnual = Math.max(0, Number(q('#spousal-contrib')?.value || 0));
+      if (spousalAnnual > 0) {
+        balance += spousalAnnual;
+        totalContrib += spousalAnnual;
+      }
       if (catchupToggle && age >= catchupAge) {
         balance += catchupAmt;
         totalContrib += catchupAmt;
@@ -459,6 +488,20 @@ export function mount(container) {
     if (!results) return;
 
     q('#res-nominal').textContent = money(results.nominal);
+    const fireEl = q('#fire-summary');
+    if (fireEl) {
+      const ssMonthly = Math.max(0, Number(q('#ss-monthly')?.value || 0));
+      const stateTaxPct = Math.max(0, Number(q('#state-tax-rate')?.value || 0));
+      const fireSpend = Math.max(0, Number(q('#fire-spend')?.value || 0));
+      const wdrRate = Math.max(0, Number(q('#wdr-rate')?.value || 4));
+      const wdrTax = Math.max(0, Number(q('#wdr-tax')?.value || 12));
+      const acctType = q('#acct-type')?.value || 'roth';
+      const swrAnnual = results.nominal * (wdrRate / 100);
+      const effectiveRetTax = acctType === 'roth' ? 0 : Math.min(60, wdrTax + stateTaxPct);
+      const netSwrMonthly = (swrAnnual * (1 - effectiveRetTax / 100)) / 12 + ssMonthly;
+      const fireNumber = wdrRate > 0 ? Math.max(0, fireSpend - ssMonthly * 12) / (wdrRate / 100) : 0;
+      fireEl.textContent = `Est. Monthly Income (${wdrRate}% SWR${ssMonthly > 0 ? ' + Social Security' : ''}${effectiveRetTax > 0 ? `, after ${effectiveRetTax}% fed+state tax` : ''}): ${money(netSwrMonthly)}/mo · FIRE Target Number: ${money(fireNumber)}`;
+    }
     q('#res-real').textContent = money(results.real);
     q('#res-contrib').textContent = money(results.totalContrib);
     q('#res-match').textContent = money(results.totalMatch);

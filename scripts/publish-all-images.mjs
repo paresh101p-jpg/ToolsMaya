@@ -37,6 +37,12 @@ async function upload(file){
   return url;
  }finally{clearTimeout(timer);}
 }
+// Prioritize previously failed local-fallback images so they move to Catbox first when available.
+files.sort((a,b)=>{
+ const af=manifest[a]?.status==='local-fallback'?0:1;
+ const bf=manifest[b]?.status==='local-fallback'?0:1;
+ return af-bf;
+});
 let catbox=0,fallback=0,catboxUnavailable=false;
 for(const file of files){
  const hash=sha(file),old=manifest[file];
