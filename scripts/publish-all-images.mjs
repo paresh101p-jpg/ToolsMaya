@@ -71,6 +71,8 @@ for(const dir of ['blog','stories','tools']){
   for(const [file,item] of Object.entries(manifest)){
    const local='/'+file;
    if(item.status==='catbox'){
+    // Keep real responsive guide captures same-origin. Other images and AMP stories still use Catbox.
+    if(dir==='blog'&&/^assets\/story\/[a-z0-9-]+\/(input|result)-(390|1280)\.png$/.test(file))continue;
     // Replace both root-relative and absolute site URLs; never concatenate two origins.
     html=html.split('https://toolsmaya.com'+local).join(item.url);
     html=html.split(local).join(item.url);

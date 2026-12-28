@@ -10,6 +10,7 @@ import { readEditorial, renderEditorialBody } from './editorial-content.mjs';
 import {checkStoryPage, validateStory} from './story-content.mjs';
 import {checkQuality,checkPublicScope,checkLandingPage,checkAdvancedReview} from './release-quality.mjs';
 import {guideStructureErrors} from './render-approved-guide.mjs';
+import {requireGuidePairs} from './responsive-guide-screenshots.mjs';
 
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:64*1024*1024});
 const read=p=>fs.readFileSync(p,'utf8');
@@ -299,6 +300,7 @@ async function main(){
     });
     check(slug,'tool landing',()=>checkLandingPage(slug,article));
     check(slug,'article, metadata, hero and links',()=>checkEditorialPage(slug,article,urls));
+    check(slug,'paired device screenshots',()=>requireGuidePairs(read('blog/'+slug+'.html'),slug));
     const story=check(slug,'story assets and HTML',()=>checkStoryPage(slug,article,urls));
     if(story)storyFiles.push(story);
     const spec='scripts/release-tests/'+slug+'.mjs';
