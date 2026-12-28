@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {selectTools} from './run_tool_tests.mjs';
 import {assertCompleteScope} from './managed-release-scope.mjs';
-import { affectedTools, validateCases } from './release-gate.mjs';
+import { affectedTools, validateCases,snapshotRuntimeResponse,inspectorCacheEvicted } from './release-gate.mjs';
 import {rankCandidates,validateSelection} from './opportunity-score.mjs';
 import {aggregate,shortlist} from './opportunity-research.mjs';
 import {checkQuality,checkPublicScope,overlap,checkAdvancedReview} from './release-quality.mjs';
@@ -65,3 +65,13 @@ assert.throws(()=>checkAdvancedReview(advancedArticle,cases),/six distinct/);
 assert.throws(()=>checkAdvancedReview({...advancedArticle,qualityReview:{...advancedArticle.qualityReview,readerReview:{...advancedArticle.qualityReview.readerReview,sources:[]}}},advancedCases),/public reference/);
 assert.throws(()=>checkAdvancedReview({...advancedArticle,example:{input:'one two three four five six',expected:'4'},sections:[{heading:'Example',paragraphs:['one two three four five six']}]},advancedCases),/Repeated worked example/);
 console.log('Advanced reader-review, source and browser coverage safeguards PASS.');
+
+let started=false;
+const early=snapshotRuntimeResponse({url:()=> 'https://example.com/app.js?v=abc',body:async()=>{started=true;return Buffer.from('abc');}});
+assert.equal(started,true,'Read browser body immediately, not after test completes');
+assert.equal((await early).hash,'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+const eviction=new Error('response.body: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache');
+assert.equal((await snapshotRuntimeResponse({url:()=> 'https://example.com/app.js',body:async()=>{throw eviction;}})).error,eviction);
+assert.ok(inspectorCacheEvicted(eviction));
+assert.ok(!inspectorCacheEvicted(new Error('Browser loaded different deployed bytes')));
+console.log('PASS immediate browser response snapshot and narrow inspector-cache retry classification');
