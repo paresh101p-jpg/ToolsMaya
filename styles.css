@@ -2364,3 +2364,15 @@ body.hs-open .tm-scroll-nav{display:none!important}
  75%{opacity:0.92}
  100%{transform:translate3d(var(--dx,0px),var(--dy,0px),0) scale(var(--sc,1.15)) rotate(var(--rot,180deg));opacity:0}
 }
+
+/* ToolsMaya story screenshots: show only the matching viewport variant.
+   Keep unlabelled/legacy screenshots visible as a fallback. */
+@media (max-width: 767px) {
+  figure[data-device="desktop"], picture[data-device="desktop"],
+  .story-screenshot--desktop, .screenshot-desktop,
+  figure:has(> img[src*="-1280.png"]):has(+ figure[data-device="mobile"]) { display: none !important; }
+}
+@media (min-width: 768px) {
+  figure[data-device="mobile"], picture[data-device="mobile"],
+  .story-screenshot--mobile, .screenshot-mobile { display: none !important; }
+}
