@@ -77,8 +77,50 @@ export function mount(container) {
         <div id="cc-cards" style="display:flex;flex-direction:column;gap:8px;min-width:0;"></div>
       </section>
 
+      <section id="cc-bt-section" style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">0% APR Balance Transfer Savings</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;min-width:0;margin-bottom:12px;">
+          <div>
+            <label for="cc-bt-fee" style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Transfer Fee (%)</label>
+            <input id="cc-bt-fee" type="number" min="0" max="20" step="0.1" value="3" style="${inputStyle}" />
+          </div>
+          <div>
+            <label for="cc-bt-promo-months" style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Promo Months</label>
+            <input id="cc-bt-promo-months" type="number" min="0" max="60" step="1" value="18" style="${inputStyle}" />
+          </div>
+          <div>
+            <label for="cc-bt-promo-apr" style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Intro APR (%)</label>
+            <input id="cc-bt-promo-apr" type="number" min="0" max="50" step="0.01" value="0" style="${inputStyle}" />
+          </div>
+          <div>
+            <label for="cc-bt-post-apr" style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">Post-Promo APR (%)</label>
+            <input id="cc-bt-post-apr" type="number" min="0" max="100" step="0.01" value="24.99" style="${inputStyle}" />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;min-width:0;">
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:10px;">
+            <div style="font-size:0.78rem;color:var(--muted);">Transfer Fee</div>
+            <div style="font-size:1.15rem;font-weight:700;" id="res-bt-fee">–</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:10px;">
+            <div style="font-size:0.78rem;color:var(--muted);">BT Payoff Months</div>
+            <div style="font-size:1.15rem;font-weight:700;" id="res-bt-months">–</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:10px;">
+            <div style="font-size:0.78rem;color:var(--muted);">BT Total Cost</div>
+            <div style="font-size:1.15rem;font-weight:700;" id="res-bt-cost">–</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:10px;">
+            <div style="font-size:0.78rem;color:var(--muted);">Savings vs Avalanche</div>
+            <div style="font-size:1.15rem;font-weight:700;color:#10b981;" id="res-bt-saved">–</div>
+          </div>
+        </div>
+        <p id="cc-bt-note" style="font-size:0.82rem;color:var(--muted);margin:10px 0 0;"></p>
+      </section>
+
       <section id="cc-result-card" style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;">
         <h3 style="margin:0 0 14px;font-size:1.05rem;">Strategy Comparison</h3>
+        <div id="cc-neg-amort-alert" role="status" style="display:none;background:rgba(245,158,11,0.12);border:1px solid #f59e0b;color:#b45309;border-radius:8px;padding:10px 12px;font-size:0.84rem;margin-bottom:12px;"></div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;min-width:0;margin-bottom:14px;">
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:12px;">
             <div style="font-size:0.8rem;color:var(--muted);">Avalanche Months</div>
@@ -104,6 +146,16 @@ export function mount(container) {
             <div style="font-size:0.8rem;color:var(--muted);">Interest Saved</div>
             <div style="font-size:1.3rem;font-weight:700;color:#10b981;" id="res-saved">–</div>
           </div>
+        </div>
+        <div id="cc-payoff-chart-wrap" style="margin:14px 0 6px;background:var(--bg);border:1px solid var(--border-outer);border-radius:10px;padding:12px;min-width:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;font-size:0.8rem;color:var(--muted);">
+            <strong style="color:var(--text);">Remaining Balance Curve</strong>
+            <span style="display:inline-flex;gap:12px;align-items:center;">
+              <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:10px;height:3px;background:#10b981;display:inline-block;border-radius:2px;"></span>Avalanche</span>
+              <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:10px;height:3px;background:#ef4444;display:inline-block;border-radius:2px;"></span>Snowball</span>
+            </span>
+          </div>
+          <svg id="cc-payoff-chart" viewBox="0 0 600 180" style="width:100%;height:auto;display:block;" role="img" aria-label="Avalanche vs Snowball remaining balance curve"></svg>
         </div>
         <p id="cc-status" role="alert" style="font-size:0.85rem;color:var(--muted);margin:10px 0;min-height:1.2em;"></p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;min-width:0;">
@@ -177,8 +229,14 @@ export function mount(container) {
   function clearOutputs(message) {
     status.style.color = '#ef4444';
     status.textContent = message;
-    ['#res-ava-months', '#res-ava-interest', '#res-sno-months', '#res-sno-interest', '#res-best', '#res-saved']
+    ['#res-ava-months', '#res-ava-interest', '#res-sno-months', '#res-sno-interest', '#res-best', '#res-saved',
+     '#res-bt-fee', '#res-bt-months', '#res-bt-cost', '#res-bt-saved']
       .forEach((id) => { q(id).textContent = '–'; });
+    q('#cc-bt-note').textContent = '';
+    const negAlert = q('#cc-neg-amort-alert');
+    if (negAlert) { negAlert.style.display = 'none'; negAlert.textContent = ''; }
+    const chart = q('#cc-payoff-chart');
+    if (chart) chart.replaceChildren();
     q('#amort-table').replaceChildren();
     copyBtn.disabled = true;
     copyBtn.style.opacity = '0.5';
@@ -259,6 +317,95 @@ export function mount(container) {
     return { months: month, interest: totalInterest, total: totalPaid, valid: month < 1200, schedule };
   }
 
+  function simulateBalanceTransfer(totalBalance, feePct, promoMonths, promoApr, postApr, monthlyBudget, windfall, windfallMonth) {
+    const fee = totalBalance * (feePct / 100);
+    let balance = totalBalance + fee;
+    let totalInterest = 0;
+    let month = 0;
+    while (balance > 0.005 && month < 1200) {
+      month++;
+      const apr = month <= promoMonths ? promoApr : postApr;
+      const intr = balance * (apr / 100 / 12);
+      balance += intr;
+      totalInterest += intr;
+      const pay = monthlyBudget + (month === windfallMonth ? windfall : 0);
+      balance -= Math.min(pay, balance);
+    }
+    return {
+      fee,
+      months: month,
+      interest: totalInterest,
+      totalCost: fee + totalInterest,
+      valid: month < 1200,
+    };
+  }
+
+  function renderChart(avaSchedule, snoSchedule, startBalance) {
+    const svg = q('#cc-payoff-chart');
+    if (!svg) return;
+    svg.replaceChildren();
+    const NS = 'http://www.w3.org/2000/svg';
+    const W = 600;
+    const H = 180;
+    const padL = 48;
+    const padR = 14;
+    const padT = 12;
+    const padB = 26;
+    const maxM = Math.max(avaSchedule.length, snoSchedule.length, 1);
+    const maxB = Math.max(startBalance, 1);
+    const xOf = (m) => padL + (m / maxM) * (W - padL - padR);
+    const yOf = (b) => padT + (1 - Math.max(0, b) / maxB) * (H - padT - padB);
+
+    [0, 0.5, 1].forEach((f) => {
+      const y = yOf(maxB * f);
+      const line = document.createElementNS(NS, 'line');
+      line.setAttribute('x1', String(padL));
+      line.setAttribute('x2', String(W - padR));
+      line.setAttribute('y1', String(y.toFixed(1)));
+      line.setAttribute('y2', String(y.toFixed(1)));
+      line.setAttribute('stroke', 'currentColor');
+      line.setAttribute('stroke-opacity', '0.14');
+      svg.appendChild(line);
+
+      const label = document.createElementNS(NS, 'text');
+      label.setAttribute('x', String(padL - 6));
+      label.setAttribute('y', String((y + 4).toFixed(1)));
+      label.setAttribute('text-anchor', 'end');
+      label.setAttribute('font-size', '10');
+      label.setAttribute('fill', 'currentColor');
+      label.setAttribute('fill-opacity', '0.6');
+      label.textContent = `$${Math.round(maxB * f).toLocaleString('en-US')}`;
+      svg.appendChild(label);
+    });
+
+    const addCurve = (schedule, color) => {
+      const pts = [`${xOf(0).toFixed(1)},${yOf(startBalance).toFixed(1)}`];
+      schedule.forEach((row) => {
+        pts.push(`${xOf(row.month).toFixed(1)},${yOf(row.balance).toFixed(1)}`);
+      });
+      const poly = document.createElementNS(NS, 'polyline');
+      poly.setAttribute('fill', 'none');
+      poly.setAttribute('stroke', color);
+      poly.setAttribute('stroke-width', '2.5');
+      poly.setAttribute('stroke-linejoin', 'round');
+      poly.setAttribute('points', pts.join(' '));
+      svg.appendChild(poly);
+    };
+
+    addCurve(snoSchedule, '#ef4444');
+    addCurve(avaSchedule, '#10b981');
+
+    const xLabel = document.createElementNS(NS, 'text');
+    xLabel.setAttribute('x', String((padL + W - padR) / 2));
+    xLabel.setAttribute('y', String(H - 6));
+    xLabel.setAttribute('text-anchor', 'middle');
+    xLabel.setAttribute('font-size', '10');
+    xLabel.setAttribute('fill', 'currentColor');
+    xLabel.setAttribute('fill-opacity', '0.6');
+    xLabel.textContent = `Months (0 to ${maxM})`;
+    svg.appendChild(xLabel);
+  }
+
   function renderResults() {
     const strategy = q('#cc-strategy').value;
     q('#cc-table-label').textContent = strategy === 'avalanche' ? 'Avalanche' : 'Snowball';
@@ -295,6 +442,49 @@ export function mount(container) {
 
     const ava = simulate(cardList, monthlyBudget, wfCheck.value, Math.round(wfMonthCheck.value), 'avalanche');
     const sno = simulate(cardList, monthlyBudget, wfCheck.value, Math.round(wfMonthCheck.value), 'snowball');
+    const startBalance = cardList.reduce((s, c) => s + c.balance, 0);
+
+    // Minimum payment negative-amortization warning
+    const negCards = cardList.filter((c) => c.min <= c.balance * (c.apr / 100 / 12));
+    const negAlert = q('#cc-neg-amort-alert');
+    if (negCards.length > 0) {
+      negAlert.style.display = 'block';
+      negAlert.textContent = `Minimum payment warning: ${negCards.length} card${negCards.length > 1 ? 's have' : ' has'} a minimum payment that does not cover the first month's interest. Balances can grow if you only pay minimums.`;
+    } else {
+      negAlert.style.display = 'none';
+      negAlert.textContent = '';
+    }
+
+    // Balance transfer comparison
+    const btFeeCheck = parseNumberStrict(q('#cc-bt-fee'), 'Transfer fee', 0, 20);
+    const btPromoCheck = parseNumberStrict(q('#cc-bt-promo-months'), 'Promo months', 0, 60);
+    const btPromoAprCheck = parseNumberStrict(q('#cc-bt-promo-apr'), 'Intro APR', 0, 50);
+    const btPostAprCheck = parseNumberStrict(q('#cc-bt-post-apr'), 'Post-promo APR', 0, 100);
+    if (!btFeeCheck.error && !btPromoCheck.error && !btPromoAprCheck.error && !btPostAprCheck.error) {
+      const bt = simulateBalanceTransfer(
+        startBalance,
+        btFeeCheck.value,
+        Math.round(btPromoCheck.value),
+        btPromoAprCheck.value,
+        btPostAprCheck.value,
+        monthlyBudget,
+        wfCheck.value,
+        Math.round(wfMonthCheck.value)
+      );
+      q('#res-bt-fee').textContent = money(bt.fee);
+      q('#res-bt-months').textContent = bt.valid ? String(bt.months) : '–';
+      q('#res-bt-cost').textContent = bt.valid ? money(bt.totalCost) : '–';
+      if (bt.valid && ava.valid) {
+        const diff = ava.interest - bt.totalCost;
+        q('#res-bt-saved').textContent = diff >= 0 ? money(diff) : `-${money(Math.abs(diff))}`;
+        q('#res-bt-saved').style.color = diff >= 0 ? '#10b981' : '#ef4444';
+        q('#cc-bt-note').textContent = diff >= 0
+          ? `Moving ${money(startBalance)} to a ${btPromoAprCheck.value}% intro APR (${btFeeCheck.value}% fee) saves ${money(diff)} vs Avalanche.`
+          : `The ${btFeeCheck.value}% transfer fee plus post-promo interest costs ${money(Math.abs(diff))} more than Avalanche.`;
+      }
+    }
+
+    renderChart(ava.schedule, sno.schedule, startBalance);
 
     q('#res-ava-months').textContent = ava.valid ? String(ava.months) : '–';
     q('#res-ava-interest').textContent = ava.valid ? money(ava.interest) : '–';
@@ -361,6 +551,10 @@ export function mount(container) {
     q('#cc-extra-pay').value = '0';
     q('#cc-windfall').value = '0';
     q('#cc-windfall-month').value = '1';
+    q('#cc-bt-fee').value = '3';
+    q('#cc-bt-promo-months').value = '18';
+    q('#cc-bt-promo-apr').value = '0';
+    q('#cc-bt-post-apr').value = '24.99';
     cardsEl.replaceChildren();
     DEFAULT_CARDS.forEach((c) => cardsEl.appendChild(buildCardRow(c)));
     renderResults();
@@ -370,7 +564,8 @@ export function mount(container) {
     cardsEl.appendChild(buildCardRow());
     renderResults();
   });
-  ['#cc-total-pay', '#cc-extra-pay', '#cc-windfall', '#cc-windfall-month'].forEach((id) => {
+  ['#cc-total-pay', '#cc-extra-pay', '#cc-windfall', '#cc-windfall-month',
+   '#cc-bt-fee', '#cc-bt-promo-months', '#cc-bt-promo-apr', '#cc-bt-post-apr'].forEach((id) => {
     q(id).addEventListener('input', renderResults);
     q(id).addEventListener('change', renderResults);
   });

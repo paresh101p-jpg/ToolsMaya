@@ -3,8 +3,8 @@
   "description": "Compare debt avalanche and snowball payoff timelines, see how extra monthly payments or lump-sum windfalls cut interest, and avoid compounding math mistakes.",
   "headline": "How to Compare Credit Card Payoff Strategies Accurately",
   "published": "2026-12-06",
-  "updated": "2026-12-26",
-  "sourceSha256": "ca144313c15a2be387b9ad3b2d91275d6bb55e1c333534d7aad4bc0d696d3931",
+  "updated": "2026-12-28",
+  "sourceSha256": "79be64ad60c87dd320cb7bc083b4faa0ec935caf46f586f8117f692851d5fa28",
   "sections": [
     {
       "heading": "Avalanche versus snowball: pick a path you will actually finish",
@@ -19,14 +19,15 @@
       "paragraphs": [
         "You don't need a huge raise to shorten your timeline. Every extra dollar above your minimums hits the principal immediately, stopping growth for the next cycle.",
         "Raising your budget to $600 cuts the Avalanche timeline to 18 months and drops total fees to $1,589.14.",
-        "If a tax refund arrives, try the Lump-Sum Windfall field. A $1,000 windfall added in month 1 trims three months off the plan and drops total costs to $1,527.70. Simple math."
+        "If a tax refund arrives, try the Lump-Sum Windfall field. A $1,000 windfall added in month 1 trims three months off the plan and drops total costs to $1,527.70. Simple math.",
+        "We also added a 0% APR Balance Transfer section so you can test intro offers against Avalanche. On the same $9,200 balance with a 3% fee, 18 promo months, and a 24.99% post-promo APR, you'd pay a $276.00 fee and $9.91 in interest over 19 months. That's $285.91 total, saving $1,706.54 compared with Avalanche."
       ]
     },
     {
       "heading": "Why we verify every digit in our payoff logic",
       "paragraphs": [
-        "Some tools add hidden fees, making your debt look worse. We calculate based on your pre-fee balance. The table shows your payment, principal, and ending balance so you can verify the numbers yourself.",
-        "Check everything. Trust math."
+        "Some tools add hidden fees, making your debt look worse. We calculate based on your pre-fee balance. The remaining balance chart plots Avalanche and Snowball side by side, and the table shows your payment, principal, and ending balance so you can verify the numbers yourself.",
+        "If any card's minimum payment doesn't cover its first month of interest, a warning banner alerts you right away. Check everything. Trust math."
       ]
     },
     {
@@ -61,11 +62,11 @@
   ],
   "sources": [
     {
-      "label": "Consumer Financial Protection Bureau — Debt Payoff Strategies",
+      "label": "Consumer Financial Protection Bureau: Debt Payoff Strategies",
       "url": "https://www.consumerfinance.gov/ask-cfpb/how-should-i-pay-off-my-credit-card-debt-en-1623/"
     },
     {
-      "label": "Federal Trade Commission — Coping With Debt",
+      "label": "Federal Trade Commission: Coping With Debt",
       "url": "https://consumer.ftc.gov/articles/how-get-out-debt"
     }
   ],
@@ -422,7 +423,8 @@
         "lump sum windfall of 1000 in month 1 cuts total interest accurately",
         "empty monthly payment shows alert clears stale outputs and disables copy",
         "budget below minimum payments blocks calculation and recovers when raised",
-        "reset button restores default cards payment and strategy cleanly"
+        "reset button restores default cards payment and strategy cleanly",
+        "minimum payment below first month interest triggers negative amortization warning"
       ]
     }
   },
@@ -443,7 +445,7 @@
         "image": {
           "src": "/assets/story/credit-card-payoff-calculator/input-1280.png",
           "alt": "Credit Card Payoff Calculator input panel",
-          "width": 1042,
+          "width": 1020,
           "height": 192
         }
       },
@@ -454,7 +456,7 @@
         "image": {
           "src": "/assets/story/credit-card-payoff-calculator/input-390.png",
           "alt": "Mobile view of credit card payoff inputs",
-          "width": 312,
+          "width": 346,
           "height": 495
         }
       },
@@ -465,8 +467,8 @@
         "image": {
           "src": "/assets/story/credit-card-payoff-calculator/result-1280.png",
           "alt": "Credit Card Payoff Calculator strategy comparison cards",
-          "width": 1042,
-          "height": 225
+          "width": 1020,
+          "height": 575
         }
       },
       {
@@ -476,8 +478,8 @@
         "image": {
           "src": "/assets/story/credit-card-payoff-calculator/result-390.png",
           "alt": "Mobile result cards showing payoff months and interest saved",
-          "width": 312,
-          "height": 673
+          "width": 346,
+          "height": 593
         }
       },
       {
@@ -487,8 +489,8 @@
         "image": {
           "src": "/assets/story/credit-card-payoff-calculator/result-1280.png",
           "alt": "Credit Card Payoff Calculator summary and actions",
-          "width": 1042,
-          "height": 225
+          "width": 1020,
+          "height": 575
         }
       }
     ]

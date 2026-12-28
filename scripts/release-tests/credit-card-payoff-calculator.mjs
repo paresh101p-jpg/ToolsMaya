@@ -13,6 +13,11 @@ export const cases = [
       check((await page.locator('#res-sno-interest').innerText()).trim(), '$2,321.86', 'snowball total interest');
       check((await page.locator('#res-best').innerText()).trim(), 'Avalanche', 'best strategy is Avalanche');
       check((await page.locator('#res-saved').innerText()).trim(), '$329.41', 'interest saved by Avalanche');
+      check((await page.locator('#res-bt-fee').innerText()).trim(), '$276.00', 'balance transfer fee at 3%');
+      check((await page.locator('#res-bt-months').innerText()).trim(), '19', 'balance transfer payoff months');
+      check((await page.locator('#res-bt-cost').innerText()).trim(), '$285.91', 'balance transfer total cost');
+      check((await page.locator('#res-bt-saved').innerText()).trim(), '$1,706.54', 'balance transfer savings vs avalanche');
+      check(await page.locator('#cc-payoff-chart polyline').count(), 2, 'SVG payoff chart renders avalanche and snowball curves');
       await capture?.('result', page.locator('#cc-result-card'));
     },
   },
@@ -89,6 +94,21 @@ export const cases = [
       check((await page.locator('#cc-extra-pay').inputValue()).trim(), '0', 'extra payment reset to 0');
       check((await page.locator('#cc-table-label').innerText()).trim(), 'Avalanche', 'table strategy reset to Avalanche');
       check((await page.locator('#res-ava-months').innerText()).trim(), '23', 'default avalanche months restored');
+      check((await page.locator('#cc-bt-fee').inputValue()).trim(), '3', 'balance transfer fee reset to 3');
+      check((await page.locator('#res-bt-cost').innerText()).trim(), '$285.91', 'default balance transfer cost restored');
+    },
+  },
+  {
+    kind: 'boundary',
+    name: 'minimum payment below first month interest triggers negative amortization warning',
+    async run({ page, check }) {
+      await page.locator('#btn-reset').click();
+      await page.locator('.cc-min').first().fill('50');
+      await page.waitForTimeout(100);
+
+      const alertText = (await page.locator('#cc-neg-amort-alert').innerText()).trim().toLowerCase();
+      check(alertText.includes('minimum payment warning'), true, 'negative amortization warning displays');
+      check(alertText.includes('1 card'), true, 'warning counts 1 affected card');
     },
   },
 ];
