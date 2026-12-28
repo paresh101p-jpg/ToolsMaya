@@ -15,13 +15,8 @@
   });
 
 
-  /*
-   * Editorial screenshots use paired device assets:
-   * input-1280.png / result-1280.png (desktop)
-   * input-390.png  / result-390.png  (mobile).
-   * Never show a desktop screenshot on a mobile viewport or vice versa.
-   * Missing assets are hidden instead of displaying broken screenshots.
-   */
+  // Show the best screenshot for the viewport; fall back to the available variant.
+  // Preserve one figure per input/result and avoid hiding unrelated images.
   const screenshotPattern = /\/assets\/story\/[^"'?#]+\/(input|result)-(1280|390)\.(png|webp)$/i;
   const screenshotFigures = [...document.querySelectorAll('figure')].filter((figure) => {
     const img = figure.querySelector('img[src]');
@@ -31,23 +26,31 @@
     const mobileQuery = matchMedia('(max-width: 767px)');
     for (const figure of screenshotFigures) {
       const img = figure.querySelector('img[src]');
-      const source = new URL(img.getAttribute('src'), location.href);
+      const original = img.getAttribute('src');
+      const source = new URL(original, location.href);
       const match = source.pathname.match(screenshotPattern);
       const base = source.pathname.replace(/-(1280|390)\.(png|webp)$/i, '');
+      const urls = {
+        desktop: base + '-1280.' + match[3],
+        mobile: base + '-390.' + match[3]
+      };
       figure.dataset.storyScreenshot = match[1];
       figure.dataset.device = 'responsive';
-      const desktopUrl = base + '-1280.' + match[3];
-      const mobileUrl = base + '-390.' + match[3];
       let requestId = 0;
-      const update = () => {
+      const probe = (url) => new Promise((resolve) => {
+        const test = new Image();
+        test.onload = () => resolve(true);
+        test.onerror = () => resolve(false);
+        test.src = url;
+      });
+      const update = async () => {
         const id = ++requestId;
-        const isMobile = mobileQuery.matches;
-        const url = isMobile ? mobileUrl : desktopUrl;
-        figure.hidden = true;
-        img.onload = () => { if (id === requestId) figure.hidden = false; };
-        img.onerror = () => { if (id === requestId) figure.hidden = true; };
-        img.src = url;
-        if (img.complete && img.naturalWidth > 0) figure.hidden = false;
+        const preferred = mobileQuery.matches ? urls.mobile : urls.desktop;
+        const fallback = mobileQuery.matches ? urls.desktop : urls.mobile;
+        const selected = await probe(preferred) ? preferred : (await probe(fallback) ? fallback : original);
+        if (id !== requestId) return;
+        img.src = selected;
+        figure.hidden = false;
       };
       mobileQuery.addEventListener('change', update);
       update();
