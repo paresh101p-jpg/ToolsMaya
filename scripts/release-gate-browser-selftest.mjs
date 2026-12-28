@@ -14,7 +14,7 @@ const root=fs.mkdtempSync(path.join(os.tmpdir(),'toolsmaya-release-fixture-'));
 const gate=fileURLToPath(new URL('./release-gate.mjs',import.meta.url));
 const put=(p,s)=>{const full=path.join(root,p);fs.mkdirSync(path.dirname(full),{recursive:true});fs.writeFileSync(full,s);};
 const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});
-const run=()=>spawnSync(process.execPath,[gate,'--base','HEAD'],{cwd:root,encoding:'utf8',timeout:120000});
+const run=(...args)=>spawnSync(process.execPath,[gate,'--base','HEAD',...args],{cwd:root,encoding:'utf8',timeout:120000});
 try{
   git('init','-q');git('config','user.email','fixture@example.com');git('config','user.name','Fixture');
   put('tools_catalog.json','{"tools":[]}');
@@ -46,7 +46,7 @@ try{
   const cwd=process.cwd();try{process.chdir(root);put('stories/double.html',buildEditorialStory('double',a));}finally{process.chdir(cwd);}
   put('stories/index.html','<a href="/stories/double">Story</a>');
   put('tools/double.html','<!doctype html><html><head><title>'+a.landing.title+'</title><meta name="description" content="'+a.landing.description+'"><link rel="canonical" href="https://toolsmaya.com/tools/double"></head><body><h1>Double</h1><a href="/?tool=double">Tool</a><a href="/blog/double">Guide</a>'+renderLandingDetails(a)+'</body></html>');
-  put('blog/double.html','<!doctype html><html><head><title>'+a.title+'</title><meta name="description" content="'+a.description+'"><link rel="canonical" href="https://toolsmaya.com/blog/double"><meta property="og:url" content="https://toolsmaya.com/blog/double"><script type="application/ld+json">'+JSON.stringify({'@type':'Article',headline:a.headline,datePublished:a.published,dateModified:a.updated})+'</script></head><body><h1>'+a.headline+'</h1><figure data-seo-hero></figure><a href="/?tool=double">Tool</a><a href="/stories/double">Story</a>'+renderEditorialBody(a)+'</body></html>');
+  put('blog/double.html','<!doctype html><html><head><title>'+a.title+'</title><meta name="description" content="'+a.description+'"><link rel="canonical" href="https://toolsmaya.com/blog/double"><meta property="og:url" content="https://toolsmaya.com/blog/double"><script type="application/ld+json">'+JSON.stringify({'@type':'Article',headline:a.headline,datePublished:a.published,dateModified:a.updated})+'</script></head><body><article><h1>'+a.headline+'</h1><figure data-seo-hero><img src="/assets/story/double/poster.png" width="1200" height="630" /></figure><a href="/?tool=double">Tool</a><a href="/stories/double">Story</a>'+renderEditorialBody(a)+'</article></body></html>');
   put('sitemap.xml','<urlset><url><loc>https://toolsmaya.com/blog/double</loc></url><url><loc>https://toolsmaya.com/tools/double</loc></url><url><loc>https://toolsmaya.com/stories/double</loc></url></urlset>');
   const spec=`export const cases=[
     {kind:'normal',name:'normal',async run({page,check,capture}){await page.locator('#n').fill('3');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'6');await capture?.('verified',page.locator('#result'));await page.locator('#n').fill('5');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'10');}},
@@ -57,6 +57,11 @@ try{
     {kind:'boundary',name:'fractional',async run({page,check}){await page.locator('#n').fill('1.5');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'3');await page.locator('#n').fill('0.25');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'0.5');}}
   ];`;
   put('scripts/release-tests/double.mjs',spec);
+  const guide=fs.readFileSync(path.join(root,'blog/double.html'),'utf8');
+  put('blog/double.html',guide.replace('<title>'+a.title+'</title>','<title>Wrong title</title>').replace('width="1200"','width="1"'));
+  const staticFail=run('--static-only');assert.equal(staticFail.status,1);assert.match(staticFail.stderr,/Stale title/);assert.match(staticFail.stderr,/Hero must have 1200 x 630/);
+  put('blog/double.html',guide);
+  const staticPass=run('--static-only');assert.equal(staticPass.status,0,staticPass.stderr);assert.match(staticPass.stdout,/STATIC GATE PASS/);assert.ok(!staticPass.stdout.includes('AMP PASS'));
   const positive=run();assert.equal(positive.status,0,positive.stdout+'\n'+positive.stderr);assert.match(positive.stdout,/12 real-browser cases/);assert.match(positive.stdout,/AMP PASS/);assert.match(positive.stdout,/CONTENT PASS double 390px/);
   const captureScript=fileURLToPath(new URL('./capture-tool-media.mjs',import.meta.url));
   const captured=spawnSync(process.execPath,[captureScript,'--slug=double','--case=normal'],{cwd:root,encoding:'utf8',timeout:120000});
