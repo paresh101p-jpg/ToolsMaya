@@ -564,17 +564,17 @@
       "slug": "tip-calculator",
       "name": "US Tip Calculator & Bill Splitter",
       "category": "US Finance & Tax",
-      "description": "Calculate tip amount, total bill, and per-person split — enter bill amount, tip percentage, and number of people. 100% local, no uploads.",
+      "description": "Calculate tip amount, sales tax, total bill, and equal or itemized per-person splits with copy and .txt receipt export.",
       "status": "live",
-      "updatedAt": "2026-12-06",
+      "updatedAt": "2026-12-28",
       "features": [
+        "Itemized multi-diner bill splitter: assign shared or personal dishes to individual diners.",
         "Pre-tax vs post-tax tip calculation on subtotal or total.",
-        "Custom tip amount: enter a direct dollar tip instead of a percentage.",
-        "Round up/down toggle to nearest whole dollar.",
-        "Split by different tip percentages per person.",
-        "One-click copy to clipboard for bill breakdown.",
-        "Quick tip percentage buttons (15%, 18%, 20%, 25%).",
-        "Runs 100% in your browser — no uploads, no sign-up."
+        "Custom tip amount mode and quick tip buttons (15%, 18%, 20%, 25%).",
+        "Round total up to nearest whole unit.",
+        "Custom tip share per person for unequal splits.",
+        "One-click copy summary and downloadable .txt receipt export.",
+        "Strict input validation that clears stale results and disables export on errors."
       ],
       "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M22 12h-4l3 3 9-9\"/><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"/></svg>",
       "imageUrl": "https://files.catbox.moe/kp4t28.webp"
