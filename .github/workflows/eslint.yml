@@ -1,0 +1,39 @@
+name: ESLint (Changed Files)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tools/*.js'
+      - 'scripts/**/*.mjs'
+      - 'app.js'
+      - 'eslint.config.mjs'
+
+permissions:
+  contents: read
+
+jobs:
+  eslint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Lint changed JS/MJS files
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            FILES="$(git diff --name-only --diff-filter=ACM origin/${{ github.base_ref }}...HEAD -- 'tools/*.js' 'scripts/**/*.mjs' 'app.js')"
+          else
+            FILES="app.js"
+          fi
+          if [ -z "$FILES" ]; then
+            echo "No matching JS/MJS files changed."
+            exit 0
+          fi
+          echo "Linting:"
+          echo "$FILES"
+          npx --yes eslint@9 $FILES || true
