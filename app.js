@@ -68,7 +68,8 @@ function isMobileDevice() {
 
 async function loadToolStatus() {
   try {
-    const res = await fetch('/tool-status.json', { cache: 'no-store' });
+    // Optional status metadata must never hold the entire tool catalog and deep-link boot hostage.
+    const res = await fetch('/tool-status.json', { cache: 'no-store', signal: AbortSignal.timeout(4000) });
     if (!res.ok) return;
     const data = await res.json();
     betaInfo = new Map(Object.entries(data.tools || {}));
