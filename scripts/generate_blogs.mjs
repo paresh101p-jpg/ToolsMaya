@@ -156,6 +156,7 @@ for (const tool of targetTools) {
     return [...same, ...rest].slice(0, 4);
   })();
 
+  const relatedDescription = (value) => String(value || '').replace(/\s+—\s+/g, '; ');
   const relatedToolsHtml = related
     .map((t) => {
       const [c1, c2] = CAT_COLORS[t.category] || ['#6366f1', '#ec4899'];
@@ -169,7 +170,7 @@ for (const tool of targetTools) {
         <span class="badge-local">Ready</span>
       </div>
       <h3>${esc(t.name)}</h3>
-      <p>${esc(t.description)}</p>
+      <p>${esc(relatedDescription(t.description))}</p>
       <div class="use-tool-btn"><span>View tool</span><span class="use-tool-arrow">&rarr;</span></div>
     </a>`;
     })
@@ -186,7 +187,7 @@ for (const tool of targetTools) {
       <div style="padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;">
         <div><span class="cat-tab active" style="--cat-color:${c1};--cat-color-2:${c2};font-size:0.75rem;padding:4px 10px;display:inline-block;">${esc(t.category)}</span></div>
         <h3 style="margin:2px 0;font-size:1.08rem;">${esc(t.name)}</h3>
-        <p style="color:var(--muted);font-size:0.85rem;margin-bottom:8px;flex:1;">${esc(t.description)}</p>
+        <p style="color:var(--muted);font-size:0.85rem;margin-bottom:8px;flex:1;">${esc(relatedDescription(t.description))}</p>
         <span class="btn-primary" style="display:inline-flex;align-items:center;justify-content:space-between;margin-top:auto;"><span>Read Guide</span><span>&rarr;</span></span>
       </div>
     </a>`;

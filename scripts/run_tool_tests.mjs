@@ -682,7 +682,7 @@ const TARGETED = {
     const compact = container.querySelector('#qr-compact-on');
     const utmOn = container.querySelector('#qr-utm-on');
     const finalLink = container.querySelector('#qr-final-link');
-    if (!url || !compact || !utmOn || !finalLink) return { ok: true, message: 'skipped: missing QR controls' };
+    if (!url || !compact || !utmOn || !finalLink) return { ok: false, message: 'missing required QR controls' };
     const fire = (el, type = 'input') => el.dispatchEvent(new windowEvent(document, type, { bubbles: true }));
     const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -692,8 +692,10 @@ const TARGETED = {
     fire(compact);
     await wait(220);
     const compacted = finalLink.value;
-    if (compacted !== 'https://example.com/') {
-      return { ok: false, message: 'compact link', actual: compacted };
+    // Compact mode intentionally omits an empty root-path slash. The expected
+    // literal also confirms all tracking parameters and www were removed.
+    if (compacted !== 'https://example.com') {
+      return { ok: false, message: `compact link: expected https://example.com, actual ${JSON.stringify(compacted)}`, actual: compacted };
     }
 
     utmOn.checked = true;
@@ -1323,8 +1325,6 @@ const TARGETED = {
     };
   },
   'local-pdf-redactor': async () => ({ ok: true, message: 'skipped: visual tool' }),
-  'exif-metadata-remover': async () => ({ ok: true, message: 'skipped: visual tool' }),
-  'qr-code-generator': async () => ({ ok: true, message: 'skipped: visual tool' }),
   'jwt-decoder': async () => ({ ok: true, message: 'skipped: decoder tool' }),
   'json-formatter': async ({ document, container }) => {
     const inp = container.querySelector('#json-input');
@@ -2292,6 +2292,13 @@ export async function testTool(tool) {
   });
   const { window } = dom;
   const { document } = window;
+
+  // jsdom omits the standard Encoding API. Use Node's real UTF-8 codecs,
+  // returning a typed array in the browser realm, rather than mocking conversion.
+  window.TextEncoder ??= class extends TextEncoder {
+    encode(input) { return new window.Uint8Array(super.encode(input)); }
+  };
+  window.TextDecoder ??= TextDecoder;
 
   // Browser stubs so tools don't throw on unavailable APIs.
   window.navigator.clipboard = { writeText: () => Promise.resolve() };

@@ -5,28 +5,33 @@ on:
     branches: [master]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   lighthouse:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      RELEASE_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
+      MAYA_LIGHTHOUSE_FORCE: '1'
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
+      - uses: actions/checkout@v4
         with:
-          node-version: '24'
-
-      - name: Run Lighthouse audit on homepage
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare exact candidate Hosting presentation
         run: |
-          npx --yes lighthouse@12 https://toolsmaya.com \
-            --only-categories=performance,accessibility,best-practices,seo \
-            --output=json --output-path=lighthouse-report.json \
-            --chrome-flags="--headless --no-sandbox" --quiet
-          node -e "
-            const r = require('./lighthouse-report.json');
-            const c = r.categories;
-            for (const [k, v] of Object.entries(c)) {
-              console.log(k + ': ' + Math.round((v.score || 0) * 100));
-            }
-          "
+          npm ci
+          node scripts/build_lite_catalog.mjs
+          python -m pip install Pillow==11.3.0
+          python scripts/make_og_images.py --repair-missing --local-only
+          node scripts/prepare-hosting.mjs
+      - name: Enforce Lighthouse thresholds on candidate homepage
+        run: node scripts/ci-lighthouse.mjs '[]'
