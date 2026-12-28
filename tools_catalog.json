@@ -14071,6 +14071,26 @@
         "100% client-side with copy summary and downloadable CSV breakdown"
       ],
       "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 3v18h18'/><path d='m19 9-5 5-4-4-3 3'/></svg>"
+    },
+    {
+      "id": 631,
+      "slug": "line-ending-converter",
+      "name": "Line Ending Converter (LF, CRLF, CR)",
+      "category": "Developer & Security",
+      "description": "Detect mixed UTF-8 newline types, convert LF, CRLF or CR, and download exact output bytes on your device.",
+      "features": [
+        "Detect LF, CRLF and CR separately in text files",
+        "Convert to three common line ending conventions",
+        "Preserve accepted UTF-8 bytes outside newline sequences",
+        "Preview output and download exact converted bytes",
+        "Reject invalid UTF-8, binary controls and oversized input"
+      ],
+      "status": "live",
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28",
+      "rankDate": "2026-12-28",
+      "needsFix": false,
+      "icon": "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 6h14M4 12h10M4 18h14M18 9l3 3-3 3'/></svg>"
     }
   ]
 }

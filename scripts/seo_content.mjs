@@ -7,6 +7,44 @@
  * tool actually does.
  */
 export const TOOL_CONTENT = {
+  "line-ending-converter": {
+  "tagline": "Detect mixed newlines and export a consistent file.",
+  "intro": "Choose a file or paste text, select an output convention, and inspect newline counts before exporting. The original file remains unchanged.",
+  "features": [
+    "Three target formats: Select LF, CRLF or legacy CR.",
+    "Input break counts: See each original newline type separately.",
+    "Byte-preserving conversion: Keep accepted UTF-8 bytes outside the newline sequences.",
+    "Local download: Save the selected newline bytes as a new file."
+  ],
+  "steps": [
+    "Load input: Choose a UTF-8 file or paste text.",
+    "Select target: Choose the desired newline type.",
+    "Convert: Inspect the original counts and output size.",
+    "Download: Save the converted file for use in your project."
+  ],
+  "faqs": [
+    {
+      "q": "Which format should I use for a Linux project?",
+      "a": "LF is commonly used on Linux. Follow the repository or application settings if they require a different format."
+    },
+    {
+      "q": "Can this normalize mixed LF and CRLF in one file?",
+      "a": "All three supported break sequences are counted separately and rewritten to the selected target."
+    },
+    {
+      "q": "Will my original file be overwritten?",
+      "a": "The tool creates a new download whose name starts with converted-. The original selected file is not modified."
+    },
+    {
+      "q": "Why are my pasted line-ending counts different?",
+      "a": "A browser text field may normalize the breaks before the tool sees them. Choose the original file to measure its bytes."
+    },
+    {
+      "q": "Does this convert character encodings?",
+      "a": "It validates UTF-8 and changes only newline bytes. It does not convert UTF-16 or other character encodings."
+    }
+  ]
+},
   "home-affordability-calculator": {
     tagline: "Find out how much house you can realistically afford before you start shopping.",
     intro: "It’s easy to fall in love with a home that’s just out of reach. I built this Home Affordability Calculator to give you a clear, honest number based on your income, debts, down payment, rate, and monthly costs — not a sales pitch.\n\nEnter your numbers and you’ll see an estimated max home price, loan amount, and monthly payment. It runs in your browser, supports global currencies, and your financial details stay private.",

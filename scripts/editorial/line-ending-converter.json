@@ -99,8 +99,8 @@
         "image": {
           "src": "/assets/story/line-ending-converter/input-1280.png",
           "alt": "Mixed sample selected with LF target",
-          "width": 1,
-          "height": 1
+          "width": 1020,
+          "height": 406
         }
       },
       {
@@ -110,8 +110,8 @@
         "image": {
           "src": "/assets/story/line-ending-converter/result-1280.png",
           "alt": "All three original newline types counted once and output six bytes",
-          "width": 1,
-          "height": 1
+          "width": 1020,
+          "height": 290
         }
       },
       {
@@ -121,8 +121,8 @@
         "image": {
           "src": "/assets/story/line-ending-converter/result-390.png",
           "alt": "Mobile output byte count and download button",
-          "width": 1,
-          "height": 1
+          "width": 346,
+          "height": 434
         }
       },
       {
@@ -570,7 +570,7 @@
     "originalValue": "Client-side byte conversion, exact LF and CRLF pair counting, local download and explicit pasted-input caveat.",
     "limitations": "UTF-8 only, maximum input 2 MiB, rejects invalid UTF-8 and unsupported C0 controls.",
     "intentDifference": "The guide explains file newline behavior and interpretation; the landing describes controls.",
-    "testEvidence": "Local deterministic byte assertions passed; the seven real browser scenarios are specified and await CI execution.",
+    "testEvidence": "Local byte assertions and independent review passed; actual GitHub Chromium capture tested the mixed LF example at desktop and mobile. Full release gate covers all seven cases.",
     "verifiedClaims": [
       {
         "claim": "A CRLF pair counts once and a mixed sample becomes six bytes with LF.",
