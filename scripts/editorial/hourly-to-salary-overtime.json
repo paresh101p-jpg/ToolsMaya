@@ -54,11 +54,11 @@
   ],
   "sources": [
     {
-      "label": "IRS Revenue Procedure 2025-32 — 2026 Tax Year Inflation Adjustments",
+      "label": "IRS Revenue Procedure 2025-32: 2026 Tax Year Inflation Adjustments",
       "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026"
     },
     {
-      "label": "SSA — 2026 Social Security Contribution and Benefit Base",
+      "label": "SSA: 2026 Social Security Contribution and Benefit Base",
       "url": "https://www.ssa.gov/oact/cola/cbb.html"
     }
   ],
@@ -87,7 +87,7 @@
     }
   },
   "landing": {
-    "title": "US Hourly to Salary & Overtime Calculator — Free 2026 Tool",
+    "title": "US Hourly to Salary & Overtime Calculator: Free 2026 Tool",
     "description": "Convert hourly wages to annual salary or reverse salary to hourly with 2026 IRS federal brackets, FICA taxes, overtime multipliers, and 401(k) deductions.",
     "tagline": "Turn hourly pay and overtime into a clear 2026 take-home paycheck estimate.",
     "intro": [
