@@ -82,7 +82,7 @@
   ],
   "example": {
     "input": "Single · Gross Annual Income $95,000 · 401(k) $0 · 1 Dependent Child (<17) · State None · Withheld $0",
-    "expected": "Taxable $78,900 · Federal Tax Before Credits $12,070 · Credits $2,200 · Net Federal Tax $9,870 · Effective Rate 10.4% · FICA $7,268 · Combined All Taxes $17,138 · Amount owed −$17,138"
+    "expected": "Taxable 8,900 · Federal Tax Before Credits 2,070 · Credits ,200 · Net Federal Tax ,870 · Effective 10.4% · FICA ,268 · All Taxes 7,138 · Owed −7,138"
   },
   "story": {
     "title": "2026 Federal Tax Math, Checked Against IRS Figures",
@@ -97,7 +97,7 @@
       {
         "kind": "hook",
         "heading": "2026 tax numbers, not last year's",
-        "body": "The standard deduction is $16,100 Single and the Social Security wage cap is $184,500. See what that does to a real paycheck estimate.",
+        "body": "Standard deduction is $16,100 Single; Social Security cap is $184,500.",
         "image": {
           "src": "/assets/story/us-federal-income-tax-calculator/result-390.png",
           "alt": "Mobile federal tax estimate cards showing 2026 taxable income and net federal tax",
@@ -119,7 +119,7 @@
       {
         "kind": "result",
         "heading": "Read the verified breakdown",
-        "body": "Taxable $78,900 · Federal Tax Before Credits $12,070 · Credits $2,200 · Net Federal Tax $9,870 · Effective Rate 10.4% · FICA $7,268 · Combined All Taxes $17,138 · Amount owed −$17,138",
+        "body": "Taxable 8,900 · Federal Tax Before Credits 2,070 · Credits ,200 · Net Federal Tax ,870 · Effective 10.4% · FICA ,268 · All Taxes 7,138 · Owed −7,138",
         "image": {
           "src": "/assets/story/us-federal-income-tax-calculator/result-1280.png",
           "alt": "Desktop output cards with taxable income, credits, effective rate, FICA and combined tax",
@@ -130,7 +130,7 @@
       {
         "kind": "tip",
         "heading": "Compare scenarios or fix a typo",
-        "body": "Blank or negative fields clear stale results right away. Open Compare Two Scenarios to copy your entries and test a raise or another filing status.",
+        "body": "Blank or negative fields clear stale results. Use Compare Two Scenarios to test a raise.",
         "image": {
           "src": "/assets/story/us-federal-income-tax-calculator/input-390.png",
           "alt": "Mobile input form with 2026 income, filing status and dependent fields",
@@ -141,7 +141,7 @@
       {
         "kind": "next",
         "heading": "Estimate your own 2026 tax",
-        "body": "Open the US Federal Income Tax Calculator to check brackets, credits, FICA, capital gains and an approximate state tax in one place."
+        "body": "Open the calculator to check brackets, credits, FICA, and state tax."
       }
     ]
   },

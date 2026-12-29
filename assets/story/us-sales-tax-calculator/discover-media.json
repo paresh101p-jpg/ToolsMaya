@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "captures": {
+    "input-390.png": "2c093dd39682c688e3b6e5d6747c723d30465dc0a1f952e7085118604cdc174e",
+    "result-390.png": "9a700dec0435fbf7fe5f642d767446f20763482ee1dbb449870b7488170d1a2e"
+  },
+  "assets": {
+    "discover-cover.png": "0b746a0a0a307d0284a0712688d544a0a75aa7509a4142943585a45633bab080",
+    "discover-preview.png": "ed27afe6dfd82f09ade9d5d3511ae474e9a9217134d822e1c66b3b1f4882324f",
+    "discover-landscape.png": "a2efc11ec61d857df76e66facbe8ef69cb0da669b379fc90351f42630403f7e6",
+    "discover-square.png": "c4bf228219162a1e12c3d2ef33e30e74387f4b51be5e038ab28a5f96a69461aa"
+  }
+}
