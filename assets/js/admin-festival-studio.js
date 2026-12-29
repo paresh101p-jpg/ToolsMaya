@@ -175,6 +175,29 @@ function setSyncStatus(text, isWarn) {
   el.className = "sync-pill" + (isWarn ? " warn" : "");
 }
 
+async function loadCloudSchedules() {
+  if (!adminIdToken || !adminApiKey) return;
+  try {
+    const res = await fetch(`https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/app_config/festival_nav?key=${encodeURIComponent(adminApiKey)}`, {
+      headers: { Authorization: `Bearer ${adminIdToken}` }
+    });
+    if (!res.ok) return;
+    const doc = await res.json();
+    const raw = doc?.fields?.payloadJson?.stringValue;
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed.schedules)) {
+      schedules = parsed.schedules.map(x => ({ ...x, enabled: x.enabled !== false }));
+      localStorage.setItem("tm_admin_fest_schedules", JSON.stringify(schedules));
+      renderCatalog();
+      document.getElementById("jsonOut").value = JSON.stringify(buildPayload(), null, 2);
+      document.getElementById("schedCount").textContent = schedules.filter(x => x.enabled).length;
+    }
+  } catch (e) {
+    // keep local copy if cloud read fails
+  }
+}
+
 function saveAndAutoSync() {
   localStorage.setItem("tm_admin_fest_schedules", JSON.stringify(schedules));
   document.getElementById("jsonOut").value = JSON.stringify(buildPayload(), null, 2);
@@ -598,6 +621,7 @@ async function initFirebaseAuth() {
     firebaseApiKey = cfg.apiKey || "";
     if (!firebase.apps.length) firebase.initializeApp(cfg);
     auth = firebase.auth();
+    auth.getRedirectResult().catch(() => null);
     auth.onAuthStateChanged(async (user) => {
       if (!user) {
         if (!isLocalhost) lockStudio("");
@@ -611,6 +635,7 @@ async function initFirebaseAuth() {
       }
       const token = await user.getIdToken(true);
       unlockStudio(token, firebaseApiKey);
+      await loadCloudSchedules();
     });
   } catch (err) {
     if (!isLocalhost) document.getElementById("authErr").textContent = "Failed to initialize Google Sign-In.";
@@ -630,9 +655,27 @@ document.getElementById("googleSignInBtn").addEventListener("click", async () =>
     provider.setCustomParameters({ prompt: "select_account" });
     await auth.signInWithPopup(provider);
   } catch (err) {
-    errEl.textContent = err?.message || "Google sign-in failed.";
+    const code = err?.code || "";
+    if (code === "auth/popup-closed-by-user" || code === "auth/popup-blocked") {
+      errEl.textContent = "Google popup was closed or blocked. Please use 'Sign in via Redirect' below.";
+    } else {
+      errEl.textContent = err?.message || "Google sign-in failed.";
+    }
   } finally {
     btn.disabled = false; btn.textContent = "Continue with Google";
+  }
+});
+
+document.getElementById("redirectSignInBtn").addEventListener("click", async () => {
+  const errEl = document.getElementById("authErr");
+  errEl.textContent = "";
+  if (!auth) { errEl.textContent = "Firebase Auth SDK not ready yet. Please wait a second and retry."; return; }
+  try {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    await auth.signInWithRedirect(provider);
+  } catch (err) {
+    errEl.textContent = err?.message || "Redirect sign-in failed.";
   }
 });
 
@@ -656,7 +699,7 @@ document.getElementById("copyBtn").onclick = async () => {
   setSyncStatus("JSON Copied!");
 };
 
-if (adminIdToken && adminApiKey) unlockStudio(adminIdToken, adminApiKey);
+if (adminIdToken && adminApiKey) { unlockStudio(adminIdToken, adminApiKey); loadCloudSchedules(); }
 renderRegions();
 renderCatalog();
 document.getElementById("jsonOut").value = JSON.stringify(buildPayload(), null, 2);

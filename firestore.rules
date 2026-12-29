@@ -117,7 +117,7 @@ service cloud.firestore {
     }
 
     match /app_config/festival_nav {
-      allow read: if isFestivalAdmin();
+      allow read: if true;
       allow create, update: if isFestivalAdmin()
         && isValidFestivalNav(request.resource.data);
       allow delete: if false;
