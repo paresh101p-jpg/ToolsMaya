@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
+import {assertRotationCoverage} from './opportunity-rotation.mjs';
 export const weights={demand:20,gap:20,search:15,distinct:15,feasibility:15,privacy:10,maintenance:5};
 const str=v=>typeof v==='string'&&v.trim().length>0;
 const url=v=>{try{return ['https:','http:'].includes(new URL(v).protocol);}catch{return false;}};
@@ -38,7 +39,9 @@ export function validateSelection(slug,selection){
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
   try{
+    const rotationArg=process.argv.slice(3).find(a=>a.startsWith('--rotation='));
     const ranked=rankCandidates(JSON.parse(fs.readFileSync(process.argv[2],'utf8')));
+    if(rotationArg)assertRotationCoverage(ranked,JSON.parse(fs.readFileSync(rotationArg.slice('--rotation='.length),'utf8')));
     console.log(JSON.stringify({recommended:ranked.find(c=>c.eligible)?.slug??null,ranked:ranked.map(({slug,mode,score,eligible,critical,benefit})=>({slug,mode,score,eligible,critical,benefit}))},null,2));
     if(!ranked.some(c=>c.eligible))process.exitCode=2;
   }catch(e){console.error(e.message);process.exitCode=1;}

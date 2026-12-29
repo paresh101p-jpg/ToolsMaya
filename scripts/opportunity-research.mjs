@@ -1,9 +1,10 @@
-// Read only aggregate public counters already used by ToolsMaya's frontend.
-// Never retrieve review comments, email addresses, user IDs or analytics tokens.
+// Local-only opportunity inventory. Aggregate parsing remains for historical unit tests.
+// Never query Firestore or other providers automatically.
 import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {buildRotation,readApproval,trafficFromReport} from './opportunity-rotation.mjs';
 
 const n=v=>{const x=Number(v?.integerValue??v?.doubleValue);return Number.isSafeInteger(x)&&x>=0?x:null;};
 export function aggregate(rows,kind){
@@ -29,23 +30,24 @@ export function shortlist(catalog,views,ratings){
     publicViews:views.get(t.slug)??null,publicRating:ratings.get(t.slug)??null
   })).sort((a,b)=>Number(b.needsFix)-Number(a.needsFix)||(b.publicViews?.views??-1)-(a.publicViews?.views??-1)||a.slug.localeCompare(b.slug)).slice(0,30);
 }
-async function main(){
-  const source=fs.readFileSync('app.js','utf8');
-  const project=source.match(/const FS_PROJECT\s*=\s*['"]([a-z0-9-]+)['"]/)?.[1];
-  const key=source.match(/const FS_KEY\s*=\s*['"]([^'"]+)['"]/)?.[1];
-  if(project!=='toolsmaya-web-46cb8'||!key)throw Error('Public frontend counters unavailable; do not guess');
-  const endpoint='https://firestore.googleapis.com/v1/projects/'+project+'/databases/(default)/documents:runQuery';
-  const query=async(kind,fields)=>{
-    try{
-      const res=await fetch(endpoint+'?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:kind}],select:{fields:fields.map(fieldPath=>({fieldPath}))},limit:1000}}),signal:AbortSignal.timeout(15000)});
-      if(!res.ok)throw Error('HTTP '+res.status);
-      const rows=await res.json();return {data:aggregate(rows,kind),status:'Observed public aggregate; not unique visitors, US traffic, search volume, or verified users'};
-    }catch(e){return {data:new Map(),status:'Not verified ('+(e.name==='TimeoutError'?'timeout':'unavailable')+')'};}
-  };
-  const [views,ratings]=await Promise.all([query('tool_stats',['slug','views','webViews','appViews']),query('tool_rating_stats',['slug','ratingSum','ratingCount'])]);
+function main(){
+  const args=process.argv.slice(2);
+  const value=key=>{const matches=args.filter(x=>x.startsWith(key+'='));assert.ok(matches.length<=1,'Duplicate '+key);return matches[0]?.slice(key.length+1);};
+  for(const arg of args)assert.ok(/^(--signals|--exclude|--date)=.+$/.test(arg),'Unknown option '+arg);
   const catalog=JSON.parse(fs.readFileSync('tools_catalog.json','utf8')).tools;
-  console.log(JSON.stringify({checkedAt:new Date().toISOString(),source:endpoint,viewsStatus:views.status,ratingsStatus:ratings.status,
-    caution:'Public counters can include repeated or manipulated events. Use only as weak prioritization signals alongside actual user need, verified feature gap, and optional Search Console/GA4.',
-    shortlist:shortlist(catalog,views.data,ratings.data)},null,2));
+  const approvals=[];
+  if(fs.existsSync('scripts/editorial'))for(const file of fs.readdirSync('scripts/editorial').filter(x=>/^[a-z0-9-]+\.json$/.test(x))){
+    const slug=file.slice(0,-5);
+    const approval=readApproval(slug,JSON.parse(fs.readFileSync(path.join('scripts/editorial',file),'utf8')));
+    if(approval)approvals.push(approval);
+  }
+  const hintFile='scripts/pending-upgrades.json';
+  const hints=fs.existsSync(hintFile)?JSON.parse(fs.readFileSync(hintFile,'utf8')).tools??[]:[];
+  const signalFile=value('--signals');
+  const traffic=signalFile?trafficFromReport(JSON.parse(fs.readFileSync(signalFile,'utf8'))):new Map();
+  const today=value('--date')??new Date(Date.now()+330*60_000).toISOString().slice(0,10);
+  const plan=buildRotation(catalog,{today,approvals,traffic,hints,exclude:(value('--exclude')??'').split(',')});
+  console.log(JSON.stringify(plan,null,2));
+  if(!plan.ready)process.exitCode=2;
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href)main().catch(e=>{console.error(e.message);process.exitCode=1;});
+if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){try{main();}catch(e){console.error(e.message);process.exitCode=1;}}
