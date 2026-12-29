@@ -361,9 +361,17 @@ fs.mkdirSync('tools', { recursive: true });
 let count = 0;
 const targetSlug=process.argv.find(a=>a.startsWith('--slug='))?.slice(7);
 if(targetSlug&&!liveTools.some(t=>t.slug===targetSlug))throw Error('Unknown tool '+targetSlug);
-for (const tool of targetSlug?liveTools.filter(t=>t.slug===targetSlug):[]) {
-  if (!readEditorial(tool.slug)) continue;
-  fs.writeFileSync(path.join('tools', `${tool.slug}.html`), pageHtml(tool), 'utf8');
+// Default builds fill missing landing pages only; --slug explicitly refreshes one tool.
+// This avoids rewriting hundreds of existing pages during every SEO build.
+for (const tool of targetSlug ? liveTools.filter(t => t.slug === targetSlug) : liveTools) {
+  const destination = path.join('tools', `${tool.slug}.html`);
+  if (!targetSlug && fs.existsSync(destination)) continue;
+  if (!readEditorial(tool.slug)) {
+    if (targetSlug) throw new Error(`Missing approved editorial content for ${tool.slug}`);
+    console.warn(`tool page skipped (missing editorial): ${tool.slug}`);
+    continue;
+  }
+  fs.writeFileSync(destination, pageHtml(tool), 'utf8');
   count += 1;
 }
 fs.writeFileSync(path.join('tools', 'index.html'), indexHtml(), 'utf8');
