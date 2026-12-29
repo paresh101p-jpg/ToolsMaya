@@ -125,6 +125,10 @@ let schedules = JSON.parse(localStorage.getItem("tm_admin_fest_schedules") || "[
 let adminIdToken = sessionStorage.getItem("tm_fest_id_token") || "";
 let adminApiKey = sessionStorage.getItem("tm_fest_api_key") || "";
 let syncTimer = null;
+let cloudSchedules = [];
+let cloudDocUpdatedAt = 0;
+let lastLocalEditAt = Number(localStorage.getItem("tm_admin_local_edit_at") || 0);
+let localDirty = localStorage.getItem("tm_admin_pending_sync") === "1";
 
 function toStartMs(d) { return new Date(d + "T00:00:00").getTime(); }
 function toEndMs(d) { return new Date(d + "T23:59:59.999").getTime(); }
@@ -186,22 +190,43 @@ async function loadCloudSchedules() {
     const raw = doc?.fields?.payloadJson?.stringValue;
     if (!raw) return;
     const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed.schedules)) {
-      schedules = parsed.schedules.map(x => ({ ...x, enabled: x.enabled !== false }));
-      localStorage.setItem("tm_admin_fest_schedules", JSON.stringify(schedules));
-      renderCatalog();
-      document.getElementById("jsonOut").value = JSON.stringify(buildPayload(), null, 2);
-      document.getElementById("schedCount").textContent = schedules.filter(x => x.enabled).length;
+    if (!Array.isArray(parsed.schedules)) return;
+    const docUpdate = Number(parsed.updatedAtMs || doc?.fields?.updatedAtMs?.integerValue || 0);
+    cloudDocUpdatedAt = docUpdate;
+    const remote = parsed.schedules.map(x => ({ ...x, enabled: x.enabled !== false }));
+
+    // Never lose an unsynced local tick on refresh: if local edit is newer than cloud doc, push it instead.
+    if (localDirty && lastLocalEditAt > docUpdate + 1500) {
+      setSyncStatus("Re-syncing pending changes...", true);
+      saveAndAutoSync();
+      return;
     }
+    localDirty = false;
+    lastLocalEditAt = 0;
+    localStorage.removeItem("tm_admin_pending_sync");
+    localStorage.removeItem("tm_admin_local_edit_at");
+    cloudSchedules = remote;
+    schedules = remote.map(x => ({ ...x }));
+    localStorage.setItem("tm_admin_fest_schedules", JSON.stringify(schedules));
+    renderCatalog();
+    document.getElementById("jsonOut").value = JSON.stringify(buildPayload(), null, 2);
+    document.getElementById("schedCount").textContent = schedules.filter(x => x.enabled).length;
+    refreshStatusBadges();
   } catch (e) {
     // keep local copy if cloud read fails
   }
 }
 
 function saveAndAutoSync() {
+  lastLocalEditAt = Date.now();
+  localDirty = true;
+  localStorage.setItem("tm_admin_local_edit_at", String(lastLocalEditAt));
+  localStorage.setItem("tm_admin_pending_sync", "1");
   localStorage.setItem("tm_admin_fest_schedules", JSON.stringify(schedules));
-  document.getElementById("jsonOut").value = JSON.stringify(buildPayload(), null, 2);
+  const payload = buildPayload();
+  document.getElementById("jsonOut").value = JSON.stringify(payload, null, 2);
   document.getElementById("schedCount").textContent = schedules.filter(s => s.enabled).length;
+  refreshStatusBadges();
   if (!adminIdToken || !adminApiKey) {
     setSyncStatus("Saved locally (Sign in to auto-sync)", true);
     return;
@@ -210,18 +235,29 @@ function saveAndAutoSync() {
   clearTimeout(syncTimer);
   syncTimer = setTimeout(async () => {
     try {
+      const bodyPayload = JSON.stringify(payload, null, 2);
       const res = await fetch(`https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/app_config/festival_nav?key=${encodeURIComponent(adminApiKey)}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json", "Authorization": `Bearer ${adminIdToken}` },
-        body: JSON.stringify({ fields: { payloadJson: { stringValue: JSON.stringify(buildPayload(), null, 2) }, updatedAtMs: { integerValue: String(Date.now()) } } })
+        body: JSON.stringify({ fields: { payloadJson: { stringValue: bodyPayload }, updatedAtMs: { integerValue: String(Date.now()) } } })
       });
       if (res.status === 401 || res.status === 403) {
         lockStudio("Session expired. Sign in again to auto-sync.");
         return;
       }
-      setSyncStatus(res.ok ? "Auto-Synced to App" : `Sync failed (HTTP ${res.status})`, !res.ok);
+      if (res.ok) {
+        localDirty = false;
+        localStorage.removeItem("tm_admin_pending_sync");
+        cloudDocUpdatedAt = Date.now();
+        cloudSchedules = payload.schedules.map(x => ({ ...x, enabled: x.enabled !== false }));
+        setSyncStatus("Auto-Synced to App", false);
+      } else {
+        setSyncStatus(`Sync failed (HTTP ${res.status})`, true);
+      }
+      refreshStatusBadges();
     } catch (e) {
-      setSyncStatus("Offline — saved locally", true);
+      setSyncStatus("Offline - saved locally, will retry", true);
+      refreshStatusBadges();
     }
   }, 600);
 }
@@ -317,7 +353,7 @@ function renderCatalog() {
     const dLeft = daysUntilNext(f);
     const countdown = dLeft < 0 ? "Happening now" : dLeft === 0 ? "Today" : `In ${dLeft} day${dLeft === 1 ? "" : "s"}`;
     const cls = isLive ? "fest-card live" : (isOn ? "fest-card scheduled" : "fest-card");
-    const tag = isLive ? `<span class="live-tag">LIVE NOW</span>` : (isOn ? `<span class="sched-tag">SCHEDULED</span>` : `<span class="sub">${countdown}</span>`);
+    const tag = `<div class="card-badges" data-badges="${f.id}"></div>`;
     return `<div class="${cls}">
       <div class="card-head">
         <div>
@@ -349,6 +385,7 @@ function renderCatalog() {
     </div>`;
   }).join("");
   observeCanvases();
+  refreshStatusBadges();
 }
 
 const visibleCanvases = new Set();
@@ -589,8 +626,15 @@ function drawAll(ts) {
 function unlockStudio(token, apiKey) {
   adminIdToken = token || "";
   adminApiKey = apiKey || "";
-  if (token) sessionStorage.setItem("tm_fest_id_token", token);
-  if (apiKey) sessionStorage.setItem("tm_fest_api_key", apiKey);
+  if (token) {
+    sessionStorage.setItem("tm_fest_id_token", token);
+    localStorage.setItem("tm_fest_id_token", token);
+    localStorage.setItem("tm_fest_login_at", String(Date.now()));
+  }
+  if (apiKey) {
+    sessionStorage.setItem("tm_fest_api_key", apiKey);
+    localStorage.setItem("tm_fest_api_key", apiKey);
+  }
   document.getElementById("authGate").classList.add("hidden");
   document.getElementById("adminApp").classList.remove("hidden");
   setSyncStatus(token ? "Auto-Sync Connected" : "Local Preview Mode", !token);
@@ -600,6 +644,9 @@ function lockStudio(msg) {
   adminIdToken = "";
   sessionStorage.removeItem("tm_fest_id_token");
   sessionStorage.removeItem("tm_fest_api_key");
+  localStorage.removeItem("tm_fest_id_token");
+  localStorage.removeItem("tm_fest_api_key");
+  localStorage.removeItem("tm_fest_login_at");
   document.getElementById("adminApp").classList.add("hidden");
   document.getElementById("authGate").classList.remove("hidden");
   document.getElementById("authErr").textContent = msg || "";
@@ -752,3 +799,61 @@ renderCatalog();
 document.getElementById("jsonOut").value = JSON.stringify(buildPayload(), null, 2);
 document.getElementById("schedCount").textContent = schedules.filter(s => s.enabled).length;
 requestAnimationFrame(drawAll);
+
+
+// ===== Cloud Sync & Live Animation Status Badges =====
+function getCloudEntry(id) {
+  return (cloudSchedules || []).find(x => x.festivalId === id && x.enabled !== false) || null;
+}
+
+function computeLiveCloudState(nowMs) {
+  const rotationSec = 120;
+  const intervalMs = rotationSec * 1000;
+  const live = (cloudSchedules || [])
+    .filter(x => x.enabled !== false && Number(x.startMs) <= nowMs && nowMs <= Number(x.endMs))
+    .sort((a, b) => Number(a.startMs) - Number(b.startMs));
+  const currentId = live.length === 0 ? null
+    : live.length === 1 ? live[0].festivalId
+    : live[((Math.floor(nowMs / intervalMs) % live.length) + live.length) % live.length].festivalId;
+  return { live, currentId };
+}
+
+function refreshStatusBadges() {
+  const now = Date.now();
+  const { live, currentId } = computeLiveCloudState(now);
+  const liveIds = new Set(live.map(x => x.festivalId));
+
+  document.querySelectorAll("[data-badges]").forEach(el => {
+    const id = el.getAttribute("data-badges");
+    const cloud = getCloudEntry(id);
+    const local = getSchedule(id);
+    const isLocalOn = !!(local && local.enabled);
+    const parts = [];
+    if (cloud && liveIds.has(id)) {
+      parts.push(`<span class="status-badge live-now"><i class="pulse-dot"></i>LIVE IN APP NOW</span>`);
+      parts.push(currentId === id
+        ? `<span class="status-badge animating">▶ Live This Animation</span>`
+        : `<span class="status-badge rotating">↻ Rotating in App</span>`);
+    } else if (cloud) {
+      parts.push(`<span class="status-badge synced">✓ Synced to App</span>`);
+      parts.push(`<span class="status-badge scheduled-badge">Scheduled</span>`);
+    } else if (isLocalOn) {
+      parts.push(`<span class="status-badge pending">${localDirty ? "⟳ Syncing..." : "Pending Sync"}</span>`);
+    } else {
+      parts.push(`<span class="status-badge off">Off</span>`);
+    }
+    el.innerHTML = parts.join("");
+  });
+
+  const sum = document.getElementById("liveSummary");
+  if (sum) {
+    const anim = live.find(x => x.festivalId === currentId);
+    const animPreset = anim ? getPreset(anim.festivalId) : null;
+    sum.innerHTML = `
+      <span class="summary-pill synced">✓ Synced to App: ${cloudSchedules.length}</span>
+      <span class="summary-pill ${live.length ? "live-now" : "off"}"><i class="pulse-dot"></i>Live in App Now: ${live.length}</span>
+      <span class="summary-pill animating">${animPreset ? `${animPreset.emoji} Live This Animation: ${animPreset.name}` : "No active animation"}</span>
+      <span class="summary-pill off">Cloud updated: ${cloudDocUpdatedAt ? new Date(cloudDocUpdatedAt).toLocaleTimeString() : "not yet"}</span>`;
+  }
+}
+setInterval(refreshStatusBadges, 5000);
