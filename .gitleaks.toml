@@ -1,0 +1,12 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public Firebase Web API key already removed from HEAD in PR #87; historical commit only"
+commits = [
+  "7c5f77f707f9fecdd573b1a0ea9c4cb0ddcbbb16",
+  "7c5f77f70"
+]
+paths = [
+  '''scripts/sync_stats_snapshot\.mjs'''
+]
