@@ -87,7 +87,7 @@
           },
           {
             "key": "Cache-Control",
-            "value": "public, max-age=0, must-revalidate"
+            "value": "public, max-age=300, s-maxage=86400, stale-while-revalidate=86400"
           },
           {
             "key": "X-Robots-Tag",
@@ -131,6 +131,33 @@
           {
             "key": "Cache-Control",
             "value": "public, max-age=1800"
+          }
+        ]
+      },
+      {
+        "source": "@(tools_catalog.json|tools_catalog_lite.json)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=14400, s-maxage=86400, stale-while-revalidate=86400"
+          }
+        ]
+      },
+      {
+        "source": "assets/stats-snapshot.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600, s-maxage=43200, stale-while-revalidate=43200"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(css|js)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400"
           }
         ]
       },

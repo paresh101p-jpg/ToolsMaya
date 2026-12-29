@@ -179,6 +179,7 @@ jobs:
       - name: Build Lite Catalog (serve committed, validated stories)
         run: |
           node scripts/build_lite_catalog.mjs
+          node scripts/sync_stats_snapshot.mjs
 
       - uses: actions/setup-python@v5
         with:

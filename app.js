@@ -939,8 +939,61 @@ const FS_PROJECT = 'toolsmaya-web-46cb8';
 // client code by design; access is controlled by Firestore security rules.
 const FS_KEY = 'AIzaSyCMdrcC0VJlAt4TRbcyoHZzpE2uVlmKEDQ';
 const FS_BASE = `https://firestore.googleapis.com/v1/projects/${FS_PROJECT}/databases/(default)/documents`;
+const STATS_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 let sharedToolViews = {};
 try { sharedToolViews = JSON.parse(localStorage.getItem('tm_cached_stats') || '{}'); } catch {}
+
+function isBotVisitor() {
+  try {
+    if (navigator.webdriver) return true;
+    const ua = navigator.userAgent || '';
+    return /bot|crawl|spider|slurp|bingpreview|headless|lighthouse|pagespeed/i.test(ua);
+  } catch {
+    return false;
+  }
+}
+
+let statsSnapshotPromise = null;
+async function loadStatsSnapshot() {
+  if (statsSnapshotPromise) return statsSnapshotPromise;
+  statsSnapshotPromise = (async () => {
+    try {
+      const res = await fetch('/assets/stats-snapshot.json');
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (data && data.stats && typeof data.stats === 'object') {
+        const mergedStats = { ...sharedToolViews };
+        for (const [slug, v] of Object.entries(data.stats)) {
+          if (typeof v === 'number' && v > (mergedStats[slug] || 0)) {
+            mergedStats[slug] = v;
+          }
+        }
+        sharedToolViews = mergedStats;
+        try {
+          localStorage.setItem('tm_cached_stats', JSON.stringify(mergedStats));
+          localStorage.setItem('tm_cached_stats_at', String(Date.now()));
+        } catch {}
+      }
+      if (data && data.ratings && typeof data.ratings === 'object') {
+        const mergedRatings = { ...sharedToolRatings };
+        for (const [slug, info] of Object.entries(data.ratings)) {
+          if (info && info.count > 0 && (!mergedRatings[slug] || info.count > mergedRatings[slug].count)) {
+            mergedRatings[slug] = info;
+          }
+        }
+        sharedToolRatings = mergedRatings;
+        try {
+          localStorage.setItem('tm_cached_ratings', JSON.stringify(mergedRatings));
+          localStorage.setItem('tm_cached_ratings_at', String(Date.now()));
+        } catch {}
+      }
+      return data;
+    } catch {
+      return null;
+    }
+  })();
+  return statsSnapshotPromise;
+}
 
 function renderTopSearchShortcuts() {
   const box = document.querySelector('.hs-shortcuts');
@@ -968,38 +1021,15 @@ function renderTopSearchShortcuts() {
 async function loadSharedToolStats() {
   try {
     const cachedAt = Number(localStorage.getItem('tm_cached_stats_at') || 0);
-    if (cachedAt > 0 && (Date.now() - cachedAt) < 15 * 60 * 1000 && Object.keys(sharedToolViews).length > 0) {
+    if (cachedAt > 0 && (Date.now() - cachedAt) < STATS_CACHE_TTL_MS && Object.keys(sharedToolViews).length > 0) {
       renderTopSearchShortcuts();
       return;
     }
-    const res = await fetch(`${FS_BASE}:runQuery?key=${encodeURIComponent(FS_KEY)}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        structuredQuery: {
-          from: [{ collectionId: 'tool_stats' }],
-          orderBy: [{ field: { fieldPath: 'views' }, direction: 'DESCENDING' }],
-          limit: 1000
-        }
-      })
-    });
-    if (!res.ok) return;
-    const rows = await res.json();
-    const map = {};
-    rows.forEach((row) => {
-      const f = row.document && row.document.fields;
-      if (!f) return;
-      const slug = (f.slug && f.slug.stringValue) || row.document.name.split('/').pop();
-      const views = Number((f.views && (f.views.integerValue || f.views.doubleValue)) || 0);
-      if (slug && views > 0) map[slug] = views;
-    });
-    sharedToolViews = map;
-    try {
-      localStorage.setItem('tm_cached_stats', JSON.stringify(map));
-      localStorage.setItem('tm_cached_stats_at', String(Date.now()));
-    } catch {}
-    renderTopSearchShortcuts();
-    if (typeof renderGrid === 'function') renderGrid();
+    const snap = await loadStatsSnapshot();
+    if (snap) {
+      renderTopSearchShortcuts();
+      if (typeof renderGrid === 'function') renderGrid();
+    }
   } catch {}
 }
 
@@ -1060,39 +1090,54 @@ function syncTopToolRating(slug) {
 async function loadSharedToolRatings() {
   try {
     const cachedAt = Number(localStorage.getItem('tm_cached_ratings_at') || 0);
-    if (cachedAt > 0 && (Date.now() - cachedAt) < 2 * 60 * 60 * 1000 && Object.keys(sharedToolRatings).length > 0) {
+    if (cachedAt > 0 && (Date.now() - cachedAt) < STATS_CACHE_TTL_MS && Object.keys(sharedToolRatings).length > 0) {
       return;
     }
-    const res = await fetch(`${FS_BASE}:runQuery?key=${encodeURIComponent(FS_KEY)}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        structuredQuery: {
-          from: [{ collectionId: 'tool_rating_stats' }],
-          limit: 1000
-        }
-      })
-    });
-    if (!res.ok) return;
-    const rows = await res.json();
-    const map = {};
-    rows.forEach((row) => {
-      const f = row.document && row.document.fields;
-      if (!f) return;
-      const slug = (f.slug && f.slug.stringValue) || row.document.name.split('/').pop();
-      const sum = Number((f.ratingSum && (f.ratingSum.integerValue || f.ratingSum.doubleValue)) || 0);
-      const count = Number((f.ratingCount && (f.ratingCount.integerValue || f.ratingCount.doubleValue)) || 0);
-      if (slug && count > 0 && sum > 0) map[slug] = { sum, count };
-    });
-    sharedToolRatings = map;
-    try {
-      localStorage.setItem('tm_cached_ratings', JSON.stringify(map));
-      localStorage.setItem('tm_cached_ratings_at', String(Date.now()));
-    } catch {}
-    document.querySelectorAll('.tc-rating[data-slug]').forEach((node) => {
-      applyCardRating(node.getAttribute('data-slug'), node);
-    });
-    if (activeToolSlug) syncTopToolRating(activeToolSlug);
+    const snap = await loadStatsSnapshot();
+    if (snap) {
+      document.querySelectorAll('.tc-rating[data-slug]').forEach((node) => {
+        applyCardRating(node.getAttribute('data-slug'), node);
+      });
+      if (activeToolSlug) syncTopToolRating(activeToolSlug);
+    }
+  } catch {}
+}
+
+async function fetchSingleToolLiveStats(slug) {
+  if (!slug || isBotVisitor()) return;
+  try {
+    if (sessionStorage.getItem('tm_live_stat_' + slug)) return;
+    sessionStorage.setItem('tm_live_stat_' + slug, '1');
+    const [statRes, ratingRes] = await Promise.all([
+      fetch(`${FS_BASE}/tool_stats/${encodeURIComponent(slug)}?key=${encodeURIComponent(FS_KEY)}`),
+      fetch(`${FS_BASE}/tool_rating_stats/${encodeURIComponent(slug)}?key=${encodeURIComponent(FS_KEY)}`)
+    ]);
+    if (statRes.ok) {
+      const doc = await statRes.json();
+      const f = doc && doc.fields;
+      const views = Number((f && f.views && (f.views.integerValue || f.views.doubleValue)) || 0);
+      if (views > 0 && views >= (sharedToolViews[slug] || 0)) {
+        sharedToolViews[slug] = views;
+        try { localStorage.setItem('tm_cached_stats', JSON.stringify(sharedToolViews)); } catch {}
+        document.querySelectorAll(`.tc-views[data-slug="${slug}"]`).forEach((node) => {
+          node.textContent = `👁 ${views.toLocaleString()} views`;
+        });
+      }
+    }
+    if (ratingRes.ok) {
+      const doc = await ratingRes.json();
+      const f = doc && doc.fields;
+      const sum = Number((f && f.ratingSum && (f.ratingSum.integerValue || f.ratingSum.doubleValue)) || 0);
+      const count = Number((f && f.ratingCount && (f.ratingCount.integerValue || f.ratingCount.doubleValue)) || 0);
+      if (count > 0 && sum > 0) {
+        sharedToolRatings[slug] = { sum, count };
+        try { localStorage.setItem('tm_cached_ratings', JSON.stringify(sharedToolRatings)); } catch {}
+        document.querySelectorAll(`.tc-rating[data-slug="${slug}"]`).forEach((node) => {
+          applyCardRating(slug, node);
+        });
+        if (activeToolSlug === slug) syncTopToolRating(slug);
+      }
+    }
   } catch {}
 }
 
@@ -1136,7 +1181,13 @@ function injectAggregateRatingSchema(tool, stats, reviews) {
 }
 
 async function fetchToolReviews(slug) {
+  if (!slug || isBotVisitor()) return [];
   try {
+    const cached = sessionStorage.getItem('tm_reviews_' + slug);
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      if (Array.isArray(parsed)) return parsed;
+    }
     const res = await fetch(`${FS_BASE}:runQuery?key=${encodeURIComponent(FS_KEY)}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -1168,6 +1219,7 @@ async function fetchToolReviews(slug) {
         createdAt: (f.createdAt && f.createdAt.timestampValue) || ''
       });
     });
+    try { sessionStorage.setItem('tm_reviews_' + slug, JSON.stringify(list)); } catch {}
     return list;
   } catch {
     return [];
@@ -1550,7 +1602,7 @@ function attachToolReviews(tool, workspace) {
 }
 
 function incrementSharedWebView(slug) {
-  if (!slug || slug.length < 2) return;
+  if (!slug || slug.length < 2 || isBotVisitor()) return;
   const now = Date.now();
   const lastAt = Number(localStorage.getItem('tm_view_ts_' + slug) || 0);
   if (lastAt > 0 && (now - lastAt) < 24 * 60 * 60 * 1000) return;
@@ -1582,6 +1634,7 @@ function incrementSharedWebView(slug) {
 
 async function openTool(tool, push = true) {
   incrementSharedWebView(tool.slug);
+  fetchSingleToolLiveStats(tool.slug);
   if (push) {
     toolHistoryDepth++;
     history.pushState({ slug: tool.slug, depth: toolHistoryDepth }, '', `/tools/${tool.slug}`);

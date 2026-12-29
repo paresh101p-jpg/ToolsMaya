@@ -8,8 +8,8 @@
  * links keep working when offline.
  */
 
-const CACHE_NAME = 'toolsmaya-shell-v73';
-const TOOLS_CACHE = 'toolsmaya-tools-v73';
+const CACHE_NAME = 'toolsmaya-shell-v74';
+const TOOLS_CACHE = 'toolsmaya-tools-v74';
 
 // App shell: everything needed to show the directory + install prompt.
 const SHELL_URLS = [
@@ -76,6 +76,23 @@ async function networkFirst(request, cacheName = TOOLS_CACHE) {
   }
 }
 
+async function staleWhileRevalidate(request, cacheName = CACHE_NAME) {
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(request);
+  const networkPromise = fetch(request)
+    .then((fresh) => {
+      if (fresh && fresh.ok) {
+        cache.put(request, fresh.clone());
+      }
+      return fresh;
+    })
+    .catch(() => null);
+  if (cached) return cached;
+  const fresh = await networkPromise;
+  if (fresh) return fresh;
+  throw new Error('offline');
+}
+
 self.addEventListener('install', (e) => {
   e.waitUntil(precacheShell().then(() => self.skipWaiting()));
 });
@@ -104,14 +121,15 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // UI/runtime shell assets: network-first so design and dock updates arrive immediately.
+  // UI/runtime shell assets: stale-while-revalidate for instant loads and low origin bandwidth.
   if (
     url === '/assets/analytics.js' ||
     url === '/assets/maya-jarvis.js' ||
+    url === '/assets/stats-snapshot.json' ||
     /^\/(?:app|hyperspace|preview-effects|maya-magic-scroll)\.js$/.test(url) ||
     /^\/(?:styles|hyperspace|maya-magic-scroll)\.css$/.test(url)
   ) {
-    e.respondWith(networkFirst(e.request, CACHE_NAME));
+    e.respondWith(staleWhileRevalidate(e.request, CACHE_NAME));
     return;
   }
 
@@ -143,33 +161,33 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Tool modules: network-first so bug fixes reach returning users quickly.
+  // Tool modules: stale-while-revalidate so returning users load instantly.
   if (/^\/tools\/.+\.js$/.test(url)) {
-    e.respondWith(networkFirst(e.request, TOOLS_CACHE));
+    e.respondWith(staleWhileRevalidate(e.request, TOOLS_CACHE));
     return;
   }
 
-  // Catalog JSON: always fetch fresh from network (never serve stale cache).
+  // Catalog JSON: stale-while-revalidate (respects Cloudflare CDN cache instead of no-store).
   if (url === '/tools_catalog.json' || url === '/tools_catalog_lite.json') {
+    e.respondWith(staleWhileRevalidate(e.request, CACHE_NAME));
+    return;
+  }
+
+  // HTML navigations: stale-while-revalidate with SPA shell fallback.
+  if (e.request.mode === 'navigate' || url.endsWith('.html')) {
     e.respondWith(
       (async () => {
         try {
-          const fresh = await fetch(e.request, { cache: 'no-store' });
-          if (fresh.ok) {
-            const cache = await caches.open(CACHE_NAME);
-            cache.put(e.request, fresh.clone());
-          }
-          return fresh;
+          return await staleWhileRevalidate(e.request, CACHE_NAME);
         } catch {
-          const cached = await caches.match(e.request);
-          if (cached) return cached;
+          const shell = await caches.match('./index.html');
+          if (shell) return shell;
           throw new Error('offline');
         }
       })()
     );
     return;
   }
-
   // Everything else: cache-first.
   e.respondWith(cacheFirst(e.request, TOOLS_CACHE));
 });
