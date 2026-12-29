@@ -428,7 +428,8 @@ function bindEvents() {
   });
 
   window.addEventListener('popstate', (e) => {
-    const slug = new URLSearchParams(window.location.search).get('tool');
+    const pathMatch = window.location.pathname.match(/^\/tools\/([a-z0-9-]+)\/?$/i);
+    const slug = new URLSearchParams(window.location.search).get('tool') || (pathMatch ? pathMatch[1] : null);
     if (slug) {
       const match = catalog.tools.find((t) => t.slug === slug && isToolVisible(t));
       if (match) {
@@ -1104,7 +1105,7 @@ function injectAggregateRatingSchema(tool, stats, reviews) {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: tool.name,
-    url: `https://toolsmaya.com/?tool=${tool.slug}`,
+    url: `https://toolsmaya.com/tools/${tool.slug}`,
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Any (browser-based)',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -1683,7 +1684,7 @@ function syncToolBreadcrumb(tool) {
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://toolsmaya.com/' },
       { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://toolsmaya.com/?cat=all-categories' },
       { '@type': 'ListItem', position: 3, name: tool.category, item: `https://toolsmaya.com/?cat=${encodeURIComponent(tool.category)}` },
-      { '@type': 'ListItem', position: 4, name: tool.name, item: `https://toolsmaya.com/?tool=${tool.slug}` }
+      { '@type': 'ListItem', position: 4, name: tool.name, item: `https://toolsmaya.com/tools/${tool.slug}` }
     ]
   });
   document.head.appendChild(ld);
@@ -1778,13 +1779,13 @@ function attachShareAndEmbed(tool, workspace) {
   shareBtn.style.cssText = uniformBtnStyle('rgba(79,70,229,0.14)', '#3730a3', '#4f46e5');
   shareBtn.textContent = '🔗 Copy Result Link';
   shareBtn.onclick = async () => {
-    let url = `${location.origin}/?tool=${tool.slug}`;
+    let url = `${location.origin}/tools/${tool.slug}`;
     try {
       const vals = [...workspace.querySelectorAll('input, select, textarea')].map(f =>
         (f.type === 'checkbox' || f.type === 'radio') ? f.checked : f.value
       );
       const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(vals))));
-      url = `${location.origin}/?tool=${tool.slug}&s=${encodeURIComponent(encoded)}`;
+      url = `${location.origin}/tools/${tool.slug}?s=${encodeURIComponent(encoded)}`;
     } catch {}
     let copied = false;
     if (navigator.clipboard?.writeText) {
@@ -1812,7 +1813,7 @@ function attachShareAndEmbed(tool, workspace) {
   shareToolBtn.style.cssText = uniformBtnStyle('rgba(2,132,199,0.14)', '#075985', '#0284c7');
   shareToolBtn.textContent = '📤 Share';
   shareToolBtn.onclick = async () => {
-    const url = `${location.origin}/?tool=${tool.slug}`;
+    const url = `${location.origin}/tools/${tool.slug}`;
     if (navigator.share) {
       try { await navigator.share({ title: tool.name, url }); return; } catch {}
     }
