@@ -119,7 +119,7 @@
       {
         "kind": "result",
         "heading": "Read the verified breakdown",
-        "body": "Taxable $78,900 · Federal Tax Before Credits $12,070 · Credits $2,200 · Net Federal Tax $9,870 · Effective Rate 10.4% · FICA $7,268 · Combined All Taxes $17,138 · Amount owed −$17,138",
+        "body": "Taxable $78,900 · Federal Tax Before Credits $12,070 · Credits $2,200 · Net Federal Tax $9,870 · Effective 10.4% · FICA $7,268 · All Taxes $17,138 · Owed −$17,138",
         "image": {
           "src": "/assets/story/us-federal-income-tax-calculator/result-1280.png",
           "alt": "Desktop output cards with taxable income, credits, effective rate, FICA and combined tax",
