@@ -609,6 +609,18 @@ const isLocalhost = location.hostname === "localhost" || location.hostname === "
 let auth = null;
 let firebaseApiKey = "";
 
+async function handleSignedInUser(user) {
+  const email = (user.email || "").toLowerCase();
+  if (!ADMIN_EMAILS.includes(email)) {
+    await auth.signOut();
+    lockStudio("Access denied: unauthorized Gmail account (" + email + ").");
+    return;
+  }
+  const token = await user.getIdToken(true);
+  unlockStudio(token, firebaseApiKey);
+  await loadCloudSchedules();
+}
+
 async function initFirebaseAuth() {
   if (typeof firebase === "undefined") return;
   try {
@@ -621,61 +633,72 @@ async function initFirebaseAuth() {
     firebaseApiKey = cfg.apiKey || "";
     if (!firebase.apps.length) firebase.initializeApp(cfg);
     auth = firebase.auth();
-    auth.getRedirectResult().catch(() => null);
+    auth.getRedirectResult().then(cred => {
+      if (cred && cred.user) return handleSignedInUser(cred.user);
+    }).catch(err => {
+      if (!isLocalhost) document.getElementById("authErr").textContent = "Redirect sign-in failed: " + (err?.message || "unknown error");
+    });
     auth.onAuthStateChanged(async (user) => {
       if (!user) {
         if (!isLocalhost) lockStudio("");
         return;
       }
-      const email = (user.email || "").toLowerCase();
-      if (!ADMIN_EMAILS.includes(email)) {
-        await auth.signOut();
-        lockStudio("Access denied: unauthorized Gmail account (" + email + ").");
-        return;
-      }
-      const token = await user.getIdToken(true);
-      unlockStudio(token, firebaseApiKey);
-      await loadCloudSchedules();
+      await handleSignedInUser(user);
     });
   } catch (err) {
     if (!isLocalhost) document.getElementById("authErr").textContent = "Failed to initialize Google Sign-In.";
   }
 }
 
+// Restore session handed off by /admin-login.html (avoids partitioned sessionStorage issues)
+(function restoreHandoff() {
+  try {
+    const tok = localStorage.getItem("tm_fest_id_token") || "";
+    const key = localStorage.getItem("tm_fest_api_key") || "";
+    const at = Number(localStorage.getItem("tm_fest_login_at") || 0);
+    if (tok && key && at && Date.now() - at < 55 * 60 * 1000) {
+      unlockStudio(tok, key);
+      loadCloudSchedules();
+    } else if (tok) {
+      localStorage.removeItem("tm_fest_id_token");
+    }
+  } catch (e) {}
+})();
+
 initFirebaseAuth();
+
+function makeProvider() {
+  const provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+  return provider;
+}
 
 document.getElementById("googleSignInBtn").addEventListener("click", async () => {
   const errEl = document.getElementById("authErr");
   const btn = document.getElementById("googleSignInBtn");
   errEl.textContent = "";
   if (!auth) { errEl.textContent = "Firebase Auth SDK not ready yet. Please wait a second and retry."; return; }
-  btn.disabled = true; btn.textContent = "Opening Google Sign-In...";
-  try {
-    const provider = new firebase.auth.GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: "select_account" });
-    await auth.signInWithPopup(provider);
-  } catch (err) {
-    const code = err?.code || "";
-    if (code === "auth/popup-closed-by-user" || code === "auth/popup-blocked") {
-      errEl.textContent = "Google popup was closed or blocked. Please use 'Sign in via Redirect' below.";
-    } else {
-      errEl.textContent = err?.message || "Google sign-in failed.";
-    }
-  } finally {
-    btn.disabled = false; btn.textContent = "Continue with Google";
-  }
+  btn.disabled = true; btn.textContent = "Redirecting to Google Sign-In...";
+  location.href = "/admin-login.html";
 });
 
 document.getElementById("redirectSignInBtn").addEventListener("click", async () => {
   const errEl = document.getElementById("authErr");
+  const btn = document.getElementById("redirectSignInBtn");
   errEl.textContent = "";
   if (!auth) { errEl.textContent = "Firebase Auth SDK not ready yet. Please wait a second and retry."; return; }
+  btn.disabled = true; btn.textContent = "Opening Google Popup...";
   try {
-    const provider = new firebase.auth.GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: "select_account" });
-    await auth.signInWithRedirect(provider);
+    await auth.signInWithPopup(makeProvider());
   } catch (err) {
-    errEl.textContent = err?.message || "Redirect sign-in failed.";
+    const code = err?.code || "";
+    if (code === "auth/popup-closed-by-user" || code === "auth/popup-blocked") {
+      errEl.textContent = "Popup was closed or blocked. Please use 'Continue with Google' (redirect) instead.";
+    } else {
+      errEl.textContent = err?.message || "Google sign-in failed.";
+    }
+  } finally {
+    btn.disabled = false; btn.textContent = "Sign in with Popup (new window)";
   }
 });
 
