@@ -116,7 +116,20 @@ const sitemapFile = (loc) => {
 };
 for (const loc of locs) {
   const file = sitemapFile(loc);
-  if (!fs.existsSync(file)) errors.push(`sitemap: ${loc} -> missing ${file}`);
+  if (!fs.existsSync(file)) {
+    errors.push(`sitemap: ${loc} -> missing ${file}`);
+    continue;
+  }
+  // Every indexed route must have its own static canonical. Otherwise Hosting
+  // can fall through to the SPA homepage rewrite and confuse crawlers.
+  if (loc.startsWith(`${SITE}/tools/`) && loc !== `${SITE}/tools/`) {
+    const html = read(file);
+    const head = html.split('</head>')[0];
+    const canonicals = [...head.matchAll(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/gi)];
+    if (canonicals.length !== 1 || canonicals[0][1] !== loc) {
+      errors.push(`tool route canonical mismatch: ${loc} -> ${file}`);
+    }
+  }
 }
 for (const m of sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(m[1])) errors.push(`sitemap: bad lastmod ${m[1]}`);
