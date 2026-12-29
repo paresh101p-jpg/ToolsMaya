@@ -268,10 +268,23 @@
         "Itemized Discount & Shipping Fields: Support for percentage or flat-rate discounts, shipping/handling fees, and deposit deductions"
       ],
       "discoveredAt": "2026-12-28T16:47:21.977Z"
+    },
+    {
+      "slug": "roth-ira-401k-visualizer",
+      "name": "401(k) & Roth IRA Retirement Visualizer",
+      "category": "US Finance & Tax",
+      "updatedAt": "2026-12-06",
+      "missingFeatures": [
+        "Retirement Budget & Expense Replacement: estimate retirement spending needs using a target replacement rate percentage of pre-retirement income",
+        "Social Security Estimator: integrate estimated Social Security retirement benefits by claiming age (62 to 70) into total retirement cash flow",
+        "Monte Carlo Simulation: run probabilistic success rate tests based on historical market volatility rather than fixed average returns",
+        "Multiple Accounts & Spousal Portfolios: track separate accounts for a spouse or partner with combined household visual projections",
+        "Retirement Milestones & Milestone Tracker: highlight exact ages when financial independence is reached, debt-free, or savings goals are met"
+      ],
+      "discoveredAt": "2026-12-29T01:04:43.795Z"
     }
   ],
   "checkedToday": {
-    "concrete-calculator": "2026-12-28",
-    "us-freelance-invoice-generator": "2026-12-28"
+    "roth-ira-401k-visualizer": "2026-12-29"
   }
 }
