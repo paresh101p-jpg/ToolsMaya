@@ -45,7 +45,7 @@ jobs:
       - name: Check new secrets (redacted)
         env:
           BASE: ${{ steps.scope.outputs.base }}
-        run: gitleaks git --redact --no-banner --log-opts="$BASE..HEAD" .
+        run: gitleaks git -c .gitleaks.toml --redact --no-banner --log-opts="$BASE..HEAD" .
       - name: Run strict changed-files validation
         env:
           BASE: ${{ steps.scope.outputs.base }}
