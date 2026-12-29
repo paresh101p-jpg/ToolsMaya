@@ -1,0 +1,55 @@
+# Administrative one-shot only. This workflow never deploys or dispatches a workflow.
+name: Resume Firebase deployment availability - 2027-01-02
+on:
+  schedule:
+    # 2027-01-02 00:15 IST (2027-01-01 18:45 UTC). Date guard below prevents future years.
+    - cron: '45 18 1 1 *'
+
+permissions:
+  actions: write
+
+concurrency:
+  group: toolsmaya-firebase-resume-20270102
+  cancel-in-progress: false
+
+jobs:
+  resume:
+    if: github.repository == 'paresh101p-jpg/ToolsMaya' && github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Disable this one-shot and enable the existing deployment workflow only on the requested date
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo='paresh101p-jpg/ToolsMaya'
+          self="repos/$repo/actions/workflows/firebase-resume-20270102.yml"
+          target="repos/$repo/actions/workflows/firebase-deploy.yml"
+          api() { timeout --kill-after=2s 20s gh api "$@"; }
+
+          # Disable ourselves first: failure leaves deployment paused and never starts a retry.
+          api --method PUT "$self/disable"
+          test "$(api "$self" --jq '.state')" = 'disabled_manually'
+
+          if [[ "$(TZ=Asia/Kolkata date +%F)" != '2027-01-02' ]]; then
+            echo 'Outside the authorized date; deployment stays unchanged.'
+            exit 0
+          fi
+
+          state="$(api "$target" --jq '.state')"
+          case "$state" in
+            active)
+              echo 'Deployment workflow already enabled; no action.'
+              ;;
+            disabled_manually)
+              api --method PUT "$target/enable"
+              test "$(api "$target" --jq '.state')" = 'active'
+              echo 'Deployment workflow is enabled for future normal triggers. No deployment was started.'
+              ;;
+            *)
+              echo "::error::Unexpected target workflow state: $state; left unchanged."
+              exit 1
+              ;;
+          esac
