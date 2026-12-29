@@ -13,7 +13,7 @@ if(process.argv.includes('--scope')) process.exit(0);
 function run(command,args){const result=spawnSync(command,args,{stdio:'inherit'}); if(result.error||result.status!==0) throw new Error(command+' failed');}
 if(js.length) run('npx',['--yes','eslint@9',...js]);
 if(workflows.length) run('actionlint',['-shellcheck=','-pyflakes=',...workflows]);
-// Explicit internal URL validation on changed article content. External networks are monitored separately by Lychee.
+// Explicit internal URL validation on changed article content. External source verification belongs to the scoped editorial/release review; no recurring full-site network crawl.
 const catalog=JSON.parse(fs.readFileSync('tools_catalog.json','utf8')).tools;
 const slugs=new Set(catalog.map(x=>x.slug));
 for(const file of prose){

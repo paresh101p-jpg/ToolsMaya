@@ -27,7 +27,7 @@ Repository: `paresh101p-jpg/ToolsMaya`, branch `master`, site `https://toolsmaya
 
 ## CI / free AI (desktop and mobile)
 
-- The required strict CI job runs in the main Firebase release workflow on GitHub Ubuntu, including when the skill is started on mobile. Do not bypass it or deploy directly. Daily Blog Sync dispatches that same workflow; no separate Firebase action.
+- The required strict CI job runs in the main Firebase release workflow on GitHub Ubuntu, including when the skill is started on mobile. Do not bypass it or deploy directly. Only the approved, scoped release path may request deployment. There is no scheduled bulk blog sync or separate Firebase action. Respect any owner-requested deployment hold.
 - OpenRouter is optional and uses only `openrouter/free`; secrets are GitHub Actions secrets, never public website assets. No paid fallback, no quota bypass. Local Ollama and OpenCode diagnostics are optional; do not block an otherwise valid release if optional AI is unavailable. Never run unrestricted AI agents with repository write permissions or deploy from an agent response. Use independent editorial and browser checks as the source of truth, not detector scores.
 
 ## 2. Sync and isolate

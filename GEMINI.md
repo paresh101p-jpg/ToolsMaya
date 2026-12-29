@@ -1,14 +1,3 @@
-# Tools Maya — Blog & Tool Addition Rules
+# ToolsMaya — Gemini entry point
 
-Whenever a new tool is added to `Tools Maya` (`tools_catalog.json`) or an existing tool is updated (via mobile skill, GitHub Actions, or local agent):
-
-1. **NO `/tools/` Static Pages**:
-   - NEVER create `tools/<slug>/index.html` or any `/tools/` directory pages.
-
-2. **Blog Creation & Update (`blog/` Only)**:
-   - When a **new tool** is added, ALWAYS create its guide/blog at `blog/<slug>.html` and add its card to `blog/index.html`.
-   - When an **existing tool is updated**, ALWAYS update its corresponding blog at `blog/<slug>.html` and its card in `blog/index.html`.
-   - Keep `blog/index.html` cards in the exact same UI as the 4 home-page blog cards (1200/630 thumbnail, colored `cat-tab active` category pill, title, description, and colored `Read Guide →` button). Do NOT add an `All Tools Maya utilities` section.
-
-3. **Deploy**:
-   - After pushing to GitHub, deploy to Firebase Hosting (`firebase deploy --only hosting`) so `https://toolsmaya.com` updates live.
+Follow `AGENTS.md`, then `.agents/skills/toolsmaya/SKILL.md` and `.github/skills/toolsmaya-quality-gate/SKILL.md`. Do not use obsolete local skills or direct Firebase deployment commands. Respect current owner scope, cost limits and deployment holds.

@@ -12,3 +12,11 @@ node_modules/
 
 # Local social images (uploaded to Catbox only, never Git/Firebase)
 Auto Insta FB Post/
+
+# Generated local caches and disposable test output
+__pycache__/
+*.py[cod]
+.lighthouseci/
+playwright-report/
+test-results/
+curated_missing_output.mjs

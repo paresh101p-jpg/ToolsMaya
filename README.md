@@ -35,12 +35,14 @@ Static HTML, CSS and vanilla JavaScript. No server-side processing, no database,
 # serve the static site
 python3 -m http.server 8080
 
-# rebuild every guide and landing page, then the sitemap and feeds
+# regenerate the lightweight tool catalog
 npm run build
 
-# deploy to Firebase Hosting and submit every URL to IndexNow
-npm run deploy
+# For one approved tool release, follow the canonical skill rather than
+# running bulk generation or direct Firebase commands.
 ```
+
+The maintained release instructions are in [the ToolsMaya skill](.agents/skills/toolsmaya/SKILL.md) and [the required quality gate](.github/skills/toolsmaya-quality-gate/SKILL.md). Only approved GitHub release automation may deploy. Honor an active deployment hold.
 
 ## Guides
 
