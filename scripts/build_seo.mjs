@@ -466,7 +466,7 @@ function writeSitemap(blogs) {
     urls.push({ loc: page.url, lastmod: TODAY, changefreq: 'monthly', priority: '0.4', image: `${SITE}/${OG_DIR}/${page.image}` });
   }
 
-  urls.push({ loc: `${SITE}/tools/`, lastmod: TODAY, changefreq: 'weekly', priority: '0.8', image: 'https://files.catbox.moe/sgz04i.webp' });
+  // /tools/ redirects to /blog/; do not submit redirecting URLs in the sitemap.
   urls.push({ loc: `${SITE}/stories/`, lastmod: TODAY, changefreq: 'weekly', priority: '0.8', image: `${SITE}/assets/og-default.png` });
 
   for (const tool of liveTools) {
