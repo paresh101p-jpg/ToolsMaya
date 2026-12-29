@@ -1,27 +1,66 @@
-name: Daily UI and Functional Diagnostics
+name: Scoped UI and Functional Diagnostics
+# The regular Quality Gate already runs on master pushes and pull requests.
+# The Firebase release gate independently verifies the exact changed scope.
+# Do not schedule duplicate all-catalog tests or force old content to migrate.
 on:
-  schedule:
-    - cron: '43 21 * * *'
   workflow_dispatch:
+    inputs:
+      base:
+        description: 'Previous trusted commit SHA for the new/updated tool, blog or story'
+        required: true
+        type: string
 permissions:
   contents: read
+concurrency:
+  group: scoped-ui-diagnostics-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   ui-audit:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
+      - name: Verify exact changed-scope baseline
+        env:
+          BASE: ${{ inputs.base }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$BASE" =~ ^[0-9a-f]{40}$ ]] || [[ "$BASE" =~ ^0+$ ]]; then
+            echo "A trusted previous full commit SHA is required."
+            exit 1
+          fi
+          git cat-file -e "$BASE^{commit}"
+          git merge-base --is-ancestor "$BASE" HEAD
+          echo "MAYA_DIAGNOSTIC_BASE=$BASE" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm ci
-      - run: npm install --no-save --package-lock=false playwright@1.62.1 amphtml-validator@1.0.38
-      - run: npx playwright install --with-deps chromium
-      - run: node scripts/site-quality.mjs
-      - name: Check migrated tool contracts; diagnostics only
-        if: always()
-        run: node scripts/release-gate.mjs --managed
-      - name: Legacy tool smoke diagnostics (not release evidence)
-        if: always()
-        run: node scripts/test_all_tools.mjs
+      - name: Determine affected tools only
+        id: scope
+        run: |
+          set -euo pipefail
+          AFFECTED="$(node scripts/release-gate.mjs --base "$MAYA_DIAGNOSTIC_BASE" --list)"
+          echo "affected=$AFFECTED" >> "$GITHUB_OUTPUT"
+          echo "Affected tools: $AFFECTED"
+      - name: Check changed tool, blog and story contracts
+        if: steps.scope.outputs.affected != '[]'
+        run: node scripts/release-gate.mjs --base "$MAYA_DIAGNOSTIC_BASE" --static-only
+      - name: Install browser and AMP test dependencies
+        if: steps.scope.outputs.affected != '[]'
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1 amphtml-validator@1.0.38
+          npx playwright install --with-deps chromium
+      - name: Check shared site layout locally
+        if: steps.scope.outputs.affected != '[]'
+        run: node scripts/site-quality.mjs
+      - name: Functional, editorial, SEO and story browser tests for affected tools
+        if: steps.scope.outputs.affected != '[]'
+        run: node scripts/release-gate.mjs --base "$MAYA_DIAGNOSTIC_BASE"
+      - name: No affected live tools
+        if: steps.scope.outputs.affected == '[]'
+        run: echo "No affected live tools. No full-catalog test or content migration."
