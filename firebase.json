@@ -21,13 +21,7 @@
       "**/node_modules/**"
     ],
     "cleanUrls": true,
-    "redirects": [
-      {
-        "regex": "^/tools/?$",
-        "destination": "/blog/",
-        "type": 301
-      }
-    ],
+    "redirects": [],
     "rewrites": [
       {
         "regex": "^/tools/([a-z0-9-]+)/?$",
