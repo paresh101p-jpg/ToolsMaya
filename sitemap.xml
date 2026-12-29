@@ -58,6 +58,13 @@
   </url>
 
 <url>
+    <loc>https://toolsmaya.com/tools/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://files.catbox.moe/sgz04i.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/stories/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
