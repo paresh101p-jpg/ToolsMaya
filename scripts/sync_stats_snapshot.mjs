@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const FS_PROJECT = 'toolsmaya-web-46cb8';
-const FS_KEY = 'AIzaSyCMdrcC0VJlAt4TRbcyoHZzpE2uVlmKEDQ';
+const FS_KEY = process.env.FIREBASE_API_KEY || '';
 const FS_BASE = `https://firestore.googleapis.com/v1/projects/${FS_PROJECT}/databases/(default)/documents`;
 const OUT_FILE = path.resolve(process.cwd(), 'assets/stats-snapshot.json');
 
