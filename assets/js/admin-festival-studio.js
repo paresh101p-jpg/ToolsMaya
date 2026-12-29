@@ -295,7 +295,7 @@ window.setRegion = (r) => { regionFilter = r; renderRegions(); renderCatalog(); 
 
 function renderRegions() {
   document.getElementById("regionChips").innerHTML = REGIONS.map(r =>
-    `<button class="chip ${r === regionFilter ? "active" : ""}" onclick="setRegion('${r}')">${r}</button>`
+    `<button class="chip ${r === regionFilter ? "active" : ""}" data-region="${r}">${r}</button>`
   ).join("");
 }
 
@@ -374,13 +374,13 @@ function renderCatalog() {
         </div>
       </div>
       <div class="date-row">
-        <input type="date" value="${startVal}" onchange="updateFestivalDate('${f.id}','startMs',this.value)" />
+        <input type="date" value="${startVal}" data-date-id="${f.id}" data-date-field="startMs" />
         <span class="sub">to</span>
-        <input type="date" value="${endVal}" onchange="updateFestivalDate('${f.id}','endMs',this.value)" />
+        <input type="date" value="${endVal}" data-date-id="${f.id}" data-date-field="endMs" />
       </div>
       <div class="card-foot">
         <div class="dots">${f.palette.map(c => `<span class="dot-c" style="background:${c}"></span>`).join("")}</div>
-        <label class="toggle-lbl"><input type="checkbox" ${isOn ? "checked" : ""} onchange="toggleFestival('${f.id}',this.checked)" /> ${isOn ? "Auto ON" : "Off"}</label>
+        <label class="toggle-lbl"><input type="checkbox" ${isOn ? "checked" : ""} data-toggle-id="${f.id}" /> <span class="toggle-txt">${isOn ? "Auto ON" : "Off"}</span></label>
       </div>
     </div>`;
   }).join("");
@@ -687,6 +687,9 @@ async function initFirebaseAuth() {
     });
     auth.onAuthStateChanged(async (user) => {
       if (!user) {
+        // Keep a fresh first-party handoff token alive even if Firebase Auth persistence is partitioned
+        const handoffAge = Date.now() - Number(localStorage.getItem("tm_fest_login_at") || 0);
+        if (adminIdToken && handoffAge < 55 * 60 * 1000) return;
         if (!isLocalhost) lockStudio("");
         return;
       }
@@ -857,3 +860,22 @@ function refreshStatusBadges() {
   }
 }
 setInterval(refreshStatusBadges, 5000);
+
+
+// ===== CSP-safe delegated event listeners =====
+document.getElementById("regionChips").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-region]");
+  if (btn) setRegion(btn.getAttribute("data-region"));
+});
+document.getElementById("catalogGrid").addEventListener("change", (e) => {
+  const t = e.target;
+  const toggleId = t.getAttribute && t.getAttribute("data-toggle-id");
+  if (toggleId) {
+    toggleFestival(toggleId, t.checked);
+    const lbl = t.parentElement && t.parentElement.querySelector(".toggle-txt");
+    if (lbl) lbl.textContent = t.checked ? "Auto ON" : "Off";
+    return;
+  }
+  const dateId = t.getAttribute && t.getAttribute("data-date-id");
+  if (dateId) updateFestivalDate(dateId, t.getAttribute("data-date-field"), t.value);
+});
