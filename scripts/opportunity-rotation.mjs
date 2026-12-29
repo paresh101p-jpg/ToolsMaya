@@ -25,7 +25,10 @@ export function readApproval(slug,article){
   if(selection?.approval!=='approved'||selection.chosenSlug!==slug||isoDay(selection.approvedAt)===null)return null;
   const selected=selection.candidates?.find(c=>c.slug===slug&&['new','upgrade','repair'].includes(c.mode));
   if(!selected)return null;
-  return {slug,date:selection.approvedAt,mode:selected.mode};
+  // A finished editorial update can be later than its approval. Use the
+  // latest recorded date; the catalog date is also considered in buildRotation.
+  const recorded=newest(selection.approvedAt,article.updated,article.published);
+  return {slug,date:new Date(recorded).toISOString().slice(0,10),mode:selected.mode};
 }
 
 // One optional already-authorized US Search Console report; no live requests.
@@ -66,9 +69,10 @@ export function buildRotation(catalog,{today,approvals=[],traffic=new Map(),hint
     const approval=approvalMap.get(t.slug);
     const last=newest(t.createdAt,t.updatedAt,approval?.date);
     const ageDays=last===null?null:Math.floor((now-last)/DAY);
-    // An approved selection on master is protected for the full 90 days,
-    // even when catalog date coverage is young. A bad/future date is fail-safe.
-    if(approval&&(now-isoDay(approval.date))/DAY<COOLDOWN_DAYS){cooldown++;continue;}
+    // Count from the most recent recorded approved/article/catalog date,
+    // not the original approval. The young-catalog fallback must NEVER
+    // bring a previously approved tool back before the full 90 days.
+    if(approval&&ageDays!==null&&ageDays<COOLDOWN_DAYS){cooldown++;continue;}
     if(ageDays===null||ageDays<0){unknown++;continue;}
     if(ageDays<BOOTSTRAP_MIN_DAYS){cooldown++;continue;}
     const raw=traffic.get(t.slug),clicks=metric(raw?.clicks),impressions=metric(raw?.impressions);
@@ -131,6 +135,25 @@ export function buildRotation(catalog,{today,approvals=[],traffic=new Map(),hint
     lanes,ready:Object.values(lanes).every(a=>a.length>0),
     note:'Only metadata was read. Research one distinct candidate from each lane (up to four alternatives per lane). A suggestion is not proof of a bug, traffic forecast or upgrade need.'};
 }
+// A candidate is a brief, read-only research lead, not a functional-test pass.
+// Retain the three observations in the selection evidence for review.
+export function assertUpgradeReview(candidate){
+  const areas={missingFeatures:['gap'],errors:['bug'],seo:['search','gap']};
+  const review=candidate.upgradeReview;
+  for(const [area,kinds] of Object.entries(areas)){
+    const item=review?.[area],label=area+' review for '+candidate.slug;
+    assert.ok(item&&['finding','no-finding','not-verified'].includes(item.status)&&
+      typeof item.observation==='string'&&item.observation.trim().length>0,'Missing/invalid '+label);
+    assert.ok(Array.isArray(item.evidenceUrls)&&new Set(item.evidenceUrls).size===item.evidenceUrls.length,'Missing/duplicate evidence URLs: '+label);
+    if(item.status!=='not-verified')assert.ok(item.evidenceUrls.length>0,'No reviewed source: '+label);
+    const evidence=candidate.evidence??[];
+    for(const url of item.evidenceUrls){
+      assert.ok(typeof url==='string'&&evidence.some(e=>e.url===url),'Unrecorded evidence URL: '+label);
+    }
+    if(item.status==='finding')assert.ok(evidence.some(e=>kinds.includes(e.kind)&&item.evidenceUrls.includes(e.url)),'Finding lacks relevant evidence: '+label);
+  }
+  if(candidate.eligible||candidate.critical)assert.ok(Object.keys(areas).some(k=>review[k].status==='finding'),'No meaningful observed improvement: '+candidate.slug);
+}
 export function assertRotationCoverage(ranked,plan){
   assert.ok(plan?.version===1&&plan.cooldownDays===COOLDOWN_DAYS&&isoDay(plan.today)!==null&&plan.ready,'Usable current upgrade rotation required');
   const keys=['traffic','oldest','opportunity'],allowed=new Map();
@@ -147,4 +170,5 @@ export function assertRotationCoverage(ranked,plan){
   const covered=new Set(existing.map(c=>allowed.get(c.slug)).filter(Boolean));
   const urgent=existing.filter(c=>c.critical&&!allowed.has(c.slug)).length;
   assert.ok(covered.size+urgent>=3,'Research a distinct existing Tool from each rotation lane (or verified urgent repair)');
+  for(const candidate of existing)assertUpgradeReview(candidate);
 }

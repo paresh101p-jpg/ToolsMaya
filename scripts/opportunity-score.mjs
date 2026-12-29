@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
-import {assertRotationCoverage} from './opportunity-rotation.mjs';
+import {assertRotationCoverage,assertUpgradeReview} from './opportunity-rotation.mjs';
 export const weights={demand:20,gap:20,search:15,distinct:15,feasibility:15,privacy:10,maintenance:5};
 const str=v=>typeof v==='string'&&v.trim().length>0;
 const url=v=>{try{return ['https:','http:'].includes(new URL(v).protocol);}catch{return false;}};
@@ -34,6 +34,7 @@ export function rankCandidates(candidates){
 export function validateSelection(slug,selection){
   assert.ok(selection&&selection.chosenSlug===slug&&date(selection.approvedAt)&&selection.approval==='approved','Missing recorded selection/approval '+slug);
   const ranked=rankCandidates(selection.candidates);
+  if(selection.discoveryMode==='rotation')for(const c of ranked.filter(x=>x.mode!=='new'))assertUpgradeReview(c);
   assert.ok(ranked[0]?.eligible&&ranked[0].slug===slug,'Chosen opportunity must be best eligible ranked candidate '+slug);
   return ranked[0];
 }
