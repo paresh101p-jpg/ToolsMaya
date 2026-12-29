@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -104,9 +104,15 @@
 <body>
 <div class="auth-gate" id="authGate">
   <div class="auth-card" id="authForm">
-    <h2>🔒 Admin Login</h2>
-    <div class="sub">One-tap Google sign-in with your authorized Gmail account (<code>paresh10p@gmail.com</code> or <code>paresh101p@gmail.com</code>).</div>
-    <button type="button" class="primary" id="googleSignInBtn" style="padding:12px 16px;font-size:14px;">Continue with Google</button>
+    <h2>ðŸ”’ Admin Login</h2>
+    <div class="sub">One-tap Google sign-in with your authorized Gmail account (<code>paresh10p@gmail.com</code>).</div>
+    <form id="passwordLoginForm" style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
+      <input type="email" id="loginEmail" value="paresh10p@gmail.com" placeholder="Gmail address" required style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--text);" />
+      <input type="password" id="loginPassword" placeholder="Password" required style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--text);" />
+      <button type="submit" class="primary" id="passwordLoginBtn" style="padding:12px 16px;font-size:14px;">Login with Gmail &amp; Password</button>
+    </form>
+    <div class="sub" style="margin-top:10px;font-size:11px;">First time? Set a password using the Firebase password-reset email, then log in above.</div>
+    <button type="button" id="googleSignInBtn" style="margin-top:14px;padding:10px 16px;font-size:13px;">Continue with Google (popup/redirect)</button>
     <button type="button" id="redirectSignInBtn" style="margin-top:8px;padding:10px 16px;font-size:13px;">Sign in with Popup (new window)</button>
     <button type="button" id="localBypassBtn" class="hidden">Preview Locally (Skip Login)</button>
     <div class="sub" style="margin-top:10px;font-size:11px;">If Google sign-in is blocked inside an embedded browser, open this URL in a normal Chrome/Edge tab.</div>
@@ -117,8 +123,8 @@
 <div class="wrap hidden" id="adminApp">
   <header>
     <div>
-      <h1>Tools Maya — 108+ Festival Glassy Wave Studio</h1>
-      <div class="sub">Matched to <code>GlassyWaveNavigationBar.kt</code> • Every card has its own live preview • Date changes auto-sync to Firestore (no Save button needed)</div>
+      <h1>Tools Maya - 108+ Festival Glassy Wave Studio</h1>
+      <div class="sub">Matched to <code>GlassyWaveNavigationBar.kt</code> | Every card has its own live preview | Date changes auto-sync to Firestore (no Save button needed)</div>
     </div>
     <div class="row">
       <span class="sync-pill" id="syncPill">Auto-Sync Ready</span>
@@ -129,7 +135,7 @@
 
   <div class="card">
     <div class="row" style="justify-content:space-between;">
-      <b>All Festival Cards (<span id="catCount">0</span>) • Scheduled: <span id="schedCount">0</span></b>
+      <b>All Festival Cards (<span id="catCount">0</span>) | Scheduled: <span id="schedCount">0</span></b>
       <input id="searchBox" placeholder="Search Diwali, New Year, July 4th, Eid, Christmas..." style="min-width:280px;" />
     </div>
     <div class="chips" id="regionChips"></div>
@@ -147,6 +153,7 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="/assets/js/admin-festival-studio.js?v=20261229c"></script>
+<script src="/assets/js/admin-festival-studio.js?v=20261229e"></script>
 </body>
 </html>
+

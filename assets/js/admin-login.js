@@ -1,5 +1,5 @@
 (function () {
-  const ADMIN_EMAILS = ["paresh10p@gmail.com", "paresh101p@gmail.com"];
+  const ADMIN_EMAILS = ["paresh10p@gmail.com"];
   const statusEl = document.getElementById("status");
   const errEl = document.getElementById("err");
   const btnEl = document.getElementById("retryBtn");

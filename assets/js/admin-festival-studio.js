@@ -117,7 +117,7 @@ const FESTIVALS = [
 ].map(([id,name,badge,emoji,region,style,startMmDd,endMmDd,primary,palette]) => ({id,name,badgeText:`${emoji} ${badge}`,emoji,region,style,startMmDd,endMmDd,primary,palette}));
 
 const REGIONS = ["All","Global","USA & Americas","India & South Asia","Europe","Asia-Pacific","Middle East & Africa","Seasons & Fun"];
-const ADMIN_EMAILS = ["paresh10p@gmail.com", "paresh101p@gmail.com"];
+const ADMIN_EMAILS = ["paresh10p@gmail.com"];
 const FIREBASE_PROJECT_ID = "toolsmaya-web-46cb8";
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 let regionFilter = "All", previewDark = true;
@@ -672,6 +672,30 @@ function makeProvider() {
   provider.setCustomParameters({ prompt: "select_account" });
   return provider;
 }
+
+document.getElementById("passwordLoginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const btn = document.getElementById("passwordLoginBtn");
+  errEl.textContent = "";
+  if (!auth) { errEl.textContent = "Firebase Auth SDK not ready yet. Please wait a second and retry."; return; }
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  btn.disabled = true; btn.textContent = "Signing in...";
+  try {
+    const cred = await auth.signInWithEmailAndPassword(email, password);
+    await handleSignedInUser(cred.user);
+  } catch (err) {
+    const code = err?.code || "";
+    if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+      errEl.textContent = "Invalid email or password. Set/reset your password first, then try again.";
+    } else {
+      errEl.textContent = err?.message || "Login failed.";
+    }
+  } finally {
+    btn.disabled = false; btn.textContent = "Login with Gmail & Password";
+  }
+});
 
 document.getElementById("googleSignInBtn").addEventListener("click", async () => {
   const errEl = document.getElementById("authErr");

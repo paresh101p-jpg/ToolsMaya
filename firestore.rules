@@ -5,7 +5,7 @@ service cloud.firestore {
     function isFestivalAdmin() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email in ['paresh10p@gmail.com', 'paresh101p@gmail.com'];
+        && request.auth.token.email == 'paresh10p@gmail.com';
     }
 
     function isValidFestivalNav(data) {
