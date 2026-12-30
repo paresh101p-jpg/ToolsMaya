@@ -1,5 +1,41 @@
 {
-  "generatedAt": "2026-12-29T00:00:00Z",
   "version": 1,
-  "items": []
+  "rotationIntervalSeconds": 120,
+  "updatedAtMs": 1798539322129,
+  "schedules": [
+    {
+      "id": "new_year_2027_1798539044807",
+      "festivalId": "new_year_2027",
+      "name": "New Year",
+      "customBadgeText": "✨ Happy New Year 2027",
+      "badgeText": "✨ Happy New Year 2027",
+      "effectStyle": "FIREWORKS_BURST",
+      "primaryColor": "#F59E0B",
+      "palette": ["#FCD34D", "#F59E0B", "#FB7185", "#2DD4BF", "#FFFFFF"],
+      "emoji": "✨",
+      "showMascot": true,
+      "startDate": "2026-12-27",
+      "endDate": "2027-01-01",
+      "startMs": 1798329600000,
+      "endMs": 1798847999999,
+      "enabled": true
+    },
+    {
+      "id": "kwanzaa_1798539322129",
+      "festivalId": "kwanzaa",
+      "name": "Kwanzaa",
+      "customBadgeText": "🕯️ Happy Kwanzaa",
+      "badgeText": "🕯️ Happy Kwanzaa",
+      "effectStyle": "DIYA_LANTERNS",
+      "primaryColor": "#DC2626",
+      "palette": ["#EF4444", "#16A34A", "#FACC15", "#1F2937", "#FDE047"],
+      "emoji": "🕯️",
+      "showMascot": true,
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-01",
+      "startMs": 1798156800000,
+      "endMs": 1798847999999,
+      "enabled": true
+    }
+  ]
 }
