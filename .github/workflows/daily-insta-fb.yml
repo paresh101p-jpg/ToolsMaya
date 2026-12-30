@@ -8,22 +8,45 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: toolsmaya-daily-social
+  cancel-in-progress: false
+
 jobs:
   auto-post:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: master
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Post next image to FB & IG
+      - name: Post next image or Reel to FB & IG
+        if: github.run_attempt == 1 && github.ref == 'refs/heads/master'
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/auto_post_ig_fb.mjs
       - name: Commit updated queue
+        if: always() && github.ref == 'refs/heads/master'
+        id: checkpoint
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add social_queue.json
-          git diff --cached --quiet || (git commit -m "chore: mark daily FB/IG post done [skip ci]" && git pull --rebase --autostash origin master && git push)
+          git diff --cached --quiet || (git commit -m "chore: mark daily FB/IG post done [skip ci]" && git pull --rebase --autostash origin master && git push origin HEAD:master)
+
+      - name: Prepare video cover support
+        if: steps.checkpoint.outcome == 'success' && github.ref == 'refs/heads/master'
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+      - name: Publish matching Pinterest Pin
+        if: steps.checkpoint.outcome == 'success' && github.ref == 'refs/heads/master'
+        env:
+          PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+        run: node scripts/pinterest.mjs
+      - name: Save Pinterest result
+        if: always() && steps.checkpoint.outcome == 'success' && github.ref == 'refs/heads/master'
+        run: |
+          git add social_queue.json
+          git diff --cached --quiet || (git commit -m "Save Pinterest status [skip ci]" && git pull --rebase --autostash origin master && git push origin HEAD:master)

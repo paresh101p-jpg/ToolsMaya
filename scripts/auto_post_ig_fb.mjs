@@ -261,13 +261,36 @@ async function postInstagram(mediaUrl, captionText, isVideo = false) {
   return pJson.id;
 }
 
-const fbId = await postFacebook(item.url, caption, isReel);
+// Recover the successful Facebook photo from run 52621237887.
+const prior = item.metaCheckpoint || (item.url === 'https://files.catbox.moe/xkhrow.png'
+  ? {fbId:'122109326103583302'} : null);
+if (prior?.caption) {
+  caption = prior.caption;
+  finalSlug = prior.slug;
+  finalTitle = prior.title;
+}
+const fbId = prior?.fbId || await postFacebook(item.url, caption, isReel);
 console.log(`Posted ${isReel ? 'Reel/Video' : 'Photo'} to Facebook:`, fbId);
 
-const igId = await postInstagram(item.url, caption, isReel);
+if (!fbId) throw Error('Missing Facebook ID');
+item.metaCheckpoint = {fbId, caption, slug:finalSlug, title:finalTitle};
+data.queue.unshift(item);
+fs.writeFileSync(QUEUE_FILE, JSON.stringify(data, null, 2));
+let igUrl = item.url;
+if (prior && !isReel) {
+  // Use the already published Facebook copy if Instagram cannot fetch Catbox.
+  try {
+    const photo = await fetch('https://graph.facebook.com/v21.0/'+fbId+'?fields=images',
+      {headers:{Authorization:'Bearer '+await getPageAccessToken()}, signal:AbortSignal.timeout(15000)});
+    const source = (await photo.json()).images?.[0]?.source;
+    if (source && new URL(source).protocol === 'https:') igUrl = source;
+  } catch { console.warn('Using original image URL'); }
+}
+const igId = await postInstagram(igUrl, caption, isReel);
+data.queue.shift();
 console.log(`Posted ${isReel ? 'Reel' : 'Photo'} to Instagram:`, igId);
 
-// Store only minimal dedup record — zero caption/bloat stored!
+// Pinterest removes caption and title after successful publication.
 data.posted.push({
   type: isReel ? 'reel' : 'image',
   url: item.url,
@@ -275,6 +298,7 @@ data.posted.push({
   slug: finalSlug || '',
   fbId,
   igId,
+  pin: {status:'pending',title:finalTitle,caption},
   postedAt: new Date().toISOString()
 });
 fs.writeFileSync(QUEUE_FILE, JSON.stringify(data, null, 2));
