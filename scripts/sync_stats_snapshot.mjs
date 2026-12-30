@@ -15,6 +15,7 @@ const OUT_FILE = path.resolve(process.cwd(), 'assets/stats-snapshot.json');
 async function runQuery(collectionId, selectFields) {
   const res = await fetch(`${FS_BASE}:runQuery?key=${encodeURIComponent(FS_KEY)}`, {
     method: 'POST',
+    signal: AbortSignal.timeout(15000),
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       structuredQuery: {
@@ -30,8 +31,48 @@ async function runQuery(collectionId, selectFields) {
   return res.json();
 }
 
+const REFRESH_MS = 6 * 60 * 60 * 1000;
+
+function validSnapshot(data) {
+  return Number.isSafeInteger(data?.generatedAt) && data.generatedAt > 0 && data.generatedAt <= Date.now()
+    && data.stats && !Array.isArray(data.stats) && typeof data.stats === 'object'
+    && Object.keys(data.stats).length > 0
+    && Object.entries(data.stats).every(([k,v]) => /^[a-z0-9-]+$/.test(k) && Number.isSafeInteger(v) && v >= 0)
+    && data.ratings && typeof data.ratings === 'object' && !Array.isArray(data.ratings)
+    && Object.entries(data.ratings).every(([k,v]) => /^[a-z0-9-]+$/.test(k) && Number.isFinite(v?.sum) && Number.isSafeInteger(v?.count) && v.count > 0 && v.sum >= v.count && v.sum <= 5 * v.count);
+}
+
+async function reuseSnapshot() {
+  let previous;
+  try {
+    const local = JSON.parse(fs.readFileSync(OUT_FILE, 'utf8'));
+    if (validSnapshot(local)) previous = local;
+  } catch {}
+  // CI checkouts do not contain the snapshot produced by the previous deployment.
+  try {
+    const res = await fetch('https://' + FS_PROJECT + '.web.app/assets/stats-snapshot.json', {
+      redirect: 'error', signal: AbortSignal.timeout(8000)
+    });
+    if (res.ok) {
+      const live = await res.json();
+      if (validSnapshot(live) && (!previous || live.generatedAt > previous.generatedAt)) {
+        previous = live;
+        fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
+        fs.writeFileSync(OUT_FILE, JSON.stringify({ generatedAt: live.generatedAt, stats: live.stats, ratings: live.ratings }));
+      }
+    }
+  } catch {
+    console.warn('Hosted snapshot unavailable, checking local snapshot');
+  }
+  return previous && Date.now() - previous.generatedAt < REFRESH_MS;
+}
+
 async function main() {
   try {
+    if (await reuseSnapshot()) {
+      console.log('Reused recent stats snapshot without Firestore queries');
+      return;
+    }
     const [statsRows, ratingRows] = await Promise.all([
       runQuery('tool_stats', ['slug', 'views']),
       runQuery('tool_rating_stats', ['slug', 'ratingSum', 'ratingCount'])

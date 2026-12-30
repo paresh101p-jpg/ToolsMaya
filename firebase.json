@@ -155,7 +155,7 @@
         ]
       },
       {
-        "source": "assets/stats-snapshot.json",
+        "source": "assets/@(stats-snapshot|festival-nav).json",
         "headers": [
           {
             "key": "Cache-Control",
@@ -173,15 +173,32 @@
         ]
       },
       {
-        "source": "**/*.@(webp|png|jpg|jpeg|svg|woff2)",
+        "source": "**/*.@(webp|png|jpg|jpeg|svg|woff|woff2|ttf|otf|avif|ico|gif)",
         "headers": [
           {
             "key": "Cache-Control",
             "value": "public, max-age=31536000, immutable"
           }
         ]
+      },
+      {
+        "source": "assets/tool-features/*.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=14400, s-maxage=14400"
+          }
+        ]
+      },
+      {
+        "source": "sw.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, must-revalidate"
+          }
+        ]
       }
     ]
   }
 }
-

@@ -223,18 +223,32 @@ function trCat(cat) {
   return (tmI18n && tmI18n.categories && tmI18n.categories[cat]) || cat;
 }
 
+let directoryRequest;
+function loadDirectory() {
+  if (!directoryRequest) {
+    directoryRequest = fetch('/tools_catalog_lite.json').then((response) => {
+      if (!response.ok) throw new Error('Catalog unavailable');
+      return response.json();
+    }).catch((error) => {
+      directoryRequest = null;
+      throw error;
+    });
+  }
+  return directoryRequest;
+}
+
 async function init() {
   const initialTheme = localStorage.getItem(THEME_KEY);
   applyTheme(initialTheme === null ? 'dark' : (initialTheme || 'light'));
   const pathLangMatch = typeof window !== 'undefined' && window.location && /^\/(es|pt|hi|fr|de|ar|ja|zh|id|ko|ru|tr|vi|it|pl|nl|sv|da|no|fi|he|cs|el|th)(\/|$)/.exec(window.location.pathname);
   const docLang = typeof document !== 'undefined' && document.documentElement && document.documentElement.lang;
   const lang = (pathLangMatch && pathLangMatch[1]) || (docLang && !docLang.toLowerCase().startsWith('en') ? docLang : '');
-  const [res, , i18nRes] = await Promise.all([
-    fetch('/tools_catalog_lite.json'),
+  const [directory, , i18nRes] = await Promise.all([
+    loadDirectory(),
     loadToolStatus(),
     lang ? fetch(`/i18n/${encodeURIComponent(lang)}.json`, { cache: 'no-store' }).catch(() => null) : Promise.resolve(null)
   ]);
-  catalog = await res.json();
+  catalog = directory;
   if (i18nRes && i18nRes.ok) {
     try { tmI18n = await i18nRes.json(); } catch {}
   }
@@ -1169,7 +1183,7 @@ function fetchToolReviews(slug) {
 async function readReviews(slug, isCurrent) {
   const key = 'tm_reviews_' + slug;
   try {
-    const cached = JSON.parse(sessionStorage.getItem(key));
+    const cached = JSON.parse(localStorage.getItem(key));
     if (Array.isArray(cached?.items) && cached.until > Date.now()) return cached.items;
   } catch {}
   try {
@@ -1206,7 +1220,7 @@ async function readReviews(slug, isCurrent) {
     });
     try {
       if (isCurrent()) {
-        sessionStorage.setItem(key, JSON.stringify({ items: list, until: Date.now() + 3600000 }));
+        localStorage.setItem(key, JSON.stringify({ items: list, until: Date.now() + STATS_CACHE_TTL_MS }));
       }
     } catch {}
     return list;
@@ -1216,7 +1230,20 @@ async function readReviews(slug, isCurrent) {
 }
 
 let fullFeaturesMapPromise = null;
-function getToolFullFeatures(slug) {
+const featureGroups = new Map();
+async function getToolFullFeatures(slug) {
+  if (!slug || !/^[a-z0-9-]+$/.test(slug)) return [];
+  const key = slug[0];
+  const version = catalog.featureVersions?.[key];
+  const url = '/assets/tool-features/' + key + '.json' + (version ? '?v=' + encodeURIComponent(version) : '');
+  if (!featureGroups.has(url)) {
+    featureGroups.set(url, fetch(url).then((r) => r.ok ? r.json() : null).catch(() => null));
+  }
+  const group = await featureGroups.get(url);
+  if (Array.isArray(group?.[slug])) return group[slug];
+  // Older offline installs can still use their cached full catalog.
+  if (version) return [];
+
   if (!fullFeaturesMapPromise) {
     fullFeaturesMapPromise = fetch('/tools_catalog.json')
       .then((r) => r.ok ? r.json() : null)
@@ -1515,7 +1542,7 @@ function attachToolReviews(tool, workspace) {
           : { sum: prev.sum + selected, count: prev.count + 1 };
         reviewVersion++;
         reviewRequests.delete(tool.slug);
-        try { sessionStorage.removeItem('tm_reviews_' + tool.slug); } catch {}
+        try { localStorage.removeItem('tm_reviews_' + tool.slug); } catch {}
         sharedToolRatings[tool.slug] = next;
         try { localStorage.setItem('tm_cached_ratings', JSON.stringify(sharedToolRatings)); } catch {}
         const nextAvg = next.sum / next.count;
@@ -2361,7 +2388,7 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
       }
       if (!r.ok) continue;
       const d = await r.json();
-      localStorage.setItem(checkKey, String(Date.now() + 6 * 3600000));
+      localStorage.setItem(checkKey, String(Date.now() + STATS_CACHE_TTL_MS));
       const st = d.fields && d.fields.status && d.fields.status.stringValue;
       const tUrl = d.fields && d.fields.toolUrl && d.fields.toolUrl.stringValue;
       if (st === 'live') {
@@ -2479,8 +2506,7 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
       try {
         let list = (typeof catalog !== 'undefined' && catalog && Array.isArray(catalog.tools) && catalog.tools.length) ? catalog.tools : null;
         if (!list) {
-          const res = await fetch('/tools_catalog_lite.json');
-          const data = await res.json();
+          const data = await loadDirectory();
           list = Array.isArray(data) ? data : (data.tools || []);
         }
         cachedCounts = {};
