@@ -795,7 +795,7 @@ function renderHomeLatestBlogs() {
     const c1 = getCatColor(t.category);
     const c2 = getCatColor2(t.category);
     const card = document.createElement('a');
-    card.href = `blog/${t.slug}`;
+    card.href = `/blog/${t.slug}`;
     card.className = 'tool-card';
     card.style.cssText = `text-decoration:none;color:inherit;--cat-color:${c1};--cat-color-2:${c2};padding:0;overflow:hidden;display:flex;flex-direction:column;`;
     card.innerHTML = `
@@ -1334,7 +1334,7 @@ function attachToolOverview(tool, workspace) {
   privacy.style.cssText = 'color:#10b981;font-weight:500;';
 
   const guide = document.createElement('a');
-  guide.href = `blog/${tool.slug}`;
+  guide.href = `/blog/${tool.slug}`;
   guide.textContent = 'Read Full Guide & FAQs →';
   guide.style.cssText = 'font-weight:600;text-decoration:none;color:#6366f1;';
 
@@ -1749,7 +1749,7 @@ function syncToolBreadcrumb(tool) {
   el('active-tool-desc').textContent = tool.description;
   const guideLink = el('tool-guide-link');
   if (guideLink) {
-    guideLink.href = `blog/${tool.slug}`;
+    guideLink.href = `/blog/${tool.slug}`;
     guideLink.setAttribute('aria-label', `How to use ${tool.name} — read the guide`);
   }
   const bmBtn = el('tool-bookmark-btn');
@@ -1882,7 +1882,7 @@ function attachShareAndEmbed(tool, workspace) {
   suggestBtn.onclick = () => openSuggestModal(tool);
 
   const guideLink = document.createElement('a');
-  guideLink.href = `blog/${tool.slug}`;
+  guideLink.href = `/blog/${tool.slug}`;
   guideLink.style.cssText = uniformBtnStyle('rgba(5,150,105,0.14)', '#065f46', '#059669');
   guideLink.textContent = '📖 How to Work';
   guideLink.setAttribute('aria-label', `How to use ${tool.name} — read the guide`);
