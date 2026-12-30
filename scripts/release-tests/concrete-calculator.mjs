@@ -37,7 +37,8 @@ export const cases = [
       await page.waitForTimeout(100);
 
       const vol = (await page.locator('#cnc-res-volume').innerText()).trim();
-      check(depthLabel.startsWith('Depth (in)'), true, 'footing depth field is labeled Depth (in), not Hole depth');
+      const normDepthLabel = depthLabel.replace(/\s+/g, ' ').trim();
+      check(/^depth \(in\)/i.test(normDepthLabel) && !/hole depth/i.test(normDepthLabel), true, 'footing depth field is labeled Depth (in), not Hole depth');
       check(depthVal, '8', 'footing depth defaults to 8 inches');
       check(vol, '0.87 yd³', '24 ft x 16 in x 8 in footing with 10% waste is 0.87 yd³');
     }
