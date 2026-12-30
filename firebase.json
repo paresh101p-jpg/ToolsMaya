@@ -155,11 +155,11 @@
         ]
       },
       {
-        "source": "assets/@(stats-snapshot|festival-nav).json",
+        "source": "assets/@(stats-snapshot|reviews-snapshot|suggestions-status|festival-nav).json",
         "headers": [
           {
             "key": "Cache-Control",
-            "value": "public, max-age=3600, s-maxage=43200, stale-while-revalidate=43200"
+            "value": "public, max-age=3600"
           }
         ]
       },

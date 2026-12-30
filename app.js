@@ -953,7 +953,43 @@ const FS_PROJECT = 'toolsmaya-web-46cb8';
 // client code by design; access is controlled by Firestore security rules.
 const FS_KEY = 'AIzaSyCMdrcC0VJlAt4TRbcyoHZzpE2uVlmKEDQ';
 const FS_BASE = `https://firestore.googleapis.com/v1/projects/${FS_PROJECT}/databases/(default)/documents`;
-const STATS_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+const HOUR = 3600000;
+const attempts = new Map(), downloads = new Map();
+function readLocal(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+}
+function saveLocal(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
+}
+async function serialized(key, task) {
+  return navigator.locks?.request ? navigator.locks.request(key, task) : task();
+}
+// Reserve before network I/O, including on first launch and failed requests.
+function downloadOnce(file, hours, accept) {
+  const key = 'tm_attempt_' + file;
+  if (!downloads.has(key)) {
+    const request = serialized(key, async () => {
+      const now = Date.now();
+      const last = Math.max(attempts.get(key) || 0, Number(readLocal(key, 0)) || 0);
+      if (last && now - last < hours * HOUR) return null;
+      attempts.set(key, now);
+      saveLocal(key, now);
+      const res = await fetch('/assets/' + file + '.json', {
+        signal: globalThis.AbortSignal?.timeout?.(15000)
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!Number.isSafeInteger(data?.generatedAt) || data.generatedAt < 0) return null;
+      return accept(data);
+    }).catch(() => null).finally(() => downloads.delete(key));
+    downloads.set(key, request);
+  }
+  return downloads.get(key);
+}
+function validMap(obj, test) {
+  return !!obj && typeof obj === 'object' && !Array.isArray(obj) &&
+    Object.entries(obj).every(([key, value]) => /^[a-z0-9_-]+$/i.test(key) && test(value));
+}
 let sharedToolViews = {};
 try { sharedToolViews = JSON.parse(localStorage.getItem('tm_cached_stats') || '{}'); } catch {}
 
@@ -969,43 +1005,22 @@ function isBotVisitor() {
 
 let statsSnapshotPromise = null;
 async function loadStatsSnapshot() {
-  if (statsSnapshotPromise) return statsSnapshotPromise;
-  statsSnapshotPromise = (async () => {
-    try {
-      const res = await fetch('/assets/stats-snapshot.json');
-      if (!res.ok) return null;
-      const data = await res.json();
-      if (data && data.stats && typeof data.stats === 'object') {
-        const mergedStats = { ...sharedToolViews };
-        for (const [slug, v] of Object.entries(data.stats)) {
-          if (typeof v === 'number' && v > (mergedStats[slug] || 0)) {
-            mergedStats[slug] = v;
-          }
-        }
-        sharedToolViews = mergedStats;
-        try {
-          localStorage.setItem('tm_cached_stats', JSON.stringify(mergedStats));
-          localStorage.setItem('tm_cached_stats_at', String(Date.now()));
-        } catch {}
+  if (!statsSnapshotPromise) {
+    statsSnapshotPromise = downloadOnce('stats-snapshot', 6, data => {
+      if (!validMap(data.stats, n => Number.isSafeInteger(n) && n >= 0) ||
+          !validMap(data.ratings, v => Number.isSafeInteger(v?.count) && v.count > 0 &&
+            Number.isFinite(v.sum) && v.sum >= v.count && v.sum <= 5 * v.count)) return null;
+      for (const [slug, views] of Object.entries(data.stats)) {
+        sharedToolViews[slug] = Math.max(sharedToolViews[slug] || 0, views);
       }
-      if (data && data.ratings && typeof data.ratings === 'object') {
-        const mergedRatings = { ...sharedToolRatings };
-        for (const [slug, info] of Object.entries(data.ratings)) {
-          if (info && info.count > 0 && (!mergedRatings[slug] || info.count > mergedRatings[slug].count)) {
-            mergedRatings[slug] = info;
-          }
-        }
-        sharedToolRatings = mergedRatings;
-        try {
-          localStorage.setItem('tm_cached_ratings', JSON.stringify(mergedRatings));
-          localStorage.setItem('tm_cached_ratings_at', String(Date.now()));
-        } catch {}
+      for (const [slug, info] of Object.entries(data.ratings)) {
+        if (info.count >= (sharedToolRatings[slug]?.count || 0)) sharedToolRatings[slug] = info;
       }
+      saveLocal('tm_cached_stats', sharedToolViews);
+      saveLocal('tm_cached_ratings', sharedToolRatings);
       return data;
-    } catch {
-      return null;
-    }
-  })();
+    }).finally(() => { statsSnapshotPromise = null; });
+  }
   return statsSnapshotPromise;
 }
 
@@ -1028,17 +1043,13 @@ function renderTopSearchShortcuts() {
   box.hidden = false;
   box.innerHTML = ranked.map(({ tool, score }) => {
     const shortName = tool.name.replace(/\s*\([^)]*\)\s*/g, '').split(/\s*[—–|-]\s*/)[0].trim() || tool.name;
-    return `<a href="/?tool=${encodeURIComponent(tool.slug)}" data-hs-slug="${escapeHtml(tool.slug)}" title="${escapeHtml(tool.name)} (${score.toLocaleString()} views)">${escapeHtml(shortName)}</a>`;
+    return `<a href="/?tool=${encodeURIComponent(tool.slug)}" data-hs-slug="${escapeHtml(tool.slug)}" title="${escapeHtml(tool.name)} (${(sharedToolViews[tool.slug] || 0).toLocaleString()} views)">${escapeHtml(shortName)}</a>`;
   }).join('');
 }
 
 async function loadSharedToolStats() {
   try {
-    const cachedAt = Number(localStorage.getItem('tm_cached_stats_at') || 0);
-    if (cachedAt > 0 && (Date.now() - cachedAt) < STATS_CACHE_TTL_MS && Object.keys(sharedToolViews).length > 0) {
-      renderTopSearchShortcuts();
-      return;
-    }
+    renderTopSearchShortcuts();
     const snap = await loadStatsSnapshot();
     if (snap) {
       renderTopSearchShortcuts();
@@ -1048,9 +1059,7 @@ async function loadSharedToolStats() {
 }
 
 function loadToolViews(slug, el) {
-  let clicksCount = 0;
-  try { clicksCount = JSON.parse(localStorage.getItem('toolsmaya_tool_clicks') || '{}')[slug] || 0; } catch {}
-  const count = sharedToolViews[slug] ?? (Number(sessionStorage.getItem('tm_views_' + slug) || 0) || clicksCount);
+  const count = sharedToolViews[slug];
   if (count > 0) el.textContent = `👁 ${count.toLocaleString()} views`;
 }
 
@@ -1103,10 +1112,6 @@ function syncTopToolRating(slug) {
 
 async function loadSharedToolRatings() {
   try {
-    const cachedAt = Number(localStorage.getItem('tm_cached_ratings_at') || 0);
-    if (cachedAt > 0 && (Date.now() - cachedAt) < STATS_CACHE_TTL_MS && Object.keys(sharedToolRatings).length > 0) {
-      return;
-    }
     const snap = await loadStatsSnapshot();
     if (snap) {
       document.querySelectorAll('.tc-rating[data-slug]').forEach((node) => {
@@ -1180,53 +1185,34 @@ function fetchToolReviews(slug) {
   return request;
 }
 
+function validReview(r) {
+  return Number.isInteger(r?.rating) && r.rating >= 1 && r.rating <= 5 &&
+    typeof r.name === 'string' && typeof r.comment === 'string' &&
+    typeof r.createdAt === 'string' && Number.isFinite(Date.parse(r.createdAt));
+}
+let reviewSnapshot;
+function cachedReviews(slug) {
+  const cached = readLocal('tm_reviews_' + slug, {});
+  return Array.isArray(cached.items) ? cached.items : [];
+}
+function storeReviews(slug, items, generatedAt) {
+  saveLocal('tm_reviews_' + slug, { items, generatedAt, until: Date.now() + 168 * HOUR });
+}
 async function readReviews(slug, isCurrent) {
-  const key = 'tm_reviews_' + slug;
-  try {
-    const cached = JSON.parse(localStorage.getItem(key));
-    if (Array.isArray(cached?.items) && cached.until > Date.now()) return cached.items;
-  } catch {}
-  try {
-    const res = await fetch(`${FS_BASE}:runQuery?key=${encodeURIComponent(FS_KEY)}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        structuredQuery: {
-          from: [{ collectionId: 'tool_reviews' }],
-          where: {
-            fieldFilter: {
-              field: { fieldPath: 'slug' },
-              op: 'EQUAL',
-              value: { stringValue: slug }
-            }
-          },
-          orderBy: [{ field: { fieldPath: 'createdAt' }, direction: 'DESCENDING' }],
-          limit: 15
-        }
-      })
-    });
-    if (!res.ok) return null;
-    const rows = await res.json();
-    const list = [];
-    rows.forEach((row) => {
-      const f = row.document && row.document.fields;
-      if (!f) return;
-      list.push({
-        rating: Number((f.rating && (f.rating.integerValue || f.rating.doubleValue)) || 0),
-        name: (f.name && f.name.stringValue) || 'Anonymous',
-        comment: (f.comment && f.comment.stringValue) || '',
-        createdAt: (f.createdAt && f.createdAt.timestampValue) || ''
-      });
-    });
-    try {
-      if (isCurrent()) {
-        localStorage.setItem(key, JSON.stringify({ items: list, until: Date.now() + STATS_CACHE_TTL_MS }));
-      }
-    } catch {}
-    return list;
-  } catch {
-    return null;
-  }
+  const snapshot = await downloadOnce('reviews-snapshot', 12, data => {
+    if (!validMap(data.reviews, list => Array.isArray(list) && list.every(validReview))) return null;
+    if (data.generatedAt < readLocal('tm_review_snapshot', {}).generatedAt) return null;
+    reviewSnapshot = data;
+    saveLocal('tm_review_snapshot', data);
+    return data;
+  }) || reviewSnapshot || readLocal('tm_review_snapshot', {});
+  const cached = readLocal('tm_reviews_' + slug, {});
+  const items = snapshot.reviews?.[slug];
+  if (!isCurrent() || !Array.isArray(items) || !items.length || snapshot.generatedAt < (cached.generatedAt || 0) ||
+      (snapshot.generatedAt === cached.generatedAt && cached.until > Date.now())) return cachedReviews(slug);
+  const list = items.slice(0, 15);
+  storeReviews(slug, list, snapshot.generatedAt);
+  return list;
 }
 
 let fullFeaturesMapPromise = null;
@@ -1542,7 +1528,7 @@ function attachToolReviews(tool, workspace) {
           : { sum: prev.sum + selected, count: prev.count + 1 };
         reviewVersion++;
         reviewRequests.delete(tool.slug);
-        try { localStorage.removeItem('tm_reviews_' + tool.slug); } catch {}
+
         sharedToolRatings[tool.slug] = next;
         try { localStorage.setItem('tm_cached_ratings', JSON.stringify(sharedToolRatings)); } catch {}
         const nextAvg = next.sum / next.count;
@@ -1560,6 +1546,7 @@ function attachToolReviews(tool, workspace) {
         formWrap.appendChild(thanks);
 
         const newItem = { rating: selected, name: cleanName, comment: cleanComment, createdAt: new Date().toISOString() };
+        storeReviews(tool.slug, [newItem, ...cachedReviews(tool.slug)].slice(0, 15), Date.now());
         listWrap.prepend(renderReviewItem(newItem));
         emptyMsg.style.display = 'none';
         if (box.isConnected) injectAggregateRatingSchema(tool, next, [newItem]);
@@ -1646,19 +1633,46 @@ function attachToolReviews(tool, workspace) {
   };
 }
 
-function incrementSharedWebView(slug) {
-  if (!slug || slug.length < 2 || isBotVisitor()) return;
-  const now = Date.now();
-  const lastAt = Number(localStorage.getItem('tm_view_ts_' + slug) || 0);
-  if (lastAt > 0 && (now - lastAt) < 24 * 60 * 60 * 1000) return;
-  localStorage.setItem('tm_view_ts_' + slug, String(now));
-  const next = (sharedToolViews[slug] || 0) + 1;
-  sharedToolViews[slug] = next;
-  sessionStorage.setItem('tm_views_' + slug, String(next));
-  try { localStorage.setItem('tm_cached_stats', JSON.stringify(sharedToolViews)); } catch {}
-  document.querySelectorAll(`.tc-views[data-slug="${slug}"]`).forEach((node) => {
-    node.textContent = `👁 ${next.toLocaleString()} views`;
-  });
+let cancelView = () => {};
+function startActiveView(slug) {
+  cancelView();
+  if (isBotVisitor()) return;
+  let remaining = 10000, started, timer;
+  function pause() {
+    clearTimeout(timer);
+    if (started != null) remaining -= performance.now() - started;
+    started = null;
+  }
+  function resume() {
+    pause();
+    if (document.hidden || activeToolSlug !== slug) return;
+    started = performance.now();
+    timer = setTimeout(() => {
+      stop();
+      if (!document.hidden && activeToolSlug === slug) void incrementSharedWebView(slug);
+    }, Math.ceil(remaining));
+  }
+  function stop() {
+    pause();
+    document.removeEventListener('visibilitychange', resume);
+    window.removeEventListener('pagehide', stop);
+  }
+  cancelView = stop;
+  document.addEventListener('visibilitychange', resume);
+  window.addEventListener('pagehide', stop);
+  resume();
+}
+async function reserveWrite(key, limit) {
+  return serialized(key, () => {
+    const now = Date.now();
+    const old = readLocal(key, []);
+    const recent = (Array.isArray(old) ? old : [old]).filter(t => now - t < 24 * HOUR);
+    if (recent.length >= limit) return false;
+    return saveLocal(key, [...recent, now]);
+  }).catch(() => false);
+}
+async function incrementSharedWebView(slug) {
+  if (!slug || isBotVisitor() || !(await reserveWrite('tm_view_ts_' + slug, 1))) return;
   const docName = `projects/${FS_PROJECT}/databases/(default)/documents/tool_stats/${slug}`;
   fetch(`${FS_BASE}:commit?key=${encodeURIComponent(FS_KEY)}`, {
     method: 'POST',
@@ -1688,7 +1702,7 @@ function incrementSharedWebView(slug) {
 }
 
 async function openTool(tool, push = true) {
-  incrementSharedWebView(tool.slug);
+  cancelView();
   void loadSharedToolRatings();
   if (push) {
     toolHistoryDepth++;
@@ -1851,8 +1865,10 @@ function syncToolBreadcrumb(tool) {
       message.textContent = 'Failed to load tool.';
       workspace.replaceChildren(message);
       logIssue(tool.slug, err.message);
+      return;
     }
   }
+  if (activeToolSlug === tool.slug) startActiveView(tool.slug);
 }
 
 function attachShareAndEmbed(tool, workspace) {
@@ -2110,24 +2126,7 @@ function openSuggestModal(tool) {
       if (!res.ok || data.success === 'false' || data.success === false) {
         throw new Error(`HTTP ${res.status}`);
       }
-      try {
-        await fetch(`${FS_BASE}/suggestions?documentId=${sugId}&key=${encodeURIComponent(FS_KEY)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            fields: {
-              toolName: { stringValue: tName },
-              type: { stringValue: mode },
-              status: { stringValue: 'pending' },
-              email: { stringValue: userEmail || '' },
-              message: { stringValue: details }
-            }
-          })
-        });
-        const saved = JSON.parse(localStorage.getItem('tm_my_suggestions') || '[]');
-        saved.push({ id: sugId, name: tName });
-        localStorage.setItem('tm_my_suggestions', JSON.stringify(saved.slice(-20)));
-      } catch (e) {}
+      await backupSuggestion(sugId, tName, mode, userEmail, details);
       statusMsg.style.color = '#10b981';
       statusMsg.textContent = '✅ Submit ho gaya! Thank you for your suggestion.';
       submitBtn.textContent = 'Submitted ✓';
@@ -2230,25 +2229,8 @@ function openReportModal(tool) {
       if (!res.ok || data.success === 'false' || data.success === false) {
         throw new Error(`HTTP ${res.status}`);
       }
-      try {
-        const sugId = 'sug_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-        await fetch(`${FS_BASE}/suggestions?documentId=${sugId}&key=${encodeURIComponent(FS_KEY)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            fields: {
-              toolName: { stringValue: tName },
-              type: { stringValue: mode },
-              status: { stringValue: 'pending' },
-              email: { stringValue: userEmail || '' },
-              message: { stringValue: details }
-            }
-          })
-        });
-        const saved = JSON.parse(localStorage.getItem('tm_my_suggestions') || '[]');
-        saved.push({ id: sugId, name: tName });
-        localStorage.setItem('tm_my_suggestions', JSON.stringify(saved.slice(-20)));
-      } catch (e) {}
+      const sugId = 'sug_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      await backupSuggestion(sugId, tool.name, 'bug', userEmail, details);
       statusMsg.style.color = '#10b981';
       statusMsg.textContent = '✅ Bug report submit ho gaya! Thank you.';
       submitBtn.textContent = 'Submitted ✓';
@@ -2288,6 +2270,7 @@ function showDirectory(push = true) {
     history.replaceState({}, '', window.location.pathname || '/');
   }
   toolHistoryDepth = 0;
+  cancelView();
   activeToolSlug = null;
   resetMeta();
   if (cameFromTool) trackPageView(DEFAULT_TITLE, '/');
@@ -2369,32 +2352,44 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
 })();
 
 
+async function backupSuggestion(id, name, type, email, message) {
+  if (!(await reserveWrite('tm_suggestion_writes', 2))) return;
+  try {
+    const res = await fetch(`${FS_BASE}/suggestions?documentId=${encodeURIComponent(id)}&key=${encodeURIComponent(FS_KEY)}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields: {
+        toolName: { stringValue: name }, type: { stringValue: type },
+        status: { stringValue: 'pending' }, email: { stringValue: email || '' }, message: { stringValue: message }
+      } })
+    });
+    if (!res.ok) return;
+    const saved = readLocal('tm_my_suggestions', []);
+    saveLocal('tm_my_suggestions', [...saved, { id, name }].slice(-20));
+  } catch {}
+}
+
 (async function checkSuggestionNotifications() {
   try {
-    const list = JSON.parse(localStorage.getItem('tm_my_suggestions') || '[]');
+    const seen = new Set(readLocal('tm_seen_suggestions', []));
+    const list = readLocal('tm_my_suggestions', []).filter(item => item?.id && !seen.has(item.id));
     if (!list.length || isBotVisitor()) return;
-    if (Number(localStorage.getItem('tm_suggestion_backoff')) > Date.now()) return;
-    const seen = new Set(JSON.parse(localStorage.getItem('tm_seen_suggestions') || '[]'));
+    let live = readLocal('tm_live_suggestions', {});
+    if (list.some(item => !live[item.id])) {
+      const data = await downloadOnce('suggestions-status', 12, snapshot => {
+        if (!validMap(snapshot.live, v => v?.status === 'live' && typeof v.toolUrl === 'string' &&
+            /^\/\?tool=[a-z0-9-]*$/.test(v.toolUrl))) return null;
+        const merged = { ...readLocal('tm_live_suggestions', {}), ...snapshot.live };
+        saveLocal('tm_live_suggestions', merged);
+        return merged;
+      });
+      live = data || readLocal('tm_live_suggestions', live);
+    }
     for (const item of list) {
-      if (!item?.id || seen.has(item.id)) continue;
-      const checkKey = 'tm_suggestion_next_' + item.id;
-      if (Number(localStorage.getItem(checkKey)) > Date.now()) continue;
-      // Reserve before fetching so reloads and failed requests don't hammer Firestore.
-      localStorage.setItem(checkKey, String(Date.now() + 15 * 60000));
-      const r = await fetch(FS_BASE + '/suggestions/' + encodeURIComponent(item.id) + '?key=' + encodeURIComponent(FS_KEY));
-      if (r.status === 429 || r.status >= 500) {
-        localStorage.setItem('tm_suggestion_backoff', String(Date.now() + 15 * 60000));
-        break;
-      }
-      if (!r.ok) continue;
-      const d = await r.json();
-      localStorage.setItem(checkKey, String(Date.now() + STATS_CACHE_TTL_MS));
-      const st = d.fields && d.fields.status && d.fields.status.stringValue;
-      const tUrl = d.fields && d.fields.toolUrl && d.fields.toolUrl.stringValue;
-      if (st === 'live') {
+      const tUrl = live[item.id]?.toolUrl;
+      if (live[item.id]?.status === 'live') {
         const b = document.createElement('div');
         b.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:99999;max-width:360px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:16px 18px;border-radius:18px;box-shadow:0 16px 40px rgba(79,70,229,0.38);border:1px solid rgba(255,255,255,0.22);font-size:0.88rem;line-height:1.5;display:flex;gap:12px;align-items:flex-start;';
-        let finalUrl = tUrl;
+        let finalUrl = tUrl === "/?tool=" ? "" : tUrl;
         if (!finalUrl && typeof catalog !== 'undefined' && Array.isArray(catalog.tools)) {
           const q = (item.name || '').toLowerCase();
           const match = catalog.tools.find(t => (t.name || '').toLowerCase().includes(q) || q.includes((t.name || '').toLowerCase()));

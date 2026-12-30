@@ -141,7 +141,7 @@ self.addEventListener('fetch', (e) => {
 
   const hour = 3600000;
   const version = new URL(e.request.url).searchParams.get('v');
-  if (url === '/assets/stats-snapshot.json' || url === '/assets/festival-nav.json') {
+  if (['/assets/stats-snapshot.json', '/assets/reviews-snapshot.json', '/assets/suggestions-status.json', '/assets/festival-nav.json'].includes(url)) {
     e.respondWith(timedCache(e.request, CACHE_NAME, hour));
     return;
   }
