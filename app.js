@@ -1103,42 +1103,16 @@ async function loadSharedToolRatings() {
   } catch {}
 }
 
-async function fetchSingleToolLiveStats(slug) {
-  if (!slug || isBotVisitor()) return;
+// Firestore increments return the new totals. Reuse them instead of reading
+// both documents every time a visitor opens a tool.
+async function committedTotals(response, index) {
   try {
-    if (sessionStorage.getItem('tm_live_stat_' + slug)) return;
-    sessionStorage.setItem('tm_live_stat_' + slug, '1');
-    const [statRes, ratingRes] = await Promise.all([
-      fetch(`${FS_BASE}/tool_stats/${encodeURIComponent(slug)}?key=${encodeURIComponent(FS_KEY)}`),
-      fetch(`${FS_BASE}/tool_rating_stats/${encodeURIComponent(slug)}?key=${encodeURIComponent(FS_KEY)}`)
-    ]);
-    if (statRes.ok) {
-      const doc = await statRes.json();
-      const f = doc && doc.fields;
-      const views = Number((f && f.views && (f.views.integerValue || f.views.doubleValue)) || 0);
-      if (views > 0 && views >= (sharedToolViews[slug] || 0)) {
-        sharedToolViews[slug] = views;
-        try { localStorage.setItem('tm_cached_stats', JSON.stringify(sharedToolViews)); } catch {}
-        document.querySelectorAll(`.tc-views[data-slug="${slug}"]`).forEach((node) => {
-          node.textContent = `👁 ${views.toLocaleString()} views`;
-        });
-      }
-    }
-    if (ratingRes.ok) {
-      const doc = await ratingRes.json();
-      const f = doc && doc.fields;
-      const sum = Number((f && f.ratingSum && (f.ratingSum.integerValue || f.ratingSum.doubleValue)) || 0);
-      const count = Number((f && f.ratingCount && (f.ratingCount.integerValue || f.ratingCount.doubleValue)) || 0);
-      if (count > 0 && sum > 0) {
-        sharedToolRatings[slug] = { sum, count };
-        try { localStorage.setItem('tm_cached_ratings', JSON.stringify(sharedToolRatings)); } catch {}
-        document.querySelectorAll(`.tc-rating[data-slug="${slug}"]`).forEach((node) => {
-          applyCardRating(slug, node);
-        });
-        if (activeToolSlug === slug) syncTopToolRating(slug);
-      }
-    }
-  } catch {}
+    const result = await response.json();
+    return result.writeResults[index].transformResults.map(value =>
+      Number(value.integerValue ?? value.doubleValue));
+  } catch {
+    return [];
+  }
 }
 
 function injectAggregateRatingSchema(tool, stats, reviews) {
@@ -1180,14 +1154,25 @@ function injectAggregateRatingSchema(tool, stats, reviews) {
   document.head.appendChild(script);
 }
 
-async function fetchToolReviews(slug) {
-  if (!slug || isBotVisitor()) return [];
+const reviewRequests = new Map();
+
+function fetchToolReviews(slug) {
+  if (!slug || isBotVisitor()) return Promise.resolve([]);
+  if (reviewRequests.has(slug)) return reviewRequests.get(slug);
+  const request = readReviews(slug, () => reviewRequests.get(slug) === request).finally(() => {
+    if (reviewRequests.get(slug) === request) reviewRequests.delete(slug);
+  });
+  reviewRequests.set(slug, request);
+  return request;
+}
+
+async function readReviews(slug, isCurrent) {
+  const key = 'tm_reviews_' + slug;
   try {
-    const cached = sessionStorage.getItem('tm_reviews_' + slug);
-    if (cached) {
-      const parsed = JSON.parse(cached);
-      if (Array.isArray(parsed)) return parsed;
-    }
+    const cached = JSON.parse(sessionStorage.getItem(key));
+    if (Array.isArray(cached?.items) && cached.until > Date.now()) return cached.items;
+  } catch {}
+  try {
     const res = await fetch(`${FS_BASE}:runQuery?key=${encodeURIComponent(FS_KEY)}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -1206,7 +1191,7 @@ async function fetchToolReviews(slug) {
         }
       })
     });
-    if (!res.ok) return [];
+    if (!res.ok) return null;
     const rows = await res.json();
     const list = [];
     rows.forEach((row) => {
@@ -1219,10 +1204,14 @@ async function fetchToolReviews(slug) {
         createdAt: (f.createdAt && f.createdAt.timestampValue) || ''
       });
     });
-    try { sessionStorage.setItem('tm_reviews_' + slug, JSON.stringify(list)); } catch {}
+    try {
+      if (isCurrent()) {
+        sessionStorage.setItem(key, JSON.stringify({ items: list, until: Date.now() + 3600000 }));
+      }
+    } catch {}
     return list;
   } catch {
-    return [];
+    return null;
   }
 }
 
@@ -1363,6 +1352,7 @@ function attachToolReviews(tool, workspace) {
   title.style.cssText = 'margin:0;font-size:1.05rem;';
 
   const summary = document.createElement('div');
+  let reviewVersion = 0;
   const curStats = sharedToolRatings[tool.slug];
   if (curStats && curStats.count > 0) {
     const avg = curStats.sum / curStats.count;
@@ -1519,7 +1509,13 @@ function attachToolReviews(tool, workspace) {
 
         try { localStorage.setItem(ratedKey, '1'); } catch {}
         const prev = sharedToolRatings[tool.slug] || { sum: 0, count: 0 };
-        const next = { sum: prev.sum + selected, count: prev.count + 1 };
+        const [sum, count] = await committedTotals(res, 1);
+        const next = sum > 0 && count > 0
+          ? { sum, count }
+          : { sum: prev.sum + selected, count: prev.count + 1 };
+        reviewVersion++;
+        reviewRequests.delete(tool.slug);
+        try { sessionStorage.removeItem('tm_reviews_' + tool.slug); } catch {}
         sharedToolRatings[tool.slug] = next;
         try { localStorage.setItem('tm_cached_ratings', JSON.stringify(sharedToolRatings)); } catch {}
         const nextAvg = next.sum / next.count;
@@ -1539,7 +1535,7 @@ function attachToolReviews(tool, workspace) {
         const newItem = { rating: selected, name: cleanName, comment: cleanComment, createdAt: new Date().toISOString() };
         listWrap.prepend(renderReviewItem(newItem));
         emptyMsg.style.display = 'none';
-        injectAggregateRatingSchema(tool, next, [newItem]);
+        if (box.isConnected) injectAggregateRatingSchema(tool, next, [newItem]);
       } catch {
         submitBtn.disabled = false;
         statusEl.textContent = 'Could not submit right now. Please try again.';
@@ -1554,7 +1550,7 @@ function attachToolReviews(tool, workspace) {
   listWrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;';
 
   const emptyMsg = document.createElement('p');
-  emptyMsg.textContent = 'Loading reviews...';
+  emptyMsg.setAttribute('role', 'status');
   emptyMsg.style.cssText = 'margin:0;font-size:0.85rem;color:var(--text-muted,#94a3b8);';
   listWrap.appendChild(emptyMsg);
   box.appendChild(listWrap);
@@ -1584,21 +1580,43 @@ function attachToolReviews(tool, workspace) {
     return item;
   };
 
-  fetchToolReviews(tool.slug).then((reviews) => {
+  const showReviews = document.createElement('button');
+  showReviews.type = 'button';
+  showReviews.className = 'btn-ghost btn-sm';
+  showReviews.textContent = 'Read reviews';
+  box.insertBefore(showReviews, listWrap);
+  injectAggregateRatingSchema(tool, curStats, []);
+  if (!curStats && statsSnapshotPromise) {
+    statsSnapshotPromise.then(() => {
+      const info = sharedToolRatings[tool.slug];
+      if (!box.isConnected || !info?.count || reviewVersion) return;
+      const average = info.sum / info.count;
+      summary.textContent = `★ ${average.toFixed(1)} / 5 (${info.count} ${info.count === 1 ? 'review' : 'reviews'})`;
+      if (activeToolSlug === tool.slug) injectAggregateRatingSchema(tool, info, []);
+    });
+  }
+  showReviews.onclick = async () => {
+    const version = reviewVersion;
+    showReviews.disabled = true;
+    showReviews.textContent = 'Loading reviews…';
+    const reviews = await fetchToolReviews(tool.slug);
     if (!box.isConnected) return;
+    showReviews.disabled = false;
+    if (version !== reviewVersion || !reviews) {
+      showReviews.textContent = reviews ? 'Read reviews' : 'Could not load reviews. Try again';
+      return;
+    }
+    showReviews.remove();
     listWrap.textContent = '';
-    if (!reviews.length) {
-      emptyMsg.textContent = (curStats && curStats.count > 0)
-        ? `Rated ★ ${(curStats.sum / curStats.count).toFixed(1)} by ${curStats.count} ${curStats.count === 1 ? 'user' : 'users'} — share a written review above!`
-        : 'No reviews yet. Be the first to share your experience!';
-      listWrap.appendChild(emptyMsg);
-    } else {
+    if (reviews.length) {
       reviews.forEach((r) => listWrap.appendChild(renderReviewItem(r)));
+    } else {
+      emptyMsg.style.display = '';
+      emptyMsg.textContent = 'No reviews yet.';
+      listWrap.appendChild(emptyMsg);
     }
-    if (sharedToolRatings[tool.slug]) {
-      injectAggregateRatingSchema(tool, sharedToolRatings[tool.slug], reviews);
-    }
-  });
+    injectAggregateRatingSchema(tool, sharedToolRatings[tool.slug], reviews);
+  };
 }
 
 function incrementSharedWebView(slug) {
@@ -1629,12 +1647,22 @@ function incrementSharedWebView(slug) {
         ]
       }]
     })
+  }).then(async (res) => {
+    if (!res.ok) return;
+    const [views] = await committedTotals(res, 0);
+    if (!Number.isSafeInteger(views) || views < 1) return;
+    sharedToolViews[slug] = views;
+    localStorage.setItem('tm_cached_stats', JSON.stringify(sharedToolViews));
+    sessionStorage.setItem('tm_views_' + slug, String(views));
+    document.querySelectorAll(`.tc-views[data-slug="${slug}"]`).forEach((node) => {
+      node.textContent = `👁 ${views.toLocaleString()} views`;
+    });
   }).catch(() => {});
 }
 
 async function openTool(tool, push = true) {
   incrementSharedWebView(tool.slug);
-  fetchSingleToolLiveStats(tool.slug);
+  void loadSharedToolRatings();
   if (push) {
     toolHistoryDepth++;
     history.pushState({ slug: tool.slug, depth: toolHistoryDepth }, '', `/tools/${tool.slug}`);
@@ -2317,13 +2345,23 @@ if (!window.ToolsMayaAI && !document.querySelector('script[src*="ai-provider.js"
 (async function checkSuggestionNotifications() {
   try {
     const list = JSON.parse(localStorage.getItem('tm_my_suggestions') || '[]');
-    if (!list.length) return;
+    if (!list.length || isBotVisitor()) return;
+    if (Number(localStorage.getItem('tm_suggestion_backoff')) > Date.now()) return;
     const seen = new Set(JSON.parse(localStorage.getItem('tm_seen_suggestions') || '[]'));
     for (const item of list) {
-      if (seen.has(item.id)) continue;
+      if (!item?.id || seen.has(item.id)) continue;
+      const checkKey = 'tm_suggestion_next_' + item.id;
+      if (Number(localStorage.getItem(checkKey)) > Date.now()) continue;
+      // Reserve before fetching so reloads and failed requests don't hammer Firestore.
+      localStorage.setItem(checkKey, String(Date.now() + 15 * 60000));
       const r = await fetch(FS_BASE + '/suggestions/' + encodeURIComponent(item.id) + '?key=' + encodeURIComponent(FS_KEY));
+      if (r.status === 429 || r.status >= 500) {
+        localStorage.setItem('tm_suggestion_backoff', String(Date.now() + 15 * 60000));
+        break;
+      }
       if (!r.ok) continue;
       const d = await r.json();
+      localStorage.setItem(checkKey, String(Date.now() + 6 * 3600000));
       const st = d.fields && d.fields.status && d.fields.status.stringValue;
       const tUrl = d.fields && d.fields.toolUrl && d.fields.toolUrl.stringValue;
       if (st === 'live') {
