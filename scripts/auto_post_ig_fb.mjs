@@ -261,16 +261,14 @@ async function postInstagram(mediaUrl, captionText, isVideo = false) {
   return pJson.id;
 }
 
-// Recover the successful Facebook photo from run 52621237887.
-const prior = item.metaCheckpoint || (item.url === 'https://files.catbox.moe/xkhrow.png'
-  ? {fbId:'122109326103583302'} : null);
+const prior = item.metaCheckpoint;
 if (prior?.caption) {
   caption = prior.caption;
   finalSlug = prior.slug;
   finalTitle = prior.title;
 }
 const fbId = prior?.fbId || await postFacebook(item.url, caption, isReel);
-console.log(`Posted ${isReel ? 'Reel/Video' : 'Photo'} to Facebook:`, fbId);
+console.log(`Facebook ${prior ? "resumed" : "posted"} ${isReel ? 'Reel/Video' : 'Photo'}:`, fbId);
 
 if (!fbId) throw Error('Missing Facebook ID');
 item.metaCheckpoint = {fbId, caption, slug:finalSlug, title:finalTitle};
@@ -290,7 +288,6 @@ const igId = await postInstagram(igUrl, caption, isReel);
 data.queue.shift();
 console.log(`Posted ${isReel ? 'Reel' : 'Photo'} to Instagram:`, igId);
 
-// Pinterest removes caption and title after successful publication.
 data.posted.push({
   type: isReel ? 'reel' : 'image',
   url: item.url,
@@ -298,7 +295,6 @@ data.posted.push({
   slug: finalSlug || '',
   fbId,
   igId,
-  pin: {status:'pending',title:finalTitle,caption},
   postedAt: new Date().toISOString()
 });
 fs.writeFileSync(QUEUE_FILE, JSON.stringify(data, null, 2));
