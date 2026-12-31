@@ -2394,7 +2394,7 @@ body.hs-open .tm-scroll-nav{display:none!important}
  opacity:0;
  will-change:transform,opacity;
  filter:drop-shadow(0 0 18px rgba(56,189,248,.48));
- animation:tmThemeWaveSvg 1550ms cubic-bezier(0.22,1,0.36,1) var(--wdelay,0ms) forwards;
+ animation:tmThemeWaveSvg 2550ms cubic-bezier(0.22,1,0.36,1) var(--wdelay,0ms) forwards;
 }
 .tm-theme-wave-svg.to-light{
  filter:drop-shadow(0 0 22px rgba(125,211,252,.62));

@@ -79,7 +79,7 @@
       wrap.appendChild(svg);
     });
     document.body.appendChild(wrap);
-    window.setTimeout(() => wrap.remove(), 1950);
+    window.setTimeout(() => wrap.remove(), 3000);
 
     const transition = document.startViewTransition(() => commit());
     transition.ready.then(() => {
@@ -91,7 +91,7 @@
           ]
         },
         {
-          duration: 1500,
+          duration: 2500,
           easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
           pseudoElement: '::view-transition-new(root)'
         }
