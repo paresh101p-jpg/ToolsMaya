@@ -66,6 +66,91 @@
     "input": "2026-01-15 at 09:00 in New York (NYC) converted to Mumbai (BOM)",
     "expected": "7:30 PM IST on Thu, Jan 15, 2026 (+10h 30m, Same day)."
   },
+  "story": {
+    "presentationVersion": 3,
+    "title": "World Time Converter: DST-Safe Time Zone Guide",
+    "description": "Convert meeting times across 10 global cities with automatic Daylight Saving Time and half-hour offset support like IST (+5:30).",
+    "poster": {
+      "src": "/assets/story/world-time-converter/poster-portrait.png",
+      "alt": "World Time Converter mobile preview",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "Convert global times without DST errors",
+        "body": "Static UTC offsets break when clocks change. See how IANA time zones keep schedules accurate."
+      },
+      {
+        "kind": "step",
+        "heading": "Pick source and target",
+        "body": "Choose from 10 cities or tap a Live Clock card.",
+        "cards": [
+          { "label": "Cities", "value": "10 global hubs" },
+          { "label": "Engine", "value": "IANA Intl API" }
+        ]
+      },
+      {
+        "kind": "step",
+        "heading": "Enter the meeting date and time",
+        "body": "Example input: 2026-01-15 at 09:00 in New York (NYC) converted to Mumbai (BOM).",
+        "image": {
+          "src": "/assets/story/world-time-converter/input-390.png",
+          "alt": "World Time Converter input form showing New York to Mumbai on 2026-01-15 at 09:00",
+          "width": 334,
+          "height": 711
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Exact IST result and time difference",
+        "body": "7:30 PM IST on Thu, Jan 15, 2026 (+10h 30m, Same day).",
+        "image": {
+          "src": "/assets/story/world-time-converter/result-390.png",
+          "alt": "World Time Converter result showing 7:30 PM in Mumbai (+10h 30m, Same day)",
+          "width": 300,
+          "height": 229
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Watch DST shifts",
+        "body": "Offsets update by date. Double-check 2 AM changes.",
+        "cards": [
+          { "label": "Winter NYC→BOM", "value": "+10h 30m (EST)" },
+          { "label": "Summer NYC→BOM", "value": "+9h 30m (EDT)" }
+        ]
+      },
+      {
+        "kind": "step",
+        "heading": "Spot next-day shifts",
+        "body": "Late US calls land tomorrow morning in Asia.",
+        "cards": [
+          { "label": "LA 18:00 PST", "value": "11:00 AM JST" },
+          { "label": "Day label", "value": "Next day (+17h)" }
+        ]
+      },
+      {
+        "kind": "step",
+        "heading": "Swap, copy, reset",
+        "body": "Flip any city pair fast or clear stale output.",
+        "cards": [
+          { "label": "Actions", "value": "Swap, Now, Copy, Clear" },
+          { "label": "Validation", "value": "Locks Copy on error" }
+        ]
+      },
+      {
+        "kind": "next",
+        "heading": "Try it now",
+        "body": "Schedule your next call or read the full guide.",
+        "cards": [
+          { "label": "Tool", "value": "/tools/world-time-converter" },
+          { "label": "Guide", "value": "/blog/world-time-converter" }
+        ]
+      }
+    ]
+  },
   "landing": {
     "title": "World Time Converter | Live Clocks & DST-Safe Meeting Tool",
     "description": "Convert dates and times between 10 major cities with automatic Daylight Saving Time handling, half-hour offsets, and one-click city swapping.",
@@ -129,6 +214,12 @@
     }
   },
   "research": {
+    "ideaSource": "https://toolsmaya.com/tools/world-time-converter",
+    "keyword": "world time converter",
+    "market": "US",
+    "volume": null,
+    "provider": "Not verified",
+    "checkedAt": "2026-12-31",
     "selection": {
       "chosenSlug": "world-time-converter",
       "approvedAt": "2026-12-31",
