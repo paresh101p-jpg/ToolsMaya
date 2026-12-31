@@ -371,9 +371,16 @@ export function mount(container) {
         const field = e.target.dataset.field;
         const val = e.target.value;
         if (field === 'desc') items[i].desc = val;
-        else if (field === 'qty') items[i].qty = Math.max(1, Number(val) || 1);
-        else if (field === 'rate') items[i].rate = Math.max(0, Number(val) || 0);
-        renderItems();
+        else if (field === 'qty') {
+          const n = Number(val);
+          items[i].qty = Number.isFinite(n) && n > 0 ? n : 0;
+        } else if (field === 'rate') {
+          const n = Number(val);
+          items[i].rate = Number.isFinite(n) && n >= 0 ? n : 0;
+        }
+        const amtEl = itemsList.querySelector(`.line-amt[data-i="${i}"]`);
+        if (amtEl) amtEl.textContent = money(items[i].qty * items[i].rate);
+        calcTotals();
       });
     });
     itemsList.querySelectorAll('button[data-action="remove"]').forEach(btn => {
@@ -408,14 +415,32 @@ export function mount(container) {
 
   // ----- quarterly tax estimator -----
   function calcQuarterly() {
-    const income = Math.max(0, Number(q('#qtr-income').value || 0));
-    const fedRate = Math.max(0, Number(q('#qtr-fed-rate').value || 0)) / 100;
-    const stateRate = Math.max(0, Number(q('#qtr-state-rate').value || 0)) / 100;
+    const out = q('#qtr-result');
+    const rawIncome = q('#qtr-income').value.trim();
+    const rawFed = q('#qtr-fed-rate').value.trim();
+    const rawState = q('#qtr-state-rate').value.trim();
+    const income = Number(rawIncome);
+    const fedPct = Number(rawFed);
+    const statePct = Number(rawState);
+
+    if (rawIncome === '' || !Number.isFinite(income) || income < 0) {
+      out.innerHTML = `<p style="margin:0;font-size:0.85rem;color:#ef4444;">Please enter a valid non-negative Annual Net Income.</p>`;
+      return;
+    }
+    if (rawFed === '' || !Number.isFinite(fedPct) || fedPct < 0 || fedPct > 100) {
+      out.innerHTML = `<p style="margin:0;font-size:0.85rem;color:#ef4444;">Federal tax rate must be between 0% and 100%.</p>`;
+      return;
+    }
+    if (rawState === '' || !Number.isFinite(statePct) || statePct < 0 || statePct > 100) {
+      out.innerHTML = `<p style="margin:0;font-size:0.85rem;color:#ef4444;">State tax rate must be between 0% and 100%.</p>`;
+      return;
+    }
+    const fedRate = fedPct / 100;
+    const stateRate = statePct / 100;
     const totalRate = fedRate + stateRate;
     const annualTax = income * totalRate;
     const quarterly = annualTax / 4;
     const afterTax = income - annualTax;
-    const out = q('#qtr-result');
     out.innerHTML = `
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;min-width:0;">
         <div style="background:var(--card);border:1px solid var(--border-outer);border-radius:8px;padding:10px;min-width:0;">
@@ -486,10 +511,16 @@ export function mount(container) {
   }
   q('#btn-add-exp').addEventListener('click', () => {
     const desc = q('#exp-desc').value.trim();
-    const amount = q('#exp-amount').value.trim();
+    const rawAmount = q('#exp-amount').value.trim();
+    const amount = Number(rawAmount);
     const receipt = q('#exp-receipt').value.trim();
-    if (!desc || !amount) return;
-    expenses.push({ desc, amount: Number(amount), receipt });
+    if (!desc || rawAmount === '' || !Number.isFinite(amount) || amount <= 0) {
+      status.style.color = '#ef4444';
+      status.textContent = 'Enter an expense description and a positive amount.';
+      return;
+    }
+    status.textContent = '';
+    expenses.push({ desc, amount, receipt });
     q('#exp-desc').value = ''; q('#exp-amount').value = ''; q('#exp-receipt').value = '';
     renderExpenses();
   });
@@ -504,23 +535,23 @@ export function mount(container) {
   // ----- print / PDF -----
   q('#btn-print').addEventListener('click', () => {
     const biz = {
-      name: q('#biz-name').value || 'Your Business',
-      email: q('#biz-email').value || '',
-      phone: q('#biz-phone').value || '',
-      ein: q('#biz-ein').value || '',
-      addr: q('#biz-addr').value || '',
-      w9Name: q('#w9-name').value || '',
-      w9BizName: q('#w9-biz-name').value || '',
+      name: q('#biz-name').value.trim(),
+      email: q('#biz-email').value.trim(),
+      phone: q('#biz-phone').value.trim(),
+      ein: q('#biz-ein').value.trim(),
+      addr: q('#biz-addr').value.trim(),
+      w9Name: q('#w9-name').value.trim(),
+      w9BizName: q('#w9-biz-name').value.trim(),
       w9Class: q('#w9-class').value || 'individual',
-      w9Tin: q('#w9-tin').value || ''
+      w9Tin: q('#w9-tin').value.trim()
     };
     const client = {
-      name: q('#client-name').value || 'Client',
-      email: q('#client-email').value || '',
-      addr: q('#client-addr').value || ''
+      name: q('#client-name').value.trim(),
+      email: q('#client-email').value.trim(),
+      addr: q('#client-addr').value.trim()
     };
     const meta = {
-      number: q('#inv-number').value || 'INV-000',
+      number: q('#inv-number').value.trim() || 'INV-000',
       date: q('#inv-date').value || '',
       due: q('#inv-due').value || '',
       state: q('#inv-state').value || ''
@@ -619,6 +650,11 @@ td.amt { text-align: right; }
     `;
 
     const win = window.open('', '_blank');
+    if (!win) {
+      status.style.color = '#ef4444';
+      status.textContent = 'Popup blocked — allow popups for this site to print or save as PDF.';
+      return;
+    }
     win.document.documentElement.innerHTML = printHtml;
     status.style.color = 'var(--badge-text, #065f46)';
     status.textContent = 'Invoice ready — print or save as PDF from your browser.';
@@ -626,20 +662,20 @@ td.amt { text-align: right; }
 
   q('#btn-reset').addEventListener('click', () => {
     if (!confirm('Clear all invoice data?')) return;
-    q('#biz-name').value = '';
-    q('#biz-email').value = '';
-    q('#biz-phone').value = '';
-    q('#biz-ein').value = '';
-    q('#biz-addr').value = '';
-    q('#client-name').value = '';
-    q('#client-email').value = '';
-    q('#client-addr').value = '';
-    q('#inv-number').value = invNo;
-    q('#inv-date').value = today;
-    q('#inv-due').value = due;
-    q('#inv-state').value = '';
+    autoSaveFields.forEach(id => {
+      const el = q('#' + id);
+      if (!el) return;
+      if (id === 'inv-number') el.value = invNo;
+      else if (id === 'inv-date') el.value = today;
+      else if (id === 'inv-due') el.value = due;
+      else if (id === 'w9-class') el.value = 'individual';
+      else el.value = '';
+    });
+    try { localStorage.removeItem(STORAGE_KEY); } catch {}
     items = [{ desc: '', qty: 1, rate: 0 }];
     renderItems();
+    q('#qtr-result').innerHTML = '';
+    q('#qr-result').innerHTML = '';
     status.textContent = '';
   });
 
