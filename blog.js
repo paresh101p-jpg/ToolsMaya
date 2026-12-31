@@ -75,4 +75,32 @@
       history.back();
     }
   });
+
+  // Soft, smooth 1.7s border light-wave on blog PC/mobile screenshots when opened or scrolled into view
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const waveTargets = [...document.querySelectorAll('figure[data-maya-screenshot], figure[data-maya-screenshot-device], figure[data-story-screenshot], figure[data-seo-hero]')];
+  if (!reduceMotion && waveTargets.length && 'IntersectionObserver' in window) {
+    const playWave = (el) => {
+      if (el.dataset.tmWaveCooling === '1') return;
+      el.classList.remove('tm-shot-wave');
+      void el.offsetWidth;
+      el.classList.add('tm-shot-wave');
+      el.dataset.tmWaveCooling = '1';
+      window.setTimeout(() => {
+        el.classList.remove('tm-shot-wave');
+      }, 1780);
+      window.setTimeout(() => {
+        delete el.dataset.tmWaveCooling;
+      }, 4200);
+    };
+    const obs = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) playWave(entry.target);
+      }
+    }, { threshold: 0.22 });
+    waveTargets.forEach((el) => {
+      el.classList.add('tm-shot-wave-host');
+      obs.observe(el);
+    });
+  }
 })();
