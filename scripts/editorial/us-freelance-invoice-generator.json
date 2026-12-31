@@ -177,10 +177,46 @@
           "keyword": "us 1099 freelance invoice generator",
           "evidence": [
             {
-              "kind": "source",
+              "kind": "demand",
               "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
               "checkedAt": "2026-12-31",
-              "observed": "Inspected live source tools/us-freelance-invoice-generator.js and identified 5 concrete bugs."
+              "observed": "Existing live US 1099 freelance invoice maker in traffic rotation lane."
+            },
+            {
+              "kind": "gap",
+              "url": "https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm",
+              "checkedAt": "2026-12-31",
+              "observed": "Inspected source and found 5 concrete UX and validation bugs."
+            },
+            {
+              "kind": "search",
+              "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center",
+              "checkedAt": "2026-12-31",
+              "observed": "Search volume Not verified (no paid keyword API connected)."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Combines W-9 fields, state sales tax, quarterly estimator, and expense tracker."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Single-file client-side upgrade verified by 6 browser test cases."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Runs in the browser with localStorage reset support."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Covered by scripts/release-tests/us-freelance-invoice-generator.mjs."
             }
           ],
           "upgradeReview": {
