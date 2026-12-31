@@ -1,0 +1,257 @@
+{
+  "title": "US 1099 Freelance Invoice PDF Maker | Tools Maya",
+  "description": "Create clean US 1099 freelance invoices with state sales tax, W-9 details, quarterly tax estimates, and print-ready PDF export right in your browser.",
+  "headline": "How to Build a Clean US 1099 Freelance Invoice with Sales Tax and PDF Export",
+  "published": "2026-12-06",
+  "updated": "2026-12-31",
+  "sourceSha256": "87416f0f686405120b0abfa4e3533041437df5739bab3496e5d83e718b9a57dc",
+  "sections": [
+    {
+      "heading": "Why freelancers need accurate invoices and tax checks",
+      "paragraphs": [
+        "Sending a sloppy invoice slows down payment and creates headaches at tax time. In our latest update, we fixed five practical bugs so typing line items stays smooth and invalid inputs can't slip into your PDF.",
+        "You'll keep keyboard focus while editing descriptions, quantities, or rates. Empty client names, negative quarterly income, and bad expense entries now show clear error messages instead of silently defaulting to zero."
+      ]
+    },
+    {
+      "heading": "Worked example: California consulting invoice",
+      "paragraphs": [
+        "Start by choosing USD as the currency and entering Maya Design Studio as your business name with Acme Corp as the client. Pick California (7.25%) from the State dropdown so sales tax calculates automatically.",
+        "Add two line items: 10 units of UI Audit & Design at $100 each, and 2 units of Wireframe Kit at $250 each. Our live totals display a $1,500.00 subtotal, $108.75 in sales tax, and a $1,608.75 grand total."
+      ]
+    },
+    {
+      "heading": "Quarterly tax estimates and expense tracking",
+      "paragraphs": [
+        "Independent contractors often set aside cash for quarterly estimated taxes. Enter your annual net income, federal rate, and state rate to see an instant breakdown of annual tax, quarterly payments, and take-home pay.",
+        "For example, $80,000 in net income at a 15.3% federal rate plus a 4.7% state rate equals $16,000.00 in annual tax, $4,000.00 per quarter, and $64,000.00 after tax. You can also log deductible business expenses with receipt references below the estimator."
+      ]
+    },
+    {
+      "heading": "What to double-check before you send",
+      "paragraphs": [
+        "State sales tax rates in the dropdown reflect base statewide rates, not county or city surcharges. Check your client's local rules before invoicing taxable goods or services, and confirm your W-9 name and classification match your tax return."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "Why did my Print / Save PDF button show an error?",
+      "Both Business Name and Client Name are required before generating a printable invoice. Fill in both fields and allow browser popups if prompted."
+    ],
+    [
+      "Does the sales tax dropdown include city or county rates?",
+      "It uses each state's base rate for quick estimates. Always verify local district rates when your client's invoice requires exact local tax."
+    ],
+    [
+      "How does the Clear All button handle saved W-9 info?",
+      "It resets every business, client, invoice meta, and W-9 field, clears the saved browser profile, and empties previous tax or QR results."
+    ],
+    [
+      "Can I switch currencies without losing my line items?",
+      "Pick any supported currency from the top dropdown and the tool reformats line amounts, subtotals, tax, and grand totals immediately."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "California Department of Tax and Fee Administration",
+      "url": "https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm"
+    },
+    {
+      "label": "IRS Self-Employed Individuals Tax Center",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center"
+    }
+  ],
+  "example": {
+    "input": "10 x $100 UI Audit & Design + 2 x $250 Wireframe Kit, California (7.25% sales tax)",
+    "expected": "$1,500.00 subtotal, $108.75 sales tax, and $1,608.75 grand total."
+  },
+  "story": {
+    "title": "US 1099 Freelance Invoice: Sales Tax & PDF Guide",
+    "description": "Step-by-step guide to building a clean US 1099 freelance invoice with California sales tax, live totals, and print-ready PDF export.",
+    "poster": {
+      "src": "/assets/story/us-freelance-invoice-generator/poster-portrait.png",
+      "alt": "US 1099 freelance invoice builder preview",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "Clean freelance invoices",
+        "body": "Build print-ready US 1099 invoices with live sales tax and W-9 details.",
+        "image": {
+          "src": "/assets/story/us-freelance-invoice-generator/poster-portrait.png",
+          "alt": "US 1099 freelance invoice builder overview",
+          "width": 720,
+          "height": 960
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Enter line items",
+        "body": "Example input: 10 x $100 UI Audit & Design + 2 x $250 Wireframe Kit, California (7.25% sales tax)",
+        "image": {
+          "src": "/assets/story/us-freelance-invoice-generator/input-390.png",
+          "alt": "Line items input screen on mobile",
+          "width": 296,
+          "height": 147
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Exact CA tax total",
+        "body": "Live total: $1,500.00 subtotal, $108.75 sales tax, and $1,608.75 grand total.",
+        "image": {
+          "src": "/assets/story/us-freelance-invoice-generator/result-390.png",
+          "alt": "Calculated invoice subtotal, California sales tax, and grand total",
+          "width": 334,
+          "height": 232
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Check local rates",
+        "body": "Dropdown uses statewide base rates. Verify city or county surcharges before invoicing.",
+        "image": {
+          "src": "/assets/story/us-freelance-invoice-generator/result-390.png",
+          "alt": "Invoice totals and print button on mobile",
+          "width": 334,
+          "height": 232
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Print or save PDF",
+        "body": "Enter Business Name and Client Name, then open your clean letter-size PDF.",
+        "image": {
+          "src": "/assets/story/us-freelance-invoice-generator/input-390.png",
+          "alt": "US 1099 freelance invoice builder ready to print",
+          "width": 296,
+          "height": 147
+        }
+      }
+    ]
+  },
+  "landing": {
+    "title": "Free US 1099 Invoice Maker & PDF Builder | Tools Maya",
+    "description": "Build print-ready US 1099 freelance invoices with state sales tax, W-9 details, quarterly tax estimator, and expense tracking.",
+    "tagline": "Fast, private US freelance invoicing with sales tax, W-9 fields, and print-ready PDF output.",
+    "intro": [
+      "Create professional 1099 invoices with live line-item totals, state sales tax rates, and W-9 taxpayer details right in your browser."
+    ],
+    "features": [
+      ["Live line-item totals", "Edit descriptions, quantities, and rates without losing keyboard focus."],
+      ["Optional W-9 details", "Include legal name, entity classification, and TIN on the printed invoice."],
+      ["Quarterly tax estimator", "Plan federal and state estimated taxes with strict range validation."],
+      ["Expense tracking & reset", "Log deductible business expenses with receipt references and reset everything in one click."]
+    ],
+    "steps": [
+      ["Add details", "Select your currency and enter your business and client details."],
+      ["Enter line items", "Add each service description, quantity, and unit rate."],
+      ["Choose state tax", "Pick a US state if statewide sales tax applies to your invoice."],
+      ["Print or save PDF", "Click Print / Save PDF to open a clean letter-size invoice."]
+    ],
+    "limitations": "State sales tax options reflect statewide base rates only, not local city or county surcharges. Quarterly tax estimates are for planning only and do not replace professional tax advice."
+  },
+  "research": {
+    "keyword": "us 1099 freelance invoice generator",
+    "market": "US",
+    "ideaSource": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+    "volume": null,
+    "provider": "Not verified",
+    "checkedAt": "2026-12-31",
+    "selection": {
+      "chosenSlug": "us-freelance-invoice-generator",
+      "approvedAt": "2026-12-31",
+      "approval": "approved",
+      "discoveryMode": "rotation",
+      "candidates": [
+        {
+          "mode": "upgrade",
+          "slug": "us-freelance-invoice-generator",
+          "problem": "Typing in line items rebuilt the whole DOM and lost focus, print validation was unreachable due to fallback strings, quarterly tax and expense inputs accepted invalid values silently, and Clear All left W-9 data in localStorage.",
+          "change": "Update only affected line totals on input, enforce real Business/Client name validation, validate quarterly tax and expense inputs, guard window.open against popup blockers, and reset W-9 fields plus localStorage.",
+          "benefit": "Reliable typing UX, accurate error recovery, safe PDF printing, and complete data reset for US 1099 freelancers.",
+          "acceptance": "California 7.25% invoice on $1,500 yields $108.75 tax and $1,608.75 total; invalid print, negative income, over-100% rate, and negative expenses are rejected cleanly.",
+          "keyword": "us 1099 freelance invoice generator",
+          "evidence": [
+            {
+              "kind": "source",
+              "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Inspected live source tools/us-freelance-invoice-generator.js and identified 5 concrete bugs."
+            }
+          ],
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "finding",
+              "observation": "Missing real editorial guide, Web Story, and responsive worked-example screenshots.",
+              "evidenceUrls": ["https://toolsmaya.com/?tool=us-freelance-invoice-generator"]
+            },
+            "errors": {
+              "status": "finding",
+              "observation": "Line-item input wiped DOM on keystroke, print validation never triggered, quarterly tax and expense inputs lacked range validation, popup open lacked null check, and reset skipped W-9/localStorage.",
+              "evidenceUrls": ["https://toolsmaya.com/?tool=us-freelance-invoice-generator"]
+            },
+            "seo": {
+              "status": "finding",
+              "observation": "No verified editorial JSON or Web Story assets existed for this slug.",
+              "evidenceUrls": ["https://toolsmaya.com/?tool=us-freelance-invoice-generator"]
+            }
+          },
+          "scores": {
+            "demand": 16,
+            "gap": 18,
+            "search": 12,
+            "distinct": 11,
+            "feasibility": 15,
+            "privacy": 10,
+            "maintenance": 5
+          }
+        }
+      ]
+    }
+  },
+  "qualityReview": {
+    "userProblem": "Freelancers lose cursor focus while typing invoice lines, can print blank invoices silently, and hit silent zero coercion on bad tax/expense inputs.",
+    "originalValue": "Single-file invoice maker with W-9 details, state sales tax, quarterly estimator, expense tracker, and verified input validation.",
+    "limitations": "State sales tax dropdown covers base state rates only; local county/city rates and popup permissions require user checks.",
+    "intentDifference": "Landing page lets users build and print invoices right away; this guide walks through a verified California consulting example and validation tips.",
+    "testEvidence": "6 real browser test cases in scripts/release-tests/us-freelance-invoice-generator.mjs; GitHub CI capture run 52984838514 passed on a6d26d936ab872313e6e9019aa171ee257b79f7c.",
+    "verifiedClaims": [
+      {
+        "claim": "California 7.25% sales tax on $1,500.00 subtotal equals $108.75 tax and $1,608.75 total.",
+        "evidence": "GitHub CI capture run 52984838514 verified exact DOM output."
+      },
+      {
+        "claim": "Quarterly tax on $80,000 net income at 15.3% federal and 4.7% state equals $16,000.00 annual and $4,000.00 quarterly.",
+        "evidence": "scripts/release-tests/us-freelance-invoice-generator.mjs case 5."
+      }
+    ],
+    "readerReview": {
+      "problem": "US 1099 freelancers need reliable invoices with accurate state tax and quarterly planning without losing typed data.",
+      "practicalAction": "Follow the California consulting invoice example to verify subtotal, tax, and PDF export steps.",
+      "limitations": "Base state sales tax rates omit local surcharges; quarterly estimates are planning figures only.",
+      "troubleshooting": "If Print / Save PDF does nothing, verify Business Name and Client Name are filled and allow popups for this site.",
+      "sources": [
+        {
+          "url": "https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm",
+          "claim": "California base statewide sales tax rate reference."
+        },
+        {
+          "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center",
+          "claim": "IRS self-employment quarterly tax guidance."
+        }
+      ],
+      "testCases": [
+        "California consulting invoice computes exact subtotal, sales tax, and grand total",
+        "print button rejects empty Business Name and Client Name then recovers",
+        "quarterly tax estimator rejects negative income and recovers on valid input",
+        "rejects federal tax rate over 100 percent and non-positive expense amounts",
+        "quarterly tax estimator calculates exact combined federal and state payments",
+        "switching currency and removing a line item updates totals accurately"
+      ]
+    }
+  }
+}
