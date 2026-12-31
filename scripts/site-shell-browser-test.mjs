@@ -84,8 +84,19 @@ try {
    for(const slug of screenshotSlugs){
     const html=fs.readFileSync('stories/'+slug+'.html','utf8'),result=amp.validateString(html);
     assert.equal(result.status,'PASS',slug+' mobile story AMP '+JSON.stringify(result.errors));
-    assert.ok((await page.goto(baseURL+'/stories/'+slug,{waitUntil:'domcontentloaded'}))?.ok(),'Missing story '+slug);
-    await verifyMobileStoryScreenshots(page,slug,{discoverRequired:scope.includes(slug)});
+    // The deterministic shell test blocks external services. AMP stories
+    // require their official runtime to activate panels and run animations;
+    // allow exactly that CDN in a fresh story-only context.
+    const storyContext=await browser.newContext({viewport,serviceWorkers:'block'});
+    try{
+     await storyContext.route('**/*',r=>{
+      const origin=new URL(r.request().url()).origin;
+      return origin===new URL(baseURL).origin||origin==='https://cdn.ampproject.org'?r.continue():r.abort();
+     });
+     const storyPage=await storyContext.newPage();
+     assert.ok((await storyPage.goto(baseURL+'/stories/'+slug,{waitUntil:'domcontentloaded'}))?.ok(),'Missing story '+slug);
+     await verifyMobileStoryScreenshots(storyPage,slug,{discoverRequired:scope.includes(slug)});
+    }finally{await storyContext.close();}
    }
   }
   await context.close();
@@ -106,3 +117,4 @@ try {
  console.log('EXACT HOSTING RUNTIME PASS: '+scope.length+' tools, '+passed+' primary desktop/mobile browser cases.');
  console.log('Hosting presentation PASS: '+all.size+' unique blog links, '+pages.length+' paginated routes, shared sticky header/footer, real image decode and navigation.');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
+
