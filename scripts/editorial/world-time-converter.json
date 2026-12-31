@@ -1,0 +1,163 @@
+{
+  "title": "World Time Converter: DST-Safe Time Zone Tool | Tools Maya",
+  "description": "Convert dates and times across 10 major global cities with automatic Daylight Saving Time (DST) and half-hour offset support like IST (+5:30).",
+  "headline": "How to Convert Meeting Times Across Global Time Zones Without DST Errors",
+  "published": "2026-12-06",
+  "updated": "2026-12-31",
+  "sourceSha256": "0c04fb9217dc4d612e6105830824ca1e07d91c2b27e2e93551ec5620a62a99eb",
+  "sections": [
+    {
+      "heading": "Why fixed UTC offsets break real schedules",
+      "paragraphs": [
+        "Most quick time zone converters rely on static offsets, which fall apart the moment Daylight Saving Time shifts. Even worse, half-hour zones like India Standard Time (+5:30) often get rounded or formatted badly.",
+        "We rebuilt our World Time Converter on top of your browser's IANA Intl.DateTimeFormat API. That fixes the old double-offset bug, drops fractional hour strings for Mumbai, and adjusts winter and summer shifts automatically."
+      ]
+    },
+    {
+      "heading": "Worked example: New York to Mumbai in winter vs summer",
+      "paragraphs": [
+        "Pick New York (NYC) as your source city, Mumbai (BOM) as the target, and enter 2026-01-15 at 09:00. Because New York is on EST (-5) in January, Mumbai shows 7:30 PM IST on the same day, a +10h 30m difference.",
+        "Switch the date to 2026-07-15 at 09:00 without touching the cities. Now New York runs on EDT (-4), so Mumbai shifts automatically to 6:30 PM IST with a +9h 30m difference."
+      ]
+    },
+    {
+      "heading": "Handling next-day rollovers and quick swaps",
+      "paragraphs": [
+        "Late-afternoon calls from the US West Coast often land on the next morning in Asia. Enter 18:00 on 2026-01-15 in Los Angeles targeting Tokyo, and the converter displays 11:00 AM JST labeled Next day with a +17h difference.",
+        "Use the Swap cities button to reverse any pair in one click, or tap any card in the Live World Clocks grid to jump that city straight into the source slot. Copy result puts a clean summary on your clipboard."
+      ]
+    },
+    {
+      "heading": "Good checks before sending a calendar invite",
+      "paragraphs": [
+        "The converter relies on your device's system clock and IANA timezone database, so make sure your OS timezone updates stay current. Double-check around DST transition nights (typically 2:00 AM local time), when a local wall-clock hour can repeat or skip."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "Why does New York to Mumbai change from +10h 30m to +9h 30m?",
+      "New York observes Daylight Saving Time (EST in winter, EDT in summer), while Mumbai stays on IST (+5:30) all year. The tool adjusts that one-hour shift automatically based on the date you pick."
+    ],
+    [
+      "Does it support half-hour time zones like India?",
+      "It uses IANA zone names like Asia/Kolkata, so +5:30 offsets display cleanly in minutes instead of decimal hours."
+    ],
+    [
+      "What happens if I clear the date or leave a field blank?",
+      "The tool hides any previous output, shows a clear validation message, and disables the Copy result button until you enter a valid date and time."
+    ],
+    [
+      "How can I quickly check what time it is right now?",
+      "Click Use current time to load the live date and time for your chosen source city and convert it immediately."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "IANA Time Zone Database",
+      "url": "https://www.iana.org/time-zones"
+    },
+    {
+      "label": "MDN Intl.DateTimeFormat Reference",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat"
+    }
+  ],
+  "example": {
+    "input": "2026-01-15 at 09:00 in New York (NYC) converted to Mumbai (BOM)",
+    "expected": "7:30 PM IST on Thu, Jan 15, 2026 (+10h 30m, Same day)."
+  },
+  "landing": {
+    "title": "World Time Converter | Live Clocks & DST-Safe Meeting Tool",
+    "description": "Convert dates and times between 10 major cities with automatic Daylight Saving Time handling, half-hour offsets, and one-click city swapping.",
+    "tagline": "DST-safe time zone conversions and live clocks for global scheduling.",
+    "intro": "Convert any future date and time between New York, London, Paris, Berlin, Tokyo, Sydney, Dubai, Mumbai, Los Angeles, and Singapore using accurate IANA time zones.",
+    "features": [
+      "Live world clocks across 10 major global cities",
+      "Automatic Daylight Saving Time (EST/EDT, GMT/BST, PST/PDT) adjustments",
+      "Accurate half-hour offset support for Mumbai (IST +5:30)",
+      "One-click Swap cities, Use current time, and Copy result controls"
+    ],
+    "steps": [
+      "Pick a source city and a target city (or click any card in the Live World Clocks grid).",
+      "Enter a calendar date and 24-hour time, or click Use current time.",
+      "Click Convert to see the exact target time, hour difference, and day shift."
+    ],
+    "limitations": [
+      "Includes 10 major cities rather than every small local municipality.",
+      "Relies on your device's built-in IANA timezone database and system clock."
+    ]
+  },
+  "qualityReview": {
+    "userProblem": "The previous converter double-applied UTC offsets, ignored Daylight Saving Time, displayed decimal hours for Mumbai (+5.5), and lacked a custom date/time picker.",
+    "originalValue": "Rebuilt on Intl.DateTimeFormat IANA timezones with custom date/time conversion, swap, copy, clear, and honest validation.",
+    "limitations": "Covers 10 major cities and depends on the browser's IANA database.",
+    "intentDifference": "Landing page focuses on fast conversion; the guide walks through winter vs summer DST shifts and next-day rollovers.",
+    "testEvidence": "Verified winter EST->IST, summer EDT->IST, next-day LA->Tokyo rollover, swap, empty-input recovery, and clear/reset.",
+    "verifiedClaims": [
+      {
+        "claim": "2026-01-15 09:00 New York converts to 7:30 PM IST in Mumbai (+10h 30m).",
+        "evidence": "Verified with Node Intl.DateTimeFormat unit run and 6-case release test."
+      },
+      {
+        "claim": "2026-07-15 09:00 New York converts to 6:30 PM IST in Mumbai (+9h 30m).",
+        "evidence": "Verified with Node Intl.DateTimeFormat unit run and 6-case release test."
+      }
+    ],
+    "readerReview": {
+      "problem": "Scheduling calls across global time zones without DST mistakes or broken half-hour offsets.",
+      "practicalAction": "Pick source and target cities, enter the meeting date and 24-hour time, and copy the verified summary.",
+      "limitations": "Covers 10 major cities and relies on the browser's system clock and IANA timezone data.",
+      "troubleshooting": "If Copy result is disabled or no output appears, confirm both date and time fields contain valid values.",
+      "sources": [
+        {
+          "url": "https://www.iana.org/time-zones",
+          "claim": "IANA maintains the global timezone rules used by browsers."
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat",
+          "claim": "Intl.DateTimeFormat provides native IANA timezone conversion in modern browsers."
+        }
+      ],
+      "testCases": [
+        "Winter EST to IST conversion (New York to Mumbai)",
+        "Summer DST EDT to IST conversion",
+        "Next-day rollover conversion (Los Angeles to Tokyo)",
+        "Swap cities reverses source and target",
+        "Empty date invalid input clears output and disables copy",
+        "Clear button reset and Use current time recovery"
+      ]
+    }
+  },
+  "research": {
+    "selection": {
+      "chosenSlug": "world-time-converter",
+      "approvedAt": "2026-12-31",
+      "approval": "approved",
+      "discoveryMode": "rotation",
+      "candidates": [
+        {
+          "slug": "world-time-converter",
+          "mode": "repair",
+          "lane": "oldest",
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "finding",
+              "observation": "Lacked custom date/time picker, swap button, copy button, and time-difference display.",
+              "evidenceUrls": ["https://toolsmaya.com/tools/world-time-converter"]
+            },
+            "errors": {
+              "status": "finding",
+              "observation": "formatTime double-applied utcOffset after toLocaleString, ignored DST, and produced decimal hours for Mumbai (+5.5).",
+              "evidenceUrls": ["https://toolsmaya.com/tools/world-time-converter"]
+            },
+            "seo": {
+              "status": "no-finding",
+              "observation": "Existing route and metadata preserved; updated guide clarifies DST and half-hour zone behavior.",
+              "evidenceUrls": ["https://toolsmaya.com/blog/world-time-converter"]
+            }
+          }
+        }
+      ]
+    }
+  }
+}
