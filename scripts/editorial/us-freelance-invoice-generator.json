@@ -141,16 +141,40 @@
       "Create professional 1099 invoices with live line-item totals, state sales tax rates, and W-9 taxpayer details right in your browser."
     ],
     "features": [
-      ["Live line-item totals", "Edit descriptions, quantities, and rates without losing keyboard focus."],
-      ["Optional W-9 details", "Include legal name, entity classification, and TIN on the printed invoice."],
-      ["Quarterly tax estimator", "Plan federal and state estimated taxes with strict range validation."],
-      ["Expense tracking & reset", "Log deductible business expenses with receipt references and reset everything in one click."]
+      [
+        "Live line-item totals",
+        "Edit descriptions, quantities, and rates without losing keyboard focus."
+      ],
+      [
+        "Optional W-9 details",
+        "Include legal name, entity classification, and TIN on the printed invoice."
+      ],
+      [
+        "Quarterly tax estimator",
+        "Plan federal and state estimated taxes with strict range validation."
+      ],
+      [
+        "Expense tracking & reset",
+        "Log deductible business expenses with receipt references and reset everything in one click."
+      ]
     ],
     "steps": [
-      ["Add details", "Select your currency and enter your business and client details."],
-      ["Enter line items", "Add each service description, quantity, and unit rate."],
-      ["Choose state tax", "Pick a US state if statewide sales tax applies to your invoice."],
-      ["Print or save PDF", "Click Print / Save PDF to open a clean letter-size invoice."]
+      [
+        "Add details",
+        "Select your currency and enter your business and client details."
+      ],
+      [
+        "Enter line items",
+        "Add each service description, quantity, and unit rate."
+      ],
+      [
+        "Choose state tax",
+        "Pick a US state if statewide sales tax applies to your invoice."
+      ],
+      [
+        "Print or save PDF",
+        "Click Print / Save PDF to open a clean letter-size invoice."
+      ]
     ],
     "limitations": "State sales tax options reflect statewide base rates only, not local city or county surcharges. Quarterly tax estimates are for planning only and do not replace professional tax advice."
   },
@@ -223,17 +247,23 @@
             "missingFeatures": {
               "status": "finding",
               "observation": "Missing real editorial guide, Web Story, and responsive worked-example screenshots.",
-              "evidenceUrls": ["https://toolsmaya.com/?tool=us-freelance-invoice-generator"]
+              "evidenceUrls": [
+                "https://toolsmaya.com/?tool=us-freelance-invoice-generator"
+              ]
             },
             "errors": {
               "status": "finding",
               "observation": "Line-item input wiped DOM on keystroke, print validation never triggered, quarterly tax and expense inputs lacked range validation, popup open lacked null check, and reset skipped W-9/localStorage.",
-              "evidenceUrls": ["https://toolsmaya.com/?tool=us-freelance-invoice-generator"]
+              "evidenceUrls": [
+                "https://toolsmaya.com/?tool=us-freelance-invoice-generator"
+              ]
             },
             "seo": {
               "status": "finding",
               "observation": "No verified editorial JSON or Web Story assets existed for this slug.",
-              "evidenceUrls": ["https://toolsmaya.com/?tool=us-freelance-invoice-generator"]
+              "evidenceUrls": [
+                "https://toolsmaya.com/?tool=us-freelance-invoice-generator"
+              ]
             }
           },
           "scores": {
@@ -256,7 +286,43 @@
           "keyword": "favicon generator",
           "evidence": [
             {
-              "kind": "source",
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=favicon-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Checked source in oldest eligible rotation lane."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/?tool=favicon-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Checked source in oldest eligible rotation lane."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/?tool=favicon-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Search volume Not verified (no paid keyword API connected)."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/?tool=favicon-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Checked source in oldest eligible rotation lane."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=favicon-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Checked source in oldest eligible rotation lane."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=favicon-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Checked source in oldest eligible rotation lane."
+            },
+            {
+              "kind": "maintenance",
               "url": "https://toolsmaya.com/?tool=favicon-generator",
               "checkedAt": "2026-12-31",
               "observed": "Checked source in oldest eligible rotation lane."
@@ -266,17 +332,23 @@
             "missingFeatures": {
               "status": "finding",
               "observation": "No verified editorial JSON or Web Story assets existed.",
-              "evidenceUrls": ["https://toolsmaya.com/?tool=favicon-generator"]
+              "evidenceUrls": [
+                "https://toolsmaya.com/?tool=favicon-generator"
+              ]
             },
             "errors": {
               "status": "no-finding",
               "observation": "No obvious runtime error found in initial read-only inspection.",
-              "evidenceUrls": ["https://toolsmaya.com/?tool=favicon-generator"]
+              "evidenceUrls": [
+                "https://toolsmaya.com/?tool=favicon-generator"
+              ]
             },
             "seo": {
               "status": "finding",
               "observation": "Missing verified editorial guide and Web Story.",
-              "evidenceUrls": ["https://toolsmaya.com/?tool=favicon-generator"]
+              "evidenceUrls": [
+                "https://toolsmaya.com/?tool=favicon-generator"
+              ]
             }
           },
           "scores": {
@@ -299,7 +371,43 @@
           "keyword": "mortgage hoa simulator",
           "evidence": [
             {
-              "kind": "source",
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=mortgage-hoa-simulator",
+              "checkedAt": "2026-12-31",
+              "observed": "Checked source in opportunity rotation lane."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/?tool=mortgage-hoa-simulator",
+              "checkedAt": "2026-12-31",
+              "observed": "Checked source in opportunity rotation lane."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/?tool=mortgage-hoa-simulator",
+              "checkedAt": "2026-12-31",
+              "observed": "Search volume Not verified (no paid keyword API connected)."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/?tool=mortgage-hoa-simulator",
+              "checkedAt": "2026-12-31",
+              "observed": "Checked source in opportunity rotation lane."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=mortgage-hoa-simulator",
+              "checkedAt": "2026-12-31",
+              "observed": "Checked source in opportunity rotation lane."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=mortgage-hoa-simulator",
+              "checkedAt": "2026-12-31",
+              "observed": "Checked source in opportunity rotation lane."
+            },
+            {
+              "kind": "maintenance",
               "url": "https://toolsmaya.com/?tool=mortgage-hoa-simulator",
               "checkedAt": "2026-12-31",
               "observed": "Checked source in opportunity rotation lane."
@@ -309,17 +417,23 @@
             "missingFeatures": {
               "status": "finding",
               "observation": "No verified editorial JSON or Web Story assets existed.",
-              "evidenceUrls": ["https://toolsmaya.com/?tool=mortgage-hoa-simulator"]
+              "evidenceUrls": [
+                "https://toolsmaya.com/?tool=mortgage-hoa-simulator"
+              ]
             },
             "errors": {
               "status": "no-finding",
               "observation": "Initial read-only check showed buildModel() coerces invalid inputs to 0.",
-              "evidenceUrls": ["https://toolsmaya.com/?tool=mortgage-hoa-simulator"]
+              "evidenceUrls": [
+                "https://toolsmaya.com/?tool=mortgage-hoa-simulator"
+              ]
             },
             "seo": {
               "status": "finding",
               "observation": "Missing verified editorial guide and Web Story.",
-              "evidenceUrls": ["https://toolsmaya.com/?tool=mortgage-hoa-simulator"]
+              "evidenceUrls": [
+                "https://toolsmaya.com/?tool=mortgage-hoa-simulator"
+              ]
             }
           },
           "scores": {
@@ -343,6 +457,42 @@
           "evidence": [
             {
               "kind": "demand",
+              "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center",
+              "checkedAt": "2026-12-31",
+              "observed": "IRS self-employment guidance covers deductible business expenses."
+            },
+            {
+              "kind": "gap",
+              "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center",
+              "checkedAt": "2026-12-31",
+              "observed": "IRS self-employment guidance covers deductible business expenses."
+            },
+            {
+              "kind": "search",
+              "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center",
+              "checkedAt": "2026-12-31",
+              "observed": "Search volume Not verified (no paid keyword API connected)."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center",
+              "checkedAt": "2026-12-31",
+              "observed": "IRS self-employment guidance covers deductible business expenses."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center",
+              "checkedAt": "2026-12-31",
+              "observed": "IRS self-employment guidance covers deductible business expenses."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center",
+              "checkedAt": "2026-12-31",
+              "observed": "IRS self-employment guidance covers deductible business expenses."
+            },
+            {
+              "kind": "maintenance",
               "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center",
               "checkedAt": "2026-12-31",
               "observed": "IRS self-employment guidance covers deductible business expenses."
@@ -372,6 +522,42 @@
               "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
               "checkedAt": "2026-12-31",
               "observed": "Complements existing US freelance invoicing workflows."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Complements existing US freelance invoicing workflows."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Search volume Not verified (no paid keyword API connected)."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Complements existing US freelance invoicing workflows."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Complements existing US freelance invoicing workflows."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Complements existing US freelance invoicing workflows."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Complements existing US freelance invoicing workflows."
             }
           ],
           "scores": {
@@ -395,6 +581,42 @@
           "evidence": [
             {
               "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Direct follow-up utility for overdue 1099 invoices."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Direct follow-up utility for overdue 1099 invoices."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Search volume Not verified (no paid keyword API connected)."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Direct follow-up utility for overdue 1099 invoices."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Direct follow-up utility for overdue 1099 invoices."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Direct follow-up utility for overdue 1099 invoices."
+            },
+            {
+              "kind": "maintenance",
               "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
               "checkedAt": "2026-12-31",
               "observed": "Direct follow-up utility for overdue 1099 invoices."
