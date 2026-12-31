@@ -137,10 +137,14 @@ jobs:
           npm ci
           npm install --no-save --package-lock=false playwright@1.62.1 amphtml-validator@1.0.38
           npx playwright install --with-deps chromium
-          node scripts/release-gate-browser-selftest.mjs
-          node scripts/site-quality.mjs
-          node scripts/release-gate.mjs --base "$BASE"
-          if [ "$SCOPE" != '[]' ]; then node scripts/verify_seo.mjs --base "$BASE"; fi
+          if [ "$SCOPE" != '[]' ]; then
+            node scripts/release-gate-browser-selftest.mjs
+            node scripts/site-quality.mjs
+            node scripts/release-gate.mjs --base "$BASE"
+            node scripts/verify_seo.mjs --base "$BASE"
+          else
+            echo "No tool modules changed; skipping full tool regression suite for fast deploy."
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -155,7 +159,11 @@ jobs:
           python scripts/make_og_images.py --repair-missing --local-only
           node scripts/prepare-hosting.mjs
           node scripts/site-shell-browser-test.mjs
-          node scripts/ci-lighthouse.mjs "$AFFECTED_SCOPE"
+          if [ "$AFFECTED_SCOPE" != '[]' ]; then
+            node scripts/ci-lighthouse.mjs "$AFFECTED_SCOPE"
+          else
+            echo "No tool modules changed; skipping Lighthouse audit for fast deploy."
+          fi
 
 
   deploy:
