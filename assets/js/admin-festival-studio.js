@@ -843,7 +843,34 @@ document.getElementById("autoAllBtn")?.addEventListener("click", () => {
   setSyncStatus(`All ${FESTIVALS.length} festivals enabled (3d before → 1d after) — 1 Firestore write!`);
 });
 
+function buildDefaultAutoSchedules() {
+  const nowTs = Date.now();
+  return FESTIVALS.map(f => {
+    const win = get2027ActiveWindow(f);
+    return {
+      id: `${f.id}_${nowTs}`,
+      festivalId: f.id,
+      customBadgeText: f.badgeText,
+      startMs: toStartMs(win.startDate),
+      endMs: toEndMs(win.endDate),
+      enabled: true,
+    };
+  });
+}
+
 if (adminIdToken && adminApiKey) { unlockStudio(adminIdToken, adminApiKey); loadCloudSchedules(); }
+// Ensure every festival is pre-scheduled with 3d before -> 1d after and ticked ON by default
+{
+  const existingIds = new Set(schedules.map(s => s.festivalId));
+  let added = false;
+  for (const def of buildDefaultAutoSchedules()) {
+    if (!existingIds.has(def.festivalId)) {
+      schedules.push(def);
+      added = true;
+    }
+  }
+  if (added) localStorage.setItem("tm_admin_fest_schedules", JSON.stringify(schedules));
+}
 renderRegions();
 renderCatalog();
 document.getElementById("jsonOut").value = JSON.stringify(buildPayload(), null, 2);
