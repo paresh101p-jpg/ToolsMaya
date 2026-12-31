@@ -371,11 +371,13 @@ function renderCatalog() {
           <img src="/assets/maya-3d/walk.webp" alt="Maya 3D" loading="lazy" />
         </div>
         <canvas class="fx-overflow mini-fx" data-id="${f.id}"></canvas>
-        <div class="glassy-pill">
-          <div class="g-tab active"><span>🏠</span><span>Home</span><div class="g-dot" style="background:${f.primary}"></div></div>
-          <div class="g-tab"><span>🧭</span><span>Explore</span><div class="g-dot"></div></div>
-          <div class="g-tab"><span>🔖</span><span>Saved</span><div class="g-dot"></div></div>
-          <div class="g-tab"><span>⚙️</span><span>Settings</span><div class="g-dot"></div></div>
+        <div class="glassy-pill" data-active-tab="0" style="--dome-x:10%;">
+          <div class="g-dome"></div>
+          <button type="button" class="g-tab active" data-tab-idx="0"><svg viewBox="0 0 24 24"><path d="M12 3l8 7v10a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1V10l8-7z"/></svg><span>Home</span><div class="g-dot"></div></button>
+          <button type="button" class="g-tab" data-tab-idx="1"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm2.2 12.2L8 16l1.8-6.2L16 8l-1.8 6.2z"/></svg><span>Explore</span><div class="g-dot"></div></button>
+          <button type="button" class="g-tab" data-tab-idx="2"><svg viewBox="0 0 24 24"><path d="M19 18l2 1V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2h10a2 2 0 0 1 2 2v11zM15 7H5a2 2 0 0 0-2 2v12l7-3 7 3V9a2 2 0 0 0-2-2z"/></svg><span>Saved</span><div class="g-dot"></div></button>
+          <button type="button" class="g-tab is-maya" data-tab-idx="3"><div class="g-maya-orb">✦</div><span>Maya</span><div class="g-dot"></div></button>
+          <button type="button" class="g-tab" data-tab-idx="4"><svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.43 7.43 0 0 0 .05-.94 7.43 7.43 0 0 0-.05-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7.14 7.14 0 0 0-1.63-.94l-.36-2.54a.49.49 0 0 0-.48-.41h-3.84a.49.49 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.56-1.63.94l-2.39-.96a.5.5 0 0 0-.59.22L2.7 8.87a.5.5 0 0 0 .12.61l2.03 1.58a7.43 7.43 0 0 0-.05.94c0 .32.02.64.05.94l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32c.13.22.39.3.59.22l2.39-.96c.5.38 1.04.7 1.63.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .43-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.63-.94l2.39.96c.22.08.46 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg><span>Settings</span><div class="g-dot"></div></button>
         </div>
       </div>
       <div class="date-row">
@@ -879,6 +881,16 @@ setInterval(refreshStatusBadges, 5000);
 document.getElementById("regionChips").addEventListener("click", (e) => {
   const btn = e.target.closest("[data-region]");
   if (btn) setRegion(btn.getAttribute("data-region"));
+});
+document.getElementById("catalogGrid").addEventListener("click", (e) => {
+  const tabBtn = e.target.closest(".g-tab[data-tab-idx]");
+  if (!tabBtn) return;
+  const pill = tabBtn.closest(".glassy-pill");
+  const idx = Number(tabBtn.getAttribute("data-tab-idx"));
+  if (pill && Number.isFinite(idx)) {
+    pill.querySelectorAll(".g-tab").forEach(b => b.classList.toggle("active", b === tabBtn));
+    pill.style.setProperty("--dome-x", `${(idx + 0.5) * 20}%`);
+  }
 });
 document.getElementById("catalogGrid").addEventListener("change", (e) => {
   const t = e.target;

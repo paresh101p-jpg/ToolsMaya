@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -86,10 +86,25 @@
     box-shadow: 0 8px 20px rgba(15,118,110,.15);
   }
   .glassy-pill canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .g-tab { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; font-weight: 600; opacity: .66; color: inherit; }
-  .g-tab.active { opacity: 1; font-weight: 800; }
-  .g-tab .g-dot { width: 0; height: 2.5px; border-radius: 99px; background: #10b981; transition: width .2s; }
-  .g-tab.active .g-dot { width: 10px; }
+  .g-tab { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 9.5px; font-weight: 600; opacity: .66; color: inherit; cursor: pointer; background: transparent; border: 0; padding: 6px 2px; transition: opacity .2s, transform .2s; }
+  .g-tab svg { width: 19px; height: 19px; fill: currentColor; }
+  .g-tab.active { opacity: 1; font-weight: 800; transform: translateY(-2px); color: var(--fest-c1, #5eead4); }
+  .g-tab .g-dot { width: 0; height: 2.5px; border-radius: 99px; background: var(--fest-c1, #10b981); box-shadow: 0 0 8px var(--fest-c1, #10b981); transition: width .22s; }
+  .g-tab.active .g-dot { width: 12px; }
+  .g-tab.is-maya { opacity: 1; }
+  .g-maya-orb {
+    width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; color: #fff;
+    background: radial-gradient(circle at 32% 28%, #a5f3fc, var(--fest-c1, #6366f1) 52%, #312e81 100%);
+    border: 1.5px solid rgba(255,255,255,.7);
+    box-shadow: 0 0 14px var(--fest-c1, #6366f1), inset 0 2px 5px rgba(255,255,255,.55);
+  }
+  .g-dome {
+    position: absolute; bottom: 0; left: var(--dome-x, 10%); width: 20%; height: 66px; transform: translateX(-50%);
+    pointer-events: none; z-index: 1; transition: left .36s cubic-bezier(.34,1.35,.5,1);
+    background: radial-gradient(ellipse 75% 88% at 50% 100%, color-mix(in srgb, var(--fest-c1, #10b981) 46%, transparent) 0%, color-mix(in srgb, var(--fest-c1, #10b981) 18%, transparent) 52%, transparent 78%);
+    border-top: 2px solid color-mix(in srgb, var(--fest-c1, #10b981) 82%, #ffffff);
+    border-radius: 50% 50% 0 0 / 38px 38px 0 0;
+  }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; margin-top: 14px; }
   .fest-card {
@@ -171,7 +186,7 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="/assets/js/admin-festival-studio.js?v=20261231a"></script>
+<script src="/assets/js/admin-festival-studio.js?v=20261231b"></script>
 </body>
 </html>
 
