@@ -147,6 +147,20 @@ function get2027Range(f) {
   return { startDate: `${sYear}-${f.startMmDd}`, endDate: `2027-${f.endMmDd}` };
 }
 
+// Compute active display window: 3 days BEFORE start -> 1 day AFTER end (min 5 days for a 1-day festival)
+function shiftDateStr(dStr, days) {
+  const [y, m, d] = dStr.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + days));
+  return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+}
+function get2027ActiveWindow(f) {
+  const r = get2027Range(f);
+  return {
+    startDate: shiftDateStr(r.startDate, -3),
+    endDate: shiftDateStr(r.endDate, 1),
+  };
+}
+
 // Sort by closest upcoming date from today
 function daysUntilNext(f) {
   const now = new Date();
@@ -810,6 +824,24 @@ document.getElementById("copyBtn").onclick = async () => {
   await navigator.clipboard.writeText(JSON.stringify(buildPayload(), null, 2));
   setSyncStatus("JSON Copied!");
 };
+document.getElementById("autoAllBtn")?.addEventListener("click", () => {
+  const nowTs = Date.now();
+  schedules = FESTIVALS.map(f => {
+    const win = get2027ActiveWindow(f);
+    return {
+      id: `${f.id}_${nowTs}`,
+      festivalId: f.id,
+      customBadgeText: f.badgeText,
+      startMs: toStartMs(win.startDate),
+      endMs: toEndMs(win.endDate),
+      enabled: true,
+    };
+  });
+  saveAndSync();
+  renderCatalog();
+  refreshStatusBadges();
+  setSyncStatus(`All ${FESTIVALS.length} festivals enabled (3d before → 1d after) — 1 Firestore write!`);
+});
 
 if (adminIdToken && adminApiKey) { unlockStudio(adminIdToken, adminApiKey); loadCloudSchedules(); }
 renderRegions();
