@@ -2401,4 +2401,130 @@ body.hs-open .tm-scroll-nav{display:none!important}
  .tm-theme-wave-ring{display:none!important}
 }
 
+/* Comprehensive Dark Mode contrast fixes (eliminates leftover white backgrounds & dark unreadable text) */
+[data-theme="dark"] .tool-card[style*="padding:0"]{
+ background:var(--surface,#0f172a)!important;
+ border-color:rgba(148,163,184,.22)!important;
+ color:#f1f5f9!important;
+}
+[data-theme="dark"] .tm-ai-select,
+[data-theme="dark"] .tm-ai-input{
+ background:#0f172a!important;
+ border-color:#334155!important;
+ color:#f1f5f9!important;
+}
+[data-theme="dark"] .tm-ai-select option{
+ background:#0f172a;
+ color:#f1f5f9;
+}
+[data-theme="dark"] .tm-ai-btn,
+[data-theme="dark"] .tm-ai-copy,
+[data-theme="dark"] .tm-ai-reset{
+ background:#1e293b!important;
+ border-color:#334155!important;
+ color:#f1f5f9!important;
+}
+[data-theme="dark"] .tm-share-menu{
+ background:#0f172a!important;
+ border-color:rgba(129,140,248,.42)!important;
+ box-shadow:0 18px 40px rgba(0,0,0,.55)!important;
+}
+[data-theme="dark"] .tm-share-menu a,
+[data-theme="dark"] .tm-share-menu button{
+ background:#1e293b!important;
+ border-color:#334155!important;
+ color:#f1f5f9!important;
+}
+[data-theme="dark"] .tm-share-menu a:hover,
+[data-theme="dark"] .tm-share-menu button:hover{
+ background:rgba(99,102,241,.24)!important;
+ border-color:#818cf8!important;
+ color:#ffffff!important;
+}
+[data-theme="dark"] .tool-footer .btn-ghost{
+ background:#1e293b!important;
+ border-color:#475569!important;
+ color:#f1f5f9!important;
+}
+[data-theme="dark"] #tool-guide-link{
+ background:rgba(99,102,241,.2)!important;
+ border-color:#818cf8!important;
+ color:#e0e7ff!important;
+}
+[data-theme="dark"] #tool-bookmark-btn{
+ background:rgba(245,158,11,.18)!important;
+ border-color:#fbbf24!important;
+ color:#fde68a!important;
+}
+[data-theme="dark"] .tool-workspace input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+[data-theme="dark"] .tool-workspace select,
+[data-theme="dark"] .tool-workspace textarea{
+ background:#0f172a!important;
+ border-color:#334155!important;
+ color:#f1f5f9!important;
+}
+[data-theme="dark"] .tool-workspace input::placeholder,
+[data-theme="dark"] .tool-workspace textarea::placeholder{
+ color:#94a3b8!important;
+ opacity:1;
+}
+[data-theme="dark"] .tool-workspace option{
+ background:#0f172a;
+ color:#f1f5f9;
+}
+[data-theme="dark"] .tool-workspace label,
+[data-theme="dark"] .tool-workspace legend,
+[data-theme="dark"] .tool-workspace th,
+[data-theme="dark"] .tool-workspace td{
+ color:#e2e8f0;
+}
+[data-theme="dark"] .tool-workspace [style*="background:#fff"],
+[data-theme="dark"] .tool-workspace [style*="background: #fff"],
+[data-theme="dark"] .tool-workspace [style*="background:#f8fafc"],
+[data-theme="dark"] .tool-workspace [style*="background: #f8fafc"],
+[data-theme="dark"] .tool-workspace [style*="background:#f1f5f9"],
+[data-theme="dark"] .tool-workspace [style*="background: #f1f5f9"],
+[data-theme="dark"] .tool-workspace [style*="background-color:#fff"],
+[data-theme="dark"] .tool-workspace [style*="background-color: #fff"],
+[data-theme="dark"] .tool-workspace [style*="background-color:#f8fafc"],
+[data-theme="dark"] .tool-workspace [style*="background-color: #f8fafc"],
+[data-theme="dark"] .tool-workspace [style*="background-color:#f1f5f9"],
+[data-theme="dark"] .tool-workspace [style*="background-color: #f1f5f9"]{
+ background:#111827!important;
+ color:#f1f5f9!important;
+ border-color:#334155!important;
+}
+[data-theme="dark"] .tool-workspace [style*="color:#000"],
+[data-theme="dark"] .tool-workspace [style*="color: #000"],
+[data-theme="dark"] .tool-workspace [style*="color:#0f172a"],
+[data-theme="dark"] .tool-workspace [style*="color: #0f172a"],
+[data-theme="dark"] .tool-workspace [style*="color:#111"],
+[data-theme="dark"] .tool-workspace [style*="color: #111"],
+[data-theme="dark"] .tool-workspace [style*="color:#1e293b"],
+[data-theme="dark"] .tool-workspace [style*="color: #1e293b"],
+[data-theme="dark"] .tool-workspace [style*="color:#334155"],
+[data-theme="dark"] .tool-workspace [style*="color: #334155"],
+[data-theme="dark"] .tool-workspace [style*="color:#374151"],
+[data-theme="dark"] .tool-workspace [style*="color: #374151"],
+[data-theme="dark"] .tool-workspace [style*="color:#1f2937"],
+[data-theme="dark"] .tool-workspace [style*="color: #1f2937"]{
+ color:#f1f5f9!important;
+}
+
+/* Light Mode crisp contrast safeguards */
+[data-theme="light"] .tool-workspace input::placeholder,
+[data-theme="light"] .tool-workspace textarea::placeholder{
+ color:#64748b!important;
+ opacity:1;
+}
+[data-theme="light"] .hs-windowbar{
+ color:#0f172a;
+}
+[data-theme="light"] .hs-window-desc,
+[data-theme="light"] .hs-desc-drawer,
+[data-theme="light"] .hs-windowbar-crumb #active-tool-breadcrumb,
+[data-theme="light"] .hs-windowbar-crumb #active-tool-breadcrumb a{
+ color:#475569!important;
+}
+
 
