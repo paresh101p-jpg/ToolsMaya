@@ -241,6 +241,12 @@
               "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
               "checkedAt": "2026-12-31",
               "observed": "Covered by scripts/release-tests/us-freelance-invoice-generator.mjs."
+            },
+            {
+              "kind": "bug",
+              "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Line-item input wiped DOM focus, print validation was unreachable, quarterly tax and expense inputs lacked range validation, popup open lacked null check, and reset skipped W-9/localStorage."
             }
           ],
           "upgradeReview": {
