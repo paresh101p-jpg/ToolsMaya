@@ -155,22 +155,21 @@
     "title": "World Time Converter | Live Clocks & DST-Safe Meeting Tool",
     "description": "Convert dates and times between 10 major cities with automatic Daylight Saving Time handling, half-hour offsets, and one-click city swapping.",
     "tagline": "DST-safe time zone conversions and live clocks for global scheduling.",
-    "intro": "Convert any future date and time between New York, London, Paris, Berlin, Tokyo, Sydney, Dubai, Mumbai, Los Angeles, and Singapore using accurate IANA time zones.",
+    "intro": [
+      "Convert any future date and time between New York, London, Paris, Berlin, Tokyo, Sydney, Dubai, Mumbai, Los Angeles, and Singapore using accurate IANA time zones."
+    ],
     "features": [
-      "Live world clocks across 10 major global cities",
-      "Automatic Daylight Saving Time (EST/EDT, GMT/BST, PST/PDT) adjustments",
-      "Accurate half-hour offset support for Mumbai (IST +5:30)",
-      "One-click Swap cities, Use current time, and Copy result controls"
+      ["Live world clocks", "Check current local time across 10 major global hubs in one grid."],
+      ["Automatic DST handling", "Adjusts EST/EDT, GMT/BST, and PST/PDT shifts based on your selected date."],
+      ["Half-hour offset support", "Displays India Standard Time (IST +5:30) cleanly without decimal hours."],
+      ["Quick scheduling actions", "Swap cities, jump to current time, copy a clean summary, or clear stale output."]
     ],
     "steps": [
-      "Pick a source city and a target city (or click any card in the Live World Clocks grid).",
-      "Enter a calendar date and 24-hour time, or click Use current time.",
-      "Click Convert to see the exact target time, hour difference, and day shift."
+      ["Select cities", "Pick a source city and target city, or click any card in the Live World Clocks grid."],
+      ["Enter date and time", "Choose a calendar date and 24-hour time, or click Use current time."],
+      ["Convert and share", "Click Convert to see the exact target time, difference, day shift, and copy button."]
     ],
-    "limitations": [
-      "Includes 10 major cities rather than every small local municipality.",
-      "Relies on your device's built-in IANA timezone database and system clock."
-    ]
+    "limitations": "Includes 10 major cities and relies on your device's built-in IANA timezone database and system clock."
   },
   "qualityReview": {
     "userProblem": "The previous converter double-applied UTC offsets, ignored Daylight Saving Time, displayed decimal hours for Mumbai (+5.5), and lacked a custom date/time picker.",
@@ -247,7 +246,54 @@
               "evidenceUrls": ["https://toolsmaya.com/blog/world-time-converter"]
             }
           }
-        }
+        },
+        {
+          "slug": "credit-card-utilization-calculator",
+          "mode": "upgrade",
+          "lane": "traffic",
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "no-finding",
+              "observation": "Existing multi-card gauge and paydown advice present in preliminary source review.",
+              "evidenceUrls": ["https://toolsmaya.com/tools/credit-card-utilization-calculator"]
+            },
+            "errors": {
+              "status": "no-finding",
+              "observation": "No obvious calculation crash observed in initial read-only inspection.",
+              "evidenceUrls": ["https://toolsmaya.com/tools/credit-card-utilization-calculator"]
+            },
+            "seo": {
+              "status": "no-finding",
+              "observation": "Live route and metadata intact; traffic not verified.",
+              "evidenceUrls": ["https://toolsmaya.com/tools/credit-card-utilization-calculator"]
+            }
+          }
+        },
+        {
+          "slug": "mortgage-hoa-simulator",
+          "mode": "upgrade",
+          "lane": "opportunity",
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "no-finding",
+              "observation": "Already includes amortization, escrow, HOA, PMI, extra payments, and biweekly acceleration.",
+              "evidenceUrls": ["https://toolsmaya.com/tools/mortgage-hoa-simulator"]
+            },
+            "errors": {
+              "status": "no-finding",
+              "observation": "No obvious calculation bug in preliminary source read.",
+              "evidenceUrls": ["https://toolsmaya.com/tools/mortgage-hoa-simulator"]
+            },
+            "seo": {
+              "status": "no-finding",
+              "observation": "Existing route intact; lower priority than verified double-offset timezone bug.",
+              "evidenceUrls": ["https://toolsmaya.com/tools/mortgage-hoa-simulator"]
+            }
+          }
+        },
+        { "slug": "meeting-time-overlap-finder", "mode": "new" },
+        { "slug": "unix-timestamp-batch-converter", "mode": "new" },
+        { "slug": "dst-transition-date-lookup", "mode": "new" }
       ]
     }
   }
