@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 export const MOBILE_MAX=768;
 const stages=['input','result'];
 const url=(s,t,w)=>'/assets/story/'+s+'/'+t+'-'+w+'.png';
@@ -9,18 +10,24 @@ const pngSignature=Buffer.from([137,80,78,71,13,10,26,10]);
 const attr=(tag,key)=>tag.match(new RegExp('\\b'+key+'="([^"]*)"','i'))?.[1];
 const css='<style id="tm-guide-device-screenshots">@media(max-width:768px){[data-maya-screenshot-device="desktop"]{display:none!important}}@media(min-width:769px){[data-maya-screenshot-device="mobile"]{display:none!important}}</style>';
 const title=t=>t==='input'?'Tool input for the worked example.':'Tool result for the worked example.';
-function capture(root,s,t,w){
+const fingerprint=b=>createHash('sha256').update(b).digest('hex').slice(0,16);
+function v2Story(root,slug){
+  const f=path.join(root,'stories',slug+'.html');
+  return fs.existsSync(f)&&/<amp-story\b[^>]*class="tm-story-v2"/i.test(fs.readFileSync(f,'utf8'));
+}
+function capture(root,s,t,w,versioned=false){
   const src=url(s,t,w),file=path.join(root,src.slice(1));
   if(!fs.existsSync(file))return null;
   const b=fs.readFileSync(file);
   if(b.length<=24||!b.subarray(0,8).equals(pngSignature)||b.toString('ascii',12,16)!=='IHDR')return null;
   const width=b.readUInt32BE(16),height=b.readUInt32BE(20);
-  return width>0&&height>0&&width<=w?{src,width,height}:null;
+  return width>0&&height>0&&width<=w?{src:src+(versioned?'?v='+fingerprint(b):''),width,height}:null;
 }
 const img=(c,t)=>'<img loading="lazy" decoding="async" src="'+c.src+'" alt="'+title(t)+'" width="'+c.width+'" height="'+c.height+'" style="max-width:100%;height:auto;border-radius:12px;display:block">';
 export function responsiveGuideScreenshots(html,slug,{root='.',cdn={}}={}){
   assert.match(slug,/^[a-z0-9-]+$/);
   const seen=new Set(),variants=new Map();let paired=0,single=0;
+  const versioned=v2Story(root,slug);
   for(const t of stages)for(const w of [390,1280]){
     const s=url(slug,t,w);variants.set(s,{t,w});variants.set('https://toolsmaya.com'+s,{t,w});
     const remote=cdn[s.slice(1)]?.url;
@@ -30,7 +37,7 @@ export function responsiveGuideScreenshots(html,slug,{root='.',cdn={}}={}){
     if(/data-maya-screenshot=|data-maya-screenshot-device=|data-seo-hero\b/i.test(figure))return figure;
     const tag=figure.match(/<img\b[^>]*>/i)?.[0],v=tag&&variants.get(attr(tag,'src'));
     if(!v)return figure;
-    const {t,w}=v,m=capture(root,slug,t,390),d=capture(root,slug,t,1280);
+    const {t,w}=v,m=capture(root,slug,t,390,versioned),d=capture(root,slug,t,1280,versioned);
     if(seen.has(t))return '';
     seen.add(t);
     const start='<figure data-maya-screenshot="'+t+'"',end='<figcaption>'+title(t)+'</figcaption></figure>';
@@ -71,8 +78,9 @@ export async function verifyGuideScreenshots(page,slug,width){
     const found=actual.filter(x=>x.stage===t);assert.equal(found.length,1,slug+' needs one '+t+' screenshot');
     const x=found[0];
     assert.ok(x.visible&&x.decoded&&x.fit,slug+' '+t+' missing, broken or overflows at '+width+'px');
-    assert.equal(x.mobile,url(slug,t,390));assert.equal(x.desktop,url(slug,t,1280));
-    assert.equal(new URL(x.src).pathname,url(slug,t,width<=MOBILE_MAX?390:1280),slug+' wrong device screenshot '+width+'px');
+    const expected=(w)=>{const src=url(slug,t,w);return src+(v2Story('.',slug)?'?v='+fingerprint(fs.readFileSync(src.slice(1))):'');};
+    assert.equal(x.mobile,expected(390));assert.equal(x.desktop,expected(1280));
+    const selected=new URL(x.src);assert.equal(selected.pathname+selected.search,expected(width<=MOBILE_MAX?390:1280),slug+' wrong device/image version '+width+'px');
   }
   console.log('RESPONSIVE SCREENSHOTS PASS '+slug+' '+width+'px (input + result)');
 }

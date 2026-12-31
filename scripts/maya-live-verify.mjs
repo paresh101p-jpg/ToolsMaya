@@ -28,6 +28,12 @@ function manifest(sha,slugs){
   assert.match(sha,/^[0-9a-f]{40}$/);
   const entries=paths(slugs);
   for(const s of screenshotCheckScope(slugs))if(!slugs.includes(s))entries.push({file:'blog/'+s+'.html',route:'/blog/'+s},{file:'stories/'+s+'.html',route:'/stories/'+s});
+  for(const slug of slugs)for(const name of ['input-390.png','result-390.png','input-1280.png','result-1280.png','discover-cover.png','discover-preview.png','discover-landscape.png','discover-square.png']){
+    const file='assets/story/'+slug+'/'+name;
+    const stable='/'+file;
+    if(/-(?:390|1280)\.png$/.test(name)||name==='discover-cover.png')entries.push({file,route:stable+'?v='+sha256(fs.readFileSync(file)).slice(0,16)});
+    if(!/-(?:390|1280)\.png$/.test(name))entries.push({file,route:stable});
+  }
   return {commit:sha,slugs,entries:entries.map(x=>({route:x.route,sha256:sha256(fs.readFileSync(x.file))}))};
 }
 async function liveBytes(route,sha,origin=SITE){
@@ -73,7 +79,7 @@ async function verify(expected){
         const direct=sha256(await liveBytes(x.route,expected.commit,ORIGIN));
         assert.equal(direct,x.sha256,'Firebase origin differs from deployed file: '+x.route);
         const publicBytes=await liveBytes(x.route,expected.commit);
-        const actual=x.route.endsWith('.js')?sha256(publicBytes):canonicalDigest(publicBytes,x.sha256);
+        const actual=/\.(?:js|png)(?:\?|$)/.test(x.route)?sha256(publicBytes):canonicalDigest(publicBytes,x.sha256);
         assert.equal(actual,x.sha256,'Public content differs from deployed file: '+x.route);
         console.log('LIVE EXACT PASS '+x.route+' (Firebase bytes + public content)');
       }
@@ -81,6 +87,50 @@ async function verify(expected){
     }catch(e){last=e;console.warn('Live check '+(attempt+1)+' blocked: '+e.message);if(attempt<2)await wait(10000);}
   }
   throw last;
+}
+// Check the same unmodified URLs that visitors use, separately from the
+// cache-busted commit proof. An old cached shell can otherwise pass every
+// exact-byte probe and then load a previous runtime in the browser.
+async function ordinaryBytes(route){
+  const u=new URL(route,SITE);
+  const response=await fetch(u,{redirect:'follow',signal:AbortSignal.timeout(15000)});
+  assert.equal(new URL(response.url).origin,SITE,'Unexpected public redirect '+route);
+  assert.ok(response.ok,'Public HTTP '+response.status+' '+route);
+  return Buffer.from(await response.arrayBuffer());
+}
+function expectedRuntime(){
+  const version=fs.readFileSync('index.html','utf8').match(/app\.js\?v=([0-9a-f]{24})/i)?.[1];
+  assert.ok(version,'Missing generated runtime version');
+  return {version,app:sha256(fs.readFileSync('app.js'))};
+}
+async function verifyOrdinaryNavigation(expected,{readBytes=ordinaryBytes,sleep=wait,attempts=3,runtime=expectedRuntime()}={}){
+  const {version,app}=runtime;
+  let last;
+  for(let attempt=1;attempt<=attempts;attempt++){
+    try{
+      // Root, approved tool, blog and story HTML must be current on ordinary
+      // routes. Never add a query solely to make the live result appear fresh.
+      for(const entry of expected.entries.filter(x=>!x.route.endsWith('.js'))){
+        const actual=await readBytes(entry.route);
+        let digest;
+        try{digest=/\.png(?:\?|$)/.test(entry.route)?sha256(actual):canonicalDigest(actual,entry.sha256);}
+        catch(error){throw Error('Public route '+entry.route+' differs: '+error.message);}
+        assert.equal(digest,entry.sha256,'Public navigation returned stale HTML/media '+entry.route);
+      }
+      assert.equal(sha256(await readBytes('/app.js?v='+version)),app,'Public runtime app.js bytes differ');
+      for(const slug of expected.slugs){
+        const tool='/tools/'+slug+'.js';
+        const expectedHash=expected.entries.find(x=>x.route===tool)?.sha256;
+        assert.equal(sha256(await readBytes(tool+'?v='+version)),expectedHash,'Public runtime selected tool bytes differ '+slug);
+      }
+      console.log('ORDINARY LIVE ROUTES PASS (no cache-busting, shell and selected tool runtime exact bytes)');
+      return;
+    }catch(error){
+      last=error;console.warn('Public cache propagation '+attempt+'/'+attempts+': '+error.message);
+      if(attempt<attempts)await sleep(30000*attempt);
+    }
+  }
+  throw Error('Public cache still stale after bounded wait; check Cloudflare cache rules/HTML TTL or revalidate public routes, no automatic redeploy. '+last.message);
 }
 // Public network and browser startup can intermittently delay tool rendering.
 // A single fresh-context retry is permitted only for Playwright timeouts;
@@ -162,7 +212,14 @@ async function main(){
     attempts=0;
     await assert.rejects(runLiveCase(async()=>{attempts++;throw transient;},'self-test','persistent timeout'),/test-only timeout/);
     assert.equal(attempts,2);
-    console.log('PASS live manifest, exact hashes, narrowly verified Cloudflare email transform and bounded timeout retry');return;
+    const runtime={version:'0123456789abcdef01234567',app:sha256('app')};
+    const entries=[{route:'/',sha256:sha256('current')},{route:'/?tool=selected',sha256:sha256('current')},{route:'/tools/selected.js',sha256:sha256('tool')}];
+    const requests=[];let hits=0;
+    const fake=async route=>{requests.push(route);if(route==='/')return Buffer.from(++hits===1?'stale':'current');if(route.startsWith('/app.js'))return Buffer.from('app');if(route.startsWith('/tools/'))return Buffer.from('tool');return Buffer.from('current');};
+    await verifyOrdinaryNavigation({slugs:['selected'],entries},{runtime,readBytes:fake,sleep:async()=>{}});
+    assert.equal(hits,2);assert.ok(requests.includes('/?tool=selected'));assert.ok(requests.includes('/app.js?v='+runtime.version));assert.ok(requests.every(r=>!r.includes('maya_release_verify')));
+    await assert.rejects(verifyOrdinaryNavigation({slugs:['selected'],entries},{runtime,readBytes:async()=>Buffer.from('stale'),sleep:async()=>{},attempts:2}),/Public cache still stale/);
+    console.log('PASS live manifest, ordinary public cache freshness, exact hashes, narrowly verified Cloudflare email transform and bounded retries');return;
   }
   const sha=val('--sha'),slugs=assertCompleteScope(scope(val('--scope')??'null'));
   const expected=manifest(sha,slugs);
@@ -170,6 +227,7 @@ async function main(){
   assert.ok(args.includes('--verify'),'Use --prepare before deployment or --verify after deployment');
   assert.deepEqual(JSON.parse(fs.readFileSync(MANIFEST,'utf8')),expected,'Local deployment proof is stale');
   await verify(expected);
+  await verifyOrdinaryNavigation(expected);
   await liveBrowser(slugs);
   console.log('LIVE RELEASE VERIFIED '+sha);
 }

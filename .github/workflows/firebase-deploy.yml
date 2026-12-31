@@ -26,7 +26,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Select PR base or last live-verified master commit
+      - name: Select PR base or last successful Firebase deployment commit
         id: baseline
         uses: actions/github-script@v7
         with:
@@ -42,20 +42,21 @@ jobs:
             if(context.eventName==='pull_request'){
               base=context.payload.pull_request.base.sha;
             }else{
-              // A prior master deployment may have failed after merge. Include
-              // all still-unpublished changes, not just the latest merge diff.
-              const {data}=await github.rest.actions.listWorkflowRuns({owner,repo,workflow_id:'firebase-deploy.yml',branch:'master',status:'success',per_page:30});
+              // Deployment and live verification are separate facts. A successful
+              // Hosting publish advances the deployed baseline even if public
+              // verification or indexing failed. Never label such a run verified.
+              const {data}=await github.rest.actions.listWorkflowRuns({owner,repo,workflow_id:'firebase-deploy.yml',branch:'master',status:'completed',per_page:50});
               for(const run of data.workflow_runs){
                 if(run.id===context.runId||!['push','workflow_dispatch'].includes(run.event)||!ancestor(run.head_sha))continue;
                 const jobs=await github.paginate(github.rest.actions.listJobsForWorkflowRun,{owner,repo,run_id:run.id,per_page:100});
-                if(jobs.some(job=>job.name==='deploy'&&job.conclusion==='success'&&job.steps?.some(step=>step.name==='Verify live release'&&step.conclusion==='success'))){
+                if(jobs.some(job=>job.name==='deploy'&&job.steps?.some(step=>step.name==='Deploy to Firebase Hosting'&&step.conclusion==='success')&&job.steps?.some(step=>step.name==='Prepare public release proof'&&step.conclusion==='success'))){
                   base=run.head_sha;
-                  core.info('Using previous verified deployment '+run.id+' '+base);
+                  core.info('Using previous successful Firebase publish '+run.id+' '+base+'; final verification status remains '+run.conclusion);
                   break;
                 }
               }
             }
-            if(!ancestor(base)){core.setFailed('No valid live-verified deployment baseline or PR ancestor');return;}
+            if(!ancestor(base)){core.setFailed('No valid deployed baseline or PR ancestor');return;}
             core.setOutput('base',base);
 
   strict-checks:
@@ -85,7 +86,9 @@ jobs:
           RELEASE_BASE: ${{ needs.release-baseline.outputs.base }}
         run: |
           BASE="${RELEASE_BASE:-}"
-          if [[ ! "$BASE" =~ ^[0-9a-f]{40}$ ]]; then echo "Missing verified release baseline"; exit 1; fi
+          if [[ ! "$BASE" =~ ^[0-9a-f]{40}$ ]]; then echo "Missing deployed release baseline"; exit 1; fi
+          SCOPE="$(node scripts/release-gate.mjs --base "$BASE" --list)"
+          node scripts/release-scope-selftest.mjs --check "$SCOPE"
           echo "MAYA_RELEASE_BASE=$BASE" >> "$GITHUB_ENV"
       - name: Functional tool tests
         run: node scripts/run_tool_tests.mjs --base "$MAYA_RELEASE_BASE"
@@ -120,7 +123,7 @@ jobs:
         run: |
           set -euo pipefail
           BASE="${RELEASE_BASE:-}"
-          if [[ ! "$BASE" =~ ^[0-9a-f]{40}$ ]]; then echo "Missing verified release baseline"; exit 1; fi
+          if [[ ! "$BASE" =~ ^[0-9a-f]{40}$ ]]; then echo "Missing deployed release baseline"; exit 1; fi
           node scripts/maya-capture-ci.mjs --self-test
           node scripts/maya-release-ci.mjs --self-test
           node scripts/maya-preflight.mjs --self-test
@@ -132,6 +135,8 @@ jobs:
           node scripts/catbox-media-selftest.mjs
           AFFECTED="$(node scripts/release-gate.mjs --base "$BASE" --list)"
           SCOPE="$AFFECTED"
+          node scripts/release-scope-selftest.mjs
+          node scripts/release-scope-selftest.mjs --check "$SCOPE"
           printf 'affected_slugs=%s\n' "$AFFECTED" >> "$GITHUB_OUTPUT"
           printf 'slugs=%s\n' "$SCOPE" >> "$GITHUB_OUTPUT"
           node scripts/release-gate.mjs --base "$BASE" --static-only
@@ -168,6 +173,9 @@ jobs:
 
 
   deploy:
+    concurrency:
+      group: toolsmaya-firebase-live
+      cancel-in-progress: false
     needs: [validate, quality-gate, strict-checks]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
     permissions:
@@ -248,7 +256,12 @@ jobs:
 
       - name: Submit new URLs to IndexNow & save state
         run: |
-          node scripts/ping_indexnow.mjs
+          if [ "$RELEASE_SCOPE" = '[]' ]; then
+            echo "Infrastructure-only release: no tool URLs to submit."
+          else
+            mapfile -t urls < <(node -e 'for(const slug of JSON.parse(process.env.RELEASE_SCOPE))for(const section of ["tools","blog","stories"])console.log("https://toolsmaya.com/"+section+"/"+slug)')
+            node scripts/ping_indexnow.mjs "${urls[@]}"
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add scripts/indexnow-submitted.json

@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {affectedReleaseSlugs} from './release-gate.mjs';
+export function assertSingleScope(scope) {
+  assert.ok(Array.isArray(scope)&&scope.every(slug=>typeof slug==='string'&&/^[a-z0-9-]+$/.test(slug)), 'Release scope must contain valid slugs');
+  assert.ok(scope.length<=1, 'Multiple unpublished or shared-runtime tools detected. Stop before browser tests/deployment; split the approved release or authorize separate infrastructure maintenance.');
+  return scope;
+}
+const args=process.argv.slice(2);
+if(args[0]==='--check'){assertSingleScope(JSON.parse(args[1]));console.log('SINGLE TOOL SCOPE PASS '+args[1]);}
+else {
+  assert.deepEqual(assertSingleScope([]),[]);
+  assert.deepEqual(assertSingleScope(['selected-tool']),['selected-tool']);
+  assert.throws(()=>assertSingleScope(['selected-tool','other-tool']),/Multiple unpublished/);
+  assert.throws(()=>assertSingleScope(['../bad']),/valid slugs/);
+  const cwd=process.cwd(),temp=fs.mkdtempSync(path.join(os.tmpdir(),'maya-release-scope-'));
+  try{
+    process.chdir(temp);
+    const git=(...args)=>execFileSync('git',args,{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+    git('init','-q');git('config','user.email','fixture@example.invalid');git('config','user.name','Scope Fixture');
+    fs.mkdirSync('stories');fs.mkdirSync('scripts/editorial',{recursive:true});
+    const tools=['selected-tool','older-tool','unrelated-tool'].map(slug=>({slug,status:'live'}));
+    fs.writeFileSync('tools_catalog.json',JSON.stringify({tools}));
+    const baseConfig={hosting:{rewrites:[],headers:[{source:'**',headers:[{key:'Cache-Control',value:'public,max-age=300'}]}]}};
+    fs.writeFileSync('firebase.json',JSON.stringify(baseConfig));
+    for(const t of tools)fs.writeFileSync('scripts/editorial/'+t.slug+'.json','{}');
+    git('add','.');git('commit','-qm','fixture baseline');const base=git('rev-parse','HEAD');
+    baseConfig.hosting.headers[0].headers[0].value='public,max-age=0,s-maxage=60,must-revalidate';
+    fs.writeFileSync('firebase.json',JSON.stringify(baseConfig));fs.writeFileSync('stories/selected-tool.html','selected update');
+    assert.deepEqual(assertSingleScope(affectedReleaseSlugs(base)),['selected-tool']);
+    fs.writeFileSync('stories/older-tool.html','unpublished other update');
+    assert.throws(()=>assertSingleScope(affectedReleaseSlugs(base)),/Multiple unpublished/);
+    fs.unlinkSync('stories/older-tool.html');
+    baseConfig.hosting.rewrites.push({source:'/other',destination:'/index.html'});fs.writeFileSync('firebase.json',JSON.stringify(baseConfig));
+    assert.throws(()=>assertSingleScope(affectedReleaseSlugs(base)),/Multiple unpublished/);
+  }finally{process.chdir(cwd);fs.rmSync(temp,{recursive:true,force:true});}
+  console.log('PASS selected scope, header-only maintenance, multi-tool and shared-runtime guards');
+}

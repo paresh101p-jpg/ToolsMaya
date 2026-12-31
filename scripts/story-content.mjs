@@ -19,12 +19,13 @@ export function pngSize(file){
 const ampImages=()=>/<amp-img\b[^>]*>[\s\S]*?<\/amp-img>/gi;
 const attr=(tag,key)=>tag.match(new RegExp('\\b'+key+'="([^"]*)"','i'))?.[1];
 const setAttr=(tag,key,value)=>tag.replace(new RegExp('\\b'+key+'="[^"]*"','i'),()=>key+'="'+value+'"');
-const storyImagePaths=html=>[...html.matchAll(ampImages())].map(m=>attr(m[0],'src')).filter(Boolean);
+const storyImagePaths=html=>[...html.matchAll(ampImages())].map(m=>attr(m[0],'src')?.split('?')[0]).filter(Boolean);
+const imageVersion=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0,16);
 export function mobileStoryScreenshots(slug,html,{strict=false,root='.',cdn={}}={}){
   assert.match(slug,/^[a-z0-9-]+$/);
   if(!/<amp-story\b/i.test(html))return {html,replaced:0,removed:0,recognized:0};
   const prefix='/assets/story/'+slug+'/';
-  const local=src=>src?.startsWith(SITE+prefix)?src.slice(SITE.length):src;
+  const local=src=>(src?.startsWith(SITE+prefix)?src.slice(SITE.length):src)?.split('?')[0];
   const stagePattern=new RegExp('^'+prefix+'([a-z0-9-]+)-(390|1280)\\.png$');
   const remote=new Map();
   for(const [file,item] of Object.entries(cdn)){
@@ -66,6 +67,14 @@ export function mobileStoryScreenshots(slug,html,{strict=false,root='.',cdn={}}=
       }catch(error){if(strict)throw error;}
     }
   }
+  // Only v2 stories use content-bound image URLs; legacy story HTML stays unchanged.
+  if(/<amp-story\b[^>]*class="tm-story-v2"/i.test(next)){
+    next=next.replace(ampImages(),tag=>{
+      const src=local(attr(tag,'src'));
+      if(!src?.startsWith(prefix)||!/^[-a-z0-9]+\.png$/.test(src.slice(prefix.length)))return tag;
+      return setAttr(tag,'src',src+'?v='+imageVersion(asset(src)));
+    });
+  }
   if(strict)assertMobileStoryMarkup(slug,next);
   return {html:next,replaced,removed,recognized};
 }
@@ -80,15 +89,17 @@ export async function verifyMobileStoryScreenshots(page,slug,{discoverRequired=f
   assertMobileStoryMarkup(slug,await page.content());
   const prefix='/assets/story/'+slug+'/';
   const images=await page.locator('amp-story-page amp-img').evaluateAll(async nodes=>{
-    const selected=nodes.map(n=>({src:n.getAttribute('src'),width:Number(n.getAttribute('width')),height:Number(n.getAttribute('height'))})).filter(n=>/\/assets\/story\/[^/]+\/[a-z0-9-]+-390\.png$/.test(n.src??''));
+    const selected=nodes.map(n=>({src:n.getAttribute('src'),width:Number(n.getAttribute('width')),height:Number(n.getAttribute('height'))})).filter(n=>/\/assets\/story\/[^/]+\/[a-z0-9-]+-390\.png(?:\?v=[a-f0-9]{16})?$/.test(n.src??''));
     const distinct=[...new Map(selected.map(n=>[n.src,n])).values()];
     return Promise.all(distinct.map(async n=>{
       const img=new Image();img.src=n.src;
       try{await img.decode();return {...n,actualWidth:img.naturalWidth,actualHeight:img.naturalHeight};}catch{return {...n,actualWidth:0,actualHeight:0};}
     }));
   });
-  for(const stage of ['input','result'])assert.ok(images.some(i=>i.src===prefix+stage+'-390.png'),slug+' story mobile '+stage+' element missing');
+  for(const stage of ['input','result'])assert.ok(images.some(i=>new URL(i.src,SITE).pathname===prefix+stage+'-390.png'),slug+' story mobile '+stage+' element missing');
+  const versioned=await page.locator('amp-story.tm-story-v2').count();
   for(const i of images){
+    if(versioned){const u=new URL(i.src,SITE);assert.equal(u.searchParams.get('v'),imageVersion(u.pathname.slice(1)),'Story image URL is not bound to exact capture bytes');}
     assert.ok(i.actualWidth>0&&i.actualWidth<=390,'Broken or non-mobile story screenshot '+i.src);
     assert.equal(i.actualWidth,i.width,'Wrong story image width '+i.src);
     assert.equal(i.actualHeight,i.height,'Wrong story image height '+i.src);
@@ -111,6 +122,67 @@ export async function verifyMobileStoryScreenshots(page,slug,{discoverRequired=f
     console.log('DISCOVER STORY PASS '+slug+' (canonical, portrait cover, large landscape social preview, image decode)');
   }
   console.log('MOBILE WEB STORY PASS '+slug+' (mobile input/result, real image decode, no desktop screenshot)');
+  if(versioned){
+    const visualUrls=await page.locator('amp-story-page amp-img').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('src')));
+    for(const src of visualUrls){const u=new URL(src,SITE);assert.equal(u.searchParams.get('v'),imageVersion(u.pathname.slice(1)),'Story visual URL fingerprint mismatch');}
+  }
+  await verifyStoryVisualLayout(page,slug);
+}
+
+// Inspect each actual AMP panel, not just its HTML/image tags. Navigation
+// and layout checks run in both pre-deploy and post-deploy browser sessions.
+export async function verifyStoryVisualLayout(page,slug){
+  if(!await page.locator('amp-story.tm-story-v2').count())return; // untouched legacy story
+  const pages=await page.locator('amp-story-page').count();
+  await page.locator('amp-story-page[active]').waitFor({state:'attached',timeout:25000});
+  for(let i=0;i<pages;i++){
+    const current=page.locator('amp-story-page').nth(i);
+    // Animation delays are short; active page layout is measurable even while fading.
+    await current.locator('h1,h2').waitFor({state:'visible',timeout:12000});
+    // Wait for AMP's short fade-in effects, then measure the final layout.
+    // A fresh context per viewport avoids restoring an earlier panel.
+    const id=await current.getAttribute('id');
+    await page.waitForTimeout(500);
+    try{
+      await page.waitForFunction(id=>{
+        const p=document.getElementById(id);
+        return p?.hasAttribute('active')&&[...p.querySelectorAll('[animate-in]')].every(e=>Number(getComputedStyle(e).opacity)>=.95);
+      },id,{timeout:15000});
+    }catch(error){
+      const state=await current.evaluate(p=>({active:p.hasAttribute('active'),activeId:document.querySelector('amp-story-page[active]')?.id,effects:[...p.querySelectorAll('[animate-in]')].map(e=>({tag:e.tagName,opacity:getComputedStyle(e).opacity,transform:getComputedStyle(e).transform}))}));
+      throw Error(slug+' story panel '+(i+1)+' at '+page.viewportSize()?.width+'px did not settle: '+JSON.stringify(state),{cause:error});
+    }
+    const measured=await current.evaluate(p=>{
+      const panel=p.querySelector('.panel'),box=p.getBoundingClientRect();
+      const bounds=[...panel.querySelectorAll('.brand,h1,h2,amp-img,.copy,.cta,.guide')].map(el=>{
+        const r=el.getBoundingClientRect(),style=getComputedStyle(el);
+        return {kind:el.tagName,top:r.top,bottom:r.bottom,left:r.left,right:r.right,height:r.height,width:r.width,font:parseFloat(style.fontSize),clip:el.scrollHeight>el.clientHeight+3&&el.tagName!=='AMP-IMG'};
+      });
+      return {active:p.hasAttribute('active'),top:box.top,bottom:box.bottom,left:box.left,right:box.right,bounds,animations:panel.querySelectorAll('[animate-in]').length};
+    });
+    assert.ok(measured.active,slug+' story panel '+(i+1)+' not active');
+    assert.ok(measured.animations>=2,slug+' story lacks restrained entrance motion');
+    for(const [j,r] of measured.bounds.entries()){
+      assert.ok(r.height>0&&r.width>0&&!r.clip&&r.top>=measured.top+12&&r.bottom<=measured.bottom-8&&r.left>=measured.left-2&&r.right<=measured.right+2,
+        slug+' story panel '+(i+1)+' clipped/outside safe area '+r.kind+' '+JSON.stringify(measured));
+      if(r.kind==='H1'||r.kind==='H2')assert.ok(r.font>=21,'Story heading too small');
+      if(r.kind==='P'&&j>0)assert.ok(r.font>=15,'Story copy too small');
+      if(j>0)assert.ok(r.top>=measured.bounds[j-1].bottom-2,slug+' story elements overlap on panel '+(i+1));
+    }
+    if(i+1<pages){
+      const next=page.locator('amp-story-page').nth(i+1);
+      await page.keyboard.press('ArrowRight');
+      try{await page.waitForFunction(id=>document.getElementById(id)?.hasAttribute('active'),await next.getAttribute('id'),{timeout:2500});}catch{}
+      if(await next.getAttribute('active')===null){
+        assert.notEqual(await current.getAttribute('active'),null,'Story skipped a panel');
+        const box=await current.boundingBox();
+        assert.ok(box,'Story page navigation bounds missing');
+        await page.mouse.click(box.x+box.width-12,box.y+box.height*.46);
+      }
+      await page.waitForFunction(id=>document.getElementById(id)?.hasAttribute('active'),await next.getAttribute('id'),{timeout:12000});
+    }
+  }
+  console.log('STORY VISUAL PASS '+slug+' '+page.viewportSize()?.width+'px ('+pages+' panels, safe layout, readable type, motion, navigation)');
 }
 
 export function validateStory(slug,a,{checkAssets=true}={}){
@@ -170,15 +242,20 @@ export function buildEditorialStory(slug,a){
   for(const [kind,stage] of [['step','input'],['result','result']])assert.ok(s.pages.some(p=>p.kind===kind&&new RegExp('^/assets/story/'+slug+'/'+stage+'-(390|1280)\\.png$').test(p.image?.src??'')),slug+' story '+kind+' must use the captured '+stage+' image');
   const canonical=storyURL(slug);
   const schema=JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:s.title,description:s.description,image:[{'@type':'ImageObject',url:SITE+media.cover,width:1080,height:1440},{'@type':'ImageObject',url:SITE+media.preview,width:1200,height:675}],datePublished:a.published,dateModified:a.updated,author:{'@type':'Organization',name:'Tools Maya'},publisher:{'@type':'Organization',name:'Tools Maya',logo:{'@type':'ImageObject',url:SITE+'/assets/icon-192.png',width:192,height:192}},mainEntityOfPage:canonical}).replace(/</g,'\\u003c');
+  const usedVisuals=new Set();
   const slides=s.pages.map((p,i)=>{
-    const visual=i===0?{src:media.cover,alt:'Mobile tool walkthrough cover',width:1080,height:1440}:p.kind==='next'?null:p.image;
+    let visual=i===0?{src:media.cover,alt:'Mobile tool walkthrough cover',width:1080,height:1440}:p.kind==='next'?null:p.image;
+    // A tip should teach something new, not repeat the result screenshot.
+    if(p.kind==='tip'&&visual&&usedVisuals.has(visual.src))visual=null;
+    if(visual)usedVisuals.add(visual.src);
+    const heading=i?'h2':'h1',next=i===s.pages.length-1;
     return `    <amp-story-page id="page-${i+1}">
-      <amp-story-grid-layer template="vertical" class="panel ${i%2?'light':'dark'}">
+      <amp-story-grid-layer template="vertical" class="panel panel-${p.kind} ${i%2?'light':'dark'}">
         <p class="brand">Tools Maya</p>
-        <${i?'h2':'h1'}>${e(p.heading)}</${i?'h2':'h1'}>
-        ${visual?`<amp-img src="${e(visual.src)}" alt="${e(visual.alt)}" width="${visual.width}" height="${visual.height}" layout="responsive" class="visual"></amp-img>`:''}
-        <p class="copy">${e(p.body)}</p>
-        ${i===s.pages.length-1?`<a class="cta" href="${SITE}/?tool=${slug}">Try the tool</a><a class="guide" href="${SITE}/blog/${slug}">Read the full guide</a>`:''}
+        <${heading} animate-in="fade-in" animate-in-duration="350ms">${e(p.heading)}</${heading}>
+        ${visual?`<amp-img src="${e(visual.src)}" alt="${e(visual.alt)}" width="${visual.width}" height="${visual.height}" layout="responsive" class="visual" animate-in="fade-in" animate-in-duration="400ms"></amp-img>`:''}
+        <p class="copy${p.kind==='tip'?' tip-card':p.kind==='result'?' result-card':''}" animate-in="fade-in" animate-in-duration="350ms">${e(p.body)}</p>
+        ${next?`<a class="cta" href="${SITE}/?tool=${slug}">Try the tool</a><a class="guide" href="${SITE}/blog/${slug}">Read the full guide</a>`:''}
       </amp-story-grid-layer>
     </amp-story-page>`;}).join('\n');
   const html=`<!doctype html>
@@ -211,21 +288,30 @@ export function buildEditorialStory(slug,a){
   <noscript><style amp-boilerplate>body{-webkit-animation:none;-moz-animation:none;-ms-animation:none;animation:none}</style></noscript>
   <style amp-custom>
     amp-story{font-family:system-ui,sans-serif}
-    .panel{padding:32px 18px 24px;align-content:center}
-    .dark{background:#142a32;color:#f4faf9}.light{background:#f3f6f3;color:#142a32}
-    .brand{font-size:13px;font-weight:650;margin:0 0 9px}
-    h1,h2{font-size:27px;line-height:1.12;letter-spacing:-.02em;margin:0 0 12px}
-    .copy{font-size:17px;line-height:1.35;margin:12px 0 8px;overflow-wrap:anywhere}
-    .visual{border-radius:10px;overflow:hidden;max-height:46vh}
+    .panel{padding:54px 24px 42px;align-content:center;box-sizing:border-box}
+    .dark{background:linear-gradient(155deg,#101b3b,#132f43 58%,#153d3b);color:#f7faff}
+    .light{background:linear-gradient(150deg,#f8fafc,#e0f2fe);color:#14243b}
+    .panel-result{background:linear-gradient(155deg,#102d37,#123c39 65%,#102e46);color:#f5fffc}
+    .panel-tip{background:linear-gradient(150deg,#fffbeb,#f3e8ff);color:#2c2141}
+    .panel-next{background:linear-gradient(150deg,#172554,#312e81);color:#fff}
+    .brand{font-size:13px;font-weight:700;letter-spacing:.07em;margin:0 0 12px;color:inherit}
+    h1,h2{font-size:30px;line-height:1.13;letter-spacing:-.025em;margin:0 0 13px;overflow-wrap:anywhere}
+    h1{font-size:34px}
+    .copy{font-size:18px;line-height:1.43;margin:12px 0 8px;overflow-wrap:anywhere}
+    .visual{border:1px solid rgba(128,162,190,.45);border-radius:15px;overflow:hidden;max-height:43vh;width:100%;background:rgba(0,0,0,.09)}
     .visual img{object-fit:contain}
-    .cta,.guide{display:block;font-size:17px;padding:12px 16px;margin:8px 0;border-radius:9px;text-align:center;text-decoration:none}
-    .cta{background:#f4cf9d;color:#142a32;font-weight:700}
+    .panel-hook .visual{max-height:43vh;max-width:100%}
+    .result-card,.tip-card{padding:14px;border-radius:14px;border-left:4px solid #10b981;background:rgba(255,255,255,.1)}
+    .tip-card{border-color:#b45309;background:rgba(255,255,255,.68);font-size:20px;font-weight:600;line-height:1.47;padding:20px}
+    .cta,.guide{display:block;font-size:17px;line-height:1.3;padding:13px 16px;margin:8px 0;border-radius:12px;text-align:center;text-decoration:none}
+    .cta{background:#a7f3d0;color:#12332c;font-weight:750}
     .guide{color:inherit;border:1px solid currentColor}
-    @media (max-height:650px){.panel{padding:26px 14px 18px}h1,h2{font-size:23px}.copy{font-size:16px}.visual{max-height:42vh}}
+    @media (max-height:720px){.panel{padding:43px 18px 30px}h1{font-size:28px}h2{font-size:25px}.copy{font-size:16px;line-height:1.35;margin:9px 0 6px}.visual,.panel-hook .visual{max-height:36vh}.tip-card{padding:14px;font-size:17px}.cta,.guide{font-size:16px;padding:10px;margin:6px 0}}
+    @media (max-height:590px){.panel{padding:36px 15px 24px}h1{font-size:24px}h2{font-size:22px}.copy{font-size:15px;line-height:1.32}.visual,.panel-hook .visual{max-height:30vh}.result-card,.tip-card{padding:10px}.brand{margin-bottom:7px}}
   </style>
 </head>
 <body>
-  <amp-story standalone title="${e(s.title)}" publisher="Tools Maya" publisher-logo-src="${SITE}/assets/icon-192.png" poster-portrait-src="${SITE+media.cover}" poster-landscape-src="${SITE+media.landscape}" poster-square-src="${SITE+media.square}">
+  <amp-story standalone class="tm-story-v2" title="${e(s.title)}" publisher="Tools Maya" publisher-logo-src="${SITE}/assets/icon-192.png" poster-portrait-src="${SITE+media.cover}" poster-landscape-src="${SITE+media.landscape}" poster-square-src="${SITE+media.square}">
 ${slides}
   </amp-story>
 </body>
