@@ -8,6 +8,7 @@ export function createHyperspace({open,home,getCatColors}) {
   const win=make('section','hs-window');win.setAttribute('role','dialog');win.setAttribute('aria-modal','true');win.setAttribute('aria-labelledby','active-tool-title');
   const bar=make('div','hs-windowbar');
   const barRow=make('div','hs-windowbar-row');
+  const barCrumbSlot=make('div','hs-windowbar-crumb');
   const barMain=make('div','hs-bar-main');
   const barTitleWrap=make('div','hs-bar-title-wrap');
   const barDescWrap=make('div','hs-bar-desc-wrap');
@@ -33,7 +34,13 @@ export function createHyperspace({open,home,getCatColors}) {
   barDescWrap.append(descInline,moreBtn);
   barMain.append(barTitleWrap,barDescWrap);
   barRow.append(barMain,controls);
-  bar.append(barRow,descDrawer);
+  bar.append(barRow,barCrumbSlot,descDrawer);
+  const syncBarBreadcrumb=()=>{
+    const crumb=document.getElementById('active-tool-breadcrumb');
+    if(crumb&&crumb.parentElement!==barCrumbSlot){
+      barCrumbSlot.replaceChildren(crumb);
+    }
+  };
   const syncBarRating=()=>{
     const src=document.getElementById('active-tool-rating-badge');
     const txt=(src?.textContent||'').trim();
@@ -201,7 +208,7 @@ export function createHyperspace({open,home,getCatColors}) {
     descDrawer.hidden=true;
     moreBtn.textContent='More';
     moreBtn.setAttribute('aria-expanded','false');
-    requestAnimationFrame(syncBarRating);
+    requestAnimationFrame(()=>{syncBarRating();syncBarBreadcrumb();});
     win.classList.toggle('hs-compact',compactNames.test(slug));win.classList.remove('hs-max');
     if(!compactNames.test(slug)&&/designer|redactor|editor|builder|studio|floor-plan|spreadsheet|pdf|image-resiz/i.test(slug))win.classList.add('hs-max');
     maximize.textContent=win.classList.contains('hs-max')?'▣':'□';maximize.title=win.classList.contains('hs-max')?'Restore window':'Maximize tool';maximize.setAttribute('aria-label',maximize.title);

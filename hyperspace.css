@@ -127,6 +127,11 @@ body[data-hyper] .badge-local {white-space:nowrap}
 .hs-desc-more {flex-shrink:0;font:inherit;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--border-outer);background:var(--surface);color:var(--accent,#6366f1);cursor:pointer;white-space:nowrap;line-height:1.3}
 .hs-desc-more:hover {border-color:var(--accent,#6366f1)}
 .hs-desc-more[hidden] {display:none}
+.hs-windowbar-crumb {margin-top:4px;min-width:0;overflow:hidden}
+.hs-windowbar-crumb #active-tool-breadcrumb {display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:5px;margin:0!important;font-size:.72rem!important;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted,#64748b)!important}
+.hs-windowbar-crumb #active-tool-breadcrumb a {color:var(--muted,#64748b);text-decoration:none;flex-shrink:0}
+.hs-windowbar-crumb #active-tool-breadcrumb a:hover {color:var(--accent,#6366f1);text-decoration:underline}
+.hs-windowbar-crumb #active-tool-breadcrumb > span:last-child {overflow:hidden;text-overflow:ellipsis;min-width:0}
 .hs-desc-drawer {margin-top:7px;padding-top:7px;border-top:1px solid var(--border-outer);font-size:.82rem;line-height:1.45;color:var(--muted,#64748b);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .hs-desc-drawer[hidden] {display:none}
 .hs-window-controls {display:flex;gap:6px;margin-left:auto;flex-shrink:0}
@@ -139,11 +144,8 @@ body[data-hyper] .badge-local {white-space:nowrap}
 .hs-tabs button {padding:8px 12px;font-size:.76rem;white-space:nowrap}
 .hs-tabs button[aria-selected="true"] {border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--surface))}
 .hs-window #tool-view {flex:1;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;padding:clamp(10px,2vw,22px);margin:0}
-/* Keep breadcrumb visible; visually hide duplicate title & description (DOM intact for SEO) */
-.hs-window .tool-header {margin:0 0 8px!important;padding:0!important;display:block}
-.hs-window #active-tool-breadcrumb {margin-bottom:0!important}
-.hs-window #active-tool-title,
-.hs-window #active-tool-desc {position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+/* Visually hide duplicate title & description (DOM intact for SEO); breadcrumb now lives in top window bar */
+.hs-window .tool-header {position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .hs-window .tool-header h2 {font-size:clamp(1.4rem,2.7vw,2rem);line-height:1.18;overflow-wrap:anywhere;letter-spacing:-.035em}
 .hs-window .tool-header p {font-size:.88rem}
 .hs-window .tool-workspace {margin:0;padding:clamp(10px,1.5vw,22px);border:1px solid var(--border-outer);border-top:2px solid var(--cat-color,var(--accent));border-radius:15px;max-width:100%;overflow-x:auto;box-shadow:inset 0 1px 0 #ffffff0a;backdrop-filter:none;min-width:0}
