@@ -73,9 +73,11 @@ try {
   const navBtn=page.locator('#tm-nav-toggle');
   if(await navBtn.isVisible())await navBtn.click();
   await page.locator('#theme-toggle').click();
+  await page.waitForFunction(()=>document.documentElement.getAttribute('data-theme')==='dark',{},{timeout:3000});
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   if(await navBtn.isVisible()&&!(await page.locator('#theme-toggle').isVisible()))await navBtn.click();
   await page.locator('#theme-toggle').click();
+  await page.waitForFunction(()=>document.documentElement.getAttribute('data-theme')===null,{},{timeout:3000});
   assert.equal(await page.locator('html').getAttribute('data-theme'),null);
   if(viewport.width===390){
    const validator=(await import('amphtml-validator')).default,amp=await validator.getInstance();
