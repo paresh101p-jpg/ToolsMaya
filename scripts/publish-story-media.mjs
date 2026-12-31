@@ -10,9 +10,19 @@ const dir=path.join('assets','story',slug);
 if(!fs.existsSync(dir))throw Error('No screenshot directory: '+dir);
 const manifestPath=path.join(dir,'media-urls.json');
 let previous={};try{previous=JSON.parse(fs.readFileSync(manifestPath,'utf8'));}catch{}
-const files=fs.readdirSync(dir).filter(x=>/^[a-z0-9-]+\.(png|webp|jpe?g)$/.test(x));
+const metaFile=process.argv.find(x=>x.startsWith('--capture-meta='))?.slice(15);
+const localOnly=process.argv.includes('--local-only');
+const files=metaFile?(()=>{
+  const meta=JSON.parse(fs.readFileSync(metaFile,'utf8'));
+  if(meta.slug!==slug||!Array.isArray(meta.images))throw Error('Wrong capture metadata');
+  return [...new Set([...meta.images.map(i=>{
+    const prefix='/assets/story/'+slug+'/';
+    if(!i.src?.startsWith(prefix)||! /^[a-z0-9-]+-(390|1280)\.png$/.test(i.src.slice(prefix.length)))throw Error('Invalid captured path');
+    return i.src.slice(prefix.length);
+  }),'poster-portrait.png'])];
+})():fs.readdirSync(dir).filter(x=>/^[a-z0-9-]+\.(png|webp|jpe?g)$/.test(x));
 if(!files.length)throw Error('No captured media');
-const manifest={};let unavailable=false,uploaded=0,reused=0,fallback=0;
+const manifest=metaFile?{...previous}:{};let unavailable=localOnly,uploaded=0,reused=0,fallback=0;
 const deadline=Date.now()+90000;
 for(const name of files){
   const bytes=fs.readFileSync(path.join(dir,name)),hash=imageHash(bytes),local='/assets/story/'+slug+'/'+name;

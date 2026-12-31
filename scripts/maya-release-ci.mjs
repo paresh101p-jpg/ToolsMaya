@@ -6,6 +6,8 @@ import fs from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {setTimeout as wait} from 'node:timers/promises';
 import {requirePreflightReceipt} from './maya-preflight.mjs';
+import {readGithubReceipt} from './maya-preparation-receipt.mjs';
+import {prepBranchFor} from './maya-prepared-contract.mjs';
 
 const REPO='paresh101p-jpg/ToolsMaya',OWNER='paresh101p-jpg';
 const workflow='firebase-deploy.yml';
@@ -62,7 +64,9 @@ async function main(){
   let pr=prs.find(p=>eligible(p,branch,sha));
   if(!pr||pr.state==='open'){
     git('fetch','origin','master');
-    requirePreflightReceipt(sha,git('rev-parse','origin/master'),slug);
+    const base=git('rev-parse','origin/master'),prepareRun=val('--prepare-run-id');
+    if(prepareRun)readGithubReceipt({slug,branch:prepBranchFor(branch),base,source:val('--source-sha'),name:val('--case-name')},prepareRun,{prepared:sha});
+    else requirePreflightReceipt(sha,base,slug);
   }
   if(pr&&pr.state==='closed'&&!pr.merged_at)throw Error('Release was closed unmerged; do not restart without authorization');
   if(!pr){

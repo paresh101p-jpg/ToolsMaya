@@ -125,6 +125,8 @@ jobs:
           BASE="${RELEASE_BASE:-}"
           if [[ ! "$BASE" =~ ^[0-9a-f]{40}$ ]]; then echo "Missing deployed release baseline"; exit 1; fi
           node scripts/maya-capture-ci.mjs --self-test
+          node scripts/maya-prepared-contract.mjs --self-test
+          node scripts/maya-github-release.mjs --self-test
           node scripts/maya-release-ci.mjs --self-test
           node scripts/maya-preflight.mjs --self-test
           node scripts/render-approved-guide-selftest.mjs
