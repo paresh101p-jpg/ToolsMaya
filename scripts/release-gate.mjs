@@ -240,6 +240,7 @@ export async function runBrowser(browser,slug,cases,baseURL,{minChecks=1,runtime
   return n;
 }
 async function runContentBrowser(browser,slug,a,baseURL){
+  let smallStory=false;
   for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
     const context=await browser.newContext({viewport,serviceWorkers:'block'});
     const page=await context.newPage();
@@ -263,12 +264,18 @@ async function runContentBrowser(browser,slug,a,baseURL){
       await verifyMobileStoryScreenshots(page,slug,{discoverRequired:true});
       assert.equal(await page.locator('amp-story a[href="https://toolsmaya.com/blog/'+slug+'"]').count(),1,'Story blog link missing');
       assert.equal(await page.locator('amp-story a[href="https://toolsmaya.com/?tool='+slug+'"]').count(),1,'Story tool link missing');
-      if(viewport.width===390&&await page.locator('amp-story.tm-story-v2').count()){
-        await page.setViewportSize({width:320,height:568});
-        assert.ok((await page.goto(baseURL+'/stories/'+slug,{waitUntil:'domcontentloaded'}))?.ok(),'Small-phone story route failed');
-        await verifyMobileStoryScreenshots(page,slug,{discoverRequired:true});
-      }
+      if(viewport.width===390)smallStory=Boolean(await page.locator('amp-story.tm-story-v2').count());
       console.log('CONTENT PASS '+slug+' '+viewport.width+'px (blog UI, story route, images, links; AMP separately)');
+    }finally{await context.close();}
+  }
+  // A fresh browser context matters: AMP can remember the active panel and
+  // animation state when revisiting the same story after viewport changes.
+  if(smallStory){
+    const context=await browser.newContext({viewport:{width:320,height:568},serviceWorkers:'block'});
+    try{
+      const page=await context.newPage();
+      assert.ok((await page.goto(baseURL+'/stories/'+slug,{waitUntil:'domcontentloaded'}))?.ok(),'Small-phone story route failed');
+      await verifyMobileStoryScreenshots(page,slug,{discoverRequired:true});
     }finally{await context.close();}
   }
 }

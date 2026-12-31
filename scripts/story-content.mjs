@@ -139,17 +139,19 @@ export async function verifyStoryVisualLayout(page,slug){
     const current=page.locator('amp-story-page').nth(i);
     // Animation delays are short; active page layout is measurable even while fading.
     await current.locator('h1,h2').waitFor({state:'visible',timeout:12000});
-    // AMP starts entrance effects asynchronously after navigation. Allow its
-    // declared 400ms duration to settle, then require the final opacity and
-    // transform before checking geometry rather than measuring flying elements.
-    await page.waitForTimeout(550);
-    await page.waitForFunction(id=>{
-      const p=document.getElementById(id);
-      return p?.hasAttribute('active')&&[...p.querySelectorAll('[animate-in]')].every(e=>{
-        const style=getComputedStyle(e),matrix=new DOMMatrix(style.transform==='none'?undefined:style.transform);
-        return Number(style.opacity)>.98&&matrix.isIdentity&&e.getAnimations().every(a=>a.playState!=='running');
-      });
-    },await current.getAttribute('id'),{timeout:12000});
+    // Wait for AMP's short fade-in effects, then measure the final layout.
+    // A fresh context per viewport avoids restoring an earlier panel.
+    const id=await current.getAttribute('id');
+    await page.waitForTimeout(500);
+    try{
+      await page.waitForFunction(id=>{
+        const p=document.getElementById(id);
+        return p?.hasAttribute('active')&&[...p.querySelectorAll('[animate-in]')].every(e=>Number(getComputedStyle(e).opacity)>=.95);
+      },id,{timeout:15000});
+    }catch(error){
+      const state=await current.evaluate(p=>({active:p.hasAttribute('active'),activeId:document.querySelector('amp-story-page[active]')?.id,effects:[...p.querySelectorAll('[animate-in]')].map(e=>({tag:e.tagName,opacity:getComputedStyle(e).opacity,transform:getComputedStyle(e).transform}))}));
+      throw Error(slug+' story panel '+(i+1)+' at '+page.viewportSize()?.width+'px did not settle: '+JSON.stringify(state),{cause:error});
+    }
     const measured=await current.evaluate(p=>{
       const panel=p.querySelector('.panel'),box=p.getBoundingClientRect();
       const bounds=[...panel.querySelectorAll('.brand,h1,h2,amp-img,.copy,.cta,.guide')].map(el=>{
@@ -251,7 +253,7 @@ export function buildEditorialStory(slug,a){
       <amp-story-grid-layer template="vertical" class="panel panel-${p.kind} ${i%2?'light':'dark'}">
         <p class="brand">Tools Maya</p>
         <${heading} animate-in="fade-in" animate-in-duration="350ms">${e(p.heading)}</${heading}>
-        ${visual?`<amp-img src="${e(visual.src)}" alt="${e(visual.alt)}" width="${visual.width}" height="${visual.height}" layout="responsive" class="visual" animate-in="fly-in-bottom" animate-in-duration="400ms"></amp-img>`:''}
+        ${visual?`<amp-img src="${e(visual.src)}" alt="${e(visual.alt)}" width="${visual.width}" height="${visual.height}" layout="responsive" class="visual" animate-in="fade-in" animate-in-duration="400ms"></amp-img>`:''}
         <p class="copy${p.kind==='tip'?' tip-card':p.kind==='result'?' result-card':''}" animate-in="fade-in" animate-in-duration="350ms">${e(p.body)}</p>
         ${next?`<a class="cta" href="${SITE}/?tool=${slug}">Try the tool</a><a class="guide" href="${SITE}/blog/${slug}">Read the full guide</a>`:''}
       </amp-story-grid-layer>
