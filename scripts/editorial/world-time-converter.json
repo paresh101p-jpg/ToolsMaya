@@ -351,7 +351,7 @@
               "status": "finding",
               "observation": "Lacked custom date/time picker, swap button, copy button, and time-difference display.",
               "evidenceUrls": [
-                "https://toolsmaya.com/tools/world-time-converter"
+                "https://www.iana.org/time-zones"
               ]
             },
             "errors": {
