@@ -149,10 +149,10 @@
   </url>
   <url>
     <loc>https://toolsmaya.com/stories/us-freelance-invoice-generator</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <image:image><image:loc>https://toolsmaya.com/assets/og-default.png</image:loc></image:image>
+    <image:image><image:loc>https://toolsmaya.com/assets/story/us-freelance-invoice-generator/discover-preview.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/tools/mortgage-hoa-simulator</loc>
@@ -8975,6 +8975,13 @@
     <image:image><image:loc>https://files.catbox.moe/byvio5.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://toolsmaya.com/blog/us-freelance-invoice-generator</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://files.catbox.moe/aarus8.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://toolsmaya.com/blog/credit-card-payoff-calculator</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -13390,13 +13397,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://files.catbox.moe/2xn7i5.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://toolsmaya.com/blog/us-freelance-invoice-generator</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://files.catbox.moe/aarus8.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://toolsmaya.com/blog/hourly-to-salary-overtime</loc>

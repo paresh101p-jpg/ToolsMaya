@@ -209,6 +209,170 @@
             "privacy": 10,
             "maintenance": 5
           }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "favicon-generator",
+          "problem": "Missing editorial guide, Web Story, and responsive worked-example captures.",
+          "change": "Add editorial guide, Web Story, and real device screenshots.",
+          "benefit": "Clearer instructions and Discover-ready visuals for favicon generation.",
+          "acceptance": "Generates PNG and ICO outputs accurately with verified desktop/mobile captures.",
+          "keyword": "favicon generator",
+          "evidence": [
+            {
+              "kind": "source",
+              "url": "https://toolsmaya.com/?tool=favicon-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Checked source in oldest eligible rotation lane."
+            }
+          ],
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "finding",
+              "observation": "No verified editorial JSON or Web Story assets existed.",
+              "evidenceUrls": ["https://toolsmaya.com/?tool=favicon-generator"]
+            },
+            "errors": {
+              "status": "no-finding",
+              "observation": "No obvious runtime error found in initial read-only inspection.",
+              "evidenceUrls": ["https://toolsmaya.com/?tool=favicon-generator"]
+            },
+            "seo": {
+              "status": "finding",
+              "observation": "Missing verified editorial guide and Web Story.",
+              "evidenceUrls": ["https://toolsmaya.com/?tool=favicon-generator"]
+            }
+          },
+          "scores": {
+            "demand": 14,
+            "gap": 12,
+            "search": 11,
+            "distinct": 10,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 5
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "mortgage-hoa-simulator",
+          "problem": "Missing editorial guide, Web Story, and strict empty-field validation review.",
+          "change": "Add editorial guide, Web Story, and verified validation checks.",
+          "benefit": "More transparent P&I, HOA, and PMI estimates for US homebuyers.",
+          "acceptance": "Accurate amortization breakdown with clear empty/negative input handling.",
+          "keyword": "mortgage hoa simulator",
+          "evidence": [
+            {
+              "kind": "source",
+              "url": "https://toolsmaya.com/?tool=mortgage-hoa-simulator",
+              "checkedAt": "2026-12-31",
+              "observed": "Checked source in opportunity rotation lane."
+            }
+          ],
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "finding",
+              "observation": "No verified editorial JSON or Web Story assets existed.",
+              "evidenceUrls": ["https://toolsmaya.com/?tool=mortgage-hoa-simulator"]
+            },
+            "errors": {
+              "status": "no-finding",
+              "observation": "Initial read-only check showed buildModel() coerces invalid inputs to 0.",
+              "evidenceUrls": ["https://toolsmaya.com/?tool=mortgage-hoa-simulator"]
+            },
+            "seo": {
+              "status": "finding",
+              "observation": "Missing verified editorial guide and Web Story.",
+              "evidenceUrls": ["https://toolsmaya.com/?tool=mortgage-hoa-simulator"]
+            }
+          },
+          "scores": {
+            "demand": 15,
+            "gap": 14,
+            "search": 11,
+            "distinct": 10,
+            "feasibility": 13,
+            "privacy": 10,
+            "maintenance": 5
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "1099-mileage-deduction-calculator",
+          "problem": "US contractors need a quick IRS standard mileage deduction estimator.",
+          "change": "Build a simple client-side mileage deduction calculator.",
+          "benefit": "Fast estimate of annual deductible business driving.",
+          "acceptance": "Multiplies business miles by the selected IRS rate accurately.",
+          "keyword": "1099 mileage deduction calculator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center",
+              "checkedAt": "2026-12-31",
+              "observed": "IRS self-employment guidance covers deductible business expenses."
+            }
+          ],
+          "scores": {
+            "demand": 13,
+            "gap": 12,
+            "search": 10,
+            "distinct": 10,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 4
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "freelance-retainer-rate-calculator",
+          "problem": "Freelancers struggle to price monthly retainer packages fairly.",
+          "change": "Build a retainer rate calculator based on hours, buffer, and discount.",
+          "benefit": "Helps freelancers quote sustainable monthly retainers.",
+          "acceptance": "Calculates monthly fee, effective hourly rate, and annual value.",
+          "keyword": "freelance retainer rate calculator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Complements existing US freelance invoicing workflows."
+            }
+          ],
+          "scores": {
+            "demand": 12,
+            "gap": 12,
+            "search": 9,
+            "distinct": 10,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 4
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "invoice-late-fee-calculator",
+          "problem": "Contractors need quick late fee calculations for overdue invoices.",
+          "change": "Build a simple flat or percentage late fee calculator.",
+          "benefit": "Clear overdue balance math before sending a reminder.",
+          "acceptance": "Computes daily/monthly late fees and updated balance due.",
+          "keyword": "invoice late fee calculator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+              "checkedAt": "2026-12-31",
+              "observed": "Direct follow-up utility for overdue 1099 invoices."
+            }
+          ],
+          "scores": {
+            "demand": 12,
+            "gap": 11,
+            "search": 9,
+            "distinct": 9,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 4
+          }
         }
       ]
     }
