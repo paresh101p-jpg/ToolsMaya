@@ -2237,3 +2237,28 @@ body[data-hyper] .tm-neon-arrived {
 @media (prefers-reduced-motion: reduce) {
   .hs-close-wave { display: none !important }
 }
+
+/* Mobile full-height popup: eliminate giant empty bottom strip above dock */
+@media (max-width: 660px) {
+  .hs-stage {
+    padding: 0 !important;
+    place-items: stretch !important;
+  }
+  .hs-window,
+  .hs-window.hs-compact {
+    width: 100% !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+  }
+  body.hs-has-dock .hs-stage {
+    padding-bottom: 64px !important;
+  }
+  body.hs-has-dock .hs-window,
+  body.hs-has-dock .hs-window.hs-compact,
+  body.hs-has-dock .hs-window:not(.hs-max) {
+    height: 100% !important;
+    max-height: 100% !important;
+    border-radius: 0 0 14px 14px !important;
+  }
+}
