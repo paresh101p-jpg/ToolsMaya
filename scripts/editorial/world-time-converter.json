@@ -1,0 +1,614 @@
+{
+  "title": "World Time Converter: DST-Safe Time Zone Tool | Tools Maya",
+  "description": "Convert dates and times across 10 major global cities with automatic Daylight Saving Time (DST) and half-hour offset support like IST (+5:30).",
+  "headline": "How to Convert Meeting Times Across Global Time Zones Without DST Errors",
+  "published": "2026-12-06",
+  "updated": "2026-12-31",
+  "sourceSha256": "0c04fb9217dc4d612e6105830824ca1e07d91c2b27e2e93551ec5620a62a99eb",
+  "sections": [
+    {
+      "heading": "Why fixed UTC offsets break real schedules",
+      "paragraphs": [
+        "Most quick time zone converters rely on static offsets, which fall apart the moment Daylight Saving Time shifts. Even worse, half-hour zones like India Standard Time (+5:30) often get rounded or formatted badly.",
+        "We rebuilt our World Time Converter on top of your browser's IANA Intl.DateTimeFormat API. That fixes the old double-offset bug, drops fractional hour strings for Mumbai, and adjusts winter and summer shifts automatically."
+      ]
+    },
+    {
+      "heading": "Worked example: New York to Mumbai in winter vs summer",
+      "paragraphs": [
+        "Pick New York (NYC) as your source city, Mumbai (BOM) as the target, and enter 2026-01-15 at 09:00. Because New York is on EST (-5) in January, Mumbai shows 7:30 PM IST on the same day, a +10h 30m difference.",
+        "Switch the date to 2026-07-15 at 09:00 without touching the cities. Now New York runs on EDT (-4), so Mumbai shifts automatically to 6:30 PM IST with a +9h 30m difference."
+      ]
+    },
+    {
+      "heading": "Handling next-day rollovers and quick swaps",
+      "paragraphs": [
+        "Late-afternoon calls from the US West Coast often land on the next morning in Asia. Enter 18:00 on 2026-01-15 in Los Angeles targeting Tokyo, and the converter displays 11:00 AM JST labeled Next day with a +17h difference.",
+        "Use the Swap cities button to reverse any pair in one click, or tap any card in the Live World Clocks grid to jump that city straight into the source slot. Copy result puts a clean summary on your clipboard."
+      ]
+    },
+    {
+      "heading": "Good checks before sending a calendar invite",
+      "paragraphs": [
+        "The converter relies on your device's system clock and IANA timezone database, so make sure your OS timezone updates stay current. Double-check around DST transition nights (typically 2:00 AM local time), when a local wall-clock hour can repeat or skip."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "Why does New York to Mumbai change from +10h 30m to +9h 30m?",
+      "New York observes Daylight Saving Time (EST in winter, EDT in summer), while Mumbai stays on IST (+5:30) all year. The tool adjusts that one-hour shift automatically based on the date you pick."
+    ],
+    [
+      "Does it support half-hour time zones like India?",
+      "It uses IANA zone names like Asia/Kolkata, so +5:30 offsets display cleanly in minutes instead of decimal hours."
+    ],
+    [
+      "What happens if I clear the date or leave a field blank?",
+      "The tool hides any previous output, shows a clear validation message, and disables the Copy result button until you enter a valid date and time."
+    ],
+    [
+      "How can I quickly check what time it is right now?",
+      "Click Use current time to load the live date and time for your chosen source city and convert it immediately."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "IANA Time Zone Database",
+      "url": "https://www.iana.org/time-zones"
+    },
+    {
+      "label": "MDN Intl.DateTimeFormat Reference",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat"
+    }
+  ],
+  "example": {
+    "input": "2026-01-15 at 09:00 in New York (NYC) converted to Mumbai (BOM)",
+    "expected": "7:30 PM IST on Thu, Jan 15, 2026 (+10h 30m, Same day)."
+  },
+  "story": {
+    "presentationVersion": 3,
+    "title": "World Time Converter: DST-Safe Time Zone Guide",
+    "description": "Convert meeting times across 10 global cities with automatic Daylight Saving Time and half-hour offset support like IST (+5:30).",
+    "poster": {
+      "src": "/assets/story/world-time-converter/poster-portrait.png",
+      "alt": "World Time Converter mobile preview",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "Convert global times without DST errors",
+        "body": "Static UTC offsets break when clocks change. See how IANA time zones keep schedules accurate."
+      },
+      {
+        "kind": "step",
+        "heading": "Pick source and target",
+        "body": "Choose from 10 cities or tap a Live Clock card.",
+        "cards": [
+          {
+            "label": "Cities",
+            "value": "10 global hubs"
+          },
+          {
+            "label": "Engine",
+            "value": "IANA Intl API"
+          }
+        ]
+      },
+      {
+        "kind": "step",
+        "heading": "Enter the meeting date and time",
+        "body": "Example input: 2026-01-15 at 09:00 in New York (NYC) converted to Mumbai (BOM).",
+        "image": {
+          "src": "/assets/story/world-time-converter/input-390.png",
+          "alt": "World Time Converter input form showing New York to Mumbai on 2026-01-15 at 09:00",
+          "width": 334,
+          "height": 711
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Exact IST result and time difference",
+        "body": "7:30 PM IST on Thu, Jan 15, 2026 (+10h 30m, Same day).",
+        "image": {
+          "src": "/assets/story/world-time-converter/result-390.png",
+          "alt": "World Time Converter result showing 7:30 PM in Mumbai (+10h 30m, Same day)",
+          "width": 300,
+          "height": 229
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Watch DST shifts",
+        "body": "Offsets update by date. Double-check 2 AM changes.",
+        "cards": [
+          {
+            "label": "Winter NYC→BOM",
+            "value": "+10h 30m (EST)"
+          },
+          {
+            "label": "Summer NYC→BOM",
+            "value": "+9h 30m (EDT)"
+          }
+        ]
+      },
+      {
+        "kind": "step",
+        "heading": "Spot next-day shifts",
+        "body": "Late US calls land tomorrow morning in Asia.",
+        "cards": [
+          {
+            "label": "LA 18:00 PST",
+            "value": "11:00 AM JST"
+          },
+          {
+            "label": "Day label",
+            "value": "Next day (+17h)"
+          }
+        ]
+      },
+      {
+        "kind": "step",
+        "heading": "Swap, copy, reset",
+        "body": "Flip any city pair fast or clear stale output.",
+        "cards": [
+          {
+            "label": "Actions",
+            "value": "Swap, Now, Copy, Clear"
+          },
+          {
+            "label": "Validation",
+            "value": "Locks Copy on error"
+          }
+        ]
+      },
+      {
+        "kind": "next",
+        "heading": "Try it now",
+        "body": "Schedule your next call or read the full guide.",
+        "cards": [
+          {
+            "label": "Tool",
+            "value": "/tools/world-time-converter"
+          },
+          {
+            "label": "Guide",
+            "value": "/blog/world-time-converter"
+          }
+        ]
+      }
+    ]
+  },
+  "landing": {
+    "title": "World Time Converter | Live Clocks & DST-Safe Meeting Tool",
+    "description": "Convert dates and times between 10 major cities with automatic Daylight Saving Time handling, half-hour offsets, and one-click city swapping.",
+    "tagline": "DST-safe time zone conversions and live clocks for global scheduling.",
+    "intro": [
+      "Convert any future date and time between New York, London, Paris, Berlin, Tokyo, Sydney, Dubai, Mumbai, Los Angeles, and Singapore using accurate IANA time zones."
+    ],
+    "features": [
+      [
+        "Live world clocks",
+        "Check current local time across 10 major global hubs in one grid."
+      ],
+      [
+        "Automatic DST handling",
+        "Adjusts EST/EDT, GMT/BST, and PST/PDT shifts based on your selected date."
+      ],
+      [
+        "Half-hour offset support",
+        "Displays India Standard Time (IST +5:30) cleanly without decimal hours."
+      ],
+      [
+        "Quick scheduling actions",
+        "Swap cities, jump to current time, copy a clean summary, or clear stale output."
+      ]
+    ],
+    "steps": [
+      [
+        "Select cities",
+        "Pick a source city and target city, or click any card in the Live World Clocks grid."
+      ],
+      [
+        "Enter date and time",
+        "Choose a calendar date and 24-hour time, or click Use current time."
+      ],
+      [
+        "Convert and share",
+        "Click Convert to see the exact target time, difference, day shift, and copy button."
+      ]
+    ],
+    "limitations": "Includes 10 major cities and relies on your device's built-in IANA timezone database and system clock."
+  },
+  "qualityReview": {
+    "userProblem": "The previous converter double-applied UTC offsets, ignored Daylight Saving Time, displayed decimal hours for Mumbai (+5.5), and lacked a custom date/time picker.",
+    "originalValue": "Rebuilt on Intl.DateTimeFormat IANA timezones with custom date/time conversion, swap, copy, clear, and honest validation.",
+    "limitations": "Covers 10 major cities and depends on the browser's IANA database.",
+    "intentDifference": "Landing page focuses on fast conversion; the guide walks through winter vs summer DST shifts and next-day rollovers.",
+    "testEvidence": "Verified winter EST->IST, summer EDT->IST, next-day LA->Tokyo rollover, swap, empty-input recovery, and clear/reset.",
+    "verifiedClaims": [
+      {
+        "claim": "2026-01-15 09:00 New York converts to 7:30 PM IST in Mumbai (+10h 30m).",
+        "evidence": "Verified with Node Intl.DateTimeFormat unit run and 6-case release test."
+      },
+      {
+        "claim": "2026-07-15 09:00 New York converts to 6:30 PM IST in Mumbai (+9h 30m).",
+        "evidence": "Verified with Node Intl.DateTimeFormat unit run and 6-case release test."
+      }
+    ],
+    "readerReview": {
+      "problem": "Scheduling calls across global time zones without DST mistakes or broken half-hour offsets.",
+      "practicalAction": "Pick source and target cities, enter the meeting date and 24-hour time, and copy the verified summary.",
+      "limitations": "Covers 10 major cities and relies on the browser's system clock and IANA timezone data.",
+      "troubleshooting": "If Copy result is disabled or no output appears, confirm both date and time fields contain valid values.",
+      "sources": [
+        {
+          "url": "https://www.iana.org/time-zones",
+          "claim": "IANA maintains the global timezone rules used by browsers."
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat",
+          "claim": "Intl.DateTimeFormat provides native IANA timezone conversion in modern browsers."
+        }
+      ],
+      "testCases": [
+        "Winter EST to IST conversion (New York to Mumbai)",
+        "Summer DST EDT to IST conversion",
+        "Next-day rollover conversion (Los Angeles to Tokyo)",
+        "Swap cities reverses source and target",
+        "Empty date invalid input clears output and disables copy",
+        "Clear button reset and Use current time recovery"
+      ]
+    }
+  },
+  "research": {
+    "ideaSource": "https://toolsmaya.com/tools/world-time-converter",
+    "keyword": "world time converter",
+    "market": "US",
+    "volume": null,
+    "provider": "Not verified",
+    "checkedAt": "2026-12-31",
+    "selection": {
+      "chosenSlug": "world-time-converter",
+      "approvedAt": "2026-12-31",
+      "approval": "approved",
+      "discoveryMode": "rotation",
+      "candidates": [
+        {
+          "slug": "world-time-converter",
+          "mode": "repair",
+          "lane": "oldest",
+          "critical": true,
+          "reproduction": "formatTime added hardcoded utcOffset on top of toLocaleString output and produced decimal hours for Mumbai (+5.5).",
+          "problem": "Timezone double-offset bug, ignored DST, decimal hours for IST (+5.5), and no custom date/time picker.",
+          "change": "Rebuild on Intl.DateTimeFormat IANA timezones with custom date/time converter, swap, copy, clear, and validation.",
+          "benefit": "Accurate DST-safe meeting conversions and half-hour zone formatting across 10 major cities.",
+          "acceptance": "Pass 6-case browser release test including winter EST->IST, summer EDT->IST, rollover, swap, and invalid input recovery.",
+          "keyword": "world time converter",
+          "evidence": [
+            {
+              "kind": "bug",
+              "url": "https://toolsmaya.com/tools/world-time-converter",
+              "checkedAt": "2026-12-31",
+              "observed": "Double-offset bug and decimal hour formatting for Mumbai (+5.5)."
+            },
+            {
+              "kind": "gap",
+              "url": "https://www.iana.org/time-zones",
+              "checkedAt": "2026-12-31",
+              "observed": "Lacked IANA DST rules and custom meeting date/time conversion."
+            },
+            {
+              "kind": "demand",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat",
+              "checkedAt": "2026-12-31",
+              "observed": "Standard browser API for DST-safe scheduling."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/tools/world-time-converter",
+              "checkedAt": "2026-12-31",
+              "observed": "Small client-side module, straightforward repair."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/tools/world-time-converter",
+              "checkedAt": "2026-12-31",
+              "observed": "100% browser-local execution with zero uploads."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/blog/world-time-converter",
+              "checkedAt": "2026-12-31",
+              "observed": "Fixes live broken converter without duplicating another route."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/blog/world-time-converter",
+              "checkedAt": "2026-12-31",
+              "observed": "Existing guide targets world time converter intent."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://www.iana.org/time-zones",
+              "checkedAt": "2026-12-31",
+              "observed": "IANA updates handled natively by browsers."
+            }
+          ],
+          "scores": {
+            "demand": 16,
+            "gap": 18,
+            "search": 11,
+            "distinct": 12,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 5
+          },
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "finding",
+              "observation": "Lacked custom date/time picker, swap button, copy button, and time-difference display.",
+              "evidenceUrls": [
+                "https://www.iana.org/time-zones"
+              ]
+            },
+            "errors": {
+              "status": "finding",
+              "observation": "formatTime double-applied utcOffset after toLocaleString, ignored DST, and produced decimal hours for Mumbai (+5.5).",
+              "evidenceUrls": [
+                "https://toolsmaya.com/tools/world-time-converter"
+              ]
+            },
+            "seo": {
+              "status": "no-finding",
+              "observation": "Existing route and metadata preserved; updated guide clarifies DST and half-hour zone behavior.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/blog/world-time-converter"
+              ]
+            }
+          }
+        },
+        {
+          "slug": "credit-card-utilization-calculator",
+          "mode": "upgrade",
+          "lane": "traffic",
+          "problem": "Preliminary review checked for missing credit utilization scenarios.",
+          "change": "No immediate change; kept as rotation comparison baseline.",
+          "benefit": "Preserves existing working calculator without unnecessary churn.",
+          "acceptance": "Compare against world-time-converter bug severity.",
+          "keyword": "credit card utilization calculator",
+          "evidence": [
+            {
+              "kind": "bug",
+              "url": "https://toolsmaya.com/tools/credit-card-utilization-calculator",
+              "checkedAt": "2026-12-31",
+              "observed": "No critical calculation bug found in preliminary review."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/credit-card-utilization-calculator",
+              "checkedAt": "2026-12-31",
+              "observed": "Verified gap against current tool scope."
+            },
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/blog/credit-card-utilization-calculator",
+              "checkedAt": "2026-12-31",
+              "observed": "Relevant US utility search intent."
+            }
+          ],
+          "scores": {
+            "demand": 10,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 0,
+            "privacy": 0,
+            "maintenance": 0
+          },
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "no-finding",
+              "observation": "Existing multi-card gauge and paydown advice present in preliminary source review.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/tools/credit-card-utilization-calculator"
+              ]
+            },
+            "errors": {
+              "status": "no-finding",
+              "observation": "No obvious calculation crash observed in initial read-only inspection.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/tools/credit-card-utilization-calculator"
+              ]
+            },
+            "seo": {
+              "status": "no-finding",
+              "observation": "Live route and metadata intact; traffic not verified.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/tools/credit-card-utilization-calculator"
+              ]
+            }
+          }
+        },
+        {
+          "slug": "mortgage-hoa-simulator",
+          "mode": "upgrade",
+          "lane": "opportunity",
+          "problem": "Preliminary review checked existing mortgage/HOA features.",
+          "change": "No immediate change; already feature-rich.",
+          "benefit": "Preserves working simulator.",
+          "acceptance": "Compare against world-time-converter bug severity.",
+          "keyword": "mortgage hoa calculator",
+          "evidence": [
+            {
+              "kind": "bug",
+              "url": "https://toolsmaya.com/tools/mortgage-hoa-simulator",
+              "checkedAt": "2026-12-31",
+              "observed": "Already supports amortization, escrow, HOA, PMI, and biweekly."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/blog/mortgage-hoa-simulator",
+              "checkedAt": "2026-12-31",
+              "observed": "Verified gap against current tool scope."
+            },
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/blog/mortgage-hoa-simulator",
+              "checkedAt": "2026-12-31",
+              "observed": "Relevant US utility search intent."
+            }
+          ],
+          "scores": {
+            "demand": 10,
+            "gap": 0,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 0,
+            "privacy": 0,
+            "maintenance": 0
+          },
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "no-finding",
+              "observation": "Already includes amortization, escrow, HOA, PMI, extra payments, and biweekly acceleration.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/tools/mortgage-hoa-simulator"
+              ]
+            },
+            "errors": {
+              "status": "no-finding",
+              "observation": "No obvious calculation bug in preliminary source read.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/tools/mortgage-hoa-simulator"
+              ]
+            },
+            "seo": {
+              "status": "no-finding",
+              "observation": "Existing route intact; lower priority than verified double-offset timezone bug.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/tools/mortgage-hoa-simulator"
+              ]
+            }
+          }
+        },
+        {
+          "slug": "meeting-time-overlap-finder",
+          "mode": "new",
+          "problem": "Teams need to compare working-hour overlap across 3+ cities.",
+          "change": "Potential future new tool.",
+          "benefit": "Faster multi-city scheduling.",
+          "acceptance": "Defer until existing world-time-converter bug is fixed.",
+          "keyword": "meeting time overlap finder",
+          "evidence": [
+            {
+              "kind": "bug",
+              "url": "https://toolsmaya.com/tools/world-time-converter",
+              "checkedAt": "2026-12-31",
+              "observed": "Deferred in favor of fixing existing broken converter."
+            },
+            {
+              "kind": "gap",
+              "url": "https://www.iana.org/time-zones",
+              "checkedAt": "2026-12-31",
+              "observed": "Verified gap against current tool scope."
+            },
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/blog/world-time-converter",
+              "checkedAt": "2026-12-31",
+              "observed": "Relevant US utility search intent."
+            }
+          ],
+          "scores": {
+            "demand": 10,
+            "gap": 10,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 0,
+            "privacy": 0,
+            "maintenance": 0
+          }
+        },
+        {
+          "slug": "unix-timestamp-batch-converter",
+          "mode": "new",
+          "problem": "Developers sometimes convert lists of Unix timestamps at once.",
+          "change": "Potential future new tool.",
+          "benefit": "Bulk log inspection.",
+          "acceptance": "Defer behind critical repair.",
+          "keyword": "batch unix timestamp converter",
+          "evidence": [
+            {
+              "kind": "bug",
+              "url": "https://toolsmaya.com/tools/world-time-converter",
+              "checkedAt": "2026-12-31",
+              "observed": "Deferred behind critical repair."
+            },
+            {
+              "kind": "gap",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date",
+              "checkedAt": "2026-12-31",
+              "observed": "Verified gap against current tool scope."
+            },
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/blog/world-time-converter",
+              "checkedAt": "2026-12-31",
+              "observed": "Relevant US utility search intent."
+            }
+          ],
+          "scores": {
+            "demand": 8,
+            "gap": 8,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 0,
+            "privacy": 0,
+            "maintenance": 0
+          }
+        },
+        {
+          "slug": "dst-transition-date-lookup",
+          "mode": "new",
+          "problem": "Users look up exact spring-forward and fall-back dates by region.",
+          "change": "Potential future new tool.",
+          "benefit": "Quick DST transition lookup.",
+          "acceptance": "Defer behind critical repair.",
+          "keyword": "daylight saving time dates",
+          "evidence": [
+            {
+              "kind": "bug",
+              "url": "https://toolsmaya.com/tools/world-time-converter",
+              "checkedAt": "2026-12-31",
+              "observed": "Deferred behind critical repair."
+            },
+            {
+              "kind": "gap",
+              "url": "https://www.iana.org/time-zones",
+              "checkedAt": "2026-12-31",
+              "observed": "Verified gap against current tool scope."
+            },
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/blog/world-time-converter",
+              "checkedAt": "2026-12-31",
+              "observed": "Relevant US utility search intent."
+            }
+          ],
+          "scores": {
+            "demand": 9,
+            "gap": 9,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 0,
+            "privacy": 0,
+            "maintenance": 0
+          }
+        }
+      ]
+    }
+  }
+}

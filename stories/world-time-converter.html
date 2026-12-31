@@ -1,89 +1,147 @@
 <!doctype html>
-<html amp lang="en">
+<html amp lang="en-US">
 <head>
   <meta charset="utf-8">
-  <title>World Time Converter — Web Story | Tools Maya</title>
+  <title>World Time Converter: DST-Safe Time Zone Guide</title>
   <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
-  <link rel="canonical" href="https://toolsmaya.com/stories/world-time-converter.html">
-  <meta name="description" content="Current local time in 10 major world cities (New York, London, Tokyo, Mumbai, Dubai, Singapore and more) with IANA timezones and a from-to time converter. 100% client-side.">
+  <link rel="canonical" href="https://toolsmaya.com/stories/world-time-converter">
+  <meta name="description" content="Convert meeting times across 10 global cities with automatic Daylight Saving Time and half-hour offset support like IST (+5:30).">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:title" content="World Time Converter: DST-Safe Time Zone Guide">
+  <meta property="og:description" content="Convert meeting times across 10 global cities with automatic Daylight Saving Time and half-hour offset support like IST (+5:30).">
+  <meta property="og:url" content="https://toolsmaya.com/stories/world-time-converter">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tools Maya">
+  <meta property="og:image" content="https://toolsmaya.com/assets/story/world-time-converter/discover-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="World Time Converter: DST-Safe Time Zone Guide — real mobile tool views">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="World Time Converter: DST-Safe Time Zone Guide">
+  <meta name="twitter:description" content="Convert meeting times across 10 global cities with automatic Daylight Saving Time and half-hour offset support like IST (+5:30).">
+  <meta name="twitter:image" content="https://toolsmaya.com/assets/story/world-time-converter/discover-preview.png">
+  <meta name="twitter:image:alt" content="World Time Converter: DST-Safe Time Zone Guide — real mobile tool views">
   <script async src="https://cdn.ampproject.org/v0.js"></script>
   <script async custom-element="amp-story" src="https://cdn.ampproject.org/v0/amp-story-1.0.js"></script>
-  <script async custom-element="amp-analytics" src="https://cdn.ampproject.org/v0/amp-analytics-0.1.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"World Time Converter: DST-Safe Time Zone Guide","description":"Convert meeting times across 10 global cities with automatic Daylight Saving Time and half-hour offset support like IST (+5:30).","image":[{"@type":"ImageObject","url":"https://toolsmaya.com/assets/story/world-time-converter/discover-cover.png","width":1080,"height":1440},{"@type":"ImageObject","url":"https://toolsmaya.com/assets/story/world-time-converter/discover-preview.png","width":1200,"height":675}],"datePublished":"2026-12-06","dateModified":"2026-12-31","author":{"@type":"Organization","name":"Tools Maya"},"publisher":{"@type":"Organization","name":"Tools Maya","logo":{"@type":"ImageObject","url":"https://toolsmaya.com/assets/icon-192.png","width":192,"height":192}},"mainEntityOfPage":"https://toolsmaya.com/stories/world-time-converter"}</script>
   <style amp-boilerplate>body{-webkit-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-moz-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-ms-animation:-amp-start 8s steps(1,end) 0s 1 normal both;animation:-amp-start 8s steps(1,end) 0s 1 normal both}@-webkit-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-moz-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-ms-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-o-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}</style>
   <noscript><style amp-boilerplate>body{-webkit-animation:none;-moz-animation:none;-ms-animation:none;animation:none}</style></noscript>
   <style amp-custom>
-    amp-story { font-family: system-ui, -apple-system, sans-serif; color: #f8fafc; }
-    .layer-bg { background-color: #071220; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20700%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230284c7%22%2F%3E%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22%232563eb%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23071220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22400%22%20height%3D%22700%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22294%22%20cy%3D%22140%22%20r%3D%2280%22%20fill%3D%22%237dd3fc%22%20opacity%3D%220.35%22%2F%3E%3Ccircle%20cx%3D%22166%22%20cy%3D%22540%22%20r%3D%22110%22%20fill%3D%22%230284c7%22%20opacity%3D%220.3%22%2F%3E%3C%2Fsvg%3E"); background-size: cover; }
-    .card { background: rgba(10,15,30,0.78); border: 1px solid #7dd3fc; border-radius: 24px; padding: 26px 22px; }
-    .card-accent { background: rgba(10,15,30,0.84); border-left: 7px solid #7dd3fc; border-radius: 18px; padding: 26px 22px; }
-    .tag { display: inline-block; background: #0284c7; color: #fff; font-weight: 800; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; margin-bottom: 14px; }
-    h1 { font-size: 30px; line-height: 1.15; margin: 0 0 12px; font-weight: 900; }
-    h2 { font-size: 26px; line-height: 1.2; margin: 0 0 12px; font-weight: 800; color: #7dd3fc; }
-    p { font-size: 18px; line-height: 1.48; margin: 0; color: #e2e8f0; }
-    .big { font-size: 56px; font-weight: 900; color: #7dd3fc; margin: 8px 0; }
-    .ico { width: 56px; height: 56px; border-radius: 16px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
-    .ico svg { width: 32px; height: 32px; stroke: #7dd3fc; fill: none; stroke-width: 2.2; }
-    .cta { display: inline-block; margin-top: 18px; background: #22c55e; color: #052e16; font-weight: 900; font-size: 17px; padding: 14px 24px; border-radius: 999px; text-decoration: none; }
+    amp-story{font-family:system-ui,sans-serif}
+    .panel{padding:54px 24px 42px;align-content:center;box-sizing:border-box}
+    .dark{background:linear-gradient(155deg,#101b3b,#132f43 58%,#153d3b);color:#f7faff}
+    .light{background:linear-gradient(150deg,#f8fafc,#e0f2fe);color:#14243b}
+    .panel-result{background:linear-gradient(155deg,#102d37,#123c39 65%,#102e46);color:#f5fffc}
+    .panel-tip{background:linear-gradient(150deg,#fffbeb,#f3e8ff);color:#2c2141}
+    .panel-next{background:linear-gradient(150deg,#172554,#312e81);color:#fff}
+    .brand{font-size:13px;font-weight:700;letter-spacing:.07em;margin:0 0 12px;color:inherit}
+    h1,h2{font-size:30px;line-height:1.13;letter-spacing:-.025em;margin:0 0 13px;overflow-wrap:anywhere}
+    h1{font-size:34px}
+    .copy{font-size:18px;line-height:1.43;margin:12px 0 8px;overflow-wrap:anywhere}
+    .visual{border:1px solid rgba(128,162,190,.45);border-radius:15px;overflow:hidden;max-height:43vh;width:100%;background:rgba(0,0,0,.09)}
+    .visual img{object-fit:contain}
+    .panel-hook .visual{max-height:43vh;max-width:100%}
+    .result-card,.tip-card{padding:14px;border-radius:14px;border-left:4px solid #10b981;background:rgba(255,255,255,.1)}
+    .tip-card{border-color:#b45309;background:rgba(255,255,255,.68);font-size:20px;font-weight:600;line-height:1.47;padding:20px}
+    .cta,.guide{display:block;font-size:17px;line-height:1.3;padding:13px 16px;margin:8px 0;border-radius:12px;text-align:center;text-decoration:none}
+    .cta{background:#a7f3d0;color:#12332c;font-weight:750}
+    .guide{color:inherit;border:1px solid currentColor}
+    /* Approved dark mobile-first style for selected v3 stories. */
+    amp-story-grid-layer.panel.panel-v3{padding:48px 22px 34px;align-content:center;color:#f4f8ff;background:radial-gradient(ellipse at 92% 20%,#193f4c 0%,#0e182b 50%,#080f1e 100%);--story-accent:#74e8c9}
+    .panel-v3.story-blue{--story-accent:#91bdff;background:radial-gradient(ellipse at 90% 20%,#1b3b61 0%,#101b32 54%,#080f1e 100%)}
+    .panel-v3.story-amber{--story-accent:#fdc778;background:radial-gradient(ellipse at 90% 20%,#3b2c25 0%,#151b30 54%,#080f1e 100%)}
+    .panel-v3.story-violet{--story-accent:#bca6ff;background:radial-gradient(ellipse at 90% 20%,#31294f 0%,#141c33 54%,#080f1e 100%)}
+    .panel-v3 h1,.panel-v3 h2{line-height:1.25;overflow-wrap:anywhere}
+    .panel-v3 .brand{color:var(--story-accent);font-weight:800;margin-bottom:8px}
+    .panel-v3 .visual{background:#12243b;border-color:#526b88;border-radius:14px}
+    .panel-v3 .copy{color:#dce8f9;line-height:1.35;margin:9px 0 4px}
+    .panel-v3 .result-card,.panel-v3 .tip-card{background:#162b40;color:#edf6ff;border-left:3px solid var(--story-accent);padding:10px;font-size:16px}
+    .feature-cards{display:grid;gap:9px;width:100%;margin:3px 0 9px}
+    .feature-card{display:grid;gap:4px;padding:12px;border:1px solid #486681;border-radius:12px;background:#172a44;overflow-wrap:anywhere}
+    .feature-card strong{font-size:21px;line-height:1.2;color:#f4f8ff}
+    .feature-label{font-size:13px;line-height:1.2;font-weight:700;color:var(--story-accent)}
+    .panel-v3 .cta{background:var(--story-accent);color:#092c33}
+    .panel-v3 .guide{color:#e7f0ff}
+    @media (max-height:720px){.panel{padding:43px 18px 30px}h1{font-size:28px}h2{font-size:25px}.copy{font-size:16px;line-height:1.35;margin:9px 0 6px}.visual,.panel-hook .visual{max-height:36vh}.tip-card{padding:14px;font-size:17px}.cta,.guide{font-size:16px;padding:10px;margin:6px 0}}
+    @media (max-height:720px){amp-story-grid-layer.panel.panel-v3{padding:43px 17px 26px}.feature-card{padding:9px}.feature-card strong{font-size:19px}.panel-v3 .visual{max-height:36vh}}
+    @media (max-height:590px){.panel{padding:36px 15px 24px}h1{font-size:24px}h2{font-size:22px}.copy{font-size:15px;line-height:1.32}.visual,.panel-hook .visual{max-height:30vh}.result-card,.tip-card{padding:10px}.brand{margin-bottom:7px}}
+    @media (max-height:590px){amp-story-grid-layer.panel.panel-v3{padding:34px 14px 22px}.panel-v3 .visual{max-height:29vh}.feature-cards{gap:6px;margin:2px 0 6px}.feature-card{padding:8px;gap:3px}.feature-card strong{font-size:17px}.feature-label{font-size:12px}.panel-v3 .cta,.panel-v3 .guide{font-size:15px;padding:8px;margin:4px 0}.panel-v3 .result-card,.panel-v3 .tip-card{font-size:15px;padding:8px}}
   </style>
 </head>
 <body>
-  <amp-story standalone
-    title="World Time Converter"
-    publisher="Tools Maya"
-    publisher-logo-src="https://toolsmaya.com/assets/icon-192.png"
-    poster-portrait-src="https://toolsmaya.com/assets/og-default.png">
+  <amp-story standalone class="tm-story-v2" title="World Time Converter: DST-Safe Time Zone Guide" publisher="Tools Maya" publisher-logo-src="https://toolsmaya.com/assets/icon-192.png" poster-portrait-src="https://toolsmaya.com/assets/story/world-time-converter/discover-cover.png" poster-landscape-src="https://toolsmaya.com/assets/story/world-time-converter/discover-landscape.png" poster-square-src="https://toolsmaya.com/assets/story/world-time-converter/discover-square.png">
+    <amp-story-page id="page-1">
+      <amp-story-grid-layer template="vertical" class="panel panel-v3 panel-hook story-mint">
+        <p class="brand">Tools Maya · 1/8</p>
+        <h1 animate-in="fly-in-bottom" animate-in-duration="330ms">Convert global times without DST errors</h1>
+        <amp-img src="/assets/story/world-time-converter/discover-cover.png?v=564d2ff43c15f1b8" alt="Mobile tool walkthrough cover" width="1080" height="1440" layout="responsive" class="visual" animate-in="zoom-in" scale-start="0.96" scale-end="1" animate-in-duration="450ms" animate-in-delay="200ms"></amp-img>
+        <p class="copy" animate-in="fade-in" animate-in-duration="330ms" animate-in-delay="500ms">Static UTC offsets break when clocks change. See how IANA time zones keep schedules accurate.</p>
 
-    <amp-story-page id="s1" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:end;padding:22px;">
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><span class="tag">US Converters</span><h1>World Time Converter</h1><p>Current local time in 10 major world cities (New York, London, Tokyo, Mumbai, Dubai, Singapore and more) with IANA timezones and a from-to time converter. 100% client-side.</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
+    <amp-story-page id="page-2">
+      <amp-story-grid-layer template="vertical" class="panel panel-v3 panel-step story-blue">
+        <p class="brand">Tools Maya · 2/8</p>
+        <h2 animate-in="fly-in-bottom" animate-in-duration="330ms">Pick source and target</h2>
+        <div class="feature-cards" animate-in="fly-in-left" animate-in-duration="450ms" animate-in-delay="250ms"><div class="feature-card"><span class="feature-label">Cities</span><strong>10 global hubs</strong></div><div class="feature-card"><span class="feature-label">Engine</span><strong>IANA Intl API</strong></div></div>
+        <p class="copy" animate-in="fade-in" animate-in-duration="330ms" animate-in-delay="500ms">Choose from 10 cities or tap a Live Clock card.</p>
 
-    <amp-story-page id="s2" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;text-align:center;">
-        <div class="card"><span class="tag">100% Private</span><div class="big">0 KB</div><h2>Uploaded to Servers</h2><p>Everything runs locally inside your browser for maximum speed and privacy.</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
+    <amp-story-page id="page-3">
+      <amp-story-grid-layer template="vertical" class="panel panel-v3 panel-step story-amber">
+        <p class="brand">Tools Maya · 3/8</p>
+        <h2 animate-in="fly-in-bottom" animate-in-duration="330ms">Enter the meeting date and time</h2>
+        <amp-img src="/assets/story/world-time-converter/input-390.png?v=04ba364742986ae6" alt="World Time Converter input form showing New York to Mumbai on 2026-01-15 at 09:00" width="334" height="711" layout="responsive" class="visual" animate-in="fly-in-right"  animate-in-duration="450ms" animate-in-delay="200ms"></amp-img>
+        <p class="copy" animate-in="fade-in" animate-in-duration="330ms" animate-in-delay="500ms">Example input: 2026-01-15 at 09:00 in New York (NYC) converted to Mumbai (BOM).</p>
 
-    <amp-story-page id="s3" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;">
-        <div class="card-accent"><div class="ico"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><span class="tag">Feature 1</span><h2>Built for Speed</h2><p>Current time in 10 global cities using IANA timezones</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
+    <amp-story-page id="page-4">
+      <amp-story-grid-layer template="vertical" class="panel panel-v3 panel-result story-mint">
+        <p class="brand">Tools Maya · 4/8</p>
+        <h2 animate-in="fly-in-bottom" animate-in-duration="330ms">Exact IST result and time difference</h2>
+        <amp-img src="/assets/story/world-time-converter/result-390.png?v=59969452f122e3f4" alt="World Time Converter result showing 7:30 PM in Mumbai (+10h 30m, Same day)" width="300" height="229" layout="responsive" class="visual" animate-in="zoom-in" scale-start="0.96" scale-end="1" animate-in-duration="450ms" animate-in-delay="200ms"></amp-img>
+        <p class="copy result-card" animate-in="fade-in" animate-in-duration="330ms" animate-in-delay="500ms">7:30 PM IST on Thu, Jan 15, 2026 (+10h 30m, Same day).</p>
 
-    <amp-story-page id="s4" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:start;padding:42px 22px;">
-        <div class="card"><span class="tag">Feature 2</span><h2>No Sign-Up Needed</h2><p>From-to time conversion between any two cities</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
+    <amp-story-page id="page-5">
+      <amp-story-grid-layer template="vertical" class="panel panel-v3 panel-tip story-amber">
+        <p class="brand">Tools Maya · 5/8</p>
+        <h2 animate-in="fly-in-bottom" animate-in-duration="330ms">Watch DST shifts</h2>
+        <div class="feature-cards" animate-in="fly-in-right" animate-in-duration="450ms" animate-in-delay="250ms"><div class="feature-card"><span class="feature-label">Winter NYC→BOM</span><strong>+10h 30m (EST)</strong></div><div class="feature-card"><span class="feature-label">Summer NYC→BOM</span><strong>+9h 30m (EDT)</strong></div></div>
+        <p class="copy tip-card" animate-in="fade-in" animate-in-duration="330ms" animate-in-delay="500ms">Offsets update by date. Double-check 2 AM changes.</p>
 
-    <amp-story-page id="s5" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;">
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg></div><span class="tag">Feature 3</span><h2>Mobile &amp; Desktop Ready</h2><p>Live updating clock for all cities at once</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
+    <amp-story-page id="page-6">
+      <amp-story-grid-layer template="vertical" class="panel panel-v3 panel-step story-violet">
+        <p class="brand">Tools Maya · 6/8</p>
+        <h2 animate-in="fly-in-bottom" animate-in-duration="330ms">Spot next-day shifts</h2>
+        <div class="feature-cards" animate-in="fly-in-left" animate-in-duration="450ms" animate-in-delay="250ms"><div class="feature-card"><span class="feature-label">LA 18:00 PST</span><strong>11:00 AM JST</strong></div><div class="feature-card"><span class="feature-label">Day label</span><strong>Next day (+17h)</strong></div></div>
+        <p class="copy" animate-in="fade-in" animate-in-duration="330ms" animate-in-delay="500ms">Late US calls land tomorrow morning in Asia.</p>
 
-    <amp-story-page id="s6" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;">
-        <div class="card-accent"><span class="tag">Why Tools Maya?</span><h2>Clean &amp; Ad-Free</h2><p>Skip bloated websites and popups. Get instant, accurate results in one tap.</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
+    <amp-story-page id="page-7">
+      <amp-story-grid-layer template="vertical" class="panel panel-v3 panel-step story-blue">
+        <p class="brand">Tools Maya · 7/8</p>
+        <h2 animate-in="fly-in-bottom" animate-in-duration="330ms">Swap, copy, reset</h2>
+        <div class="feature-cards" animate-in="fly-in-right" animate-in-duration="450ms" animate-in-delay="250ms"><div class="feature-card"><span class="feature-label">Actions</span><strong>Swap, Now, Copy, Clear</strong></div><div class="feature-card"><span class="feature-label">Validation</span><strong>Locks Copy on error</strong></div></div>
+        <p class="copy" animate-in="fade-in" animate-in-duration="330ms" animate-in-delay="500ms">Flip any city pair fast or clear stale output.</p>
 
-    <amp-story-page id="s7" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;">
-        <div class="card"><span class="tag">Pro Tip</span><h2>Bookmark &amp; Share</h2><p>Install Tools Maya as a PWA to use your favorite calculators even offline.</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
-
-    <amp-story-page id="s8" class="layer-bg">
-      <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;text-align:center;">
-        <div class="card"><span class="tag">Try It Free</span><h2>Open World Time Converter</h2><p>100% free, private, and instant.</p><a class="cta" href="https://toolsmaya.com/?tool=world-time-converter">Open Free Tool →</a></div>
+    <amp-story-page id="page-8">
+      <amp-story-grid-layer template="vertical" class="panel panel-v3 panel-next story-mint">
+        <p class="brand">Tools Maya · 8/8</p>
+        <h2 animate-in="fly-in-bottom" animate-in-duration="330ms">Try it now</h2>
+        <div class="feature-cards" animate-in="fly-in-left" animate-in-duration="450ms" animate-in-delay="250ms"><div class="feature-card"><span class="feature-label">Tool</span><strong>/tools/world-time-converter</strong></div><div class="feature-card"><span class="feature-label">Guide</span><strong>/blog/world-time-converter</strong></div></div>
+        <p class="copy" animate-in="fade-in" animate-in-duration="330ms" animate-in-delay="500ms">Schedule your next call or read the full guide.</p>
+        <a class="cta" href="https://toolsmaya.com/?tool=world-time-converter">Try the tool</a><a class="guide" href="https://toolsmaya.com/blog/world-time-converter">Read the full guide</a>
       </amp-story-grid-layer>
     </amp-story-page>
-
-    <amp-analytics type="gtag" data-credentials="include">
-      <script type="application/json">{"vars":{"gtag_id":"G-LGFWSSTLJ3","config":{"G-LGFWSSTLJ3":{"groups":"default"}}}}</script>
-    </amp-analytics>
   </amp-story>
 </body>
 </html>

@@ -34,5 +34,12 @@
     "url": "/assets/story/line-ending-converter/result-390.png",
     "fallback": "/assets/story/line-ending-converter/result-390.png",
     "status": "local-fallback"
+  },
+  "assets/og/tool-world-time-converter.webp": {
+    "version": 2,
+    "sha256": "ef8a9409809ed37c708269f4d1bf6624db18088f97e2767b565f487ffd7693ed",
+    "url": "/assets/og/tool-world-time-converter.webp",
+    "fallback": "/assets/og/tool-world-time-converter.webp",
+    "status": "local-fallback"
   }
 }
