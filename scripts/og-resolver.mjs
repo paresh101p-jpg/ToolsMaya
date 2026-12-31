@@ -8,8 +8,14 @@ export function imageChoices(slug,preferred=''){
   const old=json('scripts/og-catbox-map.json'),cdn=json('assets/og_cdn_map.json');
   const toolLocal='/assets/og/tool-'+slug+'.webp';
   const local=[toolLocal,'/assets/og/'+slug+'.webp'].find(exists);
-  const remote=[preferred,cdn['assets/og/tool-'+slug+'.webp'],cdn['assets/og/'+slug+'.webp'],old[slug]].find(v=>typeof v==='string'&&/^https:\/\/files\.catbox\.moe\/[a-zA-Z0-9_-]+\.(?:webp|png|jpe?g)$/i.test(v));
-  const versioned=local?local+'?v='+createHash('sha256').update(fs.readFileSync(local.slice(1))).digest('hex').slice(0,12):null;
+  const hash=local?createHash('sha256').update(fs.readFileSync(local.slice(1))).digest('hex'):null;
+  const record=local?json('assets/image-cdn-manifest.json')[local.slice(1)]:null;
+  const validRemote=v=>typeof v==='string'&&/^https:\/\/files\.catbox\.moe\/[a-zA-Z0-9_-]+\.(?:webp|png|jpe?g)$/i.test(v);
+  // Newly generated images have a hash-bound decision; on failure never
+  // prefer a stale remote URL over the exact current image. Legacy is unchanged.
+  const current=record?.version===2&&record.sha256===hash;
+  const remote=current?(record.status==='catbox'&&validRemote(record.url)?record.url:null):[preferred,cdn['assets/og/tool-'+slug+'.webp'],cdn['assets/og/'+slug+'.webp'],old[slug]].find(validRemote);
+  const versioned=local?local+'?v='+hash.slice(0,12):null;
   const fallback=versioned||'/assets/og/blog-cover-fallback.webp';
   return {local,remote,display:remote||versioned||fallback,fallback,meta:remote||(versioned?SITE+versioned:SITE+fallback)};
 }
