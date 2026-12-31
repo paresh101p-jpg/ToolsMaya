@@ -2,9 +2,11 @@
   "name": "Tools Maya — Local-First Browser Utilities",
   "short_name": "Tools Maya",
   "description": "Fast, privacy-first tools that run 100% locally in your browser.",
-  "start_url": "/index.html",
+  "id": "/",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#eef2f7",
   "theme_color": "#0f172a",
   "icons": [

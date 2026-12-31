@@ -98,10 +98,31 @@
       );
     }).catch(() => {});
   });
+  const installBtn = document.querySelector('#install-btn');
+  const isStandalone = window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (isStandalone && installBtn) installBtn.hidden = true;
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  const showIosGuide = () => {
+    let modal = document.getElementById('tm-ios-install-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'tm-ios-install-modal';
+      modal.className = 'tm-ios-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.innerHTML = '<div class="tm-ios-card"><h3>Install Tools Maya on iPhone</h3><p>Use Tools Maya like a full-screen app — works fast &amp; offline:</p><ol><li>Tap the <strong>Share (↑)</strong> icon in Safari.</li><li>Scroll down and tap <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong> in the top-right corner.</li></ol><button type="button" class="tm-ios-close">Got it</button></div>';
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal || e.target.closest('.tm-ios-close')) modal.hidden = true;
+      });
+      document.body.appendChild(modal);
+    }
+    modal.hidden = false;
+  };
   let installPrompt;
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt=e; });
-  document.querySelector('#install-btn')?.addEventListener('click', async () => {
-    if (installPrompt) { await installPrompt.prompt(); installPrompt=null; }
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; });
+  installBtn?.addEventListener('click', async () => {
+    if (installPrompt) { await installPrompt.prompt(); installPrompt = null; }
+    else if (isIOS) showIosGuide();
     else alert('Install Tools Maya from your browser menu using Install app or Add to Home screen.');
   });
 })();

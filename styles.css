@@ -2568,4 +2568,32 @@ body.hs-open .tm-scroll-nav{display:none!important}
  .tm-shot-wave-host::after{display:none!important}
 }
 
+/* iPhone PWA & Safari touch polish (zero Firebase cost) */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+@media(display-mode:standalone){
+ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:768px){
+ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+ select,textarea{font-size:16px!important}
+}
+.tm-ios-modal{
+ position:fixed;inset:0;z-index:10050;background:rgba(2,6,23,.68);
+ backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.tm-ios-modal[hidden]{display:none!important}
+.tm-ios-card{
+ width:min(360px,100%);background:var(--surface,#ffffff);color:var(--text,#0f172a);
+ border:1px solid var(--border-outer,rgba(148,163,184,.3));border-radius:20px;
+ padding:22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.45);
+}
+.tm-ios-card h3{margin:0 0 8px;font-size:1.1rem}
+.tm-ios-card p{margin:0 0 12px;font-size:.9rem;opacity:.82}
+.tm-ios-card ol{margin:0 0 16px;padding-left:20px;font-size:.9rem;line-height:1.55}
+.tm-ios-close{
+ width:100%;padding:11px;border-radius:12px;border:0;cursor:pointer;font-weight:700;
+ background:linear-gradient(135deg,#6366f1,#38bdf8);color:#fff;font-size:.95rem;
+}
+
 
