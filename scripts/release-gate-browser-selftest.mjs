@@ -51,12 +51,15 @@ try{
   const digest=name=>crypto.createHash('sha256').update(fs.readFileSync(path.join(assets,name))).digest('hex');
   put('assets/story/double/discover-media.json',JSON.stringify({version:1,captures:Object.fromEntries(['input-390.png','result-390.png'].map(name=>[name,digest(name)])),assets:Object.fromEntries(['discover-cover.png','discover-preview.png','discover-landscape.png','discover-square.png'].map(name=>[name,digest(name)]))}));
   const image=name=>({src:'/assets/story/double/'+name+'.png',alt:name+' visual',width:Number(name.match(/-(390|1280)$/)?.[1]??640),height:/-(390|1280)$/.test(name)?600:854});
-  a.story={title:'Double a number visually',description:'A short visual walkthrough of a doubling calculator.',poster:image('poster'),pages:[
-    {kind:'hook',heading:'Need twice a number?',body:'Here is the calculator.',image:image('poster')},
+  a.story={presentationVersion:3,title:'Double a number visually',description:'A short visual walkthrough of a doubling calculator.',poster:image('poster'),pages:[
+    {kind:'hook',heading:'Need twice a number?',body:'Here is the calculator.'},
+    {kind:'step',heading:'Choose a value',body:'Start with a number.',cards:[{label:'Input',value:'Any finite number'}]},
     {kind:'step',heading:'Enter the value',body:'Type 3 in the input.',image:image('input-390')},
-    {kind:'result',heading:'Read the answer',body:'The answer is 6.',image:image('result-1280')},
-    {kind:'tip',heading:'Try a different number',body:'The reset button clears the result.',image:image('tip')},
-    {kind:'next',heading:'Try it yourself',body:'Open the tool or full guide.'}
+    {kind:'result',heading:'Read the answer',body:'The answer is 6.',image:image('result-390')},
+    {kind:'tip',heading:'Try a different number',body:'The reset button clears the result.',cards:[{label:'Reset',value:'Start fresh'}]},
+    {kind:'step',heading:'Negative numbers',body:'Negative values can be doubled.',cards:[{label:'Example',value:'-2 becomes -4'}]},
+    {kind:'step',heading:'Decimals work too',body:'Enter a fractional number.',cards:[{label:'Example',value:'1.5 becomes 3'}]},
+    {kind:'next',heading:'Try it yourself',body:'Open the tool or full guide.',cards:[{label:'Try a number',value:'Read the verified output'}]}
   ]};
   put('scripts/editorial/double.json',JSON.stringify(a));
   const cwd=process.cwd();try{process.chdir(root);put('stories/double.html',buildEditorialStory('double',a));}finally{process.chdir(cwd);}

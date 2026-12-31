@@ -134,6 +134,8 @@ export async function verifyMobileStoryScreenshots(page,slug,{discoverRequired=f
 export async function verifyStoryVisualLayout(page,slug){
   if(!await page.locator('amp-story.tm-story-v2').count())return; // untouched legacy story
   const pages=await page.locator('amp-story-page').count();
+  const modern=await page.locator('.panel-v3').count();
+  if(modern)assert.equal(pages,8,'Selected v3 story must have eight pages');
   await page.locator('amp-story-page[active]').waitFor({state:'attached',timeout:25000});
   for(let i=0;i<pages;i++){
     const current=page.locator('amp-story-page').nth(i);
@@ -142,7 +144,7 @@ export async function verifyStoryVisualLayout(page,slug){
     // Wait for AMP's short fade-in effects, then measure the final layout.
     // A fresh context per viewport avoids restoring an earlier panel.
     const id=await current.getAttribute('id');
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(modern?900:500);
     try{
       await page.waitForFunction(id=>{
         const p=document.getElementById(id);
@@ -154,14 +156,15 @@ export async function verifyStoryVisualLayout(page,slug){
     }
     const measured=await current.evaluate(p=>{
       const panel=p.querySelector('.panel'),box=p.getBoundingClientRect();
-      const bounds=[...panel.querySelectorAll('.brand,h1,h2,amp-img,.copy,.cta,.guide')].map(el=>{
+      const bounds=[...panel.querySelectorAll('.brand,h1,h2,amp-img,.feature-cards,.copy,.cta,.guide')].map(el=>{
         const r=el.getBoundingClientRect(),style=getComputedStyle(el);
         return {kind:el.tagName,top:r.top,bottom:r.bottom,left:r.left,right:r.right,height:r.height,width:r.width,font:parseFloat(style.fontSize),clip:el.scrollHeight>el.clientHeight+3&&el.tagName!=='AMP-IMG'};
       });
-      return {active:p.hasAttribute('active'),top:box.top,bottom:box.bottom,left:box.left,right:box.right,bounds,animations:panel.querySelectorAll('[animate-in]').length};
+      return {active:p.hasAttribute('active'),top:box.top,bottom:box.bottom,left:box.left,right:box.right,bounds,animations:panel.querySelectorAll('[animate-in]').length,visuals:panel.querySelectorAll('amp-img,.feature-cards').length,motionTypes:new Set([...panel.querySelectorAll('[animate-in]')].map(e=>e.getAttribute('animate-in'))).size};
     });
     assert.ok(measured.active,slug+' story panel '+(i+1)+' not active');
     assert.ok(measured.animations>=2,slug+' story lacks restrained entrance motion');
+    if(modern){assert.equal(measured.visuals,1,'Each story page needs a visual');assert.ok(measured.motionTypes>=2,'V3 needs distinct text and visual motion');}
     for(const [j,r] of measured.bounds.entries()){
       assert.ok(r.height>0&&r.width>0&&!r.clip&&r.top>=measured.top+12&&r.bottom<=measured.bottom-8&&r.left>=measured.left-2&&r.right<=measured.right+2,
         slug+' story panel '+(i+1)+' clipped/outside safe area '+r.kind+' '+JSON.stringify(measured));
@@ -185,11 +188,16 @@ export async function verifyStoryVisualLayout(page,slug){
   console.log('STORY VISUAL PASS '+slug+' '+page.viewportSize()?.width+'px ('+pages+' panels, safe layout, readable type, motion, navigation)');
 }
 
-export function validateStory(slug,a,{checkAssets=true}={}){
+export function validateStory(slug,a,{checkAssets=true,requireEight=false}={}){
   const s=a.story;
   assert.match(slug,/^[a-z0-9-]+$/);
   assert.ok(s&&text(s.title,90)&&text(s.description,170),'Missing custom story title/description '+slug);
+  const modern=requireEight||s.presentationVersion===3;
   assert.ok(Array.isArray(s.pages)&&s.pages.length>=5&&s.pages.length<=8,'Story requires 5–8 panels '+slug);
+  if(modern){
+    assert.equal(s.presentationVersion,3,'Selected story requires presentationVersion: 3 '+slug);
+    assert.deepEqual(s.pages.map(p=>p.kind),['hook','step','step','result','tip','step','step','next'],'Selected story requires exactly eight purposeful panels '+slug);
+  }
   assert.deepEqual(s.pages[0]?.kind,'hook');assert.deepEqual(s.pages.at(-1)?.kind,'next');
   for(const k of ['step','result','tip'])assert.ok(s.pages.some(p=>p.kind===k),'Story lacks '+k);
   const headings=new Set(),visuals=new Set();
@@ -201,10 +209,39 @@ export function validateStory(slug,a,{checkAssets=true}={}){
     if(checkAssets)assert.deepEqual(pngSize(v.src.slice(1)),{width:v.width,height:v.height},'Story image dimensions mismatch');
   };
   validateImage(s.poster,true);
-  for(const p of s.pages){
+  for(const [i,p] of s.pages.entries()){
     assert.ok(['hook','step','result','tip','next'].includes(p.kind)&&text(p.heading,75)&&text(p.body,240)&&p.body.split(/\s+/).length<=40,'Invalid/too long story panel '+slug);
     const h=p.heading.toLowerCase();assert.ok(!headings.has(h),'Duplicate story heading');headings.add(h);
     if(p.image){validateImage(p.image);visuals.add(p.image.src);}
+    if(modern){
+      if(i===2||i===3){
+        const stage=i===2?'input':'result';
+        assert.equal(p.image?.src,'/assets/story/'+slug+'/'+stage+'-390.png','Exact mobile '+stage+' capture required');
+        assert.ok(!p.storyVisual&&!p.cards,'Keep worked-example panel focused on actual screenshot');
+      }else if(i!==0)assert.ok(!p.image,'Use storyVisual for story-only captures, not blog image');
+      if(p.storyVisual){
+        validateImage(p.storyVisual);
+        assert.match(p.storyVisual.src,new RegExp('^/assets/story/'+slug+'/story-[a-z0-9-]+-390\\.png$'),'Use story-<feature>-390.png');
+        assert.ok(p.storyVisual.width<=390,'Story-only screenshot must be mobile');
+        assert.ok(!visuals.has(p.storyVisual.src),'Duplicate story visual');
+        visuals.add(p.storyVisual.src);
+      }
+      if(p.cards!==undefined){
+        assert.ok(Array.isArray(p.cards)&&p.cards.length>=1&&p.cards.length<=2,'Use one or two meaningful feature/data cards');
+        for(const c of p.cards)assert.ok(c&&text(c.label,38)&&text(c.value,55),'Invalid feature/data card');
+      }
+      if(i===0)assert.ok(!p.storyVisual&&!p.cards,'Cover uses composed verified mobile media');
+      else if(i!==2&&i!==3)assert.ok(Boolean(p.storyVisual)!==Boolean(p.cards),'Each panel needs one tool-specific image OR one/two native data cards');
+      const total=['Tools Maya',p.heading,p.body,...(p.cards??[]).flatMap(c=>[c.label,c.value]),i===7?'Try the tool Read the full guide':''].join(' ').length;
+      if(i!==2&&i!==3)assert.ok(total<=180,'Keep non-example panel within 180 visible characters: '+(i+1));
+    }
+  }
+  if(modern){
+    visuals.add(s.poster.src);
+    if(checkAssets){
+      const captures=[...visuals].filter(src=>src.endsWith('-390.png'));
+      assert.equal(new Set(captures.map(src=>imageVersion(src.slice(1)))).size,captures.length,'Duplicate actual screenshot bytes');
+    }
   }
   assert.ok(visuals.size>=3,'Story needs at least 3 distinct tool-specific visuals');
   assert.ok(s.pages.some(p=>p.kind==='result'&&p.body.includes(a.example.expected)),'Story result must show exact tested article example');
@@ -235,26 +272,26 @@ export function validateDiscoverStory(slug,s){
   assert.ok(lengths.filter(n=>n<=180).length>lengths.length/2,slug+' text exceeds 180 characters on most panels; shorten hook, tip and next action without changing verified input/result');
 }
 export function buildEditorialStory(slug,a){
-  const s=validateStory(slug,a);
+  const s=validateStory(slug,a,{requireEight:true});
   validateDiscoverStory(slug,s);
   const media=requireDiscoverMedia(slug);
   // Step/result must use the corresponding real captured state.
   for(const [kind,stage] of [['step','input'],['result','result']])assert.ok(s.pages.some(p=>p.kind===kind&&new RegExp('^/assets/story/'+slug+'/'+stage+'-(390|1280)\\.png$').test(p.image?.src??'')),slug+' story '+kind+' must use the captured '+stage+' image');
   const canonical=storyURL(slug);
   const schema=JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:s.title,description:s.description,image:[{'@type':'ImageObject',url:SITE+media.cover,width:1080,height:1440},{'@type':'ImageObject',url:SITE+media.preview,width:1200,height:675}],datePublished:a.published,dateModified:a.updated,author:{'@type':'Organization',name:'Tools Maya'},publisher:{'@type':'Organization',name:'Tools Maya',logo:{'@type':'ImageObject',url:SITE+'/assets/icon-192.png',width:192,height:192}},mainEntityOfPage:canonical}).replace(/</g,'\\u003c');
-  const usedVisuals=new Set();
   const slides=s.pages.map((p,i)=>{
-    let visual=i===0?{src:media.cover,alt:'Mobile tool walkthrough cover',width:1080,height:1440}:p.kind==='next'?null:p.image;
-    // A tip should teach something new, not repeat the result screenshot.
-    if(p.kind==='tip'&&visual&&usedVisuals.has(visual.src))visual=null;
-    if(visual)usedVisuals.add(visual.src);
-    const heading=i?'h2':'h1',next=i===s.pages.length-1;
+    const visual=i===0?{src:media.cover,alt:'Mobile tool walkthrough cover',width:1080,height:1440}:p.image??p.storyVisual;
+    const heading=i?'h2':'h1',next=i===7;
+    const accent=['mint','blue','amber','mint','amber','violet','blue','mint'][i];
+    const movement=i%2?'fly-in-left':'fly-in-right';
+    const visualMotion=(i===0||i===3)?'zoom-in':movement;
+    const cards=p.cards?`<div class="feature-cards" animate-in="${movement}" animate-in-duration="450ms" animate-in-delay="250ms">${p.cards.map(c=>`<div class="feature-card"><span class="feature-label">${e(c.label)}</span><strong>${e(c.value)}</strong></div>`).join('')}</div>`:'';
     return `    <amp-story-page id="page-${i+1}">
-      <amp-story-grid-layer template="vertical" class="panel panel-${p.kind} ${i%2?'light':'dark'}">
-        <p class="brand">Tools Maya</p>
-        <${heading} animate-in="fade-in" animate-in-duration="350ms">${e(p.heading)}</${heading}>
-        ${visual?`<amp-img src="${e(visual.src)}" alt="${e(visual.alt)}" width="${visual.width}" height="${visual.height}" layout="responsive" class="visual" animate-in="fade-in" animate-in-duration="400ms"></amp-img>`:''}
-        <p class="copy${p.kind==='tip'?' tip-card':p.kind==='result'?' result-card':''}" animate-in="fade-in" animate-in-duration="350ms">${e(p.body)}</p>
+      <amp-story-grid-layer template="vertical" class="panel panel-v3 panel-${p.kind} story-${accent}">
+        <p class="brand">Tools Maya · ${i+1}/8</p>
+        <${heading} animate-in="fly-in-bottom" animate-in-duration="330ms">${e(p.heading)}</${heading}>
+        ${visual?`<amp-img src="${e(visual.src)}" alt="${e(visual.alt)}" width="${visual.width}" height="${visual.height}" layout="responsive" class="visual" animate-in="${visualMotion}" ${visualMotion==='zoom-in'?'scale-start="0.96" scale-end="1"':''} animate-in-duration="450ms" animate-in-delay="200ms"></amp-img>`:cards}
+        <p class="copy${p.kind==='tip'?' tip-card':p.kind==='result'?' result-card':''}" animate-in="fade-in" animate-in-duration="330ms" animate-in-delay="500ms">${e(p.body)}</p>
         ${next?`<a class="cta" href="${SITE}/?tool=${slug}">Try the tool</a><a class="guide" href="${SITE}/blog/${slug}">Read the full guide</a>`:''}
       </amp-story-grid-layer>
     </amp-story-page>`;}).join('\n');
@@ -306,8 +343,26 @@ export function buildEditorialStory(slug,a){
     .cta,.guide{display:block;font-size:17px;line-height:1.3;padding:13px 16px;margin:8px 0;border-radius:12px;text-align:center;text-decoration:none}
     .cta{background:#a7f3d0;color:#12332c;font-weight:750}
     .guide{color:inherit;border:1px solid currentColor}
+    /* Approved dark mobile-first style for selected v3 stories. */
+    amp-story-grid-layer.panel.panel-v3{padding:48px 22px 34px;align-content:center;color:#f4f8ff;background:radial-gradient(ellipse at 92% 20%,#193f4c 0%,#0e182b 50%,#080f1e 100%);--story-accent:#74e8c9}
+    .panel-v3.story-blue{--story-accent:#91bdff;background:radial-gradient(ellipse at 90% 20%,#1b3b61 0%,#101b32 54%,#080f1e 100%)}
+    .panel-v3.story-amber{--story-accent:#fdc778;background:radial-gradient(ellipse at 90% 20%,#3b2c25 0%,#151b30 54%,#080f1e 100%)}
+    .panel-v3.story-violet{--story-accent:#bca6ff;background:radial-gradient(ellipse at 90% 20%,#31294f 0%,#141c33 54%,#080f1e 100%)}
+    .panel-v3 h1,.panel-v3 h2{line-height:1.25;overflow-wrap:anywhere}
+    .panel-v3 .brand{color:var(--story-accent);font-weight:800;margin-bottom:8px}
+    .panel-v3 .visual{background:#12243b;border-color:#526b88;border-radius:14px}
+    .panel-v3 .copy{color:#dce8f9;line-height:1.35;margin:9px 0 4px}
+    .panel-v3 .result-card,.panel-v3 .tip-card{background:#162b40;color:#edf6ff;border-left:3px solid var(--story-accent);padding:10px;font-size:16px}
+    .feature-cards{display:grid;gap:9px;width:100%;margin:3px 0 9px}
+    .feature-card{display:grid;gap:4px;padding:12px;border:1px solid #486681;border-radius:12px;background:#172a44;overflow-wrap:anywhere}
+    .feature-card strong{font-size:21px;line-height:1.2;color:#f4f8ff}
+    .feature-label{font-size:13px;line-height:1.2;font-weight:700;color:var(--story-accent)}
+    .panel-v3 .cta{background:var(--story-accent);color:#092c33}
+    .panel-v3 .guide{color:#e7f0ff}
     @media (max-height:720px){.panel{padding:43px 18px 30px}h1{font-size:28px}h2{font-size:25px}.copy{font-size:16px;line-height:1.35;margin:9px 0 6px}.visual,.panel-hook .visual{max-height:36vh}.tip-card{padding:14px;font-size:17px}.cta,.guide{font-size:16px;padding:10px;margin:6px 0}}
+    @media (max-height:720px){amp-story-grid-layer.panel.panel-v3{padding:43px 17px 26px}.feature-card{padding:9px}.feature-card strong{font-size:19px}.panel-v3 .visual{max-height:36vh}}
     @media (max-height:590px){.panel{padding:36px 15px 24px}h1{font-size:24px}h2{font-size:22px}.copy{font-size:15px;line-height:1.32}.visual,.panel-hook .visual{max-height:30vh}.result-card,.tip-card{padding:10px}.brand{margin-bottom:7px}}
+    @media (max-height:590px){amp-story-grid-layer.panel.panel-v3{padding:34px 14px 22px}.panel-v3 .visual{max-height:29vh}.feature-cards{gap:6px;margin:2px 0 6px}.feature-card{padding:8px;gap:3px}.feature-card strong{font-size:17px}.feature-label{font-size:12px}.panel-v3 .cta,.panel-v3 .guide{font-size:15px;padding:8px;margin:4px 0}.panel-v3 .result-card,.panel-v3 .tip-card{font-size:15px;padding:8px}}
   </style>
 </head>
 <body>

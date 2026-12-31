@@ -23,7 +23,7 @@ try {
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   let checks=0;const check=(actual,expected,message)=>{assert.deepEqual(actual,expected,message);checks++;};
   const captures=[];
-  const capture=async (stage,locator)=>{assert.match(stage,/^[a-z0-9-]+$/);assert.ok(await locator.isVisible(),'Capture target not visible');captures.push({stage,buffer:await locator.screenshot({animations:'disabled',timeout:12000})});};
+  const capture=async (stage,locator)=>{assert.match(stage,/^[a-z0-9-]+$/);if(stage.startsWith('story-')&&viewport.width!==390)return;assert.ok(await locator.isVisible(),'Capture target not visible');captures.push({stage,buffer:await locator.screenshot({animations:'disabled',timeout:12000})});};
   try{
    assert.ok((await page.goto(baseURL+'/?tool='+slug,{waitUntil:'domcontentloaded'}))?.ok());
    await selected.run({page,context,check,assert,baseURL,slug,viewport,capture});
