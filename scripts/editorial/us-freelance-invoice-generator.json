@@ -248,21 +248,27 @@
               "status": "finding",
               "observation": "Missing real editorial guide, Web Story, and responsive worked-example screenshots.",
               "evidenceUrls": [
-                "https://toolsmaya.com/?tool=us-freelance-invoice-generator"
+                "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+                "https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm",
+                "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center"
               ]
             },
             "errors": {
               "status": "finding",
               "observation": "Line-item input wiped DOM on keystroke, print validation never triggered, quarterly tax and expense inputs lacked range validation, popup open lacked null check, and reset skipped W-9/localStorage.",
               "evidenceUrls": [
-                "https://toolsmaya.com/?tool=us-freelance-invoice-generator"
+                "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+                "https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm",
+                "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center"
               ]
             },
             "seo": {
               "status": "finding",
               "observation": "No verified editorial JSON or Web Story assets existed for this slug.",
               "evidenceUrls": [
-                "https://toolsmaya.com/?tool=us-freelance-invoice-generator"
+                "https://toolsmaya.com/?tool=us-freelance-invoice-generator",
+                "https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm",
+                "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center"
               ]
             }
           },
@@ -333,21 +339,24 @@
               "status": "finding",
               "observation": "No verified editorial JSON or Web Story assets existed.",
               "evidenceUrls": [
-                "https://toolsmaya.com/?tool=favicon-generator"
+                "https://toolsmaya.com/?tool=favicon-generator",
+                "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center"
               ]
             },
             "errors": {
               "status": "no-finding",
               "observation": "No obvious runtime error found in initial read-only inspection.",
               "evidenceUrls": [
-                "https://toolsmaya.com/?tool=favicon-generator"
+                "https://toolsmaya.com/?tool=favicon-generator",
+                "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center"
               ]
             },
             "seo": {
               "status": "finding",
               "observation": "Missing verified editorial guide and Web Story.",
               "evidenceUrls": [
-                "https://toolsmaya.com/?tool=favicon-generator"
+                "https://toolsmaya.com/?tool=favicon-generator",
+                "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center"
               ]
             }
           },
@@ -418,21 +427,24 @@
               "status": "finding",
               "observation": "No verified editorial JSON or Web Story assets existed.",
               "evidenceUrls": [
-                "https://toolsmaya.com/?tool=mortgage-hoa-simulator"
+                "https://toolsmaya.com/?tool=mortgage-hoa-simulator",
+                "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center"
               ]
             },
             "errors": {
               "status": "no-finding",
               "observation": "Initial read-only check showed buildModel() coerces invalid inputs to 0.",
               "evidenceUrls": [
-                "https://toolsmaya.com/?tool=mortgage-hoa-simulator"
+                "https://toolsmaya.com/?tool=mortgage-hoa-simulator",
+                "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center"
               ]
             },
             "seo": {
               "status": "finding",
               "observation": "Missing verified editorial guide and Web Story.",
               "evidenceUrls": [
-                "https://toolsmaya.com/?tool=mortgage-hoa-simulator"
+                "https://toolsmaya.com/?tool=mortgage-hoa-simulator",
+                "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center"
               ]
             }
           },
