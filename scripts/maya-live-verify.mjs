@@ -34,6 +34,16 @@ function manifest(sha,slugs){
     if(/-(?:390|1280)\.png$/.test(name)||name==='discover-cover.png')entries.push({file,route:stable+'?v='+sha256(fs.readFileSync(file)).slice(0,16)});
     if(!/-(?:390|1280)\.png$/.test(name))entries.push({file,route:stable});
   }
+  // Include extra story-only mobile captures in exact live-byte proof.
+  for(const slug of slugs){
+    const html=fs.readFileSync('stories/'+slug+'.html','utf8');
+    const extra=new Set([...html.matchAll(/<amp-img\b[^>]*\bsrc="(\/assets\/story\/[a-z0-9-]+\/story-[a-z0-9-]+-390\.png)\?v=[a-f0-9]{16}"/g)].map(m=>m[1]));
+    for(const route of extra){
+      assert.ok(route.startsWith('/assets/story/'+slug+'/'),'Unexpected other-tool story capture');
+      const file=route.slice(1);
+      entries.push({file,route:route+'?v='+sha256(fs.readFileSync(file)).slice(0,16)});
+    }
+  }
   return {commit:sha,slugs,entries:entries.map(x=>({route:x.route,sha256:sha256(fs.readFileSync(x.file))}))};
 }
 async function liveBytes(route,sha,origin=SITE){
