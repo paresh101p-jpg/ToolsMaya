@@ -60,6 +60,16 @@ export function affectedReleaseSlugs(base,allManaged=false){
     delete oldPkg.scripts;delete newPkg.scripts;
     if(same(oldPkg,newPkg))changed.splice(changed.indexOf('package.json'),1);
   }
+  // Hosting cache-header-only maintenance does not change tool behavior. The
+  // exact Hosting and live runtime checks still run for the selected release.
+  // Other Firebase config changes retain full shared-runtime classification.
+  if(changed.includes('firebase.json')){
+    const previous=JSON.parse(git('show',base+':firebase.json')),next=JSON.parse(read('firebase.json'));
+    if(previous.hosting&&next.hosting&&!Array.isArray(previous.hosting)&&!Array.isArray(next.hosting)){
+      delete previous.hosting.headers;delete next.hosting.headers;
+      if(same(previous,next))changed.splice(changed.indexOf('firebase.json'),1);
+    }
+  }
   // index.html is regenerated for normal SEO changes; a script-list change is shared runtime.
   if(changed.includes('index.html')){
     const scripts=s=>[...s.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)].map(m=>m[1].split('?')[0]);
@@ -253,6 +263,11 @@ async function runContentBrowser(browser,slug,a,baseURL){
       await verifyMobileStoryScreenshots(page,slug,{discoverRequired:true});
       assert.equal(await page.locator('amp-story a[href="https://toolsmaya.com/blog/'+slug+'"]').count(),1,'Story blog link missing');
       assert.equal(await page.locator('amp-story a[href="https://toolsmaya.com/?tool='+slug+'"]').count(),1,'Story tool link missing');
+      if(viewport.width===390&&await page.locator('amp-story.tm-story-v2').count()){
+        await page.setViewportSize({width:320,height:568});
+        assert.ok((await page.goto(baseURL+'/stories/'+slug,{waitUntil:'domcontentloaded'}))?.ok(),'Small-phone story route failed');
+        await verifyMobileStoryScreenshots(page,slug,{discoverRequired:true});
+      }
       console.log('CONTENT PASS '+slug+' '+viewport.width+'px (blog UI, story route, images, links; AMP separately)');
     }finally{await context.close();}
   }
