@@ -363,8 +363,13 @@ function renderCatalog() {
         </div>
         ${tag}
       </div>
-      <div class="glassy-wrap">
-        <div class="mascot-walker" data-id="${f.id}">${buildMascotSvg(f)}</div>
+      <div class="glassy-wrap" style="--fest-c1:${f.primary};--fest-c2:${(f.palette && f.palette[1]) || f.primary};">
+        <div class="mascot-walker" data-id="${f.id}">
+          <span class="mascot-prop">${f.emoji || "✨"}</span>
+          <span class="mascot-zzz">Z</span>
+          <span class="mascot-zzz z2">z</span>
+          <img src="/assets/maya-3d/walk.webp" alt="Maya 3D" loading="lazy" />
+        </div>
         <canvas class="fx-overflow mini-fx" data-id="${f.id}"></canvas>
         <div class="glassy-pill">
           <div class="g-tab active"><span>🏠</span><span>Home</span><div class="g-dot" style="background:${f.primary}"></div></div>
@@ -412,40 +417,48 @@ const seeds = Array.from({ length: 18 }, (_, i) => ({
   c: i % 5
 }));
 
+const MAYA_CLIPS = {
+  walk: "/assets/maya-3d/walk.webp",
+  run: "/assets/maya-3d/run.webp",
+  wave: "/assets/maya-3d/wave.webp",
+  sit: "/assets/maya-3d/sit.webp",
+  jump: "/assets/maya-3d/jump.webp",
+  sleep: "/assets/maya-3d/sleep.webp",
+  dance: "/assets/maya-3d/dance.webp",
+};
+const MAYA_MODES = Object.keys(MAYA_CLIPS);
 const mascotState = new Map();
 function updateMascot(walker, id, dt) {
   let st = mascotState.get(id);
   if (!st) {
-    const seed = (id.charCodeAt(0) || 1) * 13 % 70;
-    st = { x: 10 + seed, dir: Math.random() > 0.5 ? 1 : -1, mode: "walk", timer: 1.5 + Math.random() * 2, phase: Math.random() * 6 };
+    const seed = ((id.charCodeAt(0) || 1) * 17) % 62;
+    const startMode = MAYA_MODES[((id.charCodeAt(1) || 0) + seed) % MAYA_MODES.length];
+    st = { x: 8 + seed, dir: Math.random() > 0.5 ? 1 : -1, mode: startMode, timer: 2.4 + Math.random() * 2.5 };
     mascotState.set(id, st);
+    const img = walker.querySelector("img");
+    if (img) img.src = MAYA_CLIPS[st.mode];
   }
   st.timer -= dt;
-  st.phase += dt;
   if (st.timer <= 0) {
-    const r = Math.random();
-    if (r < 0.42) { st.mode = "walk"; st.timer = 2.6 + Math.random() * 2.5; }
-    else if (r < 0.72) { st.mode = "run"; st.timer = 1.4 + Math.random() * 1.4; }
-    else { st.mode = "sit"; st.timer = 1.8 + Math.random() * 2.2; }
-    if (st.mode !== "sit" && Math.random() < 0.3) st.dir *= -1;
+    const choices = MAYA_MODES.filter(m => m !== st.mode);
+    st.mode = choices[Math.floor(Math.random() * choices.length)];
+    st.timer = st.mode === "sleep" ? 4.2 : st.mode === "sit" ? 3.8 : 3.0 + Math.random() * 1.8;
+    if ((st.mode === "walk" || st.mode === "run") && Math.random() < 0.45) st.dir *= -1;
+    const img = walker.querySelector("img");
+    if (img && img.getAttribute("src") !== MAYA_CLIPS[st.mode]) img.src = MAYA_CLIPS[st.mode];
   }
-  let y = 0, lean = 0;
-  if (st.mode === "walk") {
-    st.x += st.dir * 16 * dt;
-    y = -Math.abs(Math.sin(st.phase * 7.5)) * 3.5;
-  } else if (st.mode === "run") {
-    st.x += st.dir * 42 * dt;
-    y = -Math.abs(Math.sin(st.phase * 14)) * 7;
-    lean = 10;
-  } else {
-    y = 6 + Math.sin(st.phase * 2.4) * 0.8; // sits down gently on the pill rim!
-  }
-  if (st.x < 6) { st.x = 6; st.dir = 1; }
-  if (st.x > 84) { st.x = 84; st.dir = -1; }
-  walker.classList.toggle("is-running", st.mode === "run");
-  walker.classList.toggle("is-sitting", st.mode === "sit");
+  if (st.mode === "walk") st.x += st.dir * 13 * dt;
+  else if (st.mode === "run") st.x += st.dir * 28 * dt;
+  if (st.x < 3) { st.x = 3; st.dir = 1; }
+  if (st.x > 74) { st.x = 74; st.dir = -1; }
+  walker.classList.toggle("is-sleep", st.mode === "sleep");
   walker.style.left = st.x.toFixed(1) + "%";
-  walker.style.transform = `translateY(${y.toFixed(1)}px) scaleX(${st.dir}) rotate(${lean}deg)`;
+  const img = walker.querySelector("img");
+  if (img) {
+    const face = (st.mode === "walk" || st.mode === "run") ? st.dir : 1;
+    const sitY = (st.mode === "sit" || st.mode === "sleep") ? 13 : 0;
+    img.style.transform = `translateY(${sitY}px) scaleX(${face})`;
+  }
 }
 
 let lastTs = 0;

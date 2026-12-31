@@ -29,38 +29,55 @@
   .chip.active { background: rgba(16,185,129,.22); border-color: var(--accent); color: #6ee7b7; }
 
   /* Glassy Wave 3D Navigation Pill (matched to GlassyWaveNavigationBar.kt) */
-  .glassy-wrap { position: relative; height: 76px; margin: 22px 0 8px; perspective: 650px; overflow: visible; }
+  .glassy-wrap { position: relative; height: 76px; margin: 54px 0 8px; perspective: 650px; overflow: visible; }
   .glassy-pill {
     position: relative; width: 100%; height: 100%; border-radius: 999px; overflow: hidden;
     display: flex; align-items: center; justify-content: space-around; padding: 0 10px;
     background: linear-gradient(165deg, rgba(35,48,70,.95), rgba(12,19,34,.97));
-    border: 1.2px solid rgba(255,255,255,.36);
-    box-shadow: 0 16px 30px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.42), inset 0 -10px 22px rgba(0,0,0,.35);
+    border: 1.4px solid color-mix(in srgb, var(--fest-c1, #10b981) 65%, rgba(255,255,255,.38));
+    box-shadow: 0 16px 30px rgba(0,0,0,.48), 0 0 22px color-mix(in srgb, var(--fest-c1, #10b981) 34%, transparent), inset 0 1px 0 rgba(255,255,255,.42), inset 0 -10px 22px rgba(0,0,0,.35);
     transform-style: preserve-3d;
-    transition: transform .18s ease-out;
+    transition: transform .18s ease-out, box-shadow .25s ease;
+  }
+  .glassy-pill::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background: linear-gradient(105deg, transparent 0%, color-mix(in srgb, var(--fest-c1, #6366f1) 28%, transparent) 30%, color-mix(in srgb, var(--fest-c2, #38bdf8) 26%, transparent) 52%, transparent 78%);
+    background-size: 240% 100%;
+    animation: festPillWave 4.2s ease-in-out infinite;
+  }
+  @keyframes festPillWave {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
   }
   .fest-card:hover .glassy-pill { transform: rotateX(8deg) rotateY(-4deg) translateZ(6px); }
-  .fx-overflow { position: absolute; inset: -22px -12px; width: calc(100% + 24px); height: calc(100% + 44px); pointer-events: none; z-index: 4; }
+  .fx-overflow { position: absolute; inset: -28px -12px; width: calc(100% + 24px); height: calc(100% + 50px); pointer-events: none; z-index: 4; }
   .mascot-walker {
-    position: absolute; top: -30px; left: 10%; z-index: 6; width: 30px; height: 34px;
-    pointer-events: none; filter: drop-shadow(0 4px 5px rgba(0,0,0,.5));
-    will-change: transform, left;
+    position: absolute; bottom: calc(100% - 8px); left: 10%; z-index: 6; width: 64px; height: 76px;
+    pointer-events: none; will-change: transform, left;
+    display: flex; align-items: flex-end; justify-content: center;
   }
-  .mascot-walker svg { width: 100%; height: 100%; overflow: visible; }
-  @keyframes legSwingA { 0%,100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
-  @keyframes legSwingB { 0%,100% { transform: rotate(22deg); } 50% { transform: rotate(-22deg); } }
-  .m-leg-a { transform-origin: 12px 24px; animation: legSwingA .46s ease-in-out infinite; }
-  .m-leg-b { transform-origin: 18px 24px; animation: legSwingB .46s ease-in-out infinite; }
-  .m-arm-a { transform-origin: 9px 17px; animation: legSwingB .46s ease-in-out infinite; }
-  .m-arm-b { transform-origin: 21px 17px; animation: legSwingA .46s ease-in-out infinite; }
-  .mascot-walker.is-running .m-leg-a,
-  .mascot-walker.is-running .m-leg-b,
-  .mascot-walker.is-running .m-arm-a,
-  .mascot-walker.is-running .m-arm-b { animation-duration: .19s; }
-  .mascot-walker.is-sitting .m-leg-a { animation: none; transform: rotate(62deg) translate(-1px, -2px); }
-  .mascot-walker.is-sitting .m-leg-b { animation: none; transform: rotate(62deg) translate(-1px, -2px); }
-  .mascot-walker.is-sitting .m-arm-a,
-  .mascot-walker.is-sitting .m-arm-b { animation: none; transform: rotate(8deg); }
+  .mascot-walker img {
+    height: 74px; width: auto; display: block; user-select: none; transform-origin: center bottom;
+    filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--fest-c1, #6366f1) 52%, transparent)) drop-shadow(0 5px 8px rgba(0,0,0,.48));
+  }
+  .mascot-prop {
+    position: absolute; top: 0; right: -4px; font-size: 13px; pointer-events: none;
+    filter: drop-shadow(0 0 6px var(--fest-c1, #f59e0b));
+    animation: festPropFloat 2.1s ease-in-out infinite;
+  }
+  @keyframes festPropFloat { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-6px) rotate(6deg); } }
+  .mascot-zzz {
+    position: absolute; top: 2px; right: 2px; font-weight: 900; font-size: 10px; color: #f9a8d4;
+    opacity: 0; pointer-events: none; text-shadow: 0 0 6px rgba(236,72,153,.9);
+  }
+  .mascot-walker.is-sleep .mascot-zzz { animation: festZzz 2s ease-in-out infinite; }
+  .mascot-walker.is-sleep .mascot-zzz.z2 { animation-delay: .65s; font-size: 8px; right: -5px; color: #7dd3fc; }
+  @keyframes festZzz {
+    0% { opacity: 0; transform: translate(0, 6px) scale(.6); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translate(10px, -16px) scale(1.2); }
+  }
   .date-2027 { font-size: 11px; font-weight: 700; color: #93c5fd; margin-top: 2px; }
   body.light-preview .glassy-pill {
     background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(241,245,249,.95));
@@ -154,7 +171,7 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="/assets/js/admin-festival-studio.js?v=20261229h"></script>
+<script src="/assets/js/admin-festival-studio.js?v=20261231a"></script>
 </body>
 </html>
 
