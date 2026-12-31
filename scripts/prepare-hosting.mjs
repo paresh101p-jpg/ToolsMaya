@@ -161,14 +161,15 @@ function entries(dir){return fs.existsSync(dir)?fs.readdirSync(dir).filter(f=>f.
 paginate();
 const files=[...entries('.'),...entries('blog').filter(f=>f!=='blog/index.html'),...entries('tools'),...entries('stories').filter(f=>f==='stories/index.html'),...entries('prompts'),...entries('extensions')];
 let patched=0;
-for(const f of files){let html=read(f),next=transform(html,f);if(/^blog\/[a-z0-9-]+\.html$/.test(f)&&f!=='blog/index.html')next=articleImages(next,path.basename(f,'.html'));if(next!==html){write(f,next);patched++;}}
+for(const f of files){let html=read(f),next=transform(html,f);if(/^blog\/[a-z0-9-]+\.html$/.test(f)&&f!=='blog/index.html')next=articleImages(next,path.basename(f,'.html'));next=next.replace(/href="(https:\/\/toolsmaya\.com)?\/stories\/([a-z0-9-]+)\.html"/gi,(_,origin='',slug)=>'href="'+origin+'/stories/'+slug+'"');if(next!==html){write(f,next);patched++;}}
 console.log('SHARED CHROME PASS: '+patched+' English pages; AMP layout untouched.');
 // Upgrade previously published story presentation without touching approved source or running unrelated tool tests.
 let storiesUpdated=0,storyReplaced=0,storyRemoved=0;
 for(const f of entries('stories').filter(f=>f!=='stories/index.html')){
  const slug=path.basename(f,'.html');if(!/^[a-z0-9-]+$/.test(slug))continue;
  const original=read(f),story=mobileStoryScreenshots(slug,original,{cdn:imageCDN});
- if(story.html!==original){write(f,story.html);storiesUpdated++;}
+ const fixedStoryHtml=story.html.replace(/(<link\s+rel="canonical"\s+href="https:\/\/toolsmaya\.com\/stories\/[a-z0-9-]+)\.html(")/gi,'$1$2');
+ if(fixedStoryHtml!==original){write(f,fixedStoryHtml);storiesUpdated++;}
  storyReplaced+=story.replaced;storyRemoved+=story.removed;
 }
 console.log('MOBILE WEB STORIES: '+storiesUpdated+' stories updated, '+storyReplaced+' mobile capture substitutions, '+storyRemoved+' unavailable captures omitted.');
