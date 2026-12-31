@@ -20,7 +20,7 @@ const slugOK=s=>/^[a-z0-9-]+$/.test(s);
 const mapCatalog=tools=>{const m=new Map();for(const t of tools){if(!slugOK(t.slug)||m.has(t.slug))throw Error('Invalid/duplicate catalog slug: '+t.slug);m.set(t.slug,t);}return m;};
 const same=(a,b)=>{try{assert.deepEqual(a,b);return true;}catch{return false;}};
 export function affectedTools(before,after,changed,managed=[]){
-  checkPublicScope(before,after,changed);
+  checkPublicScope(before,after,changed,{allowDeleted:true});
   const old=mapCatalog(before), now=mapCatalog(after), targets=new Set();
   for(const [s,t] of now)if(live(t)&&!same(t,old.get(s)))targets.add(s);
   for(const [s,t] of old)if(live(t)&&!live(now.get(s)))throw Error('Live tool removed or disabled: '+s+' (requires explicit migration review)');

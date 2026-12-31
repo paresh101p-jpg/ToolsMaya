@@ -34,11 +34,11 @@ export function checkQuality(slug,a,{directory='blog',editorialDirectory='script
 }
 // Content scope: no unrelated /blog or story pages, no calendar-driven
 // translation rollout. Existing pages are preserved, not deleted.
-export function checkPublicScope(before,after,changed){
+export function checkPublicScope(before,after,changed,{allowDeleted=false}={}){
   const old=new Set(before.filter(t=>t.status==='live').map(t=>t.slug)),live=new Set(after.filter(t=>t.status==='live').map(t=>t.slug));
   assert.ok([...live].filter(s=>!old.has(s)).length<=1,'Only one new live tool per approved release');
   for(const f of changed){
-    if(/^(?:ar|bn|cs|da|de|el|es|fa|fi|fr|he|hi|id|it|ja|ko|mr|ms|nl|no|pl|pt|ro|ru|sv|ta|te|th|tr|uk|ur|vi|zh)(?:-[A-Za-z0-9]+)?\/(?:.*\.html|index\.html)$/.test(f)&&fs.existsSync(f))throw Error('BLOCKED: unreviewed localized page change: '+f);
+    if(/^(?:ar|bn|cs|da|de|el|es|fa|fi|fr|he|hi|id|it|ja|ko|mr|ms|nl|no|pl|pt|ro|ru|sv|ta|te|th|tr|uk|ur|vi|zh)(?:-[A-Za-z0-9]+)?\/(?:.*\.html|index\.html)$/.test(f)&&(!allowDeleted||fs.existsSync(f)))throw Error('BLOCKED: unreviewed localized page change: '+f);
     const m=f.match(/^(blog|stories|tools)\/([a-z0-9-]+)\.html$/);
     if(m&&m[2]!=='index'&&!live.has(m[2]))throw Error('BLOCKED: unapproved standalone content '+f);
   }
