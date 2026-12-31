@@ -6,6 +6,8 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {setTimeout as wait} from 'node:timers/promises';
+import {pathToFileURL} from 'node:url';
+import {validateCases} from './release-gate.mjs';
 
 const REPO = 'paresh101p-jpg/ToolsMaya';
 const WORKFLOW = 'capture-tool-media.yml';
@@ -25,6 +27,20 @@ function freshRun(runs, prior, sha, branch) {
   const found = runs.filter(r => !prior.has(r.databaseId) && matchRun(r,sha,branch));
   assert.ok(found.length <= 1, 'More than one matching new run; resume using the exact --run-id');
   return found[0];
+}
+function validateCaptureContract(spec, name) {
+  validateCases(spec.cases);
+  assert.ok(spec.cases.length>=6,'New/updated capture contract requires at least six browser cases');
+  assert.ok(spec.cases.filter(c=>c.kind==='invalid').length>=2,'Capture contract requires two distinct invalid/recovery cases');
+  const matches=spec.cases.filter(c=>c.name===name);
+  assert.equal(matches.length,1,'Capture case must match one exported release-test case name: '+name);
+  return matches[0];
+}
+async function readCaptureContract(slug,name) {
+  const file=path.resolve('scripts','release-tests',slug+'.mjs');
+  assert.ok(fs.existsSync(file),'Missing release-test contract: '+file);
+  const spec=await import(pathToFileURL(file).href);
+  validateCaptureContract(spec,name);
 }
 function validateMeta(meta, slug, name) {
   assert.equal(meta.slug, slug);
@@ -78,7 +94,13 @@ function selfTest() {
   assert.throws(()=>validateMeta(meta,'other','real check'));
   assert.throws(()=>validateMeta({...meta, images:meta.images.map(x=>({...x,checks:0}))},'example','real check'));
   assert.throws(()=>validateMeta({...meta, images:meta.images.slice(0,2)},'example','real check'));
-  console.log('PASS: exact run selection, stale/ambiguous run rejection, validated capture metadata');
+  const fixture={cases:['normal','invalid','boundary','repeat','invalid','normal'].map((kind,index)=>({kind,name:kind+'-'+index,async run(){}}))};
+  assert.equal(validateCaptureContract(fixture,'normal-0').name,'normal-0');
+  assert.throws(()=>validateCaptureContract({run:async()=>{}},'normal'),/at least 4 cases/);
+  assert.throws(()=>validateCaptureContract(fixture,'wrong case'),/match one exported/);
+  assert.throws(()=>validateCaptureContract({cases:fixture.cases.slice(0,4)},'normal-0'),/at least six/);
+  assert.throws(()=>validateCaptureContract({cases:fixture.cases.map((c,i)=>i===4?{...c,kind:'normal'}:c)},'normal-0'),/two distinct invalid/);
+  console.log('PASS: exact run selection, stale/ambiguous run rejection, validated capture metadata and local contract');
 }
 async function main() {
   const args=process.argv.slice(2);
@@ -89,6 +111,14 @@ async function main() {
   assert.ok(name?.trim(),'Supply --case="exact release-test case name"');
   if(resume) assert.match(resume,/^\d+$/);
   process.chdir(git('rev-parse','--show-toplevel'));
+  // Syntax, export, required kinds and exact case name: reject locally
+  // before any GitHub workflow dispatch (and before capture-only push
+  // when invoked with --check-contract).
+  await readCaptureContract(slug,name);
+  if(args.includes('--check-contract')){
+    console.log('CAPTURE CONTRACT PASS '+slug+' — '+name);
+    return;
+  }
   const origin=git('remote','get-url','origin');
   assert.ok(['https://github.com/'+REPO,'https://github.com/'+REPO+'.git','git@github.com:'+REPO+'.git'].includes(origin),'Unexpected origin');
   const branch=git('branch','--show-current'), sha=git('rev-parse','HEAD');

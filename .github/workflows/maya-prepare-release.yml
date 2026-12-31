@@ -1,0 +1,160 @@
+name: Maya Prepare Release (Non-Deploying)
+run-name: Maya prepare ${{ inputs.slug }} ${{ inputs.candidate_sha }}
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: Exact approved tool slug
+        required: true
+        type: string
+      case_name:
+        description: Exact verified worked-example test case
+        required: true
+        type: string
+      branch:
+        description: Owner-approved isolated maya/prep branch
+        required: true
+        type: string
+      candidate_sha:
+        description: Exact committed source SHA
+        required: true
+        type: string
+      base_sha:
+        description: Exact master SHA used to prepare the source
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: maya-prepare-${{ inputs.branch }}
+  cancel-in-progress: false
+jobs:
+  prepare:
+    name: Prepare selected tool on GitHub
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Validate owner request
+        env:
+          ACTOR: ${{ github.actor }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ inputs.candidate_sha }}
+          BASE: ${{ inputs.base_sha }}
+          BRANCH: ${{ inputs.branch }}
+          SLUG: ${{ inputs.slug }}
+          CASE_NAME: ${{ inputs.case_name }}
+        run: |
+          set -euo pipefail
+          [[ "$ACTOR" == 'paresh101p-jpg' && "$REPO" == 'paresh101p-jpg/ToolsMaya' && "$GITHUB_REF" == refs/heads/master ]]
+          [[ "$BASE" == "$GITHUB_SHA" && "$BASE" =~ ^[a-f0-9]{40}$ && "$SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$SLUG" =~ ^[a-z0-9-]+$ && "$BRANCH" =~ ^maya/prep/[a-zA-Z0-9][a-zA-Z0-9._/-]*$ && -n "$CASE_NAME" ]]
+          git check-ref-format "refs/heads/$BRANCH"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.base_sha }}
+          path: trusted
+          sparse-checkout: scripts
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate_sha }}
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify source before running candidate tests
+        working-directory: candidate
+        env:
+          SHA: ${{ inputs.candidate_sha }}
+          BASE: ${{ inputs.base_sha }}
+          BRANCH: ${{ inputs.branch }}
+          SLUG: ${{ inputs.slug }}
+          CASE_NAME: ${{ inputs.case_name }}
+        run: |
+          set -euo pipefail
+          [[ "$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)" == "$SHA" ]]
+          [[ "$(git ls-remote origin refs/heads/master | cut -f1)" == "$BASE" ]]
+          git switch -c "$BRANCH"
+          node ../trusted/scripts/maya-prepared-contract.mjs --check-source --slug="$SLUG" --source="$SHA" --base="$BASE" --branch="$BRANCH" --case="$CASE_NAME"
+      - name: Install free preparation dependencies
+        working-directory: candidate
+        run: |
+          npm ci
+          npm install --no-save --package-lock=false playwright@1.62.1 amphtml-validator@1.0.38
+          npx playwright install --with-deps chromium
+          python -m pip install Pillow==11.3.0
+      - name: Capture, generate and run exact selected release gates
+        working-directory: candidate
+        env:
+          SHA: ${{ inputs.candidate_sha }}
+          BASE: ${{ inputs.base_sha }}
+          BRANCH: ${{ inputs.branch }}
+          SLUG: ${{ inputs.slug }}
+          CASE_NAME: ${{ inputs.case_name }}
+        run: |
+          set -euo pipefail
+          node ../trusted/scripts/maya-prepare-release.mjs --prepare --slug="$SLUG" --source="$SHA" --base="$BASE" --branch="$BRANCH" --case="$CASE_NAME" --run-id="$GITHUB_RUN_ID" --output="$RUNNER_TEMP/maya-prepared"
+      - name: Upload prepared commit and exact receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: maya-prepared-bundle
+          path: |
+            ${{ runner.temp }}/maya-prepared/candidate.bundle
+            ${{ runner.temp }}/maya-prepared/receipt.json
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    name: Publish prepared branch
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      # Only trusted master code executes with a write token; never execute
+      # prepared candidate code in this job.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.base_sha }}
+          path: trusted
+          sparse-checkout: scripts
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate_sha }}
+          path: candidate
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: maya-prepared-bundle
+          path: ${{ runner.temp }}/maya-prepared
+      - name: Verify prepared commit and update only exact source branch
+        working-directory: candidate
+        env:
+          SHA: ${{ inputs.candidate_sha }}
+          BASE: ${{ inputs.base_sha }}
+          BRANCH: ${{ inputs.branch }}
+          SLUG: ${{ inputs.slug }}
+          CASE_NAME: ${{ inputs.case_name }}
+        run: |
+          set -euo pipefail
+          node ../trusted/scripts/maya-prepare-release.mjs --publish --slug="$SLUG" --source="$SHA" --base="$BASE" --branch="$BRANCH" --case="$CASE_NAME" --run-id="$GITHUB_RUN_ID" --output="$RUNNER_TEMP/maya-prepared"
+      - name: Upload trusted preparation receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: maya-prepared-receipt
+          path: ${{ runner.temp }}/maya-prepared/receipt.json
+          if-no-files-found: error
+          retention-days: 7
