@@ -129,6 +129,7 @@ jobs:
           node scripts/release-gate.mjs --self-test
           node scripts/responsive-guide-screenshots-selftest.mjs
           node scripts/mobile-story-selftest.mjs
+          node scripts/catbox-media-selftest.mjs
           AFFECTED="$(node scripts/release-gate.mjs --base "$BASE" --list)"
           SCOPE="$AFFECTED"
           printf 'affected_slugs=%s\n' "$AFFECTED" >> "$GITHUB_OUTPUT"

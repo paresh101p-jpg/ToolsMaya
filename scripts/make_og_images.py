@@ -233,43 +233,43 @@ def render(path, title, category, kicker, screenshot=None):
 _catbox_down = False
 
 def try_upload_catbox(path):
-    """Try uploading WebP to Catbox CDN; if it fails once, skip remaining uploads in this run."""
+    """Publish through the shared, byte-verified uploader, with local fallback."""
     global _catbox_down
-    if "--local-only" in __import__("sys").argv or _catbox_down:
+    if "--local-only" in __import__("sys").argv:
         return
-    import urllib.request, uuid
+    import hashlib
+    import subprocess
     map_file = ROOT / "assets" / "og_cdn_map.json"
+    manifest_file = ROOT / "assets" / "image-cdn-manifest.json"
     rel = str(path.relative_to(ROOT)).replace("\\", "/")
-    try:
-        boundary = uuid.uuid4().hex
-        data = path.read_bytes()
-        body = (
-            f"--{boundary}\r\n"
-            f'Content-Disposition: form-data; name="reqtype"\r\n\r\n'
-            f"fileupload\r\n"
-            f"--{boundary}\r\n"
-            f'Content-Disposition: form-data; name="fileToUpload"; filename="{path.name}"\r\n'
-            f"Content-Type: image/webp\r\n\r\n"
-        ).encode("utf-8") + data + f"\r\n--{boundary}--\r\n".encode("utf-8")
-        req = urllib.request.Request(
-            "https://catbox.moe/user/api.php",
-            data=body,
-            headers={
-                "Content-Type": f"multipart/form-data; boundary={boundary}",
-                "User-Agent": "ToolsMaya-OG-Uploader/1.0",
-            },
-        )
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            url = resp.read().decode("utf-8").strip()
-            if not url.startswith("https://"):
-                raise RuntimeError(f"Unexpected Catbox response: {url}")
-        cdn_map = json.loads(map_file.read_text(encoding="utf-8")) if map_file.exists() else {}
+    cdn_map = json.loads(map_file.read_text(encoding="utf-8")) if map_file.exists() else {}
+    manifest = json.loads(manifest_file.read_text(encoding="utf-8")) if manifest_file.exists() else {}
+    image_hash = hashlib.sha256(path.read_bytes()).hexdigest()
+    url = None
+    if not _catbox_down:
+        prior = manifest.get(rel, {})
+        prior_url = prior.get("url") if prior.get("sha256") == image_hash else cdn_map.get(rel)
+        try:
+            cmd = ["node", str(ROOT / "scripts" / "catbox-media.mjs"), "--file=" + str(path)]
+            if isinstance(prior_url, str) and prior_url.startswith("https://files.catbox.moe/"):
+                cmd.append("--prior=" + prior_url)
+            result = subprocess.run(cmd, capture_output=True, text=True, timeout=16, check=False)
+            if result.returncode:
+                raise RuntimeError(result.stderr.strip() or "Catbox client failed")
+            url = json.loads(result.stdout)["url"]
+            print(f"Verified Catbox image: {rel} -> {url}")
+        except Exception as exc:
+            _catbox_down = True
+            print(f"Catbox unavailable ({exc}); remaining selected OG images retain local fallback")
+    local = "/" + rel
+    manifest[rel] = {"version": 2, "sha256": image_hash, "url": url or local, "fallback": local,
+                     "status": "catbox" if url else "local-fallback"}
+    if url:
         cdn_map[rel] = url
-        map_file.write_text(json.dumps(cdn_map, indent=2), encoding="utf-8")
-        print(f"uploaded to Catbox: {rel} -> {url} (kept local copy)")
-    except Exception as e:
-        _catbox_down = True
-        print(f"Catbox upload failed ({e}); keeping local {rel} for Firebase (skipping Catbox for rest of run)")
+    else:
+        cdn_map.pop(rel, None)
+    map_file.write_text(json.dumps(cdn_map, indent=2) + "\n", encoding="utf-8")
+    manifest_file.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
 
 def clean(value):

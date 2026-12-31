@@ -283,6 +283,27 @@ async function generateJwt(headerObj, payloadObj, secret, alg) {
   return signingInput + '.' + sigB64;
 }
 
+// Pure temporal-claim state; decoding does not authenticate the token.
+export function jwtTimingState(exp, nbf, now = nowSec()) {
+  const hasExp = Number.isFinite(exp), hasNbf = Number.isFinite(nbf);
+  if (!hasExp && !hasNbf) return null;
+  const expired = hasExp && exp <= now;
+  const tooEarly = hasNbf && nbf > now;
+  let status;
+  if (expired) status = 'Expired';
+  else if (tooEarly) status = 'Not valid yet';
+  else if (hasExp) status = 'Expires in ' + formatSecs(Math.ceil(exp - now));
+  else status = 'Not-before reached';
+  const expiryNote = expired
+    ? 'This token has expired. The claims are still readable, but the token should not be accepted.'
+    : hasExp ? 'Unix time: ' + exp + '  ·  ' + new Date(exp * 1000).toLocaleString()
+      : 'No expiry (exp) claim. Check signature and other required claims before trusting the token.';
+  const nbfNote = tooEarly
+    ? ' · Not valid yet (nbf in ' + formatSecs(Math.ceil(nbf - now)) + ')'
+    : hasNbf ? ' · Not-before (nbf) time reached.' : '';
+  return {status, className:expired || tooEarly ? 'expired' : hasExp ? 'valid' : '', note:expiryNote+nbfNote};
+}
+
 export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:14px;width:100%;min-width:0;">
@@ -503,16 +524,11 @@ export function mount(container) {
 
   const startExpTimer = (exp, nbf) => {
     const tick = () => {
-      const now = nowSec();
-      const left = exp - now;
-      const nbfNote = (typeof nbf === 'number' && nbf > now)
-        ? ' · Not valid yet (nbf in ' + formatSecs(nbf - now) + ')'
-        : '';
-      expEl.textContent = left <= 0 ? 'Expired' : ('Expires in ' + formatSecs(left));
-      expEl.className = left <= 0 ? 'expired' : 'valid';
-      expNote.textContent = (left <= 0
-        ? 'This token has expired. The claims are still readable, but the token should not be accepted.'
-        : 'Unix time: ' + exp + '  ·  ' + new Date(exp * 1000).toLocaleString()) + nbfNote;
+      const state = jwtTimingState(exp, nbf);
+      if (!state) return;
+      expEl.textContent = state.status;
+      expEl.className = state.className;
+      expNote.textContent = state.note;
     };
     tick();
     timer = setInterval(tick, 1000);
@@ -550,7 +566,7 @@ export function mount(container) {
     renderClaims(payloadEl, payload);
 
     // Expiry
-    if (typeof payload.exp === 'number') {
+    if (Number.isFinite(payload.exp) || Number.isFinite(payload.nbf)) {
       expCard.style.display = '';
       startExpTimer(payload.exp, payload.nbf);
     }

@@ -5,7 +5,7 @@
   "headline": "How to Decode a JWT, Check Its Claims, and Verify Its Signature Safely",
   "published": "2026-12-06",
   "updated": "2026-12-31",
-  "sourceSha256": "24481f82132766e40a06ba301cdd8e14d56c25cdec18ffc4d4c8a29ae44df5ae",
+  "sourceSha256": "60146dda22804ce0bb757294becbcf4992eee0c35023753480d49c3fb552c767",
   "landing": {
     "title": "JWT Decoder & Inspector",
     "description": "Decode JWT header and payload claims, check exp and nbf timestamps, validate JSON schemas, and verify HS256/RS256/ES256 signatures in your browser.",
@@ -140,7 +140,7 @@
     "originalValue": "Fixes broken meta description and stale-state verification bugs, adds nbf claim checking, and documents the exact RFC 7519 workflow with verified examples.",
     "limitations": "SPKI PEM public keys are required for RSA/ECDSA verification; JWK sets are not imported automatically.",
     "intentDifference": "The tool page focuses on fast paste-and-decode interaction, while the guide explains claims, nbf skew, signature verification, and common failure states.",
-    "testEvidence": "6-case real-browser suite in scripts/release-tests/jwt-decoder.mjs covering decode, empty/malformed recovery, HMAC verification, JSON Schema validation, bulk decode, and generation.",
+    "testEvidence": "7-case real-browser suite in scripts/release-tests/jwt-decoder.mjs covering decode, empty/malformed recovery, HMAC verification, JSON Schema validation, bulk decode, generation, and not-before timing with or without exp.",
     "verifiedClaims": [
       {
         "claim": "JWT consists of header, payload, and signature claims including exp and nbf.",
@@ -168,7 +168,8 @@
         "malformed token displays honest error and recovers on valid sample",
         "HMAC HS256 signature verification accepts valid secret and rejects wrong secret",
         "JSON schema validation checks required claims accurately",
-        "bulk decoder handles mixed lines and generator signs a decodable HS256 JWT"
+        "bulk decoder handles mixed lines and generator signs a decodable HS256 JWT",
+        "nbf timing warns before activation with or without exp and clears stale state"
       ]
     }
   },

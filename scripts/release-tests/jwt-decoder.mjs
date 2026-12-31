@@ -137,5 +137,41 @@ export const cases = [
       const decodedPayload = (await page.locator('#jwt-payload').innerText()).trim();
       check(decodedPayload.includes('maya-test'), true, 'generated JWT decodes back with matching sub');
     }
+  },
+  {
+    kind: 'normal',
+    name: 'nbf timing warns before activation with or without exp and clears stale state',
+    async run({ page, check }) {
+      // Independent unsigned fixtures exercise only temporal claim display;
+      // they are not authentication credentials or valid signatures.
+      const now = Math.floor(Date.parse('2030-01-01T00:00:00Z') / 1000);
+      await page.clock.setFixedTime(new Date(now * 1000));
+      const encode = value => Buffer.from(JSON.stringify(value)).toString('base64url');
+      const decode = async payload => {
+        await page.locator('#jwt-input').fill(encode({alg:'none',typ:'JWT'}) + '.' + encode(payload) + '.');
+        await page.locator('#jwt-decode').click();
+        await page.waitForSelector('#jwt-payload-card', { state:'visible' });
+      };
+      const status = () => page.locator('#jwt-exp').innerText();
+      const note = () => page.locator('#jwt-exp-note').innerText();
+      await decode({sub:'future',nbf:now+120,exp:now+600});
+      check(await status(), 'Not valid yet', 'future nbf blocks current validity even with future expiry');
+      check((await note()).includes('nbf in 2m 0s'), true, 'shows accurate two-minute countdown');
+      await decode({sub:'no-exp',nbf:now+120});
+      check(await status(), 'Not valid yet', 'nbf-only token still shows warning');
+      check((await note()).includes('No expiry (exp) claim'), true, 'does not invent expiry');
+      await decode({sub:'boundary',nbf:now,exp:now+600});
+      check(await status(), 'Expires in 10m 0s', 'exact nbf boundary is reached');
+      check((await note()).includes('Not-before (nbf) time reached'), true, 'reports nbf reached');
+      await decode({sub:'past',nbf:now-60});
+      check(await status(), 'Not-before reached', 'past nbf without exp is not claimed fully valid');
+      await decode({sub:'expired',nbf:now+120,exp:now-1});
+      check(await status(), 'Expired', 'expiry takes precedence even with future nbf');
+      await decode({sub:'neither'});
+      check(await page.locator('#jwt-exp-card').isHidden(), true, 'no temporal claims hides stale warning');
+      await decode({nbf:now+120});
+      await page.locator('#jwt-clear').click();
+      check(await page.locator('#jwt-exp-card').isHidden(), true, 'clear removes temporal warning');
+    }
   }
 ];
