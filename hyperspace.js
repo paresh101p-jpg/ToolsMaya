@@ -97,7 +97,7 @@ export function createHyperspace({ open, home, getCatColors }) {
       { transform: move(dx * 0.06, dy * 0.06, 1.032, 0.968), opacity: 1, offset: 0.58, easing: 'cubic-bezier(.34,1.35,.5,1)' },
       { transform: move(0, 0, 0.988, 1.012), opacity: 1, offset: 0.8, easing: 'cubic-bezier(.25,.9,.4,1)' },
       { transform: move(0, 0, 1, 1), opacity: 1 }
-    ], { duration: 480, easing: 'linear' });
+    ], { duration: 960, easing: 'linear' });
     openAnimation.onfinish = () => { openAnimation = null; };
   }
   function waveCloseInto(slug, startTransform, startOpacity, finish) {

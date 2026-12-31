@@ -45,13 +45,41 @@
     const y = rect.top + rect.height / 2;
     const maxRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
 
-    const ring = document.createElement('span');
-    ring.className = 'tm-theme-wave-ring' + (value === 'dark' ? '' : ' to-light');
-    ring.style.setProperty('--wx', `${x}px`);
-    ring.style.setProperty('--wy', `${y}px`);
-    ring.style.setProperty('--wd', `${maxRadius * 2}px`);
-    document.body.appendChild(ring);
-    window.setTimeout(() => ring.remove(), 820);
+    const makeWavePath = (rBase, amp, lobes) => {
+      const pts = [];
+      const steps = 96;
+      for (let i = 0; i <= steps; i++) {
+        const a = (i / steps) * Math.PI * 2;
+        const r = rBase + Math.sin(a * lobes) * amp + Math.cos(a * (lobes + 4)) * (amp * 0.35);
+        pts.push(`${(500 + Math.cos(a) * r).toFixed(1)},${(500 + Math.sin(a) * r).toFixed(1)}`);
+      }
+      return 'M' + pts.join('L') + 'Z';
+    };
+    const wrap = document.createElement('div');
+    wrap.className = 'tm-theme-wave-wrap';
+    wrap.style.setProperty('--wx', `${x}px`);
+    wrap.style.setProperty('--wy', `${y}px`);
+    wrap.style.setProperty('--wd', `${maxRadius * 2.12}px`);
+    const strokeColors = value === 'dark'
+      ? ['#38bdf8', '#818cf8', '#67e8f9']
+      : ['#7dd3fc', '#38bdf8', '#e0f2fe'];
+    [0, 140, 280].forEach((delay, idx) => {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 1000 1000');
+      svg.setAttribute('class', 'tm-theme-wave-svg' + (value === 'dark' ? '' : ' to-light'));
+      svg.style.setProperty('--wdelay', `${delay}ms`);
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', makeWavePath(455 - idx * 24, 18 - idx * 2, 12 + idx * 2));
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', strokeColors[idx]);
+      p.setAttribute('stroke-width', String(14 - idx * 3));
+      p.setAttribute('stroke-linejoin', 'round');
+      p.setAttribute('stroke-opacity', String(0.85 - idx * 0.18));
+      svg.appendChild(p);
+      wrap.appendChild(svg);
+    });
+    document.body.appendChild(wrap);
+    window.setTimeout(() => wrap.remove(), 1950);
 
     const transition = document.startViewTransition(() => commit());
     transition.ready.then(() => {
@@ -63,7 +91,7 @@
           ]
         },
         {
-          duration: 720,
+          duration: 1500,
           easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
           pseudoElement: '::view-transition-new(root)'
         }
