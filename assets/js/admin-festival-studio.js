@@ -445,45 +445,66 @@ const seeds = Array.from({ length: 18 }, (_, i) => ({
 
 const MAYA_CLIPS = {
   walk: "/assets/maya-3d/walk.webp",
+  walk2: "/assets/maya-3d/walk2.webp",
+  walk3: "/assets/maya-3d/walk3.webp",
+  smilewalk: "/assets/maya-3d/smilewalk.webp",
   run: "/assets/maya-3d/run.webp",
   wave: "/assets/maya-3d/wave.webp",
-  sit: "/assets/maya-3d/sit.webp",
-  jump: "/assets/maya-3d/jump.webp",
-  sleep: "/assets/maya-3d/sleep.webp",
+  namaste: "/assets/maya-3d/namaste.webp",
+  point: "/assets/maya-3d/point.webp",
+  hair: "/assets/maya-3d/hair.webp",
   dance: "/assets/maya-3d/dance.webp",
+  dancestep: "/assets/maya-3d/dancestep.webp",
+  spin: "/assets/maya-3d/spin.webp",
+  dupatta: "/assets/maya-3d/dupatta.webp",
+  sit: "/assets/maya-3d/sit.webp",
+  lotus: "/assets/maya-3d/lotus.webp",
+  sitfloor: "/assets/maya-3d/sitfloor.webp",
+  fall1: "/assets/maya-3d/fall1.webp",
+  fall2: "/assets/maya-3d/fall2.webp",
 };
-const MAYA_MODES = Object.keys(MAYA_CLIPS);
+const MAYA_AUTO_MODES = Object.keys(MAYA_CLIPS).filter(m => m !== "fall1" && m !== "fall2");
+const MAYA_SIT_MODES = new Set(["sit", "lotus", "sitfloor", "smilewalk"]);
 const mascotState = new Map();
 function updateMascot(walker, id, dt) {
   let st = mascotState.get(id);
   if (!st) {
     const seed = ((id.charCodeAt(0) || 1) * 17) % 62;
-    const startMode = MAYA_MODES[((id.charCodeAt(1) || 0) + seed) % MAYA_MODES.length];
-    st = { x: 8 + seed, dir: Math.random() > 0.5 ? 1 : -1, mode: startMode, timer: 2.4 + Math.random() * 2.5 };
+    const startMode = MAYA_AUTO_MODES[((id.charCodeAt(1) || 0) + seed) % MAYA_AUTO_MODES.length];
+    st = { x: 12 + seed, dir: Math.random() > 0.5 ? 1 : -1, mode: startMode, timer: 2.8 + Math.random() * 2.2 };
     mascotState.set(id, st);
     const img = walker.querySelector("img");
     if (img) img.src = MAYA_CLIPS[st.mode];
   }
   st.timer -= dt;
   if (st.timer <= 0) {
-    const choices = MAYA_MODES.filter(m => m !== st.mode);
-    st.mode = choices[Math.floor(Math.random() * choices.length)];
-    st.timer = st.mode === "sleep" ? 4.2 : st.mode === "sit" ? 3.8 : 3.0 + Math.random() * 1.8;
-    if ((st.mode === "walk" || st.mode === "run") && Math.random() < 0.45) st.dir *= -1;
+    const choices = MAYA_AUTO_MODES.filter(m => m !== st.mode);
+    const next = choices[Math.floor(Math.random() * choices.length)];
+    st.mode = next;
+    if (next !== "walk" && next !== "walk2") st.x = 12 + Math.random() * 62;
+    st.timer = MAYA_SIT_MODES.has(st.mode) ? 4.0 : 3.2 + Math.random() * 1.6;
+    if (st.mode === "walk" && Math.random() < 0.45) st.dir *= -1;
     const img = walker.querySelector("img");
     if (img && img.getAttribute("src") !== MAYA_CLIPS[st.mode]) img.src = MAYA_CLIPS[st.mode];
   }
-  if (st.mode === "walk") st.x += st.dir * 13 * dt;
-  else if (st.mode === "run") st.x += st.dir * 28 * dt;
-  if (st.x < 3) { st.x = 3; st.dir = 1; }
-  if (st.x > 74) { st.x = 74; st.dir = -1; }
-  walker.classList.toggle("is-sleep", st.mode === "sleep");
+  if (st.mode === "walk") {
+    st.x += st.dir * 4 * dt;
+    if (st.x < 14) { st.x = 14; st.dir = 1; }
+    if (st.x > 66) { st.x = 66; st.dir = -1; }
+  }
+  walker.classList.toggle("is-sit", MAYA_SIT_MODES.has(st.mode));
   walker.style.left = st.x.toFixed(1) + "%";
   const img = walker.querySelector("img");
   if (img) {
-    const face = (st.mode === "walk" || st.mode === "run") ? st.dir : 1;
-    const sitY = (st.mode === "sit" || st.mode === "sleep") ? 13 : 0;
-    img.style.transform = `translateY(${sitY}px) scaleX(${face})`;
+    if (st.mode === "walk") {
+      img.style.transform = `scaleX(${st.dir})`;
+    } else if (st.mode === "sit") {
+      img.style.transform = "translateY(34px)";
+    } else if (MAYA_SIT_MODES.has(st.mode)) {
+      img.style.transform = "translateY(14px)";
+    } else {
+      img.style.transform = "none";
+    }
   }
 }
 
