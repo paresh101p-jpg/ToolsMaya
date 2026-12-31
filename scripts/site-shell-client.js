@@ -32,9 +32,43 @@
     theme?.setAttribute('aria-pressed', String(value === 'dark'));
   };
   try { apply(localStorage.getItem('toolsmaya_theme')); } catch {}
-  theme?.addEventListener('click', () => {
+  theme?.addEventListener('click', (e) => {
     const value = document.documentElement.getAttribute('data-theme') === 'dark' ? '' : 'dark';
-    apply(value); try { localStorage.setItem('toolsmaya_theme',value); } catch {}
+    const commit = () => { apply(value); try { localStorage.setItem('toolsmaya_theme', value); } catch {} };
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || typeof document.startViewTransition !== 'function') {
+      commit();
+      return;
+    }
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const maxRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+    const ring = document.createElement('span');
+    ring.className = 'tm-theme-wave-ring' + (value === 'dark' ? '' : ' to-light');
+    ring.style.setProperty('--wx', `${x}px`);
+    ring.style.setProperty('--wy', `${y}px`);
+    ring.style.setProperty('--wd', `${maxRadius * 2}px`);
+    document.body.appendChild(ring);
+    window.setTimeout(() => ring.remove(), 820);
+
+    const transition = document.startViewTransition(() => commit());
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${maxRadius}px at ${x}px ${y}px)`
+          ]
+        },
+        {
+          duration: 720,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          pseudoElement: '::view-transition-new(root)'
+        }
+      );
+    }).catch(() => {});
   });
   let installPrompt;
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt=e; });

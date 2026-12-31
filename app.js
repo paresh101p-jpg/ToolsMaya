@@ -414,11 +414,48 @@ function bindEvents() {
 
 
 
-  el('theme-toggle').addEventListener('click', () => {
+  el('theme-toggle').addEventListener('click', (e) => {
+    const btn = e.currentTarget;
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     const nextTheme = isDark ? 'light' : 'dark';
-    applyTheme(nextTheme);
-    localStorage.setItem(THEME_KEY, nextTheme);
+    const commit = () => {
+      applyTheme(nextTheme);
+      localStorage.setItem(THEME_KEY, nextTheme);
+    };
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || typeof document.startViewTransition !== 'function') {
+      commit();
+      return;
+    }
+    const rect = btn.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const maxRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+    const ring = document.createElement('span');
+    ring.className = 'tm-theme-wave-ring' + (nextTheme === 'light' ? ' to-light' : '');
+    ring.style.setProperty('--wx', `${x}px`);
+    ring.style.setProperty('--wy', `${y}px`);
+    ring.style.setProperty('--wd', `${maxRadius * 2}px`);
+    document.body.appendChild(ring);
+    window.setTimeout(() => ring.remove(), 820);
+
+    const transition = document.startViewTransition(() => commit());
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${maxRadius}px at ${x}px ${y}px)`
+          ]
+        },
+        {
+          duration: 720,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          pseudoElement: '::view-transition-new(root)'
+        }
+      );
+    }).catch(() => {});
   });
 
   el('report-issue-btn').addEventListener('click', () => {

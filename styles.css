@@ -2365,3 +2365,40 @@ body.hs-open .tm-scroll-nav{display:none!important}
  100%{transform:translate3d(var(--dx,0px),var(--dy,0px),0) scale(var(--sc,1.15)) rotate(var(--rot,180deg));opacity:0}
 }
 
+/* Water-wave circular theme transition (Light <-> Dark) */
+::view-transition-old(root),
+::view-transition-new(root){
+ animation:none;
+ mix-blend-mode:normal;
+}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:9999}
+.tm-theme-wave-ring{
+ position:fixed;
+ left:var(--wx,50%);
+ top:var(--wy,50%);
+ width:0;
+ height:0;
+ border-radius:50%;
+ pointer-events:none;
+ z-index:10000;
+ transform:translate(-50%,-50%);
+ will-change:width,height,opacity;
+ border:3px solid rgba(56,189,248,.65);
+ box-shadow:0 0 28px 6px rgba(56,189,248,.28),inset 0 0 24px 4px rgba(129,140,248,.22);
+ animation:tmThemeWaveRing 760ms cubic-bezier(0.22,1,0.36,1) forwards;
+}
+.tm-theme-wave-ring.to-light{
+ border-color:rgba(14,165,233,.7);
+ box-shadow:0 0 32px 8px rgba(125,211,252,.35),inset 0 0 28px 6px rgba(255,255,255,.32);
+}
+@keyframes tmThemeWaveRing{
+ 0%{width:0;height:0;opacity:.92}
+ 70%{opacity:.55}
+ 100%{width:var(--wd,200vmax);height:var(--wd,200vmax);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .tm-theme-wave-ring{display:none!important}
+}
+
+
