@@ -3072,23 +3072,34 @@ export const TOOL_CONTENT = {
     ]
   },
   'jwt-decoder': {
-    tagline: "JWT Decoder & Inspector — free, private, and instant browser tool by Tools Maya.",
+    tagline: "Decode, inspect, and verify JSON Web Tokens right in your browser.",
     intro: [
-      "JWT Decoder & Inspector handles a task that should take seconds. Paste your input, read the result, and copy it back into your work — no sign-up wall, no upload step, and no queue.",
-      "The processing runs in your browser with JavaScript. There is no upload endpoint and no account, so sensitive text, tokens, or values never leave your device."
+      "Paste any JWT to inspect its header, payload claims, algorithm badge, and live expiry countdown.",
+      "Verify HS256, RS256, PS256, or ES256 signatures, validate payloads against a JSON Schema, decode tokens in bulk, or generate a test HS256 token."
     ],
     features: [
-
+      "Header and payload decoding with per-claim copy buttons",
+      "Live expiry countdown and not-before (nbf) check",
+      "Signature verification for HMAC secrets and SPKI PEM public keys",
+      "JSON Schema (draft-07 subset) payload validation",
+      "Bulk JWT decoder and HS256/HS384/HS512 generator"
     ],
     steps: [
-      "Open JWT Decoder & Inspector and paste the text, token, or value you are working with.",
-      "Choose the format, algorithm, or output style that matches your target system.",
-      "Read the output live as it updates while you type.",
-      "Copy the result using the copy control to avoid transcription errors.",
-      "Test an edge case such as empty or malformed input to see how errors are reported."
+      "Paste a JWT into the Decode field or click Try a sample.",
+      "Read the algorithm banner, header JSON, payload claims, and expiry status.",
+      "Optionally paste an HMAC secret or SPKI PEM public key to verify the signature.",
+      "Use JSON Schema Validation to check required claims like sub and exp.",
+      "Clear the input to wipe decoded cards and previous verification results."
     ],
     faqs: [
-
+      {
+        q: "Does decoding a JWT prove the token is valid?",
+        a: "No. Decoding only reads Base64URL JSON. Verify the signature with the issuer's key and check exp, nbf, iss, and aud before trusting it."
+      },
+      {
+        q: "Can I verify RS256 or ES256 tokens here?",
+        a: "Yes. Select Public key (RSA/EC) under Verify Signature and paste an SPKI PEM public key starting with BEGIN PUBLIC KEY."
+      }
     ]
   },
   'json-formatter': {
