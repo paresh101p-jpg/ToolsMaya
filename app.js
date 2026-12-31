@@ -1138,6 +1138,7 @@ function syncTopToolRating(slug) {
   if (!info || !info.count || info.count < 1) {
     badge.textContent = '';
     badge.style.display = 'none';
+    document.dispatchEvent(new Event('tm:rating-updated'));
     return;
   }
   const avg = info.sum / info.count;
@@ -1145,6 +1146,7 @@ function syncTopToolRating(slug) {
   badge.style.background = ratingColor(avg);
   badge.style.color = '#ffffff';
   badge.textContent = `★ ${avg.toFixed(1)} (${info.count})`;
+  document.dispatchEvent(new Event('tm:rating-updated'));
 }
 
 async function loadSharedToolRatings() {

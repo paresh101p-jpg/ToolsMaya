@@ -114,9 +114,21 @@ body[data-hyper] .badge-local {white-space:nowrap}
 .hs-stage.is-visible .hs-window {transform:none;opacity:1}
 .hs-window.hs-compact {width:min(100%,790px);height:min(82dvh,780px)}
 .hs-window.hs-max {width:100%;height:100%;max-height:100%;border-radius:15px}
-.hs-windowbar {flex-shrink:0;display:flex;align-items:center;gap:10px;padding:12px 15px;background:var(--surface-variant);border-bottom:1px solid var(--border-outer);min-width:0}
-.hs-window-label {font-size:.8rem;font-weight:650;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hs-window-label:before {content:"";display:inline-block;width:8px;height:8px;background:#5ce7be;border-radius:50%;margin-right:8px}
+.hs-windowbar {flex-shrink:0;display:flex;flex-direction:column;gap:0;padding:10px 14px;background:var(--surface-variant);border-bottom:1px solid var(--border-outer);min-width:0}
+.hs-windowbar-row {display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:nowrap}
+.hs-bar-main {flex:1;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:nowrap;overflow:hidden}
+.hs-bar-title-wrap {flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:7px;max-width:48%}
+.hs-bar-desc-wrap {flex:1;min-width:0;display:flex;align-items:center;gap:6px}
+.hs-window-label {font-size:.86rem;font-weight:750;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs-window-label:before {content:"";display:inline-block;width:8px;height:8px;background:#5ce7be;border-radius:50%;margin-right:7px;vertical-align:middle}
+.hs-window-rating {flex-shrink:0;display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:700;white-space:nowrap;color:#fff;background:#16a34a;line-height:1.35}
+.hs-window-rating[hidden] {display:none}
+.hs-window-desc {flex:1;min-width:0;font-size:.78rem;color:var(--muted,#64748b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs-desc-more {flex-shrink:0;font:inherit;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--border-outer);background:var(--surface);color:var(--accent,#6366f1);cursor:pointer;white-space:nowrap;line-height:1.3}
+.hs-desc-more:hover {border-color:var(--accent,#6366f1)}
+.hs-desc-more[hidden] {display:none}
+.hs-desc-drawer {margin-top:7px;padding-top:7px;border-top:1px solid var(--border-outer);font-size:.82rem;line-height:1.45;color:var(--muted,#64748b);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hs-desc-drawer[hidden] {display:none}
 .hs-window-controls {display:flex;gap:6px;margin-left:auto;flex-shrink:0}
 .hs-window-controls button,.hs-dock button,.hs-tabs button {font:inherit;color:var(--text);cursor:pointer;border:1px solid var(--border-outer);background:var(--surface);border-radius:9px}
 .hs-window-controls button {font-size:19px;line-height:1;width:37px;height:35px;display:grid;place-items:center}
@@ -126,8 +138,12 @@ body[data-hyper] .badge-local {white-space:nowrap}
 .hs-tabs:empty {display:none}
 .hs-tabs button {padding:8px 12px;font-size:.76rem;white-space:nowrap}
 .hs-tabs button[aria-selected="true"] {border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--surface))}
-.hs-window #tool-view {flex:1;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;padding:clamp(13px,2.5vw,29px);margin:0}
-.hs-window .tool-header {margin:0 0 17px!important;gap:9px;display:block}
+.hs-window #tool-view {flex:1;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;padding:clamp(10px,2vw,22px);margin:0}
+/* Keep breadcrumb visible; visually hide duplicate title & description (DOM intact for SEO) */
+.hs-window .tool-header {margin:0 0 8px!important;padding:0!important;display:block}
+.hs-window #active-tool-breadcrumb {margin-bottom:0!important}
+.hs-window #active-tool-title,
+.hs-window #active-tool-desc {position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .hs-window .tool-header h2 {font-size:clamp(1.4rem,2.7vw,2rem);line-height:1.18;overflow-wrap:anywhere;letter-spacing:-.035em}
 .hs-window .tool-header p {font-size:.88rem}
 .hs-window .tool-workspace {margin:0;padding:clamp(10px,1.5vw,22px);border:1px solid var(--border-outer);border-top:2px solid var(--cat-color,var(--accent));border-radius:15px;max-width:100%;overflow-x:auto;box-shadow:inset 0 1px 0 #ffffff0a;backdrop-filter:none;min-width:0}
@@ -197,8 +213,17 @@ body.hs-has-dock .hs-window:not(.hs-max) {height:min(80dvh,840px)}
  body[data-hyper] #tools-grid .tc-open{grid-column:1/-1;justify-self:start;margin-left:0!important}
  body[data-hyper] #tools-grid h3{font-size:.91rem}
  .hs-window{transform:translate3d(0,32px,0) scale(.97)}
- .hs-windowbar{padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));gap:5px}
- .hs-window-controls button{width:38px;height:38px}
+ .hs-windowbar{padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));gap:0}
+ .hs-windowbar-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+ .hs-bar-main{display:contents}
+ .hs-bar-title-wrap{order:1;flex:1 1 auto;max-width:none;min-width:0}
+ .hs-window-controls{order:2;gap:4px;margin-left:auto}
+ .hs-bar-desc-wrap{order:3;flex:1 0 100%;min-width:0;display:flex;align-items:center;gap:6px}
+ .hs-window-label{font-size:.8rem}
+ .hs-window-rating{font-size:.66rem;padding:1px 6px}
+ .hs-window-desc{font-size:.72rem}
+ .hs-desc-more{font-size:.66rem;padding:2px 7px}
+ .hs-window-controls button{width:32px;height:32px;font-size:17px}
  .hs-window .tool-header h1,.hs-window .tool-header h2{font-size:1.25rem;line-height:1.2}
  .hs-window .tool-workspace{padding:12px 10px;overflow-x:hidden;max-width:100%}
  .hs-window .tool-workspace input,.hs-window .tool-workspace select,.hs-window .tool-workspace textarea,.hs-window .tool-workspace button{max-width:100%;box-sizing:border-box}

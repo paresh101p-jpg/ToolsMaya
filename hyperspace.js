@@ -6,13 +6,47 @@ export function createHyperspace({open,home,getCatColors}) {
   const stage=make('div','hs-stage');stage.hidden=true;
   const backdrop=make('div','hs-backdrop');
   const win=make('section','hs-window');win.setAttribute('role','dialog');win.setAttribute('aria-modal','true');win.setAttribute('aria-labelledby','active-tool-title');
-  const bar=make('div','hs-windowbar'), label=make('span','hs-window-label','ToolsMaya');
+  const bar=make('div','hs-windowbar');
+  const barRow=make('div','hs-windowbar-row');
+  const barMain=make('div','hs-bar-main');
+  const barTitleWrap=make('div','hs-bar-title-wrap');
+  const barDescWrap=make('div','hs-bar-desc-wrap');
+  const label=make('span','hs-window-label','ToolsMaya');
+  const ratingBadge=make('span','hs-window-rating');ratingBadge.id='hs-window-rating';ratingBadge.hidden=true;
+  const descInline=make('span','hs-window-desc');
+  const moreBtn=make('button','hs-desc-more','More');moreBtn.type='button';moreBtn.setAttribute('aria-expanded','false');
+  const descDrawer=make('div','hs-desc-drawer');descDrawer.hidden=true;
+  const toggleDesc=()=>{
+    const expanded=bar.classList.toggle('is-desc-expanded');
+    descDrawer.hidden=!expanded;
+    moreBtn.textContent=expanded?'Less':'More';
+    moreBtn.setAttribute('aria-expanded',String(expanded));
+  };
+  moreBtn.addEventListener('click',toggleDesc);
   const controls=make('div','hs-window-controls');
   const btn=(name,txt,cls,handler)=>{const b=make('button',cls,txt);b.type='button';b.title=name;b.setAttribute('aria-label',name);b.addEventListener('click',handler);return b};
   const minimize=btn('Minimize tool','−','hs-minimize',()=>home(true));
   const maximize=btn('Maximize tool','□','hs-maximize',()=>{win.classList.toggle('hs-max');const full=win.classList.contains('hs-max');maximize.textContent=full?'▣':'□';maximize.title=full?'Restore window':'Maximize tool';maximize.setAttribute('aria-label',maximize.title);draw();pulseNeon(win);pulseNeon(dock);pulseNeon(findTab(dock,active));});
   const close=btn('Close tool','×','hs-close',()=>closeActive());
-  controls.append(minimize,maximize,close);bar.append(label,controls);
+  controls.append(minimize,maximize,close);
+  barTitleWrap.append(label,ratingBadge);
+  barDescWrap.append(descInline,moreBtn);
+  barMain.append(barTitleWrap,barDescWrap);
+  barRow.append(barMain,controls);
+  bar.append(barRow,descDrawer);
+  const syncBarRating=()=>{
+    const src=document.getElementById('active-tool-rating-badge');
+    const txt=(src?.textContent||'').trim();
+    if(txt&&src.style.display!=='none'){
+      ratingBadge.textContent=txt;
+      ratingBadge.style.background=src.style.background||src.style.backgroundColor||'';
+      ratingBadge.hidden=false;
+    }else{
+      ratingBadge.textContent='';
+      ratingBadge.hidden=true;
+    }
+  };
+  document.addEventListener('tm:rating-updated',syncBarRating);
   win.append(bar,view);stage.append(backdrop,win);document.body.append(stage);
   const dock=make('nav','hs-dock');dock.hidden=true;dock.setAttribute('aria-label','Minimized tools');document.body.append(dock);
   const rootNodes=[...document.body.children].filter(n=>!['SCRIPT','STYLE','LINK'].includes(n.tagName)&&n!==stage&&n!==dock&&n.id!=='tm-maya-drawer');
@@ -158,6 +192,16 @@ export function createHyperspace({open,home,getCatColors}) {
     if(!wasVisible){previous=document.activeElement;oldScroll=window.scrollY}
     clearTimeout(timer);cancelMinimize();clearTilt();active=slug;serial++;
     label.textContent=tool.name;
+    const descTxt=(tool.description||'').trim();
+    descInline.textContent=descTxt;
+    descInline.title=descTxt;
+    descDrawer.textContent=descTxt;
+    moreBtn.hidden=!descTxt;
+    bar.classList.remove('is-desc-expanded');
+    descDrawer.hidden=true;
+    moreBtn.textContent='More';
+    moreBtn.setAttribute('aria-expanded','false');
+    requestAnimationFrame(syncBarRating);
     win.classList.toggle('hs-compact',compactNames.test(slug));win.classList.remove('hs-max');
     if(!compactNames.test(slug)&&/designer|redactor|editor|builder|studio|floor-plan|spreadsheet|pdf|image-resiz/i.test(slug))win.classList.add('hs-max');
     maximize.textContent=win.classList.contains('hs-max')?'▣':'□';maximize.title=win.classList.contains('hs-max')?'Restore window':'Maximize tool';maximize.setAttribute('aria-label',maximize.title);
