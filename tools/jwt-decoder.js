@@ -312,7 +312,7 @@ export function mount(container) {
       </section>
 
       <!-- Algorithm banner -->
-      <div id="jwt-alg" style="display:none;border-radius:10px;padding:10px 14px;margin:0;font-size:0.86rem;display:flex;align-items:flex-start;gap:10px;min-width:0;"></div>
+      <div id="jwt-alg" style="display:none;border-radius:10px;padding:10px 14px;margin:0;font-size:0.86rem;align-items:flex-start;gap:10px;min-width:0;"></div>
 
       <!-- Header -->
       <section id="jwt-header-card" style="display:none;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;">
@@ -450,11 +450,15 @@ export function mount(container) {
     expCard.style.display = 'none';
     alg.style.display = 'none';
     err.style.display = 'none';
+    verifyResult.style.display = 'none';
+    verifyResult.textContent = '';
+    schemaResult.style.display = 'none';
+    schemaResult.textContent = '';
     if (timer) { clearInterval(timer); timer = null; }
   };
 
   const setAlg = ({ label, kind, note }) => {
-    alg.style.display = '';
+    alg.style.display = 'flex';
     alg.className = 'jwt-alg jwt-alg-' + kind;
     const span1 = document.createElement('span');
     span1.style.cssText = 'font-weight:700;min-width:0;';
@@ -497,14 +501,18 @@ export function mount(container) {
     });
   };
 
-  const startExpTimer = (exp) => {
+  const startExpTimer = (exp, nbf) => {
     const tick = () => {
-      const left = exp - nowSec();
+      const now = nowSec();
+      const left = exp - now;
+      const nbfNote = (typeof nbf === 'number' && nbf > now)
+        ? ' · Not valid yet (nbf in ' + formatSecs(nbf - now) + ')'
+        : '';
       expEl.textContent = left <= 0 ? 'Expired' : ('Expires in ' + formatSecs(left));
       expEl.className = left <= 0 ? 'expired' : 'valid';
-      expNote.textContent = left <= 0
+      expNote.textContent = (left <= 0
         ? 'This token has expired. The claims are still readable, but the token should not be accepted.'
-        : 'Unix time: ' + exp + '  ·  ' + new Date(exp * 1000).toLocaleString();
+        : 'Unix time: ' + exp + '  ·  ' + new Date(exp * 1000).toLocaleString()) + nbfNote;
     };
     tick();
     timer = setInterval(tick, 1000);
@@ -512,8 +520,13 @@ export function mount(container) {
 
   const decode = () => {
     hideAll();
-    const token = input.value || '';
-    if (!token) return;
+    lastParsed = null;
+    const token = (input.value || '').trim();
+    if (!token) {
+      err.textContent = 'Paste a JWT token first (header.payload.signature).';
+      err.style.display = '';
+      return;
+    }
     const parsed = parseJwt(token);
     if (parsed.error) {
       err.textContent = parsed.error;
@@ -539,7 +552,7 @@ export function mount(container) {
     // Expiry
     if (typeof payload.exp === 'number') {
       expCard.style.display = '';
-      startExpTimer(payload.exp);
+      startExpTimer(payload.exp, payload.nbf);
     }
   };
 
@@ -570,7 +583,7 @@ export function mount(container) {
     verifyKeyType = type;
     verifyModeSecret.className = type === 'secret' ? 'btn-primary' : 'btn-ghost';
     verifyModePub.className = type === 'pub' ? 'btn-primary' : 'btn-ghost';
-    verifyKey.placeholder = type === 'secret' ? 'Paste HMAC secret&#x2026;' : 'Paste PEM public key (-----BEGIN PUBLIC KEY-----)&#x2026;';
+    verifyKey.placeholder = type === 'secret' ? 'Paste HMAC secret\u2026' : 'Paste PEM public key (-----BEGIN PUBLIC KEY-----)\u2026';
   };
   verifyModeSecret.onclick = () => setVerifyMode('secret');
   verifyModePub.onclick = () => setVerifyMode('pub');

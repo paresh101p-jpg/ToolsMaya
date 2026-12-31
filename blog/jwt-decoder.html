@@ -3,18 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JWT Decoder &amp; Inspector: Free Tool, Examples, Tips &amp; FAQ</title>
-  <meta name="description" content="Decode and inspect JWT header and payload claims (exp, iat, sub, role, permissions) with expiry countdown, per-claim copy, signature verification (HMAC." />
-  <link rel="canonical" href="https://toolsmaya.com/blog/jwt-decoder" />
-  <meta property="og:title" content="JWT Decoder &amp; Inspector: Free Tool, Examples, Tips &amp; FAQ" />
-  <meta property="og:description" content="Decode and inspect JWT header and payload claims (exp, iat, sub, role, permissions) with expiry countdown, per-claim copy, signature verification (HMAC." />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://toolsmaya.com/blog/jwt-decoder" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"JWT Decoder & Inspector: Complete Guide, Benefits & Best Practices","image":["https://files.catbox.moe/byvio5.webp"],"datePublished":"2026-12-06","dateModified":"2026-12-06","inLanguage":"en-US","author":{"@type":"Organization","name":"Tools Maya","url":"https://toolsmaya.com/"},"publisher":{"@type":"Organization","name":"Tools Maya","url":"https://toolsmaya.com/","logo":{"@type":"ImageObject","url":"https://files.catbox.moe/5y07r0.webp","width":600,"height":600}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://toolsmaya.com/blog/jwt-decoder"},"description":"Decode and inspect JWT header and payload claims (exp, iat, sub, role, permissions) with expiry countdown, per-claim copy, signature verification (HMAC.","isPartOf":{"@type":"WebSite","name":"Tools Maya","url":"https://toolsmaya.com/"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is JWT Decoder & Inspector really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no account, no watermark and no daily limit."}},{"@type":"Question","name":"Does JWT Decoder & Inspector upload my data?","acceptedAnswer":{"@type":"Answer","text":"No. The tool runs in your browser and does not send your inputs to a Tools Maya server."}},{"@type":"Question","name":"Does JWT Decoder & Inspector work on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The layout is responsive and Tools Maya can be installed as a web app."}},{"@type":"Question","name":"How do I open JWT Decoder & Inspector?","acceptedAnswer":{"@type":"Answer","text":"Use the Open tool button on this page, or find it in the Developer & Security section of the Tools Maya directory."}},{"@type":"Question","name":"Can I use JWT Decoder & Inspector offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Once the page has loaded, it works offline because Tools Maya is a PWA (Progressive Web App)."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Decode a JWT, Check Its Claims, and Verify Its Signature Safely","image":["https://files.catbox.moe/byvio5.webp"],"datePublished":"2026-12-06","dateModified":"2026-12-31","inLanguage":"en-US","author":{"@type":"Organization","name":"Tools Maya","url":"https://toolsmaya.com/"},"publisher":{"@type":"Organization","name":"Tools Maya","url":"https://toolsmaya.com/","logo":{"@type":"ImageObject","url":"https://files.catbox.moe/5y07r0.webp","width":600,"height":600}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://toolsmaya.com/blog/jwt-decoder"},"description":"Decode JWT headers and payloads, check exp and nbf claims, validate payload schemas, and verify HMAC or RSA/ECDSA signatures right in your browser.","isPartOf":{"@type":"WebSite","name":"Tools Maya","url":"https://toolsmaya.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does decoding a JWT prove the token is valid?","acceptedAnswer":{"@type":"Answer","text":"Decoding only reads Base64URL JSON. To prove a token came from your issuer and was not modified, you must verify its signature with the issuer's secret or public key and check exp, nbf, iss, and aud."}},{"@type":"Question","name":"Can I verify RS256 or ES256 tokens here?","acceptedAnswer":{"@type":"Answer","text":"Choose Public key (RSA/EC) under Verify Signature and paste an SPKI PEM public key starting with BEGIN PUBLIC KEY. HMAC tokens use the Secret key option."}},{"@type":"Question","name":"Why does my decoded JWT show Expired?","acceptedAnswer":{"@type":"Answer","text":"The exp claim is a Unix timestamp in seconds. When that timestamp is earlier than your device's current clock, the token is expired and your API should reject it."}},{"@type":"Question","name":"Should I paste production tokens into an online decoder?","acceptedAnswer":{"@type":"Answer","text":"Only inspect tokens in tools you trust. This page processes tokens in tab memory with no upload endpoint, and you should still avoid pasting live secrets or long-lived refresh tokens anywhere unnecessary."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JWT Decoder & Inspector","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","description":"Decode and inspect JWT header & payload claims (exp, iat, sub, role, permissions) with expiry countdown, per-claim copy, signature verification (HMAC secret / RSA-EC public key), JSON Schema validation, bulk decoding and JWT generation — token never leaves your browser.","url":"https://toolsmaya.com/?tool=jwt-decoder","image":"https://files.catbox.moe/byvio5.webp","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Tools Maya","url":"https://toolsmaya.com/","logo":{"@type":"ImageObject","url":"https://files.catbox.moe/5y07r0.webp","width":600,"height":600}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolsmaya.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://toolsmaya.com/blog/"},{"@type":"ListItem","position":3,"name":"JWT Decoder & Inspector","item":"https://toolsmaya.com/blog/jwt-decoder"}]}</script>
   <style>
@@ -46,25 +40,30 @@
         overflow-x: auto !important;
       }
     }
-  </style>
-
-  <!-- seo:enhanced -->
-  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-  <script src="/assets/analytics.js?v=20261224b" defer></script>
-  <meta property="og:site_name" content="Tools Maya" />
-  <meta property="og:locale" content="en_US" />
+  </style>    <title>JWT Decoder &amp; Inspector: Claims, Expiry &amp; Signatures</title>
+  <link rel="canonical" href="https://toolsmaya.com/blog/jwt-decoder" />
+  <meta name="description" content="Decode JWT headers and payloads, check exp and nbf claims, validate payload schemas, and verify HMAC or RSA/ECDSA signatures right in your browser." />
+  <meta property="og:title" content="JWT Decoder &amp; Inspector: Claims, Expiry &amp; Signatures" />
+  <meta property="og:description" content="Decode JWT headers and payloads, check exp and nbf claims, validate payload schemas, and verify HMAC or RSA/ECDSA signatures right in your browser." />
+  <meta property="og:url" content="https://toolsmaya.com/blog/jwt-decoder" />
   <meta property="og:image" content="https://files.catbox.moe/byvio5.webp" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="JWT Decoder &amp; Inspector: Free Tool, Examples, Tips &amp; FAQ" />
+  <meta property="og:image:alt" content="JWT Decoder &amp; Inspector" />
   <meta property="article:published_time" content="2026-12-06T09:00:00Z" />
-  <meta property="article:modified_time" content="2026-12-06T09:00:00Z" />
+  <meta property="article:modified_time" content="2026-12-31T09:00:00Z" />
+  <meta name="twitter:title" content="JWT Decoder &amp; Inspector: Claims, Expiry &amp; Signatures" />
+  <meta name="twitter:description" content="Decode JWT headers and payloads, check exp and nbf claims, validate payload schemas, and verify HMAC or RSA/ECDSA signatures right in your browser." />
+  <meta name="twitter:image" content="https://files.catbox.moe/byvio5.webp" />
+  <meta name="twitter:image:alt" content="JWT Decoder &amp; Inspector" />
+
+  <!-- seo:enhanced -->
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <script src="/assets/analytics.js?v=20261227d" defer></script>
+  <meta property="og:site_name" content="Tools Maya" />
+  <meta property="og:locale" content="en_US" />
   <meta name="author" content="Tools Maya" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="JWT Decoder &amp; Inspector: Free Tool, Examples, Tips &amp; FAQ" />
-  <meta name="twitter:description" content="Decode and inspect JWT header and payload claims (exp, iat, sub, role, permissions) with expiry countdown, per-claim copy, signature verification (HMAC." />
-  <meta name="twitter:image" content="https://files.catbox.moe/byvio5.webp" />
-  <meta name="twitter:image:alt" content="JWT Decoder &amp; Inspector: Free Tool, Examples, Tips &amp; FAQ" />
   <link rel="alternate" type="application/rss+xml" title="Tools Maya Blog RSS" href="https://toolsmaya.com/feed.xml" />
   <link rel="alternate" type="application/feed+json" title="Tools Maya Blog JSON Feed" href="https://toolsmaya.com/feed.json" />
   <!-- /seo:enhanced -->
@@ -84,136 +83,20 @@
     <article class="tool-workspace" style="display:grid;gap:18px;">
       <div>
         <span class="badge-local">Developer &amp; Security</span>
-        <h1 style="margin:12px 0 6px;font-size:1.8rem;">JWT Decoder &amp; Inspector: Complete Guide, Benefits &amp; Best Practices</h1>
-        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Last updated: 2026-12-06 &middot; 100% local-first browser utility</p>
+        <h1 style="margin:12px 0 6px;font-size:1.8rem;">How to Decode a JWT, Check Its Claims, and Verify Its Signature Safely</h1>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Last updated: 2026-12-31</p>
         <a href="/?tool=jwt-decoder" class="btn-primary" style="display:inline-block;text-decoration:none;" data-open-tool="jwt-decoder">Open JWT Decoder &amp; Inspector &rarr;</a>
       </div>
-
       <figure data-seo-hero style="margin:0;">
-        <img src="https://files.catbox.moe/byvio5.webp" alt="JWT Decoder &amp; Inspector: Complete Guide, Benefits &amp; Best Practices" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border-outer);" />
+        <img src="https://files.catbox.moe/byvio5.webp" alt="How to Decode a JWT, Check Its Claims, and Verify Its Signature Safely" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border-outer);" />
       </figure>
-
-      <section>
-        <h2>1. What does JWT Decoder &amp; Inspector do?</h2>
-        <p style="margin:8px 0 0;">JWT Decoder &amp; Inspector handles a task that should take seconds. Paste your input, read the result, and copy it back into your work — no sign-up wall, no upload step, and no queue.</p>
-        <p style="margin:8px 0 0;">The processing runs in your browser with JavaScript. There is no upload endpoint and no account, so sensitive text, tokens, or values never leave your device.</p>
-        <p style="margin:10px 0 0;"><strong>In one line:</strong> JWT Decoder &amp; Inspector — free, private, and instant browser tool by Tools Maya.</p>
-      </section>
-
-      <section>
-        <h2>2. Who is it for?</h2>
-        <ul style="margin:10px 0 0 20px;display:grid;gap:8px;">
-          <li>Frontend and backend developers doing quick inspection and formatting</li>
-          <li>QA engineers reproducing encoding, token and header problems</li>
-          <li>Security reviewers who need to read a token or hash without sending it anywhere</li>
-          <li>Students learning how encodings, IDs and checksums actually work</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>3. How to use JWT Decoder &amp; Inspector, step by step</h2>
-        <ol style="margin:10px 0 0 20px;display:grid;gap:8px;">
-          <li><strong>Step 1</strong> Open JWT Decoder &amp; Inspector and paste the text, token, or value you are working with.</li>
-          <li><strong>Step 2</strong> Choose the format, algorithm, or output style that matches your target system.</li>
-          <li><strong>Step 3</strong> Read the output live as it updates while you type.</li>
-          <li><strong>Step 4</strong> Copy the result using the copy control to avoid transcription errors.</li>
-          <li><strong>Step 5</strong> Test an edge case such as empty or malformed input to see how errors are reported.</li>
-        </ol>
-      </section>
-
-      <section>
-        <h2>4. A realistic example</h2>
-        <p style="margin:8px 0 10px;">JWT Decoder &amp; Inspector is easiest to judge on a real value from your own project. Try a value you already know the expected answer for, then try the awkward edge case that usually breaks online tools.</p>
-        <div style="overflow-x:auto;border:1px solid var(--border-outer);border-radius:10px;">
-          <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
-            <thead><tr><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">What you do</th><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">A realistic input</th><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">What the page shows</th></tr></thead>
-            <tbody>
-            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Paste a known value</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Start with an input whose correct output you already know.</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">JWT Decoder &amp; Inspector shows the result immediately so you can confirm the settings.</td></tr>
-            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Try the awkward case</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Add padding, unicode characters or a trailing newline.</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">You see exactly how the tool treats whitespace and encoding.</td></tr>
-            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Copy the result</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Use the copy control rather than selecting text by hand.</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">No hidden spaces or line breaks end up in your code.</td></tr>
-            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Keep the original</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Download or save the input before transforming it.</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">You can always return to the source value.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p style="color:var(--muted);font-size:0.85rem;margin-top:8px;">Never paste production credentials, private keys or customer data into a website you do not control. Tools Maya runs locally in your browser, but anything you have already exposed should still be rotated.</p>
-      </section>
-
-      <section>
-        <h2>5. How JWT Decoder &amp; Inspector compares</h2>
-        <div style="overflow-x:auto;border:1px solid var(--border-outer);border-radius:10px;margin-top:10px;">
-          <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
-            <thead><tr><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">Cost</th><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">Free, no account</th><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">Free tier with request limits</th><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--border-outer);">Free but needs a local environment</th></tr></thead>
-            <tbody>
-            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Privacy</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Inputs never leave the tab</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Values are logged server-side</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Local if you are careful</td></tr>
-            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Speed</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Instant, no round trip</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Network wait on every conversion</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Depends on your setup</td></tr>
-            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Convenience</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Works on any device, installable</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Often desktop-only</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Needs tooling installed</td></tr>
-            <tr><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Limits</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">No daily quota</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Rate limited or paywalled</td><td style="padding:10px 12px;border-bottom:1px solid var(--border-outer);vertical-align:top;">Your own patience</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p style="margin-top:10px;">The practical difference is not only price. Ad-funded tool sites have to move files through a server to show ads next to a result, while a spreadsheet leaves the formulas to you. JWT Decoder &amp; Inspector keeps the calculation in the tab, shows its working, and lets you repeat the task as often as you need.</p>
-      </section>
-
-      <section>
-        <h2>6. Key features of JWT Decoder &amp; Inspector</h2>
-        <ul style="margin:10px 0 0 20px;display:grid;gap:8px;">
-          <li><strong>Decode JWT header &amp; payload claims with per-…</strong> — Decode JWT header &amp; payload claims with per-claim copy.</li>
-          <li><strong>Expiry countdown with Unix time and local da…</strong> — Expiry countdown with Unix time and local date.</li>
-          <li><strong>Algorithm warnings (alg</strong> — none, symmetric, asymmetric).</li>
-          <li><strong>Signature verification</strong> — HMAC secret (HS256/384/512) or RSA/ECDSA public key (SPKI PEM).</li>
-          <li><strong>JSON Schema validation of payload claims (dr…</strong> — JSON Schema validation of payload claims (draft-07 subset).</li>
-          <li><strong>Bulk JWT decoder — inspect multiple tokens a…</strong> — Bulk JWT decoder — inspect multiple tokens at once.</li>
-          <li><strong>JWT generator/builder — create and sign cust…</strong> — JWT generator/builder — create and sign custom JWTs.</li>
-          <li><strong>100% client-side; token never leaves your br…</strong> — 100% client-side; token never leaves your browser.</li>
-        </ul>
-        <p style="margin-top:10px;">Everything above works without an account. Where a tool needs an optional external service — for example an AI tool that uses your own API key — the page says so before you use it, and the key stays in your browser.</p>
-      </section>
-
-      <section>
-        <h2>7. Tips and common mistakes</h2>
-        <ul style="margin:10px 0 0 20px;display:grid;gap:8px;">
-          <li>Treat any credential you have pasted into an unknown site as compromised and rotate it.</li>
-          <li>Watch whitespace and line endings; they cause more failed decodes than wrong algorithms.</li>
-          <li>Test empty and malformed input so you know what a real error looks like.</li>
-          <li>Keep the original value before you transform it.</li>
-          <li>Check the tool states which algorithm or alphabet it uses before you trust the output.</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>8. Privacy and offline behaviour</h2>
-        <p style="margin:8px 0 0;">Everything you type into JWT Decoder &amp; Inspector is processed by JavaScript in this tab. No file, number or text is uploaded to a Tools Maya server, and nothing is stored in an account. Close the tab and the inputs are gone from memory; if the tool offers a saved preference, it lives in your browser's local storage on your own device.</p>
-        <p style="margin:8px 0 0;">Never paste production credentials, private keys or customer data into a website you do not control. Tools Maya runs locally in your browser, but anything you have already exposed should still be rotated.</p>
-      </section>
-
-      <section>
-        <h2>9. Quick pre-flight checklist</h2>
-        <ul style="margin:10px 0 0 20px;display:grid;gap:8px;">
-          <li>Decide the exact number, file or answer you need before you start, so you know when the job is done.</li>
-          <li>Keep the original file, statement or screenshot untouched until you have checked the output.</li>
-          <li>Check units, dates and currency on every field; most wrong answers come from one mismatched unit.</li>
-          <li>Run the same case twice with one value changed, and confirm the result moves in the direction you expect.</li>
-          <li>Copy or save the result somewhere you will find it again, including the date you ran it.</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>10. Frequently asked questions</h2>
-        <div style="display:grid;gap:12px;margin-top:10px;">
-          <div style="border-top:1px solid var(--border-outer);padding-top:12px;"><strong>Is JWT Decoder &amp; Inspector really free?</strong><p style="color:var(--muted);margin-top:4px;">Yes. There is no account, no watermark and no daily limit.</p></div>
-          <div style="border-top:1px solid var(--border-outer);padding-top:12px;"><strong>Does JWT Decoder &amp; Inspector upload my data?</strong><p style="color:var(--muted);margin-top:4px;">No. The tool runs in your browser and does not send your inputs to a Tools Maya server.</p></div>
-          <div style="border-top:1px solid var(--border-outer);padding-top:12px;"><strong>Does JWT Decoder &amp; Inspector work on a phone?</strong><p style="color:var(--muted);margin-top:4px;">Yes. The layout is responsive and Tools Maya can be installed as a web app.</p></div>
-          <div style="border-top:1px solid var(--border-outer);padding-top:12px;"><strong>How do I open JWT Decoder &amp; Inspector?</strong><p style="color:var(--muted);margin-top:4px;">Use the Open tool button on this page, or find it in the Developer &amp; Security section of the Tools Maya directory.</p></div>
-          <div style="border-top:1px solid var(--border-outer);padding-top:12px;"><strong>Can I use JWT Decoder &amp; Inspector offline?</strong><p style="color:var(--muted);margin-top:4px;">Yes. Once the page has loaded, it works offline because Tools Maya is a PWA (Progressive Web App).</p></div>
-        </div>
-      </section>
-
+      <div data-editorial="verified-source">
+<section><h2>What a JWT actually contains</h2><p style="margin:8px 0 0">A JSON Web Token has three Base64URL-encoded parts separated by dots: a header, a payload, and a signature. Anyone who holds the token can read the header and payload, so never store passwords or raw secrets inside a claim.</p><p style="margin:8px 0 0">When you paste a token into our JWT Decoder, we split those parts, decode the JSON safely with textContent rendering, and highlight the signing algorithm right at the top. If a token uses alg: none, we flag it in red because unsigned tokens should never be trusted.</p></section>
+<section><h2>Checking exp, nbf, and standard claims</h2><p style="margin:8px 0 0">Most authentication bugs come down to clock skew or expired tokens. The payload card lists every claim with a one-click copy button, and the expiry card turns Unix timestamps into a live countdown alongside your local date and time.</p><p style="margin:8px 0 0">We also check the optional nbf (not before) claim. If a token&#39;s nbf time is still in the future, you&#39;ll see a clear warning next to the expiry status so you don&#39;t waste time debugging a valid token that simply isn&#39;t active yet.</p></section>
+<section><h2>Verifying signatures and catching stale state</h2><p style="margin:8px 0 0">To confirm a token wasn&#39;t tampered with, switch to Verify Signature and pick either Secret key (HMAC) or Public key (RSA/EC). Verification uses your browser&#39;s built-in Web Crypto API, supporting HS256, HS384, HS512, RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384, and ES512.</p><p style="margin:8px 0 0">If you clear the input or paste a broken string, we wipe the previous decoded cards, verification banner, and schema result immediately. That way you can never accidentally verify or copy an old token after switching inputs.</p></section><section><h2>Worked example</h2><p><strong>Input:</strong> Standard HS256 sample token (sub: 1234567890, name: John Doe, exp: 1735689600)</p><p><strong>Expected result:</strong> Algorithm banner shows HS256, expiry shows Expired, signature passes with your-256-bit-secret and fails with wrong-secret.</p><figure style="margin:16px 0"><img loading="lazy" decoding="async" src="/assets/story/jwt-decoder/input-390.png" alt="" width="308" height="99" style="max-width:100%;height:auto;border-radius:12px;display:block"><figcaption>JWT input field with sample HS256 token on mobile.</figcaption></figure><figure style="margin:16px 0"><img loading="lazy" decoding="async" src="/assets/story/jwt-decoder/result-390.png" alt="" width="346" height="421" style="max-width:100%;height:auto;border-radius:12px;display:block"><figcaption>Decoded JWT payload claims and copy buttons on mobile.</figcaption></figure></section><section><h2>Frequently asked questions</h2><h3>Does decoding a JWT prove the token is valid?</h3><p>Decoding only reads Base64URL JSON. To prove a token came from your issuer and was not modified, you must verify its signature with the issuer&#39;s secret or public key and check exp, nbf, iss, and aud.</p><h3>Can I verify RS256 or ES256 tokens here?</h3><p>Choose Public key (RSA/EC) under Verify Signature and paste an SPKI PEM public key starting with BEGIN PUBLIC KEY. HMAC tokens use the Secret key option.</p><h3>Why does my decoded JWT show Expired?</h3><p>The exp claim is a Unix timestamp in seconds. When that timestamp is earlier than your device&#39;s current clock, the token is expired and your API should reject it.</p><h3>Should I paste production tokens into an online decoder?</h3><p>Only inspect tokens in tools you trust. This page processes tokens in tab memory with no upload endpoint, and you should still avoid pasting live secrets or long-lived refresh tokens anywhere unnecessary.</p></section><section><h2>References</h2><ul><li><a href="https://datatracker.ietf.org/doc/html/rfc7519" rel="noopener noreferrer">RFC 7519: JSON Web Token (JWT)</a></li></ul></section></div>
       <section style="margin-top:20px;padding:18px;border-radius:14px;background:linear-gradient(135deg,rgba(99,102,241,0.18),rgba(14,165,233,0.15));border:1px solid rgba(125,211,252,0.35);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
-        <div>
-          <strong style="font-size:1.05rem;display:block;margin-bottom:4px;">📱 View Interactive Web Story</strong>
-          <span style="font-size:0.9rem;opacity:0.85;">Swipe through an 8-slide visual summary of JWT Decoder &amp; Inspector.</span>
-        </div>
-        <a href="/stories/jwt-decoder.html" style="padding:10px 18px;border-radius:999px;background:#3b82f6;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;">Open Web Story →</a>
+        <div><strong style="font-size:1.05rem;display:block;margin-bottom:4px;">📱 View Interactive Web Story</strong><span style="font-size:0.9rem;opacity:0.85;">Explore a visual walkthrough of JWT Decoder &amp; Inspector.</span></div>
+        <a href="/stories/jwt-decoder" style="padding:10px 18px;border-radius:999px;background:#3b82f6;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;">Open Web Story →</a>
       </section>
     </article>
 

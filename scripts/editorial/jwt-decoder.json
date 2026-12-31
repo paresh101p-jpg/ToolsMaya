@@ -1,0 +1,340 @@
+{
+  "slug": "jwt-decoder",
+  "title": "JWT Decoder & Inspector: Claims, Expiry & Signatures",
+  "description": "Decode JWT headers and payloads, check exp and nbf claims, validate payload schemas, and verify HMAC or RSA/ECDSA signatures right in your browser.",
+  "headline": "How to Decode a JWT, Check Its Claims, and Verify Its Signature Safely",
+  "published": "2026-12-06",
+  "updated": "2026-12-31",
+  "sourceSha256": "24481f82132766e40a06ba301cdd8e14d56c25cdec18ffc4d4c8a29ae44df5ae",
+  "landing": {
+    "title": "JWT Decoder & Inspector",
+    "description": "Decode JWT header and payload claims, check exp and nbf timestamps, validate JSON schemas, and verify HS256/RS256/ES256 signatures in your browser.",
+    "tagline": "Decode, inspect, and verify JSON Web Tokens privately in one place.",
+    "intro": [
+      "Paste any JSON Web Token to inspect its header, payload claims, algorithm badge, and expiry countdown right away.",
+      "You can also verify HS256, HS384, HS512, RS256, PS256, or ES256 signatures, validate payloads against a JSON Schema, decode tokens in bulk, or sign a test HS256 token."
+    ],
+    "features": [
+      ["Claim decoding", "Decode header and payload JSON with one-click copy on every claim."],
+      ["Expiry and nbf check", "Live countdown for exp timestamps plus warnings when nbf is in the future."],
+      ["Signature verification", "Verify HMAC secrets or SPKI PEM public keys with Web Crypto."],
+      ["Schema validation", "Check required claims and types against a draft-07 JSON Schema."],
+      ["Bulk and builder modes", "Decode one token per line or sign HS256, HS384, and HS512 test tokens."]
+    ],
+    "steps": [
+      ["Paste a token", "Enter any header.payload.signature string or click Try a sample."],
+      ["Inspect claims", "Check the algorithm badge, header JSON, payload list, and expiry card."],
+      ["Verify signature", "Pick HMAC secret or SPKI PEM public key and click Verify."],
+      ["Validate schema", "Paste a JSON Schema to confirm required fields like sub and exp."]
+    ],
+    "limitations": "Decoding alone does not prove a token is trustworthy; always verify the signature and issuer claims on your backend. RSA and ECDSA verification require an SPKI PEM public key rather than a JWK URL."
+  },
+  "sections": [
+    {
+      "heading": "What a JWT actually contains",
+      "paragraphs": [
+        "A JSON Web Token has three Base64URL-encoded parts separated by dots: a header, a payload, and a signature. Anyone who holds the token can read the header and payload, so never store passwords or raw secrets inside a claim.",
+        "When you paste a token into our JWT Decoder, we split those parts, decode the JSON safely with textContent rendering, and highlight the signing algorithm right at the top. If a token uses alg: none, we flag it in red because unsigned tokens should never be trusted."
+      ]
+    },
+    {
+      "heading": "Checking exp, nbf, and standard claims",
+      "paragraphs": [
+        "Most authentication bugs come down to clock skew or expired tokens. The payload card lists every claim with a one-click copy button, and the expiry card turns Unix timestamps into a live countdown alongside your local date and time.",
+        "We also check the optional nbf (not before) claim. If a token's nbf time is still in the future, you'll see a clear warning next to the expiry status so you don't waste time debugging a valid token that simply isn't active yet."
+      ]
+    },
+    {
+      "heading": "Verifying signatures and catching stale state",
+      "paragraphs": [
+        "To confirm a token wasn't tampered with, switch to Verify Signature and pick either Secret key (HMAC) or Public key (RSA/EC). Verification uses your browser's built-in Web Crypto API, supporting HS256, HS384, HS512, RS256, RS384, RS512, PS256, PS384, PS512, ES256, ES384, and ES512.",
+        "If you clear the input or paste a broken string, we wipe the previous decoded cards, verification banner, and schema result immediately. That way you can never accidentally verify or copy an old token after switching inputs."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "Does decoding a JWT prove the token is valid?",
+      "Decoding only reads Base64URL JSON. To prove a token came from your issuer and was not modified, you must verify its signature with the issuer's secret or public key and check exp, nbf, iss, and aud."
+    ],
+    [
+      "Can I verify RS256 or ES256 tokens here?",
+      "Choose Public key (RSA/EC) under Verify Signature and paste an SPKI PEM public key starting with BEGIN PUBLIC KEY. HMAC tokens use the Secret key option."
+    ],
+    [
+      "Why does my decoded JWT show Expired?",
+      "The exp claim is a Unix timestamp in seconds. When that timestamp is earlier than your device's current clock, the token is expired and your API should reject it."
+    ],
+    [
+      "Should I paste production tokens into an online decoder?",
+      "Only inspect tokens in tools you trust. This page processes tokens in tab memory with no upload endpoint, and you should still avoid pasting live secrets or long-lived refresh tokens anywhere unnecessary."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "RFC 7519: JSON Web Token (JWT)",
+      "url": "https://datatracker.ietf.org/doc/html/rfc7519"
+    }
+  ],
+  "story": {
+    "title": "JWT Decoder: Inspect Claims, Expiry & Signatures",
+    "description": "See how to decode an HS256 JWT, check exp and nbf claims, and verify its signature right in your browser.",
+    "poster": {
+      "src": "/assets/story/jwt-decoder/poster-portrait.png",
+      "alt": "Tools Maya JWT Decoder and Inspector preview poster",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "Decode any JWT in seconds",
+        "body": "Inspect headers, claims, expiry, and signatures right in your browser.",
+        "image": {
+          "src": "/assets/story/jwt-decoder/poster-portrait.png",
+          "alt": "JWT Decoder mobile tool interface",
+          "width": 720,
+          "height": 960
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Paste or load a sample token",
+        "body": "Input: Standard HS256 sample token (sub: 1234567890, name: John Doe, exp: 1735689600)",
+        "image": {
+          "src": "/assets/story/jwt-decoder/input-390.png",
+          "alt": "JWT input field with sample HS256 token on mobile",
+          "width": 308,
+          "height": 99
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Read claims and expiry status",
+        "body": "Algorithm banner shows HS256, expiry shows Expired, signature passes with your-256-bit-secret and fails with wrong-secret.",
+        "image": {
+          "src": "/assets/story/jwt-decoder/result-390.png",
+          "alt": "Decoded JWT payload claims and copy buttons on mobile",
+          "width": 346,
+          "height": 421
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Always verify the signature",
+        "body": "Decoding only reads JSON. Check exp, nbf, and the HMAC or PEM signature before trusting a token."
+      },
+      {
+        "kind": "next",
+        "heading": "Try the JWT Decoder",
+        "body": "Decode your own token, test JSON Schema rules, and copy claims with one tap."
+      }
+    ]
+  },
+  "example": {
+    "input": "Standard HS256 sample token (sub: 1234567890, name: John Doe, exp: 1735689600)",
+    "expected": "Algorithm banner shows HS256, expiry shows Expired, signature passes with your-256-bit-secret and fails with wrong-secret."
+  },
+  "qualityReview": {
+    "userProblem": "Developers need to inspect JWT claims, check exp/nbf timestamps, and verify HS256/RS256/ES256 signatures quickly without sending tokens to a third-party server.",
+    "originalValue": "Fixes broken meta description and stale-state verification bugs, adds nbf claim checking, and documents the exact RFC 7519 workflow with verified examples.",
+    "limitations": "SPKI PEM public keys are required for RSA/ECDSA verification; JWK sets are not imported automatically.",
+    "intentDifference": "The tool page focuses on fast paste-and-decode interaction, while the guide explains claims, nbf skew, signature verification, and common failure states.",
+    "testEvidence": "6-case real-browser suite in scripts/release-tests/jwt-decoder.mjs covering decode, empty/malformed recovery, HMAC verification, JSON Schema validation, bulk decode, and generation.",
+    "verifiedClaims": [
+      {
+        "claim": "JWT consists of header, payload, and signature claims including exp and nbf.",
+        "evidence": "https://datatracker.ietf.org/doc/html/rfc7519"
+      },
+      {
+        "claim": "Empty or malformed input clears previous decoded cards and blocks stale signature verification.",
+        "evidence": "scripts/release-tests/jwt-decoder.mjs"
+      }
+    ],
+    "readerReview": {
+      "problem": "Debugging expired or malformed JWTs without trusting an opaque backend.",
+      "practicalAction": "Decode claims, check exp/nbf timestamps, validate required fields via JSON Schema, and verify signatures with Web Crypto.",
+      "limitations": "Decoding alone does not verify authenticity; JWK auto-fetch is not included.",
+      "troubleshooting": "Empty or malformed tokens clear previous decoded cards and block stale verification results.",
+      "sources": [
+        {
+          "url": "https://datatracker.ietf.org/doc/html/rfc7519",
+          "claim": "Standard JWT structure and registered exp/nbf claims."
+        }
+      ],
+      "testCases": [
+        "decode sample HS256 JWT and inspect header, claims, and expiry",
+        "empty input shows error, clears stale state, and blocks stale verification",
+        "malformed token displays honest error and recovers on valid sample",
+        "HMAC HS256 signature verification accepts valid secret and rejects wrong secret",
+        "JSON schema validation checks required claims accurately",
+        "bulk decoder handles mixed lines and generator signs a decodable HS256 JWT"
+      ]
+    }
+  },
+  "research": {
+    "ideaSource": "https://toolsmaya.com/blog/jwt-decoder",
+    "keyword": "jwt decoder",
+    "market": "US",
+    "volume": null,
+    "provider": null,
+    "checkedAt": "2026-12-31",
+    "selection": {
+      "chosenSlug": "jwt-decoder",
+      "approvedAt": "2026-12-31",
+      "approval": "approved",
+      "discoveryMode": "rotation",
+      "candidates": [
+        {
+          "mode": "upgrade",
+          "slug": "jwt-decoder",
+          "lane": "opportunity",
+          "problem": "Meta description was truncated mid-parenthesis ('signature verification (HMAC.'), blog used a generic template, and tool had stale lastParsed and empty-banner UI bugs.",
+          "change": "Fix stale-state/banner/placeholder bugs, add nbf check, write 6-case browser test, publish original guide and Web Story.",
+          "benefit": "Safer JWT verification without stale state, clear nbf visibility, and clean search snippet.",
+          "acceptance": "All 6 browser test cases pass, blog metadata is complete, and live Hosting matches.",
+          "keyword": "jwt decoder",
+          "evidence": [
+            { "kind": "demand", "url": "https://datatracker.ietf.org/doc/html/rfc7519", "checkedAt": "2026-12-31", "observed": "JWT is the standard token format for OAuth/OIDC APIs, so decoding and expiry checks are daily developer tasks." },
+            { "kind": "gap", "url": "https://datatracker.ietf.org/doc/html/rfc7519", "checkedAt": "2026-12-31", "observed": "RFC 7519 defines header, payload, signature, exp, and nbf claims." },
+            { "kind": "bug", "url": "https://toolsmaya.com/jwt-decoder", "checkedAt": "2026-12-31", "observed": "Empty decode left stale lastParsed active; mode switch showed literal entity; #jwt-alg had duplicate display style." },
+            { "kind": "search", "url": "https://toolsmaya.com/blog/jwt-decoder", "checkedAt": "2026-12-31", "observed": "Meta description truncated mid-parenthesis at '(HMAC.' and generic H1 template." },
+            { "kind": "distinct", "url": "https://toolsmaya.com/jwt-decoder", "checkedAt": "2026-12-31", "observed": "Combines decoder, nbf check, Web Crypto verification, JSON Schema check, bulk mode, and HS256 builder in one tab." },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/jwt-decoder", "checkedAt": "2026-12-31", "observed": "Focused client-side fix and Web Crypto verification." },
+            { "kind": "privacy", "url": "https://toolsmaya.com/jwt-decoder", "checkedAt": "2026-12-31", "observed": "Token decoding and verification run in browser tab memory." },
+            { "kind": "maintenance", "url": "https://toolsmaya.com/jwt-decoder", "checkedAt": "2026-12-31", "observed": "Zero external runtime dependencies; standard Web Crypto API." }
+          ],
+          "scores": { "demand": 16, "gap": 18, "search": 12, "distinct": 12, "feasibility": 12, "privacy": 8, "maintenance": 4 },
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "finding",
+              "observation": "nbf (not-before) registered claim was not displayed alongside exp.",
+              "evidenceUrls": ["https://datatracker.ietf.org/doc/html/rfc7519"]
+            },
+            "errors": {
+              "status": "finding",
+              "observation": "Empty decode left stale lastParsed active; mode switch showed literal &#x2026; entity; #jwt-alg had duplicate display styles.",
+              "evidenceUrls": ["https://toolsmaya.com/jwt-decoder"]
+            },
+            "seo": {
+              "status": "finding",
+              "observation": "Blog meta description was cut off at '(HMAC.' and H1 used generic template wording.",
+              "evidenceUrls": ["https://toolsmaya.com/blog/jwt-decoder"]
+            }
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "us-freelance-invoice-generator",
+          "lane": "traffic",
+          "problem": "Blog meta description ends abruptly at 'payment QR.' and H1 uses generic template wording.",
+          "change": "Fix truncated blog metadata, review currency state and due-date defaults, add full browser tests.",
+          "benefit": "Cleaner search snippet and more reliable invoice defaults.",
+          "acceptance": "Metadata complete and invoice tests pass.",
+          "keyword": "1099 freelance invoice generator",
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/blog/us-freelance-invoice-generator", "checkedAt": "2026-12-31", "observed": "Meta description truncated at 'payment QR.' and generic H1." },
+            { "kind": "search", "url": "https://toolsmaya.com/us-freelance-invoice-generator", "checkedAt": "2026-12-31", "observed": "Reviewed invoice tool landing metadata and source." },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/us-freelance-invoice-generator", "checkedAt": "2026-12-31", "observed": "Client-side JS invoice maker can be updated cleanly." }
+          ],
+          "scores": { "demand": 0, "gap": 12, "search": 10, "distinct": 0, "feasibility": 10, "privacy": 0, "maintenance": 0 },
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "no-finding",
+              "observation": "Currency, state sales tax, and W-9 fields are present in source.",
+              "evidenceUrls": ["https://toolsmaya.com/blog/us-freelance-invoice-generator"]
+            },
+            "errors": {
+              "status": "no-finding",
+              "observation": "No critical runtime defect observed in preliminary read.",
+              "evidenceUrls": ["https://toolsmaya.com/blog/us-freelance-invoice-generator"]
+            },
+            "seo": {
+              "status": "finding",
+              "observation": "Meta description truncated at 'payment QR.' and generic H1.",
+              "evidenceUrls": ["https://toolsmaya.com/blog/us-freelance-invoice-generator"]
+            }
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "mortgage-hoa-simulator",
+          "lane": "oldest",
+          "problem": "Blog meta description ends abruptly at 'extra-payment frequency.' and H1 uses generic template wording.",
+          "change": "Refresh editorial guide, metadata, and Web Story for amortization and HOA breakdowns.",
+          "benefit": "Clearer search snippet and worked example.",
+          "acceptance": "Metadata complete and amortization tests pass.",
+          "keyword": "mortgage hoa calculator",
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/blog/mortgage-hoa-simulator", "checkedAt": "2026-12-31", "observed": "Meta description truncated at 'extra-payment frequency.' and generic H1." },
+            { "kind": "search", "url": "https://toolsmaya.com/mortgage-hoa-simulator", "checkedAt": "2026-12-31", "observed": "Reviewed mortgage HOA simulator landing metadata and source." },
+            { "kind": "feasibility", "url": "https://toolsmaya.com/mortgage-hoa-simulator", "checkedAt": "2026-12-31", "observed": "Client-side simulator can be updated cleanly." }
+          ],
+          "scores": { "demand": 0, "gap": 10, "search": 10, "distinct": 0, "feasibility": 10, "privacy": 0, "maintenance": 0 },
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "no-finding",
+              "observation": "P&I, escrow, HOA, PMI, and biweekly acceleration are present in source.",
+              "evidenceUrls": ["https://toolsmaya.com/blog/mortgage-hoa-simulator"]
+            },
+            "errors": {
+              "status": "no-finding",
+              "observation": "No critical runtime defect observed in preliminary read.",
+              "evidenceUrls": ["https://toolsmaya.com/blog/mortgage-hoa-simulator"]
+            },
+            "seo": {
+              "status": "finding",
+              "observation": "Meta description truncated at 'extra-payment frequency.' and generic H1.",
+              "evidenceUrls": ["https://toolsmaya.com/blog/mortgage-hoa-simulator"]
+            }
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "cron-expression-explainer",
+          "problem": "Developers frequently need to verify cron schedules and next run times without guessing.",
+          "change": "Build a client-side cron expression parser with plain-English summary and next 5 run times.",
+          "benefit": "Prevents misconfigured scheduled jobs.",
+          "acceptance": "Handles standard 5-field cron expressions accurately.",
+          "keyword": "cron expression explainer",
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-31", "observed": "Complements developer tools category on ToolsMaya." },
+            { "kind": "feasibility", "url": "https://crontab.guru/", "checkedAt": "2026-12-31", "observed": "Standard 5-field cron parsing is straightforward client-side." },
+            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-31", "observed": "Runs locally in browser." }
+          ],
+          "scores": { "demand": 0, "gap": 10, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 8, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "chmod-permissions-calculator",
+          "problem": "Linux octal and symbolic permissions are error-prone to compute mentally.",
+          "change": "Build a visual chmod rwx checkbox and octal converter.",
+          "benefit": "Quick, accurate Unix permission strings.",
+          "acceptance": "Matches standard POSIX octal bitmasks.",
+          "keyword": "chmod calculator",
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-31", "observed": "Complements developer security utilities." },
+            { "kind": "feasibility", "url": "https://chmod-calculator.com/", "checkedAt": "2026-12-31", "observed": "POSIX bitmask math is straightforward client-side." },
+            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-31", "observed": "Runs locally in browser." }
+          ],
+          "scores": { "demand": 0, "gap": 8, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 8, "maintenance": 0 }
+        },
+        {
+          "mode": "new",
+          "slug": "http-status-code-lookup",
+          "problem": "Developers need quick, concise meanings for 1xx–5xx HTTP status codes during debugging.",
+          "change": "Build a searchable HTTP status code reference and retry-guidance tool.",
+          "benefit": "Faster API debugging without noisy docs.",
+          "acceptance": "Covers standard RFC 9110 status codes.",
+          "keyword": "http status code lookup",
+          "evidence": [
+            { "kind": "gap", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-31", "observed": "Complements developer utilities category." },
+            { "kind": "feasibility", "url": "https://datatracker.ietf.org/doc/html/rfc9110", "checkedAt": "2026-12-31", "observed": "Standard RFC 9110 HTTP status codes can be bundled locally." },
+            { "kind": "privacy", "url": "https://toolsmaya.com/", "checkedAt": "2026-12-31", "observed": "Runs locally in browser." }
+          ],
+          "scores": { "demand": 0, "gap": 8, "search": 0, "distinct": 0, "feasibility": 12, "privacy": 8, "maintenance": 0 }
+        }
+      ]
+    }
+  }
+}
