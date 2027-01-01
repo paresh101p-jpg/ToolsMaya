@@ -102,7 +102,12 @@
       "practicalAction": "Paste Markdown, switch between HTML Code and Live Preview, toggle full-document wrapping if needed, and copy or download converted.html.",
       "limitations": "Nested lists and footnotes aren't supported.",
       "troubleshooting": "If Copy and Download are disabled, check that the input contains non-whitespace Markdown.",
-      "sources": [],
+      "sources": [
+        {
+          "url": "https://spec.commonmark.org/current/",
+          "claim": "Defines standard Markdown syntax for headings, emphasis, fenced code blocks, lists, and links."
+        }
+      ],
       "testCases": [
         "Worked example converts Markdown to HTML and captures input/result",
         "Live Preview tab renders HTML and toggles cleanly",
