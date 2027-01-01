@@ -25,68 +25,71 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==11.3.0
-      - name: Build public staging artifact without Firestore, Catbox uploads or Firebase deploy
-        run: node scripts/build-cloudflare-pages-staging.mjs --out=./dist-cloudflare-staging
-      - name: Install pinned Wrangler
+      - name: Build public auth-only staging artifact (no Firestore reads or writes)
+        run: node scripts/build-cloudflare-pages.mjs --mode=auth-staging --out=./dist-cloudflare-staging
+      - name: Install pinned Wrangler and browser
         run: npm install --prefix /tmp/toolsmaya-wrangler --no-save --no-package-lock wrangler@4.177.0 playwright@1.62.1
       - run: /tmp/toolsmaya-wrangler/node_modules/.bin/playwright install --with-deps chromium
-      - name: Test every tool and representative public route on local Cloudflare runtime
+      - name: Test exact local Cloudflare Pages auth-only artifact
         run: |
           /tmp/toolsmaya-wrangler/node_modules/.bin/wrangler pages dev ./dist-cloudflare-staging --ip 127.0.0.1 --port 8790 --compatibility-date 2026-12-01 >/tmp/toolsmaya-pages.log 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 30); do curl --fail --silent http://127.0.0.1:8790/ >/dev/null && break; sleep 1; done
-          node scripts/test-cloudflare-pages-staging.mjs --base=http://127.0.0.1:8790
+          node scripts/test-cloudflare-pages.mjs --base=http://127.0.0.1:8790 --auth-staging
           PLAYWRIGHT_MODULE=/tmp/toolsmaya-wrangler/node_modules/playwright/index.mjs node scripts/test-cloudflare-pages-browser-local.mjs
-      - name: Upload isolated staging only
+      - name: Upload existing isolated staging project only
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_STAGING_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
           node --input-type=module <<'NODE'
-          import {execFileSync} from 'node:child_process';
           const project='toolsmaya-staging', account=process.env.CLOUDFLARE_ACCOUNT_ID;
           if(!/^[a-f0-9]{32}$/.test(account))throw Error('Invalid Cloudflare account ID');
           const api='https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/'+project;
-          const request=()=>fetch(api,{headers:{Authorization:'Bearer '+process.env.CLOUDFLARE_API_TOKEN},signal:AbortSignal.timeout(15000)});
-          let r=await request();
-          if(r.status===404){
-            execFileSync('/tmp/toolsmaya-wrangler/node_modules/.bin/wrangler',
-              ['pages','project','create',project,'--production-branch','staging'],{stdio:'inherit'});
-            r=await request();
-          }
-          if(!r.ok)throw Error('Staging project verification HTTP '+r.status);
+          const r=await fetch(api,{headers:{Authorization:'Bearer '+process.env.CLOUDFLARE_API_TOKEN},signal:AbortSignal.timeout(15000)});
+          if(!r.ok)throw Error('Existing staging project verification HTTP '+r.status);
           const data=await r.json(),p=data.result;
           if(!data.success||p?.name!==project||p.production_branch!=='staging'||
-             !Array.isArray(p.domains)||p.domains.some(d=>d!==project+'.pages.dev'&&!d.endsWith('.'+project+'.pages.dev')))
+            !Array.isArray(p.domains)||p.domains.some(d=>d!==project+'.pages.dev'&&!d.endsWith('.'+project+'.pages.dev')))
             throw Error('Unexpected Pages project or custom domain; stopping without upload');
-          console.log('Verified isolated Pages project; no production custom domain attached');
+          console.log('Verified isolated existing Pages project; no production domain');
           NODE
-          /tmp/toolsmaya-wrangler/node_modules/.bin/wrangler pages deploy ./dist-cloudflare-staging --project-name toolsmaya-staging --branch staging --commit-dirty=true
+          /tmp/toolsmaya-wrangler/node_modules/.bin/wrangler pages deploy ./dist-cloudflare-staging --project-name toolsmaya-staging --branch staging --commit-hash="$GITHUB_SHA" --commit-dirty=true
 
-      - name: Read-only edge validation of staging URL
+      - name: Read-only edge validation and exact source marker
         run: |
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import fs from 'node:fs';
           const base='https://toolsmaya-staging.pages.dev';
-          const required=['/','/tools/age-calculator','/tools/age-calculator.js','/tools/world-time-converter','/blog/age-calculator','/stories/world-time-converter','/tools_catalog.json','/assets/stats-snapshot.json','/assets/reviews-snapshot.json','/assets/suggestions-status.json','/assets/festival-nav.json','/__/firebase/init.json'];
+          const expected=JSON.parse(fs.readFileSync('./dist-cloudflare-staging/staging-proof.json','utf8'));
+          assert.equal(expected.source,process.env.GITHUB_SHA);
+          assert.equal(expected.mode,'auth-staging');
           let last;
           for(let attempt=0;attempt<3;attempt++){
             try{
-              for(const path of required){
+              const proof=await fetch(base+'/staging-proof.json',{signal:AbortSignal.timeout(15000)});
+              assert.equal(proof.status,200);
+              assert.deepEqual(await proof.json(),expected,'Wrong staging deployment source or artifact');
+              for(const [file,hash] of Object.entries(expected.entries)){
+                const path=file==='/index.html'?'/':file==='/cloudflare-auth-check.html'?'/cloudflare-auth-check':file;
                 const r=await fetch(base+path,{redirect:'manual',signal:AbortSignal.timeout(15000)});
                 assert.equal(r.status,200,path+' HTTP '+r.status);
                 assert.match(r.headers.get('x-robots-tag')||'',/noindex/,path+' indexing');
-                if(path==='/')assert.match(r.headers.get('content-security-policy')||'',/connect-src 'self' blob:;/,'staging backend not blocked');
-                if(path.endsWith('.json'))await r.json();
-                else if(path.endsWith('.js'))assert.match(r.headers.get('content-type')||'',/javascript|ecmascript/);
+                const csp=r.headers.get('content-security-policy')||'';
+                if(path==='/')assert.match(csp,/connect-src 'self' blob:;/,'staging backend not blocked');
+                if(path==='/cloudflare-auth-check'){
+                  assert.match(csp,/connect-src 'self' https:\/\/identitytoolkit\.googleapis\.com https:\/\/securetoken\.googleapis\.com/);
+                  assert.ok(!/connect-src[^;]+firestore/.test(csp),'Auth-only page has Firestore access');
+                }
+                const bytes=Buffer.from(await r.arrayBuffer());
+                assert.equal(createHash('sha256').update(bytes).digest('hex'),hash,path+' mismatched bytes');
               }
-              const proof=await (await fetch(base+'/staging-release-proof.json')).json();
-              assert.equal(proof.commit,process.env.GITHUB_SHA,'Wrong staging commit');
-              assert.equal(proof.mode,'isolated-staging');
               assert.equal((await fetch(base+'/missing-staging-check',{redirect:'manual'})).status,404);
-              console.log('STAGING EDGE PASS '+base+'; noindex, backend blocked, 404 and public app JSON verified');
+              console.log('AUTH STAGING EDGE PASS '+base+'/cloudflare-auth-check — actual sign-in requires owner; no data writes');
               process.exit(0);
             }catch(e){last=e;if(attempt<2)await new Promise(r=>setTimeout(r,15000));}
           }
