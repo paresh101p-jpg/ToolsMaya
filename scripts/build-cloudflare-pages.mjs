@@ -107,6 +107,12 @@ for(const [name,validate] of Object.entries(validators)){
 }
 // Versioned verified public web SDK configuration; no Firebase Hosting fetch during release.
 const init=get('scripts/cloudflare-public-firebase-init.json');
+// Reuse the already-public web SDK API key from the existing client code; do
+// not introduce another literal key into new Git commits or weaken secret scanning.
+const publicWebKey=fs.readFileSync(file('app.js'),'utf8').match(/const FS_KEY\s*=\s*['"](AIza[a-zA-Z0-9_-]{35})['"]/);
+assert.ok(publicWebKey,'Expected existing public Firebase web SDK key');
+assert.ok(!init.apiKey||init.apiKey===publicWebKey[1],'Firebase public key mismatch');
+init.apiKey=publicWebKey[1];
 const publicKeys=['apiKey','appId','authDomain','databaseURL','measurementId','messagingSenderId','projectId','storageBucket'];
 assert.equal(init.projectId,'toolsmaya-web-46cb8');assert.equal(init.authDomain,'toolsmaya-web-46cb8.firebaseapp.com');
 assert.ok(typeof init.apiKey==='string'&&typeof init.appId==='string'&&Object.keys(init).every(k=>publicKeys.includes(k)),'Unexpected reserved Firebase config');
@@ -139,18 +145,30 @@ if(authStaging){
     .replace(/frame-src[^;]+;/,"frame-src 'self' https://toolsmaya-web-46cb8.firebaseapp.com https://accounts.google.com;");
   add('/cloudflare-auth-check',['! Content-Security-Policy','Content-Security-Policy: '+authCsp,'! Cross-Origin-Opener-Policy','Cross-Origin-Opener-Policy: same-origin-allow-popups','! Cache-Control','Cache-Control: private, no-store']);
   write('cloudflare-auth-check.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,nofollow"><title>ToolsMaya Auth-only Staging Check</title><link rel="stylesheet" href="/styles.css"><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" defer></script><script src="/assets/js/cloudflare-auth-check.js" defer></script></head><body><main style="padding:2rem"><h1>Auth-only staging check</h1><p>Sign-in checks the existing Firebase Auth project. Firestore access and all data writes are blocked.</p><button id="popup" disabled>Sign in with Google (popup)</button> <button id="redirect" disabled>Sign in with Google (redirect)</button> <button id="signout" disabled>Sign out</button><p id="result" role="status" aria-live="polite">Loading verified web configuration...</p></main></body></html>`);
+  const ownerSource=fs.readFileSync(file('assets/js/admin-login.js'),'utf8').match(/const ADMIN_EMAILS\s*=\s*(\[[^\]]+\])/);
+  assert.ok(ownerSource,'Existing admin owner allowlist missing');
+  const owners=JSON.parse(ownerSource[1]);
+  assert.ok(Array.isArray(owners)&&owners.length>0&&owners.every(x=>typeof x==='string'&&x.includes('@')),'Invalid existing admin allowlist');
   write('assets/js/cloudflare-auth-check.js',`'use strict';
 (async()=>{const message=document.getElementById('result'),popup=document.getElementById('popup'),redirect=document.getElementById('redirect'),out=document.getElementById('signout');
-const report=(code)=>{message.textContent='Sign-in unavailable: '+(typeof code==='string'&&/^auth\/[a-z-]+$/.test(code)?code:'configuration or network error');};
+const report=(code)=>{message.textContent='Sign-in unavailable: '+(typeof code==='string'&&code.startsWith('auth/')&&/^[a-z-]+$/.test(code.slice(5))?code:'configuration or network error');};
 try{const r=await fetch('/__/firebase/init.json',{cache:'no-store'});if(!r.ok)throw Error('config');const c=await r.json();
 if(c.projectId!=='toolsmaya-web-46cb8'||c.authDomain!=='toolsmaya-web-46cb8.firebaseapp.com')throw Error('config');
-firebase.initializeApp(c);const auth=firebase.auth(),provider=()=>new firebase.auth.GoogleAuthProvider();
-auth.onAuthStateChanged(u=>{message.textContent=u?(u.emailVerified?'PASS: verified Google sign-in to existing Firebase project. No Firestore request made.':'Signed in, email not verified; admin role unconfirmed.'):'Ready for owner sign-in.';popup.disabled=redirect.disabled=!!u;out.disabled=!u;},e=>report(e.code));
+firebase.initializeApp(c);const auth=firebase.auth(),provider=()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return p;};
+const owners=${JSON.stringify(owners.map(x=>x.toLowerCase()))};
+auth.onAuthStateChanged(async u=>{popup.disabled=redirect.disabled=!!u;out.disabled=!u;
+ if(!u){message.textContent='Ready for owner sign-in.';return;}
+ message.textContent='Checking verified owner authorization...';
+ try{const {claims}=await u.getIdTokenResult(true);const authorized=u.emailVerified===true&&claims.email_verified===true&&owners.includes(String(claims.email||'').toLowerCase())&&claims.aud===c.projectId&&claims.firebase?.sign_in_provider==='google.com';
+ if(auth.currentUser===u)message.textContent=authorized?'PASS: verified authorized owner signed in to existing Firebase project. No Firestore request made.':'NOT AUTHORIZED: sign out and choose the verified owner account.';
+ }catch(e){report(e.code);}
+},e=>report(e.code));
 popup.onclick=()=>auth.signInWithPopup(provider()).catch(e=>report(e.code));
 redirect.onclick=()=>auth.signInWithRedirect(provider()).catch(e=>report(e.code));
 out.onclick=()=>auth.signOut().catch(e=>report(e.code));
 await auth.getRedirectResult().catch(e=>report(e.code));
 }catch(e){report(e.code)}})();`);
+  const syntax=spawnSync(process.execPath,['--check',path.join(out,'assets/js/cloudflare-auth-check.js')],{stdio:'inherit'});assert.equal(syntax.status,0,'Generated auth helper JS syntax invalid');
 }
 
 const override=(p,v,more=[])=>add(p,['! Cache-Control','Cache-Control: '+v,...more]);

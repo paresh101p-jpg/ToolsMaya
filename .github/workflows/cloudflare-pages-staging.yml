@@ -38,6 +38,7 @@ jobs:
           for attempt in $(seq 1 30); do curl --fail --silent http://127.0.0.1:8790/ >/dev/null && break; sleep 1; done
           node scripts/test-cloudflare-pages.mjs --base=http://127.0.0.1:8790 --auth-staging
           PLAYWRIGHT_MODULE=/tmp/toolsmaya-wrangler/node_modules/playwright/index.mjs node scripts/test-cloudflare-pages-browser-local.mjs
+          PLAYWRIGHT_MODULE=/tmp/toolsmaya-wrangler/node_modules/playwright/index.mjs node scripts/test-cloudflare-auth-page.mjs
       - name: Upload existing isolated staging project only
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_STAGING_API_TOKEN }}
