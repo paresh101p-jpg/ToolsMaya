@@ -263,7 +263,9 @@ body[data-hyper] .search-bar-box input {
   transform-style: preserve-3d;
   transition: transform .14s ease-out;
   isolation: isolate;
-  pointer-events: none
+  pointer-events: none;
+  contain: layout style paint;
+  overflow: hidden;
 }
 
 .hs-art:before {
@@ -345,29 +347,28 @@ body[data-hyper] .search-bar-box input {
 
 .hs-warp-ring {
   position: absolute;
+  width: 310px;
+  height: 240px;
   border-radius: 28px;
   border: 2px solid;
   animation: hsWarpFly 2.9s linear infinite;
-  pointer-events: none
+  pointer-events: none;
+  will-change: transform, opacity;
 }
 
 @keyframes hsWarpFly {
   0% {
-    width: 48px;
-    height: 48px;
     opacity: 0;
-    transform: translateZ(-110px) rotate(0deg)
+    transform: translateZ(-110px) scale(0.18) rotate(0deg);
   }
 
   20% {
-    opacity: .9
+    opacity: .9;
   }
 
   100% {
-    width: 310px;
-    height: 240px;
     opacity: 0;
-    transform: translateZ(95px) rotate(22deg)
+    transform: translateZ(95px) scale(1) rotate(22deg);
   }
 }
 
