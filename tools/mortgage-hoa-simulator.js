@@ -126,6 +126,11 @@ export function buildModel(inputs) {
 
   const housingPct = income > 0 ? ((monthlyOutflow * 12) / income) * 100 : null;
 
+  const appreciation = Number(inputs.appreciation) || 0;
+  const agentPct = Math.max(0, Math.min(15, Number(inputs.agentPct) || 0));
+  const sellCostsPct = Math.max(0, Math.min(15, Number(inputs.sellCostsPct) || 0));
+  const sellYear = Math.max(1, Math.min(40, Math.round(Number(inputs.sellYear) || 7)));
+
   // Yearly rollup for the compact schedule view.
   const years = [];
   rows.forEach((row) => {
@@ -163,6 +168,22 @@ export function buildModel(inputs) {
     };
   });
 
+  const projectionYears = [];
+  const maxProjYears = Math.max(Math.ceil(Math.max(months, 1) / 12), sellYear, 1);
+  for (let y = 1; y <= maxProjYears; y++) {
+    const monthIndex = Math.min(y * 12, rows.length) - 1;
+    const balanceAtYear = monthIndex >= 0 ? rows[monthIndex].balance : (rows.length === 0 ? principal : 0);
+    const homeValue = price * Math.pow(1 + appreciation / 100, y);
+    const equity = homeValue - balanceAtYear;
+    const ltv = homeValue > 0 ? (balanceAtYear / homeValue) * 100 : 0;
+    const sellingCosts = homeValue * ((agentPct + sellCostsPct) / 100);
+    const netProceeds = equity - sellingCosts;
+    projectionYears.push({ year: y, homeValue, balance: balanceAtYear, equity, ltv, sellingCosts, netProceeds });
+  }
+  const sellSnapshot = projectionYears.find((p) => p.year === sellYear)
+    || projectionYears[projectionYears.length - 1]
+    || { year: sellYear, homeValue: price, balance: principal, equity: price - principal, ltv: price > 0 ? (principal / price) * 100 : 0, sellingCosts: 0, netProceeds: price - principal };
+
   return {
     price,
     down,
@@ -177,6 +198,10 @@ export function buildModel(inputs) {
     extraYr,
     pmiRate,
     income,
+    appreciation,
+    agentPct,
+    sellCostsPct,
+    sellYear,
     pi,
     taxMo,
     insMo,
@@ -199,7 +224,9 @@ export function buildModel(inputs) {
     pmiDropMonth,
     pmiThreshold,
     housingPct,
-    comparison
+    comparison,
+    projectionYears,
+    sellSnapshot
   };
 }
 
@@ -217,6 +244,12 @@ const money = (n) => {
   try {
     return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 0 }).format(Math.max(0, Math.round(Number(n) || 0)));
   } catch { return CUR + ' ' + Math.max(0, Math.round(Number(n) || 0)).toFixed(0); }
+};
+const moneySigned = (n) => {
+  const value = Number(n) || 0;
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 0 }).format(Math.round(value));
+  } catch { return CUR + ' ' + Math.round(value).toLocaleString('en-US'); }
 };
 const money2 = (n) => {
   try {
@@ -243,7 +276,11 @@ const readInputs = (q) => ({
   extraMo: Number(q('m-extra').value),
   extraYr: Number(q('m-extra-yr').value),
   pmiRate: Number(q('m-pmi').value),
-  income: Number(q('m-income').value)
+  income: Number(q('m-income').value),
+  appreciation: Number(q('m-appreciation').value),
+  agentPct: Number(q('m-agent-fee').value),
+  sellCostsPct: Number(q('m-sell-costs').value),
+  sellYear: Number(q('m-sell-year').value)
 });
 
 const statCard = (label, value, hint = '', tone = '') => `
@@ -269,9 +306,12 @@ export function mount(container) {
         ).join('')}
         <button type="button" class="btn-ghost btn-sm" id="m-reset">Reset</button>
       </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;">
+        <button type="button" class="btn-ghost btn-sm" id="m-view-biweekly">Biweekly payments</button>
+      </div>
 
       <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));min-width:0;">
-        <div style="${cardStyle}">
+        <div id="m-loan-inputs" style="${cardStyle}">
           <strong style="font-size:0.82rem;">Loan</strong>
           <label style="font-size:0.8rem;">Home price
             <input id="m-price" type="number" value="400000" min="0" step="5000" style="${inputStyle}" />
@@ -324,6 +364,8 @@ export function mount(container) {
           <p style="font-size:0.72rem;color:var(--muted);margin:0;">PMI is charged on the original loan amount until the balance reaches 80% of the home price.</p>
         </div>
       </div>
+
+      <div id="m-validation" role="alert" aria-live="polite" style="display:none;padding:10px 12px;border:1px solid #fca5a5;border-radius:10px;background:#fef2f2;color:#991b1b;font-size:0.82rem;"></div>
 
       <div id="m-hero" style="${cardStyle}gap:12px;"></div>
 
@@ -401,6 +443,33 @@ export function mount(container) {
         </div>
       </div>
 
+      <!-- Home appreciation, equity & sell-vs-stay -->
+      <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));min-width:0;">
+        <div id="m-equity-inputs" style="${cardStyle}">
+          <strong style="font-size:0.86rem;">Home Value, Equity & Sell-vs-Stay</strong>
+          <div style="display:grid;gap:8px;">
+            <label style="font-size:0.8rem;">Home appreciation (%/yr)
+              <input id="m-appreciation" type="number" value="3" min="-10" max="20" step="0.1" style="${inputStyle}" />
+            </label>
+            <label style="font-size:0.8rem;">Planned sell year (years from now)
+              <input id="m-sell-year" type="number" value="7" min="1" max="40" step="1" style="${inputStyle}" />
+            </label>
+            <label style="font-size:0.8rem;">Agent commission (% of sale price)
+              <input id="m-agent-fee" type="number" value="5" min="0" max="15" step="0.1" style="${inputStyle}" />
+            </label>
+            <label style="font-size:0.8rem;">Other selling/closing costs (% of sale price)
+              <input id="m-sell-costs" type="number" value="2" min="0" max="15" step="0.1" style="${inputStyle}" />
+            </label>
+            <p style="font-size:0.72rem;color:var(--muted);margin:0;">Estimates only. Appreciation is not guaranteed; selling costs vary by market and loan terms.</p>
+          </div>
+        </div>
+
+        <div style="${cardStyle}">
+          <strong style="font-size:0.86rem;">Equity & Net Proceeds Snapshot</strong>
+          <div id="m-equity-summary" style="display:grid;gap:8px;font-size:0.82rem;"></div>
+        </div>
+      </div>
+
       <!-- Interest vs Principal chart -->
       <div style="${cardStyle}padding:12px;">
         <strong style="font-size:0.86rem;display:block;margin-bottom:8px;">Interest vs Principal Over Time</strong>
@@ -409,6 +478,26 @@ export function mount(container) {
           <span><span style="color:#ef4444;">&#9632;</span> Cumulative interest</span>
           <span><span style="color:#2563eb;">&#9632;</span> Cumulative principal</span>
           <span><span style="color:#10b981;">&#9632;</span> Remaining balance</span>
+        </div>
+      </div>
+
+      <div id="m-equity-card" style="${cardStyle}">
+        <strong style="font-size:0.86rem;">Home Value & Equity Projection</strong>
+        <p style="font-size:0.74rem;color:var(--muted);margin:0;">Year-by-year estimate using your appreciation and selling-cost assumptions.</p>
+        <div style="overflow-x:auto;">
+          <table id="m-equity-table" style="width:100%;border-collapse:collapse;font-size:0.8rem;min-width:620px;">
+            <thead>
+              <tr style="text-align:left;border-bottom:1px solid var(--border-outer);">
+                <th style="padding:7px 6px;">Year</th>
+                <th style="padding:7px 6px;text-align:right;">Home value</th>
+                <th style="padding:7px 6px;text-align:right;">Loan balance</th>
+                <th style="padding:7px 6px;text-align:right;">Equity</th>
+                <th style="padding:7px 6px;text-align:right;">LTV</th>
+                <th style="padding:7px 6px;text-align:right;">Net if sold</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
         </div>
       </div>
 
@@ -444,7 +533,54 @@ export function mount(container) {
   curSel.value = CUR;
   curSel.addEventListener('change', () => { CUR = curSel.value; render(); });
   let view = 'monthly';
+  let isBiweekly = false;
   let model = null;
+
+  const numericInputs = [
+    'm-price', 'm-down', 'm-rate', 'm-tax', 'm-ins', 'm-hoa',
+    'm-extra', 'm-extra-yr', 'm-pmi', 'm-income',
+    'm-appreciation', 'm-sell-year', 'm-agent-fee', 'm-sell-costs',
+    'refi-rate', 'refi-costs', 'dti-income', 'dti-debts'
+  ];
+
+  const validateInputs = () => {
+    const qNum = (id) => q(id).value.trim() === '' ? NaN : Number(q(id).value);
+    const ranges = {
+      'm-price': [1, 100000000], 'm-down': [0, 100000000], 'm-rate': [0, 25],
+      'm-tax': [0, 10000000], 'm-ins': [0, 10000000], 'm-hoa': [0, 100000],
+      'm-extra': [0, 100000], 'm-extra-yr': [0, 10000000], 'm-pmi': [0, 5],
+      'm-income': [0, 100000000], 'm-appreciation': [-10, 20],
+      'm-sell-year': [1, 40], 'm-agent-fee': [0, 15], 'm-sell-costs': [0, 15],
+      'refi-rate': [0, 25], 'refi-costs': [0, 10000000],
+      'dti-income': [0, 100000000], 'dti-debts': [0, 10000000]
+    };
+    for (const id of numericInputs) {
+      const value = qNum(id);
+      if (!Number.isFinite(value)) return `Enter a number for ${q(id).closest('label')?.textContent.trim().split('·')[0].replace(/\s+/g, ' ') || id}.`;
+      const [min, max] = ranges[id];
+      if (value < min || value > max) return `Enter a value between ${min} and ${max} for ${id.replace(/^m-|^refi-|^dti-/, '').replace(/-/g, ' ')}.`;
+    }
+    if (qNum('m-down') > qNum('m-price')) return 'Down payment cannot exceed the home price.';
+    return null;
+  };
+
+  const clearOutputs = (message) => {
+    const alert = q('m-validation');
+    alert.textContent = message;
+    alert.style.display = 'block';
+    for (const id of ['m-hero', 'm-summary', 'm-equity-summary', 'm-afford', 'm-note']) q(id).innerHTML = '';
+    q('m-compare').querySelector('tbody').innerHTML = '';
+    q('m-equity-table').querySelector('tbody').innerHTML = '';
+    q('m-sched').querySelector('thead').innerHTML = '';
+    q('m-sched').querySelector('tbody').innerHTML = '';
+    q('m-csv').disabled = true;
+    q('refi-break-even').textContent = '—';
+    q('refi-note').textContent = '';
+    q('dti-front').textContent = '—'; q('dti-back').textContent = '—';
+    q('dti-front-badge').textContent = '—'; q('dti-back-badge').textContent = '—';
+    q('dti-verdict').textContent = '';
+    model = null;
+  };
 
   const breakdownSegments = (m) => {
     const parts = [
@@ -559,6 +695,36 @@ export function mount(container) {
       <div style="font-size:0.78rem;color:var(--muted);">${money(m.monthlyOutflow)}/mo out of ${money(m.income / 12)}/mo gross. ${verdict}</div>
       <div style="font-size:0.74rem;color:var(--muted);">Guideline: 28% housing ratio, 36% total debt-to-income.</div>
     `;
+  };
+
+  const renderEquity = (m) => {
+    const s = m.sellSnapshot;
+    const netTone = s.netProceeds >= 0 ? '#065f46' : '#b91c1c';
+    const equityTone = s.equity >= 0 ? '#065f46' : '#b91c1c';
+    const ltvTone = s.ltv <= 80 ? '#065f46' : s.ltv <= 95 ? '#b45309' : '#b91c1c';
+    q('m-equity-summary').innerHTML = `
+      <div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));">
+        ${statCard(`Home value in year ${s.year}`, money(s.homeValue), `${m.appreciation.toFixed(2)}% annual appreciation`)}
+        ${statCard(`Equity in year ${s.year}`, moneySigned(s.equity), `After ${money(s.balance)} loan balance`, `color:${equityTone};`)}
+        ${statCard(`LTV in year ${s.year}`, `${s.ltv.toFixed(1)}%`, s.ltv <= 80 ? 'At or below 80% LTV' : 'Above 80% LTV', `color:${ltvTone};`)}
+        ${statCard(`Net if sold in year ${s.year}`, moneySigned(s.netProceeds), `After ${money(s.sellingCosts)} selling costs`, `color:${netTone};`)}
+      </div>
+      <div style="font-size:0.74rem;color:var(--muted);">Net if sold = projected home value minus remaining loan balance, agent commission (${m.agentPct.toFixed(1)}%), and other selling costs (${m.sellCostsPct.toFixed(1)}%). Taxes, repairs, and mortgage payoff fees are not included.</div>
+    `;
+
+    const rows = m.projectionYears.slice(0, Math.max(m.sellYear, Math.ceil(m.months / 12), 10));
+    q('m-equity-table').querySelector('tbody').innerHTML = rows.map((r) => {
+      const isSell = r.year === m.sellYear;
+      const rowTone = r.netProceeds < 0 ? 'color:#b91c1c;' : '';
+      return `<tr style="border-bottom:1px solid var(--border-outer);${isSell ? 'background:var(--surface);' : ''}">
+        <td style="padding:7px 6px;font-weight:${isSell ? '700' : '400'};">Year ${r.year}${isSell ? ' · sell' : ''}</td>
+        <td style="padding:7px 6px;text-align:right;font-variant-numeric:tabular-nums;">${money(r.homeValue)}</td>
+        <td style="padding:7px 6px;text-align:right;font-variant-numeric:tabular-nums;">${money(r.balance)}</td>
+        <td style="padding:7px 6px;text-align:right;font-variant-numeric:tabular-nums;">${moneySigned(r.equity)}</td>
+        <td style="padding:7px 6px;text-align:right;font-variant-numeric:tabular-nums;">${r.ltv.toFixed(1)}%</td>
+        <td style="padding:7px 6px;text-align:right;font-variant-numeric:tabular-nums;${rowTone}">${moneySigned(r.netProceeds)}</td>
+      </tr>`;
+    }).join('');
   };
 
   // ----- refinance break-even -----
@@ -733,7 +899,14 @@ export function mount(container) {
   };
 
   const render = () => {
-    model = buildModel(readInputs(q));
+    const error = validateInputs();
+    if (error) { clearOutputs(error); return; }
+    q('m-validation').style.display = 'none';
+    q('m-validation').textContent = '';
+    q('m-csv').disabled = false;
+    const inputs = readInputs(q);
+    inputs.frequency = isBiweekly ? 'biweekly' : 'monthly';
+    model = buildModel(inputs);
     q('m-down-pct').textContent = `${model.downPct.toFixed(1)}%`;
     renderHero(model);
     renderSummary(model);
@@ -741,6 +914,7 @@ export function mount(container) {
     renderAfford(model);
     renderRefi(model);
     renderDti(model);
+    renderEquity(model);
     drawChart(model);
     renderTable(model);
     const pmiNote = model.pmiApplies
@@ -757,6 +931,7 @@ export function mount(container) {
     view = next;
     q('m-view-monthly').classList.toggle('active', next === 'monthly');
     q('m-view-yearly').classList.toggle('active', next === 'yearly');
+    q('m-view-biweekly').classList.toggle('active', isBiweekly);
     if (model) renderTable(model);
   };
 
@@ -820,16 +995,23 @@ export function mount(container) {
       'm-extra': 0,
       'm-extra-yr': 0,
       'm-pmi': 0.5,
-      'm-income': 0
+      'm-income': 0,
+      'm-appreciation': 3,
+      'm-sell-year': 7,
+      'm-agent-fee': 5,
+      'm-sell-costs': 2
     };
     Object.keys(defaults).forEach((id) => {
       q(id).value = String(defaults[id]);
     });
+    isBiweekly = false;
+    setView(view);
     render();
   });
 
   q('m-view-monthly').addEventListener('click', () => setView('monthly'));
   q('m-view-yearly').addEventListener('click', () => setView('yearly'));
+  q('m-view-biweekly').addEventListener('click', () => { isBiweekly = !isBiweekly; setView(view); render(); });
   q('m-csv').addEventListener('click', exportCsv);
 
   setView('monthly');

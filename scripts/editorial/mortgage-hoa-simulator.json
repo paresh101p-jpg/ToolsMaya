@@ -1,0 +1,625 @@
+{
+  "title": "Mortgage Equity & Sell-vs-Stay Calculator | Tools Maya",
+  "description": "Project home appreciation, equity, LTV, and net proceeds if you sell, alongside mortgage, HOA, PMI, biweekly payoff, and refinance math.",
+  "headline": "Project Your Home Equity and What You Would Net if You Sold",
+  "published": "2026-12-06",
+  "updated": "2027-01-01",
+  "sourceSha256": "e3cb324e7c324f13bda28dcb0fcb7d6163cf9a9c0fbe493db2fd25e7387c2707",
+  "sections": [
+    {
+      "heading": "Why a monthly payment is only half the story",
+      "paragraphs": [
+        "Most mortgage calculators stop at the monthly bill. That figure tells you what you pay the lender. It doesn't tell you what you own, or what you'd walk away with if you sold.",
+        "Two forces move over time. Your loan balance shrinks with every payment. Your home value can rise or fall. Equity is the gap between those two numbers, and it's what you actually build.",
+        "We put both sides together in the Home Value, Equity & Sell-vs-Stay section. Pick an appreciation rate, a target selling year, and your estimated selling costs. You'll see the projected outcome year by year."
+      ]
+    },
+    {
+      "heading": "Set appreciation, selling costs, and a target year",
+      "paragraphs": [
+        "Start with a conservative annual appreciation rate. A 3% assumption is a common planning point. Markets vary by city and year. Try a flat 0% or a negative rate too, especially if you might sell in a downturn.",
+        "Selling isn't free. Agent commissions and other closing costs are entered as percentages of the projected sale price. The dollar cost climbs along with the home value.",
+        "Your planned sell year highlights one row in the equity table and drives all four summary cards. Move it from year 5 to year 10. Watch loan paydown and appreciation stack up."
+      ]
+    },
+    {
+      "heading": "Read equity, LTV, and net proceeds together",
+      "paragraphs": [
+        "Equity is projected home value minus the remaining loan balance. LTV divides that balance by home value. Lenders watch it when they judge risk.",
+        "Net if sold takes equity and subtracts agent commission plus other selling costs. A positive figure is rough cash before taxes, repairs, and any mortgage payoff fees. A negative figure means you'd bring cash to closing.",
+        "We never clamp a loss to zero. Enter a steep decline and you'll see negative equity and negative proceeds with a minus sign. Stress-testing hurts less than guessing."
+      ]
+    },
+    {
+      "heading": "Tie biweekly payoff to the sell decision",
+      "paragraphs": [
+        "Biweekly payments send 26 half-payments a year. That adds one full monthly principal payment annually. The balance falls faster, and future equity rises.",
+        "Use the monthly or yearly schedule tabs beside the equity projection when weighing extra payments against other goals. One model drives every table. The payoff date and the sell-year balance always agree."
+      ]
+    },
+    {
+      "heading": "Know what the projection leaves out",
+      "paragraphs": [
+        "Treat these numbers as a planning estimate, not a market forecast. Appreciation is a fixed annual rate. It can't capture local booms, downturns, or a move to a different price tier.",
+        "Net proceeds exclude capital gains tax, repair credits, transfer taxes, and prepayment penalties. Nothing you type is sent to a server. Test sensitive sale scenarios privately."
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "How is projected equity calculated?",
+      "We subtract the projected loan balance from the home value at that year. Home value compounds from your purchase price at the annual appreciation rate you enter."
+    ],
+    [
+      "What does net if sold include?",
+      "It starts with equity and subtracts agent commission plus other selling costs, both entered as percentages of the projected sale price."
+    ],
+    [
+      "Can the calculator show a loss if I sell early?",
+      "A loss appears when home value falls or selling costs exceed equity. Negative equity and negative net proceeds display with a minus sign. We don't clamp them to zero."
+    ],
+    [
+      "Do biweekly payments change the equity projection?",
+      "Turning on biweekly payments lowers the loan balance each year. Projected equity and net if sold both increase."
+    ],
+    [
+      "Are taxes included in net proceeds?",
+      "Capital gains tax, repairs, and transfer taxes aren't included. Treat the net figure as rough cash before those items."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "Consumer Financial Protection Bureau — Closing Disclosure",
+      "url": "https://www.consumerfinance.gov/owning-a-home/closing-disclosure/"
+    },
+    {
+      "label": "IRS — Topic No. 409, Capital Gains and Losses",
+      "url": "https://www.irs.gov/taxtopics/tc409"
+    }
+  ],
+  "landing": {
+    "title": "Mortgage & HOA Equity and Sell-vs-Stay Simulator | Tools Maya",
+    "description": "Free US mortgage simulator with HOA, PMI, biweekly payoff, home appreciation, equity and LTV projection, and net sale proceeds.",
+    "tagline": "Project home value, equity, and net sale proceeds beside your full monthly payment.",
+    "intro": [
+      "Model principal, interest, property tax, insurance, HOA dues, and PMI in one place, then extend the view into future home value and equity.",
+      "Add an appreciation assumption, a planned selling year, and agent plus closing cost percentages to estimate what you might net from a sale."
+    ],
+    "features": [
+      [
+        "Full monthly payment",
+        "Breaks out P&I, tax, insurance, HOA, PMI, and extra payments with lifetime cost."
+      ],
+      [
+        "Equity and LTV projection",
+        "Tracks projected home value, remaining balance, equity, and LTV year by year."
+      ],
+      [
+        "Sell-vs-stay snapshot",
+        "Highlights your chosen sell year and estimates net proceeds after selling costs."
+      ],
+      [
+        "Biweekly acceleration",
+        "Models 26 half-payments a year and shows how faster payoff builds equity."
+      ],
+      [
+        "Amortization and CSV",
+        "Switches between monthly and yearly schedules and exports the payment table."
+      ],
+      [
+        "Refinance and DTI checks",
+        "Estimates refinance break-even and housing plus back-end debt-to-income ratios."
+      ]
+    ],
+    "steps": [
+      [
+        "Enter loan and monthly costs",
+        "Fill in home price, down payment, rate, term, tax, insurance, HOA, and optional extra payments."
+      ],
+      [
+        "Set your sale scenario",
+        "Enter annual appreciation, a planned sell year, agent commission, and other selling costs."
+      ],
+      [
+        "Review the equity table",
+        "Check projected home value, balance, equity, LTV, and net if sold for every year."
+      ],
+      [
+        "Compare strategies",
+        "Toggle biweekly payments or change selling costs to see how the outcome moves."
+      ]
+    ],
+    "limitations": "Appreciation and selling costs are fixed-rate planning assumptions, not market forecasts or tax advice."
+  },
+  "story": {
+    "presentationVersion": 3,
+    "title": "Mortgage Equity & Sell-vs-Stay Calculator",
+    "description": "See projected home value, equity, LTV, and net proceeds if you sell in a chosen year.",
+    "poster": {
+      "src": "/assets/story/mortgage-hoa-simulator/poster-portrait.png",
+      "alt": "Mortgage Equity and Sell-vs-Stay Simulator portrait preview"
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "Know What You'd Net",
+        "body": "Project home value, equity, LTV, and selling costs before you decide whether to stay or sell."
+      },
+      {
+        "kind": "step",
+        "heading": "Set Your Assumptions",
+        "body": "Add an annual appreciation rate, a target sell year, and your estimated selling costs.",
+        "cards": [
+          {
+            "label": "Appreciation",
+            "value": "3% per year"
+          },
+          {
+            "label": "Selling costs",
+            "value": "5% + 2%"
+          }
+        ]
+      },
+      {
+        "kind": "step",
+        "heading": "Enter the Sale Scenario",
+        "body": "Home price $400,000, 20% down, 6.5% rate, 30 years, 3% annual appreciation, sell in year 7, 5% agent commission, and 2% other selling costs.",
+        "image": {
+          "src": "/assets/story/mortgage-hoa-simulator/input-390.png",
+          "alt": "Home appreciation and selling cost inputs on mobile"
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "See Net If Sold",
+        "body": "Year-7 home value $491,950, equity $202,618, and net if sold $168,181 after $34,436 in selling costs.",
+        "image": {
+          "src": "/assets/story/mortgage-hoa-simulator/result-390.png",
+          "alt": "Year-7 home value, equity, LTV, and net proceeds snapshot"
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Stress-Test the Rate",
+        "body": "Flat appreciation hides risk. Try 0% or a negative rate to check your downside.",
+        "cards": [
+          {
+            "label": "Downside test",
+            "value": "Try 0% or -10%"
+          },
+          {
+            "label": "Negative equity",
+            "value": "Shown with minus sign"
+          }
+        ]
+      },
+      {
+        "kind": "step",
+        "heading": "Read the Year-by-Year Table",
+        "body": "Check home value, balance, equity, LTV, and net if sold for every year.",
+        "storyVisual": {
+          "src": "/assets/story/mortgage-hoa-simulator/story-equity-table-390.png",
+          "alt": "Year-by-year home value and equity projection table on mobile"
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Compare Cost Assumptions",
+        "body": "Adjust agent commission and closing costs to see how selling expenses change your cash.",
+        "cards": [
+          {
+            "label": "At 7% costs",
+            "value": "$168,181 net"
+          },
+          {
+            "label": "Biweekly · 7%",
+            "value": "$186,050 net"
+          }
+        ]
+      },
+      {
+        "kind": "next",
+        "heading": "Run Your Numbers",
+        "body": "Test your own sell year and selling costs.",
+        "cards": [
+          {
+            "label": "Tool",
+            "value": "Open Tool"
+          },
+          {
+            "label": "Guide",
+            "value": "Read Guide"
+          }
+        ]
+      }
+    ]
+  },
+  "qualityReview": {
+    "userProblem": "Homeowners can estimate a monthly mortgage bill, but they need a private way to project home appreciation, equity, LTV, and net proceeds if they sell in a chosen year.",
+    "originalValue": "Extends the existing HOA, PMI, amortization, refinance, DTI, and biweekly simulator with year-by-year home value, equity, and sell-vs-stay projections.",
+    "limitations": "Uses a constant annual appreciation rate and percentage selling costs; excludes capital gains tax, repairs, transfer taxes, and prepayment penalties.",
+    "intentDifference": "The tool page lets readers test sell-year and appreciation scenarios interactively, while the guide explains how equity, LTV, and net proceeds relate.",
+    "testEvidence": "6 real Chromium browser cases defined in scripts/release-tests/mortgage-hoa-simulator.mjs for the GitHub Ubuntu capture and release gate.",
+    "verifiedClaims": [
+      {
+        "claim": "A $400,000 home with 20% down at 6.5% for 30 years, 3% annual appreciation, and 7% total selling costs projects $491,950 home value and $168,181 net proceeds in year 7.",
+        "evidence": "Independent arithmetic and specified browser release test case: 30-year $400k home with 20% down projects exact payment and year-7 sell proceeds."
+      },
+      {
+        "claim": "Biweekly payments reduce the payoff to 290 payments and raise year-7 net proceeds to $186,050 under the same assumptions.",
+        "evidence": "Independent arithmetic and specified browser release test case: biweekly acceleration cuts payoff and raises projected sell proceeds."
+      },
+      {
+        "claim": "Blank or out-of-range inputs clear stale equity output, disable CSV export, and show a specific validation error.",
+        "evidence": "Specified browser release test cases: empty home price shows validation error, disables CSV, and recovers; down payment above home price stops stale equity output and recovers."
+      }
+    ],
+    "readerReview": {
+      "problem": "Readers want to know how much equity they will build and what they would actually net after selling costs before deciding whether to stay or move.",
+      "practicalAction": "Enter home price, down payment, appreciation, planned sell year, agent commission, and other selling costs, then compare the highlighted sell year against other years and biweekly payoff.",
+      "limitations": "Appreciation is a constant rate and net proceeds omit taxes, repairs, and transfer fees.",
+      "troubleshooting": "If a validation alert appears and the result clears, check for an empty numeric field, an out-of-range rate or sell year, or a down payment higher than the home price, then correct it to recalculate.",
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/owning-a-home/closing-disclosure/",
+          "claim": "CFPB closing disclosure guidance explains that selling and closing costs are real settlement expenses to budget for."
+        },
+        {
+          "url": "https://www.irs.gov/taxtopics/tc409",
+          "claim": "IRS capital gains guidance confirms that gains on a home sale may be taxable, so net proceeds are before tax."
+        }
+      ],
+      "testCases": [
+        "30-year $400k home with 20% down projects exact payment and year-7 sell proceeds",
+        "empty home price shows validation error, disables CSV, and recovers",
+        "down payment above home price stops stale equity output and recovers",
+        "0% interest and negative appreciation report exact principal-only and negative net proceeds",
+        "biweekly acceleration cuts payoff and raises projected sell proceeds",
+        "selling cost assumptions, schedule views and yearly view update projection consistently"
+      ]
+    }
+  },
+  "example": {
+    "input": "Home price $400,000, 20% down, 6.5% rate, 30 years, 3% annual appreciation, sell in year 7, 5% agent commission, and 2% other selling costs.",
+    "expected": "Year-7 home value $491,950, equity $202,618, and net if sold $168,181 after $34,436 in selling costs."
+  },
+  "research": {
+    "ideaSource": "https://smartasset.com/mortgage/mortgage-calculator",
+    "keyword": "mortgage appreciation equity sell vs stay calculator",
+    "market": "US",
+    "volume": null,
+    "provider": "Not verified",
+    "checkedAt": "2027-01-01",
+    "selection": {
+      "chosenSlug": "mortgage-hoa-simulator",
+      "approvedAt": "2027-01-01",
+      "approval": "approved",
+      "discoveryMode": "rotation",
+      "candidates": [
+        {
+          "mode": "upgrade",
+          "slug": "mortgage-hoa-simulator",
+          "problem": "The live simulator models payments, amortization, biweekly payoff, refinancing and DTI, but omits home appreciation and equity growth and the cost of selling versus staying.",
+          "change": "Add annual home appreciation, projected home value, equity, LTV, agent commission and selling-cost inputs plus a year-by-year equity and sell-vs-stay projection with strict input validation.",
+          "benefit": "Homeowners can compare staying in the home against selling in a chosen year using realistic net proceeds instead of guessing from a loan balance.",
+          "acceptance": "At $400,000 price, 20% down, 6.5%, 3% appreciation and 7% total selling costs, year-7 home value is $491,950 and net if sold is $168,181; blank or out-of-range inputs show clear errors and recover.",
+          "keyword": "mortgage appreciation equity sell vs stay calculator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/",
+              "checkedAt": "2027-01-01",
+              "observed": "CFPB documents PMI and loan-cost concepts that US mortgage borrowers actively compare before buying or selling."
+            },
+            {
+              "kind": "gap",
+              "url": "https://smartasset.com/mortgage/mortgage-calculator",
+              "checkedAt": "2027-01-01",
+              "observed": "Checked page states: this calculator does not account for home value appreciation or inflation."
+            },
+            {
+              "kind": "gap",
+              "url": "https://www.calculator.net/mortgage-calculator.html",
+              "checkedAt": "2027-01-01",
+              "observed": "Checked content covers HOA, PMI, biweekly and extra payments but no home appreciation, equity projection or selling-cost comparison."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/?tool=mortgage-hoa-simulator",
+              "checkedAt": "2027-01-01",
+              "observed": "Live tool route loads the existing mortgage-and-HOA simulator without equity-growth or sell-vs-stay outputs."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/blog/mortgage-hoa-simulator",
+              "checkedAt": "2027-01-01",
+              "observed": "Existing guide explains monthly payment and payoff but not projected equity or net sale proceeds."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya",
+              "checkedAt": "2027-01-01",
+              "observed": "Self-contained client-side tool module extends the existing month-by-month amortization engine with deterministic annual snapshots."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Tool runs 100% in the browser with no server uploads of financial inputs."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya",
+              "checkedAt": "2027-01-01",
+              "observed": "Repository has a scoped browser release-test contract and automated preparation gate for one selected slug."
+            }
+          ],
+          "scores": {
+            "demand": 18,
+            "gap": 19,
+            "search": 13,
+            "distinct": 14,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 4
+          },
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "finding",
+              "observation": "Pending-upgrades evidence lists home appreciation/equity growth and cost of selling vs staying; checked competitor pages omit appreciation and selling-cost projections.",
+              "evidenceUrls": [
+                "https://smartasset.com/mortgage/mortgage-calculator",
+                "https://www.calculator.net/mortgage-calculator.html"
+              ]
+            },
+            "errors": {
+              "status": "not-verified",
+              "observation": "Preliminary source read only; no independent functional error reproduction performed before owner approval.",
+              "evidenceUrls": []
+            },
+            "seo": {
+              "status": "finding",
+              "observation": "Live tool and guide target monthly payment and payoff terms and do not cover projected home equity or net sale proceeds intent.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/?tool=mortgage-hoa-simulator",
+                "https://toolsmaya.com/blog/mortgage-hoa-simulator"
+              ]
+            }
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "fraction-unit-converter",
+          "problem": "Converter could offer additional common workshop unit pairs and fraction precision options.",
+          "change": "Evaluate incremental workshop unit presets after a full functional and SEO review.",
+          "benefit": "Potentially fewer manual conversions for tape-measure users.",
+          "acceptance": "All existing fraction and metric conversions remain exact after any change.",
+          "keyword": "fraction unit converter",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=fraction-unit-converter",
+              "checkedAt": "2027-01-01",
+              "observed": "Live fraction and unit conversion utility in the catalog."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/tools/fraction-unit-converter.html",
+              "checkedAt": "2027-01-01",
+              "observed": "Preliminary page check shows existing fraction, mixed-number and metric length support; no specific missing unit confirmed."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya",
+              "checkedAt": "2027-01-01",
+              "observed": "Compact self-contained client-side module."
+            }
+          ],
+          "scores": {
+            "demand": 10,
+            "gap": 6,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 0,
+            "maintenance": 0
+          },
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "no-finding",
+              "observation": "Preliminary live page read showed fraction, mixed-number and length conversion coverage; no specific missing feature confirmed.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/tools/fraction-unit-converter.html"
+              ]
+            },
+            "errors": {
+              "status": "not-verified",
+              "observation": "Preliminary read-only review only; no functional error reproduction performed.",
+              "evidenceUrls": []
+            },
+            "seo": {
+              "status": "no-finding",
+              "observation": "Existing title and description cover fraction and length conversion intent; no obvious SEO defect observed.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/tools/fraction-unit-converter.html"
+              ]
+            }
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "gta-6-nightclub-tracker",
+          "problem": "A dedicated gameplay tracker could add optional income goal planning around nightclub popularity.",
+          "change": "Consider optional target-income planning only if a clear player need is evidenced.",
+          "benefit": "Potentially clearer collection planning for players.",
+          "acceptance": "Existing popularity and safe-income tracking remain unchanged.",
+          "keyword": "gta 6 nightclub tracker",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/?tool=gta-6-nightclub-tracker",
+              "checkedAt": "2027-01-01",
+              "observed": "Live gaming utility in the catalog."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/tools/gta-6-nightclub-tracker.html",
+              "checkedAt": "2027-01-01",
+              "observed": "Preliminary page read shows popularity and safe-income tracking; no concrete missing mechanic confirmed."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya",
+              "checkedAt": "2027-01-01",
+              "observed": "Small self-contained client-side module."
+            }
+          ],
+          "scores": {
+            "demand": 9,
+            "gap": 5,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 13,
+            "privacy": 0,
+            "maintenance": 0
+          },
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "no-finding",
+              "observation": "Preliminary live page read showed popularity and safe-income tracking; no confirmed missing feature.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/tools/gta-6-nightclub-tracker.html"
+              ]
+            },
+            "errors": {
+              "status": "not-verified",
+              "observation": "Preliminary read-only review only; no functional error reproduction performed.",
+              "evidenceUrls": []
+            },
+            "seo": {
+              "status": "no-finding",
+              "observation": "Existing title and description match the tracker intent; no obvious SEO defect observed.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/tools/gta-6-nightclub-tracker.html"
+              ]
+            }
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "home-equity-loan-comparison-calculator",
+          "problem": "Homeowners comparing HELOC and home-equity loans need a private side-by-side total-cost estimate.",
+          "change": "Build a client-side HELOC versus fixed home-equity loan comparison using entered rates and repayment terms.",
+          "benefit": "Shows interest cost and monthly payment differences without a lender form.",
+          "acceptance": "Produces exact interest totals for fixed entered rates and terms.",
+          "keyword": "heloc vs home equity loan calculator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/",
+              "checkedAt": "2027-01-01",
+              "observed": "CFPB explains home-equity loan and HELOC differences for US consumers."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "No standalone HELOC versus home-equity loan comparison tool in the current catalog."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya",
+              "checkedAt": "2027-01-01",
+              "observed": "Deterministic client-side amortization arithmetic."
+            }
+          ],
+          "scores": {
+            "demand": 11,
+            "gap": 11,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 0,
+            "maintenance": 0
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "rent-vs-buy-breakeven-calculator",
+          "problem": "Renters weighing a purchase need a break-even estimate across appreciation, rent growth and selling costs.",
+          "change": "Build a client-side rent-versus-buy projection with entered appreciation and transaction costs.",
+          "benefit": "Makes the ownership break-even year visible for a given set of assumptions.",
+          "acceptance": "Break-even year responds correctly to rent growth, appreciation and selling costs.",
+          "keyword": "rent vs buy break even calculator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://www.consumerfinance.gov/owning-a-home/",
+              "checkedAt": "2027-01-01",
+              "observed": "CFPB owns a home resources help consumers compare renting and buying costs."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "No standalone rent-versus-buy break-even utility in the current catalog."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya",
+              "checkedAt": "2027-01-01",
+              "observed": "Annual projection math in browser JavaScript."
+            }
+          ],
+          "scores": {
+            "demand": 12,
+            "gap": 12,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 11,
+            "privacy": 0,
+            "maintenance": 0
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "property-tax-escalation-estimator",
+          "problem": "Homeowners often budget only the first year of property tax and miss annual assessment growth.",
+          "change": "Build a client-side property tax escalation estimator with an entered annual growth cap.",
+          "benefit": "Shows the tax bill trajectory over a chosen holding period.",
+          "acceptance": "Compounding tax estimates match a verified annual growth schedule.",
+          "keyword": "property tax increase estimator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://www.consumerfinance.gov/owning-a-home/closing-disclosure/",
+              "checkedAt": "2027-01-01",
+              "observed": "CFPB closing cost guidance highlights ongoing property tax escrow costs for homeowners."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "No dedicated property tax escalation estimator in the current catalog."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://github.com/paresh101p-jpg/ToolsMaya",
+              "checkedAt": "2027-01-01",
+              "observed": "Simple deterministic compounding calculation."
+            }
+          ],
+          "scores": {
+            "demand": 10,
+            "gap": 10,
+            "search": 0,
+            "distinct": 0,
+            "feasibility": 12,
+            "privacy": 0,
+            "maintenance": 0
+          }
+        }
+      ]
+    }
+  }
+}
