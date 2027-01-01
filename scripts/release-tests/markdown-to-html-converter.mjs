@@ -137,7 +137,7 @@ export const cases = [
       const input = page.locator('#md-input');
       const output = page.locator('#md-html-output');
 
-      await page.getByRole('button', { name: 'Clear' }).click();
+      await page.locator('.md-html-tool').getByRole('button', { name: 'Clear', exact: true }).click();
       check(await input.inputValue(), '', 'Clear button empties Markdown input');
       check(await output.inputValue(), '', 'Clear button empties HTML output');
 
