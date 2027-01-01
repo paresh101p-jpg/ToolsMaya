@@ -182,6 +182,7 @@ override('/assets/tool-features/*.json','public, max-age=14400, s-maxage=14400')
 override('/sw.js','no-cache, must-revalidate');
 override('/tool-status.json','public, max-age=0, s-maxage=60, must-revalidate');
 override('/admin*','private, no-store');
+override('/assets/js/admin-suggestion-approve-v1.js','private, no-store');
 override('/__/firebase/init.json','private, no-store');
 override('/.well-known/assetlinks.json','public, max-age=3600');
 if(production){
@@ -189,6 +190,7 @@ if(production){
  // support this without a Worker or paid Function. Only the known live hostname restores CSP.
  add('https://toolsmaya.com/*',['! Content-Security-Policy','Content-Security-Policy: '+csp,'! X-Robots-Tag','X-Robots-Tag: '+global.find(h=>h.key==='X-Robots-Tag').value]);
  add('https://toolsmaya.com/admin*',['! X-Robots-Tag','X-Robots-Tag: noindex, nofollow']);
+ add('https://toolsmaya.com/admin-suggestion-approve*',['! Cross-Origin-Opener-Policy','Cross-Origin-Opener-Policy: same-origin-allow-popups','! Referrer-Policy','Referrer-Policy: no-referrer']);
 }
 assert.ok(rules.length<=100&&rules.every(r=>r.split('\n').every(line=>line.length<=2000)));
 write('_headers',rules.join('\n\n')+'\n');
@@ -200,7 +202,7 @@ if(!production)write('robots.txt','User-agent: *\nDisallow: /\n');
 function inventory(d,out=[]){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())inventory(p,out);else if(e.isFile())out.push({name:path.relative(absOut,p),bytes:fs.statSync(p).size});else throw Error('Non-regular artifact file');}return out;}
 const absOut=out;
 if(!production){
- const paths=['index.html','app.js','sw.js','tools_catalog.json','tools_catalog_lite.json','assets/stats-snapshot.json','assets/reviews-snapshot.json','assets/suggestions-status.json','assets/festival-nav.json','__/firebase/init.json','.well-known/assetlinks.json','robots.txt',...(authStaging?['cloudflare-auth-check.html','assets/js/cloudflare-auth-check-v3.js']:[])];
+ const paths=['index.html','app.js','sw.js','tools_catalog.json','tools_catalog_lite.json','assets/stats-snapshot.json','assets/reviews-snapshot.json','assets/suggestions-status.json','assets/festival-nav.json','__/firebase/init.json','.well-known/assetlinks.json','robots.txt',...(fs.existsSync(file('admin-suggestion-approve.html'))?['admin-suggestion-approve.html','assets/js/admin-suggestion-approve-v1.js']:[]),...(authStaging?['cloudflare-auth-check.html','assets/js/cloudflare-auth-check-v3.js']:[])];
  const source=spawnSync('git',['rev-parse','HEAD'],{cwd,encoding:'utf8'}).stdout.trim();
  assert.match(source,/^[a-f0-9]{40}$/);
  put('staging-proof.json',{source,mode,entries:Object.fromEntries(paths.map(p=>['/'+p,createHash('sha256').update(fs.readFileSync(path.join(out,p))).digest('hex')]))});

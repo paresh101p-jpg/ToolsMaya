@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {affectedReleaseSlugs} from './release-gate.mjs';
+import {affectedReleaseSlugs,isSuggestionPrivacyMaintenanceOnly} from './release-gate.mjs';
 export function assertSingleScope(scope) {
   assert.ok(Array.isArray(scope)&&scope.every(slug=>typeof slug==='string'&&/^[a-z0-9-]+$/.test(slug)), 'Release scope must contain valid slugs');
   assert.ok(scope.length<=1, 'Multiple unpublished or shared-runtime tools detected. Stop before browser tests/deployment; split the approved release or authorize separate infrastructure maintenance.');
@@ -29,6 +29,23 @@ else {
   assert.deepEqual(assertSingleScope(['selected-tool']),['selected-tool']);
   assert.throws(()=>assertSingleScope(['selected-tool','other-tool']),/Multiple unpublished/);
   assert.throws(()=>assertSingleScope(['../bad']),/valid slugs/);
+  const privacyBefore={
+    'app.js':'f8fd7038b9af3c2425b3acfd58a29c133e98b2565e8c2604b868ff90094c5025',
+    'sw.js':'b141ffcf45d8e7778aa83aae6bb90241c16fe1ec446fa90cc15900e561ac8a37',
+    'assets/js/admin-suggestion-approve-v1.js':null
+  },privacyAfter={
+    'app.js':'9d6ed1e22a3488deb6f66b27374e77475e624a432e161583763e8df13e6486ee',
+    'sw.js':'0892626eb5bc319c9706af06bba1424501bfb8a6e3cf3f9062234f7deb14eb67',
+    'assets/js/admin-suggestion-approve-v1.js':'cf132346636b81f908671214fae25743c7e975a208f55f798b9f538c6a7ecf99'
+  };
+  const privacyFiles=Object.keys(privacyBefore);
+  const match=(files,before,after)=>isSuggestionPrivacyMaintenanceOnly(files,f=>before[f],f=>after[f]);
+  assert.equal(match(privacyFiles,privacyBefore,privacyAfter),true);
+  for(const file of privacyFiles){
+    assert.equal(match(privacyFiles.filter(f=>f!==file),privacyBefore,privacyAfter),false);
+    assert.equal(match(privacyFiles,{...privacyBefore,[file]:'changed-before'},privacyAfter),false);
+    assert.equal(match(privacyFiles,privacyBefore,{...privacyAfter,[file]:'changed-after'}),false);
+  }
   const cwd=process.cwd(),temp=fs.mkdtempSync(path.join(os.tmpdir(),'maya-release-scope-'));
   try{
     process.chdir(temp);

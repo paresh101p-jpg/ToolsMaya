@@ -2179,7 +2179,7 @@ function openSuggestModal(tool) {
 
     try {
       const sugId = 'sug_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-      const approveUrl = `${location.origin}/?approve_sug=${encodeURIComponent(sugId)}`;
+      const approveUrl = `https://toolsmaya.com/admin-suggestion-approve?id=${encodeURIComponent(sugId)}`;
       const payload = {
         _subject: subject,
         _template: 'table',
@@ -2188,7 +2188,7 @@ function openSuggestModal(tool) {
         page_url: location.href,
         email: userEmail || 'Not provided',
         message: details,
-        mark_live_1click: approveUrl
+        review_and_mark_live: approveUrl
       };
 
       const res = await fetch('https://formsubmit.co/ajax/Paresh101p@gmail.com', {
@@ -2495,32 +2495,11 @@ async function backupSuggestion(id, name, type, email, message) {
   });
 })();
 
-(async function handleQuickApprove() {
-  try {
-    const p = new URLSearchParams(location.search);
-    const id = p.get('approve_sug');
-    if (!id) return;
-    const r = await fetch(`${FS_BASE}/suggestions/${encodeURIComponent(id)}?updateMask.fieldPaths=status&key=${encodeURIComponent(FS_KEY)}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ fields: { status: { stringValue: 'live' } } })
-    });
-    if (r.ok) {
-      const d = await r.json();
-      const tName = d.fields && d.fields.toolName && d.fields.toolName.stringValue;
-      const tType = d.fields && d.fields.type && d.fields.type.stringValue;
-      const label = tType === 'new' ? 'New Tool' : tType === 'bug' ? 'Bug Fix' : 'Tool Update';
-      alert(`✅ ${label}${tName ? ` "${tName}"` : ''} is now LIVE! User will see Maya's notification.`);
-    } else {
-      alert('❌ Failed: HTTP ' + r.status);
-    }
-  } catch (e) {}
-  document.addEventListener('click', (e) => {
-    if (e.target.closest('#header-bug-idea-btn')) {
-      const curTool = activeToolSlug ? catalog.tools.find((t) => t.slug === activeToolSlug) || null : null;
-      openSuggestModal(curTool);
-    }
-  });
+// Old mail links only navigate. Opening a link must never approve a suggestion.
+(function redirectLegacySuggestionApproval() {
+  const id = new URLSearchParams(location.search).get('approve_sug');
+  if (id === null) return;
+  location.replace('/admin-suggestion-approve?id=' + encodeURIComponent(id));
 })();
 
 
