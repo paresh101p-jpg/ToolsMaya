@@ -78,6 +78,64 @@ export function isSuggestionPrivacyMaintenanceOnly(changed,beforeDigest,afterDig
   return Object.entries(suggestionPrivacyTransition).every(([file,[before,after]])=>
     changed.includes(file)&&beforeDigest(file)===before&&afterDigest(file)===after);
 }
+// Exact owner-admin navigation maintenance only. Any later or unrelated
+// byte edit to either script retains the normal shared runtime scope.
+const festivalStudioTransition={
+  'assets/js/admin-festival-studio.js':['582c6fa767201afe84c798c498f76dda2db872d42ffef7d40239006b91952ba4','93e95d59a43e85df0b3350bddf1a62fce42bc04f287b7525b60ab676b3f8515d'],
+  'assets/js/admin-login.js':['702b4eaa36b72f6e8d3ba9d3ca3a8cd78f76e05cdaff26de6254cdfcbb5d9472','eb82a3681fa51105ef96289f0a3f3f90cfe8b50b9501b62ed8906e1249313000']
+};
+export function isFestivalStudioMaintenanceOnly(changed,beforeDigest,afterDigest){
+  return Object.entries(festivalStudioTransition).every(([file,[before,after]])=>changed.includes(file)&&beforeDigest(file)===before&&afterDigest(file)===after);
+}
+// Exact owner portal transition. Supports only the reviewed combined
+// navigation+portal bytes, or the same portal follow-up after navigation.
+// Any other shared-script byte change keeps normal managed release scope.
+const ownerPortalTransition={
+  "assets/js/admin-festival-studio.js": [
+    "582c6fa767201afe84c798c498f76dda2db872d42ffef7d40239006b91952ba4",
+    "93e95d59a43e85df0b3350bddf1a62fce42bc04f287b7525b60ab676b3f8515d",
+    "39ecffb9b5d347db8f42ad5942a68c08d073113c1d0965a483ff5831933d3d6c"
+  ],
+  "assets/js/admin-login.js": [
+    "702b4eaa36b72f6e8d3ba9d3ca3a8cd78f76e05cdaff26de6254cdfcbb5d9472",
+    "eb82a3681fa51105ef96289f0a3f3f90cfe8b50b9501b62ed8906e1249313000",
+    "9e6e61fd62595271d9c5fa760870727f81e876368c590068ca1b4919365189bc"
+  ],
+  "assets/js/admin-hub.js": [
+    "d546d25f9b208b8392879ff328f5ad58fa04eb95f1e6e670ba9556d8df81c8ec",
+    "d546d25f9b208b8392879ff328f5ad58fa04eb95f1e6e670ba9556d8df81c8ec",
+    "8585c49716ac68551f1a116d0ab922249a76498d7e41e8ba166483ecaf2baa21"
+  ],
+  "assets/js/admin-analytics.js": [
+    "08ced298c36a1a6b76506d2044fe3d25813bfecdfff135f6919b8bc60616ea80",
+    "08ced298c36a1a6b76506d2044fe3d25813bfecdfff135f6919b8bc60616ea80",
+    "2ff040324efc837bda5e6b4c7ea759f30fb202b5039d61abe7bc402f7a7cecf2"
+  ],
+  "assets/js/admin-owner-auth-v1.js": [
+    null,
+    null,
+    "7b19734d90418e759d0d06c6aa93454bba38020030d9cfcdbb97b8ce054204f6"
+  ],
+  "assets/js/admin-owner-portal-v1.js": [
+    null,
+    null,
+    "dd4aa3e4551241996c14898425ce917e3a1a495117eeb1a2c00da95676a09917"
+  ],
+  "assets/js/admin-google-analytics-v1.js": [
+    null,
+    null,
+    "ab9254ee971bd816abc92679b231784c4cc1c53daa055e4621944e9c3a308e60"
+  ],
+  "sw.js": [
+    "0892626eb5bc319c9706af06bba1424501bfb8a6e3cf3f9062234f7deb14eb67",
+    "0892626eb5bc319c9706af06bba1424501bfb8a6e3cf3f9062234f7deb14eb67",
+    "f9e06d13b3eb051dccfd180ef68263e3eac417abfc1ec4e17ae9fe835238e34d"
+  ]
+};
+export function isOwnerPortalMaintenanceOnly(changed,beforeDigest,afterDigest){
+  return [0,1].some(index=>Object.entries(ownerPortalTransition).every(([file,hashes])=>
+    changed.includes(file)&&beforeDigest(file)===hashes[index]&&afterDigest(file)===hashes[2]));
+}
 const digestBytes=bytes=>createHash('sha256').update(bytes).digest('hex');
 function priorFileDigest(base,file){
   const tree=git('ls-tree',base,'--',file);
@@ -103,6 +161,12 @@ export function affectedReleaseSlugs(base,allManaged=false){
   }
   if(isSuggestionPrivacyMaintenanceOnly(changed,f=>priorFileDigest(base,f),workingFileDigest)){
     for(const file of Object.keys(suggestionPrivacyTransition))changed.splice(changed.indexOf(file),1);
+  }
+  if(isFestivalStudioMaintenanceOnly(changed,f=>priorFileDigest(base,f),workingFileDigest)){
+    for(const file of Object.keys(festivalStudioTransition))changed.splice(changed.indexOf(file),1);
+  }
+  if(isOwnerPortalMaintenanceOnly(changed,f=>priorFileDigest(base,f),workingFileDigest)){
+    for(const file of Object.keys(ownerPortalTransition))changed.splice(changed.indexOf(file),1);
   }
   // Package scripts-only changes do not change the installed dependency graph.
   // A lockfile or any other manifest change remains full-runtime scope.

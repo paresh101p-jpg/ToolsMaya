@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+import worker,{validateConfig,webpDimensions,verifyOwner} from './worker.mjs';
+const origin='https://toolsmaya.com',project='toolsmaya-web-46cb8',keyId='demo';
+const now=Date.now(),sec=Math.floor(now/1000);
+const keys=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
+const jwk={...await crypto.subtle.exportKey('jwk',keys.publicKey),kid:keyId,kty:'RSA',alg:'RS256',use:'sig'};
+const oldFetch=globalThis.fetch; let keyFetches=0;
+globalThis.fetch=async u=>{assert.equal(u,'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com');keyFetches++;return new Response(JSON.stringify({keys:[jwk]}),{headers:{'cache-control':'public,max-age=300'}});};
+const b64=x=>Buffer.from(typeof x==='object'?JSON.stringify(x):x).toString('base64url');
+async function token(patch={},head={}){
+ const header=b64({alg:'RS256',kid:keyId,...head}),payload=b64({iss:'https://securetoken.google.com/'+project,aud:project,sub:'owner-uid',user_id:'owner-uid',email:'paresh10p@gmail.com',email_verified:true,iat:sec,auth_time:sec,exp:sec+3600,firebase:{sign_in_provider:'google.com'},...patch});
+ const data=header+'.'+payload,signature=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',keys.privateKey,new TextEncoder().encode(data));
+ return data+'.'+Buffer.from(signature).toString('base64url');
+}
+const good=await token();
+assert.equal(await verifyOwner(good),'owner-uid');
+for(const bad of [{email:'wrong@example.test'},{email_verified:false},{aud:'wrong'},{iss:'wrong'},{exp:sec-1},{sub:''},{user_id:'wrong'},{iat:sec+300},{firebase:{sign_in_provider:'anonymous'}}])await assert.rejects(verifyOwner(await token(bad)),/owner authorization/);
+await assert.rejects(verifyOwner(await token({}, {alg:'none'})),/owner authorization/);
+await assert.rejects(verifyOwner(good.slice(0,-10)+'aaaaaaaaaa'),/owner authorization/);
+assert.equal(keyFetches,1,'JWKS cached');
+const store=new Map();let writes=0,reads=0;
+const env={NAVIGATION_KV:{
+ async get(k){reads++;return store.get(k)?.value??null;},
+ async getWithMetadata(k,opts){reads++;const v=store.get(k);if(!v)return {value:null,metadata:null};return {value:opts.type==='stream'?new ReadableStream({start(c){c.enqueue(new Uint8Array(v.value));c.close();}}):v.value,metadata:v.metadata};},
+ async put(k,value,{metadata}={}){writes++;store.set(k,{value:typeof value==='string'?value:Uint8Array.from(value).buffer,metadata});}
+}};
+const req=(path,method='GET',body,headers={})=>worker.fetch(new Request(origin+path,{method,body,headers}),env);
+const put=(path,body,h={})=>req(path,'PUT',body,{Origin:origin,Authorization:'Bearer '+good,'Content-Type':'application/json',...h});
+const cfg={version:1,updatedAtMs:now,festival:{version:1,updatedAtMs:now,rotationIntervalSeconds:120,schedules:[{id:'demo_1',festivalId:'diwali',startMs:now-1000,endMs:now+10000,enabled:true,effectStyle:'DIYA_LANTERNS',palette:['#CC3300']}]},media:null};
+validateConfig(cfg);
+assert.equal((await req('/api/navigation-config')).status,404);
+assert.equal((await req('/assets/festival-nav.json')).status,404);
+assert.equal((await req('/api/navigation-config','PUT',JSON.stringify(cfg),{'Content-Type':'application/json'})).status,400);
+assert.equal((await put('/api/navigation-config',JSON.stringify(cfg),{Authorization:'Bearer invalid'})).status,403);
+assert.equal((await put('/api/navigation-config',JSON.stringify(cfg),{Origin:'https://wrong.example'})).status,400);
+assert.equal((await put('/api/navigation-config',JSON.stringify(cfg))).status,412);
+assert.equal(writes,0);
+const bytes=Buffer.from('UklGRmAAAABXRUJQVlA4IFQAAADQBACdASpgAGAAPm02mUmkIyKhIOgAgA2JaQB2AAAO7Kr5e4095N9OnTp06dOm+AD+8JtD//6gz/yDP/IM/VS//q7E+FDtu0rFpRlAxMIAAAAAAAA=','base64');
+assert.deepEqual(webpDimensions(bytes),{width:96,height:96});
+assert.throws(()=>webpDimensions(Buffer.from('<svg onload="alert(1)">')),/WebP/);
+const sha=Buffer.from(await crypto.subtle.digest('SHA-256',bytes)).toString('hex'),path=role=>'/api/navigation-media/demo/'+sha.slice(0,32)+'/'+role+'.webp';
+const badUpload=await put(path('walk'),Buffer.from('<svg>'),{'Content-Type':'image/webp'});assert.equal(badUpload.status,400);
+assert.equal((await put(path('walk').replace(sha.slice(0,32),'0'.repeat(32)),bytes,{'Content-Type':'image/webp'})).status,400);
+assert.equal((await put(path('walk'),bytes,{'Content-Type':'image/svg+xml'})).status,400);
+for(const role of ['walk','wave']){
+ const r=await put(path(role),bytes,{'Content-Type':'image/webp'});assert.equal(r.status,201);const m=await r.json();assert.equal(m.sha256,sha);assert.equal(m.width,96);
+}
+assert.equal(writes,2);
+assert.equal((await put(path('walk'),bytes,{'Content-Type':'image/webp'})).status,200);assert.equal(writes,2);
+const get=await req(path('walk'));assert.equal(get.status,200);assert.match(get.headers.get('cache-control'),/immutable/);assert.deepEqual(Buffer.from(await get.arrayBuffer()),bytes);
+const clip=role=>({url:path(role),sha256:sha,mime:'image/webp',bytes:bytes.length,width:96,height:96,durationMs:1000,facing:'right'});
+cfg.media={version:1,updatedAtMs:now,defaultCharacter:'demo',characters:{demo:{label:'Demo',clips:{walk:clip('walk'),wave:clip('wave')}}},presets:{diwali:{characterId:'demo',actions:['walk','wave'],pace:'festive'}}};
+validateConfig(cfg);
+for(const mut of [c=>c.media.characters.demo.clips.walk.url='https://evil.example/x.webp',c=>c.media.characters.demo.clips.walk.bytes=2000001,c=>c.media.presets.diwali.actions=['fall1'],c=>c.festival.schedules[0].endMs=1,c=>c.festival.schedules.push(c.festival.schedules[0]),c=>c.media.characters.demo.clips.walk.width=2000]){
+ const c=structuredClone(cfg);mut(c);assert.throws(()=>validateConfig(c));
+}
+const invalid=structuredClone(cfg);invalid.media.characters.demo.clips.walk.width=97;assert.equal((await put('/api/navigation-config',JSON.stringify(invalid),{'If-None-Match':'*'})).status,400);assert.equal(writes,2);
+const result=await put('/api/navigation-config',JSON.stringify(cfg),{'If-None-Match':'*'});assert.equal(result.status,200);const receipt=await result.json();assert.ok(receipt.accepted&&receipt.etag);assert.equal(writes,3);
+const published=await req('/api/navigation-config');assert.equal(published.status,200);assert.equal(published.headers.get('etag'),receipt.etag);const config=await published.json();assert.equal(config.media.characters.demo.clips.walk.sha256,sha);assert.equal(config.festival.updatedAtMs,receipt.updatedAtMs);
+assert.equal((await req('/api/navigation-config','GET',undefined,{'If-None-Match':receipt.etag})).status,304);
+assert.equal((await put('/api/navigation-config',JSON.stringify(cfg),{'If-Match':'"stale"'})).status,412);
+assert.equal((await put('/api/navigation-config',JSON.stringify(cfg),{'If-Match':receipt.etag})).status,429);
+assert.equal(writes,3,'No duplicate write, failed auth, stale or rapid mutation');
+globalThis.fetch=oldFetch;
+console.log('PASS isolated worker owner JWT RS256 and claims, private origin, immutable WebP upload/dimensions/hash, no duplicate writes, validated combined config, KV stale/rate guards, ETag 304 and no Firebase calls; KV reads '+reads+', writes '+writes+' (synthetic only)');

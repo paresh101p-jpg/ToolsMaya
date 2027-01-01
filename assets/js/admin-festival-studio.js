@@ -1,3 +1,6 @@
+(() => {
+const ownerSession=window.ToolsMayaOwnerSession;
+if(window.parent===window||!ownerSession){location.replace("/Paresh101p?panel=festival");return;}
 const FESTIVALS = [
   // Global (16)
   ["new_year_2027","New Year","New Year 2027","✨","Global","FIREWORKS_BURST","12-28","01-01","#F59E0B",["#FCD34D","#F59E0B","#FB7185","#2DD4BF","#FFFFFF"]],
@@ -131,18 +134,156 @@ const ADMIN_EMAILS = ["paresh10p@gmail.com"];
 const FIREBASE_PROJECT_ID = "toolsmaya-web-46cb8";
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 let regionFilter = "All", previewDark = true;
-let schedules = JSON.parse(localStorage.getItem("tm_admin_fest_schedules") || "[]");
-let adminIdToken = sessionStorage.getItem("tm_fest_id_token") || "";
-let adminApiKey = sessionStorage.getItem("tm_fest_api_key") || "";
-let syncTimer = null;
-let cloudSchedules = [];
-let cloudDocUpdatedAt = 0;
+function readDraft() {
+  try { const v=JSON.parse(localStorage.getItem("tm_admin_fest_schedules") || "[]"); return Array.isArray(v)?v:[]; }
+  catch { return []; }
+}
+let schedules = readDraft();
+let adminIdToken = "", adminApiKey = "";
+let syncTimer = null, syncInFlight = false, revision = 0, cloudReady = false, readInFlight = null;
+let cloudSchedules = [], cloudDocUpdatedAt = 0, cloudDocumentVersion = null;
+let publishedSchedules = [], publishedUpdatedAt = 0, publishedRotationSec = 120, publishedRead = null;
 let lastLocalEditAt = Number(localStorage.getItem("tm_admin_local_edit_at") || 0);
 let localDirty = localStorage.getItem("tm_admin_pending_sync") === "1";
+let sessionEpoch = 0, initialLoad=null;
+let navigationEtag=null,navigationReady=false,navigationBusy=false,navigationPublishedAt=0,navigationRead=null;
+let mediaDraft=null;
+try {const raw=JSON.parse(localStorage.getItem("tm_admin_navigation_media")||"null");if(raw&&raw.version===1)mediaDraft=raw;}catch{}
+let navigationDraftRot=120, navPublishedSchedules=null, navPublishedRotationSec=120, navConfirmedAt=0;
+const allowedRoles="walk walk2 walk3 run wave namaste point hair dance dancestep spin dupatta sit lotus sitfloor smilewalk fall1 fall2 idle jump".split(" ");
+// Exact immutable baseline digests of the already-hosted Maya clips.
+const existingMayaClips={"walk":{"url":"/assets/maya-3d/walk.webp","sha256":"f5a339971b90db15a30b63046f2fd620cd5a535746241606d338053626cf1bc1","mime":"image/webp","bytes":180810,"width":306,"height":190,"durationMs":3166,"facing":"right"},"walk2":{"url":"/assets/maya-3d/walk2.webp","sha256":"6e7fdeecb00a71aebcd539ce670337b0da59f20113f54142ecf90b000b1bcab9","mime":"image/webp","bytes":178206,"width":306,"height":190,"durationMs":3166,"facing":"front"},"walk3":{"url":"/assets/maya-3d/walk3.webp","sha256":"57cd4b6814d37c42d41b41acb92561eb990f25e2a8fb378deaaf0a971ccb37cd","mime":"image/webp","bytes":188120,"width":306,"height":190,"durationMs":3166,"facing":"front"},"run":{"url":"/assets/maya-3d/run.webp","sha256":"7f4b190652fd81cc88bbefe8633f7fd79645e32e1f76901323a49172d221ebf1","mime":"image/webp","bytes":196140,"width":306,"height":190,"durationMs":3166,"facing":"right"},"wave":{"url":"/assets/maya-3d/wave.webp","sha256":"b1d132bc44cc21eababbe5cd2a3da271388fe58e9f1b6eb4881608b1d1181aba","mime":"image/webp","bytes":220832,"width":306,"height":190,"durationMs":3166,"facing":"front"},"namaste":{"url":"/assets/maya-3d/namaste.webp","sha256":"03c19a2fa82013c8c2187a843b139c8674d33f2151a5a7cdbe6bd4f3d8a76806","mime":"image/webp","bytes":200408,"width":306,"height":190,"durationMs":3166,"facing":"front"},"point":{"url":"/assets/maya-3d/point.webp","sha256":"a069c5c9da35b099f1d2bd49337108f320e2a8461744f7e2ea44a88f8c22edef","mime":"image/webp","bytes":195994,"width":306,"height":190,"durationMs":3166,"facing":"front"},"hair":{"url":"/assets/maya-3d/hair.webp","sha256":"c22f5530b7836e85ebaa7c6bc0b50036558eb8122b0e5976d6993ca08ce2544c","mime":"image/webp","bytes":232260,"width":306,"height":190,"durationMs":3166,"facing":"front"},"dance":{"url":"/assets/maya-3d/dance.webp","sha256":"0133d631cd3fbdc8955674dd254f29eef38c646918967f304545e0d0f52faf6f","mime":"image/webp","bytes":231212,"width":306,"height":190,"durationMs":3166,"facing":"front"},"dancestep":{"url":"/assets/maya-3d/dancestep.webp","sha256":"0b52f23c825b0bf7d2047fc9f4c8e2735509228eac8403c4b12952ecfab631d6","mime":"image/webp","bytes":209486,"width":306,"height":190,"durationMs":3166,"facing":"front"},"spin":{"url":"/assets/maya-3d/spin.webp","sha256":"ec83d3d7cd27f7864ce6767eacc109ad04a7582b037a45657cae37f94327489c","mime":"image/webp","bytes":238240,"width":306,"height":190,"durationMs":3166,"facing":"front"},"dupatta":{"url":"/assets/maya-3d/dupatta.webp","sha256":"5254d9bd575f119a787bc3a09fabbe3e350fbd204297433c312aeaeabd278960","mime":"image/webp","bytes":277090,"width":306,"height":190,"durationMs":3166,"facing":"front"},"sit":{"url":"/assets/maya-3d/sit.webp","sha256":"6acd46c61c41eb2fc22e75c9cc9507e9cb29a65c8ff76f80184c629141f9bffe","mime":"image/webp","bytes":177122,"width":255,"height":158,"durationMs":3166,"facing":"front"},"lotus":{"url":"/assets/maya-3d/lotus.webp","sha256":"aed68bc192d96c02b6517e08261aeeff1af4426b8b225467bc5f413c1325a7b7","mime":"image/webp","bytes":183822,"width":255,"height":158,"durationMs":3166,"facing":"front"},"sitfloor":{"url":"/assets/maya-3d/sitfloor.webp","sha256":"e60af1fe25d3649cd3ff6f9c6844307fc8a0485fcc898b2898c3a8ef90304024","mime":"image/webp","bytes":209190,"width":255,"height":158,"durationMs":3166,"facing":"front"},"smilewalk":{"url":"/assets/maya-3d/smilewalk.webp","sha256":"554d76280ae9da5b66bd1b3fc484e8944baaf0190d19166131cbc6c831c4072a","mime":"image/webp","bytes":223672,"width":306,"height":190,"durationMs":3166,"facing":"front"},"fall1":{"url":"/assets/maya-3d/fall1.webp","sha256":"713e8b85f0d7eb4141aafe43aad65b2b351bd0e95e702caf0496a778d4363183","mime":"image/webp","bytes":358290,"width":306,"height":190,"durationMs":3166,"facing":"front"},"fall2":{"url":"/assets/maya-3d/fall2.webp","sha256":"97e5c1a690c507e408ef295e8a4f77f8abc6e3bd6fb62cb7687e56c4e8501896","mime":"image/webp","bytes":266078,"width":306,"height":190,"durationMs":3166,"facing":"front"},"jump":{"url":"/assets/maya-3d/jump.webp","sha256":"086574fb0fee325d0cff16fff9d11991fac5af94fbd6328486e06a311228df50","mime":"image/webp","bytes":367684,"width":131,"height":176,"durationMs":3999,"facing":"front"}};
+const validMediaId=x=>typeof x==="string"&&/^[a-z0-9_-]{1,48}$/.test(x)&&!["__proto__","constructor","prototype"].includes(x);
+const canonicalOrigin=location.origin==="https://toolsmaya.com";
+const mediaUrl=x=>typeof x==="string"&&(/^\/assets\/maya-3d\/[a-z0-9_/-]+\.webp$/.test(x)||/^\/api\/navigation-media\/[a-z0-9_-]{1,48}\/[a-f0-9]{32}\/[a-z0-9_-]{1,48}\.webp$/.test(x));
+function mediaForDraft(){
+  if(!mediaDraft)mediaDraft={version:1,updatedAtMs:Date.now(),defaultCharacter:"maya",characters:{},presets:{}};
+  return mediaDraft;
+}
+function rememberMedia(){
+  localStorage.setItem("tm_admin_navigation_media",JSON.stringify(mediaDraft));
+  saveAndAutoSync();refreshMediaUI();renderCatalog();
+}
+function refreshMediaUI(){
+  const summary=document.getElementById("mediaSummary"),preset=document.getElementById("mediaFestival");
+  summary.textContent=mediaDraft?Object.entries(mediaDraft.characters).map(([id,c])=>id+" ("+Object.keys(c.clips).length+" clips)").join(", ")||"No remote character; bundled Maya remains." :"No remote character; bundled Maya remains.";
+  if(!preset.options.length)for(const f of FESTIVALS){const o=document.createElement("option");o.value=f.id;o.textContent=f.name;preset.appendChild(o);}
+  const rows=document.getElementById("mediaRole");
+  if(!rows.options.length)for(const role of allowedRoles){const o=document.createElement("option");o.value=role;o.textContent=role;rows.appendChild(o);}
+}
+async function loadNavigationConfig({force=false}={}){
+  if(!canonicalOrigin||!adminIdToken||navigationReady&&!force)return;
+  if(navigationRead)return navigationRead;
+  const epoch=sessionEpoch;
+  navigationRead=(async()=>{
+    try{
+      const r=await fetch("/api/navigation-config",{cache:"no-cache"});
+      if(epoch!==sessionEpoch)return;
+      if(r.status===404){const data=await r.json();if(data.error!=="No published navigation configuration")throw Error("Publisher not installed");navigationEtag=null;navigationReady=true;document.getElementById("navPublishStatus").textContent="No dynamic publication yet. Older apps keep static CDN configuration.";return;}
+      if(!r.ok)throw Error("HTTP "+r.status);
+      const data=await r.json(),tag=r.headers.get("etag");
+      if(epoch!==sessionEpoch)return;
+      if(!tag||data.version!==1||!validPayload(data.festival)||!Number.isSafeInteger(data.updatedAtMs)||data.updatedAtMs<navigationPublishedAt)throw Error("Invalid or regressed publication");
+      navigationEtag=tag;navigationReady=true;navigationPublishedAt=data.updatedAtMs;
+      navPublishedSchedules=data.festival.schedules.map(x=>({...x,enabled:x.enabled!==false}));navPublishedRotationSec=data.festival.rotationIntervalSeconds;navConfirmedAt=data.updatedAtMs;
+      navigationDraftRot=data.festival.rotationIntervalSeconds;
+      if(!localDirty){
+        schedules=data.festival.schedules.map(x=>({...x,enabled:x.enabled!==false}));
+        mediaDraft=data.media||null;
+        localStorage.setItem("tm_admin_fest_schedules",JSON.stringify(schedules));
+        localStorage.setItem("tm_admin_navigation_media",JSON.stringify(mediaDraft));
+        renderCatalog();refreshDraftUI();refreshMediaUI();
+      }
+      refreshStatusBadges();
+      document.getElementById("navPublishStatus").textContent="New app configuration published: "+new Date(navigationPublishedAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST. Devices update on their next cached refresh.";
+    }catch{navigationReady=false;document.getElementById("navPublishStatus").textContent="Dynamic publishing endpoint unavailable. Draft retained; static CDN fallback unchanged.";}
+  })().finally(()=>{navigationRead=null;});
+  return navigationRead;
+}
+async function publishNavigation(){
+  if(navigationBusy||!canonicalOrigin||!adminIdToken||!navigationReady)return setSyncStatus("Dynamic publisher unavailable; reload status first.",true);
+  const saved=revision,epoch=sessionEpoch,now=Date.now(),festival=buildPayload(now);
+  const media=mediaDraft&&Object.keys(mediaDraft.characters).length?{...mediaDraft,updatedAtMs:now}:null;
+  if(!validPayload(festival))return setSyncStatus("Invalid festival configuration; no publish.",true);
+  navigationBusy=true;document.getElementById("publishNavBtn").disabled=true;
+  try{
+    const token=await currentToken();
+    if(!token||epoch!==sessionEpoch)throw Error("Owner authorization required");
+    const headers={Authorization:"Bearer "+token,"Content-Type":"application/json",...(navigationEtag?{"If-Match":navigationEtag}:{"If-None-Match":"*"})};
+    const r=await fetch("/api/navigation-config",{method:"PUT",headers,body:JSON.stringify({version:1,updatedAtMs:now,festival,media})});
+    const data=await r.json();
+    if(epoch!==sessionEpoch)return;
+    if(!r.ok||!data.accepted||typeof data.etag!=="string")throw Error(data.error||"Publish failed");
+    navigationEtag=data.etag;navigationPublishedAt=data.updatedAtMs;
+    if(saved===revision){localDirty=false;localStorage.removeItem("tm_admin_pending_sync");}
+    setSyncStatus("Publication accepted. Devices refresh on their next cache check.",false);
+    document.getElementById("navPublishStatus").textContent="Publication accepted: "+new Date(data.updatedAtMs).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST. Global propagation and app refresh are not instantaneous.";
+  }catch(e){navigationReady=false;setSyncStatus("Publish not confirmed: "+String(e.message||"retry after reload").slice(0,160),true);}
+  finally{navigationBusy=false;document.getElementById("publishNavBtn").disabled=false;}
+}
+async function uploadClip(){
+  if(navigationBusy||!canonicalOrigin||!adminIdToken||!navigationReady)return setSyncStatus("Dynamic publisher unavailable; reload status first.",true);
+  const char=document.getElementById("mediaCharacter").value.trim(),label=document.getElementById("mediaLabel").value.trim(),role=document.getElementById("mediaRole").value;
+  const durationMs=Number(document.getElementById("mediaDuration").value),facing=document.getElementById("mediaFacing").value,file=document.getElementById("mediaFile").files[0];
+  if(!validMediaId(char)||!label||label.length>60||!allowedRoles.includes(role)||!Number.isInteger(durationMs)||durationMs<250||durationMs>15000||!file||file.size>2000000||file.size<30)return setSyncStatus("Choose a valid character, animation role and WebP under 2 MB.",true);
+  const draft=mediaForDraft();
+  if(!Object.hasOwn(draft.characters,char)&&Object.keys(draft.characters).length>=8)return setSyncStatus("Maximum 8 remote characters.",true);
+  const epoch=sessionEpoch;navigationBusy=true;document.getElementById("uploadClipBtn").disabled=true;
+  try{
+    const bytes=await file.arrayBuffer();
+    const sha=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
+    const url="/api/navigation-media/"+char+"/"+sha.slice(0,32)+"/"+role+".webp";
+    const token=await currentToken();if(!token||epoch!==sessionEpoch)throw Error("Owner authorization required");
+    const r=await fetch(url,{method:"PUT",headers:{Authorization:"Bearer "+token,"Content-Type":"image/webp"},body:bytes});
+    const x=await r.json();
+    if(epoch!==sessionEpoch)return;
+    if(!r.ok||x.url!==url||x.sha256!==sha||x.bytes!==bytes.byteLength||x.mime!=="image/webp")throw Error(x.error||"Upload not confirmed");
+    const c=Object.hasOwn(draft.characters,char)?draft.characters[char]:{label,clips:{}};c.label=label;
+    c.clips[role]={url,sha256:sha,mime:x.mime,bytes:x.bytes,width:x.width,height:x.height,durationMs,facing};
+    draft.characters[char]=c;
+    if(!Object.hasOwn(draft.characters,draft.defaultCharacter))draft.defaultCharacter=char;
+    document.getElementById("mediaPreview").src=url;rememberMedia();
+    setSyncStatus("Clip uploaded to immutable storage. Add walk and wave, then publish draft.",false);
+  }catch(e){setSyncStatus("Upload not confirmed: "+String(e.message||"unknown error").slice(0,160),true);}
+  finally{navigationBusy=false;document.getElementById("uploadClipBtn").disabled=false;}
+}
+function applyMediaPreset(){
+  const draft=mediaForDraft(),characterId=document.getElementById("mediaCharacter").value.trim(),festival=document.getElementById("mediaFestival").value;
+  const actions=document.getElementById("mediaActions").value.split(",").map(x=>x.trim()).filter(Boolean);
+  const pace=document.getElementById("mediaPace").value;
+  const c=Object.hasOwn(draft.characters,characterId)?draft.characters[characterId]:null;
+  if(!c||!c.clips.walk||!c.clips.wave||actions.some(a=>!allowedRoles.includes(a)||["fall1","fall2"].includes(a)||!Object.hasOwn(c.clips,a))||new Set(actions).size!==actions.length)return setSyncStatus("Character needs walk and wave; select uploaded action roles only.",true);
+  draft.presets[festival]={characterId,actions,pace};rememberMedia();
+}
+function importExistingMaya(){
+  const draft=mediaForDraft();
+  if(!Object.hasOwn(draft.characters,"maya")&&Object.keys(draft.characters).length>=8)return setSyncStatus("Maximum 8 remote characters.",true);
+  const old=Object.hasOwn(draft.characters,"maya")?draft.characters.maya:{label:"Maya",clips:{}};
+  draft.characters.maya={label:old.label,clips:{...existingMayaClips,...old.clips}};
+  if(!Object.hasOwn(draft.characters,draft.defaultCharacter))draft.defaultCharacter="maya";
+  document.getElementById("mediaCharacter").value="maya";document.getElementById("mediaLabel").value="Maya";
+  rememberMedia();setSyncStatus("Existing static Maya clips added locally; no upload needed.",false);
+}
+function setDefaultMedia(){
+  const draft=mediaForDraft(),id=document.getElementById("mediaCharacter").value.trim(),c=Object.hasOwn(draft.characters,id)?draft.characters[id]:null;
+  if(!c||!c.clips.walk||!c.clips.wave)return setSyncStatus("Default character needs walk and wave.",true);
+  draft.defaultCharacter=id;rememberMedia();
+}
+function previewMedia(festivalId){
+  const m=mediaDraft,choice=m?.presets?.[festivalId]?.characterId||m?.defaultCharacter;
+  const url=m?.characters?.[choice]?.clips?.walk?.url;
+  return mediaUrl(url)?url:"/assets/maya-3d/walk.webp";
+}
 
-function toStartMs(d) { return new Date(d + "T00:00:00").getTime(); }
-function toEndMs(d) { return new Date(d + "T23:59:59.999").getTime(); }
-function isoDate(ms) { return new Date(ms).toISOString().slice(0, 10); }
+const IST_OFFSET_MS=19800000;
+function validDate(d) {
+  if(typeof d!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(d))return false;
+  const ms=Date.parse(d+"T00:00:00Z");
+  return Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===d;
+}
+function toStartMs(d) { return validDate(d)?Date.parse(d+"T00:00:00Z")-IST_OFFSET_MS:NaN; }
+function toEndMs(d) { return toStartMs(d)+86400000-1; }
+function isoDate(ms) { return Number.isSafeInteger(ms)?new Date(ms+IST_OFFSET_MS).toISOString().slice(0,10):""; }
 function getPreset(id) { return FESTIVALS.find(f => f.id === id) || FESTIVALS[0]; }
 function getSchedule(id) { return schedules.find(s => s.festivalId === id) || null; }
 
@@ -173,8 +314,7 @@ function get2027ActiveWindow(f) {
 
 // Sort by closest upcoming date from today
 function daysUntilNext(f) {
-  const now = new Date();
-  const todayMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const todayMs = toStartMs(isoDate(Date.now()));
   const r27 = get2027Range(f);
   const sMs = toStartMs(r27.startDate);
   const eMs = toEndMs(r27.endDate);
@@ -185,117 +325,164 @@ function daysUntilNext(f) {
   return Math.round((nextStart - todayMs) / 86400000);
 }
 
-function buildPayload() {
+function buildPayload(updatedAtMs = lastLocalEditAt || cloudDocUpdatedAt || Date.now()) {
   return {
-    version: 1,
-    rotationIntervalSeconds: 120,
-    updatedAtMs: Date.now(),
+    version: 1, rotationIntervalSeconds: navigationDraftRot || publishedRotationSec, updatedAtMs,
     schedules: schedules.filter(s => s.enabled).map(s => {
       const p = getPreset(s.festivalId);
-      return { ...s, name: p.name, effectStyle: p.style, primaryColor: p.primary, palette: p.palette, startDate: isoDate(s.startMs), endDate: isoDate(s.endMs) };
+      const entry={id:s.id,festivalId:s.festivalId,customBadgeText:s.customBadgeText||p.badgeText,
+        startMs:s.startMs,endMs:s.endMs,enabled:true,name:s.name||p.name,
+        effectStyle:s.effectStyle||p.style,primaryColor:s.primaryColor||p.primary,palette:s.palette||p.palette,
+        startDate:isoDate(s.startMs),endDate:isoDate(s.endMs)};
+      for(const key of ["emoji","showMascot","badgeText"]) if(s[key]!==undefined)entry[key]=s[key];
+      return entry;
     })
   };
 }
-
+function validPayload(p) {
+  if(!p||p.version!==1||!Number.isSafeInteger(p.updatedAtMs)||p.updatedAtMs<=0||
+     !Number.isSafeInteger(p.rotationIntervalSeconds)||p.rotationIntervalSeconds<1||p.rotationIntervalSeconds>86400||
+     !Array.isArray(p.schedules)||p.schedules.length>500)return false;
+  const ids=new Set();
+  return p.schedules.every(s=>{if(!s||typeof s.id!=="string"||!/^[a-zA-Z0-9_-]{1,128}$/.test(s.id)||ids.has(s.id)||
+      typeof s.festivalId!=="string"||!/^[a-zA-Z0-9_-]{1,128}$/.test(s.festivalId)||
+      !Number.isSafeInteger(s.startMs)||!Number.isSafeInteger(s.endMs)||s.startMs<0||s.endMs<s.startMs||s.endMs>253402282799999)return false;
+    ids.add(s.id);return true;});
+}
 function setSyncStatus(text, isWarn) {
   const el = document.getElementById("syncPill");
   el.textContent = text;
   el.className = "sync-pill" + (isWarn ? " warn" : "");
 }
-
-async function loadCloudSchedules() {
-  if (!adminIdToken || !adminApiKey) return;
-  try {
-    const res = await fetch(`https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/app_config/festival_nav?key=${encodeURIComponent(adminApiKey)}`, {
-      headers: { Authorization: `Bearer ${adminIdToken}` }
-    });
-    if (!res.ok) return;
-    const doc = await res.json();
-    const raw = doc?.fields?.payloadJson?.stringValue;
-    if (!raw) return;
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed.schedules)) return;
-    const docUpdate = Number(parsed.updatedAtMs || doc?.fields?.updatedAtMs?.integerValue || 0);
-    cloudDocUpdatedAt = docUpdate;
-    const remote = parsed.schedules.map(x => ({ ...x, enabled: x.enabled !== false }));
-
-    // Never lose an unsynced local tick on refresh: if local edit is newer than cloud doc, push it instead.
-    if (localDirty && lastLocalEditAt > docUpdate + 1500) {
-      setSyncStatus("Re-syncing pending changes...", true);
-      saveAndAutoSync();
-      return;
-    }
-    localDirty = false;
-    lastLocalEditAt = 0;
-    localStorage.removeItem("tm_admin_pending_sync");
-    localStorage.removeItem("tm_admin_local_edit_at");
-    cloudSchedules = remote;
-    schedules = remote.map(x => ({ ...x }));
-    localStorage.setItem("tm_admin_fest_schedules", JSON.stringify(schedules));
-    renderCatalog();
-    document.getElementById("jsonOut").value = JSON.stringify(buildPayload(), null, 2);
-    document.getElementById("schedCount").textContent = schedules.filter(x => x.enabled).length;
-    refreshStatusBadges();
-  } catch (e) {
-    // keep local copy if cloud read fails
-  }
-}
-
-function saveAndAutoSync() {
-  lastLocalEditAt = Date.now();
-  localDirty = true;
-  localStorage.setItem("tm_admin_local_edit_at", String(lastLocalEditAt));
-  localStorage.setItem("tm_admin_pending_sync", "1");
-  localStorage.setItem("tm_admin_fest_schedules", JSON.stringify(schedules));
-  const payload = buildPayload();
-  document.getElementById("jsonOut").value = JSON.stringify(payload, null, 2);
-  document.getElementById("schedCount").textContent = schedules.filter(s => s.enabled).length;
+function refreshDraftUI() {
+  document.getElementById("jsonOut").value=JSON.stringify(buildPayload(),null,2);
+  document.getElementById("schedCount").textContent=schedules.filter(x=>x.enabled).length;
   refreshStatusBadges();
-  if (!adminIdToken || !adminApiKey) {
-    setSyncStatus("Saved locally (Sign in to auto-sync)", true);
-    return;
-  }
-  setSyncStatus("Syncing...", true);
-  clearTimeout(syncTimer);
-  syncTimer = setTimeout(async () => {
-    try {
-      const bodyPayload = JSON.stringify(payload, null, 2);
-      const res = await fetch(`https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/app_config/festival_nav?key=${encodeURIComponent(adminApiKey)}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${adminIdToken}` },
-        body: JSON.stringify({ fields: { payloadJson: { stringValue: bodyPayload }, updatedAtMs: { integerValue: String(Date.now()) } } })
-      });
-      if (res.status === 401 || res.status === 403) {
-        lockStudio("Session expired. Sign in again to auto-sync.");
-        return;
-      }
-      if (res.ok) {
-        localDirty = false;
-        localStorage.removeItem("tm_admin_pending_sync");
-        cloudDocUpdatedAt = Date.now();
-        cloudSchedules = payload.schedules.map(x => ({ ...x, enabled: x.enabled !== false }));
-        setSyncStatus("Auto-Synced to App", false);
-      } else {
-        setSyncStatus(`Sync failed (HTTP ${res.status})`, true);
-      }
-      refreshStatusBadges();
-    } catch (e) {
-      setSyncStatus("Offline - saved locally, will retry", true);
-      refreshStatusBadges();
-    }
-  }, 600);
 }
-
+async function loadPublishedSchedules() {
+  if(publishedRead)return publishedRead;
+  publishedRead=(async()=>{
+    try {
+      const res=await fetch("/assets/festival-nav.json",{cache:"no-cache"});
+      if(!res.ok)throw Error("HTTP "+res.status);
+      const parsed=await res.json();
+      if(!validPayload(parsed)||parsed.updatedAtMs<publishedUpdatedAt)throw Error("Invalid/regressed snapshot");
+      publishedUpdatedAt=parsed.updatedAtMs;publishedRotationSec=parsed.rotationIntervalSeconds;
+      publishedSchedules=parsed.schedules.map(s=>({...s,enabled:s.enabled!==false}));
+      if(!localDirty&&!navigationPublishedAt&&!cloudReady){
+        schedules=publishedSchedules.map(x=>({...x}));navigationDraftRot=publishedRotationSec;
+        localStorage.setItem("tm_admin_fest_schedules",JSON.stringify(schedules));renderCatalog();refreshDraftUI();
+      }
+      document.getElementById("publishedStatus").textContent="CDN published: "+new Date(publishedUpdatedAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST";
+      refreshStatusBadges();
+      if(!localDirty&&cloudReady)setSyncStatus(publishedUpdatedAt>=cloudDocUpdatedAt?"Published configuration available; app refresh may be delayed":"Saved to Firebase; awaiting CDN publication",publishedUpdatedAt<cloudDocUpdatedAt);
+    }catch {document.getElementById("publishedStatus").textContent="CDN unavailable; last known publication retained."; }
+  })().finally(()=>{publishedRead=null;});
+  return publishedRead;
+}
+// Public CDN and dynamic config only on normal admin entry. Firestore is
+// accessed exclusively through the explicit legacy controls.
+async function initializeDraft() {
+  if(!initialLoad)initialLoad=(async()=>{await loadPublishedSchedules();await loadNavigationConfig();})();
+  return initialLoad;
+}
+function cloudUrl() {
+  return new URL("https://firestore.googleapis.com/v1/projects/"+FIREBASE_PROJECT_ID+"/databases/(default)/documents/app_config/festival_nav");
+}
+async function currentToken() { return ownerSession.getIdToken(); }
+async function loadCloudSchedules({force=false}={}) {
+  if(!adminIdToken||!adminApiKey||cloudReady&&!force)return;
+  if(readInFlight)return readInFlight;
+  const epoch=sessionEpoch;
+  readInFlight=(async()=>{
+    try {
+      const token=await currentToken();
+      if(epoch!==sessionEpoch||!token)return;
+      const res=await fetch(cloudUrl(),{headers:{Authorization:"Bearer "+token}});
+      if(epoch!==sessionEpoch)return;
+      if(res.status===401||res.status===403){lockStudio("Session expired or unauthorized.");return;}
+      if(!res.ok&&res.status!==404)throw Error("HTTP "+res.status);
+      const doc=res.ok?await res.json():null;
+      const parsed=doc?JSON.parse(doc.fields?.payloadJson?.stringValue):{version:1,rotationIntervalSeconds:120,updatedAtMs:Date.now(),schedules:[]};
+      if(!validPayload(parsed)||doc&&!doc.updateTime)throw Error("Invalid cloud configuration");
+      cloudDocumentVersion=doc?.updateTime||null;
+      cloudDocUpdatedAt=doc?parsed.updatedAtMs:0;
+      cloudSchedules=parsed.schedules.map(x=>({...x,enabled:x.enabled!==false}));
+      cloudReady=true;
+      if(localDirty||navigationPublishedAt){
+        setSyncStatus("Local draft retained. Review before publishing or saving legacy config.",true);
+      }else{
+        schedules=cloudSchedules.map(x=>({...x}));
+        localStorage.setItem("tm_admin_fest_schedules",JSON.stringify(schedules));
+        setSyncStatus("Firebase loaded; checking published configuration.",true);
+      }
+      renderCatalog();refreshDraftUI();
+    }catch {
+      if(epoch===sessionEpoch){cloudReady=false;setSyncStatus("Firebase unavailable. Local draft retained; reload cloud before saving.",true);}
+    }
+  })().finally(()=>{readInFlight=null;});
+  return readInFlight;
+}
+function saveAndAutoSync() {
+  lastLocalEditAt=Math.max(Date.now(),lastLocalEditAt+1,cloudDocUpdatedAt+1);
+  ++revision;localDirty=true;
+  localStorage.setItem("tm_admin_local_edit_at",String(lastLocalEditAt));
+  localStorage.setItem("tm_admin_pending_sync","1");
+  localStorage.setItem("tm_admin_fest_schedules",JSON.stringify(schedules));
+  refreshDraftUI();
+  clearTimeout(syncTimer);
+  if(!adminIdToken){setSyncStatus("Saved as local draft. Sign in to publish.",true);return;}
+  setSyncStatus("Draft saved locally. Publish explicitly when ready.",true);
+}
+async function flushDraft() {
+  if(syncInFlight||!cloudReady||!adminIdToken)return;
+  const epoch=sessionEpoch, savedRevision=revision, payload=buildPayload(Math.max(Date.now(),cloudDocUpdatedAt+1));
+  const text=JSON.stringify(payload);
+  if(!validPayload(payload)||new TextEncoder().encode(text).length>100000){setSyncStatus("Invalid or too large schedule. No write.",true);return;}
+  syncInFlight=true;
+  let committed=false;
+  try {
+    const token=await currentToken();
+    if(epoch!==sessionEpoch||!token)return;
+    const url=cloudUrl();
+    if(cloudDocumentVersion)url.searchParams.set("currentDocument.updateTime",cloudDocumentVersion);
+    else url.searchParams.set("currentDocument.exists","false");
+    const res=await fetch(url,{method:"PATCH",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
+      body:JSON.stringify({fields:{payloadJson:{stringValue:text},updatedAtMs:{integerValue:String(payload.updatedAtMs)}}})});
+    if(epoch!==sessionEpoch)return;
+    if(res.status===401||res.status===403){lockStudio("Session expired. Sign in again.");return;}
+    if(res.status===409||res.status===412){cloudReady=false;setSyncStatus("Cloud changed elsewhere. Reload cloud and review retained draft.",true);return;}
+    if(!res.ok)throw Error("HTTP "+res.status);
+    const result=await res.json();
+    if(epoch!==sessionEpoch)return;
+    if(!result.updateTime)throw Error("Missing write confirmation");
+    cloudDocumentVersion=result.updateTime;cloudDocUpdatedAt=payload.updatedAtMs;
+    cloudSchedules=payload.schedules.map(x=>({...x}));
+    committed=true;
+    if(savedRevision===revision){
+      setSyncStatus("Legacy Firebase configuration saved; static CDN awaits a normal release.",true);
+    }
+    refreshStatusBadges();
+  }catch {
+    if(epoch===sessionEpoch){cloudReady=false;setSyncStatus("Save unconfirmed. Draft retained; reload cloud before retry.",true);}
+  }finally {
+    syncInFlight=false;
+    if(epoch===sessionEpoch&&committed&&savedRevision!==revision)setSyncStatus("Legacy save finished; newer edits retained locally.",true);
+  }
+}
 window.updateFestivalDate = (id, field, val) => {
-  if (!val) return;
+  if (!validDate(val)||!["startMs","endMs"].includes(field)) return;
   const p = getPreset(id);
-  const def = get2027Range(p);
+  const def = get2027ActiveWindow(p);
   let s = getSchedule(id);
+  const isNew=!s;
   if (!s) {
     s = { id: `${id}_${Date.now()}`, festivalId: id, customBadgeText: p.badgeText, startMs: toStartMs(def.startDate), endMs: toEndMs(def.endDate), enabled: true };
-    schedules.push(s);
   }
-  s[field] = field === "startMs" ? toStartMs(val) : toEndMs(val);
+  const ms = field === "startMs" ? toStartMs(val) : toEndMs(val);
+  if((field==="startMs"&&ms>s.endMs)||(field==="endMs"&&ms<s.startMs)){setSyncStatus("Start date must not exceed end date.",true);renderCatalog();return;}
+  s[field] = ms;
+  if(isNew)schedules.push(s);
   s.enabled = true;
   saveAndAutoSync();
   renderCatalog();
@@ -303,7 +490,7 @@ window.updateFestivalDate = (id, field, val) => {
 
 window.toggleFestival = (id, checked) => {
   const p = getPreset(id);
-  const def = get2027Range(p);
+  const def = get2027ActiveWindow(p);
   let s = getSchedule(id);
   if (!s) {
     s = { id: `${id}_${Date.now()}`, festivalId: id, customBadgeText: p.badgeText, startMs: toStartMs(def.startDate), endMs: toEndMs(def.endDate), enabled: checked };
@@ -370,8 +557,9 @@ function renderCatalog() {
   document.getElementById("catalogGrid").innerHTML = list.map(f => {
     const s = getSchedule(f.id);
     const r27 = get2027Range(f);
-    const startVal = s ? isoDate(s.startMs) : r27.startDate;
-    const endVal = s ? isoDate(s.endMs) : r27.endDate;
+    const window = get2027ActiveWindow(f);
+    const startVal = s ? isoDate(s.startMs) : window.startDate;
+    const endVal = s ? isoDate(s.endMs) : window.endDate;
     const isOn = !!(s && s.enabled);
     const isLive = isOn && now >= s.startMs && now <= s.endMs;
     const dLeft = daysUntilNext(f);
@@ -392,7 +580,7 @@ function renderCatalog() {
           <span class="mascot-prop">${f.emoji || "✨"}</span>
           <span class="mascot-zzz">Z</span>
           <span class="mascot-zzz z2">z</span>
-          <img src="/assets/maya-3d/walk.webp" alt="Maya 3D" loading="lazy" />
+          <img src="${previewMedia(f.id)}" alt="Maya 3D" loading="lazy" />
         </div>
         <canvas class="fx-overflow mini-fx" data-id="${f.id}"></canvas>
         <div class="glassy-pill" data-active-tab="0" style="--dome-x:10%;">
@@ -683,169 +871,29 @@ function drawAll(ts) {
   requestAnimationFrame(drawAll);
 }
 
-function unlockStudio(token, apiKey) {
-  adminIdToken = token || "";
-  adminApiKey = apiKey || "";
-  if (token) {
-    sessionStorage.setItem("tm_fest_id_token", token);
-    localStorage.setItem("tm_fest_id_token", token);
-    localStorage.setItem("tm_fest_login_at", String(Date.now()));
-  }
-  if (apiKey) {
-    sessionStorage.setItem("tm_fest_api_key", apiKey);
-    localStorage.setItem("tm_fest_api_key", apiKey);
-  }
+function unlockStudio(token,apiKey) {
+  adminIdToken=token||"";adminApiKey=apiKey||"";
   document.getElementById("authGate").classList.add("hidden");
   document.getElementById("adminApp").classList.remove("hidden");
-  setSyncStatus(token ? "Auto-Sync Connected" : "Local Preview Mode", !token);
+  setSyncStatus("Owner verified. Edits stay local until published.",false);
 }
-
 function lockStudio(msg) {
-  adminIdToken = "";
-  sessionStorage.removeItem("tm_fest_id_token");
-  sessionStorage.removeItem("tm_fest_api_key");
-  localStorage.removeItem("tm_fest_id_token");
-  localStorage.removeItem("tm_fest_api_key");
-  localStorage.removeItem("tm_fest_login_at");
+  ++sessionEpoch;cloudReady=false;navigationReady=false;initialLoad=null;clearTimeout(syncTimer);
+  adminIdToken="";adminApiKey="";
   document.getElementById("adminApp").classList.add("hidden");
   document.getElementById("authGate").classList.remove("hidden");
-  document.getElementById("authErr").textContent = msg || "";
+  document.getElementById("authErr").textContent=msg||"Owner login required.";
 }
-
-const isLocalhost = location.hostname === "localhost" || location.hostname === "127.0.0.1";
-let auth = null;
-let firebaseApiKey = "";
-
-async function handleSignedInUser(user) {
-  const email = (user.email || "").toLowerCase();
-  if (!ADMIN_EMAILS.includes(email)) {
-    await auth.signOut();
-    lockStudio("Access denied: unauthorized Gmail account (" + email + ").");
-    return;
-  }
-  const token = await user.getIdToken(true);
-  unlockStudio(token, firebaseApiKey);
-  await loadCloudSchedules();
-}
-
-async function initFirebaseAuth() {
-  if (typeof firebase === "undefined") return;
-  try {
-    const res = await fetch("/__/firebase/init.json", { cache: "no-store" });
-    if (!res.ok) {
-      if (!isLocalhost) document.getElementById("authErr").textContent = "Firebase init config unavailable.";
-      return;
-    }
-    const cfg = await res.json();
-    firebaseApiKey = cfg.apiKey || "";
-    if (!firebase.apps.length) firebase.initializeApp(cfg);
-    auth = firebase.auth();
-    auth.getRedirectResult().then(cred => {
-      if (cred && cred.user) return handleSignedInUser(cred.user);
-    }).catch(err => {
-      if (!isLocalhost) document.getElementById("authErr").textContent = "Redirect sign-in failed: " + (err?.message || "unknown error");
-    });
-    auth.onAuthStateChanged(async (user) => {
-      if (!user) {
-        // Keep a fresh first-party handoff token alive even if Firebase Auth persistence is partitioned
-        const handoffAge = Date.now() - Number(localStorage.getItem("tm_fest_login_at") || 0);
-        if (adminIdToken && handoffAge < 55 * 60 * 1000) return;
-        if (!isLocalhost) lockStudio("");
-        return;
-      }
-      await handleSignedInUser(user);
-    });
-  } catch (err) {
-    if (!isLocalhost) document.getElementById("authErr").textContent = "Failed to initialize Google Sign-In.";
-  }
-}
-
-// Restore session handed off by /admin-login.html (avoids partitioned sessionStorage issues)
-(function restoreHandoff() {
-  try {
-    const tok = localStorage.getItem("tm_fest_id_token") || "";
-    const key = localStorage.getItem("tm_fest_api_key") || "";
-    const at = Number(localStorage.getItem("tm_fest_login_at") || 0);
-    if (tok && key && at && Date.now() - at < 55 * 60 * 1000) {
-      unlockStudio(tok, key);
-      loadCloudSchedules();
-    } else if (tok) {
-      localStorage.removeItem("tm_fest_id_token");
-    }
-  } catch (e) {}
-})();
-
-initFirebaseAuth();
-
-function makeProvider() {
-  const provider = new firebase.auth.GoogleAuthProvider();
-  provider.setCustomParameters({ prompt: "select_account" });
-  return provider;
-}
-
-document.getElementById("passwordLoginForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const errEl = document.getElementById("authErr");
-  const btn = document.getElementById("passwordLoginBtn");
-  errEl.textContent = "";
-  if (!auth) { errEl.textContent = "Firebase Auth SDK not ready yet. Please wait a second and retry."; return; }
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-  btn.disabled = true; btn.textContent = "Signing in...";
-  try {
-    const cred = await auth.signInWithEmailAndPassword(email, password);
-    await handleSignedInUser(cred.user);
-  } catch (err) {
-    const code = err?.code || "";
-    if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
-      errEl.textContent = "Invalid email or password. Set/reset your password first, then try again.";
-    } else {
-      errEl.textContent = err?.message || "Login failed.";
-    }
-  } finally {
-    btn.disabled = false; btn.textContent = "Login with Gmail & Password";
-  }
+let ownerAuthorized=false;
+const unsubscribeOwner=ownerSession.subscribe(async state=>{
+  if(!state.authorized){if(ownerAuthorized){ownerAuthorized=false;lockStudio("Owner session ended.");}return;}
+  if(ownerAuthorized)return;ownerAuthorized=true;
+  try{const token=await ownerSession.getIdToken();const cfg=ownerSession.getConfig();if(!ownerAuthorized||!cfg||cfg.projectId!==FIREBASE_PROJECT_ID)throw Error("Owner verification failed");
+    unlockStudio(token,cfg.apiKey);await initializeDraft();
+  }catch{ownerAuthorized=false;lockStudio("Owner verification failed.");}
 });
-
-document.getElementById("googleSignInBtn").addEventListener("click", async () => {
-  const errEl = document.getElementById("authErr");
-  const btn = document.getElementById("googleSignInBtn");
-  errEl.textContent = "";
-  if (!auth) { errEl.textContent = "Firebase Auth SDK not ready yet. Please wait a second and retry."; return; }
-  btn.disabled = true; btn.textContent = "Redirecting to Google Sign-In...";
-  location.href = "/admin-login.html";
-});
-
-document.getElementById("redirectSignInBtn").addEventListener("click", async () => {
-  const errEl = document.getElementById("authErr");
-  const btn = document.getElementById("redirectSignInBtn");
-  errEl.textContent = "";
-  if (!auth) { errEl.textContent = "Firebase Auth SDK not ready yet. Please wait a second and retry."; return; }
-  btn.disabled = true; btn.textContent = "Opening Google Popup...";
-  try {
-    await auth.signInWithPopup(makeProvider());
-  } catch (err) {
-    const code = err?.code || "";
-    if (code === "auth/popup-closed-by-user" || code === "auth/popup-blocked") {
-      errEl.textContent = "Popup was closed or blocked. Please use 'Continue with Google' (redirect) instead.";
-    } else {
-      errEl.textContent = err?.message || "Google sign-in failed.";
-    }
-  } finally {
-    btn.disabled = false; btn.textContent = "Sign in with Popup (new window)";
-  }
-});
-
-if (isLocalhost) {
-  const lb = document.getElementById("localBypassBtn");
-  lb.classList.remove("hidden");
-  lb.onclick = () => unlockStudio("", "");
-}
-
-document.getElementById("logoutBtn").onclick = async () => {
-  if (auth && auth.currentUser) await auth.signOut();
-  lockStudio("Signed out.");
-};
+window.addEventListener("pagehide",()=>{unsubscribeOwner();clearTimeout(syncTimer);},{once:true});
+document.getElementById("logoutBtn").onclick=()=>ownerSession.signOut();
 document.getElementById("themeBtn").onclick = () => {
   previewDark = !previewDark;
   document.body.classList.toggle("light-preview", !previewDark);
@@ -868,40 +916,23 @@ document.getElementById("autoAllBtn")?.addEventListener("click", () => {
       enabled: true,
     };
   });
-  saveAndSync();
+  saveAndAutoSync();
   renderCatalog();
   refreshStatusBadges();
-  setSyncStatus(`All ${FESTIVALS.length} festivals enabled (3d before → 1d after) — 1 Firestore write!`);
+
 });
 
-function buildDefaultAutoSchedules() {
-  const nowTs = Date.now();
-  return FESTIVALS.map(f => {
-    const win = get2027ActiveWindow(f);
-    return {
-      id: `${f.id}_${nowTs}`,
-      festivalId: f.id,
-      customBadgeText: f.badgeText,
-      startMs: toStartMs(win.startDate),
-      endMs: toEndMs(win.endDate),
-      enabled: true,
-    };
-  });
-}
-
-if (adminIdToken && adminApiKey) { unlockStudio(adminIdToken, adminApiKey); loadCloudSchedules(); }
-// Ensure every festival is pre-scheduled with 3d before -> 1d after and ticked ON by default
-{
-  const existingIds = new Set(schedules.map(s => s.festivalId));
-  let added = false;
-  for (const def of buildDefaultAutoSchedules()) {
-    if (!existingIds.has(def.festivalId)) {
-      schedules.push(def);
-      added = true;
-    }
-  }
-  if (added) localStorage.setItem("tm_admin_fest_schedules", JSON.stringify(schedules));
-}
+document.getElementById("retryDraftBtn").onclick=()=>{if(cloudReady)flushDraft();else setSyncStatus("Reload cloud first, then review and save legacy config.",true);};
+document.getElementById("publishNavBtn").onclick=publishNavigation;
+document.getElementById("uploadClipBtn").onclick=uploadClip;
+document.getElementById("applyPresetBtn").onclick=applyMediaPreset;
+document.getElementById("defaultMediaBtn").onclick=setDefaultMedia;
+document.getElementById("importMayaBtn").onclick=importExistingMaya;
+document.getElementById("removePresetBtn").onclick=()=>{if(mediaDraft){delete mediaDraft.presets[document.getElementById("mediaFestival").value];rememberMedia();}};
+document.getElementById("refreshNavBtn").onclick=()=>loadNavigationConfig({force:true});
+refreshMediaUI();
+document.getElementById("reloadCloudBtn").onclick=()=>{if(!syncInFlight)loadCloudSchedules({force:true});};
+document.getElementById("refreshPublishedBtn").onclick=loadPublishedSchedules;
 renderRegions();
 renderCatalog();
 document.getElementById("jsonOut").value = JSON.stringify(buildPayload(), null, 2);
@@ -910,14 +941,15 @@ requestAnimationFrame(drawAll);
 
 
 // ===== Cloud Sync & Live Animation Status Badges =====
+function activePublishedSchedules(){return navPublishedSchedules||publishedSchedules;}
 function getCloudEntry(id) {
-  return (cloudSchedules || []).find(x => x.festivalId === id && x.enabled !== false) || null;
+  return activePublishedSchedules().find(x => x.festivalId === id && x.enabled !== false) || null;
 }
 
 function computeLiveCloudState(nowMs) {
-  const rotationSec = 120;
+  const rotationSec = navPublishedSchedules?navPublishedRotationSec:publishedRotationSec;
   const intervalMs = rotationSec * 1000;
-  const live = (cloudSchedules || [])
+  const live = activePublishedSchedules()
     .filter(x => x.enabled !== false && Number(x.startMs) <= nowMs && nowMs <= Number(x.endMs))
     .sort((a, b) => Number(a.startMs) - Number(b.startMs));
   const currentId = live.length === 0 ? null
@@ -938,12 +970,12 @@ function refreshStatusBadges() {
     const isLocalOn = !!(local && local.enabled);
     const parts = [];
     if (cloud && liveIds.has(id)) {
-      parts.push(`<span class="status-badge live-now"><i class="pulse-dot"></i>LIVE IN APP NOW</span>`);
+      parts.push(`<span class="status-badge live-now"><i class="pulse-dot"></i>PUBLISHED ACTIVE WINDOW</span>`);
       parts.push(currentId === id
-        ? `<span class="status-badge animating">▶ Live This Animation</span>`
-        : `<span class="status-badge rotating">↻ Rotating in App</span>`);
+        ? `<span class="status-badge animating">▶ Rotation Preview</span>`
+        : `<span class="status-badge rotating">↻ Published Rotation</span>`);
     } else if (cloud) {
-      parts.push(`<span class="status-badge synced">✓ Synced to App</span>`);
+      parts.push(`<span class="status-badge synced">✓ Published to CDN</span>`);
       parts.push(`<span class="status-badge scheduled-badge">Scheduled</span>`);
     } else if (isLocalOn) {
       parts.push(`<span class="status-badge pending">${localDirty ? "⟳ Syncing..." : "Pending Sync"}</span>`);
@@ -958,10 +990,10 @@ function refreshStatusBadges() {
     const anim = live.find(x => x.festivalId === currentId);
     const animPreset = anim ? getPreset(anim.festivalId) : null;
     sum.innerHTML = `
-      <span class="summary-pill synced">✓ Synced to App: ${cloudSchedules.length}</span>
-      <span class="summary-pill ${live.length ? "live-now" : "off"}"><i class="pulse-dot"></i>Live in App Now: ${live.length}</span>
-      <span class="summary-pill animating">${animPreset ? `${animPreset.emoji} Live This Animation: ${animPreset.name}` : "No active animation"}</span>
-      <span class="summary-pill off">Cloud updated: ${cloudDocUpdatedAt ? new Date(cloudDocUpdatedAt).toLocaleTimeString() : "not yet"}</span>`;
+      <span class="summary-pill synced">✓ Published to CDN: ${activePublishedSchedules().length}</span>
+      <span class="summary-pill ${live.length ? "live-now" : "off"}"><i class="pulse-dot"></i>Published Active: ${live.length}</span>
+      <span class="summary-pill animating">${animPreset ? `${animPreset.emoji} Rotation Preview: ${animPreset.name}` : "No active animation"}</span>
+      <span class="summary-pill off">${navPublishedSchedules?"Dynamic config":"Legacy CDN"} updated: ${(navConfirmedAt||publishedUpdatedAt) ? new Date(navConfirmedAt||publishedUpdatedAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}) : "not yet"}</span>`;
   }
 }
 setInterval(refreshStatusBadges, 5000);
@@ -994,3 +1026,5 @@ document.getElementById("catalogGrid").addEventListener("change", (e) => {
   const dateId = t.getAttribute && t.getAttribute("data-date-id");
   if (dateId) updateFestivalDate(dateId, t.getAttribute("data-date-field"), t.value);
 });
+
+})();

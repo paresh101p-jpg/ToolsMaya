@@ -1,29 +1,8 @@
-const SAMPLE = {
-  daily: { users: '1,420', clicks: '890', impr: '12,400', pages: '2.4', time: '2m 34s', trend: [980,1120,1050,1290,1340,1210,1420], labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] },
-  monthly: { users: '38,400', clicks: '24,150', impr: '210,000', pages: '2.7', time: '2m 48s', trend: [18200,22400,26800,31500,34900,38400], labels: ['Jul','Aug','Sep','Oct','Nov','Dec'] },
-  yearly: { users: '312,000', clicks: '198,400', impr: '1.8M', pages: '2.6', time: '2m 41s', trend: [42000,88000,145000,210000,265000,312000], labels: ['2021','2022','2023','2024','2025','2026'] },
-  platforms: [
-    { name: 'Google Search', pct: 64, color: '#6366f1' },
-    { name: 'Direct', pct: 19, color: '#22c55e' },
-    { name: 'WhatsApp / Pinterest / IG', pct: 11, color: '#f59e0b' },
-    { name: 'YouTube / Other', pct: 6, color: '#38bdf8' }
-  ],
-  countries: [
-    ['United States', 14200], ['India', 9800], ['United Kingdom', 3400], ['Canada', 2600], ['Germany', 2100]
-  ],
-  keywords: [
-    ['w4 withholding calculator', 4.2, 18500, 1420], ['pdf watermark tool', 6.1, 12400, 980], ['cps test', 8.4, 15200, 860], ['amazon fba calculator', 5.7, 9800, 740]
-  ],
-  tools: [
-    ['US W-4 Tax Withholding Calculator', 6420, '3m 12s'],
-    ['PDF Watermark & Custom Stamp Tool', 5190, '2m 54s'],
-    ['Profit Margin, Markup & Discount Calculator', 4850, '2m 28s'],
-    ['Amazon FBA Profit & Fee Calculator', 4210, '3m 05s']
-  ]
-};
-
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbz7O3p9Yn8DTLVhBGNjVYXobmgcY3nU1DTKHW2PnNJNtxg5U5agNWJ61SNQB0nWxdRI/exec';
-
+(() => {
+const session=window.ToolsMayaOwnerSession;
+if(window.parent===window||!session){location.replace("/Paresh101p?panel=analytics");return;}
+const SAMPLE={};
+const escapeHtml=x=>String(x??"-").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 let currentRange = 'monthly';
 let liveData = null;
 
@@ -138,14 +117,14 @@ function setDelta(elId, cur, prev, suffixLabel, isTime) {
 
 function render() {
   const src = liveData || SAMPLE;
-  const d = src[currentRange] || SAMPLE[currentRange] || {};
+  const d = src[currentRange] || {};
   document.getElementById('kUsers').textContent = d.users ?? '-';
   const viewsEl = document.getElementById('kViews');
   let vTotal = null;
   if (Array.isArray(d.views)) {
     vTotal = d.views.reduce((s, n) => s + (Number(n) || 0), 0);
   } else if (d.views !== undefined && d.views !== null && d.views !== '') {
-    vTotal = Number(d.views);
+    vTotal = d.views == null ? null : Number(d.views);
   }
   if (viewsEl) {
     viewsEl.textContent = (vTotal !== null && Number.isFinite(vTotal)) ? fmtNum(vTotal) : '-';
@@ -193,8 +172,8 @@ function render() {
     const row = document.createElement('div'); row.className = 'bar-row';
     const pct = Math.max(0, Math.min(100, Number(p.pct)||0));
     const name = String(p.name||'Unknown');
-    const color = p.color || '#6366f1';
-    row.innerHTML = `<div class="bar-head"><span>${name}</span><span>${pct}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color};"></div></div>`;
+    const color = /^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:'#6366f1';
+    row.innerHTML = `<div class="bar-head"><span>${escapeHtml(name)}</span><span>${pct}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color};"></div></div>`;
     pw.appendChild(row);
   });
 
@@ -203,7 +182,7 @@ function render() {
   if (!countries.length) { cb.innerHTML = '<tr><td colspan="2" style="color:var(--muted);">No country data yet.</td></tr>'; }
   countries.forEach(([c, u]) => {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${c}</td><td class="num">${fmtNum(u)}</td>`;
+    tr.innerHTML = `<td>${escapeHtml(c)}</td><td class="num">${escapeHtml(fmtNum(u))}</td>`;
     cb.appendChild(tr);
   });
 
@@ -212,11 +191,11 @@ function render() {
     gcb.replaceChildren();
     const gscCountries = (src.gscCountries && src.gscCountries.length) ? src.gscCountries : [];
     if (!gscCountries.length) {
-      gcb.innerHTML = '<tr><td colspan="3" style="color:var(--muted);">Apps Script me gscCountries add karne par yahan GSC countries (Impr. & Clicks) dikhengi.</td></tr>';
+      gcb.innerHTML = '<tr><td colspan="3" style="color:var(--muted);">No Search Console country data available.</td></tr>';
     } else {
       gscCountries.forEach(([c, im, cl]) => {
         const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${c}</td><td class="num">${fmtNum(im)}</td><td class="num">${fmtNum(cl)}</td>`;
+        tr.innerHTML = `<td>${escapeHtml(c)}</td><td class="num">${escapeHtml(fmtNum(im))}</td><td class="num">${escapeHtml(fmtNum(cl))}</td>`;
         gcb.appendChild(tr);
       });
     }
@@ -224,10 +203,10 @@ function render() {
 
   const kb = document.getElementById('keywordsBody'); kb.replaceChildren();
   const keywords = (src.keywords && src.keywords.length) ? src.keywords : [];
-  if (!keywords.length) { kb.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">No Search Console keyword data yet. (GSC access needed in Apps Script)</td></tr>'; }
+  if (!keywords.length) { kb.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">No Search Console keyword data yet.</td></tr>'; }
   keywords.forEach(([k, pos, im, cl]) => {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${k}</td><td class="num">${pos ?? '-'}</td><td class="num">${fmtNum(im)}</td><td class="num">${fmtNum(cl)}</td>`;
+    tr.innerHTML = `<td>${escapeHtml(k)}</td><td class="num">${escapeHtml(pos ?? '-')}</td><td class="num">${escapeHtml(fmtNum(im))}</td><td class="num">${escapeHtml(fmtNum(cl))}</td>`;
     kb.appendChild(tr);
   });
 
@@ -236,7 +215,7 @@ function render() {
   if (!tools.length) { tb.innerHTML = '<tr><td colspan="3" style="color:var(--muted);">No page data yet.</td></tr>'; }
   tools.forEach(([n, v, t]) => {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${n}</td><td class="num">${fmtNum(v)}</td><td class="num">${t ?? '-'}</td>`;
+    tr.innerHTML = `<td>${escapeHtml(n)}</td><td class="num">${escapeHtml(fmtNum(v))}</td><td class="num">${escapeHtml(t ?? '-')}</td>`;
     tb.appendChild(tr);
   });
 
@@ -262,13 +241,13 @@ function render() {
 
   const ws = src.webStories || {};
   const wsImprEl = document.getElementById('wsImpr');
-  if (wsImprEl) wsImprEl.textContent = fmtNum(ws.impressions ?? 0);
+  if (wsImprEl) wsImprEl.textContent = fmtNum(ws.impressions);
   const wsClicksEl = document.getElementById('wsClicks');
-  if (wsClicksEl) wsClicksEl.textContent = fmtNum(ws.clicks ?? 0);
+  if (wsClicksEl) wsClicksEl.textContent = fmtNum(ws.clicks);
   const wsViewsEl = document.getElementById('wsViews');
-  if (wsViewsEl) wsViewsEl.textContent = fmtNum(ws.views ?? 0);
+  if (wsViewsEl) wsViewsEl.textContent = fmtNum(ws.views);
   const wsUsersEl = document.getElementById('wsUsers');
-  if (wsUsersEl) wsUsersEl.textContent = fmtNum(ws.users ?? 0);
+  if (wsUsersEl) wsUsersEl.textContent = fmtNum(ws.users);
 
   const wsp = document.getElementById('wsPlatformsBody');
   if (wsp) {
@@ -282,7 +261,7 @@ function render() {
         const u = Array.isArray(p) ? p[1] : (p.users ?? 0);
         const v = Array.isArray(p) ? p[2] : (p.views ?? 0);
         const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${name}</td><td class="num">${fmtNum(u)}</td><td class="num">${fmtNum(v)}</td>`;
+        tr.innerHTML = `<td>${escapeHtml(name)}</td><td class="num">${escapeHtml(fmtNum(u))}</td><td class="num">${escapeHtml(fmtNum(v))}</td>`;
         wsp.appendChild(tr);
       });
     }
@@ -300,7 +279,7 @@ function render() {
         const im = Array.isArray(c) ? c[1] : (c.impressions ?? 0);
         const cl = Array.isArray(c) ? c[2] : (c.clicks ?? 0);
         const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${name}</td><td class="num">${fmtNum(im)}</td><td class="num">${fmtNum(cl)}</td>`;
+        tr.innerHTML = `<td>${escapeHtml(name)}</td><td class="num">${escapeHtml(fmtNum(im))}</td><td class="num">${escapeHtml(fmtNum(cl))}</td>`;
         wsc.appendChild(tr);
       });
     }
@@ -308,84 +287,51 @@ function render() {
 
   const ts = document.getElementById('lastUpdated');
   const fmtTime12 = (iso) => new Date(iso).toLocaleString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
-  if (ts) ts.textContent = src.fetchedAt ? ('Last updated: ' + fmtTime12(src.fetchedAt)) : (liveData ? 'Live data loaded.' : 'Sample preview (connect Apps Script for live data).');
+  if (ts) ts.textContent = src.fetchedAt ? ('Last updated: ' + fmtTime12(src.fetchedAt)) : 'No live data loaded.';
 }
 
-function unlock() {
-  const val = document.getElementById('pinInput').value.trim();
-  if (val === 'Paresh@2026') {
-    sessionStorage.setItem('tm_admin_ok', '1');
-    document.getElementById('lockScreen').style.display = 'none';
-    document.getElementById('app').style.display = 'grid';
-    let savedUrl = localStorage.getItem('tm_gas_url') || GAS_URL;
-    if (!savedUrl.includes('AKfycbz7O3p9Yn8DTLVhBGNjVYXobmgcY3nU1DTKHW2PnNJNtxg5U5agNWJ61SNQB0nWxdRI')) {
-      savedUrl = GAS_URL;
-      localStorage.setItem('tm_gas_url', GAS_URL);
-    }
-    document.getElementById('gasUrl').value = savedUrl;
-    render();
-    document.getElementById('fetchLiveBtn').click();
-  } else {
-    document.getElementById('lockErr').textContent = 'Wrong passkey. Access denied.';
-  }
+let authorized=false,available=false,active=true,inFlight=null,controller=null,epoch=0;
+const cache=new Map(),status=document.getElementById('liveStatus');
+function clear(){
+  ++epoch;controller?.abort();controller=null;inFlight=null;cache.clear();liveData=null;
+  document.getElementById('app').style.display='none';document.getElementById('lockScreen').style.display='block';render();
 }
-
-document.getElementById('unlockBtn').addEventListener('click', unlock);
-document.getElementById('pinInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') unlock(); });
-document.getElementById('lockNowBtn').addEventListener('click', () => {
-  sessionStorage.removeItem('tm_admin_ok');
-  location.reload();
-});
-
-document.querySelectorAll('[data-range]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('[data-range]').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentRange = btn.dataset.range;
-    render();
-  });
-});
-
-document.getElementById('fetchLiveBtn').addEventListener('click', async () => {
-  const url = document.getElementById('gasUrl').value.trim();
-  if (!url) return;
-  localStorage.setItem('tm_gas_url', url);
-  const status = document.getElementById('liveStatus');
-  status.textContent = 'Live GA4 data fetch ho raha hai...';
-  status.style.color = 'var(--muted)';
-  try {
-    const res = await fetch(url, { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    if (data && data.error) throw new Error(data.error);
-    liveData = { ...normalizeLiveData(data), fetchedAt: new Date().toISOString() };
-    const recTime = new Date(data.generatedAt || liveData.fetchedAt).toLocaleString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
-    const gscNote = data && data.gscError ? ' (GSC keywords/impressions unavailable: ' + String(data.gscError).slice(0,120) + ')' : '';
-    status.textContent = `Live data loaded successfully • Last data received: ${recTime}${gscNote}`;
-    status.style.color = data && data.gscError ? '#f59e0b' : 'var(--green)';
-    render();
-  } catch (err) {
-    status.textContent = 'Live data fetch nahi ho paya: ' + err.message + '. (Apps Script URL / access check karein)';
-    status.style.color = 'var(--red)';
-  }
-});
-
-if (sessionStorage.getItem('tm_admin_ok') === '1') {
-  document.getElementById('lockScreen').style.display = 'none';
-  document.getElementById('app').style.display = 'grid';
-  let savedUrl = localStorage.getItem('tm_gas_url') || GAS_URL;
-  if (!savedUrl.includes('AKfycbz7O3p9Yn8DTLVhBGNjVYXobmgcY3nU1DTKHW2PnNJNtxg5U5agNWJ61SNQB0nWxdRI')) {
-    savedUrl = GAS_URL;
-    localStorage.setItem('tm_gas_url', GAS_URL);
-  }
-  document.getElementById('gasUrl').value = savedUrl;
-  render();
-  document.getElementById('fetchLiveBtn').click();
+async function fetchSelected(force=false){
+  if(!authorized||!available||!active)return;
+  const range=currentRange,cached=cache.get(range);
+  if(!force&&cached&&Date.now()-cached.at<5*60*1000){liveData=cached.data;render();return;}
+  if(inFlight)return;
+  const myEpoch=epoch;controller=new AbortController();
+  const signal=controller.signal;
+  document.getElementById('fetchLiveBtn').disabled=true;status.textContent='Loading owner-authorized Google data…';
+  inFlight=(async()=>{
+    try{
+      const token=await session.getGoogleAccessToken();
+      if(!authorized||myEpoch!==epoch)return;
+      const data=await window.ToolsMayaGoogleAnalytics.load(range,token,{signal});
+      if(!authorized||myEpoch!==epoch)return;
+      cache.set(range,{data,at:Date.now()});
+      if(currentRange===range){liveData=data;render();}
+      status.textContent='Google data loaded · Search Console through '+data.searchEndDate+(data.errors.length?' · unavailable: '+data.errors.join(', '):'');
+    }catch(e){
+      if(myEpoch!==epoch)return;
+      if(e.status===401){session.clearGoogleAccess();status.textContent='Google access expired. Reconnect Analytics.';}
+      else if(e.name!=='AbortError')status.textContent='Google reports unavailable. Check Analytics/Search Console read-only access; no sample data is displayed.';
+    }finally{if(myEpoch===epoch){inFlight=null;controller=null;document.getElementById('fetchLiveBtn').disabled=!available;if(currentRange!==range)fetchSelected(false);}}
+  })();
 }
-
-// Keep the live event/click log fresh while the dashboard is unlocked.
-setInterval(() => {
-  if (sessionStorage.getItem('tm_admin_ok') === '1') {
-    document.getElementById('fetchLiveBtn').click();
-  }
-}, 30000);
+const unsubscribe=session.subscribe(state=>{
+  const before=authorized;authorized=state.authorized;available=state.analyticsAvailable;
+  if(!authorized){clear();return;}
+  document.getElementById('lockScreen').style.display='none';document.getElementById('app').style.display='grid';
+  document.getElementById('fetchLiveBtn').disabled=!available;document.getElementById('reconnectBtn').disabled=available;
+  if(!available){status.textContent='Owner verified. Reconnect Google to grant read-only Analytics/Search Console access.';}
+  else if(!before||!liveData)fetchSelected(false);
+});
+window.addEventListener("pagehide",()=>{unsubscribe();controller?.abort();},{once:true});
+window.addEventListener('message',event=>{if(event.origin===location.origin&&event.source===window.parent&&event.data?.type==='toolsmaya-panel-visibility'){active=event.data.active===true;if(active)fetchSelected(false);}});
+document.getElementById('lockNowBtn').onclick=()=>session.signOut();
+document.getElementById('reconnectBtn').onclick=async()=>{try{await session.signIn();}catch{status.textContent='Google access not granted. Retry with the verified owner account.';}};
+document.getElementById('fetchLiveBtn').onclick=()=>fetchSelected(true);
+document.querySelectorAll('[data-range]').forEach(btn=>{btn.onclick=()=>{for(const b of document.querySelectorAll('[data-range]'))b.classList.remove('active');btn.classList.add('active');currentRange=btn.dataset.range;liveData=cache.get(currentRange)?.data||null;render();fetchSelected(false);};});
+})();

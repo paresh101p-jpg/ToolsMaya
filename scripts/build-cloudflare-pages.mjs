@@ -37,10 +37,10 @@ function copy(rel){
   const src=file(rel);assert.ok(fs.lstatSync(src).isFile()&&!fs.lstatSync(src).isSymbolicLink(),'Unexpected file: '+rel);
   write(rel,fs.readFileSync(src));files.push(rel);
 }
-const rootFiles=['index.html','about.html','admin.html','admin-analytics.html','admin-festival-studio.html','admin-login.html','admin-suggestion-approve.html','contact.html','disclaimer.html','faq.html','privacy-policy.html','sitemap.html','terms.html','ads.txt','ai-provider.js','app.js','blog.js','contact.js','grammar-assistant.js','hyperspace.css','hyperspace.js','maya-magic-scroll.css','maya-magic-scroll.js','preview-effects.js','styles.css','sw.js','manifest.webmanifest','feed.json','feed.xml','llms.txt','llms-full.txt','robots.txt','sitemap.xml','tool-status.json','tools_catalog.json','tools_catalog_lite.json','favicon.svg','favicon.ico','favicon-16x16.png','favicon-32x32.png','apple-touch-icon.png','icon-192.png','icon-512.png','tools_maya_promo.png'];
+const rootFiles=['Paresh101p.html','index.html','about.html','admin.html','admin-analytics.html','admin-festival-studio.html','admin-login.html','admin-suggestion-approve.html','contact.html','disclaimer.html','faq.html','privacy-policy.html','sitemap.html','terms.html','ads.txt','ai-provider.js','app.js','blog.js','contact.js','grammar-assistant.js','hyperspace.css','hyperspace.js','maya-magic-scroll.css','maya-magic-scroll.js','preview-effects.js','styles.css','sw.js','manifest.webmanifest','feed.json','feed.xml','llms.txt','llms-full.txt','robots.txt','sitemap.xml','tool-status.json','tools_catalog.json','tools_catalog_lite.json','favicon.svg','favicon.ico','favicon-16x16.png','favicon-32x32.png','apple-touch-icon.png','icon-192.png','icon-512.png','tools_maya_promo.png'];
 for(const name of fs.readdirSync(cwd))if(/^sitemap[\w-]*\.xml$/.test(name)||/^[a-f0-9]{32}\.txt$/.test(name)){if(!rootFiles.includes(name))rootFiles.push(name)}
 for(const p of rootFiles)if(fs.existsSync(file(p)))copy(p);
-const publicDirs=['tools','blog','stories','assets','images','Logo','prompts','extensions','sneh-milan-privacy-policy'];
+const publicDirs=['admin-panels','tools','blog','stories','assets','images','Logo','prompts','extensions','sneh-milan-privacy-policy'];
 const safeExtensions=/\.(?:html|js|mjs|css|png|webp|avif|jpg|jpeg|gif|svg|ico|woff2?|ttf|otf|wasm|json|webmanifest)$/i;
 const safeJson=/^(?:prompts\/prompts_data\.json|assets\/tool-features\/[a-z0-9]+\.json|assets\/(?:stats-snapshot|festival-nav|reviews-snapshot|suggestions-status|image-cdn-manifest|og_cdn_map)\.json|assets\/story\/[a-z0-9-]+\/(?:discover-media|media-urls)\.json)$/;
 const metaJson=/^(?:assets\/story\/.*\/(?:discover-media|media-urls)\.json|assets\/(?:image-cdn-manifest|og_cdn_map)\.json)$/;
@@ -121,7 +121,7 @@ put('__/firebase/init.json',Object.fromEntries(publicKeys.filter(k=>k in init).m
 const assetlinks=get('scripts/cloudflare-public-assetlinks.json');
 assert.deepEqual(assetlinks,[],'No owner-verified nonempty App Links association; review before changing');
 put('.well-known/assetlinks.json',assetlinks);
-const redirects=['/tools/blog/ /blog/ 301','/admin-festival /admin-festival-studio 200',...slugs.map(s=>'/tools/'+s+'/ /tools/'+s+' 301'),'/tools/blog/:slug /blog/:slug 301'];
+const redirects=['/tools/blog/ /blog/ 301','/paresh101p /Paresh101p 301','/admin /Paresh101p 301','/admin.html /Paresh101p 301','/admin-login /Paresh101p 301','/admin-login.html /Paresh101p 301','/admin-festival /Paresh101p?panel=festival 301','/admin-festival-studio /Paresh101p?panel=festival 301','/admin-festival-studio.html /Paresh101p?panel=festival 301','/admin-analytics /Paresh101p?panel=analytics 301','/admin-analytics.html /Paresh101p?panel=analytics 301',...slugs.map(s=>'/tools/'+s+'/ /tools/'+s+' 301'),'/tools/blog/:slug /blog/:slug 301'];
 assert.ok(redirects.length<2000&&redirects.every(x=>x.length<=1000));
 write('_redirects',redirects.join('\n')+'\n');
 const global=cfg.headers.find(x=>x.source==='**').headers;
@@ -181,16 +181,23 @@ for(const name of Object.keys(validators))override('/assets/'+name+'.json','publ
 override('/assets/tool-features/*.json','public, max-age=14400, s-maxage=14400');
 override('/sw.js','no-cache, must-revalidate');
 override('/tool-status.json','public, max-age=0, s-maxage=60, must-revalidate');
-override('/admin*','private, no-store');
+for(const route of ['/admin*','/admin-panels/*','/Paresh101p*','/paresh101p*','/assets/js/admin-*'])override(route,'private, no-store',['! X-Robots-Tag','X-Robots-Tag: noindex, nofollow, noarchive']);
 override('/assets/js/admin-suggestion-approve-v1.js','private, no-store');
+override('/assets/js/admin-festival-studio.js','private, no-store');
+override('/assets/js/admin-login.js','private, no-store');
 override('/__/firebase/init.json','private, no-store');
 override('/.well-known/assetlinks.json','public, max-age=3600');
 if(production){
  // All non-canonical hosts keep read-only CSP/noindex. Cloudflare absolute host header patterns
  // support this without a Worker or paid Function. Only the known live hostname restores CSP.
  add('https://toolsmaya.com/*',['! Content-Security-Policy','Content-Security-Policy: '+csp,'! X-Robots-Tag','X-Robots-Tag: '+global.find(h=>h.key==='X-Robots-Tag').value]);
- add('https://toolsmaya.com/admin*',['! X-Robots-Tag','X-Robots-Tag: noindex, nofollow']);
- add('https://toolsmaya.com/admin-suggestion-approve*',['! Cross-Origin-Opener-Policy','Cross-Origin-Opener-Policy: same-origin-allow-popups','! Referrer-Policy','Referrer-Policy: no-referrer']);
+ const privateHeaders=['! X-Robots-Tag','X-Robots-Tag: noindex, nofollow, noarchive','! Cache-Control','Cache-Control: private, no-store','! Referrer-Policy','Referrer-Policy: no-referrer'];
+ for(const route of ['/admin*','/paresh101p*','/assets/js/admin-*'])add('https://toolsmaya.com'+route,privateHeaders);
+ add('https://toolsmaya.com/admin-suggestion-approve*',[...privateHeaders,'! Cross-Origin-Opener-Policy','Cross-Origin-Opener-Policy: same-origin-allow-popups']);
+ const ownerCsp=(connect,ancestors)=>csp.replace(/connect-src[^;]+;/,"connect-src 'self' "+connect+";").replace(/frame-ancestors[^;]+;/,"frame-ancestors "+ancestors+";");
+ add('https://toolsmaya.com/Paresh101p*',[...privateHeaders,'! Cross-Origin-Opener-Policy','Cross-Origin-Opener-Policy: same-origin-allow-popups','! Content-Security-Policy','Content-Security-Policy: '+ownerCsp('https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://toolsmaya-web-46cb8.firebaseapp.com',"'none'")]);
+ add('https://toolsmaya.com/admin-panels/festival*',[...privateHeaders,'! Content-Security-Policy','Content-Security-Policy: '+ownerCsp('https://firestore.googleapis.com',"'self'")]);
+ add('https://toolsmaya.com/admin-panels/analytics*',[...privateHeaders,'! Content-Security-Policy','Content-Security-Policy: '+ownerCsp('https://analyticsdata.googleapis.com https://www.googleapis.com',"'self'")]);
 }
 assert.ok(rules.length<=100&&rules.every(r=>r.split('\n').every(line=>line.length<=2000)));
 write('_headers',rules.join('\n\n')+'\n');
@@ -202,7 +209,7 @@ if(!production)write('robots.txt','User-agent: *\nDisallow: /\n');
 function inventory(d,out=[]){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())inventory(p,out);else if(e.isFile())out.push({name:path.relative(absOut,p),bytes:fs.statSync(p).size});else throw Error('Non-regular artifact file');}return out;}
 const absOut=out;
 if(!production){
- const paths=['index.html','app.js','sw.js','tools_catalog.json','tools_catalog_lite.json','assets/stats-snapshot.json','assets/reviews-snapshot.json','assets/suggestions-status.json','assets/festival-nav.json','__/firebase/init.json','.well-known/assetlinks.json','robots.txt',...(fs.existsSync(file('admin-suggestion-approve.html'))?['admin-suggestion-approve.html','assets/js/admin-suggestion-approve-v1.js']:[]),...(authStaging?['cloudflare-auth-check.html','assets/js/cloudflare-auth-check-v3.js']:[])];
+ const paths=['index.html','app.js','sw.js','tools_catalog.json','tools_catalog_lite.json','assets/stats-snapshot.json','assets/reviews-snapshot.json','assets/suggestions-status.json','assets/festival-nav.json','__/firebase/init.json','.well-known/assetlinks.json','robots.txt','Paresh101p.html','admin-panels/festival.html','admin-panels/analytics.html','assets/js/admin-owner-auth-v1.js','assets/js/admin-owner-portal-v1.js','assets/js/admin-google-analytics-v1.js','assets/js/admin-festival-studio.js','assets/js/admin-analytics.js',...(fs.existsSync(file('admin-suggestion-approve.html'))?['admin-suggestion-approve.html','assets/js/admin-suggestion-approve-v1.js']:[]),...(authStaging?['cloudflare-auth-check.html','assets/js/cloudflare-auth-check-v3.js']:[])];
  const source=spawnSync('git',['rev-parse','HEAD'],{cwd,encoding:'utf8'}).stdout.trim();
  assert.match(source,/^[a-f0-9]{40}$/);
  put('staging-proof.json',{source,mode,entries:Object.fromEntries(paths.map(p=>['/'+p,createHash('sha256').update(fs.readFileSync(path.join(out,p))).digest('hex')]))});
