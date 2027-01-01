@@ -6,41 +6,85 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { createSign } from 'node:crypto';
+import { validSnapshot, normalizeReadTime, fullRefresh, optionsFor, mergeSnapshot, mayAttempt, REFRESH_MS } from './stats-snapshot-core.mjs';
 
 const FS_PROJECT = 'toolsmaya-web-46cb8';
 const FS_KEY = process.env.FIREBASE_API_KEY || '';
 const FS_BASE = `https://firestore.googleapis.com/v1/projects/${FS_PROJECT}/databases/(default)/documents`;
 const OUT_FILE = path.resolve(process.cwd(), 'assets/stats-snapshot.json');
 
-async function queryPage(collectionId, selectFields, options = {}) {
-  const res = await fetch(`${FS_BASE}:runQuery?key=${encodeURIComponent(FS_KEY)}`, {
+const STATE_FILE=path.resolve('scripts/.snapshot-state/state.json');
+const state=(()=>{try{const x=JSON.parse(fs.readFileSync(STATE_FILE,'utf8'));return x&&typeof x==='object'&&!Array.isArray(x)?x:{};}catch{return {};}})();
+function saveState(){
+  fs.mkdirSync(path.dirname(STATE_FILE),{recursive:true});
+  const tmp=STATE_FILE+'.tmp';
+  fs.writeFileSync(tmp,JSON.stringify(state));fs.renameSync(tmp,STATE_FILE);
+}
+function publish(file,data){
+  fs.mkdirSync(path.dirname(file),{recursive:true});
+  fs.writeFileSync(file,JSON.stringify(data));
+}
+let authPromise;
+async function authHeaders(){
+  if(!authPromise)authPromise=(async()=>{
+    const raw=process.env.FIRESTORE_SNAPSHOT_SERVICE_ACCOUNT_JSON;
+    if(!raw){
+      if(process.env.FIRESTORE_SNAPSHOT_AUTH_REQUIRED==='true')throw Error('Snapshot authentication required; secret missing');
+      return {};
+    }
+    let service;
+    try{service=JSON.parse(raw);}catch{throw Error('Invalid snapshot service-account JSON');}
+    if(!service.client_email||!service.private_key||service.project_id!==FS_PROJECT)throw Error('Snapshot credential must target the website Firebase project');
+    const base64=x=>Buffer.from(JSON.stringify(x)).toString('base64url');
+    const iat=Math.floor(Date.now()/1000),aud='https://oauth2.googleapis.com/token';
+    const payload=base64({alg:'RS256',typ:'JWT'})+'.'+base64({iss:service.client_email,scope:'https://www.googleapis.com/auth/datastore',aud,iat,exp:iat+600});
+    const signer=createSign('RSA-SHA256');
+    signer.update(payload);
+    const assertion=payload+'.'+signer.sign(service.private_key).toString('base64url');
+    const res=await fetch(aud,{method:'POST',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'urn:ietf:params:oauth:grant-type:jwt-bearer',assertion})});
+    if(!res.ok)throw Error('Snapshot OAuth token HTTP '+res.status);
+    const token=await res.json();
+    if(typeof token.access_token!=='string'||!token.access_token)throw Error('Invalid snapshot OAuth token');
+    return {Authorization:'Bearer '+token.access_token};
+  })();
+  return authPromise;
+}
+async function queryPage(collectionId, selectFields, options = {}, readTime) {
+  const headers=await authHeaders();
+  const res = await fetch(`${FS_BASE}:runQuery${headers.Authorization?'':'?key='+encodeURIComponent(FS_KEY)}`, {
     method: 'POST',
     signal: AbortSignal.timeout(15000),
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...headers },
     body: JSON.stringify({
       structuredQuery: {
         from: [{ collectionId }],
         select: { fields: selectFields.map((fieldPath) => ({ fieldPath })) },
         limit: 1500, ...options
-      }
+      }, ...(readTime?{readTime}:{})
     })
   });
-  if (!res.ok) {
-    throw new Error(`Firestore ${collectionId} HTTP ${res.status}`);
-  }
-  return res.json();
+  if (!res.ok) throw new Error(`Firestore ${collectionId} HTTP ${res.status}`);
+  const batch=await res.json();
+  if(!Array.isArray(batch)||batch.some(r=>r.error))throw Error('Invalid Firestore response');
+  return batch;
+}
+async function serverReadTime(){
+  // Probe at most one document to establish an exact consistent server timestamp.
+  const batch=await queryPage('tool_stats',['slug'],{limit:1});
+  return normalizeReadTime(batch.filter(r=>r.readTime).at(-1)?.readTime);
 }
 
 // Follow a stable cursor when the tool catalog outgrows one page.
 // Stop on a repeated cursor or an unexpectedly large collection.
-async function runQuery(collection, fields, options = {}) {
+async function runQuery(collection, fields, options = {}, readTime) {
   const orderBy = [...(options.orderBy || []), {
     field: { fieldPath: '__name__' }, direction: options.orderBy?.[0]?.direction || 'ASCENDING'
   }];
   const rows = [];
   let startAt;
   for (let page = 0; page < 3; page++) {
-    const batch = await queryPage(collection, fields, { ...options, orderBy, startAt });
+    const batch = await queryPage(collection, fields, { ...options, orderBy, startAt }, readTime);
     if (!Array.isArray(batch) || batch.some(r => r.error)) throw new Error('Invalid query result');
     const docs = batch.filter(row => row.document);
     rows.push(...docs);
@@ -54,94 +98,57 @@ async function runQuery(collection, fields, options = {}) {
   throw new Error('Snapshot read budget reached for ' + collection);
 }
 
-const REFRESH_MS = 6 * 60 * 60 * 1000;
-
-function validSnapshot(data) {
-  return Number.isSafeInteger(data?.generatedAt) && data.generatedAt > 0 && data.generatedAt <= Date.now()
-    && data.stats && !Array.isArray(data.stats) && typeof data.stats === 'object'
-    && Object.keys(data.stats).length > 0
-    && Object.entries(data.stats).every(([k,v]) => /^[a-z0-9-]+$/.test(k) && Number.isSafeInteger(v) && v >= 0)
-    && data.ratings && typeof data.ratings === 'object' && !Array.isArray(data.ratings)
-    && Object.entries(data.ratings).every(([k,v]) => /^[a-z0-9-]+$/.test(k) && Number.isFinite(v?.sum) && Number.isSafeInteger(v?.count) && v.count > 0 && v.sum >= v.count && v.sum <= 5 * v.count);
-}
-
-async function reuseSnapshot() {
-  let previous;
-  try {
-    const local = JSON.parse(fs.readFileSync(OUT_FILE, 'utf8'));
-    if (validSnapshot(local)) previous = local;
-  } catch {}
-  // CI checkouts do not contain the snapshot produced by the previous deployment.
-  try {
-    const res = await fetch('https://' + FS_PROJECT + '.web.app/assets/stats-snapshot.json', {
-      redirect: 'error', signal: AbortSignal.timeout(8000)
-    });
-    if (res.ok) {
-      const live = await res.json();
-      if (validSnapshot(live) && (!previous || live.generatedAt > previous.generatedAt)) {
-        previous = live;
-        fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
-        fs.writeFileSync(OUT_FILE, JSON.stringify({ generatedAt: live.generatedAt, stats: live.stats, ratings: live.ratings }));
-      }
-    }
-  } catch {
-    console.warn('Hosted snapshot unavailable, checking local snapshot');
+async function previousSnapshot(file,field,valid,interval){
+  let prior;
+  const accept=value=>{
+    if(valid(value)&&(!prior||value.generatedAt>prior.generatedAt||
+      (value.generatedAt===prior.generatedAt&&value.schema===2&&prior.schema!==2)))prior=value;
+  };
+  try{accept(JSON.parse(fs.readFileSync(file,'utf8')));}catch{}
+  accept(state[field]?.snapshot);
+  const relative=path.relative(process.cwd(),file).split(path.sep).join('/');
+  for(const origin of ['https://toolsmaya.com','https://'+FS_PROJECT+'.web.app']){
+    // Cloudflare first. Only contact origin if local/CDN copies are stale/missing.
+    if(prior&&Date.now()-prior.generatedAt<interval)break;
+    try{
+      const res=await fetch(origin+'/'+relative,{redirect:'error',signal:AbortSignal.timeout(8000)});
+      if(res.ok)accept(await res.json());
+    }catch{console.warn(field+' hosted snapshot unavailable');}
   }
-  return previous && Date.now() - previous.generatedAt < REFRESH_MS;
+  return prior;
 }
-
-async function main() {
-  try {
-    if (await reuseSnapshot()) {
-      console.log('Reused recent stats snapshot without Firestore queries');
-      return;
-    }
-    const [statsRows, ratingRows] = await Promise.all([
-      runQuery('tool_stats', ['slug', 'views']),
-      runQuery('tool_rating_stats', ['slug', 'ratingSum', 'ratingCount'])
+function record(field,snapshot,attemptedAt){
+  state[field]={snapshot,attemptedAt};
+  saveState();
+}
+async function main(){
+  const field='stats';
+  const previous=await previousSnapshot(OUT_FILE,field,validSnapshot,REFRESH_MS);
+  const now=Date.now(),lastAttempt=state[field]?.attemptedAt;
+  if(!mayAttempt(previous,lastAttempt,REFRESH_MS,now)){
+    if(!previous)throw Error('Stats retry cooldown active without a valid previous snapshot');
+    publish(OUT_FILE,previous);
+    console.log('Reused last-good stats without Firestore queries');
+    return;
+  }
+  record(field,previous,now); // durable before any read; retries not per deploy
+  let snapshot=previous;
+  try{
+    const readTime=await serverReadTime();
+    const full=fullRefresh(previous,Date.parse(readTime));
+    const opts=optionsFor(previous,full);
+    const [statsRows,ratingRows]=await Promise.all([
+      runQuery('tool_stats',['slug','views','updatedAt'],opts,readTime),
+      runQuery('tool_rating_stats',['slug','ratingSum','ratingCount','updatedAt'],opts,readTime)
     ]);
-
-    const stats = {};
-    for (const row of statsRows) {
-      const f = row.document && row.document.fields;
-      if (!f) continue;
-      const slug = (f.slug && f.slug.stringValue) || row.document.name.split('/').pop();
-      const views = Number((f.views && (f.views.integerValue || f.views.doubleValue)) || 0);
-      if (/^[a-z0-9-]+$/.test(slug || '') && Number.isSafeInteger(views) && views > 0) stats[slug] = views;
-    }
-
-    const ratings = {};
-    for (const row of ratingRows) {
-      const f = row.document && row.document.fields;
-      if (!f) continue;
-      const slug = (f.slug && f.slug.stringValue) || row.document.name.split('/').pop();
-      const sum = Number((f.ratingSum && (f.ratingSum.integerValue || f.ratingSum.doubleValue)) || 0);
-      const count = Number((f.ratingCount && (f.ratingCount.integerValue || f.ratingCount.doubleValue)) || 0);
-      if (/^[a-z0-9-]+$/.test(slug || '') && Number.isSafeInteger(count) && count > 0 && sum >= count && sum <= 5 * count) ratings[slug] = { sum, count };
-    }
-
-    if (!validSnapshot({generatedAt: Date.now(), stats, ratings}) && fs.existsSync(OUT_FILE)) {
-      console.log('No valid stats returned; keeping existing assets/stats-snapshot.json');
-      return;
-    }
-
-    fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
-    fs.writeFileSync(
-      OUT_FILE,
-      JSON.stringify({ generatedAt: Date.now(), stats, ratings })
-    );
-    console.log(
-      `Synced assets/stats-snapshot.json (${Object.keys(stats).length} stats, ${Object.keys(ratings).length} ratings)`
-    );
-  } catch (err) {
-    console.warn('Warning: could not refresh stats snapshot:', err.message);
-    if (!fs.existsSync(OUT_FILE)) {
-      fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
-      fs.writeFileSync(OUT_FILE, JSON.stringify({ generatedAt: Date.now(), stats: {}, ratings: {} }));
-    }
+    snapshot=mergeSnapshot(previous,statsRows,ratingRows,readTime,full);
+    console.log('Stats '+(full?'full':'incremental')+' refresh: '+statsRows.length+' view docs, '+ratingRows.length+' rating docs');
+  }catch(error){
+    if(!previous)throw Error('Cannot publish stats without a valid snapshot: '+error.message);
+    console.warn('Stats refresh failed; retaining last-good data:',error.message);
   }
+  record(field,snapshot,now);publish(OUT_FILE,snapshot);
 }
-
 
 const catalog = JSON.parse(fs.readFileSync('tools_catalog.json', 'utf8')).tools;
 const slugs = new Set(catalog.map(t => t.slug));
@@ -205,36 +212,26 @@ async function buildLive(previous) {
   }
   return live;
 }
-async function community(file, field, build) {
-  const out = path.join('assets', file + '.json');
-  let previous;
-  try {
-    const local = JSON.parse(fs.readFileSync(out, 'utf8'));
-    if (checkCommunity(local, field)) previous = local;
-  } catch {}
-  try {
-    const res = await fetch('https://' + FS_PROJECT + '.web.app/' + out, {
-      redirect: 'error', signal: AbortSignal.timeout(8000)
-    });
-    if (res.ok) {
-      const hosted = await res.json();
-      if (checkCommunity(hosted, field) && (!previous || previous.generatedAt < hosted.generatedAt)) previous = hosted;
+async function community(file,field,build){
+  const out=path.resolve('assets',file+'.json'),interval=12*3600000;
+  const previous=await previousSnapshot(out,field,s=>checkCommunity(s,field),interval);
+  const now=Date.now(),lastAttempt=state[field]?.attemptedAt;
+  let snapshot=previous;
+  if(mayAttempt(previous,lastAttempt,interval,now)){
+    record(field,previous,now);
+    try{
+      const fresh={generatedAt:now,[field]:await build(previous)};
+      if(!checkCommunity(fresh,field))throw Error('Invalid snapshot');
+      snapshot=fresh;
+    }catch(error){
+      if(!previous)throw Error('Cannot publish '+file+' without a valid snapshot: '+error.message);
+      console.warn(file+' refresh failed, retaining previous data');
     }
-  } catch { console.warn(file + ' hosted copy unavailable'); }
-  const generatedAt = Date.now();
-  let snapshot = previous;
-  if (!previous || generatedAt - previous.generatedAt >= 12 * 3600000) {
-    try {
-      const fresh = { generatedAt, [field]: await build(previous) };
-      if (!checkCommunity(fresh, field)) throw new Error('Invalid snapshot');
-      snapshot = fresh;
-    } catch {
-      if (!previous) throw new Error('Cannot publish ' + file + ' without a valid snapshot');
-      console.warn(file + ' refresh failed, retaining previous data');
-    }
+    record(field,snapshot,now);
   }
-  fs.writeFileSync(out, JSON.stringify({generatedAt: snapshot.generatedAt, [field]: snapshot[field]}));
-  console.log(file, snapshot === previous ? 'reused' : 'generated', Object.keys(snapshot[field]).length);
+  if(!snapshot)throw Error('Cannot publish '+file+' without a valid snapshot');
+  publish(out,snapshot);
+  console.log(file,snapshot===previous?'reused':'generated',Object.keys(snapshot[field]).length);
 }
 
 await main();

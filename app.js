@@ -1068,6 +1068,16 @@ function isBotVisitor() {
   }
 }
 
+// Native Maya records the active tool view itself. Avoid also recording a web
+// view from its embedded Android WebView; normal Android browsers still count.
+function isNativeMayaWebView() {
+  try {
+    const ua = navigator.userAgent || '';
+    return /Android/i.test(ua) &&
+      (/\bToolsMayaNativeApp\/1\b/.test(ua) || globalThis.ToolsMayaBridge != null);
+  } catch { return false; }
+}
+
 let statsSnapshotPromise = null;
 async function loadStatsSnapshot() {
   if (!statsSnapshotPromise) {
@@ -1703,7 +1713,7 @@ function attachToolReviews(tool, workspace) {
 let cancelView = () => {};
 function startActiveView(slug) {
   cancelView();
-  if (isBotVisitor()) return;
+  if (isBotVisitor() || isNativeMayaWebView()) return;
   let remaining = 10000, started, timer;
   function pause() {
     clearTimeout(timer);
@@ -1739,7 +1749,7 @@ async function reserveWrite(key, limit) {
   }).catch(() => false);
 }
 async function incrementSharedWebView(slug) {
-  if (!slug || isBotVisitor() || !(await reserveWrite('tm_view_ts_' + slug, 1))) return;
+  if (!slug || isBotVisitor() || isNativeMayaWebView() || !(await reserveWrite('tm_view_ts_' + slug, 1))) return;
   const docName = `projects/${FS_PROJECT}/databases/(default)/documents/tool_stats/${slug}`;
   fetch(`${FS_BASE}:commit?key=${encodeURIComponent(FS_KEY)}`, {
     method: 'POST',
