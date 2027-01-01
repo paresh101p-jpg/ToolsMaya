@@ -168,12 +168,6 @@
     </div>
     <div class="row">
       <span class="sync-pill" id="syncPill">Auto-Sync Ready</span>
-      <button class="primary" id="autoAllBtn" title="Enable all festivals with 3 days before to 1 day after (local draft first)">⚡ Auto-Tick All (3d Before → 1d After)</button>
-      <button id="retryDraftBtn">Save Legacy Firebase</button>
-      <button id="reloadCloudBtn">Reload Cloud</button>
-      <button id="refreshPublishedBtn">Refresh Published Status</button>
-      <button id="themeBtn">Light / Dark Pill</button>
-      <button class="danger" id="logoutBtn">Logout</button>
     </div>
   </header>
 
@@ -222,6 +216,15 @@
     <p class="sub">Deleting removes only the editable draft reference; published content stays unchanged until you publish. Built-in Maya files remain available as app fallback. Older app versions use the static festival snapshot.</p>
   </section>
   <div class="card">
+    <h2 style="font-size:18px;margin:0 0 10px">Festival Schedule Controls</h2>
+    <div class="row" style="margin-bottom:12px">
+      <button class="primary" id="autoAllBtn" title="Enable all festivals with 3 days before to 1 day after (local draft first)">⚡ Auto-Tick All (3d Before → 1d After)</button>
+      <button id="retryDraftBtn">Save Legacy Firebase</button>
+      <button id="reloadCloudBtn">Reload Cloud</button>
+      <button id="refreshPublishedBtn">Refresh Published Status</button>
+      <button id="themeBtn">Light / Dark Pill</button>
+      <button class="danger" id="logoutBtn">Logout</button>
+    </div>
     <div class="row" style="justify-content:space-between;">
       <b>All Festival Cards (<span id="catCount">0</span>) | Scheduled: <span id="schedCount">0</span></b>
       <input id="searchBox" placeholder="Search Diwali, New Year, July 4th, Eid, Christmas..." style="min-width:280px;" />

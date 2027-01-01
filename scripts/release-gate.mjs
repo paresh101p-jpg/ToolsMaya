@@ -163,7 +163,7 @@ const characterManagerTransition={
   ],
   "admin-panels/festival.html": [
     "3e32fd059cc982da9d6518a279e6b49950ee9783c6a244f611d906fcb2b4e514",
-    "db50358c39b75ab4441cc4e310b7310eb5001bc78db08fc5a773033bf87b9cca"
+    "626115169739201821620cebf527bb3944a352527c7e9a169ee0fc775ca98a02"
   ]
 };
 export function isCharacterManagerMaintenanceOnly(changed,beforeDigest,afterDigest){
