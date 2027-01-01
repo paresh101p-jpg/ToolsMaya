@@ -202,7 +202,7 @@
     "provider": null,
     "selection": {
       "chosenSlug": "markdown-to-html-converter",
-      "approvedAt": "2027-01-01T17:57:23+05:30",
+      "approvedAt": "2027-01-01",
       "approval": "approved",
       "discoveryMode": "rotation",
       "candidates": [
@@ -210,6 +210,28 @@
           "mode": "upgrade",
           "slug": "markdown-to-html-converter",
           "lane": "traffic",
+          "problem": "Basic 110-line converter lacked live preview, fenced code blocks, GFM tables, ordered lists, blockquotes, strikethrough, full-document wrapper, and download, and corrupted inline code containing asterisks.",
+          "change": "Upgrade to zero-dependency parser with protected inline code spans, fenced code blocks, GFM tables, ordered/unordered lists, blockquotes, strikethrough, Live Preview tab, full HTML document toggle, and .html download.",
+          "benefit": "Writers and developers can convert real READMEs and drafts into clean, escaped HTML with instant preview and safe exports.",
+          "acceptance": "All 7 real browser cases pass including worked example, live preview, full doc wrapper, fenced code, empty recovery, unsafe HTML/URL blocking, and reset.",
+          "keyword": "markdown to html converter",
+          "evidence": [
+            {
+              "kind": "source",
+              "url": "https://toolsmaya.com/markdown-to-html-converter",
+              "checkedAt": "2027-01-01",
+              "observed": "Previous 110-line tool lacked live preview, code fences, tables, and corrupted inline code spans."
+            }
+          ],
+          "scores": {
+            "demand": 16,
+            "gap": 18,
+            "search": 12,
+            "distinct": 12,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 4
+          },
           "upgradeReview": {
             "missingFeatures": {
               "status": "finding",
