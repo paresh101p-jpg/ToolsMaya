@@ -1,0 +1,224 @@
+{
+  "slug": "markdown-to-html-converter",
+  "title": "Markdown to HTML Converter Guide: Preview, Tables & Clean Export",
+  "description": "Convert Markdown into clean, escaped HTML with live preview, fenced code blocks, GFM tables, lists, and one-click file download.",
+  "headline": "Convert Markdown to Clean HTML With Live Preview and Tables",
+  "publishedAt": "2026-12-08",
+  "updatedAt": "2027-01-01",
+  "sourceSha256": "2b3d45256af1e186248fe8e3a9f84c9d68e716b4e8e2add977badade6c97b86f",
+  "primaryKeyword": "markdown to html converter",
+  "landing": {
+    "title": "Markdown to HTML Converter — Live Preview & Clean Export",
+    "description": "Convert Markdown to escaped HTML instantly with headings, code blocks, GFM tables, lists, live preview, and full-document export.",
+    "tagline": "Turn Markdown drafts into clean, ready-to-paste HTML with live preview.",
+    "intro": "Paste Markdown to inspect both the rendered preview and the escaped HTML code side by side. It handles headings, emphasis, strikethrough, inline code, fenced code blocks, blockquotes, lists, tables, and safe links without leaving your browser.",
+    "features": [
+      "Live switch between raw HTML Code and rendered Live Preview tabs",
+      "Protected inline code spans so literal asterisks stay untouched",
+      "Fenced code blocks with language class attributes and escaped HTML",
+      "GFM tables, ordered and unordered lists, blockquotes, and strikethrough",
+      "Full HTML document wrapper toggle and one-click .html download"
+    ],
+    "steps": [
+      "Paste or type your Markdown in the left editor, or click Load Sample.",
+      "Switch to Live Preview to check formatting, tables, and lists.",
+      "Toggle Wrap as full HTML document if you need a standalone file, then copy or download."
+    ],
+    "limitations": [
+      "Nested lists and footnotes aren't supported in this lightweight parser.",
+      "Only http, https, mailto, hash, and root-relative URLs are rendered as links or images."
+    ]
+  },
+  "sections": [
+    {
+      "heading": "Why clean Markdown-to-HTML conversion matters",
+      "paragraphs": [
+        "Most quick converters only handle basic headings and bold text. The moment you paste a real README with a code fence, a table, or inline asterisks like `*literal*`, the output breaks.",
+        "Our updated Markdown to HTML converter parses inline code spans before bold or italic rules run. That means code samples keep their exact characters while prose around them formats cleanly."
+      ]
+    },
+    {
+      "heading": "How we handle safety and raw HTML",
+      "paragraphs": [
+        "Unescaped HTML pasted into Markdown can accidentally inject broken tags or script blocks. Every raw angle bracket and quote is escaped before rendering so tags like `<script>` appear as safe visible text.",
+        "Links and images also pass through a strict URL check. Unsafe schemes such as `javascript:` are blocked from anchor attributes, while standard `https://`, `http://`, `mailto:`, `#`, and `/` links work normally."
+      ]
+    },
+    {
+      "heading": "Exporting fragments vs full HTML documents",
+      "paragraphs": [
+        "If you're pasting into a CMS or blog editor, leave the wrapper toggle off to copy only the body fragment. If you need a standalone page to open directly or share, turn on Wrap as full HTML document.",
+        "You can then copy the result or download it directly as `converted.html`."
+      ]
+    }
+  ],
+  "example": {
+    "title": "Worked release notes example",
+    "input": "# Release Notes\n\nWrite **clean** Markdown with *emphasis*, ~~old notes~~, and `*literal* code`.\n\n- Fast parsing\n- Safe links\n\n| Feature | Status |\n| --- | --- |\n| Live Preview | Ready |",
+    "output": "<h1>Release Notes</h1>\n<p>Write <strong>clean</strong> Markdown with <em>emphasis</em>, <del>old notes</del>, and <code>*literal* code</code>.</p>\n<ul>\n  <li>Fast parsing</li>\n  <li>Safe links</li>\n</ul>\n<table>\n<thead>\n  <tr><th>Feature</th><th>Status</th></tr>\n</thead>\n<tbody>\n  <tr><td>Live Preview</td><td>Ready</td></tr>\n</tbody>\n</table>",
+    "imageInput": {
+      "src": "/assets/story/markdown-to-html-converter/input-390.png",
+      "alt": "Markdown to HTML converter input panel showing headings, emphasis, list, and table"
+    },
+    "imageResult": {
+      "src": "/assets/story/markdown-to-html-converter/result-390.png",
+      "alt": "Markdown to HTML converter output panel showing escaped HTML code and word count"
+    }
+  },
+  "faqs": [
+    {
+      "q": "Does this converter support fenced code blocks and tables?",
+      "a": "It converts triple-backtick code blocks with optional language classes and standard pipe-delimited GFM tables with header rows."
+    },
+    {
+      "q": "Why doesn't my asterisk inside backticks turn into italics?",
+      "a": "We protect inline code spans before running bold and italic rules so literal code syntax stays intact."
+    },
+    {
+      "q": "Can I download a complete standalone HTML file?",
+      "a": "Turn on Wrap as full HTML document and click Download .html to save a complete page with a DOCTYPE, head, and body."
+    },
+    {
+      "q": "What happens if I paste raw script tags or unsafe links?",
+      "a": "Raw HTML tags are escaped as plain text, and non-standard URL schemes like javascript: are blocked from link attributes."
+    }
+  ],
+  "sources": [],
+  "qualityReview": {
+    "userProblem": "Writers and developers need to convert Markdown with code spans, fenced blocks, lists, and tables into clean, safe HTML without broken formatting.",
+    "originalValue": "Fixes inline-code corruption, adds Live Preview tab, fenced code blocks, GFM tables, ordered lists, blockquotes, strikethrough, full-document wrapper, and .html download.",
+    "limitations": "Lightweight parser does not support nested lists, task lists, or footnotes.",
+    "intentDifference": "Landing page focuses on immediate conversion; the guide explains inline-code protection, HTML escaping, and fragment vs full-document export.",
+    "testEvidence": "Seven real browser cases covering worked example, live preview toggle, full document wrapper, fenced code blocks, empty-input recovery, unsafe HTML/link neutralization, and Clear/Load Sample reset.",
+    "verifiedClaims": [
+      {
+        "claim": "Inline code spans preserve literal asterisks",
+        "evidence": "Verified in Worked example converts Markdown to HTML and captures input/result"
+      },
+      {
+        "claim": "Unsafe script tags and javascript: URLs are neutralized",
+        "evidence": "Verified in Unsafe javascript links and raw script tags are neutralized"
+      }
+    ],
+    "readerReview": {
+      "problem": "Basic Markdown converters break on inline code, tables, code fences, and raw HTML snippets.",
+      "practicalAction": "Paste Markdown, switch between HTML Code and Live Preview, toggle full-document wrapping if needed, and copy or download converted.html.",
+      "limitations": "Nested lists and footnotes aren't supported.",
+      "troubleshooting": "If Copy and Download are disabled, check that the input contains non-whitespace Markdown.",
+      "sources": [],
+      "testCases": [
+        "Worked example converts Markdown to HTML and captures input/result",
+        "Live Preview tab renders HTML and toggles cleanly",
+        "Full HTML document wrapper option updates output",
+        "Fenced code block preserves language class and escapes HTML tags",
+        "Empty and whitespace-only input clears output and disables actions",
+        "Unsafe javascript links and raw script tags are neutralized",
+        "Clear and Load Sample buttons reset state cleanly"
+      ]
+    }
+  },
+  "story": {
+    "presentationVersion": 3,
+    "title": "Markdown to HTML Converter Upgrade",
+    "description": "See how to convert Markdown with tables, code blocks, and live preview into clean HTML.",
+    "poster": "/assets/story/markdown-to-html-converter/poster-portrait.png",
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "Clean HTML From Markdown",
+        "body": "Convert headings, tables, code blocks, and lists with live preview."
+      },
+      {
+        "kind": "step",
+        "heading": "What You Need",
+        "body": "Paste any README, release note, or draft directly into the editor.",
+        "cards": [
+          { "label": "Input", "value": "Markdown text or sample" },
+          { "label": "Output", "value": "Fragment or full HTML" }
+        ]
+      },
+      {
+        "kind": "step",
+        "heading": "Paste Your Markdown",
+        "body": "Add headings, emphasis, strikethrough, inline code, lists, and a table.",
+        "image": {
+          "src": "/assets/story/markdown-to-html-converter/input-390.png",
+          "alt": "Markdown input panel on mobile"
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Escaped HTML Output",
+        "body": "Code spans keep literal asterisks while tables and lists render cleanly.",
+        "image": {
+          "src": "/assets/story/markdown-to-html-converter/result-390.png",
+          "alt": "Converted HTML output on mobile"
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Built-In Safety",
+        "body": "Raw script tags are escaped and unsafe link schemes are blocked.",
+        "cards": [
+          { "label": "Raw Tags", "value": "Escaped as text" },
+          { "label": "URL Check", "value": "Blocks javascript:" }
+        ]
+      },
+      {
+        "kind": "step",
+        "heading": "Switch to Live Preview",
+        "body": "Inspect rendered headings, quotes, and lists before copying code.",
+        "storyVisual": {
+          "src": "/assets/story/markdown-to-html-converter/story-preview-390.png",
+          "alt": "Live preview tab rendering Markdown on mobile"
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Full Page Export",
+        "body": "Toggle full HTML document wrapping to download a standalone file.",
+        "storyVisual": {
+          "src": "/assets/story/markdown-to-html-converter/story-fulldoc-390.png",
+          "alt": "Full HTML document wrapper option enabled"
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Try the Converter",
+        "body": "Open the tool to convert your next draft or read the full guide."
+      }
+    ]
+  },
+  "research": {
+    "selection": {
+      "chosenSlug": "markdown-to-html-converter",
+      "approvedAt": "2027-01-01T17:57:23+05:30",
+      "approval": "approved",
+      "discoveryMode": "rotation",
+      "candidates": [
+        {
+          "mode": "upgrade",
+          "slug": "markdown-to-html-converter",
+          "lane": "traffic",
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "finding",
+              "observation": "Previous 110-line tool lacked live preview, fenced code blocks, GFM tables, ordered lists, blockquotes, strikethrough, full-document wrapper, and file download.",
+              "evidenceUrls": ["https://toolsmaya.com/markdown-to-html-converter"]
+            },
+            "errors": {
+              "status": "finding",
+              "observation": "Inline regex ran before protecting inline code spans, turning literal asterisks inside backticks into italic tags.",
+              "evidenceUrls": ["https://toolsmaya.com/markdown-to-html-converter"]
+            },
+            "seo": {
+              "status": "no-finding",
+              "observation": "Existing blog and story files exist; editorial JSON was missing and is now added for full v3 generation.",
+              "evidenceUrls": ["https://toolsmaya.com/blog/markdown-to-html-converter"]
+            }
+          }
+        }
+      ]
+    }
+  }
+}
