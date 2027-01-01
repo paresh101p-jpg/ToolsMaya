@@ -154,6 +154,7 @@ jobs:
           node scripts/stats-snapshot-integration-selftest.mjs
           node scripts/pages-festival-snapshot-selftest.mjs
           node cloudflare/navigation-worker/selftest.mjs
+          node scripts/owner-auth-token-selftest.mjs
           node scripts/test-suggestion-approval.mjs
           node scripts/catbox-media-selftest.mjs
           AFFECTED="$(node scripts/release-gate.mjs --base "$BASE" --list)"

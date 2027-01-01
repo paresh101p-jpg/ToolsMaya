@@ -290,17 +290,17 @@ function render() {
   if (ts) ts.textContent = src.fetchedAt ? ('Last updated: ' + fmtTime12(src.fetchedAt)) : 'No live data loaded.';
 }
 
-let authorized=false,available=false,active=true,inFlight=null,controller=null,epoch=0;
+let authorized=false,available=false,active=true,inFlight=null,controller=null,epoch=0,permissionIssue=false,reconnectFlight=false;
 const cache=new Map(),status=document.getElementById('liveStatus');
 function clear(){
-  ++epoch;controller?.abort();controller=null;inFlight=null;cache.clear();liveData=null;
+  ++epoch;controller?.abort();controller=null;inFlight=null;cache.clear();liveData=null;permissionIssue=false;
   document.getElementById('app').style.display='none';document.getElementById('lockScreen').style.display='block';render();
 }
 async function fetchSelected(force=false){
   if(!authorized||!available||!active)return;
   const range=currentRange,cached=cache.get(range);
   if(!force&&cached&&Date.now()-cached.at<5*60*1000){liveData=cached.data;render();return;}
-  if(inFlight)return;
+  if(inFlight)return inFlight;
   const myEpoch=epoch;controller=new AbortController();
   const signal=controller.signal;
   document.getElementById('fetchLiveBtn').disabled=true;status.textContent='Loading owner-authorized Google data…';
@@ -312,26 +312,28 @@ async function fetchSelected(force=false){
       if(!authorized||myEpoch!==epoch)return;
       cache.set(range,{data,at:Date.now()});
       if(currentRange===range){liveData=data;render();}
-      status.textContent='Google data loaded · Search Console through '+data.searchEndDate+(data.errors.length?' · unavailable: '+data.errors.join(', '):'');
+      permissionIssue=data.permissionIssue===true;document.getElementById('reconnectBtn').disabled=reconnectFlight||!permissionIssue;
+      status.textContent='Google data loaded · Search Console through '+data.searchEndDate+(data.errors.length?' · unavailable: '+data.errors.join(', '):'')+(permissionIssue?' · Check granted read-only scopes or property permissions.':'');
     }catch(e){
       if(myEpoch!==epoch)return;
       if(e.status===401){session.clearGoogleAccess();status.textContent='Google access expired. Reconnect Analytics.';}
-      else if(e.name!=='AbortError')status.textContent='Google reports unavailable. Check Analytics/Search Console read-only access; no sample data is displayed.';
+      else if(e.name!=='AbortError'){permissionIssue=e.status===403;document.getElementById('reconnectBtn').disabled=reconnectFlight||!permissionIssue;status.textContent='Google reports unavailable. Check Analytics/Search Console read-only access; no sample data is displayed.';}
     }finally{if(myEpoch===epoch){inFlight=null;controller=null;document.getElementById('fetchLiveBtn').disabled=!available;if(currentRange!==range)fetchSelected(false);}}
   })();
+  return inFlight;
 }
 const unsubscribe=session.subscribe(state=>{
   const before=authorized;authorized=state.authorized;available=state.analyticsAvailable;
   if(!authorized){clear();return;}
   document.getElementById('lockScreen').style.display='none';document.getElementById('app').style.display='grid';
-  document.getElementById('fetchLiveBtn').disabled=!available;document.getElementById('reconnectBtn').disabled=available;
+  document.getElementById('fetchLiveBtn').disabled=!available;document.getElementById('reconnectBtn').disabled=reconnectFlight||(available&&!permissionIssue);
   if(!available){status.textContent='Owner verified. Reconnect Google to grant read-only Analytics/Search Console access.';}
   else if(!before||!liveData)fetchSelected(false);
 });
 window.addEventListener("pagehide",()=>{unsubscribe();controller?.abort();},{once:true});
 window.addEventListener('message',event=>{if(event.origin===location.origin&&event.source===window.parent&&event.data?.type==='toolsmaya-panel-visibility'){active=event.data.active===true;if(active)fetchSelected(false);}});
 document.getElementById('lockNowBtn').onclick=()=>session.signOut();
-document.getElementById('reconnectBtn').onclick=async()=>{try{await session.signIn();}catch{status.textContent='Google access not granted. Retry with the verified owner account.';}};
+document.getElementById('reconnectBtn').onclick=async()=>{if(reconnectFlight||!authorized)return;reconnectFlight=true;document.getElementById('reconnectBtn').disabled=true;try{await session.signIn();cache.clear();liveData=null;permissionIssue=false;render();await fetchSelected(true);}catch{status.textContent='Google access not granted. Reconnect only when you are ready.';}finally{reconnectFlight=false;document.getElementById('reconnectBtn').disabled=available&&!permissionIssue;}};
 document.getElementById('fetchLiveBtn').onclick=()=>fetchSelected(true);
 document.querySelectorAll('[data-range]').forEach(btn=>{btn.onclick=()=>{for(const b of document.querySelectorAll('[data-range]'))b.classList.remove('active');btn.classList.add('active');currentRange=btn.dataset.range;liveData=cache.get(currentRange)?.data||null;render();fetchSelected(false);};});
 })();

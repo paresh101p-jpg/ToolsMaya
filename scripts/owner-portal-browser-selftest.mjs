@@ -22,10 +22,10 @@ try{
    if(url.hostname==='www.gstatic.com'){
     scriptLoads++;
     return route.fulfill({contentType:'application/javascript',body:p.includes('firebase-app')?`
-window.__mode='owner';window.__popupCount=0;window.__scopes=[];
+window.__mode='owner';window.__popupCount=0;window.__scopes=[];window.__compatFallbackCalls=0;
 const makeUser=()=>{const email=window.__mode==='wrong'?'wrong@example.test':'paresh10p@gmail.com',verified=window.__mode!=='unverified';return{uid:'synthetic-owner',email,emailVerified:verified,async getIdTokenResult(){return{claims:{email,email_verified:verified,aud:'toolsmaya-web-46cb8',firebase:{sign_in_provider:'google.com'}}}},async getIdToken(){return'mock-owner-token'}}};
 const listeners=[];const auth={currentUser:null,onAuthStateChanged(fn){listeners.push(fn);queueMicrotask(()=>fn(this.currentUser));},async signInWithPopup(){window.__popupCount++;this.currentUser=makeUser();for(const fn of listeners)fn(this.currentUser);return{user:this.currentUser,credential:{accessToken:'mock-google-token'}}},async signOut(){this.currentUser=null;for(const fn of listeners)fn(null);}};
-const getAuth=()=>auth;getAuth.GoogleAuthProvider=class{addScope(x){window.__scopes.push(x)}setCustomParameters(){}};
+const getAuth=()=>auth;getAuth.GoogleAuthProvider=class{addScope(x){window.__scopes.push(x)}setCustomParameters(){}static credentialFromResult(){window.__compatFallbackCalls++;return null;}};
 window.firebase={apps:[],initializeApp(){this.apps.push({});},auth:getAuth};`:''});
    }
    if(url.hostname==='firestore.googleapis.com'){firestore++;return json({error:'test forbids all Firebase data calls'},403);}
@@ -74,7 +74,7 @@ window.firebase={apps:[],initializeApp(){this.apps.push({});},auth:getAuth};`:''
  // Analytics lazily requests fixed direct Google APIs once, no duplicate auth.
  await page.locator('[data-panel="analytics"]').click();const analytics=page.frameLocator('iframe[title="Analytics"]');await analytics.locator('#kUsers').getByText('123',{exact:true}).waitFor().catch(async()=>{await page.waitForTimeout(800);});
  assert.equal(await analytics.locator('#kUsers').textContent(),'123');assert.equal(await analytics.locator('#kViews').textContent(),'456');
- assert.equal(googleReads,9);const popups=await page.evaluate(()=>window.__popupCount);assert.equal(configReads,1);assert.equal(scriptLoads,2);
+ assert.equal(googleReads,9);assert.equal(await page.evaluate(()=>window.__compatFallbackCalls),0,'compat credential preferred over truthy modular helper');const popups=await page.evaluate(()=>window.__popupCount);assert.equal(configReads,1);assert.equal(scriptLoads,2);
  await page.locator('[data-panel="festival"]').click();await page.locator('[data-panel="analytics"]').click();await page.waitForTimeout(500);assert.equal(googleReads,9);assert.equal(await page.evaluate(()=>window.__popupCount),popups);assert.equal(page.url(),base+'/Paresh101p');
  // Mobile width, two sidebar buttons remain usable; no horizontal scroll.
  await page.setViewportSize({width:390,height:844});assert.ok(await page.locator('[data-panel="festival"]').isVisible());assert.ok(await page.locator('[data-panel="analytics"]').isVisible());
