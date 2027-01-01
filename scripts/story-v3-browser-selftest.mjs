@@ -16,9 +16,9 @@ const a={...original,story:{
     {kind:'step',heading:'Add billing details',body:'Enter business and client names.',cards:[{label:'From',value:'Business details'},{label:'Bill to',value:'Client details'}]},
     {kind:'step',heading:'List every service',body:'Example: '+original.example.input,image:image('input-390.png','Verified mobile input')},
     {kind:'result',heading:'Check the invoice total',body:original.example.expected,image:image('result-390.png','Verified mobile result')},
-    {kind:'tip',heading:'Check local rules',body:'Verify whether the applicable tax rate is correct.',cards:[{label:'Check the rate',value:'Base rate may differ locally'}]},
-    {kind:'step',heading:'Flexible billing',body:'Select the display currency.',cards:[{label:'Currency display',value:'Currency options'}]},
-    {kind:'step',heading:'Plan ahead',body:'Use estimates and expense references for planning.',cards:[{label:'Estimate',value:'Enter income and rates'}]},
+    {kind:'tip',heading:'Check local rules',body:'Verify whether the applicable tax rate is correct.',cards:[{label:'Check the rate',value:'Base rate may differ locally'},{label:'Service',value:'Verify taxability'}]},
+    {kind:'step',heading:'Flexible billing',body:'Select the display currency.',cards:[{label:'Currency display',value:'Currency options'},{label:'Payment QR',value:'Share payment links'}]},
+    {kind:'step',heading:'Plan ahead',body:'Use estimates and expense references for planning.',cards:[{label:'Estimate',value:'Enter income and rates'},{label:'Expenses',value:'Add receipt references'}]},
     {kind:'next',heading:'Your invoice is ready',body:'Review details, then print or save a PDF.',cards:[{label:'Free and local',value:'Browser-based tool'}]}
   ]
 }};
@@ -27,7 +27,9 @@ const h=buildEditorialStory(slug,a);
 assert.equal((h.match(/<amp-story-page /g)||[]).length,8);
 assert.equal((h.match(/class="panel panel-v3/g)||[]).length,8);
 assert.equal((h.match(/class="feature-cards"/g)||[]).length,5);
-for(const motion of ['fly-in-bottom','fly-in-right','fly-in-left','zoom-in','fade-in'])assert.ok(h.includes('animate-in="'+motion+'"'));
+assert.equal((h.match(/story-design-8/g)||[]).length,8);
+for(const layout of ['hook','setup','input','result','tip','feature','example','action'])assert.equal((h.match(new RegExp('layout-'+layout+'\\"','g'))||[]).length,1);
+for(const motion of ['fly-in-bottom','fly-in-right','fly-in-left','fly-in-top','fade-in'])assert.ok(h.includes('animate-in="'+motion+'"'));
 assert.throws(()=>buildEditorialStory(slug,edit(s=>s.pages.splice(5,1))),/eight/);
 assert.throws(()=>buildEditorialStory(slug,edit(s=>delete s.pages[5].cards)),/native data/);
 assert.throws(()=>validateStory(slug,edit(s=>s.pages[2].image.src=s.pages[2].image.src.replace('390','1280')),{checkAssets:false}),/Exact mobile/);
