@@ -1322,15 +1322,14 @@ body {
   margin: 10px 0 14px;
   padding: 8px 12px;
   background: var(--surface);
+  border: 1px solid var(--border-outer);
+  border-radius: 10px;
 }
 @media (min-width: 900px) {
   .view-controls { min-height: 54px; }
 }
 .cat-layout { min-height: 600px; }
 main.hs-root-content { min-height: 85vh; }
-  border: 1px solid var(--border-outer);
-  border-radius: 10px;
-}
 
 .view-controls-label {
   font-size: 0.82rem;
