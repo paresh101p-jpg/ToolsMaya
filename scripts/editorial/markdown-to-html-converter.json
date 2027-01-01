@@ -1,0 +1,718 @@
+{
+  "slug": "markdown-to-html-converter",
+  "title": "Markdown to HTML Converter Guide: Preview, Tables & Clean Export",
+  "description": "Convert Markdown into clean, escaped HTML with live preview, fenced code blocks, GFM tables, lists, and one-click file download.",
+  "headline": "Convert Markdown to Clean HTML With Live Preview and Tables",
+  "published": "2026-12-08",
+  "updated": "2027-01-01",
+  "sourceSha256": "2b3d45256af1e186248fe8e3a9f84c9d68e716b4e8e2add977badade6c97b86f",
+  "primaryKeyword": "markdown to html converter",
+  "landing": {
+    "title": "Markdown to HTML Converter — Live Preview & Clean Export",
+    "description": "Convert Markdown to escaped HTML instantly with headings, code blocks, GFM tables, lists, live preview, and full-document export.",
+    "tagline": "Turn Markdown drafts into clean, ready-to-paste HTML with live preview.",
+    "intro": [
+      "Paste Markdown to inspect both the rendered preview and the escaped HTML code side by side. It handles headings, emphasis, strikethrough, inline code, fenced code blocks, blockquotes, lists, tables, and safe links."
+    ],
+    "features": [
+      [
+        "Live Preview Tab",
+        "Switch instantly between raw HTML Code and rendered preview."
+      ],
+      [
+        "Protected Inline Code",
+        "Keep literal asterisks inside backticks untouched."
+      ],
+      [
+        "Fenced Code Blocks",
+        "Preserve language classes and escape raw HTML tags."
+      ],
+      [
+        "Tables and Lists",
+        "Convert GFM pipe tables, ordered lists, and unordered lists."
+      ],
+      [
+        "Full Document Export",
+        "Wrap output with DOCTYPE and download as converted.html."
+      ]
+    ],
+    "steps": [
+      [
+        "Paste Markdown",
+        "Type or paste Markdown in the editor, or click Load Sample."
+      ],
+      [
+        "Check Preview",
+        "Switch to Live Preview to verify headings, tables, and lists."
+      ],
+      [
+        "Copy or Download",
+        "Toggle full-document wrapping if needed, then copy or download HTML."
+      ]
+    ],
+    "limitations": "Nested lists, task lists, and footnotes are not supported in this lightweight parser. Only http, https, mailto, hash, and root-relative URLs are rendered as links or images."
+  },
+  "sections": [
+    {
+      "heading": "Why clean Markdown-to-HTML conversion matters",
+      "paragraphs": [
+        "Most quick converters only handle basic headings and bold text. The moment you paste a real README with a code fence, a table, or inline asterisks like `*literal*`, the output breaks.",
+        "Our updated Markdown to HTML converter parses inline code spans before bold or italic rules run. That means code samples keep their exact characters while prose around them formats cleanly."
+      ]
+    },
+    {
+      "heading": "How we handle safety and raw HTML",
+      "paragraphs": [
+        "Unescaped HTML pasted into Markdown can accidentally inject broken tags or script blocks. Every raw angle bracket and quote is escaped before rendering so tags like `<script>` appear as safe visible text.",
+        "Links and images also pass through a strict URL check. Unsafe schemes such as `javascript:` are blocked from anchor attributes, while standard `https://`, `http://`, `mailto:`, `#`, and `/` links work normally."
+      ]
+    },
+    {
+      "heading": "Exporting fragments vs full HTML documents",
+      "paragraphs": [
+        "If you're pasting into a CMS or blog editor, leave the wrapper toggle off to copy only the body fragment. If you need a standalone page to open directly or share, turn on Wrap as full HTML document.",
+        "You can then copy the result or download it directly as `converted.html`."
+      ]
+    }
+  ],
+  "example": {
+    "title": "Worked release notes example",
+    "input": "# Release Notes\n\nWrite **clean** Markdown with `*literal* code`.",
+    "expected": "<h1>Release Notes</h1>\n<p>Write <strong>clean</strong> Markdown with <code>*literal* code</code>.</p>"
+  },
+  "faqs": [
+    [
+      "Does this converter support fenced code blocks and tables?",
+      "It converts triple-backtick code blocks with optional language classes and standard pipe-delimited GFM tables with header rows."
+    ],
+    [
+      "Why doesn't my asterisk inside backticks turn into italics?",
+      "We protect inline code spans before running bold and italic rules so literal code syntax stays intact."
+    ],
+    [
+      "Can I download a complete standalone HTML file?",
+      "Turn on Wrap as full HTML document and click Download .html to save a complete page with a DOCTYPE, head, and body."
+    ],
+    [
+      "What happens if I paste raw script tags or unsafe links?",
+      "Raw HTML tags are escaped as plain text, and non-standard URL schemes like javascript: are blocked from link attributes."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "CommonMark Specification",
+      "url": "https://spec.commonmark.org/current/"
+    }
+  ],
+  "qualityReview": {
+    "userProblem": "Writers and developers need to convert Markdown with code spans, fenced blocks, lists, and tables into clean, safe HTML without broken formatting.",
+    "originalValue": "Fixes inline-code corruption, adds Live Preview tab, fenced code blocks, GFM tables, ordered lists, blockquotes, strikethrough, full-document wrapper, and .html download.",
+    "limitations": "Lightweight parser does not support nested lists, task lists, or footnotes.",
+    "intentDifference": "Landing page focuses on immediate conversion; the guide explains inline-code protection, HTML escaping, and fragment vs full-document export.",
+    "testEvidence": "Seven real browser cases covering worked example, live preview toggle, full document wrapper, fenced code blocks, empty-input recovery, unsafe HTML/link neutralization, and Clear/Load Sample reset.",
+    "verifiedClaims": [
+      {
+        "claim": "Inline code spans preserve literal asterisks",
+        "evidence": "Verified in Worked example converts Markdown to HTML and captures input/result"
+      },
+      {
+        "claim": "Unsafe script tags and javascript: URLs are neutralized",
+        "evidence": "Verified in Unsafe javascript links and raw script tags are neutralized"
+      }
+    ],
+    "readerReview": {
+      "problem": "Basic Markdown converters break on inline code, tables, code fences, and raw HTML snippets.",
+      "practicalAction": "Paste Markdown, switch between HTML Code and Live Preview, toggle full-document wrapping if needed, and copy or download converted.html.",
+      "limitations": "Nested lists and footnotes aren't supported.",
+      "troubleshooting": "If Copy and Download are disabled, check that the input contains non-whitespace Markdown.",
+      "sources": [
+        {
+          "url": "https://spec.commonmark.org/current/",
+          "claim": "Defines standard Markdown syntax for headings, emphasis, fenced code blocks, lists, and links."
+        }
+      ],
+      "testCases": [
+        "Worked example converts Markdown to HTML and captures input/result",
+        "Live Preview tab renders HTML and toggles cleanly",
+        "Full HTML document wrapper option updates output",
+        "Fenced code block preserves language class and escapes HTML tags",
+        "Empty and whitespace-only input clears output and disables actions",
+        "Unsafe javascript links and raw script tags are neutralized",
+        "Clear and Load Sample buttons reset state cleanly"
+      ]
+    }
+  },
+  "story": {
+    "presentationVersion": 3,
+    "title": "Markdown to HTML Converter Upgrade",
+    "description": "See how to convert Markdown with tables, code blocks, and live preview into clean HTML.",
+    "poster": {
+      "src": "/assets/story/markdown-to-html-converter/poster-portrait.png",
+      "alt": "Markdown to HTML Converter web story cover",
+      "width": 720,
+      "height": 960
+    },
+    "pages": [
+      {
+        "kind": "hook",
+        "heading": "Clean HTML From Markdown",
+        "body": "Convert headings, tables, code blocks, and lists with live preview."
+      },
+      {
+        "kind": "step",
+        "heading": "What You Need",
+        "body": "Paste any README, release note, or draft directly into the editor.",
+        "cards": [
+          {
+            "label": "Input",
+            "value": "Markdown text or sample"
+          },
+          {
+            "label": "Output",
+            "value": "Fragment or full HTML"
+          }
+        ]
+      },
+      {
+        "kind": "step",
+        "heading": "Paste Your Markdown",
+        "body": "# Release Notes\n\nWrite **clean** Markdown with `*literal* code`.",
+        "image": {
+          "src": "/assets/story/markdown-to-html-converter/input-390.png",
+          "alt": "Markdown input panel on mobile",
+          "width": 334,
+          "height": 976
+        }
+      },
+      {
+        "kind": "result",
+        "heading": "Escaped HTML Output",
+        "body": "<h1>Release Notes</h1>\n<p>Write <strong>clean</strong> Markdown with <code>*literal* code</code>.</p>",
+        "image": {
+          "src": "/assets/story/markdown-to-html-converter/result-390.png",
+          "alt": "Converted HTML output on mobile",
+          "width": 334,
+          "height": 976
+        }
+      },
+      {
+        "kind": "tip",
+        "heading": "Built-In Safety",
+        "body": "Raw script tags are escaped and unsafe link schemes are blocked.",
+        "cards": [
+          {
+            "label": "Raw Tags",
+            "value": "Escaped as text"
+          },
+          {
+            "label": "URL Check",
+            "value": "Blocks javascript:"
+          }
+        ]
+      },
+      {
+        "kind": "step",
+        "heading": "Switch to Live Preview",
+        "body": "Inspect rendered headings, quotes, and lists before copying code.",
+        "storyVisual": {
+          "src": "/assets/story/markdown-to-html-converter/story-preview-390.png",
+          "alt": "Live preview tab rendering Markdown on mobile",
+          "width": 334,
+          "height": 1000
+        }
+      },
+      {
+        "kind": "step",
+        "heading": "Full Page Export",
+        "body": "Toggle full HTML document wrapping to download a standalone file.",
+        "storyVisual": {
+          "src": "/assets/story/markdown-to-html-converter/story-fulldoc-390.png",
+          "alt": "Full HTML document wrapper option enabled",
+          "width": 334,
+          "height": 976
+        }
+      },
+      {
+        "kind": "next",
+        "heading": "Try the Converter",
+        "body": "Open the tool to convert your next draft or read the full guide.",
+        "cards": [
+          {
+            "label": "Tool",
+            "value": "Open Markdown Converter"
+          },
+          {
+            "label": "Guide",
+            "value": "Read Full Tutorial"
+          }
+        ]
+      }
+    ]
+  },
+  "research": {
+    "keyword": "markdown to html converter",
+    "market": "US",
+    "ideaSource": "https://toolsmaya.com/markdown-to-html-converter",
+    "checkedAt": "2027-01-01",
+    "volume": null,
+    "provider": null,
+    "selection": {
+      "chosenSlug": "markdown-to-html-converter",
+      "approvedAt": "2027-01-01",
+      "approval": "approved",
+      "discoveryMode": "rotation",
+      "candidates": [
+        {
+          "mode": "upgrade",
+          "slug": "markdown-to-html-converter",
+          "lane": "traffic",
+          "problem": "Basic 110-line converter lacked live preview, fenced code blocks, GFM tables, ordered lists, blockquotes, strikethrough, full-document wrapper, and download, and corrupted inline code containing asterisks.",
+          "change": "Upgrade to zero-dependency parser with protected inline code spans, fenced code blocks, GFM tables, ordered/unordered lists, blockquotes, strikethrough, Live Preview tab, full HTML document toggle, and .html download.",
+          "benefit": "Writers and developers can convert real READMEs and drafts into clean, escaped HTML with instant preview and safe exports.",
+          "acceptance": "All 7 real browser cases pass including worked example, live preview, full doc wrapper, fenced code, empty recovery, unsafe HTML/URL blocking, and reset.",
+          "keyword": "markdown to html converter",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/markdown-to-html-converter",
+              "checkedAt": "2027-01-01",
+              "observed": "Evergreen developer utility in the traffic rotation lane."
+            },
+            {
+              "kind": "gap",
+              "url": "https://spec.commonmark.org/current/",
+              "checkedAt": "2027-01-01",
+              "observed": "Missing live preview, fenced code blocks, GFM tables, ordered lists, blockquotes, strikethrough, and download."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/markdown-to-html-converter",
+              "checkedAt": "2027-01-01",
+              "observed": "Direct match for markdown to html converter intent."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://spec.commonmark.org/current/",
+              "checkedAt": "2027-01-01",
+              "observed": "Protects inline code spans before bold/italic regex runs and blocks unsafe link schemes."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/markdown-to-html-converter",
+              "checkedAt": "2027-01-01",
+              "observed": "Small self-contained pure-JS upgrade with 7 browser test cases."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/markdown-to-html-converter",
+              "checkedAt": "2027-01-01",
+              "observed": "Runs locally in the browser with no external uploads."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://spec.commonmark.org/current/",
+              "checkedAt": "2027-01-01",
+              "observed": "Zero dependencies and clean module export."
+            },
+            {
+              "kind": "bug",
+              "url": "https://toolsmaya.com/markdown-to-html-converter",
+              "checkedAt": "2027-01-01",
+              "observed": "Inline italic regex corrupted literal asterisks inside inline code spans."
+            }
+          ],
+          "scores": {
+            "demand": 16,
+            "gap": 18,
+            "search": 12,
+            "distinct": 12,
+            "feasibility": 14,
+            "privacy": 10,
+            "maintenance": 4
+          },
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "finding",
+              "observation": "Previous 110-line tool lacked live preview, fenced code blocks, GFM tables, ordered lists, blockquotes, strikethrough, full-document wrapper, and file download.",
+              "evidenceUrls": [
+                "https://spec.commonmark.org/current/"
+              ]
+            },
+            "errors": {
+              "status": "finding",
+              "observation": "Inline regex ran before protecting inline code spans, turning literal asterisks inside backticks into italic tags.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/markdown-to-html-converter"
+              ]
+            },
+            "seo": {
+              "status": "no-finding",
+              "observation": "Existing blog and story files exist; editorial JSON was missing and is now added for full v3 generation.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/markdown-to-html-converter"
+              ]
+            }
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "credit-card-utilization-calculator",
+          "lane": "oldest",
+          "problem": "Could add target-utilization scenario slider, though current tool already supports multi-card rows, currency selector, gauge, and paydown guidance.",
+          "change": "Add optional target utilization comparison table.",
+          "benefit": "Minor convenience improvement over existing paydown guidance.",
+          "acceptance": "Existing card calculations and new comparison match.",
+          "keyword": "credit card utilization calculator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/credit-card-utilization-calculator",
+              "checkedAt": "2027-01-01",
+              "observed": "Personal finance utility in oldest eligible lane."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Already implements multi-card rows, 15 currencies, gauge, and 30% paydown guidance."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/credit-card-utilization-calculator",
+              "checkedAt": "2027-01-01",
+              "observed": "Matches credit card utilization calculator queries."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Incremental preset improvement only."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/credit-card-utilization-calculator",
+              "checkedAt": "2027-01-01",
+              "observed": "Moderate UI change."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/credit-card-utilization-calculator",
+              "checkedAt": "2027-01-01",
+              "observed": "Runs locally in the browser."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Single self-contained tool module."
+            }
+          ],
+          "scores": {
+            "demand": 13,
+            "gap": 9,
+            "search": 11,
+            "distinct": 9,
+            "feasibility": 13,
+            "privacy": 10,
+            "maintenance": 4
+          },
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "no-finding",
+              "observation": "Already covers multi-card balance/limit rows, 15 currencies, gauge, and paydown guidance.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/credit-card-utilization-calculator"
+              ]
+            },
+            "errors": {
+              "status": "no-finding",
+              "observation": "No obvious source-level errors found in initial review.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/credit-card-utilization-calculator"
+              ]
+            },
+            "seo": {
+              "status": "not-verified",
+              "observation": "Search Console traffic not verified in this rotation run.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/credit-card-utilization-calculator"
+              ]
+            }
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "mortgage-hoa-simulator",
+          "lane": "opportunity",
+          "problem": "Already comprehensive at 837 lines; only incremental presets could be considered.",
+          "change": "Add extra regional tax presets.",
+          "benefit": "Small convenience addition for repeat homebuyers.",
+          "acceptance": "All amortization and comparison outputs remain consistent.",
+          "keyword": "mortgage hoa simulator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/mortgage-hoa-simulator",
+              "checkedAt": "2027-01-01",
+              "observed": "High-interest finance simulator in opportunity lane."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Already includes full amortization, escrow, HOA, PMI, biweekly, and ARM comparison."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/mortgage-hoa-simulator",
+              "checkedAt": "2027-01-01",
+              "observed": "Matches mortgage and HOA simulator queries."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Only minor regional presets remain."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/mortgage-hoa-simulator",
+              "checkedAt": "2027-01-01",
+              "observed": "Higher regression surface at 837 lines."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/mortgage-hoa-simulator",
+              "checkedAt": "2027-01-01",
+              "observed": "Runs locally in the browser."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Complex single-source model."
+            }
+          ],
+          "scores": {
+            "demand": 14,
+            "gap": 8,
+            "search": 11,
+            "distinct": 9,
+            "feasibility": 11,
+            "privacy": 10,
+            "maintenance": 4
+          },
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "no-finding",
+              "observation": "Already implements full amortization, escrow, HOA, PMI timeline, term comparison, biweekly, and ARM comparison.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/mortgage-hoa-simulator"
+              ]
+            },
+            "errors": {
+              "status": "no-finding",
+              "observation": "Single-source-of-truth model prevents summary/chart/CSV disagreement.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/mortgage-hoa-simulator"
+              ]
+            },
+            "seo": {
+              "status": "not-verified",
+              "observation": "Search Console traffic not verified in this rotation run.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/mortgage-hoa-simulator"
+              ]
+            }
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "cron-expression-explainer",
+          "problem": "Users want quick human-readable explanations of 5-field cron schedules.",
+          "change": "Build a client-side cron expression parser and next-run preview.",
+          "benefit": "Avoids scheduling mistakes in CI and server jobs.",
+          "acceptance": "Parses standard 5-field cron expressions and rejects invalid ranges.",
+          "keyword": "cron expression explainer",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Common developer scheduling lookup."
+            },
+            {
+              "kind": "gap",
+              "url": "https://crontab.guru/",
+              "checkedAt": "2027-01-01",
+              "observed": "New standalone utility not prioritized over fixing existing converter bug."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Targets cron expression explainer intent."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://crontab.guru/",
+              "checkedAt": "2027-01-01",
+              "observed": "Simple focused UI."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Straightforward parser."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Runs locally."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://crontab.guru/",
+              "checkedAt": "2027-01-01",
+              "observed": "Small module."
+            }
+          ],
+          "scores": {
+            "demand": 14,
+            "gap": 12,
+            "search": 10,
+            "distinct": 10,
+            "feasibility": 12,
+            "privacy": 10,
+            "maintenance": 4
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "http-status-code-lookup",
+          "problem": "Developers frequently look up HTTP status code meanings and caching notes.",
+          "change": "Build a searchable client-side HTTP status reference.",
+          "benefit": "Quick lookup for 1xx-5xx codes without leaving the toolset.",
+          "acceptance": "Search filters by code or keyword accurately.",
+          "keyword": "http status code lookup",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Useful reference utility."
+            },
+            {
+              "kind": "gap",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+              "checkedAt": "2027-01-01",
+              "observed": "Lower immediate gap than existing converter."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Matches status code lookup queries."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+              "checkedAt": "2027-01-01",
+              "observed": "Reference table style."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Very easy to build."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Static client-side lookup."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+              "checkedAt": "2027-01-01",
+              "observed": "Low maintenance."
+            }
+          ],
+          "scores": {
+            "demand": 12,
+            "gap": 10,
+            "search": 10,
+            "distinct": 9,
+            "feasibility": 13,
+            "privacy": 10,
+            "maintenance": 4
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "css-box-shadow-visualizer",
+          "problem": "Designers want a quick interactive CSS box-shadow generator.",
+          "change": "Build sliders for offset, blur, spread, color, and inset toggle.",
+          "benefit": "Copy clean CSS shadow snippets immediately.",
+          "acceptance": "Generated CSS matches slider values and supports reset.",
+          "keyword": "css box shadow generator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Common frontend styling utility."
+            },
+            {
+              "kind": "gap",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow",
+              "checkedAt": "2027-01-01",
+              "observed": "New utility with lower priority than fixing existing converter."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Targets css box shadow generator."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow",
+              "checkedAt": "2027-01-01",
+              "observed": "Interactive preview sliders."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Moderate CSS UI."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Runs locally."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow",
+              "checkedAt": "2027-01-01",
+              "observed": "Small module."
+            }
+          ],
+          "scores": {
+            "demand": 13,
+            "gap": 11,
+            "search": 10,
+            "distinct": 9,
+            "feasibility": 12,
+            "privacy": 10,
+            "maintenance": 4
+          }
+        }
+      ]
+    }
+  }
+}

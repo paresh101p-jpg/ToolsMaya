@@ -6,7 +6,7 @@
   <description>Step-by-step guides, examples and FAQs for free privacy-first browser tools: PDF redaction, image conversion, US converters, passport photos and mortgage maths.</description>
   <language>en-US</language>
   <copyright>© 2026 Tools Maya</copyright>
-  <lastBuildDate>Thu, 31 Dec 2026 09:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 09:00:00 GMT</lastBuildDate>
   <generator>Tools Maya build_seo.mjs</generator>
   <atom:link href="https://toolsmaya.com/feed.xml" rel="self" type="application/rss+xml" />
   <image>
@@ -48,6 +48,17 @@
     <media:thumbnail url="https://toolsmaya.com/assets/og/blog-cover-fallback.webp" width="1200" height="630" />
   </item>
   <item>
+    <title>Markdown to HTML Converter Guide: Preview, Tables &amp; Clean Export</title>
+    <link>https://toolsmaya.com/blog/markdown-to-html-converter</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/markdown-to-html-converter</guid>
+    <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>Developer &amp; Security</category>
+    <description>Convert Markdown into clean, escaped HTML with live preview, fenced code blocks, GFM tables, lists, and one-click file download.</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-markdown-to-html-converter.webp?v=283a81e6e547" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-markdown-to-html-converter.webp?v=283a81e6e547" width="1200" height="630" />
+  </item>
+  <item>
     <title>JWT Decoder &amp; Inspector: Claims, Expiry &amp; Signatures</title>
     <link>https://toolsmaya.com/blog/jwt-decoder</link>
     <guid isPermaLink="true">https://toolsmaya.com/blog/jwt-decoder</guid>
@@ -68,6 +79,17 @@
     <description>Create clean US 1099 freelance invoices with state sales tax, W-9 details, quarterly tax estimates, and print-ready PDF export right in your browser.</description>
     <media:content url="https://files.catbox.moe/aarus8.webp" medium="image" width="1200" height="630" />
     <media:thumbnail url="https://files.catbox.moe/aarus8.webp" width="1200" height="630" />
+  </item>
+  <item>
+    <title>World Time Converter: DST-Safe Time Zone Tool | Tools Maya</title>
+    <link>https://toolsmaya.com/blog/world-time-converter</link>
+    <guid isPermaLink="true">https://toolsmaya.com/blog/world-time-converter</guid>
+    <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
+    <dc:creator>Tools Maya</dc:creator>
+    <category>US Converters</category>
+    <description>Convert dates and times across 10 major global cities with automatic Daylight Saving Time (DST) and half-hour offset support like IST (+5:30).</description>
+    <media:content url="https://toolsmaya.com/assets/og/tool-world-time-converter.webp?v=ef8a9409809e" medium="image" width="1200" height="630" />
+    <media:thumbnail url="https://toolsmaya.com/assets/og/tool-world-time-converter.webp?v=ef8a9409809e" width="1200" height="630" />
   </item>
   <item>
     <title>Credit Card Payoff Guide: Avalanche vs Snowball &amp; Windfall Math</title>
@@ -6153,17 +6175,6 @@
     <media:thumbnail url="https://files.catbox.moe/9gmq0e.webp" width="1200" height="630" />
   </item>
   <item>
-    <title>Markdown to HTML Converter: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://toolsmaya.com/blog/markdown-to-html-converter</link>
-    <guid isPermaLink="true">https://toolsmaya.com/blog/markdown-to-html-converter</guid>
-    <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
-    <dc:creator>Tools Maya</dc:creator>
-    <category>Developer &amp; Security</category>
-    <description>Convert Markdown to clean, semantic HTML with live split-pane preview, raw HTML output, and instant .html or .md download. Free, private and instant.</description>
-    <media:content url="https://files.catbox.moe/b3hjrq.webp" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://files.catbox.moe/b3hjrq.webp" width="1200" height="630" />
-  </item>
-  <item>
     <title>Mortgage Payoff &amp; Extra Payment Calculator Guide | Tools</title>
     <link>https://toolsmaya.com/blog/mortgage-payoff-calculator</link>
     <guid isPermaLink="true">https://toolsmaya.com/blog/mortgage-payoff-calculator</guid>
@@ -7020,17 +7031,6 @@
     <description>Convert hourly pay to annual salary or reverse salary to hourly with 2026 IRS federal brackets, FICA taxes, 1.5x overtime, and pre-tax 401(k) deductions.</description>
     <media:content url="https://files.catbox.moe/0a6cl7.webp" medium="image" width="1200" height="630" />
     <media:thumbnail url="https://files.catbox.moe/0a6cl7.webp" width="1200" height="630" />
-  </item>
-  <item>
-    <title>World Time Converter: Free Tool, Examples, Tips &amp; FAQ</title>
-    <link>https://toolsmaya.com/blog/world-time-converter</link>
-    <guid isPermaLink="true">https://toolsmaya.com/blog/world-time-converter</guid>
-    <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
-    <dc:creator>Tools Maya</dc:creator>
-    <category>US Converters</category>
-    <description>Current local time in 10 major world cities (New York, London, Tokyo, Mumbai, Dubai, Singapore and more) with IANA timezones and a from-to time converter..</description>
-    <media:content url="https://files.catbox.moe/adzod8.webp" medium="image" width="1200" height="630" />
-    <media:thumbnail url="https://files.catbox.moe/adzod8.webp" width="1200" height="630" />
   </item>
 </channel>
 </rss>
