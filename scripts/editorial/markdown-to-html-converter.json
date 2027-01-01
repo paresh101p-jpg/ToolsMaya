@@ -123,7 +123,9 @@
     "presentationVersion": 3,
     "title": "Markdown to HTML Converter Upgrade",
     "description": "See how to convert Markdown with tables, code blocks, and live preview into clean HTML.",
-    "poster": "/assets/story/markdown-to-html-converter/poster-portrait.png",
+    "poster": {
+      "src": "/assets/story/markdown-to-html-converter/poster-portrait.png"
+    },
     "pages": [
       {
         "kind": "hook",
