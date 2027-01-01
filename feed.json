@@ -87,6 +87,24 @@
       ]
     },
     {
+      "id": "https://toolsmaya.com/blog/mortgage-hoa-simulator",
+      "url": "https://toolsmaya.com/blog/mortgage-hoa-simulator",
+      "title": "Mortgage Equity & Sell-vs-Stay Calculator | Tools Maya",
+      "summary": "Project home appreciation, equity, LTV, and net proceeds if you sell, alongside mortgage, HOA, PMI, biweekly payoff, and refinance math.",
+      "image": "https://toolsmaya.com/assets/og/tool-mortgage-hoa-simulator.webp?v=5292876a7d7e",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2027-01-01T09:00:00Z",
+      "tags": [
+        "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
       "id": "https://toolsmaya.com/blog/jwt-decoder",
       "url": "https://toolsmaya.com/blog/jwt-decoder",
       "title": "JWT Decoder & Inspector: Claims, Expiry & Signatures",
@@ -11454,24 +11472,6 @@
       "date_modified": "2026-12-06T09:00:00Z",
       "tags": [
         "General Utilities"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/mortgage-hoa-simulator",
-      "url": "https://toolsmaya.com/blog/mortgage-hoa-simulator",
-      "title": "Mortgage & HOA Payment Simulator: Free Tool, Examples & FAQ",
-      "summary": "Estimate mortgage payments with property tax, insurance, HOA and PMI. Includes month-by-month and year-by-year amortization, extra-payment frequency.",
-      "image": "https://files.catbox.moe/2xn7i5.webp",
-      "date_published": "2026-12-06T09:00:00Z",
-      "date_modified": "2026-12-06T09:00:00Z",
-      "tags": [
-        "US Finance & Tax"
       ],
       "authors": [
         {

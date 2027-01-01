@@ -137,7 +137,9 @@
     "description": "See projected home value, equity, LTV, and net proceeds if you sell in a chosen year.",
     "poster": {
       "src": "/assets/story/mortgage-hoa-simulator/poster-portrait.png",
-      "alt": "Mortgage Equity and Sell-vs-Stay Simulator portrait preview"
+      "alt": "Mortgage Equity and Sell-vs-Stay Simulator portrait preview",
+      "width": 720,
+      "height": 960
     },
     "pages": [
       {
@@ -166,7 +168,9 @@
         "body": "Home price $400,000, 20% down, 6.5% rate, 30 years, 3% annual appreciation, sell in year 7, 5% agent commission, and 2% other selling costs.",
         "image": {
           "src": "/assets/story/mortgage-hoa-simulator/input-390.png",
-          "alt": "Home appreciation and selling cost inputs on mobile"
+          "alt": "Home appreciation and selling cost inputs on mobile",
+          "width": 334,
+          "height": 367
         }
       },
       {
@@ -175,7 +179,9 @@
         "body": "Year-7 home value $491,950, equity $202,618, and net if sold $168,181 after $34,436 in selling costs.",
         "image": {
           "src": "/assets/story/mortgage-hoa-simulator/result-390.png",
-          "alt": "Year-7 home value, equity, LTV, and net proceeds snapshot"
+          "alt": "Year-7 home value, equity, LTV, and net proceeds snapshot",
+          "width": 308,
+          "height": 356
         }
       },
       {
@@ -199,7 +205,9 @@
         "body": "Check home value, balance, equity, LTV, and net if sold for every year.",
         "storyVisual": {
           "src": "/assets/story/mortgage-hoa-simulator/story-equity-table-390.png",
-          "alt": "Year-by-year home value and equity projection table on mobile"
+          "alt": "Year-by-year home value and equity projection table on mobile",
+          "width": 334,
+          "height": 1159
         }
       },
       {
