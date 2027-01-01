@@ -225,7 +225,11 @@
       {
         "kind": "next",
         "heading": "Try the Converter",
-        "body": "Open the tool to convert your next draft or read the full guide."
+        "body": "Open the tool to convert your next draft or read the full guide.",
+        "cards": [
+          { "label": "Tool", "value": "Open Markdown Converter" },
+          { "label": "Guide", "value": "Read Full Tutorial" }
+        ]
       }
     ]
   },
