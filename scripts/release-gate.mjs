@@ -136,6 +136,25 @@ export function isOwnerPortalMaintenanceOnly(changed,beforeDigest,afterDigest){
   return [0,1].some(index=>Object.entries(ownerPortalTransition).every(([file,hashes])=>
     changed.includes(file)&&beforeDigest(file)===hashes[index]&&afterDigest(file)===hashes[2]));
 }
+// Exact owner-auth compatibility correction only; any other shared script
+// bytes retain normal managed scope.
+const ownerAuthCompatTransition={
+  "assets/js/admin-owner-auth-v1.js": [
+    "7b19734d90418e759d0d06c6aa93454bba38020030d9cfcdbb97b8ce054204f6",
+    "7e329e46b2f822b855e5a14e92f1253c263bdbe0675a6540cdb7664d888818f2"
+  ],
+  "assets/js/admin-analytics.js": [
+    "2ff040324efc837bda5e6b4c7ea759f30fb202b5039d61abe7bc402f7a7cecf2",
+    "bbbaaa9672ae7f5876d3bdc82a6305532e94916fc1f44561096df60908fc07fc"
+  ],
+  "assets/js/admin-google-analytics-v1.js": [
+    "ab9254ee971bd816abc92679b231784c4cc1c53daa055e4621944e9c3a308e60",
+    "c5bf977824014d33e4399b5111579c8cc3a6c14b0fffd75912758f753a797204"
+  ]
+};
+export function isOwnerAuthCompatMaintenanceOnly(changed,beforeDigest,afterDigest){
+  return Object.entries(ownerAuthCompatTransition).every(([file,hashes])=>changed.includes(file)&&beforeDigest(file)===hashes[0]&&afterDigest(file)===hashes[1]);
+}
 const digestBytes=bytes=>createHash('sha256').update(bytes).digest('hex');
 function priorFileDigest(base,file){
   const tree=git('ls-tree',base,'--',file);
@@ -167,6 +186,9 @@ export function affectedReleaseSlugs(base,allManaged=false){
   }
   if(isOwnerPortalMaintenanceOnly(changed,f=>priorFileDigest(base,f),workingFileDigest)){
     for(const file of Object.keys(ownerPortalTransition))changed.splice(changed.indexOf(file),1);
+  }
+  if(isOwnerAuthCompatMaintenanceOnly(changed,f=>priorFileDigest(base,f),workingFileDigest)){
+    for(const file of Object.keys(ownerAuthCompatTransition))changed.splice(changed.indexOf(file),1);
   }
   // Package scripts-only changes do not change the installed dependency graph.
   // A lockfile or any other manifest change remains full-runtime scope.

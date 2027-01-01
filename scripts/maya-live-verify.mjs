@@ -11,6 +11,7 @@ import {assertCompleteScope} from './managed-release-scope.mjs';
 import {screenshotCheckScope,verifyGuideScreenshots} from './responsive-guide-screenshots.mjs';
 import {verifyMobileStoryScreenshots} from './story-content.mjs';
 import {FIREBASE,PAGES,PAGES_ORIGIN} from './hosting-release-policy.mjs';
+import {validSnapshot,hasWatermark} from './stats-snapshot-core.mjs';
 
 const SITE='https://toolsmaya.com',FIREBASE_ORIGIN='https://toolsmaya-web-46cb8.web.app',MANIFEST='release-proof.json';
 const APPROVAL_PAGE='/admin-suggestion-approve',APPROVAL_JS='/assets/js/admin-suggestion-approve-v1.js';
@@ -100,10 +101,51 @@ function canonicalDigest(bytes,expectedHash){
   assert.equal(restored.split(CF_SCRIPT).length,2,'Unexpected Cloudflare decoder count');
   return sha256(restored.replace(CF_SCRIPT,''));
 }
+// Only these four intentionally hour-cached public data snapshots may
+// legitimately show an older last-good body on an ordinary URL. Every exact
+// cache-busted proof (direct origin AND canonical) must still pass first.
+const SNAPSHOT_ROUTES=new Set(['/assets/stats-snapshot.json','/assets/reviews-snapshot.json','/assets/suggestions-status.json','/assets/festival-nav.json']);
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+const exactKeys=(x,required,optional=[])=>obj(x)&&required.every(k=>Object.hasOwn(x,k))&&Object.keys(x).every(k=>required.includes(k)||optional.includes(k));
+const safeKey=x=>typeof x==='string'&&/^[a-z0-9_-]{1,128}$/i.test(x);
+const validMap=(x,fn)=>obj(x)&&Object.entries(x).every(([k,v])=>safeKey(k)&&fn(v));
+const timestamp=x=>Number.isSafeInteger(x)&&x>0&&x<=Date.now()+60000;
+function validCachedSnapshot(route,x){
+  if(route==='/assets/stats-snapshot.json'){
+    if(!exactKeys(x,['generatedAt','stats','ratings'],['schema','lastFullAt','watermark'])||!validSnapshot(x,Date.now()+60000)||!Object.values(x.ratings).every(v=>exactKeys(v,['sum','count'])))return false;
+    const metadata=['schema','lastFullAt','watermark'];return metadata.every(k=>!Object.hasOwn(x,k))||metadata.every(k=>Object.hasOwn(x,k))&&hasWatermark(x);
+  }
+  if(route==='/assets/reviews-snapshot.json')return exactKeys(x,['generatedAt','reviews'])&&timestamp(x.generatedAt)&&validMap(x.reviews,rs=>Array.isArray(rs)&&rs.length<=15&&rs.every(r=>exactKeys(r,['comment','createdAt','name','rating'])&&typeof r.comment==='string'&&typeof r.name==='string'&&Number.isInteger(r.rating)&&r.rating>=1&&r.rating<=5&&Number.isFinite(Date.parse(r.createdAt))));
+  if(route==='/assets/suggestions-status.json')return exactKeys(x,['generatedAt','live'])&&timestamp(x.generatedAt)&&validMap(x.live,v=>exactKeys(v,['status','toolUrl'])&&v.status==='live'&&/^\/\?tool=[a-z0-9-]*$/.test(v.toolUrl));
+  if(route==='/assets/festival-nav.json'){
+    const keys=['name','customBadgeText','badgeText','effectStyle','primaryColor','palette','emoji','showMascot','startDate','endDate','enabled'],ids=new Set();
+    return exactKeys(x,['version','updatedAtMs','rotationIntervalSeconds','schedules'])&&x.version===1&&timestamp(x.updatedAtMs)&&Number.isSafeInteger(x.rotationIntervalSeconds)&&x.rotationIntervalSeconds>=1&&x.rotationIntervalSeconds<=86400&&Array.isArray(x.schedules)&&x.schedules.length<=500&&x.schedules.every(s=>{
+      if(!exactKeys(s,['id','festivalId','startMs','endMs'],keys)||!safeKey(s.id)||!safeKey(s.festivalId)||ids.has(s.id)||!Number.isSafeInteger(s.startMs)||!Number.isSafeInteger(s.endMs)||s.endMs<s.startMs)return false;
+      ids.add(s.id);
+      for(const k of keys)if(Object.hasOwn(s,k)){const v=s[k];if(k==='palette'){if(!Array.isArray(v)||v.length>20||v.some(c=>typeof c!=='string'||c.length>64))return false;}else if(['enabled','showMascot'].includes(k)){if(typeof v!=='boolean')return false;}else if(typeof v!=='string'||v.length>500)return false;}
+      return true;
+    });
+  }
+  return false;
+}
+const CACHE_METADATA=Symbol('ordinary Cloudflare cache metadata');
+function expectedCachedSnapshot(entry,ordinary,verifiedFresh){
+  try{
+    if(!SNAPSHOT_ROUTES.has(entry.route)||!verifiedFresh.has(entry.route))return false;
+    const fresh=verifiedFresh.get(entry.route),meta=ordinary[CACHE_METADATA];
+    if(!Buffer.isBuffer(fresh)||sha256(fresh)!==entry.sha256||!meta||meta.status!=='HIT'||!/^\d+$/.test(meta.age||'')||Number(meta.age)>3600||!/(?:^|,)\s*public\s*(?:,|$)/i.test(meta.control||'')||!/(?:^|,)\s*max-age=3600\s*(?:,|$)/i.test(meta.control||'')||/\b(?:private|no-store)\b/i.test(meta.control||''))return false;
+    if(ordinary.length>20*1024*1024||fresh.length>20*1024*1024)return false;
+    const old=JSON.parse(ordinary.toString('utf8')),next=JSON.parse(fresh.toString('utf8')),stamp=entry.route==='/assets/festival-nav.json'?'updatedAtMs':'generatedAt';
+    // Equal timestamp with different bytes, malformed JSON, and any newer
+    // unexpected snapshot are never accepted as expected old cache.
+    return validCachedSnapshot(entry.route,old)&&validCachedSnapshot(entry.route,next)&&old[stamp]<next[stamp];
+  }catch{return false;}
+}
 async function verify(expected){
   let last;
   for(let attempt=0;attempt<3;attempt++){
     try{
+      const verifiedFresh=new Map();
       const observed=JSON.parse((await liveBytes('/'+MANIFEST,expected.commit)).toString('utf8'));
       assert.deepEqual(observed,expected,'Live release manifest does not match exact checked-out deploy commit');
       if(provider===PAGES)assert.deepEqual(JSON.parse((await liveBytes('/'+MANIFEST,expected.commit,origin())).toString('utf8')),expected,'Pages origin release manifest differs');
@@ -113,9 +155,10 @@ async function verify(expected){
         const publicBytes=await liveBytes(x.route,expected.commit);
         const actual=/\.(?:js|png)(?:\?|$)/.test(x.route)?sha256(publicBytes):canonicalDigest(publicBytes,x.sha256);
         assert.equal(actual,x.sha256,'Public content differs from deployed file: '+x.route);
+        if(SNAPSHOT_ROUTES.has(x.route)){assert.equal(sha256(publicBytes),x.sha256);verifiedFresh.set(x.route,publicBytes);}
         console.log('LIVE EXACT PASS '+x.route+' ('+provider+' origin bytes + public content)');
       }
-      return;
+      return verifiedFresh;
     }catch(e){last=e;console.warn('Live check '+(attempt+1)+' blocked: '+e.message);if(attempt<2)await wait(10000);}
   }
   throw last;
@@ -128,14 +171,16 @@ async function ordinaryBytes(route){
   const response=await fetch(u,{redirect:'follow',signal:AbortSignal.timeout(15000)});
   assert.equal(new URL(response.url).origin,SITE,'Unexpected public redirect '+route);
   assert.ok(response.ok,'Public HTTP '+response.status+' '+route);
-  return Buffer.from(await response.arrayBuffer());
+  const bytes=Buffer.from(await response.arrayBuffer());
+  if(SNAPSHOT_ROUTES.has(route))Object.defineProperty(bytes,CACHE_METADATA,{value:{status:response.headers.get('cf-cache-status'),age:response.headers.get('age'),control:response.headers.get('cache-control')}});
+  return bytes;
 }
 function expectedRuntime(){
   const version=artifactRead('index.html','utf8').match(/app\.js\?v=([0-9a-f]{24})/i)?.[1];
   assert.ok(version,'Missing generated runtime version');
   return {version,app:sha256(artifactRead('app.js'))};
 }
-async function verifyOrdinaryNavigation(expected,{readBytes=ordinaryBytes,sleep=wait,attempts=3,runtime=expectedRuntime()}={}){
+async function verifyOrdinaryNavigation(expected,{readBytes=ordinaryBytes,sleep=wait,attempts=3,runtime=expectedRuntime(),verifiedFresh=new Map()}={}){
   const {version,app}=runtime;
   let last;
   for(let attempt=1;attempt<=attempts;attempt++){
@@ -144,6 +189,7 @@ async function verifyOrdinaryNavigation(expected,{readBytes=ordinaryBytes,sleep=
       // routes. Never add a query solely to make the live result appear fresh.
       for(const entry of expected.entries.filter(x=>!x.route.endsWith('.js'))){
         const actual=await readBytes(entry.route);
+        if(sha256(actual)!==entry.sha256&&expectedCachedSnapshot(entry,actual,verifiedFresh)){console.log('ORDINARY DATA CACHE PASS '+entry.route+' (exact fresh proof verified; older valid HIT within one-hour cache policy)');continue;}
         let digest;
         try{digest=/\.png(?:\?|$)/.test(entry.route)?sha256(actual):canonicalDigest(actual,entry.sha256);}
         catch(error){throw Error('Public route '+entry.route+' differs: '+error.message);}
@@ -313,6 +359,22 @@ async function main(){
     await verifyOrdinaryNavigation({slugs:['selected'],entries},{runtime,readBytes:fake,sleep:async()=>{}});
     assert.equal(hits,2);assert.ok(requests.includes('/?tool=selected'));assert.ok(requests.includes('/app.js?v='+runtime.version));assert.ok(requests.every(r=>!r.includes('maya_release_verify')));
     await assert.rejects(verifyOrdinaryNavigation({slugs:['selected'],entries},{runtime,readBytes:async()=>Buffer.from('stale'),sleep:async()=>{},attempts:2}),/Public cache still stale/);
+    const at=Date.now(),route='/assets/stats-snapshot.json',fresh=Buffer.from(JSON.stringify({generatedAt:at,stats:{tool:5},ratings:{}}));
+    const cached=(data,meta={status:'HIT',age:'2001',control:'public, max-age=3600'})=>{const bytes=Buffer.from(JSON.stringify(data));Object.defineProperty(bytes,CACHE_METADATA,{value:meta});return bytes;};
+    const old={generatedAt:at-3600000,stats:{tool:4},ratings:{}},entry={route,sha256:sha256(fresh)},map=new Map([[route,fresh]]);
+    assert.equal(expectedCachedSnapshot(entry,cached(old),map),true);
+    for(const meta of [{status:'MISS',age:'10',control:'public, max-age=3600'},{status:'HIT',age:'3601',control:'public, max-age=3600'},{status:'HIT',age:null,control:'public, max-age=3600'},{status:'HIT',age:'10',control:'private, max-age=3600'},{status:'HIT',age:'10',control:'public, max-age=99999'}])assert.equal(expectedCachedSnapshot(entry,cached(old,meta),map),false);
+    for(const bad of [{...old,generatedAt:at},{...old,generatedAt:at+1},{...old,stats:{tool:-1}},{...old,email:'unexpected'},{...old,ratings:{tool:{sum:5,count:1,email:'unexpected'}}}])assert.equal(expectedCachedSnapshot(entry,cached(bad),map),false);
+    assert.equal(expectedCachedSnapshot(entry,cached(old),new Map()),false);assert.equal(expectedCachedSnapshot({...entry,sha256:sha256('wrong')},cached(old),map),false);assert.equal(expectedCachedSnapshot({...entry,route:'/'},cached(old),map),false);
+    const fixtures=[
+      ['/assets/reviews-snapshot.json',{generatedAt:at,reviews:{tool:[{name:'Demo',comment:'Demo',createdAt:new Date(at).toISOString(),rating:5}]}}],
+      ['/assets/suggestions-status.json',{generatedAt:at,live:{demo:{status:'live',toolUrl:'/?tool=demo'}}}],
+      ['/assets/festival-nav.json',{version:1,updatedAtMs:at,rotationIntervalSeconds:120,schedules:[{id:'demo',festivalId:'demo',startMs:at,endMs:at+1000,enabled:true}]}]
+    ];
+    for(const [p,newer] of fixtures){const field=p.includes('festival')?'updatedAtMs':'generatedAt',nowBytes=Buffer.from(JSON.stringify(newer)),e={route:p,sha256:sha256(nowBytes)},m=new Map([[p,nowBytes]]);assert.equal(expectedCachedSnapshot(e,cached({...newer,[field]:at-1000}),m),true);assert.equal(expectedCachedSnapshot(e,cached({...newer,[field]:at-1000,unexpected:'bad'}),m),false);}
+    const expectedCache={slugs:[],entries:[entry]},cacheRead=async p=>p===route?cached(old):Buffer.from('app');
+    await verifyOrdinaryNavigation(expectedCache,{runtime,readBytes:cacheRead,verifiedFresh:map,sleep:async()=>{},attempts:1});
+    await assert.rejects(verifyOrdinaryNavigation(expectedCache,{runtime,readBytes:cacheRead,sleep:async()=>{},attempts:1}),/Public cache still stale/);
     console.log('PASS live manifest, ordinary public cache freshness, exact hashes, narrowly verified Cloudflare email transform and bounded retries');return;
   }
   provider=val('--provider')||FIREBASE;assert.ok([FIREBASE,PAGES].includes(provider),'Unknown release proof provider');
@@ -323,8 +385,8 @@ async function main(){
   assert.ok(args.includes('--verify')||args.includes('--verify-alias-only'),'Use --prepare before deploy or verify after');
   assert.deepEqual(JSON.parse(artifactRead(MANIFEST,'utf8')),expected,'Local deployment proof is stale');
   if(args.includes('--verify-alias-only')){assert.ok(!args.includes('--verify'));assert.equal(provider,PAGES);assert.equal(slugs.length,0,'Alias-only infrastructure required');await verifyPagesAliasOnly(expected);return;}
-  await verify(expected);
-  await verifyOrdinaryNavigation(expected);
+  const verifiedFresh=await verify(expected);
+  await verifyOrdinaryNavigation(expected,{verifiedFresh:provider===PAGES?verifiedFresh:new Map()});
   if(provider===PAGES)await verifyPagesHeaders(expected);
   await liveBrowser(slugs);
   console.log('LIVE RELEASE VERIFIED '+sha);

@@ -59,7 +59,8 @@
     d.clicks=gscNow?.clicks??null;d.impr=gscNow?.impressions??null;d.prevClicks=gscPrev?.clicks??null;d.prevImpr=gscPrev?.impressions??null;
     const stories=storyReport[0]?.rows?.[0],storySearch=val(7)?.rows?.[0];
     const errors=settled.map((x,i)=>x.status==='rejected'?['GA4 reports','GA4 stories','GA4 realtime','Search Console totals','Search Console comparisons','Search Console queries','Search Console countries','Search Console story totals','Search Console story countries'][i]:null).filter(Boolean);
-    if(errors.length===settled.length)throw Error('Google APIs unavailable or permission denied. Check owner read-only access.');
+    const permissionIssue=settled.some(x=>x.status==='rejected'&&x.reason?.status===403);
+    if(errors.length===settled.length)throw Object.assign(Error('Google APIs unavailable or permission denied. Check owner read-only access.'),{status:permissionIssue?403:undefined});
     return {[range]:d,platforms,countries:aggregateRows(gaReport[3]?.rows),tools:(gaReport[4]?.rows||[]).map(row=>{
       const views=number(value(row,0)),engagement=number(value(row,1));return [dim(row),views,views&&engagement!=null?time(engagement/views):'-'];
     }),keywords:(val(5)?.rows||[]).map(row=>[row.keys?.[0]||'-',row.position?.toFixed(1),row.impressions,row.clicks]),
@@ -68,7 +69,7 @@
     webStories:{users:number(value(stories,0)),views:number(value(stories,1)),impressions:storySearch?.impressions??null,clicks:storySearch?.clicks??null,
       platforms:(storyReport[1]?.rows||[]).map(row=>[dim(row),number(value(row,0)),number(value(row,1))]),
       countries:(val(8)?.rows||[]).map(row=>[row.keys?.[0]||'-',row.impressions,row.clicks])},
-    fetchedAt:new Date(now).toISOString(),errors,searchEndDate:search.endDate};
+    fetchedAt:new Date(now).toISOString(),errors,permissionIssue,searchEndDate:search.endDate};
   }
   window.ToolsMayaGoogleAnalytics=Object.freeze({load});
 })();

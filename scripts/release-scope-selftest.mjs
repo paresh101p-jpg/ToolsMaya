@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {affectedReleaseSlugs,isSuggestionPrivacyMaintenanceOnly,isFestivalStudioMaintenanceOnly,isOwnerPortalMaintenanceOnly} from './release-gate.mjs';
+import {affectedReleaseSlugs,isSuggestionPrivacyMaintenanceOnly,isFestivalStudioMaintenanceOnly,isOwnerPortalMaintenanceOnly,isOwnerAuthCompatMaintenanceOnly} from './release-gate.mjs';
 export function assertSingleScope(scope) {
   assert.ok(Array.isArray(scope)&&scope.every(slug=>typeof slug==='string'&&/^[a-z0-9-]+$/.test(slug)), 'Release scope must contain valid slugs');
   assert.ok(scope.length<=1, 'Multiple unpublished or shared-runtime tools detected. Stop before browser tests/deployment; split the approved release or authorize separate infrastructure maintenance.');
@@ -62,6 +62,14 @@ else {
       assert.equal(isOwnerPortalMaintenanceOnly(portalFiles,x=>x===f?'mutation':before(x),portalAfter),false);
       assert.equal(isOwnerPortalMaintenanceOnly(portalFiles,before,x=>x===f?'mutation':portalAfter(x)),false);
     }
+  }
+  const ownerAuthCompat={"assets/js/admin-owner-auth-v1.js":["7b19734d90418e759d0d06c6aa93454bba38020030d9cfcdbb97b8ce054204f6","7e329e46b2f822b855e5a14e92f1253c263bdbe0675a6540cdb7664d888818f2"],"assets/js/admin-analytics.js":["2ff040324efc837bda5e6b4c7ea759f30fb202b5039d61abe7bc402f7a7cecf2","bbbaaa9672ae7f5876d3bdc82a6305532e94916fc1f44561096df60908fc07fc"],"assets/js/admin-google-analytics-v1.js":["ab9254ee971bd816abc92679b231784c4cc1c53daa055e4621944e9c3a308e60","c5bf977824014d33e4399b5111579c8cc3a6c14b0fffd75912758f753a797204"]};
+  const compatFiles=Object.keys(ownerAuthCompat),compatBefore=f=>ownerAuthCompat[f][0],compatAfter=f=>ownerAuthCompat[f][1];
+  assert.equal(isOwnerAuthCompatMaintenanceOnly(compatFiles,compatBefore,compatAfter),true);
+  for(const f of compatFiles){
+    assert.equal(isOwnerAuthCompatMaintenanceOnly(compatFiles.filter(x=>x!==f),compatBefore,compatAfter),false);
+    assert.equal(isOwnerAuthCompatMaintenanceOnly(compatFiles,x=>x===f?'mutation':compatBefore(x),compatAfter),false);
+    assert.equal(isOwnerAuthCompatMaintenanceOnly(compatFiles,compatBefore,x=>x===f?'mutation':compatAfter(x)),false);
   }
   const cwd=process.cwd(),temp=fs.mkdtempSync(path.join(os.tmpdir(),'maya-release-scope-'));
   try{
