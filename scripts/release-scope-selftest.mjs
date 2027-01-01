@@ -10,6 +10,7 @@ export function assertSingleScope(scope) {
   return scope;
 }
 const args=process.argv.slice(2);
+const changedLabel=(arr)=>Array.isArray(arr)?`(${arr.length} affected)`:'';
 if(args[0]==='--check'){
   const parsed=JSON.parse(args[1]);
   const base=process.env.RELEASE_BASE||process.env.MAYA_RELEASE_BASE||'';
@@ -23,7 +24,6 @@ if(args[0]==='--check'){
   if(cssOnly){console.log('SHARED CSS MAINTENANCE PASS '+changedLabel(parsed));}
   else{assertSingleScope(parsed);console.log('SINGLE TOOL SCOPE PASS '+args[1]);}
 }
-function changedLabel(arr){return Array.isArray(arr)?`(${arr.length} affected)`:'';}
 else {
   assert.deepEqual(assertSingleScope([]),[]);
   assert.deepEqual(assertSingleScope(['selected-tool']),['selected-tool']);
