@@ -50,6 +50,14 @@ check(settings.projectId==='toolsmaya-web-46cb8'&&settings.authDomain==='toolsma
 const admin=await (await ok('/admin-festival')).text();
 check(admin.includes('admin-festival-studio.js'),'admin alias did not serve studio HTML');
 for(const p of ['/admin-login','/admin-festival-studio','/admin','/admin-analytics'])await ok(p);
+if(fs.existsSync('admin-suggestion-approve.html')){
+ const r=await ok('/admin-suggestion-approve?id=demo'),html=await r.text();
+ check(html.includes('Confirm: mark this suggestion live')&&html.includes('admin-suggestion-approve-v1.js'),'Approval UI missing');
+ check(/no-store/.test(r.headers.get('cache-control')||''),'Approval page cacheable');
+ check(/connect-src 'self' blob:;/.test(r.headers.get('content-security-policy')||''),'Preview approval backend reachable');
+ const js=await ok('/assets/js/admin-suggestion-approve-v1.js');
+ check(/no-store/.test(js.headers.get('cache-control')||''),'Approval JS cacheable');
+}
 for(const [p,key] of [['stats-snapshot','stats'],['reviews-snapshot','reviews'],['suggestions-status','live'],['festival-nav','schedules']]){
  const r=await ok('/assets/'+p+'.json');check(key in await r.json(),p+' snapshot body');
 }
@@ -69,6 +77,13 @@ else{
  check(/connect-src 'self' blob:;/.test(preview.headers.get('content-security-policy')||''),'Pages host simulation external writes enabled');
  const login=await hostReq('toolsmaya.com','/admin-login');
  check(/noindex/.test(login.headers.get('x-robots-tag')||''),'Canonical admin page should remain noindex');
+ if(fs.existsSync('admin-suggestion-approve.html')){
+  const review=await hostReq('toolsmaya.com','/admin-suggestion-approve?id=demo');
+  check(review.status===200&&/noindex/.test(review.headers.get('x-robots-tag')||''),'Canonical approval page index policy');
+  check(/no-store/.test(review.headers.get('cache-control')||''),'Canonical approval page cacheable');
+  check(review.headers.get('cross-origin-opener-policy')==='same-origin-allow-popups','Canonical approval popup policy');
+  check(review.headers.get('referrer-policy')==='no-referrer','Canonical approval referrer policy');
+ }
 }
 const association=await (await ok('/.well-known/assetlinks.json')).json();check(Array.isArray(association)&&association.length===0,'Existing empty App Links endpoint changed');
 if(authStaging){

@@ -48,7 +48,7 @@ service cloud.firestore {
     }
 
     match /suggestions/{sugId} {
-      allow read: if true;
+      allow read: if isFestivalAdmin();
 
       allow create: if request.resource.data.keys().hasOnly(['toolName', 'type', 'status', 'email', 'message'])
         && request.resource.data.toolName is string
@@ -61,7 +61,8 @@ service cloud.firestore {
         && request.resource.data.message is string
         && request.resource.data.message.size() <= 5000;
 
-      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+      allow update: if isFestivalAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
         && request.resource.data.status == 'live'
         && resource.data.status == 'pending';
 

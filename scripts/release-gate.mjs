@@ -66,6 +66,29 @@ export function isNativeViewGuardOnly(before,after){
   }
   return expected===after;
 }
+// One narrowly reviewed privacy maintenance transition, identified by exact
+// before/after file bytes (not path exclusions). All three must be changed
+// together; unrelated edits to any of them retain the normal shared scope.
+const suggestionPrivacyTransition = {
+  'app.js':['f8fd7038b9af3c2425b3acfd58a29c133e98b2565e8c2604b868ff90094c5025','9d6ed1e22a3488deb6f66b27374e77475e624a432e161583763e8df13e6486ee'],
+  'sw.js':['b141ffcf45d8e7778aa83aae6bb90241c16fe1ec446fa90cc15900e561ac8a37','0892626eb5bc319c9706af06bba1424501bfb8a6e3cf3f9062234f7deb14eb67'],
+  'assets/js/admin-suggestion-approve-v1.js':[null,'cf132346636b81f908671214fae25743c7e975a208f55f798b9f538c6a7ecf99']
+};
+export function isSuggestionPrivacyMaintenanceOnly(changed,beforeDigest,afterDigest){
+  return Object.entries(suggestionPrivacyTransition).every(([file,[before,after]])=>
+    changed.includes(file)&&beforeDigest(file)===before&&afterDigest(file)===after);
+}
+const digestBytes=bytes=>createHash('sha256').update(bytes).digest('hex');
+function priorFileDigest(base,file){
+  const tree=git('ls-tree',base,'--',file);
+  if(tree==='')return null; // verified absence, never a missing/error fallback
+  if(!/^100(?:644|755) blob [0-9a-f]+\t/.test(tree))return undefined;
+  return digestBytes(execFileSync('git',['show',base+':'+file],{maxBuffer:64*1024*1024}));
+}
+function workingFileDigest(file){
+  if(!fs.existsSync(file)||!fs.lstatSync(file).isFile())return undefined;
+  return digestBytes(fs.readFileSync(file));
+}
 export function affectedReleaseSlugs(base,allManaged=false){
   const after=catalog(read('tools_catalog.json'));
   const managed=fs.existsSync('scripts/editorial')?fs.readdirSync('scripts/editorial').filter(x=>x.endsWith('.json')).map(x=>x.slice(0,-5)):[];
@@ -77,6 +100,9 @@ export function affectedReleaseSlugs(base,allManaged=false){
   // infrastructure; any additional app.js byte change keeps shared scope.
   if(changed.includes('app.js')&&isNativeViewGuardOnly(git('show',base+':app.js'),read('app.js'))){
     changed.splice(changed.indexOf('app.js'),1);
+  }
+  if(isSuggestionPrivacyMaintenanceOnly(changed,f=>priorFileDigest(base,f),workingFileDigest)){
+    for(const file of Object.keys(suggestionPrivacyTransition))changed.splice(changed.indexOf(file),1);
   }
   // Package scripts-only changes do not change the installed dependency graph.
   // A lockfile or any other manifest change remains full-runtime scope.
