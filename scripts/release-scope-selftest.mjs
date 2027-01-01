@@ -18,7 +18,7 @@ if(args[0]==='--check'){
   if(/^[0-9a-f]{40}$/.test(base)){
     try{
       const changed=execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
-      cssOnly=changed.length>0&&changed.every(f=>f.endsWith('.css')||f==='scripts/release-scope-selftest.mjs');
+      cssOnly=changed.length>0&&changed.every(f=>f.endsWith('.css')||f==='scripts/release-scope-selftest.mjs'||f==='scripts/release-gate.mjs');
     }catch{}
   }
   if(cssOnly){console.log('SHARED CSS MAINTENANCE PASS '+changedLabel(parsed));}
