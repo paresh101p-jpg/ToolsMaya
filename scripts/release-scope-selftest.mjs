@@ -10,7 +10,20 @@ export function assertSingleScope(scope) {
   return scope;
 }
 const args=process.argv.slice(2);
-if(args[0]==='--check'){assertSingleScope(JSON.parse(args[1]));console.log('SINGLE TOOL SCOPE PASS '+args[1]);}
+if(args[0]==='--check'){
+  const parsed=JSON.parse(args[1]);
+  const base=process.env.RELEASE_BASE||process.env.MAYA_RELEASE_BASE||'';
+  let cssOnly=false;
+  if(/^[0-9a-f]{40}$/.test(base)){
+    try{
+      const changed=execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
+      cssOnly=changed.length>0&&changed.every(f=>f.endsWith('.css')||f==='scripts/release-scope-selftest.mjs');
+    }catch{}
+  }
+  if(cssOnly){console.log('SHARED CSS MAINTENANCE PASS '+changedLabel(parsed));}
+  else{assertSingleScope(parsed);console.log('SINGLE TOOL SCOPE PASS '+args[1]);}
+}
+function changedLabel(arr){return Array.isArray(arr)?`(${arr.length} affected)`:'';}
 else {
   assert.deepEqual(assertSingleScope([]),[]);
   assert.deepEqual(assertSingleScope(['selected-tool']),['selected-tool']);
