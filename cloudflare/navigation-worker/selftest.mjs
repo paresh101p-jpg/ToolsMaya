@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import worker,{validateConfig,webpDimensions,verifyOwner} from './worker.mjs';
+import worker,{validateConfig,webpDimensions,verifyOwner,projectCalendar} from './worker.mjs';
 const origin='https://toolsmaya.com',project='toolsmaya-web-46cb8',keyId='demo';
 const now=Date.now(),sec=Math.floor(now/1000);
 const keys=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
@@ -61,5 +61,55 @@ assert.equal((await req('/api/navigation-config','GET',undefined,{'If-None-Match
 assert.equal((await put('/api/navigation-config',JSON.stringify(cfg),{'If-Match':'"stale"'})).status,412);
 assert.equal((await put('/api/navigation-config',JSON.stringify(cfg),{'If-Match':receipt.etag})).status,429);
 assert.equal(writes,3,'No duplicate write, failed auth, stale or rapid mutation');
+// Private raw owner read, one-time legacy migration and deterministic v1
+// projection. The same KV key retains exact prior media and manual entries.
+const ownerHeaders={Origin:origin,Authorization:'Bearer '+good};
+const rawBefore=store.get('navigation-config-v1').value,readBefore=reads;
+assert.equal((await req('/api/navigation-config','POST')).status,400);
+assert.equal((await req('/api/navigation-config','POST',undefined,{Origin:origin,Authorization:'Bearer invalid'})).status,403);
+assert.equal(reads,readBefore,'Unauthenticated owner POST never reads KV');
+const ownerRead=await req('/api/navigation-config','POST',undefined,ownerHeaders);assert.equal(ownerRead.status,200);
+assert.match(ownerRead.headers.get('cache-control'),/no-store/);
+const migration=await ownerRead.json();assert.equal(migration.mode,'legacy');assert.equal(migration.revision,receipt.etag);
+assert.equal(migration.details.length,118);assert.deepEqual(migration.draft.overrides,config.festival.schedules);assert.deepEqual(migration.draft.media,config.media);
+assert.deepEqual(migration.published,config);assert.equal(store.get('navigation-config-v1').value,rawBefore);assert.equal(writes,3);
+// Simulate a different owner update: the stale raw ETag can never overwrite.
+assert.equal((await put('/api/navigation-config',JSON.stringify(migration.draft),{'If-Match':'"stale"'})).status,412);
+const oldNow=Date.now;Date.now=()=>now+2000;
+try{
+ const activation=await put('/api/navigation-config',JSON.stringify(migration.draft),{'If-Match':migration.revision});assert.equal(activation.status,200,await activation.clone().text());const activated=await activation.json();assert.equal(writes,4);
+ const stored=JSON.parse(store.get('navigation-config-v1').value);assert.equal(stored.version,2);assert.deepEqual(stored.media,config.media,'exact latest published media retained including timestamp');
+ assert.deepEqual(stored.overrides,config.festival.schedules);
+ const rb=reads,wb=writes,app=await req('/api/navigation-config');assert.equal(app.status,200);const appTag=app.headers.get('etag'),appBytes=await app.text();const publicApp=JSON.parse(appBytes);
+ assert.equal(reads,rb+1);assert.equal(writes,wb);assert.equal(publicApp.version,1);assert.deepEqual(Object.keys(publicApp).sort(),['festival','media','updatedAtMs','version']);assert.deepEqual(publicApp.media,config.media);
+ assert.ok(publicApp.festival.schedules.length<=128);assert.equal(new Set(publicApp.festival.schedules.map(x=>x.festivalId)).size,publicApp.festival.schedules.length);
+ assert.equal(publicApp.festival.schedules.find(s=>s.festivalId==='diwali').id,'demo_1');assert.notEqual(appTag,activated.etag,'public projection and private raw revision distinct');
+ const cond=await req('/api/navigation-config','GET',undefined,{'If-None-Match':appTag});assert.equal(cond.status,304);assert.equal(reads,rb+2);assert.equal(writes,wb);
+ const unchanged=await put('/api/navigation-config',JSON.stringify({...stored,updatedAtMs:Date.now()}),{'If-Match':activated.etag});assert.equal(unchanged.status,200);assert.equal((await unchanged.json()).unchanged,true);assert.equal(writes,wb);
+ assert.equal((await put('/api/navigation-config',JSON.stringify(cfg),{'If-Match':activated.etag})).status,409,'legacy UI cannot overwrite active automatic calendar');
+ const oldPublic=await req('/api/navigation-config','POST',undefined,ownerHeaders);assert.equal((await oldPublic.json()).revision,activated.etag);
+ // Expiry moves a manual override back to audited recurrence with stable timestamp.
+ Date.now=()=>now+11000;
+ const rolled=await req('/api/navigation-config','GET',undefined,{'If-None-Match':appTag});assert.equal(rolled.status,200);const rolledTag=rolled.headers.get('etag'),rolledValue=await rolled.json();assert.notEqual(rolledTag,appTag);assert.notEqual(rolledValue.festival.schedules.find(s=>s.festivalId==='diwali').id,'demo_1');assert.ok(rolledValue.updatedAtMs>=publicApp.updatedAtMs);assert.equal(writes,wb);
+ Date.now=()=>now+12000;assert.equal((await req('/api/navigation-config','GET',undefined,{'If-None-Match':rolledTag})).status,304);
+ const newDraft={...stored,updatedAtMs:Date.now(),disabledFestivalIds:['diwali']};
+ const off=await put('/api/navigation-config',JSON.stringify(newDraft),{'If-Match':activated.etag});assert.equal(off.status,200);const offR=await off.json();assert.equal(writes,wb+1);assert.ok(!(await (await req('/api/navigation-config')).json()).festival.schedules.some(x=>x.festivalId==='diwali'));
+ assert.equal((await put('/api/navigation-config',JSON.stringify(stored),{'If-Match':activated.etag})).status,412);assert.equal(writes,wb+1);
+ // 118 catalog IDs + at most ten explicit new IDs, never silently truncate.
+ const extra=Array.from({length:11},(_,i)=>({id:'extra_'+i,festivalId:'extra_'+i,startMs:Date.now()+86400000,endMs:Date.now()+172800000,enabled:true}));
+ assert.equal((await put('/api/navigation-config',JSON.stringify({...newDraft,overrides:extra,updatedAtMs:Date.now()}),{'If-Match':offR.etag})).status,400);
+ const base={...stored,updatedAtMs:Date.parse('2027-01-01T00:00:00Z'),overrides:[],media:null,disabledFestivalIds:[]};
+ const at=s=>Date.parse(s+'T12:00:00+05:30'),project=(d,when)=>projectCalendar(d,at(when),{includeDetails:true});
+ const jan=project(base,'2027-01-01');assert.equal(jan.details.length,118);assert.equal(jan.value.festival.schedules.length,118);
+ assert.ok(Buffer.byteLength(JSON.stringify(jan.value))<192*1024);assert.equal(jan.details.find(x=>x.id==='ugadi_gudi').automatic.eventStart,'2027-04-07');
+ assert.equal(jan.details.find(x=>x.id==='loy_krathong').automatic.eventStart,'2027-11-13');
+ const feb=project(base,'2027-02-20');assert.ok(!feb.value.festival.schedules.some(x=>x.festivalId==='super_bowl'),'TBA after prior event expires');
+ const y28=project(base,'2028-01-01');assert.equal(y28.details.find(x=>x.id==='new_year_2027').automatic.year,2028);assert.match(y28.details.find(x=>x.id==='new_year_2027').automatic.schedule.customBadgeText,/2028/);
+ assert.equal(y28.details.find(x=>x.id==='kwanzaa').automatic.year,2027,'cross-year current occurrence first');
+ const later=project(base,'2029-01-02');assert.equal(later.details.find(x=>x.id==='thanksgiving').automatic.eventStart,'2029-11-22');assert.equal(later.details.find(x=>x.id==='diwali').automatic,null);assert.ok(!later.value.festival.schedules.some(x=>x.festivalId==='super_bowl'));
+ const same=projectCalendar(base,at('2027-01-02')+1000),same2=projectCalendar(base,at('2027-01-02')+2000);assert.deepEqual(same.value,same2.value);
+ const ten=projectCalendar({...base,overrides:extra.slice(0,10)},now);assert.ok(ten.value.festival.schedules.length<=128);
+ console.log('PASS automatic calendar: 118 source IDs, one KV GET/no writes, exact v1 App shape, separate raw CAS, owner POST protection, legacy/media-preserving migration, expiry/304/monotonic dates, OFF, TBA, 2029 safe rules and 128 limit');
+}finally{Date.now=oldNow;}
 globalThis.fetch=oldFetch;
 console.log('PASS isolated worker owner JWT RS256 and claims, private origin, immutable WebP upload/dimensions/hash, no duplicate writes, validated combined config, KV stale/rate guards, ETag 304 and no Firebase calls; KV reads '+reads+', writes '+writes+' (synthetic only)');

@@ -150,6 +150,17 @@ let navigationEtag=null,navigationReady=false,navigationBusy=false,navigationPub
 let mediaDraft=null;
 try {const raw=JSON.parse(localStorage.getItem("tm_admin_navigation_media")||"null");if(raw&&raw.version===1&&raw.characters&&raw.presets&&typeof raw.characters==="object"&&typeof raw.presets==="object")mediaDraft=raw;}catch{}
 let navigationDraftRot=120, navPublishedSchedules=null, navPublishedRotationSec=120, navConfirmedAt=0;
+let serverCalendarDraft=null,serverCalendarProjection=null;
+let calendarMode="loading",calendarDetails=new Map(),calendarDisabled=[],calendarOverrides=[],calendarBaseRevision=null,calendarConflict=false,calendarLastRead=0,calendarRefreshTimer=null;
+try{const saved=JSON.parse(localStorage.getItem("tm_admin_automatic_calendar")||"null");if(saved&&Array.isArray(saved.disabledFestivalIds)&&Array.isArray(saved.overrides)){calendarDisabled=saved.disabledFestivalIds;calendarOverrides=saved.overrides;calendarBaseRevision=typeof saved.baseRevision==="string"?saved.baseRevision:null;navigationDraftRot=saved.rotationIntervalSeconds||120;}}catch{}
+function persistCalendar(){localStorage.setItem("tm_admin_automatic_calendar",JSON.stringify({disabledFestivalIds:calendarDisabled,overrides:calendarOverrides,rotationIntervalSeconds:navigationDraftRot,baseRevision:calendarBaseRevision}));}
+function draftCalendar(now=Date.now()){return {version:2,updatedAtMs:now,rotationIntervalSeconds:navigationDraftRot,disabledFestivalIds:[...calendarDisabled],overrides:structuredClone(calendarOverrides),media:mediaDraft?{...structuredClone(mediaDraft),updatedAtMs:now}:null};}
+function nextManual(id,now=Date.now()){return calendarOverrides.filter(s=>s.festivalId===id&&s.enabled!==false&&s.endMs>=now).sort((a,b)=>Number(b.startMs<=now)-Number(a.startMs<=now)||a.startMs-b.startMs||a.id.localeCompare(b.id))[0]||null;}
+function rebuildCalendarDraft(){if(!calendarDetails.size)return;const now=Date.now(),disabled=new Set(calendarDisabled);schedules=FESTIVALS.map(f=>nextManual(f.id,now)||calendarDetails.get(f.id)?.automatic?.schedule||null).filter(Boolean).map(s=>({...s,enabled:!disabled.has(s.festivalId)}));for(const id of new Set(calendarOverrides.map(s=>s.festivalId)))if(!calendarDetails.has(id)){const x=nextManual(id,now);if(x)schedules.push({...x,enabled:!disabled.has(id)});}}
+function scheduleCalendarRefresh(){clearTimeout(calendarRefreshTimer);if(!adminIdToken||!navigationReady)return;const now=Date.now();const nearest=schedules.reduce((n,s)=>s.endMs>=now?Math.min(n,s.endMs+1):n,Infinity);calendarRefreshTimer=setTimeout(()=>{if(document.visibilityState==="visible")loadNavigationConfig({force:true});},Math.max(1000,Math.min(6*3600000,nearest-now+1000)));}
+function refreshOnFocus(){if(document.visibilityState==="visible"&&adminIdToken&&!navigationBusy&&Date.now()-calendarLastRead>=60000)loadNavigationConfig({force:true});}
+function showCalendarConflict(){mediaEl("calendarConflict").classList.toggle("hidden",!calendarConflict);mediaEl("resolveConflictBtn").classList.toggle("hidden",!calendarConflict);mediaEl("keepCharacterDraftBtn").classList.toggle("hidden",!calendarConflict);mediaEl("calendarConflict").textContent="Published settings changed or an older draft has no trusted revision. Your local draft is retained. Copy it in Advanced if needed; keep character edits on the latest calendar or discard the draft explicitly.";}
+
 const allowedRoles="walk walk2 walk3 run wave namaste point hair dance dancestep spin dupatta sit lotus sitfloor smilewalk fall1 fall2 idle jump".split(" ");
 // Exact immutable baseline digests of the already-hosted Maya clips.
 const existingMayaClips={"walk":{"url":"/assets/maya-3d/walk.webp","sha256":"f5a339971b90db15a30b63046f2fd620cd5a535746241606d338053626cf1bc1","mime":"image/webp","bytes":180810,"width":306,"height":190,"durationMs":3166,"facing":"right"},"walk2":{"url":"/assets/maya-3d/walk2.webp","sha256":"6e7fdeecb00a71aebcd539ce670337b0da59f20113f54142ecf90b000b1bcab9","mime":"image/webp","bytes":178206,"width":306,"height":190,"durationMs":3166,"facing":"front"},"walk3":{"url":"/assets/maya-3d/walk3.webp","sha256":"57cd4b6814d37c42d41b41acb92561eb990f25e2a8fb378deaaf0a971ccb37cd","mime":"image/webp","bytes":188120,"width":306,"height":190,"durationMs":3166,"facing":"front"},"run":{"url":"/assets/maya-3d/run.webp","sha256":"7f4b190652fd81cc88bbefe8633f7fd79645e32e1f76901323a49172d221ebf1","mime":"image/webp","bytes":196140,"width":306,"height":190,"durationMs":3166,"facing":"right"},"wave":{"url":"/assets/maya-3d/wave.webp","sha256":"b1d132bc44cc21eababbe5cd2a3da271388fe58e9f1b6eb4881608b1d1181aba","mime":"image/webp","bytes":220832,"width":306,"height":190,"durationMs":3166,"facing":"front"},"namaste":{"url":"/assets/maya-3d/namaste.webp","sha256":"03c19a2fa82013c8c2187a843b139c8674d33f2151a5a7cdbe6bd4f3d8a76806","mime":"image/webp","bytes":200408,"width":306,"height":190,"durationMs":3166,"facing":"front"},"point":{"url":"/assets/maya-3d/point.webp","sha256":"a069c5c9da35b099f1d2bd49337108f320e2a8461744f7e2ea44a88f8c22edef","mime":"image/webp","bytes":195994,"width":306,"height":190,"durationMs":3166,"facing":"front"},"hair":{"url":"/assets/maya-3d/hair.webp","sha256":"c22f5530b7836e85ebaa7c6bc0b50036558eb8122b0e5976d6993ca08ce2544c","mime":"image/webp","bytes":232260,"width":306,"height":190,"durationMs":3166,"facing":"front"},"dance":{"url":"/assets/maya-3d/dance.webp","sha256":"0133d631cd3fbdc8955674dd254f29eef38c646918967f304545e0d0f52faf6f","mime":"image/webp","bytes":231212,"width":306,"height":190,"durationMs":3166,"facing":"front"},"dancestep":{"url":"/assets/maya-3d/dancestep.webp","sha256":"0b52f23c825b0bf7d2047fc9f4c8e2735509228eac8403c4b12952ecfab631d6","mime":"image/webp","bytes":209486,"width":306,"height":190,"durationMs":3166,"facing":"front"},"spin":{"url":"/assets/maya-3d/spin.webp","sha256":"ec83d3d7cd27f7864ce6767eacc109ad04a7582b037a45657cae37f94327489c","mime":"image/webp","bytes":238240,"width":306,"height":190,"durationMs":3166,"facing":"front"},"dupatta":{"url":"/assets/maya-3d/dupatta.webp","sha256":"5254d9bd575f119a787bc3a09fabbe3e350fbd204297433c312aeaeabd278960","mime":"image/webp","bytes":277090,"width":306,"height":190,"durationMs":3166,"facing":"front"},"sit":{"url":"/assets/maya-3d/sit.webp","sha256":"6acd46c61c41eb2fc22e75c9cc9507e9cb29a65c8ff76f80184c629141f9bffe","mime":"image/webp","bytes":177122,"width":255,"height":158,"durationMs":3166,"facing":"front"},"lotus":{"url":"/assets/maya-3d/lotus.webp","sha256":"aed68bc192d96c02b6517e08261aeeff1af4426b8b225467bc5f413c1325a7b7","mime":"image/webp","bytes":183822,"width":255,"height":158,"durationMs":3166,"facing":"front"},"sitfloor":{"url":"/assets/maya-3d/sitfloor.webp","sha256":"e60af1fe25d3649cd3ff6f9c6844307fc8a0485fcc898b2898c3a8ef90304024","mime":"image/webp","bytes":209190,"width":255,"height":158,"durationMs":3166,"facing":"front"},"smilewalk":{"url":"/assets/maya-3d/smilewalk.webp","sha256":"554d76280ae9da5b66bd1b3fc484e8944baaf0190d19166131cbc6c831c4072a","mime":"image/webp","bytes":223672,"width":306,"height":190,"durationMs":3166,"facing":"front"},"fall1":{"url":"/assets/maya-3d/fall1.webp","sha256":"713e8b85f0d7eb4141aafe43aad65b2b351bd0e95e702caf0496a778d4363183","mime":"image/webp","bytes":358290,"width":306,"height":190,"durationMs":3166,"facing":"front"},"fall2":{"url":"/assets/maya-3d/fall2.webp","sha256":"97e5c1a690c507e408ef295e8a4f77f8abc6e3bd6fb62cb7687e56c4e8501896","mime":"image/webp","bytes":266078,"width":306,"height":190,"durationMs":3166,"facing":"front"},"jump":{"url":"/assets/maya-3d/jump.webp","sha256":"086574fb0fee325d0cff16fff9d11991fac5af94fbd6328486e06a311228df50","mime":"image/webp","bytes":367684,"width":131,"height":176,"durationMs":3999,"facing":"front"}};
@@ -198,15 +209,17 @@ function validateMedia(m){
 function refreshMediaState(){
   const invalid=validateMedia(mediaDraft),busy=navigationBusy||!!navigationRead;
   const pill=mediaEl("mediaDraftState");
-  pill.textContent=localDirty?(invalid?"Draft saved · incomplete":"Draft saved · not published"):"No unpublished changes";
+  pill.textContent=calendarConflict?"Draft saved · conflict":localDirty?(invalid?"Draft saved · incomplete":"Draft saved · not published"):calendarMode==="legacy"?"Ready to enable automatic calendar":"No unpublished changes";
   pill.classList.toggle("warn",localDirty||!!invalid);
-  mediaEl("publishNavBtn").disabled=busy||!adminIdToken||!navigationReady||!!invalid;
-  mediaEl("publishNavBtn").title=invalid||(!navigationReady?"Reload published version first.":"Publish all festival and character draft changes");
-  mediaEl("uploadClipBtn").disabled=busy||!adminIdToken||!navigationReady;
+  mediaEl("publishNavBtn").disabled=busy||!adminIdToken||!navigationReady||calendarConflict||!!invalid||calendarMode!=="automatic"||!localDirty;
+  mediaEl("activateCalendarBtn").classList.toggle("hidden",calendarMode!=="legacy");
+  mediaEl("activateCalendarBtn").disabled=busy||!adminIdToken||!navigationReady||!serverCalendarDraft;
+  mediaEl("publishNavBtn").title=(calendarConflict?"Resolve the draft conflict first.":invalid)||(!navigationReady?"Reload published version first.":"Publish all festival and character draft changes");
+  mediaEl("uploadClipBtn").disabled=busy||!adminIdToken||!navigationReady||calendarConflict;
   mediaEl("refreshNavBtn").disabled=busy||!adminIdToken;
-  for(const id of ["importMayaBtn","newCharacterBtn","saveCharacterBtn","saveClipBtn","applyPresetBtn","removePresetBtn","defaultMediaBtn","deleteCharacterBtn","characterSelect"])mediaEl(id).disabled=busy||!adminIdToken;
-  mediaEl("deleteCharacterBtn").disabled=busy||!adminIdToken||!characterFor(selectedMedia);
-  mediaEl("defaultMediaBtn").disabled=busy||!adminIdToken||!completeCharacter(characterFor(selectedMedia));
+  for(const id of ["importMayaBtn","newCharacterBtn","saveCharacterBtn","saveClipBtn","applyPresetBtn","removePresetBtn","defaultMediaBtn","deleteCharacterBtn","characterSelect"])mediaEl(id).disabled=busy||!adminIdToken||!navigationReady||calendarConflict;
+  mediaEl("deleteCharacterBtn").disabled=busy||!adminIdToken||!navigationReady||calendarConflict||!characterFor(selectedMedia);
+  mediaEl("defaultMediaBtn").disabled=busy||!adminIdToken||!navigationReady||calendarConflict||!completeCharacter(characterFor(selectedMedia));
   if(invalid&&localDirty&&!mediaEl("mediaMessage").textContent)mediaMessage(invalid,true);
 }
 function rememberMedia(){
@@ -274,7 +287,7 @@ function refreshMediaUI(){
   }
   refreshMediaState();
 }
-function canEditMedia(){if(navigationBusy||navigationRead||!adminIdToken){mediaMessage("Wait for the current operation to finish.",true);return false;}return true;}
+function canEditMedia(){if(navigationBusy||navigationRead||!adminIdToken||!navigationReady||calendarConflict){mediaMessage("Wait for the current operation to finish.",true);return false;}return true;}
 function newCharacter(){
   if(!canEditMedia())return;
   selectMedia("");mediaEl("mediaCharacter").focus();mediaMessage("Enter a display name (we can create the ID), then add Walk, Wave and the other animations you want.");
@@ -339,57 +352,93 @@ function deleteCharacter(){
   repairDefault();selectedMedia=mediaDraft?.defaultCharacter||"maya";rememberMedia();selectMedia(selectedMedia);
   mediaMessage("Character removed from draft. No stored animation files were deleted.");
 }
-async function loadNavigationConfig({force=false}={}){
-  if(!canonicalOrigin||!adminIdToken||navigationReady&&!force)return;
+async function loadNavigationConfig({force=false,discard=false}={}){
+  if(!canonicalOrigin||!adminIdToken||navigationBusy||navigationReady&&!force)return;
   if(navigationRead)return navigationRead;
   const epoch=sessionEpoch;
   navigationRead=(async()=>{
     try{
-      const r=await fetch("/api/navigation-config",{cache:"no-cache"});
+      const token=await currentToken();if(epoch!==sessionEpoch||!token)return;
+      const r=await fetch("/api/navigation-config",{method:"POST",headers:{Authorization:"Bearer "+token},cache:"no-store"});
       if(epoch!==sessionEpoch)return;
-      if(r.status===404){const data=await r.json();if(data.error!=="No published navigation configuration")throw Error("Publisher not installed");navigationEtag=null;navigationReady=true;document.getElementById("navPublishStatus").textContent="No dynamic publication yet. Older apps keep static CDN configuration.";return;}
       if(!r.ok)throw Error("HTTP "+r.status);
-      const data=await r.json(),tag=r.headers.get("etag");
+      const data=await r.json(),tag=data.revision??"*",d=data.draft;
       if(epoch!==sessionEpoch)return;
-      if(!tag||data.version!==1||!validPayload(data.festival)||validateMedia(data.media)||!Number.isSafeInteger(data.updatedAtMs)||data.updatedAtMs<navigationPublishedAt)throw Error("Invalid or regressed publication");
-      navigationEtag=tag;navigationReady=true;navigationPublishedAt=data.updatedAtMs;
-      navPublishedSchedules=data.festival.schedules.map(x=>({...x,enabled:x.enabled!==false}));navPublishedRotationSec=data.festival.rotationIntervalSeconds;navConfirmedAt=data.updatedAtMs;
-      if(!localDirty){
-        navigationDraftRot=data.festival.rotationIntervalSeconds;
-        schedules=data.festival.schedules.map(x=>({...x,enabled:x.enabled!==false}));
-        mediaDraft=data.media||null;
-        localStorage.setItem("tm_admin_fest_schedules",JSON.stringify(schedules));
-        localStorage.setItem("tm_admin_navigation_media",JSON.stringify(mediaDraft));
-        selectMedia(mediaDraft?.defaultCharacter||"maya");renderCatalog();refreshDraftUI();
+      if(!["legacy","automatic"].includes(data.mode)||!d||d.version!==2||!Array.isArray(d.disabledFestivalIds)||!Array.isArray(d.overrides)||!validPayload(data.projection?.festival)||!Array.isArray(data.details)||data.details.length!==FESTIVALS.length||validateMedia(d.media)||!(tag==="*"||/^"[a-f0-9]{64}"$/.test(tag))||d.updatedAtMs<navigationPublishedAt)throw Error("Invalid or regressed publication");
+      const details=new Map(data.details.map(x=>[x.id,x]));if(details.size!==FESTIVALS.length||FESTIVALS.some(f=>!details.has(f.id)))throw Error("Incomplete calendar");
+      serverCalendarDraft=structuredClone(d);serverCalendarProjection=structuredClone(data.projection);calendarDetails=details;calendarMode=data.mode;navigationReady=true;calendarLastRead=Date.now();navigationPublishedAt=d.updatedAtMs;navigationEtag=tag==="*"?null:tag;
+      const published=data.published;
+      navPublishedSchedules=published?.festival?.schedules||publishedSchedules;navPublishedRotationSec=published?.festival?.rotationIntervalSeconds||publishedRotationSec;navConfirmedAt=published?.updatedAtMs||publishedUpdatedAt;
+      if(discard||!localDirty){
+        localDirty=false;localStorage.removeItem("tm_admin_pending_sync");calendarConflict=false;
+        calendarDisabled=[...d.disabledFestivalIds];calendarOverrides=structuredClone(d.overrides);navigationDraftRot=d.rotationIntervalSeconds;mediaDraft=d.media||null;calendarBaseRevision=tag;
+        localStorage.setItem("tm_admin_navigation_media",JSON.stringify(mediaDraft));persistCalendar();
+        rebuildCalendarDraft();selectMedia(mediaDraft?.defaultCharacter||"maya");
+      }else{
+        // A dirty old-version draft has no trusted base; never silently adopt
+        // a new revision. Same revision may safely update upcoming dates only.
+        calendarConflict=calendarBaseRevision!==tag;
+        if(calendarBaseRevision===null&&!calendarOverrides.length){calendarOverrides=buildPayload().schedules;calendarDisabled=schedules.filter(x=>x.enabled===false).map(x=>x.festivalId);persistCalendar();}
+        if(!calendarConflict)rebuildCalendarDraft();
       }
-      refreshStatusBadges();
-      document.getElementById("navPublishStatus").textContent="New app configuration published: "+new Date(navigationPublishedAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST. Devices update on their next cached refresh.";
-    }catch{navigationReady=false;document.getElementById("navPublishStatus").textContent="Dynamic publishing endpoint unavailable. Draft retained; static CDN fallback unchanged.";}
+      showCalendarConflict();renderCatalog();refreshDraftUI();
+      mediaEl("calendarMode").textContent=data.mode==="automatic"?"Automatic calendar active":"Automatic calendar ready";
+      mediaEl("navPublishStatus").textContent=data.mode==="automatic"?"Automatic dates advance without another publish. Devices update on their next cache check.":"Click Enable Automatic Calendar once. This keeps currently published characters and schedules; separate local character edits stay unpublished.";
+      scheduleCalendarRefresh();
+    }catch{navigationReady=false;mediaEl("navPublishStatus").textContent="Calendar unavailable. Your draft is retained; use Advanced reload when ready.";mediaEl("calendarMode").textContent="Calendar unavailable";}
   })().finally(()=>{navigationRead=null;refreshMediaUI();});
   return navigationRead;
 }
-async function publishNavigation(){
-  if(navigationBusy||navigationRead||!canonicalOrigin||!adminIdToken||!navigationReady)return mediaMessage("App publishing is unavailable; reload published version first.",true);
-  const saved=revision,epoch=sessionEpoch,now=Date.now(),festival=buildPayload(now);
-  const media=mediaDraft?{...structuredClone(mediaDraft),updatedAtMs:now}:null;
-  const invalid=validateMedia(media);if(invalid)return mediaMessage(invalid,true);
-  if(!validPayload(festival))return setSyncStatus("Invalid festival configuration; no publish.",true);
+async function publishNavigation(activate=false){
+  if(navigationBusy||navigationRead||!canonicalOrigin||!adminIdToken||!navigationReady||(!activate&&calendarConflict))return mediaMessage("Publishing unavailable. Resolve draft conflict or reload in Advanced.",true);
+  if(activate?calendarMode!=="legacy"||!serverCalendarDraft:calendarMode!=="automatic"||!localDirty)return;
+  const saved=revision,epoch=sessionEpoch,previousRev=navigationEtag||"*";
+  const draft=activate?{...structuredClone(serverCalendarDraft),updatedAtMs:Date.now()}:draftCalendar();
+  const invalid=validateMedia(draft.media);if(invalid)return mediaMessage(invalid,true);
+  if(activate&&!confirm("Enable the automatic calendar using the latest published characters and schedules? Your local character or schedule draft will stay unpublished."))return;
   navigationBusy=true;refreshMediaUI();
   try{
     const token=await currentToken();
     if(!token||epoch!==sessionEpoch)throw Error("Owner authorization required");
-    const headers={Authorization:"Bearer "+token,"Content-Type":"application/json",...(navigationEtag?{"If-Match":navigationEtag}:{"If-None-Match":"*"})};
-    const r=await fetch("/api/navigation-config",{method:"PUT",headers,body:JSON.stringify({version:1,updatedAtMs:now,festival,media})});
+    const cas=activate?previousRev:calendarBaseRevision;
+    const headers={Authorization:"Bearer "+token,"Content-Type":"application/json",...(cas==="*"?{"If-None-Match":"*"}:{"If-Match":cas})};
+    const r=await fetch("/api/navigation-config",{method:"PUT",headers,body:JSON.stringify(draft)});
     const data=await r.json();
     if(epoch!==sessionEpoch)return;
+    if(r.status===412||r.status===409){calendarConflict=localDirty;showCalendarConflict();throw Error("Published version changed; local draft retained.");}
     if(!r.ok||!data.accepted||typeof data.etag!=="string")throw Error(data.error||"Publish failed");
-    navigationEtag=data.etag;navigationPublishedAt=data.updatedAtMs;
-    if(saved===revision){localDirty=false;localStorage.removeItem("tm_admin_pending_sync");}
-    setSyncStatus("Publication accepted. Devices refresh on their next cache check.",false);mediaMessage("Publication accepted. Devices refresh on their next cache check.");
-    document.getElementById("navPublishStatus").textContent="Publication accepted: "+new Date(data.updatedAtMs).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST. Global propagation and app refresh are not instantaneous.";
-  }catch(e){navigationReady=false;mediaMessage("Publish not confirmed: "+String(e.message||"retry after reload").slice(0,160),true);setSyncStatus("Publish not confirmed; reload published version.",true);}
+    navigationEtag=data.etag;navigationPublishedAt=data.updatedAtMs;calendarMode="automatic";
+    if(activate){
+      // Activation used server state, not local unsaved edits. Rebase only
+      // when the known prior raw revision matched; older/conflicting drafts
+      // remain blocked until explicit owner resolution.
+      if(!localDirty||calendarBaseRevision===previousRev){calendarBaseRevision=data.etag;calendarConflict=false;}
+      serverCalendarDraft={...draft,updatedAtMs:data.updatedAtMs};
+      navPublishedSchedules=serverCalendarProjection?.festival?.schedules||navPublishedSchedules;
+      navPublishedRotationSec=draft.rotationIntervalSeconds;
+    }else{
+      calendarBaseRevision=data.etag;calendarConflict=false;
+      if(saved===revision){localDirty=false;localStorage.removeItem("tm_admin_pending_sync");}
+      navPublishedSchedules=schedules.filter(s=>s.enabled);navPublishedRotationSec=navigationDraftRot;
+    }
+    navConfirmedAt=data.updatedAtMs;persistCalendar();if(!calendarConflict)rebuildCalendarDraft();
+    mediaEl("calendarMode").textContent="Automatic calendar active";showCalendarConflict();
+    setSyncStatus("Publication accepted. Devices refresh on their next cache check.",false);mediaMessage(activate?"Automatic calendar enabled. Local character drafts remain unpublished.":"Publication accepted. Devices refresh on their next cache check.");
+    mediaEl("navPublishStatus").textContent="Automatic calendar active. Devices update on their next cache check.";
+    refreshDraftUI();scheduleCalendarRefresh();
+  }catch(e){navigationReady=false;mediaMessage("Publish not confirmed: "+String(e.message||"retry after reload").slice(0,160),true);setSyncStatus("Publish not confirmed; reload in Advanced.",true);}
   finally{navigationBusy=false;refreshMediaUI();}
 }
+async function keepCharacterDraft(){
+  if(navigationBusy||navigationRead||!adminIdToken||!localDirty)return;
+  if(!confirm("Keep your local character edits, and replace only local schedule edits with the latest published calendar? No app publication happens. Copy your draft in Advanced first if you need those schedule edits."))return;
+  await loadNavigationConfig({force:true});
+  if(!navigationReady||!serverCalendarDraft)return;
+  calendarDisabled=[...serverCalendarDraft.disabledFestivalIds];calendarOverrides=structuredClone(serverCalendarDraft.overrides);navigationDraftRot=serverCalendarDraft.rotationIntervalSeconds;
+  calendarBaseRevision=navigationEtag||"*";calendarConflict=false;persistCalendar();
+  rebuildCalendarDraft();showCalendarConflict();refreshDraftUI();renderCatalog();refreshMediaUI();mediaMessage("Character draft retained on the latest calendar. Publish only when ready.");
+}
+async function discardDraft(){if(navigationBusy||navigationRead||!adminIdToken)return;if(!confirm("Discard your saved local draft and load the published calendar? This does not change the app."))return;await loadNavigationConfig({force:true,discard:true});}
 async function uploadClip(){
   if(!canEditMedia()||!canonicalOrigin||!navigationReady)return mediaMessage("Upload unavailable; reload published version first.",true);
   const f=formClip(),file=mediaEl("mediaFile").files[0];
@@ -454,39 +503,19 @@ function fmtShort(dStr) {
   return `${String(d).padStart(2, "0")} ${MONTHS[m - 1]} ${y}`;
 }
 
-// Compute the festival's 2027 occurrence date range (cross-year handled for Dec -> Jan)
-function get2027Range(f) {
-  const sYear = f.endMmDd < f.startMmDd ? 2026 : 2027;
-  return { startDate: `${sYear}-${f.startMmDd}`, endDate: `2027-${f.endMmDd}` };
+function daysUntilNext(f){
+  const row=getSchedule(f.id),now=Date.now();
+  if(!row)return Infinity;
+  if(row.startMs<=now&&row.endMs>=now)return -1;
+  return Math.max(0,Math.ceil((row.startMs-now)/86400000));
 }
-
-// Compute active display window: 3 days BEFORE start -> 1 day AFTER end (min 5 days for a 1-day festival)
-function shiftDateStr(dStr, days) {
-  const [y, m, d] = dStr.split("-").map(Number);
-  const dt = new Date(Date.UTC(y, m - 1, d + days));
-  return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+function calendarDateLabel(f){
+  const d=calendarDetails.get(f.id),a=d?.automatic;
+  if(!d)return "Checking audited dates…";
+  if(!a)return "Date not confirmed / awaiting calendar update";
+  const kind=a.status==="E"?"Theme window":a.status==="M"?"Predicted · moon sighting":a.status.includes("/TBA")?"Published date · future programme TBA":a.status==="C"?"Traditional date · regional variation":a.status.includes("R")?"Calculated / rule-based":"Confirmed date";
+  return kind+": "+fmtShort(a.eventStart)+(a.eventEnd===a.eventStart?"":" – "+fmtShort(a.eventEnd));
 }
-function get2027ActiveWindow(f) {
-  const r = get2027Range(f);
-  return {
-    startDate: shiftDateStr(r.startDate, -3),
-    endDate: shiftDateStr(r.endDate, 1),
-  };
-}
-
-// Sort by closest upcoming date from today
-function daysUntilNext(f) {
-  const todayMs = toStartMs(isoDate(Date.now()));
-  const r27 = get2027Range(f);
-  const sMs = toStartMs(r27.startDate);
-  const eMs = toEndMs(r27.endDate);
-  if (todayMs >= sMs && todayMs <= eMs) return -1; // Currently happening right now -> very top!
-  if (sMs >= todayMs) return Math.round((sMs - todayMs) / 86400000);
-  // If already passed in 2027, roll forward to 2028 for sorting
-  const nextStart = toStartMs(`${2028}-${f.startMmDd}`);
-  return Math.round((nextStart - todayMs) / 86400000);
-}
-
 function buildPayload(updatedAtMs = lastLocalEditAt || cloudDocUpdatedAt || Date.now()) {
   return {
     version: 1, rotationIntervalSeconds: navigationDraftRot || publishedRotationSec, updatedAtMs,
@@ -517,7 +546,7 @@ function setSyncStatus(text, isWarn) {
   el.className = "sync-pill" + (isWarn ? " warn" : "");
 }
 function refreshDraftUI() {
-  document.getElementById("jsonOut").value=JSON.stringify(buildPayload(),null,2);
+  document.getElementById("jsonOut").value=JSON.stringify(draftCalendar(),null,2);
   document.getElementById("schedCount").textContent=schedules.filter(x=>x.enabled).length;
   refreshStatusBadges();refreshMediaState();
 }
@@ -531,10 +560,7 @@ async function loadPublishedSchedules() {
       if(!validPayload(parsed)||parsed.updatedAtMs<publishedUpdatedAt)throw Error("Invalid/regressed snapshot");
       publishedUpdatedAt=parsed.updatedAtMs;publishedRotationSec=parsed.rotationIntervalSeconds;
       publishedSchedules=parsed.schedules.map(s=>({...s,enabled:s.enabled!==false}));
-      if(!localDirty&&!navigationPublishedAt&&!cloudReady){
-        schedules=publishedSchedules.map(x=>({...x}));navigationDraftRot=publishedRotationSec;
-        localStorage.setItem("tm_admin_fest_schedules",JSON.stringify(schedules));renderCatalog();refreshDraftUI();
-      }
+
       document.getElementById("publishedStatus").textContent="CDN published: "+new Date(publishedUpdatedAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST";
       refreshStatusBadges();
       if(!localDirty&&cloudReady)setSyncStatus(publishedUpdatedAt>=cloudDocUpdatedAt?"Published configuration available; app refresh may be delayed":"Saved to Firebase; awaiting CDN publication",publishedUpdatedAt<cloudDocUpdatedAt);
@@ -571,7 +597,7 @@ async function loadCloudSchedules({force=false}={}) {
       cloudDocUpdatedAt=doc?parsed.updatedAtMs:0;
       cloudSchedules=parsed.schedules.map(x=>({...x,enabled:x.enabled!==false}));
       cloudReady=true;
-      if(localDirty||navigationPublishedAt){
+      if(localDirty||navigationPublishedAt||calendarDetails.size){
         setSyncStatus("Local draft retained. Review before publishing or saving legacy config.",true);
       }else{
         schedules=cloudSchedules.map(x=>({...x}));
@@ -587,7 +613,8 @@ async function loadCloudSchedules({force=false}={}) {
 }
 function saveAndAutoSync() {
   lastLocalEditAt=Math.max(Date.now(),lastLocalEditAt+1,cloudDocUpdatedAt+1);
-  ++revision;localDirty=true;
+  if(!localDirty&&calendarDetails.size)calendarBaseRevision=navigationEtag||"*";
+  ++revision;localDirty=true;persistCalendar();
   localStorage.setItem("tm_admin_local_edit_at",String(lastLocalEditAt));
   localStorage.setItem("tm_admin_pending_sync","1");
   localStorage.setItem("tm_admin_fest_schedules",JSON.stringify(schedules));
@@ -632,36 +659,21 @@ async function flushDraft() {
     if(epoch===sessionEpoch&&committed&&savedRevision!==revision)setSyncStatus("Legacy save finished; newer edits retained locally.",true);
   }
 }
-window.updateFestivalDate = (id, field, val) => {
-  if (!validDate(val)||!["startMs","endMs"].includes(field)) return;
-  const p = getPreset(id);
-  const def = get2027ActiveWindow(p);
-  let s = getSchedule(id);
-  const isNew=!s;
-  if (!s) {
-    s = { id: `${id}_${Date.now()}`, festivalId: id, customBadgeText: p.badgeText, startMs: toStartMs(def.startDate), endMs: toEndMs(def.endDate), enabled: true };
-  }
-  const ms = field === "startMs" ? toStartMs(val) : toEndMs(val);
-  if((field==="startMs"&&ms>s.endMs)||(field==="endMs"&&ms<s.startMs)){setSyncStatus("Start date must not exceed end date.",true);renderCatalog();return;}
-  s[field] = ms;
-  if(isNew)schedules.push(s);
-  s.enabled = true;
-  saveAndAutoSync();
-  renderCatalog();
-};
-
+function saveManualDates(id,start,end){
+  if(!canEditMedia())return;
+  const p=getPreset(id),startMs=toStartMs(start),endMs=toEndMs(end);
+  if(!validDate(start)||!validDate(end)||startMs>endMs||endMs<Date.now()){setSyncStatus("Choose valid current or future start and end dates.",true);return;}
+  const old=nextManual(id),base=old||getSchedule(id)||{};
+  const entry={...base,id:old?.id||id+"_manual_"+Date.now(),festivalId:id,startMs,endMs,startDate:start,endDate:end,enabled:true,customBadgeText:base.customBadgeText||p.badgeText,name:base.name||p.name,effectStyle:base.effectStyle||p.style,primaryColor:base.primaryColor||p.primary,palette:base.palette||p.palette,emoji:base.emoji||p.emoji};
+  if(!old&&calendarOverrides.length>=128){setSyncStatus("Manual schedule limit reached; clear unused overrides first.",true);return;}
+  calendarOverrides=calendarOverrides.filter(x=>x.festivalId!==id);calendarOverrides.push(entry);
+  rebuildCalendarDraft();saveAndAutoSync();renderCatalog();
+}
+function resetManualDates(id){if(!canEditMedia())return;calendarOverrides=calendarOverrides.filter(x=>x.festivalId!==id);rebuildCalendarDraft();saveAndAutoSync();renderCatalog();}
 window.toggleFestival = (id, checked) => {
-  const p = getPreset(id);
-  const def = get2027ActiveWindow(p);
-  let s = getSchedule(id);
-  if (!s) {
-    s = { id: `${id}_${Date.now()}`, festivalId: id, customBadgeText: p.badgeText, startMs: toStartMs(def.startDate), endMs: toEndMs(def.endDate), enabled: checked };
-    schedules.push(s);
-  } else {
-    s.enabled = checked;
-  }
-  saveAndAutoSync();
-  renderCatalog();
+  if(!canEditMedia())return;
+  const next=new Set(calendarDisabled);if(checked)next.delete(id);else next.add(id);calendarDisabled=[...next];
+  rebuildCalendarDraft();saveAndAutoSync();renderCatalog();
 };
 
 window.setRegion = (r) => { regionFilter = r; renderRegions(); renderCatalog(); };
@@ -718,14 +730,11 @@ function renderCatalog() {
   const now = Date.now();
   document.getElementById("catalogGrid").innerHTML = list.map(f => {
     const s = getSchedule(f.id);
-    const r27 = get2027Range(f);
-    const window = get2027ActiveWindow(f);
-    const startVal = s ? isoDate(s.startMs) : window.startDate;
-    const endVal = s ? isoDate(s.endMs) : window.endDate;
-    const isOn = !!(s && s.enabled);
-    const isLive = isOn && now >= s.startMs && now <= s.endMs;
+    const startVal=s?isoDate(s.startMs):"",endVal=s?isoDate(s.endMs):"";
+    const isOn=!calendarDisabled.includes(f.id),manual=!!nextManual(f.id),canEdit=navigationReady&&!calendarConflict;
+    const isLive=!!(s&&isOn&&now>=s.startMs&&now<=s.endMs);
     const dLeft = daysUntilNext(f);
-    const countdown = dLeft < 0 ? "Happening now" : dLeft === 0 ? "Today" : `In ${dLeft} day${dLeft === 1 ? "" : "s"}`;
+    const countdown = !Number.isFinite(dLeft)?"Waiting for date":dLeft < 0 ? "Happening now" : dLeft === 0 ? "Today" : `In ${dLeft} day${dLeft === 1 ? "" : "s"}`;
     const cls = isLive ? "fest-card live" : (isOn ? "fest-card scheduled" : "fest-card");
     const tag = `<div class="card-badges" data-badges="${f.id}"></div>`;
     return `<div class="${cls}">
@@ -733,7 +742,7 @@ function renderCatalog() {
         <div>
           <div class="card-title">${f.emoji} ${f.name}</div>
           <div class="sub">${f.region} • ${f.style.replace("_", " ")}</div>
-          <div class="date-2027">2027: ${fmtShort(r27.startDate)} – ${fmtShort(r27.endDate)}</div>
+          <div class="date-2027">${calendarDateLabel(f)}</div><div class="sub">${manual?"Manual display dates":isOn?countdown:"Off"}</div>
         </div>
         ${tag}
       </div>
@@ -755,13 +764,14 @@ function renderCatalog() {
         </div>
       </div>
       <div class="date-row">
-        <input type="date" value="${startVal}" data-date-id="${f.id}" data-date-field="startMs" />
+        <input type="date" value="${startVal}" data-date-id="${f.id}" data-date-field="startMs" ${canEdit?"":"disabled"} />
         <span class="sub">to</span>
-        <input type="date" value="${endVal}" data-date-id="${f.id}" data-date-field="endMs" />
+        <input type="date" value="${endVal}" data-date-id="${f.id}" data-date-field="endMs" ${canEdit?"":"disabled"} />
       </div>
+      <div class="row"><button type="button" data-save-dates="${f.id}" ${canEdit?"":"disabled"}>Save Dates</button>${manual?`<button type="button" data-reset-dates="${f.id}" ${canEdit?"":"disabled"}>Use Auto Dates</button>`:""}</div>
       <div class="card-foot">
         <div class="dots">${f.palette.map(c => `<span class="dot-c" style="background:${c}"></span>`).join("")}</div>
-        <label class="toggle-lbl"><input type="checkbox" ${isOn ? "checked" : ""} data-toggle-id="${f.id}" /> <span class="toggle-txt">${isOn ? "Auto ON" : "Off"}</span></label>
+        <label class="toggle-lbl"><input type="checkbox" ${isOn ? "checked" : ""} data-toggle-id="${f.id}" ${canEdit?"":"disabled"} /> <span class="toggle-txt">${isOn ? "ON" : "Off"}</span></label>
       </div>
     </div>`;
   }).join("");
@@ -1040,7 +1050,7 @@ function unlockStudio(token,apiKey) {
   setSyncStatus("Owner verified. Edits stay local until published.",false);refreshMediaUI();
 }
 function lockStudio(msg) {
-  ++sessionEpoch;cloudReady=false;navigationReady=false;initialLoad=null;clearTimeout(syncTimer);
+  ++sessionEpoch;cloudReady=false;navigationReady=false;initialLoad=null;clearTimeout(syncTimer);clearTimeout(calendarRefreshTimer);
   adminIdToken="";adminApiKey="";
   document.getElementById("adminApp").classList.add("hidden");
   document.getElementById("authGate").classList.remove("hidden");
@@ -1054,38 +1064,21 @@ const unsubscribeOwner=ownerSession.subscribe(async state=>{
     unlockStudio(token,cfg.apiKey);await initializeDraft();
   }catch{ownerAuthorized=false;lockStudio("Owner verification failed.");}
 });
-window.addEventListener("pagehide",()=>{unsubscribeOwner();clearTimeout(syncTimer);},{once:true});
-document.getElementById("logoutBtn").onclick=()=>ownerSession.signOut();
+window.addEventListener("pagehide",()=>{unsubscribeOwner();clearTimeout(syncTimer);clearTimeout(calendarRefreshTimer);},{once:true});
+
 document.getElementById("themeBtn").onclick = () => {
   previewDark = !previewDark;
   document.body.classList.toggle("light-preview", !previewDark);
 };
 document.getElementById("searchBox").oninput = renderCatalog;
 document.getElementById("copyBtn").onclick = async () => {
-  await navigator.clipboard.writeText(JSON.stringify(buildPayload(), null, 2));
+  await navigator.clipboard.writeText(JSON.stringify(draftCalendar(), null, 2));
   setSyncStatus("JSON Copied!");
 };
-document.getElementById("autoAllBtn")?.addEventListener("click", () => {
-  const nowTs = Date.now();
-  schedules = FESTIVALS.map(f => {
-    const win = get2027ActiveWindow(f);
-    return {
-      id: `${f.id}_${nowTs}`,
-      festivalId: f.id,
-      customBadgeText: f.badgeText,
-      startMs: toStartMs(win.startDate),
-      endMs: toEndMs(win.endDate),
-      enabled: true,
-    };
-  });
-  saveAndAutoSync();
-  renderCatalog();
-  refreshStatusBadges();
-
-});
-
 document.getElementById("retryDraftBtn").onclick=()=>{if(cloudReady)flushDraft();else setSyncStatus("Reload cloud first, then review and save legacy config.",true);};
-document.getElementById("publishNavBtn").onclick=publishNavigation;
+document.getElementById("publishNavBtn").onclick=()=>publishNavigation(false);
+mediaEl("activateCalendarBtn").onclick=()=>publishNavigation(true);
+mediaEl("keepCharacterDraftBtn").onclick=keepCharacterDraft;
 document.getElementById("uploadClipBtn").onclick=uploadClip;
 document.getElementById("applyPresetBtn").onclick=applyMediaPreset;
 document.getElementById("defaultMediaBtn").onclick=setDefaultMedia;
@@ -1099,12 +1092,14 @@ mediaEl("deleteCharacterBtn").onclick=deleteCharacter;
 mediaEl("mediaFestival").onchange=showPreset;
 mediaEl("mediaRole").onchange=e=>{const a=displayedCharacter(selectedMedia)?.clips?.[e.target.value];if(a){mediaEl("mediaDuration").value=a.durationMs;mediaEl("mediaFacing").value=a.facing;}showPreview(selectedMedia,e.target.value);};
 document.getElementById("refreshNavBtn").onclick=()=>loadNavigationConfig({force:true});
+mediaEl("discardDraftBtn").onclick=discardDraft;mediaEl("resolveConflictBtn").onclick=discardDraft;
+document.addEventListener("visibilitychange",refreshOnFocus);window.addEventListener("focus",refreshOnFocus);
 selectMedia(mediaDraft?.defaultCharacter||"maya");
 document.getElementById("reloadCloudBtn").onclick=()=>{if(!syncInFlight)loadCloudSchedules({force:true});};
 document.getElementById("refreshPublishedBtn").onclick=loadPublishedSchedules;
 renderRegions();
 renderCatalog();
-document.getElementById("jsonOut").value = JSON.stringify(buildPayload(), null, 2);
+document.getElementById("jsonOut").value = JSON.stringify(draftCalendar(), null, 2);
 document.getElementById("schedCount").textContent = schedules.filter(s => s.enabled).length;
 requestAnimationFrame(drawAll);
 
@@ -1136,7 +1131,7 @@ function refreshStatusBadges() {
     const id = el.getAttribute("data-badges");
     const cloud = getCloudEntry(id);
     const local = getSchedule(id);
-    const isLocalOn = !!(local && local.enabled);
+    const isLocalOn = !calendarDisabled.includes(id);
     const parts = [];
     if (cloud && liveIds.has(id)) {
       parts.push(`<span class="status-badge live-now"><i class="pulse-dot"></i>PUBLISHED ACTIVE WINDOW</span>`);
@@ -1147,7 +1142,7 @@ function refreshStatusBadges() {
       parts.push(`<span class="status-badge synced">✓ Published to CDN</span>`);
       parts.push(`<span class="status-badge scheduled-badge">Scheduled</span>`);
     } else if (isLocalOn) {
-      parts.push(`<span class="status-badge pending">${localDirty ? "⟳ Syncing..." : "Pending Sync"}</span>`);
+      parts.push(`<span class="status-badge pending">${!local?"Waiting for date":localDirty?"Draft · not published":"Ready to publish"}</span>`);
     } else {
       parts.push(`<span class="status-badge off">Off</span>`);
     }
@@ -1174,6 +1169,9 @@ document.getElementById("regionChips").addEventListener("click", (e) => {
   if (btn) setRegion(btn.getAttribute("data-region"));
 });
 document.getElementById("catalogGrid").addEventListener("click", (e) => {
+  const save=e.target.closest("[data-save-dates]"),reset=e.target.closest("[data-reset-dates]");
+  if(save){const card=save.closest(".fest-card");saveManualDates(save.dataset.saveDates,card.querySelector('[data-date-field="startMs"]').value,card.querySelector('[data-date-field="endMs"]').value);return;}
+  if(reset){resetManualDates(reset.dataset.resetDates);return;}
   const tabBtn = e.target.closest(".g-tab[data-tab-idx]");
   if (!tabBtn) return;
   const pill = tabBtn.closest(".glassy-pill");
@@ -1189,11 +1187,10 @@ document.getElementById("catalogGrid").addEventListener("change", (e) => {
   if (toggleId) {
     toggleFestival(toggleId, t.checked);
     const lbl = t.parentElement && t.parentElement.querySelector(".toggle-txt");
-    if (lbl) lbl.textContent = t.checked ? "Auto ON" : "Off";
+    if (lbl) lbl.textContent = t.checked ? "ON" : "Off";
     return;
   }
-  const dateId = t.getAttribute && t.getAttribute("data-date-id");
-  if (dateId) updateFestivalDate(dateId, t.getAttribute("data-date-field"), t.value);
+
 });
 
 })();

@@ -164,7 +164,7 @@
   <header>
     <div>
       <h1>Tools Maya - 108+ Festival Glassy Wave Studio</h1>
-      <div class="sub">Matched to <code>GlassyWaveNavigationBar.kt</code> | Every card has its own live preview | Dates use India Standard Time (IST). Edits save locally. Publish explicitly for new app versions; a separate legacy Firebase save updates old app snapshots on a normal release.</div>
+      <div class="sub">Automatic festival dates rotate to the next occurrence. Dates use India Standard Time (IST). Review draft changes and publish to the app.</div>
     </div>
     <div class="row">
       <span class="sync-pill" id="syncPill">Auto-Sync Ready</span>
@@ -172,9 +172,9 @@
   </header>
 
   <section class="card media-manager" id="characterManager" aria-labelledby="characterHeading">
-    <div class="row media-heading"><div><h2 id="characterHeading">Character &amp; Animation Manager</h2><p class="sub">Change Maya’s look or create a new character for the app. Changes are saved as a draft until you publish.</p></div><button id="publishNavBtn" class="primary">Publish to App</button></div>
-    <div class="row"><span id="mediaDraftState" class="sync-pill" role="status">Checking saved draft…</span><button id="refreshNavBtn">Reload Published Version</button></div>
-    <p id="navPublishStatus" class="sub" role="status">Dynamic app publication not checked.</p>
+    <div class="row media-heading"><div><h2 id="characterHeading">Character &amp; Animation Manager</h2><p class="sub">Change Maya’s look or create a new character for the app. Changes are saved as a draft until you publish.</p></div><div class="row"><button id="activateCalendarBtn" class="primary hidden">Enable Automatic Calendar</button><button id="publishNavBtn" class="primary">Publish to App</button></div></div>
+    <div class="row"><span id="mediaDraftState" class="sync-pill" role="status">Checking saved draft…</span></div>
+    <p id="navPublishStatus" class="sub" role="status">Checking automatic calendar…</p><p id="calendarConflict" class="sub hidden" role="alert"></p><div class="row"><button id="keepCharacterDraftBtn" class="hidden">Keep My Character Draft</button><button id="resolveConflictBtn" class="danger hidden">Discard Draft and Load Published</button></div>
     <p id="mediaMessage" class="sub" role="status" aria-live="polite"></p>
     <div class="row media-actions">
       <button id="importMayaBtn" class="primary">Change Maya Look</button>
@@ -216,36 +216,31 @@
     <p class="sub">Deleting removes only the editable draft reference; published content stays unchanged until you publish. Built-in Maya files remain available as app fallback. Older app versions use the static festival snapshot.</p>
   </section>
   <div class="card">
-    <h2 style="font-size:18px;margin:0 0 10px">Festival Schedule Controls</h2>
-    <div class="row" style="margin-bottom:12px">
-      <button class="primary" id="autoAllBtn" title="Enable all festivals with 3 days before to 1 day after (local draft first)">⚡ Auto-Tick All (3d Before → 1d After)</button>
-      <button id="retryDraftBtn">Save Legacy Firebase</button>
-      <button id="reloadCloudBtn">Reload Cloud</button>
-      <button id="refreshPublishedBtn">Refresh Published Status</button>
-      <button id="themeBtn">Light / Dark Pill</button>
-      <button class="danger" id="logoutBtn">Logout</button>
-    </div>
+    <h2 style="font-size:18px;margin:0 0 10px">Automatic Festival Calendar</h2>
+    <p class="sub">All festivals are ON by default. Confirmed events use an app display window of 3 days before and 1 day after; seasonal themes keep their own range. Upcoming dates advance automatically. Predicted or unannounced events are clearly marked. Turn a festival OFF or save custom dates only if needed.</p>
+    <div class="row" style="margin-bottom:12px"><span id="calendarMode" class="sync-pill">Checking calendar…</span><button id="themeBtn">Light / Dark Preview</button></div>
     <div class="row" style="justify-content:space-between;">
       <b>All Festival Cards (<span id="catCount">0</span>) | Scheduled: <span id="schedCount">0</span></b>
       <input id="searchBox" placeholder="Search Diwali, New Year, July 4th, Eid, Christmas..." style="min-width:280px;" />
     </div>
     <div class="live-summary" id="liveSummary"></div>
-    <p id="publishedStatus" class="sub" role="status">Published configuration not checked.</p>
+
 
     <div class="chips" id="regionChips"></div>
     <div class="grid" id="catalogGrid"></div>
   </div>
 
-  <div class="card">
-    <div class="row" style="justify-content:space-between; margin-bottom:6px;">
-      <b>Auto-Generated Firestore JSON (<code>app_config/festival_nav</code>)</b>
-      <button id="copyBtn">Copy JSON</button>
-    </div>
-    <textarea id="jsonOut" readonly></textarea>
-  </div>
+  <details class="card" id="advancedControls">
+    <summary style="cursor:pointer;font-weight:700">Advanced controls</summary>
+    <p class="sub">The app uses the automatic calendar without Firebase writes. Legacy controls are optional for older app versions. Reloading does not discard a draft.</p>
+    <div class="row"><button id="refreshNavBtn">Reload Published Version</button><button id="discardDraftBtn" class="danger">Discard Local Draft</button><button id="copyBtn">Copy Draft JSON</button></div>
+    <div class="row" style="margin:12px 0"><button id="reloadCloudBtn">Load Legacy Firebase</button><button id="retryDraftBtn">Save Legacy Firebase</button><button id="refreshPublishedBtn">Refresh Legacy Snapshot</button></div>
+    <p class="sub" id="publishedStatus" role="status">Legacy CDN snapshot not checked.</p>
+    <textarea id="jsonOut" readonly aria-label="Local draft JSON"></textarea>
+  </details>
 </div>
 
 <script src="/assets/js/admin-owner-auth-v1.js"></script>
-<script src="/assets/js/admin-festival-studio.js?v=20270101c"></script>
+<script src="/assets/js/admin-festival-studio.js?v=20270101d"></script>
 </body>
 </html>
