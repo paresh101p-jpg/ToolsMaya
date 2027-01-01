@@ -11,23 +11,46 @@
     "title": "Markdown to HTML Converter — Live Preview & Clean Export",
     "description": "Convert Markdown to escaped HTML instantly with headings, code blocks, GFM tables, lists, live preview, and full-document export.",
     "tagline": "Turn Markdown drafts into clean, ready-to-paste HTML with live preview.",
-    "intro": "Paste Markdown to inspect both the rendered preview and the escaped HTML code side by side. It handles headings, emphasis, strikethrough, inline code, fenced code blocks, blockquotes, lists, tables, and safe links without leaving your browser.",
+    "intro": [
+      "Paste Markdown to inspect both the rendered preview and the escaped HTML code side by side. It handles headings, emphasis, strikethrough, inline code, fenced code blocks, blockquotes, lists, tables, and safe links."
+    ],
     "features": [
-      "Live switch between raw HTML Code and rendered Live Preview tabs",
-      "Protected inline code spans so literal asterisks stay untouched",
-      "Fenced code blocks with language class attributes and escaped HTML",
-      "GFM tables, ordered and unordered lists, blockquotes, and strikethrough",
-      "Full HTML document wrapper toggle and one-click .html download"
+      [
+        "Live Preview Tab",
+        "Switch instantly between raw HTML Code and rendered preview."
+      ],
+      [
+        "Protected Inline Code",
+        "Keep literal asterisks inside backticks untouched."
+      ],
+      [
+        "Fenced Code Blocks",
+        "Preserve language classes and escape raw HTML tags."
+      ],
+      [
+        "Tables and Lists",
+        "Convert GFM pipe tables, ordered lists, and unordered lists."
+      ],
+      [
+        "Full Document Export",
+        "Wrap output with DOCTYPE and download as converted.html."
+      ]
     ],
     "steps": [
-      "Paste or type your Markdown in the left editor, or click Load Sample.",
-      "Switch to Live Preview to check formatting, tables, and lists.",
-      "Toggle Wrap as full HTML document if you need a standalone file, then copy or download."
+      [
+        "Paste Markdown",
+        "Type or paste Markdown in the editor, or click Load Sample."
+      ],
+      [
+        "Check Preview",
+        "Switch to Live Preview to verify headings, tables, and lists."
+      ],
+      [
+        "Copy or Download",
+        "Toggle full-document wrapping if needed, then copy or download HTML."
+      ]
     ],
-    "limitations": [
-      "Nested lists and footnotes aren't supported in this lightweight parser.",
-      "Only http, https, mailto, hash, and root-relative URLs are rendered as links or images."
-    ]
+    "limitations": "Nested lists, task lists, and footnotes are not supported in this lightweight parser. Only http, https, mailto, hash, and root-relative URLs are rendered as links or images."
   },
   "sections": [
     {
