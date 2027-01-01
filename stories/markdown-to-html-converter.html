@@ -1,89 +1,193 @@
 <!doctype html>
-<html amp lang="en">
+<html amp lang="en-US">
 <head>
   <meta charset="utf-8">
-  <title>Markdown to HTML Converter — Web Story | Tools Maya</title>
+  <title>Markdown to HTML Converter Upgrade</title>
   <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
-  <link rel="canonical" href="https://toolsmaya.com/stories/markdown-to-html-converter.html">
-  <meta name="description" content="Convert Markdown to clean, semantic HTML with live split-pane preview, raw HTML output, and instant .html or .md download.">
+  <link rel="canonical" href="https://toolsmaya.com/stories/markdown-to-html-converter">
+  <meta name="description" content="See how to convert Markdown with tables, code blocks, and live preview into clean HTML.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:title" content="Markdown to HTML Converter Upgrade">
+  <meta property="og:description" content="See how to convert Markdown with tables, code blocks, and live preview into clean HTML.">
+  <meta property="og:url" content="https://toolsmaya.com/stories/markdown-to-html-converter">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tools Maya">
+  <meta property="og:image" content="https://toolsmaya.com/assets/story/markdown-to-html-converter/discover-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Markdown to HTML Converter Upgrade — real mobile tool views">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Markdown to HTML Converter Upgrade">
+  <meta name="twitter:description" content="See how to convert Markdown with tables, code blocks, and live preview into clean HTML.">
+  <meta name="twitter:image" content="https://toolsmaya.com/assets/story/markdown-to-html-converter/discover-preview.png">
+  <meta name="twitter:image:alt" content="Markdown to HTML Converter Upgrade — real mobile tool views">
   <script async src="https://cdn.ampproject.org/v0.js"></script>
   <script async custom-element="amp-story" src="https://cdn.ampproject.org/v0/amp-story-1.0.js"></script>
-  <script async custom-element="amp-analytics" src="https://cdn.ampproject.org/v0/amp-analytics-0.1.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Markdown to HTML Converter Upgrade","description":"See how to convert Markdown with tables, code blocks, and live preview into clean HTML.","image":[{"@type":"ImageObject","url":"https://toolsmaya.com/assets/story/markdown-to-html-converter/discover-cover.png","width":1080,"height":1440},{"@type":"ImageObject","url":"https://toolsmaya.com/assets/story/markdown-to-html-converter/discover-preview.png","width":1200,"height":675}],"datePublished":"2026-12-08","dateModified":"2027-01-01","author":{"@type":"Organization","name":"Tools Maya"},"publisher":{"@type":"Organization","name":"Tools Maya","logo":{"@type":"ImageObject","url":"https://toolsmaya.com/assets/icon-192.png","width":192,"height":192}},"mainEntityOfPage":"https://toolsmaya.com/stories/markdown-to-html-converter"}</script>
   <style amp-boilerplate>body{-webkit-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-moz-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-ms-animation:-amp-start 8s steps(1,end) 0s 1 normal both;animation:-amp-start 8s steps(1,end) 0s 1 normal both}@-webkit-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-moz-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-ms-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-o-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}</style>
   <noscript><style amp-boilerplate>body{-webkit-animation:none;-moz-animation:none;-ms-animation:none;animation:none}</style></noscript>
   <style amp-custom>
-    amp-story { font-family: system-ui, -apple-system, sans-serif; color: #f8fafc; }
-    .layer-bg { background-color: #12081c; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20700%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%237c3aed%22%2F%3E%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22%23db2777%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2312081c%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22400%22%20height%3D%22700%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22151%22%20cy%3D%22140%22%20r%3D%2280%22%20fill%3D%22%23c084fc%22%20opacity%3D%220.35%22%2F%3E%3Ccircle%20cx%3D%22189%22%20cy%3D%22540%22%20r%3D%22110%22%20fill%3D%22%237c3aed%22%20opacity%3D%220.3%22%2F%3E%3C%2Fsvg%3E"); background-size: cover; }
-    .card { background: rgba(10,15,30,0.78); border: 1px solid #c084fc; border-radius: 24px; padding: 26px 22px; }
-    .card-accent { background: rgba(10,15,30,0.84); border-left: 7px solid #c084fc; border-radius: 18px; padding: 26px 22px; }
-    .tag { display: inline-block; background: #7c3aed; color: #fff; font-weight: 800; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; margin-bottom: 14px; }
-    h1 { font-size: 30px; line-height: 1.15; margin: 0 0 12px; font-weight: 900; }
-    h2 { font-size: 26px; line-height: 1.2; margin: 0 0 12px; font-weight: 800; color: #c084fc; }
-    p { font-size: 18px; line-height: 1.48; margin: 0; color: #e2e8f0; }
-    .big { font-size: 56px; font-weight: 900; color: #c084fc; margin: 8px 0; }
-    .ico { width: 56px; height: 56px; border-radius: 16px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
-    .ico svg { width: 32px; height: 32px; stroke: #c084fc; fill: none; stroke-width: 2.2; }
-    .cta { display: inline-block; margin-top: 18px; background: #22c55e; color: #052e16; font-weight: 900; font-size: 17px; padding: 14px 24px; border-radius: 999px; text-decoration: none; }
+    amp-story{font-family:system-ui,sans-serif}
+    .panel{padding:54px 24px 42px;align-content:center;box-sizing:border-box}
+    .dark{background:linear-gradient(155deg,#101b3b,#132f43 58%,#153d3b);color:#f7faff}
+    .light{background:linear-gradient(150deg,#f8fafc,#e0f2fe);color:#14243b}
+    .panel-result{background:linear-gradient(155deg,#102d37,#123c39 65%,#102e46);color:#f5fffc}
+    .panel-tip{background:linear-gradient(150deg,#fffbeb,#f3e8ff);color:#2c2141}
+    .panel-next{background:linear-gradient(150deg,#172554,#312e81);color:#fff}
+    .brand{font-size:13px;font-weight:700;letter-spacing:.07em;margin:0 0 12px;color:inherit}
+    h1,h2{font-size:30px;line-height:1.13;letter-spacing:-.025em;margin:0 0 13px;overflow-wrap:anywhere}
+    h1{font-size:34px}
+    .copy{font-size:18px;line-height:1.43;margin:12px 0 8px;overflow-wrap:anywhere}
+    .visual{border:1px solid rgba(128,162,190,.45);border-radius:15px;overflow:hidden;max-height:43vh;width:100%;background:rgba(0,0,0,.09)}
+    .visual img{object-fit:contain}
+    .panel-hook .visual{max-height:43vh;max-width:100%}
+    .result-card,.tip-card{padding:14px;border-radius:14px;border-left:4px solid #10b981;background:rgba(255,255,255,.1)}
+    .tip-card{border-color:#b45309;background:rgba(255,255,255,.68);font-size:20px;font-weight:600;line-height:1.47;padding:20px}
+    .cta,.guide{display:block;font-size:17px;line-height:1.3;padding:13px 16px;margin:8px 0;border-radius:12px;text-align:center;text-decoration:none}
+    .cta{background:#a7f3d0;color:#12332c;font-weight:750}
+    .guide{color:inherit;border:1px solid currentColor}
+    /* Approved dark mobile-first style for selected v3 stories. */
+    amp-story-grid-layer.panel.panel-v3{padding:48px 22px 34px;align-content:center;color:#f4f8ff;background:radial-gradient(ellipse at 92% 20%,#193f4c 0%,#0e182b 50%,#080f1e 100%);--story-accent:#74e8c9}
+    amp-story-grid-layer.panel.panel-v3.story-blue{--story-accent:#91bdff;background:radial-gradient(ellipse at 90% 20%,#1b3b61 0%,#101b32 54%,#080f1e 100%)}
+    amp-story-grid-layer.panel.panel-v3.story-amber{--story-accent:#fdc778;background:radial-gradient(ellipse at 90% 20%,#3b2c25 0%,#151b30 54%,#080f1e 100%)}
+    amp-story-grid-layer.panel.panel-v3.story-violet{--story-accent:#bca6ff;background:radial-gradient(ellipse at 90% 20%,#31294f 0%,#141c33 54%,#080f1e 100%)}
+    .panel-v3 h1,.panel-v3 h2{line-height:1.25;overflow-wrap:anywhere}
+    .panel-v3 .brand{color:var(--story-accent);font-weight:800;margin-bottom:8px}
+    .panel-v3 .visual{background:#12243b;border-color:#526b88;border-radius:14px}
+    .panel-v3 .copy{color:#dce8f9;line-height:1.35;margin:9px 0 4px}
+    .panel-v3 .result-card,.panel-v3 .tip-card{background:#162b40;color:#edf6ff;border-left:3px solid var(--story-accent);padding:10px;font-size:16px}
+    .feature-cards{display:grid;gap:9px;width:100%;margin:3px 0 9px}
+    .feature-card{display:grid;gap:4px;padding:12px;border:1px solid #486681;border-radius:12px;background:#172a44;overflow-wrap:anywhere}
+    .feature-card strong{font-size:21px;line-height:1.2;color:#f4f8ff}
+    .feature-label{font-size:13px;line-height:1.2;font-weight:700;color:var(--story-accent)}
+    /* Distinct editorial compositions even when the tool has no extra UI capture. */
+    amp-story-grid-layer.panel.panel-v3.layout-tip,amp-story-grid-layer.panel.panel-v3.layout-feature,amp-story-grid-layer.panel.panel-v3.layout-example{align-content:space-evenly;padding:58px 22px 44px}
+    .layout-tip .feature-cards,.layout-example .feature-cards{min-height:24vh;align-content:center}
+    .layout-feature .feature-card{align-self:stretch}
+
+    .layout-tip .feature-cards{background:#30291f;border:1px solid #806a47;border-radius:16px;padding:9px;gap:0}
+    .layout-tip .feature-card{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:9px;background:transparent;border:0;border-radius:0;padding:11px 7px}
+    .layout-tip .feature-card + .feature-card{border-top:1px solid #68583b}
+    .layout-tip .feature-card strong{font-size:19px;color:#ffe3ab}
+    .layout-tip .visual{border:2px solid #806a47;background:#30291f}
+    .layout-feature .feature-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .layout-feature .feature-card{min-width:0;min-height:90px;align-content:center;text-align:center;border:1px solid #7363a3;border-radius:18px;background:linear-gradient(145deg,#352a58,#192540);padding:13px 10px}
+    .layout-feature .feature-card:only-child{grid-column:1/-1}
+    .layout-feature .feature-card strong{font-size:22px;color:#f4eefe}
+    .layout-feature .visual{border:2px solid #9b83da;border-radius:22px;background:#251f43}
+    .layout-example .feature-cards{gap:0;border-left:3px solid var(--story-accent);padding-left:12px}
+    .layout-example .feature-card{background:transparent;border:0;border-radius:0;padding:10px 0 11px}
+    .layout-example .feature-card + .feature-card{border-top:1px solid #395473}
+    .layout-example .feature-card strong{font-size:25px;color:#cce0ff}
+    .layout-example .feature-label{color:#9db6d4}
+    .layout-example .visual{border:1px solid #587da2;border-bottom:4px solid var(--story-accent);border-radius:8px}
+    @media (min-height:721px){.layout-feature .feature-card{min-height:22vh}.layout-example .feature-card{padding:20px 0}.layout-tip .feature-card{padding:18px 7px}}
+    @media (max-height:590px){amp-story-grid-layer.panel.panel-v3.layout-tip,amp-story-grid-layer.panel.panel-v3.layout-feature,amp-story-grid-layer.panel.panel-v3.layout-example{align-content:center;padding:34px 14px 22px}.layout-tip .feature-cards,.layout-example .feature-cards{min-height:0}}
+    /* Each page has its own composition, palette and visual treatment. */
+    amp-story-grid-layer.panel.panel-v3.story-rose{--story-accent:#ffc0cc;background:radial-gradient(ellipse at 20% 10%,#4c283c,#221c30 60%,#080f1e)}
+    amp-story-grid-layer.panel.panel-v3.story-green{--story-accent:#9bf3b0;background:radial-gradient(ellipse at 50% 0%,#1c503d,#112c2b 60%,#080f1e)}
+    amp-story-grid-layer.panel.panel-v3.story-sky{--story-accent:#8de6fb;background:radial-gradient(ellipse at 0% 88%,#11475c,#122139 65%,#080f1e)}
+    amp-story-grid-layer.panel.panel-v3.story-gold{--story-accent:#ffe0a0;background:radial-gradient(ellipse at 50% 100%,#4a351b,#1d2034 65%,#080f1e)}
+    .layout-hook h1,.layout-hook .copy{text-align:center}
+    .layout-hook .visual{border:2px solid var(--story-accent);border-radius:24px}
+    .layout-setup h2{border-bottom:2px solid var(--story-accent);padding-bottom:10px}
+    .layout-setup .feature-card{border:0;border-left:5px solid var(--story-accent);border-radius:0 12px 12px 0;background:#223550}
+    .layout-setup .visual{border:3px double var(--story-accent);border-radius:4px 20px 20px 4px}
+    .layout-input .copy{border-bottom:1px dashed var(--story-accent);padding-bottom:9px}
+    .layout-input .visual{border:2px dashed var(--story-accent);border-radius:6px}
+    .layout-result h2,.layout-result .copy{text-align:center}
+    .layout-result .visual{border:3px solid var(--story-accent);border-radius:16px 16px 4px 4px}
+    .layout-result .result-card{border-left:0;border-top:3px solid var(--story-accent)}
+    .layout-action h2,.layout-action .copy{text-align:center}
+    .layout-action .feature-card{text-align:center;background:#2d2b39;border:2px solid var(--story-accent);border-radius:24px}
+    .layout-action .visual{border:3px double var(--story-accent);border-radius:24px}
+    .layout-action .feature-cards{margin:6px 0 2px}
+    .layout-action .guide{border-style:dashed}
+    .panel-v3 .cta{background:var(--story-accent);color:#092c33}
+    .panel-v3 .guide{color:#e7f0ff}
+    @media (max-height:720px){.panel{padding:43px 18px 30px}h1{font-size:28px}h2{font-size:25px}.copy{font-size:16px;line-height:1.35;margin:9px 0 6px}.visual,.panel-hook .visual{max-height:36vh}.tip-card{padding:14px;font-size:17px}.cta,.guide{font-size:16px;padding:10px;margin:6px 0}}
+    @media (max-height:720px){amp-story-grid-layer.panel.panel-v3{padding:43px 17px 26px}.feature-card{padding:9px}.feature-card strong{font-size:19px}.panel-v3 .visual{max-height:36vh}}
+    @media (max-height:590px){.panel{padding:36px 15px 24px}h1{font-size:24px}h2{font-size:22px}.copy{font-size:15px;line-height:1.32}.visual,.panel-hook .visual{max-height:30vh}.result-card,.tip-card{padding:10px}.brand{margin-bottom:7px}}
+    @media (max-height:590px){amp-story-grid-layer.panel.panel-v3{padding:34px 14px 22px}.panel-v3 .visual{max-height:29vh}.feature-cards{gap:6px;margin:2px 0 6px}.feature-card{padding:8px;gap:3px}.feature-card strong{font-size:17px}.feature-label{font-size:12px}.panel-v3 .cta,.panel-v3 .guide{font-size:15px;padding:8px;margin:4px 0}.panel-v3 .result-card,.panel-v3 .tip-card{font-size:15px;padding:8px}.layout-tip .feature-cards{padding:5px}.layout-tip .feature-card{padding:7px 4px;gap:6px}.layout-tip .feature-card strong{font-size:17px}.layout-feature .feature-card{padding:7px;min-height:74px}.layout-feature .feature-card strong{font-size:17px}.layout-example .feature-card{padding:6px 0}.layout-example .feature-card strong{font-size:19px}}
   </style>
 </head>
 <body>
-  <amp-story standalone
-    title="Markdown to HTML Converter"
-    publisher="Tools Maya"
-    publisher-logo-src="https://toolsmaya.com/assets/icon-192.png"
-    poster-portrait-src="https://toolsmaya.com/assets/og-default.png">
+  <amp-story standalone class="tm-story-v2" title="Markdown to HTML Converter Upgrade" publisher="Tools Maya" publisher-logo-src="https://toolsmaya.com/assets/icon-192.png" poster-portrait-src="https://toolsmaya.com/assets/story/markdown-to-html-converter/discover-cover.png" poster-landscape-src="https://toolsmaya.com/assets/story/markdown-to-html-converter/discover-landscape.png" poster-square-src="https://toolsmaya.com/assets/story/markdown-to-html-converter/discover-square.png">
+    <amp-story-page id="page-1">
+      <amp-story-grid-layer template="vertical" class="panel panel-v3 story-design-8 panel-hook story-mint layout-hook">
+        <p class="brand">Tools Maya · 1/8</p>
+        <h1 animate-in="fade-in" animate-in-duration="330ms">Clean HTML From Markdown</h1>
+        <amp-img src="/assets/story/markdown-to-html-converter/discover-cover.png?v=2c9ebe5a5546e6d6" alt="Mobile tool walkthrough cover" width="1080" height="1440" layout="responsive" class="visual" animate-in="fly-in-top"  animate-in-duration="450ms" animate-in-delay="200ms"></amp-img>
+        <p class="copy" animate-in="fade-in" animate-in-duration="330ms" animate-in-delay="500ms">Convert headings, tables, code blocks, and lists with live preview.</p>
 
-    <amp-story-page id="s1" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:end;padding:22px;">
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><span class="tag">Developer &amp; Security</span><h1>Markdown to HTML Converter</h1><p>Convert Markdown to clean, semantic HTML with live split-pane preview, raw HTML output, and instant .html or .md download.</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
+    <amp-story-page id="page-2">
+      <amp-story-grid-layer template="vertical" class="panel panel-v3 story-design-8 panel-step story-blue layout-setup">
+        <p class="brand">Tools Maya · 2/8</p>
+        <h2 animate-in="fly-in-left" animate-in-duration="330ms">What You Need</h2>
+        <p class="copy" animate-in="fade-in" animate-in-duration="330ms" animate-in-delay="500ms">Paste any README, release note, or draft directly into the editor.</p>
+        <div class="feature-cards" animate-in="fly-in-bottom" animate-in-duration="450ms" animate-in-delay="250ms"><div class="feature-card"><span class="feature-label">Input</span><strong>Markdown text or sample</strong></div><div class="feature-card"><span class="feature-label">Output</span><strong>Fragment or full HTML</strong></div></div>
 
-    <amp-story-page id="s2" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;text-align:center;">
-        <div class="card"><span class="tag">100% Private</span><div class="big">0 KB</div><h2>Uploaded to Servers</h2><p>Everything runs locally inside your browser for maximum speed and privacy.</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
+    <amp-story-page id="page-3">
+      <amp-story-grid-layer template="vertical" class="panel panel-v3 story-design-8 panel-step story-rose layout-input">
+        <p class="brand">Tools Maya · 3/8</p>
+        <h2 animate-in="fly-in-bottom" animate-in-duration="330ms">Paste Your Markdown</h2>
+        <p class="copy" animate-in="fade-in" animate-in-duration="330ms" animate-in-delay="500ms"># Release Notes
 
-    <amp-story-page id="s3" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;">
-        <div class="card-accent"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg></div><span class="tag">Feature 1</span><h2>Built for Speed</h2><p>Live split-pane Markdown editor with instant safe DOM preview</p></div>
+Write **clean** Markdown with `*literal* code`.</p>
+        <amp-img src="/assets/story/markdown-to-html-converter/input-390.png?v=36712a6f43c0a728" alt="Markdown input panel on mobile" width="334" height="976" layout="responsive" class="visual" animate-in="fly-in-right"  animate-in-duration="450ms" animate-in-delay="200ms"></amp-img>
+
       </amp-story-grid-layer>
     </amp-story-page>
+    <amp-story-page id="page-4">
+      <amp-story-grid-layer template="vertical" class="panel panel-v3 story-design-8 panel-result story-green layout-result">
+        <p class="brand">Tools Maya · 4/8</p>
+        <amp-img src="/assets/story/markdown-to-html-converter/result-390.png?v=4880857072d62647" alt="Converted HTML output on mobile" width="334" height="976" layout="responsive" class="visual" animate-in="fly-in-top"  animate-in-duration="450ms" animate-in-delay="200ms"></amp-img>
+        <h2 animate-in="fly-in-right" animate-in-duration="330ms">Escaped HTML Output</h2>
+        <p class="copy result-card" animate-in="fade-in" animate-in-duration="330ms" animate-in-delay="500ms">&lt;h1&gt;Release Notes&lt;/h1&gt;
+&lt;p&gt;Write &lt;strong&gt;clean&lt;/strong&gt; Markdown with &lt;code&gt;*literal* code&lt;/code&gt;.&lt;/p&gt;</p>
 
-    <amp-story-page id="s4" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:start;padding:42px 22px;">
-        <div class="card"><span class="tag">Feature 2</span><h2>No Sign-Up Needed</h2><p>Supports headings, bold, italic, code blocks, links, lists, and blockquotes</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
+    <amp-story-page id="page-5">
+      <amp-story-grid-layer template="vertical" class="panel panel-v3 story-design-8 panel-tip story-amber layout-tip">
+        <p class="brand">Tools Maya · 5/8</p>
+        <h2 animate-in="fly-in-left" animate-in-duration="330ms">Built-In Safety</h2>
+        <div class="feature-cards" animate-in="fly-in-top" animate-in-duration="450ms" animate-in-delay="250ms"><div class="feature-card"><span class="feature-label">Raw Tags</span><strong>Escaped as text</strong></div><div class="feature-card"><span class="feature-label">URL Check</span><strong>Blocks javascript:</strong></div></div>
+        <p class="copy tip-card" animate-in="fade-in" animate-in-duration="330ms" animate-in-delay="500ms">Raw script tags are escaped and unsafe link schemes are blocked.</p>
 
-    <amp-story-page id="s5" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;">
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><span class="tag">Feature 3</span><h2>Mobile &amp; Desktop Ready</h2><p>Switch between Live Preview and Raw HTML output tabs</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
+    <amp-story-page id="page-6">
+      <amp-story-grid-layer template="vertical" class="panel panel-v3 story-design-8 panel-step story-violet layout-feature">
+        <p class="brand">Tools Maya · 6/8</p>
+        <h2 animate-in="fly-in-bottom" animate-in-duration="330ms">Switch to Live Preview</h2>
+        <amp-img src="/assets/story/markdown-to-html-converter/story-preview-390.png?v=9dbd05ee7546930a" alt="Live preview tab rendering Markdown on mobile" width="334" height="1000" layout="responsive" class="visual" animate-in="fly-in-left"  animate-in-duration="450ms" animate-in-delay="200ms"></amp-img>
+        <p class="copy" animate-in="fade-in" animate-in-duration="330ms" animate-in-delay="500ms">Inspect rendered headings, quotes, and lists before copying code.</p>
 
-    <amp-story-page id="s6" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;">
-        <div class="card-accent"><span class="tag">Why Tools Maya?</span><h2>Clean &amp; Ad-Free</h2><p>Skip bloated websites and popups. Get instant, accurate results in one tap.</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
+    <amp-story-page id="page-7">
+      <amp-story-grid-layer template="vertical" class="panel panel-v3 story-design-8 panel-step story-sky layout-example">
+        <p class="brand">Tools Maya · 7/8</p>
+        <h2 animate-in="fade-in" animate-in-duration="330ms">Full Page Export</h2>
+        <p class="copy" animate-in="fade-in" animate-in-duration="330ms" animate-in-delay="500ms">Toggle full HTML document wrapping to download a standalone file.</p>
+        <amp-img src="/assets/story/markdown-to-html-converter/story-fulldoc-390.png?v=0e799751cc8b0f92" alt="Full HTML document wrapper option enabled" width="334" height="976" layout="responsive" class="visual" animate-in="fly-in-right"  animate-in-duration="450ms" animate-in-delay="200ms"></amp-img>
 
-    <amp-story-page id="s7" class="layer-bg" auto-advance-after="5s">
-      <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;">
-        <div class="card"><span class="tag">Pro Tip</span><h2>Bookmark &amp; Share</h2><p>Install Tools Maya as a PWA to use your favorite calculators even offline.</p></div>
       </amp-story-grid-layer>
     </amp-story-page>
-
-    <amp-story-page id="s8" class="layer-bg">
-      <amp-story-grid-layer template="vertical" style="align-content:center;padding:22px;text-align:center;">
-        <div class="card"><span class="tag">Try It Free</span><h2>Open Markdown to HTML Converter</h2><p>100% free, private, and instant.</p><a class="cta" href="https://toolsmaya.com/?tool=markdown-to-html-converter">Open Free Tool →</a></div>
+    <amp-story-page id="page-8">
+      <amp-story-grid-layer template="vertical" class="panel panel-v3 story-design-8 panel-next story-gold layout-action">
+        <p class="brand">Tools Maya · 8/8</p>
+        <h2 animate-in="fly-in-top" animate-in-duration="330ms">Try the Converter</h2>
+        <p class="copy" animate-in="fade-in" animate-in-duration="330ms" animate-in-delay="500ms">Open the tool to convert your next draft or read the full guide.</p>
+        <div class="feature-cards" animate-in="fly-in-bottom" animate-in-duration="450ms" animate-in-delay="250ms"><div class="feature-card"><span class="feature-label">Tool</span><strong>Open Markdown Converter</strong></div><div class="feature-card"><span class="feature-label">Guide</span><strong>Read Full Tutorial</strong></div></div>
+        <a class="cta" href="https://toolsmaya.com/?tool=markdown-to-html-converter">Try the tool</a><a class="guide" href="https://toolsmaya.com/blog/markdown-to-html-converter">Read the full guide</a>
       </amp-story-grid-layer>
     </amp-story-page>
-
-    <amp-analytics type="gtag" data-credentials="include">
-      <script type="application/json">{"vars":{"gtag_id":"G-LGFWSSTLJ3","config":{"G-LGFWSSTLJ3":{"groups":"default"}}}}</script>
-    </amp-analytics>
   </amp-story>
 </body>
 </html>

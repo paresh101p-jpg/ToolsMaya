@@ -21,7 +21,7 @@
       "summary": "Copy-paste 72+ trending 9:16 AI image prompts for Google Flow, Gemini, and Nano Banana. Keep your real face and body proportions from any reference photo.",
       "image": "https://files.catbox.moe/uu5sk8.webp",
       "date_published": "2026-12-17T09:00:00Z",
-      "date_modified": "2026-12-31T09:00:00Z",
+      "date_modified": "2027-01-01T09:00:00Z",
       "tags": [
         "100% Local"
       ],
@@ -39,7 +39,7 @@
       "summary": "Learn how to calculate your debt-to-income (DTI) ratio, why lenders care about it, and how to improve it before applying for a mortgage or loan.",
       "image": "https://toolsmaya.com/assets/og/blog-cover-fallback.webp",
       "date_published": "2026-12-24T09:00:00Z",
-      "date_modified": "2026-12-31T09:00:00Z",
+      "date_modified": "2027-01-01T09:00:00Z",
       "tags": [
         "100% Local"
       ],
@@ -57,9 +57,27 @@
       "summary": "A practical step-by-step financial and operational roadmap to leave your 9-to-5, handle 1099 taxes, build client invoices, and exit professionally.",
       "image": "https://toolsmaya.com/assets/og/blog-cover-fallback.webp",
       "date_published": "2026-12-23T09:00:00Z",
-      "date_modified": "2026-12-31T09:00:00Z",
+      "date_modified": "2027-01-01T09:00:00Z",
       "tags": [
         "100% Local"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/markdown-to-html-converter",
+      "url": "https://toolsmaya.com/blog/markdown-to-html-converter",
+      "title": "Markdown to HTML Converter Guide: Preview, Tables & Clean Export",
+      "summary": "Convert Markdown into clean, escaped HTML with live preview, fenced code blocks, GFM tables, lists, and one-click file download.",
+      "image": "https://toolsmaya.com/assets/og/tool-markdown-to-html-converter.webp?v=283a81e6e547",
+      "date_published": "2026-12-08T09:00:00Z",
+      "date_modified": "2027-01-01T09:00:00Z",
+      "tags": [
+        "Developer & Security"
       ],
       "authors": [
         {
@@ -96,6 +114,24 @@
       "date_modified": "2026-12-31T09:00:00Z",
       "tags": [
         "US Finance & Tax"
+      ],
+      "authors": [
+        {
+          "name": "Tools Maya",
+          "url": "https://toolsmaya.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://toolsmaya.com/blog/world-time-converter",
+      "url": "https://toolsmaya.com/blog/world-time-converter",
+      "title": "World Time Converter: DST-Safe Time Zone Tool | Tools Maya",
+      "summary": "Convert dates and times across 10 major global cities with automatic Daylight Saving Time (DST) and half-hour offset support like IST (+5:30).",
+      "image": "https://toolsmaya.com/assets/og/tool-world-time-converter.webp?v=ef8a9409809e",
+      "date_published": "2026-12-06T09:00:00Z",
+      "date_modified": "2026-12-31T09:00:00Z",
+      "tags": [
+        "US Converters"
       ],
       "authors": [
         {
@@ -10059,24 +10095,6 @@
       ]
     },
     {
-      "id": "https://toolsmaya.com/blog/markdown-to-html-converter",
-      "url": "https://toolsmaya.com/blog/markdown-to-html-converter",
-      "title": "Markdown to HTML Converter: Free Tool, Examples, Tips & FAQ",
-      "summary": "Convert Markdown to clean, semantic HTML with live split-pane preview, raw HTML output, and instant .html or .md download. Free, private and instant.",
-      "image": "https://files.catbox.moe/b3hjrq.webp",
-      "date_published": "2026-12-08T09:00:00Z",
-      "date_modified": "2026-12-08T09:00:00Z",
-      "tags": [
-        "Developer & Security"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
       "id": "https://toolsmaya.com/blog/mortgage-payoff-calculator",
       "url": "https://toolsmaya.com/blog/mortgage-payoff-calculator",
       "title": "Mortgage Payoff & Extra Payment Calculator Guide | Tools",
@@ -11472,24 +11490,6 @@
       "date_modified": "2026-12-06T09:00:00Z",
       "tags": [
         "US Finance & Tax"
-      ],
-      "authors": [
-        {
-          "name": "Tools Maya",
-          "url": "https://toolsmaya.com/"
-        }
-      ]
-    },
-    {
-      "id": "https://toolsmaya.com/blog/world-time-converter",
-      "url": "https://toolsmaya.com/blog/world-time-converter",
-      "title": "World Time Converter: Free Tool, Examples, Tips & FAQ",
-      "summary": "Current local time in 10 major world cities (New York, London, Tokyo, Mumbai, Dubai, Singapore and more) with IANA timezones and a from-to time converter..",
-      "image": "https://files.catbox.moe/adzod8.webp",
-      "date_published": "2026-12-06T09:00:00Z",
-      "date_modified": "2026-12-06T09:00:00Z",
-      "tags": [
-        "US Converters"
       ],
       "authors": [
         {

@@ -148,7 +148,9 @@
     "description": "See how to convert Markdown with tables, code blocks, and live preview into clean HTML.",
     "poster": {
       "src": "/assets/story/markdown-to-html-converter/poster-portrait.png",
-      "alt": "Markdown to HTML Converter web story cover"
+      "alt": "Markdown to HTML Converter web story cover",
+      "width": 720,
+      "height": 960
     },
     "pages": [
       {
@@ -177,7 +179,9 @@
         "body": "# Release Notes\n\nWrite **clean** Markdown with `*literal* code`.",
         "image": {
           "src": "/assets/story/markdown-to-html-converter/input-390.png",
-          "alt": "Markdown input panel on mobile"
+          "alt": "Markdown input panel on mobile",
+          "width": 334,
+          "height": 976
         }
       },
       {
@@ -186,7 +190,9 @@
         "body": "<h1>Release Notes</h1>\n<p>Write <strong>clean</strong> Markdown with <code>*literal* code</code>.</p>",
         "image": {
           "src": "/assets/story/markdown-to-html-converter/result-390.png",
-          "alt": "Converted HTML output on mobile"
+          "alt": "Converted HTML output on mobile",
+          "width": 334,
+          "height": 976
         }
       },
       {
@@ -210,7 +216,9 @@
         "body": "Inspect rendered headings, quotes, and lists before copying code.",
         "storyVisual": {
           "src": "/assets/story/markdown-to-html-converter/story-preview-390.png",
-          "alt": "Live preview tab rendering Markdown on mobile"
+          "alt": "Live preview tab rendering Markdown on mobile",
+          "width": 334,
+          "height": 1000
         }
       },
       {
@@ -219,7 +227,9 @@
         "body": "Toggle full HTML document wrapping to download a standalone file.",
         "storyVisual": {
           "src": "/assets/story/markdown-to-html-converter/story-fulldoc-390.png",
-          "alt": "Full HTML document wrapper option enabled"
+          "alt": "Full HTML document wrapper option enabled",
+          "width": 334,
+          "height": 976
         }
       },
       {
