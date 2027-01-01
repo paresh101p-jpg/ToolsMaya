@@ -10,8 +10,13 @@ import path from 'node:path';
 import {assertCompleteScope} from './managed-release-scope.mjs';
 import {screenshotCheckScope,verifyGuideScreenshots} from './responsive-guide-screenshots.mjs';
 import {verifyMobileStoryScreenshots} from './story-content.mjs';
+import {FIREBASE,PAGES,PAGES_ORIGIN} from './hosting-release-policy.mjs';
 
-const SITE='https://toolsmaya.com',ORIGIN='https://toolsmaya-web-46cb8.web.app',MANIFEST='release-proof.json';
+const SITE='https://toolsmaya.com',FIREBASE_ORIGIN='https://toolsmaya-web-46cb8.web.app',MANIFEST='release-proof.json';
+let provider=FIREBASE,artifactRoot=process.cwd();
+const assetFile=p=>{const f=path.resolve(artifactRoot,p);assert.ok(f.startsWith(artifactRoot+path.sep),'Unsafe public artifact file');return f;};
+const artifactRead=(p,encoding)=>fs.readFileSync(assetFile(p),encoding);
+const origin=()=>provider===PAGES?PAGES_ORIGIN:FIREBASE_ORIGIN;
 const sha256=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 function scope(raw){
   const list=JSON.parse(raw);
@@ -27,24 +32,30 @@ function paths(slugs){
 function manifest(sha,slugs){
   assert.match(sha,/^[0-9a-f]{40}$/);
   const entries=paths(slugs);
+  if(provider===PAGES){
+    const runtimeVersion=artifactRead('index.html','utf8').match(/app\.js\?v=([a-f0-9]{24})/i)?.[1];assert.ok(runtimeVersion);
+    entries.push({file:'app.js',route:'/app.js?v='+runtimeVersion});
+    for(const slug of slugs)entries.push({file:'tools/'+slug+'.html',route:'/tools/'+slug});
+    for(const file of ['assets/stats-snapshot.json','assets/reviews-snapshot.json','assets/suggestions-status.json','assets/festival-nav.json','sw.js','tools_catalog.json','tools_catalog_lite.json','robots.txt','__/firebase/init.json','.well-known/assetlinks.json'])entries.push({file,route:'/'+file});
+  }
   for(const s of screenshotCheckScope(slugs))if(!slugs.includes(s))entries.push({file:'blog/'+s+'.html',route:'/blog/'+s},{file:'stories/'+s+'.html',route:'/stories/'+s});
   for(const slug of slugs)for(const name of ['input-390.png','result-390.png','input-1280.png','result-1280.png','discover-cover.png','discover-preview.png','discover-landscape.png','discover-square.png']){
     const file='assets/story/'+slug+'/'+name;
     const stable='/'+file;
-    if(/-(?:390|1280)\.png$/.test(name)||name==='discover-cover.png')entries.push({file,route:stable+'?v='+sha256(fs.readFileSync(file)).slice(0,16)});
+    if(/-(?:390|1280)\.png$/.test(name)||name==='discover-cover.png')entries.push({file,route:stable+'?v='+sha256(artifactRead(file)).slice(0,16)});
     if(!/-(?:390|1280)\.png$/.test(name))entries.push({file,route:stable});
   }
   // Include extra story-only mobile captures in exact live-byte proof.
   for(const slug of slugs){
-    const html=fs.readFileSync('stories/'+slug+'.html','utf8');
+    const html=artifactRead('stories/'+slug+'.html','utf8');
     const extra=new Set([...html.matchAll(/<amp-img\b[^>]*\bsrc="(\/assets\/story\/[a-z0-9-]+\/story-[a-z0-9-]+-390\.png)\?v=[a-f0-9]{16}"/g)].map(m=>m[1]));
     for(const route of extra){
       assert.ok(route.startsWith('/assets/story/'+slug+'/'),'Unexpected other-tool story capture');
       const file=route.slice(1);
-      entries.push({file,route:route+'?v='+sha256(fs.readFileSync(file)).slice(0,16)});
+      entries.push({file,route:route+'?v='+sha256(artifactRead(file)).slice(0,16)});
     }
   }
-  return {commit:sha,slugs,entries:entries.map(x=>({route:x.route,sha256:sha256(fs.readFileSync(x.file))}))};
+  return {commit:sha,...(provider===PAGES?{provider}:{}),slugs,entries:entries.map(x=>({route:x.route,sha256:sha256(artifactRead(x.file))}))};
 }
 async function liveBytes(route,sha,origin=SITE){
   const url=new URL(route,origin);url.searchParams.set('maya_release_verify',sha);
@@ -85,13 +96,14 @@ async function verify(expected){
     try{
       const observed=JSON.parse((await liveBytes('/'+MANIFEST,expected.commit)).toString('utf8'));
       assert.deepEqual(observed,expected,'Live release manifest does not match exact checked-out deploy commit');
+      if(provider===PAGES)assert.deepEqual(JSON.parse((await liveBytes('/'+MANIFEST,expected.commit,origin())).toString('utf8')),expected,'Pages origin release manifest differs');
       for(const x of expected.entries){
-        const direct=sha256(await liveBytes(x.route,expected.commit,ORIGIN));
-        assert.equal(direct,x.sha256,'Firebase origin differs from deployed file: '+x.route);
+        const direct=sha256(await liveBytes(x.route,expected.commit,origin()));
+        assert.equal(direct,x.sha256,provider+' origin differs from deployed file: '+x.route);
         const publicBytes=await liveBytes(x.route,expected.commit);
         const actual=/\.(?:js|png)(?:\?|$)/.test(x.route)?sha256(publicBytes):canonicalDigest(publicBytes,x.sha256);
         assert.equal(actual,x.sha256,'Public content differs from deployed file: '+x.route);
-        console.log('LIVE EXACT PASS '+x.route+' (Firebase bytes + public content)');
+        console.log('LIVE EXACT PASS '+x.route+' ('+provider+' origin bytes + public content)');
       }
       return;
     }catch(e){last=e;console.warn('Live check '+(attempt+1)+' blocked: '+e.message);if(attempt<2)await wait(10000);}
@@ -109,9 +121,9 @@ async function ordinaryBytes(route){
   return Buffer.from(await response.arrayBuffer());
 }
 function expectedRuntime(){
-  const version=fs.readFileSync('index.html','utf8').match(/app\.js\?v=([0-9a-f]{24})/i)?.[1];
+  const version=artifactRead('index.html','utf8').match(/app\.js\?v=([0-9a-f]{24})/i)?.[1];
   assert.ok(version,'Missing generated runtime version');
-  return {version,app:sha256(fs.readFileSync('app.js'))};
+  return {version,app:sha256(artifactRead('app.js'))};
 }
 async function verifyOrdinaryNavigation(expected,{readBytes=ordinaryBytes,sleep=wait,attempts=3,runtime=expectedRuntime()}={}){
   const {version,app}=runtime;
@@ -161,16 +173,16 @@ async function liveBrowser(slugs){
   if(!slugs.length&&!screenshotSlugs.length)return;
   const {chromium}=await import('playwright');
   const {runBrowser,validateCases}=await import('./release-gate.mjs');
-  const version=fs.readFileSync('index.html','utf8').match(/app\.js\?v=([0-9a-f]{24})/i)?.[1];
+  const version=artifactRead('index.html','utf8').match(/app\.js\?v=([0-9a-f]{24})/i)?.[1];
   assert.ok(version,'Missing generated runtime version');
-  const app=sha256(fs.readFileSync('app.js'));
+  const app=sha256(artifactRead('app.js'));
   const browser=await chromium.launch({headless:true});
   try{
     let count=0;
     for(const slug of slugs){
       const {cases}=await import(pathToFileURL(path.resolve('scripts/release-tests/'+slug+'.mjs')).href);
       validateCases(cases);
-      const runtime={version,app,tool:sha256(fs.readFileSync('tools/'+slug+'.js'))};
+      const runtime={version,app,tool:sha256(artifactRead('tools/'+slug+'.js'))};
       // The complete contract already ran before deployment; recheck the real
       // normal expected-result scenario against the actual live site at both sizes.
       for(const c of cases.filter(c=>c.kind==='normal')){
@@ -196,6 +208,15 @@ async function liveBrowser(slugs){
     }
   }finally{await browser.close();}
 }
+function assertAliasHeaders(h){assert.ok(/noindex/i.test(h.get('x-robots-tag')||''),'Pages alias indexable');assert.match(h.get('content-security-policy')||'',/connect-src 'self' blob:;/,'Pages alias backend not restricted');}
+export function assertPagesSecurityHeaders(originHeaders,canonicalHeaders){assertAliasHeaders(originHeaders);const live=canonicalHeaders.get('content-security-policy')||'';assert.ok(!/noindex/i.test(canonicalHeaders.get('x-robots-tag')||''),'Canonical production host wrongly noindex');assert.match(live,/connect-src[^;]+ https:/);assert.match(live,/frame-src[^;]+toolsmaya-web-46cb8\.firebaseapp\.com/);}
+async function verifyPagesAliasOnly(expected){
+ const direct=await fetch(origin()+'/',{redirect:'error',signal:AbortSignal.timeout(15000)});assert.ok(direct.ok);assertAliasHeaders(direct.headers);
+ assert.deepEqual(JSON.parse((await liveBytes('/'+MANIFEST,expected.commit,origin())).toString('utf8')),expected,'Pages alias manifest differs');
+ for(const x of expected.entries){assert.equal(sha256(await liveBytes(x.route,expected.commit,origin())),x.sha256,'Pages alias bytes differ '+x.route);const r=await fetch(new URL(x.route,origin()),{redirect:'follow',signal:AbortSignal.timeout(15000)});assert.equal(new URL(r.url).origin,origin());assert.ok(r.ok);assert.equal(sha256(Buffer.from(await r.arrayBuffer())),x.sha256,'Ordinary Pages alias bytes differ '+x.route);}
+ console.log('PAGES ALIAS CANDIDATE VERIFIED '+expected.commit+' — canonical site not yet switched or verified');
+}
+async function verifyPagesHeaders(){const [direct,live]=await Promise.all([origin(),SITE].map(async base=>{const r=await fetch(base+'/',{redirect:'error',signal:AbortSignal.timeout(15000)});assert.ok(r.ok);return r.headers;}));assertPagesSecurityHeaders(direct,live);}
 async function main(){
   const args=process.argv.slice(2),val=k=>args.find(x=>x.startsWith(k+'='))?.slice(k.length+1);
   if(args.includes('--self-test')){
@@ -205,6 +226,8 @@ async function main(){
     assert.throws(()=>assertCompleteScope([],['old-tool']),/exact affected/);
     assert.deepEqual(assertCompleteScope([],[]),[]);
     assert.equal(paths(['example']).length,5);assert.ok(paths(['example']).some(x=>x.route==='/stories/example'));
+    const a=new Headers({'x-robots-tag':'noindex','content-security-policy':"connect-src 'self' blob:;"}),b=new Headers({'x-robots-tag':'index','content-security-policy':"connect-src 'self' blob: https:; frame-src 'self' https://toolsmaya-web-46cb8.firebaseapp.com;"});
+    assertPagesSecurityHeaders(a,b);assert.throws(()=>assertPagesSecurityHeaders(b,b));assert.throws(()=>assertPagesSecurityHeaders(a,a));
     assert.equal(sha256('abc'),'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
     const original='<a href="mailto:'+SUPPORT+'">'+SUPPORT+'</a>';
     const encode=(v,key)=>Buffer.from([key,...Buffer.from(v).map(b=>b^key)]).toString('hex');
@@ -231,13 +254,17 @@ async function main(){
     await assert.rejects(verifyOrdinaryNavigation({slugs:['selected'],entries},{runtime,readBytes:async()=>Buffer.from('stale'),sleep:async()=>{},attempts:2}),/Public cache still stale/);
     console.log('PASS live manifest, ordinary public cache freshness, exact hashes, narrowly verified Cloudflare email transform and bounded retries');return;
   }
+  provider=val('--provider')||FIREBASE;assert.ok([FIREBASE,PAGES].includes(provider),'Unknown release proof provider');
+  if(provider===PAGES){assert.ok(val('--artifact'),'Pages proof requires artifact directory');artifactRoot=path.resolve(val('--artifact'));assert.ok(artifactRoot!==process.cwd()&&fs.statSync(assetFile('_headers')).isFile(),'Prepared Pages artifact required');}else assert.ok(!val('--artifact'));
   const sha=val('--sha'),slugs=assertCompleteScope(scope(val('--scope')??'null'));
   const expected=manifest(sha,slugs);
-  if(args.includes('--prepare')){fs.writeFileSync(MANIFEST,JSON.stringify(expected,null,2)+'\n');console.log('Prepared public deployment proof '+sha);return;}
-  assert.ok(args.includes('--verify'),'Use --prepare before deployment or --verify after deployment');
-  assert.deepEqual(JSON.parse(fs.readFileSync(MANIFEST,'utf8')),expected,'Local deployment proof is stale');
+  if(args.includes('--prepare')){fs.writeFileSync(assetFile(MANIFEST),JSON.stringify(expected,null,2)+'\n');console.log('Prepared public deployment proof '+sha);return;}
+  assert.ok(args.includes('--verify')||args.includes('--verify-alias-only'),'Use --prepare before deploy or verify after');
+  assert.deepEqual(JSON.parse(artifactRead(MANIFEST,'utf8')),expected,'Local deployment proof is stale');
+  if(args.includes('--verify-alias-only')){assert.ok(!args.includes('--verify'));assert.equal(provider,PAGES);assert.equal(slugs.length,0,'Alias-only infrastructure required');await verifyPagesAliasOnly(expected);return;}
   await verify(expected);
   await verifyOrdinaryNavigation(expected);
+  if(provider===PAGES)await verifyPagesHeaders();
   await liveBrowser(slugs);
   console.log('LIVE RELEASE VERIFIED '+sha);
 }

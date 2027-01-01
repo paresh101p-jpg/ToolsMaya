@@ -21,19 +21,30 @@ jobs:
       actions: read
     outputs:
       base: ${{ steps.baseline.outputs.base }}
+      provider: ${{ steps.baseline.outputs.provider }}
+      cutover_phase: ${{ steps.baseline.outputs.cutover_phase }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Select PR base or last successful Firebase deployment commit
+      - name: Select PR base or last actual Hosting publish commit
         id: baseline
         uses: actions/github-script@v7
+        env:
+          MAYA_HOSTING_PROVIDER: ${{ vars.MAYA_HOSTING_PROVIDER }}
+          CLOUDFLARE_PAGES_PRODUCTION_ENABLED: ${{ vars.CLOUDFLARE_PAGES_PRODUCTION_ENABLED }}
+          CLOUDFLARE_PAGES_CUTOVER_PHASE: ${{ vars.CLOUDFLARE_PAGES_CUTOVER_PHASE }}
+          FIRESTORE_SNAPSHOT_AUTH_REQUIRED: ${{ vars.FIRESTORE_SNAPSHOT_AUTH_REQUIRED }}
         with:
           script: |
             const {owner,repo}=context.repo;
             const {execFileSync}=require('node:child_process');
-            const valid=sha=>/^[0-9a-f]{40}$/.test(sha??'');
+            const {pathToFileURL}=require('node:url');
+            const policy=await import(pathToFileURL(process.env.GITHUB_WORKSPACE+'/scripts/hosting-release-policy.mjs').href);
+            const provider=policy.resolveProvider(process.env.MAYA_HOSTING_PROVIDER,process.env.CLOUDFLARE_PAGES_PRODUCTION_ENABLED,process.env.FIRESTORE_SNAPSHOT_AUTH_REQUIRED);
+            const cutoverPhase=policy.resolveCutoverPhase(provider,process.env.CLOUDFLARE_PAGES_CUTOVER_PHASE);
+            const valid=policy.validSha;
             const ancestor=sha=>{
               if(!valid(sha))return false;
               try{execFileSync('git',['merge-base','--is-ancestor',sha,'HEAD'],{stdio:'ignore'});return true;}catch{return false;}
@@ -47,17 +58,19 @@ jobs:
               // verification or indexing failed. Never label such a run verified.
               const {data}=await github.rest.actions.listWorkflowRuns({owner,repo,workflow_id:'firebase-deploy.yml',branch:'master',status:'completed',per_page:50});
               for(const run of data.workflow_runs){
-                if(run.id===context.runId||!['push','workflow_dispatch'].includes(run.event)||!ancestor(run.head_sha))continue;
-                const jobs=await github.paginate(github.rest.actions.listJobsForWorkflowRun,{owner,repo,run_id:run.id,per_page:100});
-                if(jobs.some(job=>job.name==='deploy'&&job.steps?.some(step=>step.name==='Deploy to Firebase Hosting'&&step.conclusion==='success')&&job.steps?.some(step=>step.name==='Prepare public release proof'&&step.conclusion==='success'))){
-                  base=run.head_sha;
-                  core.info('Using previous successful Firebase publish '+run.id+' '+base+'; final verification status remains '+run.conclusion);
-                  break;
+                if(run.id===context.runId||!['push','workflow_dispatch'].includes(run.event)||!valid(run.head_sha))continue;
+                const {actual,uncertain}=await policy.publishedRun(github,{owner,repo,run});
+                if(uncertain){core.setFailed('Previous Hosting upload outcome uncertain; verify before baseline');return;}
+                if(actual){
+                  if(!ancestor(actual.sha)){core.setFailed('Last actual publish not ancestor');return;}
+                  base=actual.sha;core.info('Previous actual '+actual.provider+' publish '+run.id+' '+base);break;
                 }
               }
             }
             if(!ancestor(base)){core.setFailed('No valid deployed baseline or PR ancestor');return;}
             core.setOutput('base',base);
+            core.setOutput('provider',provider);
+            core.setOutput('cutover_phase',cutoverPhase);
 
   strict-checks:
     name: Required changed-files quality and security
@@ -120,6 +133,7 @@ jobs:
         id: release-scope
         env:
           RELEASE_BASE: ${{ needs.release-baseline.outputs.base }}
+          MAYA_PAGES_CUTOVER_PHASE: ${{ needs.release-baseline.outputs.cutover_phase }}
         run: |
           set -euo pipefail
           BASE="${RELEASE_BASE:-}"
@@ -131,15 +145,18 @@ jobs:
           node scripts/maya-preflight.mjs --self-test
           node scripts/render-approved-guide-selftest.mjs
           node scripts/maya-live-verify.mjs --self-test
+          node scripts/hosting-release-policy-selftest.mjs
           node scripts/release-gate.mjs --self-test
           node scripts/responsive-guide-screenshots-selftest.mjs
           node scripts/mobile-story-selftest.mjs
           node scripts/story-v3-browser-selftest.mjs --static-only
           node scripts/stats-snapshot-selftest.mjs
           node scripts/stats-snapshot-integration-selftest.mjs
+          node scripts/pages-festival-snapshot-selftest.mjs
           node scripts/catbox-media-selftest.mjs
           AFFECTED="$(node scripts/release-gate.mjs --base "$BASE" --list)"
           SCOPE="$AFFECTED"
+          if [ "$MAYA_PAGES_CUTOVER_PHASE" = 'alias-only' ] && [ "$SCOPE" != '[]' ]; then echo 'Alias-only cutover hold: selected tool releases blocked'; exit 1; fi
           node scripts/release-scope-selftest.mjs
           node scripts/release-scope-selftest.mjs --check "$SCOPE"
           printf 'affected_slugs=%s\n' "$AFFECTED" >> "$GITHUB_OUTPUT"
@@ -181,28 +198,75 @@ jobs:
           else
             echo "No tool modules changed; skipping Lighthouse audit for fast deploy."
           fi
+      - name: Test isolated Cloudflare Pages artifact when relevant
+        env:
+          HOSTING_PROVIDER: ${{ needs.release-baseline.outputs.provider }}
+          PAGES_CHECK_SCOPE: ${{ steps.release-scope.outputs.slugs }}
+          RELEASE_BASE: ${{ needs.release-baseline.outputs.base }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          if [ "$HOSTING_PROVIDER" != 'cloudflare-pages' ] && ! git diff --name-only "$RELEASE_BASE" HEAD | grep -Eq '^(scripts/(build-cloudflare-pages|test-cloudflare-pages|hosting-release-policy|cloudflare-public-)|\.github/workflows/firebase-deploy\.yml)'; then echo 'No Pages infrastructure changes'; exit 0; fi
+          node scripts/build-cloudflare-pages.mjs --mode=staging --prepared --out=/tmp/toolsmaya-pages-check
+          npm install --prefix /tmp/toolsmaya-wrangler --no-save --no-package-lock wrangler@4.177.0
+          /tmp/toolsmaya-wrangler/node_modules/.bin/wrangler pages dev /tmp/toolsmaya-pages-check --ip 127.0.0.1 --port 8790 --compatibility-date 2026-12-01 >/tmp/toolsmaya-pages.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do curl --fail --silent http://127.0.0.1:8790/ >/dev/null && break; sleep 1; done
+          node scripts/test-cloudflare-pages.mjs --base=http://127.0.0.1:8790 --scope="$PAGES_CHECK_SCOPE"
 
 
   deploy:
     concurrency:
       group: toolsmaya-firebase-live
       cancel-in-progress: false
-    needs: [validate, quality-gate, strict-checks]
+    needs: [release-baseline, validate, quality-gate, strict-checks]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
     permissions:
       contents: write
+      actions: read
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
       RELEASE_SCOPE: ${{ needs.validate.outputs.release_scope }}
+      MAYA_HOSTING_PROVIDER: ${{ needs.release-baseline.outputs.provider }}
+      MAYA_PAGES_CUTOVER_PHASE: ${{ needs.release-baseline.outputs.cutover_phase }}
+      RELEASE_BASE: ${{ needs.release-baseline.outputs.base }}
+      WRANGLER_SEND_METRICS: 'false'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+
+      - name: Guard exactly one Hosting publish after serialization
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const {owner,repo}=context.repo;
+            const {execFileSync}=require('node:child_process');
+            const {pathToFileURL}=require('node:url');
+            const policy=await import(pathToFileURL(process.env.GITHUB_WORKSPACE+'/scripts/hosting-release-policy.mjs').href);
+            policy.assertAliasBootstrap(process.env.MAYA_HOSTING_PROVIDER,process.env.MAYA_PAGES_CUTOVER_PHASE,context.eventName,JSON.parse(process.env.RELEASE_SCOPE));
+            const ancestor=(a,b)=>{try{execFileSync('git',['merge-base','--is-ancestor',a,b],{stdio:'ignore'});return true;}catch{return false;}};
+            const {data}=await github.rest.actions.listWorkflowRuns({owner,repo,workflow_id:'firebase-deploy.yml',branch:'master',status:'completed',per_page:50});
+            let last;
+            for(let attempt=Number(process.env.GITHUB_RUN_ATTEMPT||1)-1;attempt>=1;attempt--){
+              const jobs=await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt,{owner,repo,run_id:context.runId,attempt_number:attempt,per_page:100});
+              if(policy.hasPublishAttempt(jobs,policy.FIREBASE)||policy.hasPublishAttempt(jobs,policy.PAGES))throw Error('Previous attempt reached upload; verify outcome without redeploy');
+            }
+            for(const run of data.workflow_runs){
+              if(run.id===context.runId||!['push','workflow_dispatch'].includes(run.event)||!policy.validSha(run.head_sha))continue;
+              const {actual,uncertain}=await policy.publishedRun(github,{owner,repo,run});
+              if(uncertain)throw Error('Earlier Hosting upload uncertain; verify before another publish');
+              if(actual){last=actual;break;}
+            }
+            policy.assertPublish({candidate:context.sha,provider:process.env.MAYA_HOSTING_PROVIDER,base:process.env.RELEASE_BASE,last,ancestor});
 
       # Keep last-good public snapshots and attempt timestamps between
       # deploys, including failures; never cache credentials.
@@ -213,11 +277,24 @@ jobs:
           key: toolsmaya-snapshot-v2-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: toolsmaya-snapshot-v2-
 
+      - name: Prove authenticated Pages bootstrap snapshot access (one bounded read)
+        if: env.MAYA_HOSTING_PROVIDER == 'cloudflare-pages' && env.MAYA_PAGES_CUTOVER_PHASE == 'alias-only'
+        env:
+          FIRESTORE_SNAPSHOT_SERVICE_ACCOUNT_JSON: ${{ secrets.FIRESTORE_SNAPSHOT_SERVICE_ACCOUNT_JSON }}
+          FIRESTORE_EXISTING_SERVICE_ACCOUNT_JSON: ${{ env.MAYA_HOSTING_PROVIDER == 'cloudflare-pages' && secrets.FIREBASE_SERVICE_ACCOUNT || '' }}
+          FIRESTORE_SNAPSHOT_AUTH_REQUIRED: ${{ vars.FIRESTORE_SNAPSHOT_AUTH_REQUIRED }}
+        run: node scripts/sync_stats_snapshot.mjs --auth-check-only
+
       - name: Build Lite Catalog (serve committed, validated stories)
         env:
           FIRESTORE_SNAPSHOT_SERVICE_ACCOUNT_JSON: ${{ secrets.FIRESTORE_SNAPSHOT_SERVICE_ACCOUNT_JSON }}
+          FIRESTORE_EXISTING_SERVICE_ACCOUNT_JSON: ${{ env.MAYA_HOSTING_PROVIDER == 'cloudflare-pages' && secrets.FIREBASE_SERVICE_ACCOUNT || '' }}
           FIRESTORE_SNAPSHOT_AUTH_REQUIRED: ${{ vars.FIRESTORE_SNAPSHOT_AUTH_REQUIRED }}
         run: |
+          if [ "$MAYA_HOSTING_PROVIDER" = 'cloudflare-pages' ]; then
+            test "$FIRESTORE_SNAPSHOT_AUTH_REQUIRED" = 'true'
+            test -n "$FIRESTORE_SNAPSHOT_SERVICE_ACCOUNT_JSON" || test -n "$FIRESTORE_EXISTING_SERVICE_ACCOUNT_JSON"
+          fi
           node scripts/build_lite_catalog.mjs
           node scripts/sync_stats_snapshot.mjs
 
@@ -237,17 +314,47 @@ jobs:
           python scripts/make_og_images.py --repair-missing --local-only
           node scripts/prepare-hosting.mjs
 
-      - name: Catbox-first image publishing and Firebase fallback
+      - name: Catbox-first image publishing and same-origin fallback
         env:
           CATBOX_USERHASH: ${{ secrets.CATBOX_USERHASH }}
         run: |
           node scripts/publish-all-images.mjs
           echo "Verified Catbox images excluded from Firebase Hosting; failed uploads retain local paths."
 
+      - name: Build exact production Cloudflare Pages candidate
+        if: env.MAYA_HOSTING_PROVIDER == 'cloudflare-pages'
+        env:
+          MAYA_PAGES_PRODUCTION_BUILD: 'true'
+        run: |
+          node scripts/build-cloudflare-pages.mjs --mode=production --prepared --out=/tmp/toolsmaya-pages-live
+          npm install --prefix /tmp/toolsmaya-wrangler --no-save --no-package-lock wrangler@4.177.0
+          /tmp/toolsmaya-wrangler/node_modules/.bin/wrangler pages dev /tmp/toolsmaya-pages-live --ip 127.0.0.1 --port 8790 --compatibility-date 2026-12-01 >/tmp/toolsmaya-pages-live.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do curl --fail --silent http://127.0.0.1:8790/ >/dev/null && break; sleep 1; done
+          node scripts/test-cloudflare-pages.mjs --base=http://127.0.0.1:8790 --production-candidate --scope="$RELEASE_SCOPE"
+
       - name: Prepare public release proof
-        run: node scripts/maya-live-verify.mjs --prepare --sha="$GITHUB_SHA" --scope="$RELEASE_SCOPE"
+        run: |
+          if [ "$MAYA_HOSTING_PROVIDER" = 'cloudflare-pages' ]; then
+            node scripts/maya-live-verify.mjs --prepare --provider=cloudflare-pages --artifact=/tmp/toolsmaya-pages-live --sha="$GITHUB_SHA" --scope="$RELEASE_SCOPE"
+          else
+            node scripts/maya-live-verify.mjs --prepare --sha="$GITHUB_SHA" --scope="$RELEASE_SCOPE"
+          fi
+
+      - name: Save one-time exact Pages cutover candidate
+        if: env.MAYA_HOSTING_PROVIDER == 'cloudflare-pages' && env.MAYA_PAGES_CUTOVER_PHASE == 'alias-only'
+        uses: actions/upload-artifact@v4
+        with:
+          name: toolsmaya-pages-cutover-${{ github.run_id }}
+          path: /tmp/toolsmaya-pages-live/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 2
+          overwrite: true
 
       - name: Deploy to Firebase Hosting
+        if: env.MAYA_HOSTING_PROVIDER == 'firebase'
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
@@ -255,14 +362,54 @@ jobs:
           channelId: live
           projectId: toolsmaya-web-46cb8
 
+      - name: Deploy to Cloudflare Pages
+        if: env.MAYA_HOSTING_PROVIDER == 'cloudflare-pages'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_PRODUCTION_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
+          node --input-type=module <<'NODE'
+          import {assertPagesProject,PAGES_PROJECT} from './scripts/hosting-release-policy.mjs';
+          const account=process.env.CLOUDFLARE_ACCOUNT_ID;
+          if(!/^[a-f0-9]{32}$/.test(account))throw Error('Invalid Cloudflare account');
+          const base='https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects';
+          const headers={Authorization:'Bearer '+process.env.CLOUDFLARE_API_TOKEN,'Content-Type':'application/json'};
+          const phase=process.env.MAYA_PAGES_CUTOVER_PHASE;
+          const inspect=()=>fetch(base+'/'+PAGES_PROJECT,{headers,signal:AbortSignal.timeout(15000)});
+          let r=await inspect();
+          if(r.status===404 && phase==='alias-only' && process.env.GITHUB_EVENT_NAME==='workflow_dispatch' && process.env.GITHUB_REF==='refs/heads/master'){
+            // The explicit, infrastructure-only owner bootstrap may create this exact Direct Upload
+            // project. Never create a project in normal live mode and never attach a custom domain.
+            const created=await fetch(base,{method:'POST',headers,body:JSON.stringify({name:PAGES_PROJECT,production_branch:'master'}),signal:AbortSignal.timeout(20000)});
+            if(!created.ok || !(await created.json()).success)throw Error('Isolated Pages project creation failed HTTP '+created.status);
+            r=await inspect();
+          }
+          if(!r.ok)throw Error('Existing production Pages project check HTTP '+r.status);
+          const data=await r.json();if(!data.success)throw Error('Pages project inspection failed');
+          assertPagesProject(data.result,phase);
+          NODE
+          /tmp/toolsmaya-wrangler/node_modules/.bin/wrangler pages deploy /tmp/toolsmaya-pages-live --project-name toolsmaya-live --branch master --commit-hash="$GITHUB_SHA" --commit-dirty=true
+
+      - name: Verify isolated Pages alias candidate
+        if: env.MAYA_HOSTING_PROVIDER == 'cloudflare-pages' && env.MAYA_PAGES_CUTOVER_PHASE == 'alias-only'
+        run: node scripts/maya-live-verify.mjs --verify-alias-only --provider=cloudflare-pages --artifact=/tmp/toolsmaya-pages-live --sha="$GITHUB_SHA" --scope="$RELEASE_SCOPE"
+
       - name: Verify live release
+        if: env.MAYA_PAGES_CUTOVER_PHASE != 'alias-only'
         run: |
           npm ci
           npm install --no-save --package-lock=false playwright@1.62.1 amphtml-validator@1.0.38
           npx playwright install --with-deps chromium
-          node scripts/maya-live-verify.mjs --verify --sha="$GITHUB_SHA" --scope="$RELEASE_SCOPE"
+          if [ "$MAYA_HOSTING_PROVIDER" = 'cloudflare-pages' ]; then
+            node scripts/maya-live-verify.mjs --verify --provider=cloudflare-pages --artifact=/tmp/toolsmaya-pages-live --sha="$GITHUB_SHA" --scope="$RELEASE_SCOPE"
+          else
+            node scripts/maya-live-verify.mjs --verify --sha="$GITHUB_SHA" --scope="$RELEASE_SCOPE"
+          fi
 
       - name: Google Search Console sitemap and UX status (free, optional credentials)
+        if: env.MAYA_PAGES_CUTOVER_PHASE != 'alias-only'
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           CRUX_API_KEY: ${{ secrets.CRUX_API_KEY }}
@@ -285,6 +432,7 @@ jobs:
           fi
 
       - name: Submit new URLs to IndexNow & save state
+        if: env.MAYA_PAGES_CUTOVER_PHASE != 'alias-only'
         run: |
           if [ "$RELEASE_SCOPE" = '[]' ]; then
             echo "Infrastructure-only release: no tool URLs to submit."
@@ -329,8 +477,9 @@ jobs:
             const job=jobs.jobs.find(j=>j.name==='deploy');
             const step=name=>job?.steps?.find(s=>s.name===name)?.conclusion;
             const passed=process.env.DEPLOY_RESULT==='success'&&step('Verify live release')==='success';
-            const status=passed?'PASS — deployed and live-verified':step('Deploy to Firebase Hosting')==='success'?'DEPLOYED — live or final checks not verified':'BLOCKED — deployment not verified';
-            const detail=passed?'Firebase origin bytes, public files and live functional checks passed. No ChatGPT task or subscription was used.':'The GitHub run has the exact failure logs. No publishing success is claimed before live verification passes.';
+            const published=step('Deploy to Firebase Hosting')==='success'||step('Deploy to Cloudflare Pages')==='success',aliasReady=step('Deploy to Cloudflare Pages')==='success'&&step('Verify isolated Pages alias candidate')==='success';
+            const status=passed&&published?'PASS — deployed and live-verified':aliasReady?'CANDIDATE — isolated Pages alias verified, canonical DNS unchanged':published?'DEPLOYED — live or final checks not verified':'BLOCKED — deployment not verified';
+            const detail=passed&&published?'Hosting origin bytes, public files and live functional checks passed.':aliasReady?'Verify canonical after separately approved DNS cutover; do not deploy again.':'The exact logs show the result.';
             const marker='<!-- toolsmaya-release-status:'+context.runId+':'+process.env.GITHUB_RUN_ATTEMPT+' -->';
             const comments=await github.paginate(github.rest.issues.listComments,{owner,repo,issue_number:pr.number,per_page:100});
             if(comments.some(c=>c.user?.login==='github-actions[bot]'&&c.body?.includes(marker)))return;

@@ -1,0 +1,64 @@
+name: Verify existing Cloudflare Pages cutover (no deploy)
+on:
+  workflow_dispatch:
+    inputs:
+      bootstrap_run_id:
+        description: 'Exact successful isolated Pages alias candidate workflow run ID'
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: toolsmaya-firebase-live
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'paresh101p-jpg/ToolsMaya' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Verify exact approved bootstrap run without deploy
+        id: source
+        uses: actions/github-script@v7
+        env:
+          BOOTSTRAP_RUN_ID: ${{ inputs.bootstrap_run_id }}
+        with:
+          script: |
+            const {owner,repo}=context.repo,raw=process.env.BOOTSTRAP_RUN_ID;
+            if(!/^\d{1,15}$/.test(raw))throw Error('Invalid bootstrap run ID');
+            const run_id=Number(raw);
+            const {data:run}=await github.rest.actions.getWorkflowRun({owner,repo,run_id});
+            if(run.path!=='.github/workflows/firebase-deploy.yml'||run.head_branch!=='master'||run.head_sha!==context.sha||run.event!=='workflow_dispatch'||run.conclusion!=='success')throw Error('Not exact successful master alias-only run, or master moved');
+            const jobs=await github.paginate(github.rest.actions.listJobsForWorkflowRun,{owner,repo,run_id,per_page:100});
+            const deploy=jobs.find(j=>j.name==='deploy'),passed=name=>deploy?.steps?.some(s=>s.name===name&&s.conclusion==='success');
+            if(!passed('Prepare public release proof')||!passed('Save one-time exact Pages cutover candidate')||!passed('Deploy to Cloudflare Pages')||!passed('Verify isolated Pages alias candidate')||passed('Deploy to Firebase Hosting')||passed('Verify live release'))throw Error('Missing exact alias-only proof or unexpected upload');
+            core.setOutput('run_id',raw);
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Retrieve already published candidate
+        uses: actions/download-artifact@v4
+        with:
+          name: toolsmaya-pages-cutover-${{ steps.source.outputs.run_id }}
+          path: /tmp/toolsmaya-pages-cutover
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ steps.source.outputs.run_id }}
+      - name: Verify existing canonical Pages deployment (no upload)
+        run: |
+          npm ci
+          npm install --no-save --package-lock=false playwright@1.62.1 amphtml-validator@1.0.38
+          npx playwright install --with-deps chromium
+          node scripts/maya-live-verify.mjs --verify --provider=cloudflare-pages --artifact=/tmp/toolsmaya-pages-cutover --sha="$GITHUB_SHA" --scope='[]'
+      - name: Submit canonical sitemap only after successful verification (optional)
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          CRUX_API_KEY: ${{ secrets.CRUX_API_KEY }}
+        run: |
+          if [ -n "$GOOGLE_SERVICE_ACCOUNT_JSON" ] || [ -n "$CRUX_API_KEY" ]; then
+            node scripts/google-seo-signals.mjs --submit-sitemap --summary-only
+          fi

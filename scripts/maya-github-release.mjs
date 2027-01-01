@@ -96,7 +96,7 @@ async function main(){
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'maya-pr-'));
  try{
    const body=path.join(tmp,'body.md');
-   fs.writeFileSync(body,'Approved selected tool: '+slug+'\n\nTrusted GitHub preparation: '+selected.url+'\nSource '+input.source+'\nPrepared '+receipt.prepared+'\nExact selected static, screenshot, browser, Story/AMP and SEO gates passed in preparation. Required PR CI and final Firebase live verification still required.\n');
+   fs.writeFileSync(body,'Approved selected tool: '+slug+'\n\nTrusted GitHub preparation: '+selected.url+'\nSource '+input.source+'\nPrepared '+receipt.prepared+'\nExact selected static, screenshot, browser, Story/AMP and SEO gates passed in preparation. Required PR CI and final exact live verification on the owner-selected Hosting provider still required.\n');
    execFileSync(process.execPath,['scripts/maya-release-ci.mjs','--slug='+slug,'--title=Upgrade '+slug+' using verified GitHub preparation','--body-file='+body,'--prepare-run-id='+state.runId,'--source-sha='+input.source,'--case-name='+name,'--handoff'],{stdio:'inherit',timeout:180000});
  }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 }

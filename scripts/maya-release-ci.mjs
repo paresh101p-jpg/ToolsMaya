@@ -8,6 +8,7 @@ import {setTimeout as wait} from 'node:timers/promises';
 import {requirePreflightReceipt} from './maya-preflight.mjs';
 import {readGithubReceipt} from './maya-preparation-receipt.mjs';
 import {prepBranchFor} from './maya-prepared-contract.mjs';
+import {publishedProvider,hasPublishAttempt,FIREBASE,PAGES} from './hosting-release-policy.mjs';
 
 const REPO='paresh101p-jpg/ToolsMaya',OWNER='paresh101p-jpg';
 const workflow='firebase-deploy.yml';
@@ -21,7 +22,7 @@ const api=(endpoint)=>JSON.parse(command('gh',['api',endpoint]));
 const shaOK=x=>/^[0-9a-f]{40}$/.test(x??'');
 const eligible=(p,branch,sha)=>p?.base?.ref==='master'&&p?.base?.repo?.full_name===REPO&&p?.head?.repo?.full_name===REPO&&p?.head?.ref===branch&&p?.head?.sha===sha&&p?.user?.login===OWNER&&!p.draft;
 const exactRun=(runs,sha,branch,event)=>runs.filter(r=>r.head_sha===sha&&r.head_branch===branch&&r.event===event).sort((a,b)=>b.id-a.id)[0];
-function finalDeployment(jobs){const deploy=jobs.find(j=>j.name==='deploy');return deploy?.conclusion==='success'&&deploy.steps?.some(s=>s.name==='Verify live release'&&s.conclusion==='success');}
+function finalDeployment(jobs){const deploy=jobs.find(j=>j.name==='deploy');return deploy?.conclusion==='success'&&deploy.steps?.some(s=>s.name==='Verify live release'&&s.conclusion==='success')?publishedProvider(jobs):null;}
 function selfTest(){
   const sha='a'.repeat(40),branch='maya/test';
   const p={base:{ref:'master',repo:{full_name:REPO}},head:{ref:branch,sha,repo:{full_name:REPO}},user:{login:OWNER},draft:false};
@@ -30,14 +31,17 @@ function selfTest(){
   assert.equal(exactRun([r,{...r,id:2,head_sha:'b'.repeat(40)}],sha,branch,'pull_request'),r);
   assert.equal(exactRun([r,{...r,id:3}],sha,branch,'pull_request').id,3);
   assert.ok(!finalDeployment([{name:'deploy',conclusion:'success',steps:[]}]));
-  assert.ok(finalDeployment([{name:'deploy',conclusion:'success',steps:[{name:'Verify live release',conclusion:'success'}]}]));
+  assert.ok(!finalDeployment([{name:'deploy',conclusion:'success',steps:[{name:'Verify live release',conclusion:'success'}]}]));
+  const stepsFor=name=>[{name:'deploy',conclusion:'success',steps:['Prepare public release proof',name,'Verify live release'].map(name=>({name,conclusion:'success'}))}];
+  assert.equal(finalDeployment(stepsFor('Deploy to Firebase Hosting')),FIREBASE);assert.equal(finalDeployment(stepsFor('Deploy to Cloudflare Pages')),PAGES);
   console.log('PASS exact owner PR, stale SHA rejection, exact CI run, verified deployment requirement');
 }
-function failed(run){
+function failed(run,deploymentJobs=[]){
   try{const logs=command('gh',['run','view',String(run.id),'--log-failed','-R',REPO],120000);fs.writeFileSync(git('rev-parse','--git-path','maya-failed-'+run.id+'.log'),logs+'\n');
     const findings=logs.split('\n').filter(l=>/FAIL|BLOCKED|AssertionError|error|missing|mismatch/i.test(l)&&!/download|install|warning:|set -euo/i.test(l));
     console.error('FAILED CHECKS (all jobs):\n'+findings.slice(-150).join('\n')+'\nFull failed logs saved in Git metadata.\n'+logs.slice(-6000));}catch(e){console.error('GH log retrieval unavailable: '+e.message);}
-  throw Error('Required CI failed; repair the verified root cause on the same branch, regenerate affected outputs and run this helper again. '+run.html_url);
+  if(publishedProvider(deploymentJobs)||hasPublishAttempt(deploymentJobs,FIREBASE)||hasPublishAttempt(deploymentJobs,PAGES))throw Error('Hosting upload already attempted; verify outcome without redeploy. '+run.html_url);
+  throw Error('Required CI failed before Hosting upload; repair verified cause on same branch. '+run.html_url);
 }
 async function main(){
   const args=process.argv.slice(2),val=k=>args.find(x=>x.startsWith(k+'='))?.slice(k.length+1);
@@ -99,9 +103,9 @@ async function main(){
       if(!deployment){progress('Merged '+pr.merge_commit_sha+'; waiting for its master deployment');await wait(12000);continue;}
       progress('Master deploy '+deployment.html_url+' '+deployment.status+' '+(deployment.conclusion||''));
       if(deployment.status==='completed'){
-        if(deployment.conclusion!=='success')failed(deployment);
-        assert.ok(finalDeployment(jobs(deployment.id)),'Master deployment did not include successful exact live verification; do not claim PASS');
-        console.log(JSON.stringify({status:'RELEASE_PASS',pr:pr.html_url,headSha:sha,mergeSha:pr.merge_commit_sha,run:deployment.html_url,liveRoutes:['https://toolsmaya.com/?tool='+slug,'https://toolsmaya.com/blog/'+slug,'https://toolsmaya.com/stories/'+slug]},null,2));return;
+        const deploymentJobs=jobs(deployment.id);if(deployment.conclusion!=='success')failed(deployment,deploymentJobs);
+        const provider=finalDeployment(deploymentJobs);assert.ok(provider,'Exactly one actual publish and successful live verification required');
+        console.log(JSON.stringify({status:'RELEASE_PASS',provider,pr:pr.html_url,headSha:sha,mergeSha:pr.merge_commit_sha,run:deployment.html_url,liveRoutes:['https://toolsmaya.com/?tool='+slug,'https://toolsmaya.com/blog/'+slug,'https://toolsmaya.com/stories/'+slug]},null,2));return;
       }
     }else{
       const run=exactRun(runs(branch,sha,'pull_request'),sha,branch,'pull_request');
