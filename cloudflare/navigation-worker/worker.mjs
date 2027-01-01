@@ -70,7 +70,7 @@ function b64(s) {
 let jwksCache=null, jwksUntil=0;
 async function keys(fetcher,now) {
   if(jwksCache&&now<jwksUntil)return jwksCache;
-  const r=await fetcher(JWKS,{redirect:'error',signal:AbortSignal.timeout(8000)});
+  const r=await fetcher(JWKS,{redirect:'manual',signal:AbortSignal.timeout(8000)});
   if(!r.ok)throw fail('Authentication keys unavailable',503);
   const j=await r.json();if(!Array.isArray(j.keys))throw fail('Authentication keys unavailable',503);
   jwksCache=j.keys;const maxAge=Number((r.headers.get('cache-control')||'').match(/max-age=(\d+)/)?.[1]||300);
