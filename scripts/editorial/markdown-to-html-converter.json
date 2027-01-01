@@ -137,8 +137,14 @@
         "heading": "What You Need",
         "body": "Paste any README, release note, or draft directly into the editor.",
         "cards": [
-          { "label": "Input", "value": "Markdown text or sample" },
-          { "label": "Output", "value": "Fragment or full HTML" }
+          {
+            "label": "Input",
+            "value": "Markdown text or sample"
+          },
+          {
+            "label": "Output",
+            "value": "Fragment or full HTML"
+          }
         ]
       },
       {
@@ -164,8 +170,14 @@
         "heading": "Built-In Safety",
         "body": "Raw script tags are escaped and unsafe link schemes are blocked.",
         "cards": [
-          { "label": "Raw Tags", "value": "Escaped as text" },
-          { "label": "URL Check", "value": "Blocks javascript:" }
+          {
+            "label": "Raw Tags",
+            "value": "Escaped as text"
+          },
+          {
+            "label": "URL Check",
+            "value": "Blocks javascript:"
+          }
         ]
       },
       {
@@ -217,10 +229,52 @@
           "keyword": "markdown to html converter",
           "evidence": [
             {
-              "kind": "source",
+              "kind": "demand",
               "url": "https://toolsmaya.com/markdown-to-html-converter",
               "checkedAt": "2027-01-01",
-              "observed": "Previous 110-line tool lacked live preview, code fences, tables, and corrupted inline code spans."
+              "observed": "Evergreen developer utility in the traffic rotation lane."
+            },
+            {
+              "kind": "gap",
+              "url": "https://spec.commonmark.org/current/",
+              "checkedAt": "2027-01-01",
+              "observed": "Missing live preview, fenced code blocks, GFM tables, ordered lists, blockquotes, strikethrough, and download."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/markdown-to-html-converter",
+              "checkedAt": "2027-01-01",
+              "observed": "Direct match for markdown to html converter intent."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://spec.commonmark.org/current/",
+              "checkedAt": "2027-01-01",
+              "observed": "Protects inline code spans before bold/italic regex runs and blocks unsafe link schemes."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/markdown-to-html-converter",
+              "checkedAt": "2027-01-01",
+              "observed": "Small self-contained pure-JS upgrade with 7 browser test cases."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/markdown-to-html-converter",
+              "checkedAt": "2027-01-01",
+              "observed": "Runs locally in the browser with no external uploads."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://spec.commonmark.org/current/",
+              "checkedAt": "2027-01-01",
+              "observed": "Zero dependencies and clean module export."
+            },
+            {
+              "kind": "bug",
+              "url": "https://toolsmaya.com/markdown-to-html-converter",
+              "checkedAt": "2027-01-01",
+              "observed": "Inline italic regex corrupted literal asterisks inside inline code spans."
             }
           ],
           "scores": {
@@ -236,18 +290,382 @@
             "missingFeatures": {
               "status": "finding",
               "observation": "Previous 110-line tool lacked live preview, fenced code blocks, GFM tables, ordered lists, blockquotes, strikethrough, full-document wrapper, and file download.",
-              "evidenceUrls": ["https://toolsmaya.com/markdown-to-html-converter"]
+              "evidenceUrls": [
+                "https://spec.commonmark.org/current/"
+              ]
             },
             "errors": {
               "status": "finding",
               "observation": "Inline regex ran before protecting inline code spans, turning literal asterisks inside backticks into italic tags.",
-              "evidenceUrls": ["https://toolsmaya.com/markdown-to-html-converter"]
+              "evidenceUrls": [
+                "https://toolsmaya.com/markdown-to-html-converter"
+              ]
             },
             "seo": {
               "status": "no-finding",
               "observation": "Existing blog and story files exist; editorial JSON was missing and is now added for full v3 generation.",
-              "evidenceUrls": ["https://toolsmaya.com/blog/markdown-to-html-converter"]
+              "evidenceUrls": [
+                "https://toolsmaya.com/markdown-to-html-converter"
+              ]
             }
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "credit-card-utilization-calculator",
+          "lane": "oldest",
+          "problem": "Could add target-utilization scenario slider, though current tool already supports multi-card rows, currency selector, gauge, and paydown guidance.",
+          "change": "Add optional target utilization comparison table.",
+          "benefit": "Minor convenience improvement over existing paydown guidance.",
+          "acceptance": "Existing card calculations and new comparison match.",
+          "keyword": "credit card utilization calculator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/credit-card-utilization-calculator",
+              "checkedAt": "2027-01-01",
+              "observed": "Personal finance utility in oldest eligible lane."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Already implements multi-card rows, 15 currencies, gauge, and 30% paydown guidance."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/credit-card-utilization-calculator",
+              "checkedAt": "2027-01-01",
+              "observed": "Matches credit card utilization calculator queries."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Incremental preset improvement only."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/credit-card-utilization-calculator",
+              "checkedAt": "2027-01-01",
+              "observed": "Moderate UI change."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/credit-card-utilization-calculator",
+              "checkedAt": "2027-01-01",
+              "observed": "Runs locally in the browser."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Single self-contained tool module."
+            }
+          ],
+          "scores": {
+            "demand": 13,
+            "gap": 9,
+            "search": 11,
+            "distinct": 9,
+            "feasibility": 13,
+            "privacy": 10,
+            "maintenance": 4
+          },
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "no-finding",
+              "observation": "Already covers multi-card balance/limit rows, 15 currencies, gauge, and paydown guidance.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/credit-card-utilization-calculator"
+              ]
+            },
+            "errors": {
+              "status": "no-finding",
+              "observation": "No obvious source-level errors found in initial review.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/credit-card-utilization-calculator"
+              ]
+            },
+            "seo": {
+              "status": "not-verified",
+              "observation": "Search Console traffic not verified in this rotation run.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/credit-card-utilization-calculator"
+              ]
+            }
+          }
+        },
+        {
+          "mode": "upgrade",
+          "slug": "mortgage-hoa-simulator",
+          "lane": "opportunity",
+          "problem": "Already comprehensive at 837 lines; only incremental presets could be considered.",
+          "change": "Add extra regional tax presets.",
+          "benefit": "Small convenience addition for repeat homebuyers.",
+          "acceptance": "All amortization and comparison outputs remain consistent.",
+          "keyword": "mortgage hoa simulator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/mortgage-hoa-simulator",
+              "checkedAt": "2027-01-01",
+              "observed": "High-interest finance simulator in opportunity lane."
+            },
+            {
+              "kind": "gap",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Already includes full amortization, escrow, HOA, PMI, biweekly, and ARM comparison."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/mortgage-hoa-simulator",
+              "checkedAt": "2027-01-01",
+              "observed": "Matches mortgage and HOA simulator queries."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Only minor regional presets remain."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/mortgage-hoa-simulator",
+              "checkedAt": "2027-01-01",
+              "observed": "Higher regression surface at 837 lines."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/mortgage-hoa-simulator",
+              "checkedAt": "2027-01-01",
+              "observed": "Runs locally in the browser."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Complex single-source model."
+            }
+          ],
+          "scores": {
+            "demand": 14,
+            "gap": 8,
+            "search": 11,
+            "distinct": 9,
+            "feasibility": 11,
+            "privacy": 10,
+            "maintenance": 4
+          },
+          "upgradeReview": {
+            "missingFeatures": {
+              "status": "no-finding",
+              "observation": "Already implements full amortization, escrow, HOA, PMI timeline, term comparison, biweekly, and ARM comparison.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/mortgage-hoa-simulator"
+              ]
+            },
+            "errors": {
+              "status": "no-finding",
+              "observation": "Single-source-of-truth model prevents summary/chart/CSV disagreement.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/mortgage-hoa-simulator"
+              ]
+            },
+            "seo": {
+              "status": "not-verified",
+              "observation": "Search Console traffic not verified in this rotation run.",
+              "evidenceUrls": [
+                "https://toolsmaya.com/mortgage-hoa-simulator"
+              ]
+            }
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "cron-expression-explainer",
+          "problem": "Users want quick human-readable explanations of 5-field cron schedules.",
+          "change": "Build a client-side cron expression parser and next-run preview.",
+          "benefit": "Avoids scheduling mistakes in CI and server jobs.",
+          "acceptance": "Parses standard 5-field cron expressions and rejects invalid ranges.",
+          "keyword": "cron expression explainer",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Common developer scheduling lookup."
+            },
+            {
+              "kind": "gap",
+              "url": "https://crontab.guru/",
+              "checkedAt": "2027-01-01",
+              "observed": "New standalone utility not prioritized over fixing existing converter bug."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Targets cron expression explainer intent."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://crontab.guru/",
+              "checkedAt": "2027-01-01",
+              "observed": "Simple focused UI."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Straightforward parser."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Runs locally."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://crontab.guru/",
+              "checkedAt": "2027-01-01",
+              "observed": "Small module."
+            }
+          ],
+          "scores": {
+            "demand": 14,
+            "gap": 12,
+            "search": 10,
+            "distinct": 10,
+            "feasibility": 12,
+            "privacy": 10,
+            "maintenance": 4
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "http-status-code-lookup",
+          "problem": "Developers frequently look up HTTP status code meanings and caching notes.",
+          "change": "Build a searchable client-side HTTP status reference.",
+          "benefit": "Quick lookup for 1xx-5xx codes without leaving the toolset.",
+          "acceptance": "Search filters by code or keyword accurately.",
+          "keyword": "http status code lookup",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Useful reference utility."
+            },
+            {
+              "kind": "gap",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+              "checkedAt": "2027-01-01",
+              "observed": "Lower immediate gap than existing converter."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Matches status code lookup queries."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+              "checkedAt": "2027-01-01",
+              "observed": "Reference table style."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Very easy to build."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Static client-side lookup."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+              "checkedAt": "2027-01-01",
+              "observed": "Low maintenance."
+            }
+          ],
+          "scores": {
+            "demand": 12,
+            "gap": 10,
+            "search": 10,
+            "distinct": 9,
+            "feasibility": 13,
+            "privacy": 10,
+            "maintenance": 4
+          }
+        },
+        {
+          "mode": "new",
+          "slug": "css-box-shadow-visualizer",
+          "problem": "Designers want a quick interactive CSS box-shadow generator.",
+          "change": "Build sliders for offset, blur, spread, color, and inset toggle.",
+          "benefit": "Copy clean CSS shadow snippets immediately.",
+          "acceptance": "Generated CSS matches slider values and supports reset.",
+          "keyword": "css box shadow generator",
+          "evidence": [
+            {
+              "kind": "demand",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Common frontend styling utility."
+            },
+            {
+              "kind": "gap",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow",
+              "checkedAt": "2027-01-01",
+              "observed": "New utility with lower priority than fixing existing converter."
+            },
+            {
+              "kind": "search",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Targets css box shadow generator."
+            },
+            {
+              "kind": "distinct",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow",
+              "checkedAt": "2027-01-01",
+              "observed": "Interactive preview sliders."
+            },
+            {
+              "kind": "feasibility",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Moderate CSS UI."
+            },
+            {
+              "kind": "privacy",
+              "url": "https://toolsmaya.com/",
+              "checkedAt": "2027-01-01",
+              "observed": "Runs locally."
+            },
+            {
+              "kind": "maintenance",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow",
+              "checkedAt": "2027-01-01",
+              "observed": "Small module."
+            }
+          ],
+          "scores": {
+            "demand": 13,
+            "gap": 11,
+            "search": 10,
+            "distinct": 9,
+            "feasibility": 12,
+            "privacy": 10,
+            "maintenance": 4
           }
         }
       ]
