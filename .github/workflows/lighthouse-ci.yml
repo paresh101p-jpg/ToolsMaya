@@ -26,7 +26,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Restore verified public presentation cache
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/maya-presentation-cache
+          key: toolsmaya-presentation-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: toolsmaya-presentation-v1-${{ runner.os }}-
+
       - name: Prepare exact candidate Hosting presentation
+        env:
+          MAYA_PRESENTATION_CACHE_DIR: ${{ runner.temp }}/maya-presentation-cache
         run: |
           npm ci
           node scripts/build_lite_catalog.mjs

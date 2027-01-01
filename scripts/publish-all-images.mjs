@@ -3,7 +3,7 @@
 // keep screenshot/Discover URLs same-origin. All work is bounded and optional.
 import fs from 'node:fs';
 import path from 'node:path';
-import {catboxURL,imageHash,publishCatbox,releaseMediaScope,scopedMediaFile,protectedStoryMedia} from './catbox-media.mjs';
+import {catboxURL,imageHash,tryPublishCatbox,releaseMediaScope,scopedMediaFile,protectedStoryMedia} from './catbox-media.mjs';
 
 const SITE='https://toolsmaya.com',mapFile='assets/image-cdn-manifest.json',ogMapFile='assets/og_cdn_map.json';
 const json=(file,fallback={})=>{try{return JSON.parse(fs.readFileSync(file,'utf8'));}catch{return fallback;}};
@@ -23,7 +23,9 @@ for(const slug of scope){
 // Prefer the current tool's canonical OG asset over legacy aliases or posters.
 files.sort((a,b)=>Number(!a.startsWith('assets/og/tool-'))-Number(!b.startsWith('assets/og/tool-')));
 const deadline=Date.now()+90000;
-let uploaded=0,reused=0,fallback=0,unavailable=false;
+let uploaded=0,reused=0,fallback=0,cooldown=0;
+const pages=process.env.MAYA_HOSTING_PROVIDER==='cloudflare-pages';
+const fallbackHost=pages?'Cloudflare Pages':'same-origin hosting';
 const replacements=new Map(scope.map(slug=>[slug,[]]));
 for(const file of files){
  if(!scopedMediaFile(file,scope))throw Error('Unscoped media: '+file);
@@ -35,14 +37,17 @@ for(const file of files){
  const mappedUrl=isOG?og[file]:null;
  const prior=[old?.sha256===hash?old.url:null,capture?.sha256===hash?capture.url:null,mappedUrl,catalogURL].find(catboxURL);
  let url=null;
- if(!unavailable&&Date.now()<deadline){
-   try{
-     const result=await publishCatbox(file,bytes,prior,{signal:AbortSignal.timeout(Math.max(1,Math.min(12000,deadline-Date.now())))});
-     url=result.url;if(result.reused)reused++;else uploaded++;
-   }catch(error){unavailable=true;console.warn(file+': '+error.message+'; remaining selected assets retain Firebase fallback (no retries).');}
+ if(!cooldown&&Date.now()<deadline){
+   const result=await tryPublishCatbox(file,bytes,prior,{manifest,signal:AbortSignal.timeout(Math.max(1,Math.min(12000,deadline-Date.now())))});
+   url=result.url;
+   if(url){if(result.reused)reused++;else uploaded++;}
+   else{
+     cooldown=result.catboxRetryAfterMs;
+     console.warn(file+': '+result.reason+'; remaining selected assets retain '+fallbackHost+' fallback (no retries).');
+   }
  }
  if(!url)fallback++;
- manifest[file]={version:2,sha256:hash,url:url||local,fallback:local,status:url?'catbox':'local-fallback'};
+ manifest[file]={version:2,sha256:hash,url:url||local,fallback:local,status:url?'catbox':'local-fallback',...(!url&&cooldown?{catboxRetryAfterMs:cooldown}:{})};
  if(isOG){if(url)og[file]=url;else delete og[file];}
  const oldUrls=[old?.url,capture?.url,mappedUrl,catalogURL].filter(catboxURL);
  // Only replace known original URLs on the selected pages, and never touch
@@ -79,6 +84,9 @@ if(fs.existsSync('sitemap.xml')){
  });
  if(next!==original)fs.writeFileSync(file,next);
 }
+// Pages always serves the same-origin originals, including verified Catbox
+// copies; Firebase exclusion rules and expensive reference scanning are irrelevant.
+if(!pages){
 // Preserve local images still referenced anywhere in the actual Hosting build.
 // Existing unselected manifest records are not reuploaded or treated as new proof.
 const publicRefs=[];
@@ -108,4 +116,5 @@ for(const file of files){
 firebase.hosting.ignore=[...new Set(firebase.hosting.ignore)];
 fs.writeFileSync('firebase.json',JSON.stringify(firebase,null,2)+'\n');
 console.log('Firebase excluded '+excluded+' newly verified Catbox images; retained '+referenced+' images with local references');
+}else console.log('Cloudflare Pages retains all same-origin image assets; Firebase Hosting configuration unchanged.');
 console.log(JSON.stringify({scope,total:files.length,uploaded,reused,fallback,manifest:mapFile}));

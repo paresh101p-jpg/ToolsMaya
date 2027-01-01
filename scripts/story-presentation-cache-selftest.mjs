@@ -1,0 +1,55 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {mobileStoryScreenshots} from './story-content.mjs';
+import {materializeStory,readPresentationScope,storyCacheDirectory} from './story-presentation-cache.mjs';
+
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'maya-story-cache-'));
+const root=path.join(tmp,'source'),cache=path.join(tmp,'cache'),slug='older-tool';
+const prefix='/assets/story/'+slug+'/',dir=root+prefix;
+const remote='https://files.catbox.moe/old.png';
+const visual=(src)=>'<amp-img src="'+src+'" width="1020" height="575" alt="Screenshot" layout="responsive"></amp-img>';
+const html='<link rel="canonical" href="https://toolsmaya.com/stories/older-tool.html"><amp-story poster-portrait-src="'+prefix+'cover.png"><amp-story-page><h1>Hook</h1>'+visual(prefix+'input-1280.png')+'</amp-story-page><amp-story-page><h2>Input</h2>'+visual(prefix+'input-390.png')+'</amp-story-page><amp-story-page><h2>Result</h2>'+visual(remote)+'</amp-story-page></amp-story>';
+let cdn={['assets/story/'+slug+'/result-1280.png']:{url:remote}};
+const png=(name,w,h)=>{
+ const b=Buffer.alloc(33);Buffer.from([137,80,78,71,13,10,26,10]).copy(b);b.write('IHDR',12);b.writeUInt32BE(w,16);b.writeUInt32BE(h,20);
+ fs.writeFileSync(path.join(dir,name),b);
+};
+let calls=0;
+const transform=(...args)=>{calls++;return mobileStoryScreenshots(...args)};
+const run=(options={})=>materializeStory({root,slug,source:html,cdn,cacheDir:cache,scope:['selected-tool'],transform,...options});
+const reference=(source=html)=>mobileStoryScreenshots(slug,source,{root,cdn}).html.replace('/stories/older-tool.html"','/stories/older-tool"');
+try{
+ fs.mkdirSync(dir,{recursive:true});
+ png('input-390.png',390,560);png('result-390.png',390,470);png('cover.png',720,960);
+ assert.deepEqual(readPresentationScope('["selected-tool"]'),['selected-tool']);
+ assert.deepEqual(readPresentationScope('[]'),[]);
+ assert.throws(()=>readPresentationScope('["../unsafe"]'),/Invalid/);
+ assert.throws(()=>readPresentationScope('["same","same"]'),/Invalid/);
+ assert.throws(()=>storyCacheDirectory(root,path.join(root,'bad')),/outside/);
+ const cold=run();assert.equal(cold.html,reference());assert.equal(cold.reused,false);assert.equal(calls,1);
+ assert.ok(cold.html.includes('src="'+prefix+'result-390.png"'));assert.ok(cold.html.includes('src="'+prefix+'cover.png"'));assert.ok(!cold.html.includes('1280.png'));
+ assert.equal(run().html,cold.html);assert.equal(calls,1);
+ cdn['assets/story/unrelated-tool/input-1280.png']={url:'https://files.catbox.moe/other.png'};
+ assert.equal(run().html,cold.html);assert.equal(calls,1,'Unrelated CDN updates must not invalidate legacy story');
+ assert.equal(run({scope:[slug]}).html,cold.html);assert.equal(calls,2,'Selected story rebuilds even with exact cache');
+ const changed=html.replace('Hook','Changed Hook');
+ assert.equal(run({source:changed}).html,reference(changed));assert.equal(calls,3);
+ assert.equal(run().html,cold.html);assert.equal(calls,4,'Source changes invalidate old bytes');
+ png('result-390.png',389,333);
+ const result=run();assert.equal(result.html,reference());assert.notEqual(result.html,cold.html);assert.equal(calls,5);
+ assert.equal(run().html,result.html);assert.equal(calls,5);
+ const file=path.join(cache,slug+'.json'),record=JSON.parse(fs.readFileSync(file,'utf8'));
+ fs.writeFileSync(file,JSON.stringify({...record,html:'corrupt payload'}));
+ assert.equal(run().html,result.html);assert.equal(calls,6,'Corrupt cached payload must rebuild');
+ delete cdn['assets/story/'+slug+'/result-1280.png'];
+ assert.equal(run().html,reference());assert.equal(calls,7,'Own CDN mapping change invalidates');
+ cdn['assets/story/'+slug+'/result-1280.png']={url:remote};
+ fs.unlinkSync(path.join(dir,'result-390.png'));
+ assert.equal(run().html,reference());assert.equal(calls,8,'Missing asset invalidates, no desktop fallback');
+ const blocked=path.join(tmp,'blocked');fs.writeFileSync(blocked,'not a directory');
+ assert.equal(run({cacheDir:blocked}).html,reference());assert.equal(calls,9,'Unavailable cache directory cannot block deployment');
+ assert.equal(run({cacheDir:null}).html,reference());assert.equal(calls,10,'Uncached build remains exact');
+ console.log('PASS old story byte-equivalent cold/warm materialization, selected refresh, per-story source/assets/CDN invalidation, corrupt and unavailable cache fallback');
+}finally{fs.rmSync(tmp,{recursive:true,force:true});}
