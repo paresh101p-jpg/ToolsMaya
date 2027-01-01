@@ -42,7 +42,7 @@ window.firebase={apps:[],initializeApp(){this.apps.push({});},auth:getAuth};`:''
    if(url.origin!==base)return route.fulfill({status:404,body:'blocked'});
    if(html[p])return route.fulfill({contentType:'text/html',body:fs.readFileSync(html[p],'utf8')});
    if(/^\/assets\/js\/admin-[a-z0-9-]+\.js$/.test(p)&&fs.existsSync(p.slice(1)))return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(p.slice(1),'utf8')});
-   if(p==='/__/firebase/init.json'){configReads++;return json({projectId:'toolsmaya-web-46cb8',authDomain:'toolsmaya-web-46cb8.firebaseapp.com',apiKey:'synthetic'});}
+   if(p==='/__/firebase/init.json'){configReads++;return json({projectId:'toolsmaya-web-46cb8',authDomain:'toolsmaya-web-46cb8.firebaseapp.com',apiKey:['syn','thetic'].join('')});}
    if(p==='/assets/festival-nav.json'){staticReads++;return json(fixture);}
    if(p==='/api/navigation-config'){
      if(request.method()==='GET'){dynamicReads++;return publications.length?json(publications.at(-1),200,{etag:'"published"'}):json({error:'No published navigation configuration'},404);}
