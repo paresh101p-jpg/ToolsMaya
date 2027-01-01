@@ -13,10 +13,15 @@ Out:  assets/og/*.webp
 import html
 import json
 import re
+import base64
+import hashlib
+import io
+import os
+import platform
 from pathlib import Path
 from functools import lru_cache
 
-from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps, features
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "og"
@@ -231,10 +236,11 @@ def render(path, title, category, kicker, screenshot=None):
 
 
 _catbox_down = False
+_catbox_retry_after = None
 
 def try_upload_catbox(path):
     """Publish through the shared, byte-verified uploader, with local fallback."""
-    global _catbox_down
+    global _catbox_down, _catbox_retry_after
     if "--local-only" in __import__("sys").argv:
         return
     import hashlib
@@ -250,20 +256,29 @@ def try_upload_catbox(path):
         prior = manifest.get(rel, {})
         prior_url = prior.get("url") if prior.get("sha256") == image_hash else cdn_map.get(rel)
         try:
-            cmd = ["node", str(ROOT / "scripts" / "catbox-media.mjs"), "--file=" + str(path)]
+            cmd = ["node", str(ROOT / "scripts" / "catbox-media.mjs"), "--file=" + str(path),
+                   "--safe-fallback", "--manifest=" + str(manifest_file)]
             if isinstance(prior_url, str) and prior_url.startswith("https://files.catbox.moe/"):
                 cmd.append("--prior=" + prior_url)
             result = subprocess.run(cmd, capture_output=True, text=True, timeout=16, check=False)
             if result.returncode:
                 raise RuntimeError(result.stderr.strip() or "Catbox client failed")
-            url = json.loads(result.stdout)["url"]
-            print(f"Verified Catbox image: {rel} -> {url}")
+            decision = json.loads(result.stdout)
+            url = decision["url"]
+            if url:
+                print(f"Verified Catbox image: {rel} -> {url}")
+            else:
+                _catbox_down = True
+                _catbox_retry_after = decision.get("catboxRetryAfterMs")
+                print(f"{decision['reason']}; remaining selected OG images retain same-origin fallback")
         except Exception as exc:
             _catbox_down = True
             print(f"Catbox unavailable ({exc}); remaining selected OG images retain local fallback")
     local = "/" + rel
     manifest[rel] = {"version": 2, "sha256": image_hash, "url": url or local, "fallback": local,
                      "status": "catbox" if url else "local-fallback"}
+    if not url and _catbox_retry_after:
+        manifest[rel]["catboxRetryAfterMs"] = _catbox_retry_after
     if url:
         cdn_map[rel] = url
     else:
@@ -309,6 +324,76 @@ def make_logo():
     print("wrote assets/og/logo.webp")
 
 
+# Cache only locally rendered legacy repair cards. The cache is never copied
+# into the Hosting artifact and never registers CDN entries or uploads images.
+def repair_cache():
+    raw = os.environ.get("MAYA_PRESENTATION_CACHE_DIR")
+    if not raw:
+        return None
+    directory = Path(raw)
+    if not directory.is_absolute() or directory.resolve().is_relative_to(ROOT.resolve()):
+        raise ValueError("Presentation cache must be absolute and outside source")
+    return directory / "og-v1"
+
+
+def repair_scope():
+    scope = json.loads(os.environ.get("RELEASE_SCOPE", "[]"))
+    if not isinstance(scope, list) or not all(
+            isinstance(a, str) and re.fullmatch(r"[a-z0-9-]+", a) for a in scope) or len(set(scope)) != len(scope):
+        raise ValueError("Invalid presentation scope")
+    return scope
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+@lru_cache(maxsize=1)
+def repair_renderer_revision():
+    # Include actual logo, font bytes and codec/font-engine versions; old
+    # published image bytes are only reused for exactly matching renderer inputs.
+    inputs = [Path(__file__), LOGO_PATH, BOLD, SEMI, REG]
+    return digest(json.dumps([
+        [digest(p.read_bytes()) if p.is_file() else None for p in inputs],
+        Image.__version__, platform.machine(), platform.python_version(),
+        [(part, features.version(part)) for part in features.get_supported()]
+    ]).encode())
+
+
+def repair_card(path, title, category, kicker, cache, selected):
+    name = path.stem
+    file = None
+    if cache and re.fullmatch(r"[a-z0-9-]+", name):
+        file = cache / (name + ".json")
+        key = digest(json.dumps([repair_renderer_revision(), name, title, category, kicker]).encode())
+        if name not in selected:
+            try:
+                record = json.loads(file.read_text(encoding="utf-8"))
+                data = base64.b64decode(record["image"], validate=True)
+                if record["input"] == key and record["output"] == digest(data):
+                    with Image.open(io.BytesIO(data)) as cached:
+                        if cached.format != "WEBP" or cached.size != (W, H):
+                            raise ValueError("Invalid cached repair card")
+                        cached.verify()
+                    path.write_bytes(data)
+                    return True
+            except (OSError, ValueError, KeyError, TypeError):
+                pass  # Cold or damaged cache: regenerate original local fallback.
+    render(path, title, category, kicker)
+    if file:
+        try:
+            data = path.read_bytes()
+            cache.mkdir(parents=True, exist_ok=True)
+            temporary = file.with_suffix(".tmp")
+            temporary.write_text(json.dumps({"input": key, "output": digest(data),
+                                             "image": base64.b64encode(data).decode("ascii")}),
+                                 encoding="utf-8")
+            temporary.replace(file)
+        except OSError:
+            pass  # Cache is optional; completed render is still valid.
+    return False
+
+
 def main():
     argv = __import__("sys").argv
     force = "--force" in argv
@@ -324,8 +409,17 @@ def main():
 
     if "--repair-missing" in argv:
         # Repair existing missing local blog images only; no Catbox requests in CI.
+        cache = repair_cache() if "--local-only" in argv else None
+        selected = repair_scope()
+        rendered = reused = 0
+        def repair(path, title, category, kicker):
+            nonlocal rendered, reused
+            if repair_card(path, title, category, kicker, cache, selected):
+                reused += 1
+            else:
+                rendered += 1
         if not (OUT / "blog-cover-fallback.webp").exists():
-            render(OUT / "blog-cover-fallback.webp", "Tools Maya Guides", "Tools Maya", "Blog")
+            repair(OUT / "blog-cover-fallback.webp", "Tools Maya Guides", "Tools Maya", "Blog")
         for blog in sorted((ROOT / "blog").glob("*.html")):
             if blog.name == "index.html": continue
             key=blog.stem
@@ -335,7 +429,8 @@ def main():
             if not match: continue
             title=clean(re.sub(r"<[^>]+>","",match.group(1)))
             tool=tools.get(key,{})
-            render(OUT / f"{key}.webp",tool.get("name",title),tool.get("category","Tools Maya"),"Guide")
+            repair(OUT / f"{key}.webp",tool.get("name",title),tool.get("category","Tools Maya"),"Guide")
+        print(f"LEGACY OG REPAIR: {rendered} freshly rendered, {reused} exact cached cards reused")
         return
 
     if slug is None or slug == "home":

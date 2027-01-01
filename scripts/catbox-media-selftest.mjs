@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {catboxURL,imageHash,publishCatbox,releaseMediaScope,scopedMediaFile,protectedStoryMedia} from './catbox-media.mjs';
+import {catboxURL,imageHash,publishCatbox,tryPublishCatbox,activeCatboxCooldown,releaseMediaScope,scopedMediaFile,protectedStoryMedia} from './catbox-media.mjs';
 import {imageChoices} from './og-resolver.mjs';
 
 const bytes=Buffer.from('fixture image bytes'),different=Buffer.from('different bytes');
@@ -37,10 +37,34 @@ assert.ok(!scopedMediaFile('assets/og/tool-selected-other.webp',['selected']));
 assert.ok(protectedStoryMedia('assets/story/selected/result-1280.png'));
 assert.ok(protectedStoryMedia('assets/story/selected/discover-cover.png'));
 
-const root=fs.mkdtempSync(path.join(os.tmpdir(),'maya-catbox-')),cwd=process.cwd(),originalFetch=globalThis.fetch,originalScope=process.env.RELEASE_SCOPE;
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'maya-catbox-')),cwd=process.cwd(),originalFetch=globalThis.fetch,originalScope=process.env.RELEASE_SCOPE,originalState=process.env.CATBOX_STATE_FILE,originalHosting=process.env.MAYA_HOSTING_PROVIDER,originalArgv=process.argv;
 const write=(file,content)=>{fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,content);};
 try{
  process.chdir(root);process.env.RELEASE_SCOPE='["selected"]';
+ delete process.env.CATBOX_STATE_FILE;
+ delete process.env.MAYA_HOSTING_PROVIDER;
+ const fakeTime=1700000000000,stateFile=path.join(root,'cooldown.json');
+ let attempts=0;
+ const deny=async()=>{attempts++;return new Response('not logged',{status:412});};
+ const refused=await tryPublishCatbox('selected.webp',bytes,null,{now:fakeTime,stateFile,fetchImpl:deny});
+ assert.equal(refused.url,null);assert.equal(refused.catboxRetryAfterMs,fakeTime+86400000);
+ assert.equal(attempts,1);
+ const retry=await tryPublishCatbox('selected.webp',different,null,{now:fakeTime+1000,stateFile,fetchImpl:deny});
+ assert.equal(retry.catboxRetryAfterMs,refused.catboxRetryAfterMs,'No sliding expiry');assert.equal(attempts,1,'Cross-run cache blocks another provider request');
+ fs.unlinkSync(stateFile);
+ const records={old:{catboxRetryAfterMs:refused.catboxRetryAfterMs,status:'local-fallback'}};
+ const manifestRetry=await tryPublishCatbox('other.webp',different,null,{now:fakeTime+2000,stateFile,manifest:records,fetchImpl:deny});
+ assert.equal(manifestRetry.catboxRetryAfterMs,refused.catboxRetryAfterMs);assert.equal(attempts,1,'Committed manifest also blocks another release');
+ assert.equal(activeCatboxCooldown({bad:{catboxRetryAfterMs:fakeTime+86400001}},fakeTime,null),0,'Implausible future state cannot suppress upload');
+ assert.equal(activeCatboxCooldown({bad:{catboxRetryAfterMs:'never'}},fakeTime,null),0);
+ const recovered=await tryPublishCatbox('selected.webp',bytes,null,{now:refused.catboxRetryAfterMs+1,stateFile,manifest:records,fetchImpl:mock});
+ assert.equal(recovered.url,remote,'After expiry healthy provider is tried again');
+ const limited=await tryPublishCatbox('selected.webp',bytes,null,{now:fakeTime,stateFile:null,fetchImpl:async()=>new Response('',{status:429})});
+ assert.equal(limited.catboxRetryAfterMs,fakeTime+86400000);
+ const temporary=await tryPublishCatbox('selected.webp',bytes,null,{now:fakeTime,stateFile:null,fetchImpl:async()=>new Response('',{status:503})});
+ assert.equal(temporary.catboxRetryAfterMs,fakeTime+1800000);
+ fs.unlinkSync(stateFile);
+
  write('assets/og/tool-selected.webp',bytes);write('assets/og/tool-other.webp',different);
  write('assets/story/selected/input-390.png',bytes);
  write('assets/story/selected/discover-cover.png',bytes);
@@ -67,12 +91,52 @@ try{
  assert.match(imageChoices('selected',old).meta,/https:\/\/toolsmaya\.com\/assets\/og\/tool-selected\.webp\?v=/);
  assert.ok(fs.readFileSync('sitemap.xml','utf8').includes('<loc>https://toolsmaya.com/blog/other</loc><image:loc>'+old));
  assert.equal(imageChoices('other',old).remote,untouched.url);
+ const retryUntil=m['assets/og/tool-selected.webp'].catboxRetryAfterMs;
+ assert.ok(retryUntil>Date.now());
+ // The next actual Pages publishing entry point consumes the committed
+ // marker, serves a newly regenerated image, and never touches Firebase.
+ process.env.MAYA_HOSTING_PROVIDER='cloudflare-pages';
+ process.env.CATBOX_STATE_FILE=stateFile;
+ const firebaseOriginal=fs.readFileSync('firebase.json','utf8');
+ write('assets/og/tool-selected.webp',different);
+ write('assets/story/selected/poster-portrait.png',bytes);
+ calls=0;globalThis.fetch=async()=>{calls++;throw Error('Provider must not be called during cooldown');};
+ await import('./publish-all-images.mjs?fixture=pages-cooldown');
+ assert.equal(calls,0);
+ assert.equal(fs.readFileSync('firebase.json','utf8'),firebaseOriginal,'Pages does not mutate Firebase Hosting configuration');
+ const pagesManifest=JSON.parse(fs.readFileSync('assets/image-cdn-manifest.json'));
+ assert.equal(pagesManifest['assets/og/tool-selected.webp'].sha256,imageHash(different));
+ assert.equal(pagesManifest['assets/og/tool-selected.webp'].catboxRetryAfterMs,retryUntil);
+ assert.equal(pagesManifest['assets/story/selected/poster-portrait.png'].catboxRetryAfterMs,retryUntil);
+ assert.equal(fs.readFileSync('assets/og/tool-selected.webp').compare(different),0);
+ assert.deepEqual(pagesManifest['assets/og/tool-other.webp'],untouched);
+ assert.equal(JSON.parse(fs.readFileSync(stateFile)).catboxRetryAfterMs,retryUntil);
+ // A later story stage refusal on an otherwise successful OG must survive
+ // merge even if the optional cache is lost.
+ fs.unlinkSync(stateFile);delete pagesManifest['assets/og/tool-selected.webp'].catboxRetryAfterMs;
+ delete pagesManifest['assets/story/selected/poster-portrait.png'].catboxRetryAfterMs;
+ pagesManifest['assets/og/tool-selected.webp'].status='catbox';
+ pagesManifest['assets/og/tool-selected.webp'].url=remote;
+ write('assets/image-cdn-manifest.json',JSON.stringify(pagesManifest));
+ calls=0;globalThis.fetch=async()=>{calls++;return new Response('',{status:412});};
+ process.argv=[...originalArgv.slice(0,2),'--slug=selected'];
+ await import('./publish-story-media.mjs?fixture=story-refusal');
+ assert.equal(calls,1);
+ const storyManifest=JSON.parse(fs.readFileSync('assets/story/selected/media-urls.json'));
+ const storyCooldown=storyManifest['discover-cover.png'].catboxRetryAfterMs;
+ assert.ok(storyCooldown>Date.now());
+ assert.equal(JSON.parse(fs.readFileSync('assets/image-cdn-manifest.json'))['assets/og/tool-selected.webp'].catboxRetryAfterMs,storyCooldown);
+ assert.equal(storyManifest['input-390.png'].status,'local-fallback');
+ process.argv=originalArgv;
  process.env.RELEASE_SCOPE='[]';calls=0;
  await import('./publish-all-images.mjs?fixture=empty-scope');
  assert.equal(calls,0,'Infra-only release must not upload all assets');
- console.log('PASS Catbox multipart MIME, verified reuse/upload, mismatch rejection, HTTP 412 circuit breaker, selected-only fallback and legacy preservation');
+ console.log('PASS Catbox multipart MIME, verified reuse/upload, mismatch rejection, persistent HTTP 412/429 cooldown, expiry recovery, Pages selected-only fallback and legacy preservation');
 }finally{
  globalThis.fetch=originalFetch;
  if(originalScope===undefined)delete process.env.RELEASE_SCOPE;else process.env.RELEASE_SCOPE=originalScope;
+ if(originalState===undefined)delete process.env.CATBOX_STATE_FILE;else process.env.CATBOX_STATE_FILE=originalState;
+ if(originalHosting===undefined)delete process.env.MAYA_HOSTING_PROVIDER;else process.env.MAYA_HOSTING_PROVIDER=originalHosting;
+ process.argv=originalArgv;
  process.chdir(cwd);fs.rmSync(root,{recursive:true,force:true});
 }

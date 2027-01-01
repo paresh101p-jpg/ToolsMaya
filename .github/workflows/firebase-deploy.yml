@@ -149,6 +149,7 @@ jobs:
           node scripts/release-gate.mjs --self-test
           node scripts/responsive-guide-screenshots-selftest.mjs
           node scripts/mobile-story-selftest.mjs
+          node scripts/story-presentation-cache-selftest.mjs
           node scripts/story-v3-browser-selftest.mjs --static-only
           node scripts/stats-snapshot-selftest.mjs
           node scripts/stats-snapshot-integration-selftest.mjs
@@ -189,13 +190,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Restore verified public presentation cache
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/maya-presentation-cache
+          key: toolsmaya-presentation-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: toolsmaya-presentation-v1-${{ runner.os }}-
+
       - name: Prepare and test exact Hosting presentation
         env:
+          MAYA_PRESENTATION_CACHE_DIR: ${{ runner.temp }}/maya-presentation-cache
           RELEASE_SCOPE: ${{ steps.release-scope.outputs.slugs }}
           AFFECTED_SCOPE: ${{ steps.release-scope.outputs.affected_slugs }}
           RELEASE_BASE: ${{ needs.release-baseline.outputs.base }}
         run: |
           python -m pip install Pillow==11.3.0
+          python scripts/make_og_images_cache_selftest.py
           python scripts/make_story_discover_assets.py --self-test
           python scripts/make_og_images.py --repair-missing --local-only
           node scripts/prepare-hosting.mjs
@@ -315,18 +326,50 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Restore verified public presentation cache
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/maya-presentation-cache
+          key: toolsmaya-presentation-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: toolsmaya-presentation-v1-${{ runner.os }}-
+
       - name: Prepare identical validated Hosting presentation
+        env:
+          MAYA_PRESENTATION_CACHE_DIR: ${{ runner.temp }}/maya-presentation-cache
         run: |
           python -m pip install Pillow==11.3.0
           python scripts/make_og_images.py --repair-missing --local-only
           node scripts/prepare-hosting.mjs
 
+      - name: Restore optional Catbox provider cooldown
+        if: github.ref == 'refs/heads/master'
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/maya-catbox-state.json
+          key: toolsmaya-catbox-state-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: toolsmaya-catbox-state-v1-
       - name: Catbox-first image publishing and same-origin fallback
         env:
           CATBOX_USERHASH: ${{ secrets.CATBOX_USERHASH }}
+          CATBOX_STATE_FILE: ${{ runner.temp }}/maya-catbox-state.json
         run: |
           node scripts/publish-all-images.mjs
-          echo "Verified Catbox images excluded from Firebase Hosting; failed uploads retain local paths."
+      - name: Check optional Catbox cooldown state
+        if: always() && github.ref == 'refs/heads/master'
+        id: catbox-state
+        env:
+          CATBOX_STATE_FILE: ${{ runner.temp }}/maya-catbox-state.json
+        run: |
+          if test -f "$CATBOX_STATE_FILE"; then echo "present=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Save optional Catbox provider cooldown
+        if: always() && github.ref == 'refs/heads/master' && steps.catbox-state.outputs.present == 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/maya-catbox-state.json
+          key: toolsmaya-catbox-state-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Build exact production Cloudflare Pages candidate
         if: env.MAYA_HOSTING_PROVIDER == 'cloudflare-pages'
@@ -451,6 +494,16 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add scripts/indexnow-submitted.json
           git diff --cached --quiet || (git commit -m "chore: update IndexNow submitted URLs [skip ci]" && git pull --rebase --autostash origin master && git push)
+
+      # Cache only public deterministic materialization, never credentials or
+      # snapshot state. PR validation and Lighthouse can restore but not save.
+      - name: Save verified public presentation cache
+        continue-on-error: true
+        if: success() && github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/maya-presentation-cache
+          key: toolsmaya-presentation-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
 
 
   release-status:

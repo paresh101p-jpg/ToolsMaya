@@ -91,6 +91,14 @@ jobs:
           npm install --no-save --package-lock=false playwright@1.62.1 amphtml-validator@1.0.38
           npx playwright install --with-deps chromium
           python -m pip install Pillow==11.3.0
+      - name: Restore optional Catbox provider cooldown
+        if: github.ref == 'refs/heads/master'
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/maya-catbox-state.json
+          key: toolsmaya-catbox-state-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: toolsmaya-catbox-state-v1-
       - name: Capture, generate and run exact selected release gates
         working-directory: candidate
         env:
@@ -99,9 +107,24 @@ jobs:
           BRANCH: ${{ inputs.branch }}
           SLUG: ${{ inputs.slug }}
           CASE_NAME: ${{ inputs.case_name }}
+          CATBOX_STATE_FILE: ${{ runner.temp }}/maya-catbox-state.json
         run: |
           set -euo pipefail
           node ../trusted/scripts/maya-prepare-release.mjs --prepare --slug="$SLUG" --source="$SHA" --base="$BASE" --branch="$BRANCH" --case="$CASE_NAME" --run-id="$GITHUB_RUN_ID" --output="$RUNNER_TEMP/maya-prepared"
+      - name: Check optional Catbox cooldown state
+        if: always() && github.ref == 'refs/heads/master'
+        id: catbox-state
+        env:
+          CATBOX_STATE_FILE: ${{ runner.temp }}/maya-catbox-state.json
+        run: |
+          if test -f "$CATBOX_STATE_FILE"; then echo "present=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Save optional Catbox provider cooldown
+        if: always() && github.ref == 'refs/heads/master' && steps.catbox-state.outputs.present == 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/maya-catbox-state.json
+          key: toolsmaya-catbox-state-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Upload prepared commit and exact receipt
         uses: actions/upload-artifact@v4
         with:

@@ -58,6 +58,39 @@ export async function publishCatbox(file,bytes,priorUrl,options={}){
   return {url:await uploadCatbox(file,bytes,options),reused:false};
 }
 
+// One provider failure opens a bounded cross-process/release circuit. State is
+// optional and contains only a timestamp; it is deliberately outside the checkout
+// in CI and also mirrored on selected manifest records that preparation commits.
+const MAX_COOLDOWN_MS=24*60*60*1000;
+const validCooldown=(v,now)=>Number.isSafeInteger(v)&&v>now&&v<=now+MAX_COOLDOWN_MS;
+const readJSON=file=>{try{return JSON.parse(fs.readFileSync(file,'utf8'));}catch{return {};}};
+export function activeCatboxCooldown(records={},now=Date.now(),stateFile=process.env.CATBOX_STATE_FILE){
+  const values=[...Object.values(records||{}).map(v=>v?.catboxRetryAfterMs),...(stateFile?[readJSON(stateFile)?.catboxRetryAfterMs]:[])];
+  return Math.max(0,...values.filter(v=>validCooldown(v,now)));
+}
+function rememberCooldown(until,stateFile){
+  if(stateFile)try{fs.writeFileSync(stateFile,JSON.stringify({catboxRetryAfterMs:until})+'\n');}
+  catch{console.warn('Optional Catbox cooldown cache unavailable; using selected manifest fallback.');}
+}
+export async function tryPublishCatbox(file,bytes,priorUrl,{manifest={},now=Date.now(),stateFile=process.env.CATBOX_STATE_FILE,...options}={}){
+  const existing=activeCatboxCooldown(manifest,now,stateFile);
+  if(existing){
+    rememberCooldown(existing,stateFile);
+    return {url:null,reused:false,catboxRetryAfterMs:existing,reason:'Catbox cooldown active (no request)'};
+  }
+  try{return await publishCatbox(file,bytes,priorUrl,options);}
+  catch(error){
+    // Provider refusal and throttling: respect a full day before a new probe.
+    // Network/transient errors: allow one later release to probe after 30 minutes.
+    // Never retry within this invocation or extend a running cooldown.
+    const status=error instanceof CatboxError?error.status:0;
+    const delay=[401,403,412,429,451].includes(status)?MAX_COOLDOWN_MS:30*60*1000;
+    const until=now+delay;
+    rememberCooldown(until,stateFile);
+    return {url:null,reused:false,catboxRetryAfterMs:until,reason:status?'Catbox HTTP '+status:'Catbox verification or network unavailable'};
+  }
+}
+
 export function releaseMediaScope(raw){
   const slugs=JSON.parse(raw);
   if(!Array.isArray(slugs)||slugs.some(s=>typeof s!=='string'||! /^[a-z0-9-]+$/.test(s))||new Set(slugs).size!==slugs.length)throw Error('Invalid explicit media release scope');
@@ -77,7 +110,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1]
   try{
     if(!file)throw Error('Specify --file');
     const bytes=fs.readFileSync(file);
-    const result=await publishCatbox(file,bytes,prior,{signal:AbortSignal.timeout(12000)});
+    const manifestFile=process.argv.find(a=>a.startsWith('--manifest='))?.slice(11);
+    const options={signal:AbortSignal.timeout(12000)};
+    const result=process.argv.includes('--safe-fallback')
+      ?await tryPublishCatbox(file,bytes,prior,{...options,manifest:manifestFile?readJSON(manifestFile):{}})
+      :await publishCatbox(file,bytes,prior,options);
     console.log(JSON.stringify(result));
   }catch(error){console.error(error.message);process.exitCode=1;}
 }
