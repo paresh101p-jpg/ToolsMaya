@@ -77,7 +77,7 @@ export const cases = [
     }
   },
   {
-    kind: 'normal',
+    kind: 'boundary',
     name: 'Fenced code block preserves language class and escapes HTML tags',
     async run({ page, check }) {
       const input = page.locator('#md-input');
