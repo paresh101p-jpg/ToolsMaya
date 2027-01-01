@@ -46,6 +46,26 @@ export function affectedTools(before,after,changed,managed=[]){
   }
   return [...targets].sort();
 }
+// A tightly bounded view-counter maintenance delta is not an authored tool
+// change. Every other app.js edit still selects the full managed runtime scope.
+// This is paired with static and real mocked browser tests in the release CI.
+const nativeViewGuardBlock = "// Native Maya records the active tool view itself. Avoid also recording a web\n// view from its embedded Android WebView; normal Android browsers still count.\nfunction isNativeMayaWebView() {\n  try {\n    const ua = navigator.userAgent || '';\n    return /Android/i.test(ua) &&\n      (/\\bToolsMayaNativeApp\\/1\\b/.test(ua) || globalThis.ToolsMayaBridge != null);\n  } catch { return false; }\n}\n\n";
+export function isNativeViewGuardOnly(before,after){
+  if(typeof before!=='string'||typeof after!=='string'||before.includes('function isNativeMayaWebView()'))return false;
+  const changes=[
+    ['let statsSnapshotPromise = null;',nativeViewGuardBlock+'let statsSnapshotPromise = null;'],
+    ['  if (isBotVisitor()) return;\n  let remaining = 10000, started, timer;',
+      '  if (isBotVisitor() || isNativeMayaWebView()) return;\n  let remaining = 10000, started, timer;'],
+    ["  if (!slug || isBotVisitor() || !(await reserveWrite('tm_view_ts_' + slug, 1))) return;",
+      "  if (!slug || isBotVisitor() || isNativeMayaWebView() || !(await reserveWrite('tm_view_ts_' + slug, 1))) return;"]
+  ];
+  let expected=before;
+  for(const [source,replacement] of changes){
+    if(expected.split(source).length!==2)return false;
+    expected=expected.replace(source,replacement);
+  }
+  return expected===after;
+}
 export function affectedReleaseSlugs(base,allManaged=false){
   const after=catalog(read('tools_catalog.json'));
   const managed=fs.existsSync('scripts/editorial')?fs.readdirSync('scripts/editorial').filter(x=>x.endsWith('.json')).map(x=>x.slice(0,-5)):[];
@@ -53,6 +73,11 @@ export function affectedReleaseSlugs(base,allManaged=false){
   if(!base)throw Error('Specify --base <trusted previous commit> or --managed');
   const before=catalog(git('show',base+':tools_catalog.json'));
   const changed=[...new Set([...git('diff','--name-only','-z',base,'--').split('\0'),...git('ls-files','--others','--exclude-standard','-z').split('\0')].filter(Boolean))];
+  // Only the exact native duplicate-view guard insertion is classified as
+  // infrastructure; any additional app.js byte change keeps shared scope.
+  if(changed.includes('app.js')&&isNativeViewGuardOnly(git('show',base+':app.js'),read('app.js'))){
+    changed.splice(changed.indexOf('app.js'),1);
+  }
   // Package scripts-only changes do not change the installed dependency graph.
   // A lockfile or any other manifest change remains full-runtime scope.
   if(changed.includes('package.json')){
