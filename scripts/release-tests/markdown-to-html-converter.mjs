@@ -125,7 +125,7 @@ export const cases = [
     }
   },
   {
-    kind: 'normal',
+    kind: 'repeat',
     name: 'Clear and Load Sample buttons reset state cleanly',
     async run({ page, check }) {
       const input = page.locator('#md-input');
