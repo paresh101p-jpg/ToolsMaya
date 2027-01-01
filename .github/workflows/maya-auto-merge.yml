@@ -66,7 +66,7 @@ jobs:
               return job?.conclusion === 'success' &&
                 steps.every(name => job.steps?.some(s => s.name === name && s.conclusion === 'success'));
             };
-            if (!passed('ToolsMaya release validation', ['Validate changes', 'Prepare and test exact Hosting presentation']) ||
+            if (!passed('ToolsMaya release validation', ['Validate changes', 'Prepare and test exact Hosting presentation', 'Test isolated Cloudflare Pages artifact when relevant']) ||
                 !passed('Required Quality Gate before Firebase', ['Functional tool tests', 'SEO verification', 'Site audit (critical/high findings fail)', 'Editorial and concrete regression verification']) ||
                 !passed('Required changed-files quality and security / strict', ['Run strict changed-files validation'])) {
               core.setFailed('Required sitewide, candidate, Hosting or security gate did not pass');
@@ -94,4 +94,4 @@ jobs:
             await github.rest.actions.createWorkflowDispatch({
               owner, repo, workflow_id: 'firebase-deploy.yml', ref: 'master'
             });
-            core.info('Dispatched full master release validation and Firebase deployment');
+            core.info('Dispatched full master release validation and owner-selected Hosting deployment');

@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {resolveProvider,publishedProvider,lastPublished,assertPublish,hasPublishAttempt,publishedRun,resolveCutoverPhase,assertAliasBootstrap,assertPagesProject,FIREBASE,PAGES,PAGES_PROJECT,PAGES_ORIGIN} from './hosting-release-policy.mjs';
+const a='a'.repeat(40),b='b'.repeat(40);
+assert.equal(resolveProvider(),FIREBASE);assert.throws(()=>resolveProvider(PAGES,'false','true'));assert.throws(()=>resolveProvider(PAGES,'true','false'));assert.equal(resolveProvider(PAGES,'true','true'),PAGES);
+assert.equal(resolveCutoverPhase(FIREBASE),'live');assert.throws(()=>resolveCutoverPhase(FIREBASE,'alias-only'));assertAliasBootstrap(PAGES,'alias-only','workflow_dispatch',[]);assert.throws(()=>assertAliasBootstrap(PAGES,'alias-only','push',[]));assert.throws(()=>assertAliasBootstrap(PAGES,'alias-only','workflow_dispatch',['tool']));
+const project={name:PAGES_PROJECT,production_branch:'master',domains:[PAGES_PROJECT+'.pages.dev']};
+assert.equal(PAGES_ORIGIN,'https://toolsmaya-live.pages.dev');assertPagesProject(project,'alias-only');assert.throws(()=>assertPagesProject(project,'live'));assertPagesProject({...project,domains:[...project.domains,'toolsmaya.com']},'live');assert.throws(()=>assertPagesProject({...project,domains:[...project.domains,'toolsmaya.com']},'alias-only'));
+const step=(name,conclusion='success')=>({name,conclusion});
+const jobs=(fb,pages,proof=true)=>[{name:'deploy',steps:[step('Prepare public release proof',proof?'success':'failure'),step('Deploy to Firebase Hosting',fb?'success':'skipped'),step('Deploy to Cloudflare Pages',pages?'success':'skipped'),step('Verify live release','failure')]}];
+assert.equal(publishedProvider(jobs(true,false)),FIREBASE);assert.equal(publishedProvider(jobs(false,true)),PAGES);assert.equal(publishedProvider(jobs(false,true,false)),null);assert.throws(()=>publishedProvider(jobs(true,true)));
+const run={head_sha:b,event:'push',head_branch:'master',id:2,run_attempt:2};assert.equal(lastPublished([{run,jobs:jobs(false,true)}]).sha,b);
+const last={sha:a,provider:FIREBASE,runId:1};assertPublish({candidate:b,provider:PAGES,base:a,last,ancestor:()=>true});assert.throws(()=>assertPublish({candidate:a,provider:FIREBASE,base:a,last,ancestor:()=>true}));assert.throws(()=>assertPublish({candidate:b,provider:FIREBASE,base:a,last:{...last,provider:PAGES},ancestor:()=>true}));assert.throws(()=>assertPublish({candidate:b,provider:PAGES,base:b,last,ancestor:()=>true}));
+const latest=Symbol(),prior=Symbol(),g={rest:{actions:{listJobsForWorkflowRun:latest,listJobsForWorkflowRunAttempt:prior}},paginate:async(method)=>method===latest?jobs(false,false):jobs(false,true)};assert.equal((await publishedRun(g,{owner:'fixture',repo:'fixture',run})).actual.provider,PAGES);
+const failed=[{name:'deploy',steps:[step('Deploy to Cloudflare Pages','failure')]}];assert.ok(hasPublishAttempt(failed,PAGES));g.paginate=async()=>failed;assert.ok((await publishedRun(g,{owner:'fixture',repo:'fixture',run})).uncertain);
+console.log('PASS explicit provider, baseline, reruns, single publish, alias-only and no fallback');

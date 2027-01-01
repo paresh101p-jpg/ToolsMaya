@@ -10,6 +10,8 @@ import { createSign } from 'node:crypto';
 import { validSnapshot, normalizeReadTime, fullRefresh, optionsFor, mergeSnapshot, mayAttempt, REFRESH_MS } from './stats-snapshot-core.mjs';
 
 const FS_PROJECT = 'toolsmaya-web-46cb8';
+const pagesProduction=process.env.MAYA_HOSTING_PROVIDER==='cloudflare-pages';
+if(pagesProduction&&process.env.FIRESTORE_SNAPSHOT_AUTH_REQUIRED!=='true')throw Error('Cloudflare production requires authenticated snapshot access');
 const FS_KEY = process.env.FIREBASE_API_KEY || '';
 const FS_BASE = `https://firestore.googleapis.com/v1/projects/${FS_PROJECT}/databases/(default)/documents`;
 const OUT_FILE = path.resolve(process.cwd(), 'assets/stats-snapshot.json');
@@ -28,7 +30,10 @@ function publish(file,data){
 let authPromise;
 async function authHeaders(){
   if(!authPromise)authPromise=(async()=>{
-    const raw=process.env.FIRESTORE_SNAPSHOT_SERVICE_ACCOUNT_JSON;
+    // Dedicated least-privilege credential preferred; the already-verified website
+    // Firebase service account is an explicit Pages-only fallback if absent.
+    // An invalid dedicated credential is never silently replaced or retried anonymously.
+    const raw=process.env.FIRESTORE_SNAPSHOT_SERVICE_ACCOUNT_JSON||(pagesProduction?process.env.FIRESTORE_EXISTING_SERVICE_ACCOUNT_JSON:'');
     if(!raw){
       if(process.env.FIRESTORE_SNAPSHOT_AUTH_REQUIRED==='true')throw Error('Snapshot authentication required; secret missing');
       return {};
@@ -107,7 +112,7 @@ async function previousSnapshot(file,field,valid,interval){
   try{accept(JSON.parse(fs.readFileSync(file,'utf8')));}catch{}
   accept(state[field]?.snapshot);
   const relative=path.relative(process.cwd(),file).split(path.sep).join('/');
-  for(const origin of ['https://toolsmaya.com','https://'+FS_PROJECT+'.web.app']){
+  for(const origin of pagesProduction?['https://toolsmaya.com']:['https://toolsmaya.com','https://'+FS_PROJECT+'.web.app']){
     // Cloudflare first. Only contact origin if local/CDN copies are stale/missing.
     if(prior&&Date.now()-prior.generatedAt<interval)break;
     try{
@@ -234,6 +239,42 @@ async function community(file,field,build){
   console.log(file,snapshot===previous?'reused':'generated',Object.keys(snapshot[field]).length);
 }
 
-await main();
-await community('reviews-snapshot', 'reviews', buildReviews);
-await community('suggestions-status', 'live', buildLive);
+// One authenticated festival document export per six-hour window, only in Pages production.
+const festivalKeys=new Set(['id','festivalId','name','customBadgeText','badgeText','effectStyle','primaryColor','palette','emoji','showMascot','startDate','endDate','startMs','endMs','enabled']);
+function validFestival(d){
+ if(!d||typeof d!=='object'||d.version!==1||!Number.isSafeInteger(d.updatedAtMs)||d.updatedAtMs<=0||d.updatedAtMs>Date.now()+60000||
+  !Number.isSafeInteger(d.rotationIntervalSeconds)||d.rotationIntervalSeconds<=0||d.rotationIntervalSeconds>86400||
+  !Array.isArray(d.schedules)||d.schedules.length>500||Object.keys(d).some(k=>!['version','updatedAtMs','rotationIntervalSeconds','schedules'].includes(k)))return false;
+ const ids=new Set();
+ return d.schedules.every(x=>{
+  if(!x||typeof x!=='object'||Object.keys(x).some(k=>!festivalKeys.has(k))||typeof x.id!=='string'||!safeId(x.id)||ids.has(x.id)||typeof x.festivalId!=='string'||!safeId(x.festivalId)||!Number.isSafeInteger(x.startMs)||!Number.isSafeInteger(x.endMs)||x.endMs<x.startMs)return false;
+  ids.add(x.id);
+  for(const [key,value] of Object.entries(x)){if(['startMs','endMs'].includes(key))continue;if(key==='palette'){if(!Array.isArray(value)||value.length>20||value.some(v=>typeof v!=='string'||v.length>64))return false;}else if(['showMascot','enabled'].includes(key)){if(typeof value!=='boolean')return false;}else if(typeof value!=='string'||value.length>500)return false;}
+  return true;
+ });
+}
+async function festival(){
+ const field='festival',out=path.resolve('assets/festival-nav.json'),now=Date.now(),lastAttempt=state[field]?.attemptedAt;
+ let previous;const accept=d=>{if(validFestival(d)&&(!previous||d.updatedAtMs>previous.updatedAtMs))previous=d;};
+ try{accept(JSON.parse(fs.readFileSync(out,'utf8')));}catch{}
+ accept(state[field]?.snapshot);
+ const due=!Number.isSafeInteger(lastAttempt)||lastAttempt>now||now-lastAttempt>=REFRESH_MS;
+ if(due||!previous)try{const r=await fetch('https://toolsmaya.com/assets/festival-nav.json',{redirect:'error',signal:AbortSignal.timeout(8000)});if(r.ok)accept(await r.json());}catch{console.warn('festival public snapshot unavailable');}
+ if(due){
+  record(field,previous,now);
+  try{
+   const headers=await authHeaders();if(!headers.Authorization)throw Error('Festival export requires authenticated read');
+   const r=await fetch(FS_BASE+'/app_config/festival_nav',{headers,signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('Festival export HTTP '+r.status);
+   const raw=(await r.json()).fields?.payloadJson?.stringValue;if(typeof raw!=='string'||Buffer.byteLength(raw)>100000)throw Error('Invalid festival payload');
+   const fresh=JSON.parse(raw);if(!validFestival(fresh)||previous&&fresh.updatedAtMs<previous.updatedAtMs)throw Error('Invalid or regressed festival schedule');accept(fresh);
+  }catch(e){if(!previous)throw Error('Cannot publish festival without valid snapshot: '+e.message);console.warn('Festival refresh failed; retaining last-good:',e.message);}
+  record(field,previous,now);
+ }
+ if(!previous)throw Error('No valid festival snapshot during cooldown');publish(out,previous);console.log('festival snapshot: '+previous.schedules.length+' schedules');
+}
+if(process.argv.includes('--auth-check-only')){
+ if(!pagesProduction||process.env.FIRESTORE_SNAPSHOT_AUTH_REQUIRED!=='true')throw Error('Explicit Pages authenticated bootstrap required');
+ const headers=await authHeaders();if(!headers.Authorization)throw Error('No authenticated snapshot access');await serverReadTime();console.log('Authenticated Pages snapshot probe passed (one bounded read)');
+}else{
+ await main();await community('reviews-snapshot', 'reviews', buildReviews);await community('suggestions-status', 'live', buildLive);if(pagesProduction)await festival();
+}
