@@ -30,6 +30,14 @@ export const cases = [
       check((await stats.textContent()).includes('words'), true, 'Displays word and char counts');
 
       await capture?.('result', card);
+
+      // Capture additional real mobile screenshots for Web Story v3 slides 6 & 7
+      await page.getByRole('tab', { name: 'Live Preview' }).click();
+      await capture?.('story-preview', card);
+      await page.getByRole('tab', { name: 'HTML Code' }).click();
+      await page.locator('#md-full-doc').check();
+      await capture?.('story-fulldoc', card);
+      await page.locator('#md-full-doc').uncheck();
     }
   },
   {
@@ -50,7 +58,6 @@ export const cases = [
       const liCount = await preview.locator('ol li').count();
       check(liCount, 2, 'Preview renders ordered list with 2 items');
 
-      await capture?.('story-preview', page.locator('.md-html-tool'));
       await htmlBtn.click();
       check(await page.locator('#md-html-output').isVisible(), true, 'HTML Code tab restores raw textarea');
     }
@@ -70,7 +77,6 @@ export const cases = [
       check(full.includes('<!DOCTYPE html>'), true, 'Includes DOCTYPE declaration');
       check(full.includes('<body>') && full.includes('<h1>Page Title</h1>'), true, 'Wraps converted body inside HTML document');
 
-      await capture?.('story-fulldoc', page.locator('.md-html-tool'));
       await toggle.uncheck();
       const frag = await output.inputValue();
       check(frag.includes('<!DOCTYPE html>'), false, 'Unchecking restores HTML fragment');
