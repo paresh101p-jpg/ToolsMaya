@@ -3,8 +3,8 @@
   "title": "Markdown to HTML Converter Guide: Preview, Tables & Clean Export",
   "description": "Convert Markdown into clean, escaped HTML with live preview, fenced code blocks, GFM tables, lists, and one-click file download.",
   "headline": "Convert Markdown to Clean HTML With Live Preview and Tables",
-  "publishedAt": "2026-12-08",
-  "updatedAt": "2027-01-01",
+  "published": "2026-12-08",
+  "updated": "2027-01-01",
   "sourceSha256": "2b3d45256af1e186248fe8e3a9f84c9d68e716b4e8e2add977badade6c97b86f",
   "primaryKeyword": "markdown to html converter",
   "landing": {
