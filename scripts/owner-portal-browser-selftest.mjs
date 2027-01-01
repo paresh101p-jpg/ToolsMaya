@@ -2,13 +2,16 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import {chromium} from 'playwright';
-import {validateConfig} from '../cloudflare/navigation-worker/worker.mjs';
+import {validateConfig,projectCalendar} from '../cloudflare/navigation-worker/worker.mjs';
 const base='https://toolsmaya.com',now=Date.now();
 const fixture={version:1,rotationIntervalSeconds:120,updatedAtMs:now,schedules:[{id:'new_years_day_demo',festivalId:'new_years_day',startMs:Date.parse('2026-12-31T18:30:00Z'),endMs:Date.parse('2027-01-02T18:29:59.999Z'),enabled:true,effectStyle:'CONFETTI_RAIN',name:"New Year's Day",primaryColor:'#EAB308',palette:['#FDE047']}]};
 const webp=Buffer.from('UklGRmAAAABXRUJQVlA4IFQAAADQBACdASpgAGAAPm02mUmkIyKhIOgAgA2JaQB2AAAO7Kr5e4095N9OnTp06dOm+AD+8JtD//6gz/yDP/IM/VS//q7E+FDtu0rFpRlAxMIAAAAAAAA=','base64');
 const sha=crypto.createHash('sha256').update(webp).digest('hex');
 const browser=await chromium.launch({headless:true,...(process.env.FESTIVAL_CHROMIUM?{executablePath:process.env.FESTIVAL_CHROMIUM,args:['--no-sandbox']}:{})});
 let publications=[],uploads=[],mediaDeletes=0,firestore=0,dynamicReads=0,staticReads=0,googleReads=0,configReads=0,errors=[],scriptLoads=0;
+let stored={version:1,updatedAtMs:now,festival:fixture,media:null};
+const tag=()=>'"'+crypto.createHash('sha256').update(JSON.stringify(stored)).digest('hex')+'"';
+const asDraft=()=>stored.version===2?structuredClone(stored):{version:2,updatedAtMs:stored.updatedAtMs,rotationIntervalSeconds:stored.festival.rotationIntervalSeconds,disabledFestivalIds:[],overrides:structuredClone(stored.festival.schedules),media:structuredClone(stored.media)};
 const html={
  '/Paresh101p':'Paresh101p.html','/admin-panels/festival':'admin-panels/festival.html','/admin-panels/analytics':'admin-panels/analytics.html',
  '/admin-festival-studio':'admin-festival-studio.html','/admin-analytics':'admin-analytics.html'
@@ -46,8 +49,9 @@ window.firebase={apps:[],initializeApp(){this.apps.push({});},auth:getAuth};`:''
    if(p==='/__/firebase/init.json'){configReads++;return json({projectId:'toolsmaya-web-46cb8',authDomain:'toolsmaya-web-46cb8.firebaseapp.com',apiKey:['syn','thetic'].join('')});}
    if(p==='/assets/festival-nav.json'){staticReads++;return json(fixture);}
    if(p==='/api/navigation-config'){
-     if(request.method()==='GET'){dynamicReads++;return publications.length?json(publications.at(-1),200,{etag:'"published"'}):json({error:'No published navigation configuration'},404);}
-     if(request.method()==='PUT'){assert.equal(request.headers()['authorization'],'Bearer mock-owner-token');const draft=request.postDataJSON();validateConfig(draft);const t=Date.now();draft.updatedAtMs=draft.festival.updatedAtMs=t;if(draft.media)draft.media.updatedAtMs=t;publications.push(draft);return json({accepted:true,etag:'"published"',updatedAtMs:t});}
+     if(request.method()==='POST'){dynamicReads++;assert.equal(request.headers()['authorization'],'Bearer mock-owner-token');const draft=asDraft(),project=projectCalendar(draft,Date.now(),{includeDetails:true});return json({mode:stored.version===2?'automatic':'legacy',revision:tag(),draft,projection:project.value,details:project.details,horizon:2028,published:stored.version===2?project.value:stored});}
+     if(request.method()==='GET'){dynamicReads++;return json(stored.version===2?projectCalendar(stored).value:stored,200,{etag:tag()});}
+     if(request.method()==='PUT'){assert.equal(request.headers()['authorization'],'Bearer mock-owner-token');if(request.headers()['if-match']!==tag())return json({error:'Published version changed'},412);const draft=request.postDataJSON();assert.equal(draft.version,2);validateConfig(projectCalendar(draft).value);const t=Math.max(Date.now(),stored.updatedAtMs+1);draft.updatedAtMs=t;if(draft.media)draft.media.updatedAtMs=t;stored=structuredClone(draft);publications.push(draft);return json({accepted:true,etag:tag(),updatedAtMs:t});}
    }
    if(p.startsWith('/api/navigation-media/')&&request.method()==='DELETE'){mediaDeletes++;return json({error:'No physical deletes'},405);}
    if(p.startsWith('/api/navigation-media/')&&request.method()==='PUT'){assert.equal(request.headers()['authorization'],'Bearer mock-owner-token');assert.match(p,new RegExp('/'+sha.slice(0,32)+'/'));assert.deepEqual(request.postDataBuffer(),webp);uploads.push(p);return json({url:p,sha256:sha,bytes:webp.length,width:96,height:96,mime:'image/webp'},201);}
@@ -62,13 +66,12 @@ window.firebase={apps:[],initializeApp(){this.apps.push({});},auth:getAuth};`:''
  await page.evaluate(()=>window.__mode='unverified');await page.locator('#login').click();await page.waitForFunction(()=>!document.getElementById('login').disabled);assert.equal(await page.locator('#portal').isVisible(),false);
  await page.evaluate(()=>window.__mode='owner');const popupsBefore=await page.evaluate(()=>window.__popupCount);await page.locator('#login').click();await page.locator('#portal').waitFor({state:'visible'});
  // Redirect selected Festival only; no Analytics data until its tab.
- const fest=page.frameLocator('iframe[title="Festival Studio"]');await fest.locator('#navPublishStatus').getByText('No dynamic publication yet.',{exact:false}).waitFor().catch(async()=>{await fest.locator('#navPublishStatus').waitFor();});
- await fest.locator('#autoAllBtn').waitFor({state:'visible'});
+ const fest=page.frameLocator('iframe[title="Festival Studio"]');await fest.locator('#calendarMode').getByText('Automatic calendar ready').waitFor();
+ assert.equal(await fest.locator('#autoAllBtn').count(),0);assert.equal(await fest.locator('#logoutBtn').count(),0);assert.equal(await fest.locator('#refreshNavBtn').isVisible(),false);
  assert.equal(configReads,1);assert.equal(scriptLoads,2);assert.equal(googleReads,0);assert.equal(firestore,0);
  assert.equal(await page.evaluate(()=>window.__popupCount),popupsBefore+1);
  assert.ok((await page.evaluate(()=>window.__scopes)).includes('https://www.googleapis.com/auth/analytics.readonly'));
- await fest.locator('#autoAllBtn').click();await page.waitForTimeout(700);
- const all=JSON.parse(await fest.locator('#jsonOut').inputValue());assert.ok(all.schedules.length>100);assert.equal(all.schedules.find(s=>s.festivalId==='new_years_day').startMs,Date.parse('2026-12-28T18:30:00Z'));
+ assert.equal(await fest.locator('[data-toggle-id]:checked').count(),118);
  assert.equal(publications.length,0);assert.equal(firestore,0);
  // Character manager appears before all 108+ cards, shows all 19 existing clips and optional Idle.
  assert.equal(await fest.locator('#adminApp > header + #characterManager').count(),1);
@@ -80,6 +83,11 @@ window.firebase={apps:[],initializeApp(){this.apps.push({});},auth:getAuth};`:''
  await fest.locator('[data-role="walk"] button:has-text("Edit")').click();
  await fest.locator('#mediaDuration').fill('4100');await fest.locator('#mediaFacing').selectOption('left');await fest.locator('#saveClipBtn').click();
  await fest.locator('[data-role="walk"]').getByText('4100 ms · left',{exact:false}).waitFor();
+ // Calendar-only activation uses the server media, not unsaved Maya edits.
+ page.once('dialog',d=>d.accept());await fest.locator('#activateCalendarBtn').click();await fest.locator('#calendarMode').getByText('Automatic calendar active').waitFor();
+ assert.equal(publications.length,1);assert.equal(publications[0].media,null);assert.deepEqual(publications[0].overrides,fixture.schedules);
+ assert.match(await fest.locator('#mediaDraftState').textContent(),/not published/);assert.equal(await fest.locator('[data-role="walk"]').getByText('4100 ms · left',{exact:false}).count(),1);
+
  await fest.locator('#mediaFestival').selectOption('new_years_day');
  await fest.locator('#mediaActions').fill('walk,dance');await fest.locator('#applyPresetBtn').click();
  // Confirm cancellation leaves clip and preset unchanged; confirmed removal prunes only the role.
@@ -104,29 +112,44 @@ window.firebase={apps:[],initializeApp(){this.apps.push({});},auth:getAuth};`:''
  await fest.locator('#defaultMediaBtn').click();await fest.locator('#mediaFestival').selectOption('new_years_day');await fest.locator('#mediaActions').fill('walk,wave');await fest.locator('#applyPresetBtn').click();
  await fest.locator('#mediaLabel').fill('Renamed Character');await fest.locator('#saveCharacterBtn').click();
  // Reload existing publication status while a dirty draft is saved: retain draft, do not write.
- await fest.locator('#refreshNavBtn').click();await fest.locator('#refreshNavBtn').waitFor();await page.waitForTimeout(500);
- assert.equal(await fest.locator('#mediaLabel').inputValue(),'Renamed Character');assert.equal(publications.length,0);
+ await fest.locator('#advancedControls summary').click();await fest.locator('#refreshNavBtn').click();await page.waitForTimeout(500);
+ assert.equal(await fest.locator('#mediaLabel').inputValue(),'Renamed Character');assert.equal(publications.length,1);
  assert.match(await fest.locator('#mediaDraftState').textContent(),/not published/);
  await page.locator('iframe[title="Festival Studio"]').evaluate(el=>el.contentWindow.location.reload());
  await fest.locator('#mediaSummary').getByText('Renamed Character',{exact:false}).waitFor();await fest.locator('#adminApp').waitFor({state:'visible'});
  await fest.locator('#publishNavBtn').waitFor({state:'visible'});await page.waitForTimeout(500);
  assert.equal(await fest.locator('#mediaLabel').inputValue(),'Renamed Character');
- assert.match(await fest.locator('#mediaDraftState').textContent(),/not published/);assert.equal(publications.length,0);
- await fest.locator('#publishNavBtn').click();await fest.locator('#navPublishStatus').getByText('Publication accepted',{exact:false}).waitFor();
- assert.equal(publications.length,1);assert.equal(firestore,0);assert.equal(publications[0].media.defaultCharacter,'test-char');
- assert.equal(publications[0].media.characters['test-char'].label,'Renamed Character');assert.equal(publications[0].media.characters.maya.clips.walk.durationMs,4100);assert.equal(publications[0].media.characters.maya.clips.walk.facing,'left');
- assert.ok(publications[0].media.characters.maya.clips.fall1);assert.ok(publications[0].media.characters.maya.clips.fall2);assert.equal(publications[0].media.characters.maya.clips.dance,undefined);
- assert.ok(!await fest.locator('#publishNavBtn').isDisabled());
+ assert.match(await fest.locator('#mediaDraftState').textContent(),/not published/);assert.equal(publications.length,1);
+ // Simulate another owner publication while draft is saved; reload must retain
+ // exact local edits and block Publish until explicit media-only rebase.
+ stored={...stored,updatedAtMs:Date.now(),disabledFestivalIds:['peace_day']};
+ await fest.locator('#advancedControls summary').click();await fest.locator('#refreshNavBtn').click();
+ await fest.locator('#calendarConflict').waitFor({state:'visible'});assert.ok(await fest.locator('#publishNavBtn').isDisabled());assert.equal(await fest.locator('#mediaLabel').inputValue(),'Renamed Character');
+ page.once('dialog',d=>d.accept());await fest.locator('#keepCharacterDraftBtn').click();await fest.locator('#calendarConflict').waitFor({state:'hidden'});
+ assert.equal(await fest.locator('#mediaLabel').inputValue(),'Renamed Character');assert.equal(publications.length,1);assert.equal(await fest.locator('[data-toggle-id="peace_day"]').isChecked(),false);
+ // OFF is a durable explicit preference, manual override saved and restored to auto.
+ await fest.locator('[data-toggle-id="earth_day"]').uncheck();assert.equal(await fest.locator('[data-toggle-id="earth_day"]').isChecked(),false);
+ const dateCard=fest.locator('.fest-card').filter({has:fest.locator('[data-save-dates="ugadi_gudi"]')});
+ const future=new Date(Date.now()+86400000*15).toISOString().slice(0,10),future2=new Date(Date.now()+86400000*17).toISOString().slice(0,10);
+ await dateCard.locator('[data-date-field="startMs"]').fill(future);await dateCard.locator('[data-date-field="endMs"]').fill(future2);await dateCard.locator('[data-save-dates="ugadi_gudi"]').click();
+ assert.equal(await dateCard.locator('[data-reset-dates="ugadi_gudi"]').count(),1);
+ await dateCard.locator('[data-reset-dates="ugadi_gudi"]').click();assert.equal(await dateCard.locator('[data-reset-dates="ugadi_gudi"]').count(),0);
+ await fest.locator('#publishNavBtn').click();await fest.locator('#mediaMessage').getByText('Publication accepted',{exact:false}).waitFor();
+ assert.equal(publications.length,2);assert.equal(firestore,0);assert.equal(publications[1].media.defaultCharacter,'test-char');
+ assert.ok(publications[1].disabledFestivalIds.includes('peace_day'));assert.ok(publications[1].disabledFestivalIds.includes('earth_day'));
+ assert.equal(publications[1].media.characters['test-char'].label,'Renamed Character');assert.equal(publications[1].media.characters.maya.clips.walk.durationMs,4100);assert.equal(publications[1].media.characters.maya.clips.walk.facing,'left');
+ assert.ok(publications[1].media.characters.maya.clips.fall1);assert.ok(publications[1].media.characters.maya.clips.fall2);assert.equal(publications[1].media.characters.maya.clips.dance,undefined);
+ assert.ok(await fest.locator('#publishNavBtn').isDisabled(),'no changes, no needless publish');
  // Whole-character deletion clears presets/main; no DELETE requests to immutable storage.
  page.once('dialog',d=>d.accept());await fest.locator('#deleteCharacterBtn').click();
  assert.match(await fest.locator('#mediaSummary').textContent(),/Main character/);
  assert.match(await fest.locator('#mediaPresetStatus').textContent(),/No custom character/);
- await fest.locator('#publishNavBtn').click();await fest.locator('#navPublishStatus').getByText('Publication accepted',{exact:false}).waitFor();
- assert.equal(publications.length,2);assert.equal(publications[1].media.defaultCharacter,'maya');assert.equal(publications[1].media.characters['test-char'],undefined);assert.equal(publications[1].media.presets.new_years_day,undefined);
+ await fest.locator('#publishNavBtn').click();await fest.locator('#mediaMessage').getByText('Publication accepted',{exact:false}).waitFor();
+ assert.equal(publications.length,3);assert.equal(publications[2].media.defaultCharacter,'maya');assert.equal(publications[2].media.characters['test-char'],undefined);assert.equal(publications[2].media.presets.new_years_day,undefined);
  page.once('dialog',d=>d.accept());await fest.locator('#deleteCharacterBtn').click();await fest.locator('#mediaSummary').getByText('Built-in fallback',{exact:false}).waitFor();
  assert.equal(await fest.locator('#mediaClipList .media-clip img').count(),19);
- await fest.locator('#publishNavBtn').click();await fest.locator('#navPublishStatus').getByText('Publication accepted',{exact:false}).waitFor();
- assert.equal(publications.length,3);assert.equal(publications[2].media,null);assert.equal(mediaDeletes,0);assert.equal(firestore,0);
+ await fest.locator('#publishNavBtn').click();await fest.locator('#mediaMessage').getByText('Publication accepted',{exact:false}).waitFor();
+ assert.equal(publications.length,4);assert.equal(publications[3].media,null);assert.equal(mediaDeletes,0);assert.equal(firestore,0);
  // Reload published fallback configuration and keep 19 bundled originals.
  await fest.locator('#refreshNavBtn').click();await page.waitForTimeout(500);assert.equal(await fest.locator('#mediaClipList .media-clip img').count(),19);
  // Analytics lazily requests fixed direct Google APIs once, no duplicate auth.
@@ -139,5 +162,5 @@ window.firebase={apps:[],initializeApp(){this.apps.push({});},auth:getAuth};`:''
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await page.locator('[data-panel="festival"]').click();await page.waitForTimeout(250);assert.equal(await fest.locator("#characterManager").evaluate(el=>el.scrollWidth<=el.clientWidth),true);
  await page.locator('#logout').click();await page.locator('#gate').waitFor({state:'visible'});assert.equal(await page.locator('iframe').count(),0);assert.equal(firestore,0);
- assert.equal(errors.length,0,errors.join('\n'));console.log('PASS actual Chromium portal: wrong/unverified owner denied, one verified Google login, lazy panels, navigation retains same URL, no duplicate SDK/auth/data requests, Festival manager first, built-in clips, preview/edit/replace/add/delete, safe required-role/default/preset handling, draft reload and validated stub publish, IST, OAuth-only Google data, desktop/mobile, signout clears frames; zero Firestore');
+ assert.equal(errors.length,0,errors.join('\n'));console.log('PASS actual Chromium portal: wrong/unverified owner denied, one verified Google login, lazy panels, navigation retains same URL, no duplicate SDK/auth/data requests, Festival manager first, built-in clips, preview/edit/replace/add/delete, automatic calendar activation leaves unpublished character draft, default ON, OFF/manual/rebase conflict and reload, safe required-role/default/preset handling, validated stub publish, IST, OAuth-only Google data, desktop/mobile, signout clears frames; zero Firestore');
 }finally{await browser.close();}

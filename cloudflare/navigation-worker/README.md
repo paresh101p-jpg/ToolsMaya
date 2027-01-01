@@ -60,3 +60,32 @@ best-effort lost-update guard, not distributed atomic CAS. One owner, explicit
 single publish; if a response is uncertain reload publication before retry.
 Devices may refresh later (6h), no instant confirmation claim and no recurring
 GitHub release for routine configuration.
+
+## Automatic calendar (v2 stored / v1 public)
+
+The deployed Worker contains the audited 2027–2028 data inline. Keep
+`calendar-evidence-2027-2028.json` with its sources, confidence and exact
+118 catalog IDs; `node scripts/generate-navigation-calendar.mjs --check`
+proves the inline data matches. Do not infer exact future event dates from
+last year's dates. Explicit stable annual rules continue beyond the audited
+horizon; unannounced or unsupported movable dates are omitted until verified.
+To extend the horizon, refresh the evidence from authoritative sources,
+apply the reviewed year/rule mappings, bump the explicit calendar revision,
+regenerate and test the Worker, then request a separately authorized Worker
+release. The ordinary one-tool Skill must not change this data or deploy
+the Worker.
+
+Public GET remains the installed app's exact v1 shape; it reads the same KV
+key once, projects at most one current/next occurrence per festival and at
+most 128 rows including manual IDs, and performs no writes. Public ETag is
+the projected body digest. Expiry advances the occurrence without a KV
+mutation. Owner-only canonical POST returns the raw draft/revision and
+date confidence, with private no-store. PUT v2 uses raw If-Match / If-None-
+Match; old clients cannot overwrite v2 with v1. KV is eventually consistent,
+so CAS is conditional best-effort across locations (not a transactional
+lock); owner studio preserves/blocks conflicting drafts and never auto-
+retries. New Worker does not activate automatically: the owner explicitly
+enables the calendar from latest server state only, preserving published
+media and old active/future schedules as manual overrides until expiry.
+Unsaved local character edits stay unpublished. No automatic Firebase
+writes; old installed versions retain the static snapshot.

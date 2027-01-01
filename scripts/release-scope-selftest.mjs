@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {affectedReleaseSlugs,isSuggestionPrivacyMaintenanceOnly,isFestivalStudioMaintenanceOnly,isOwnerPortalMaintenanceOnly,isOwnerAuthCompatMaintenanceOnly,isCharacterManagerMaintenanceOnly} from './release-gate.mjs';
+import {affectedReleaseSlugs,isSuggestionPrivacyMaintenanceOnly,isFestivalStudioMaintenanceOnly,isOwnerPortalMaintenanceOnly,isOwnerAuthCompatMaintenanceOnly,isCharacterManagerMaintenanceOnly,isAutomaticCalendarMaintenanceOnly} from './release-gate.mjs';
 export function assertSingleScope(scope) {
   assert.ok(Array.isArray(scope)&&scope.every(slug=>typeof slug==='string'&&/^[a-z0-9-]+$/.test(slug)), 'Release scope must contain valid slugs');
   assert.ok(scope.length<=1, 'Multiple unpublished or shared-runtime tools detected. Stop before browser tests/deployment; split the approved release or authorize separate infrastructure maintenance.');
@@ -78,6 +78,14 @@ else {
     assert.equal(isCharacterManagerMaintenanceOnly(managerFiles.filter(x=>x!==f),managerBefore,managerAfter),false);
     assert.equal(isCharacterManagerMaintenanceOnly(managerFiles,x=>x===f?'mutation':managerBefore(x),managerAfter),false);
     assert.equal(isCharacterManagerMaintenanceOnly(managerFiles,managerBefore,x=>x===f?'mutation':managerAfter(x)),false);
+  }
+  const calendar={"assets/js/admin-festival-studio.js": ["95981e7993e86aebc210a5b8f63b0e20f0c16bd72209ab12051bc253c94f64e4", "72bf2bf58a718ea442d911f12084beebe074dc12a0a1796c6a52653f0fdfb22f"], "admin-panels/festival.html": ["626115169739201821620cebf527bb3944a352527c7e9a169ee0fc775ca98a02", "6ee6c4dc35d186eaffff56c43e20ca9678a8ea8f70dc8b7478ad11f459c633b2"]};
+  const calendarFiles=Object.keys(calendar),calendarBefore=f=>calendar[f][0],calendarAfter=f=>calendar[f][1];
+  assert.equal(isAutomaticCalendarMaintenanceOnly(calendarFiles,calendarBefore,calendarAfter),true);
+  for(const f of calendarFiles){
+    assert.equal(isAutomaticCalendarMaintenanceOnly(calendarFiles.filter(x=>x!==f),calendarBefore,calendarAfter),false);
+    assert.equal(isAutomaticCalendarMaintenanceOnly(calendarFiles,x=>x===f?'mutation':calendarBefore(x),calendarAfter),false);
+    assert.equal(isAutomaticCalendarMaintenanceOnly(calendarFiles,calendarBefore,x=>x===f?'mutation':calendarAfter(x)),false);
   }
   const cwd=process.cwd(),temp=fs.mkdtempSync(path.join(os.tmpdir(),'maya-release-scope-'));
   try{

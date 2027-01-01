@@ -1,0 +1,1094 @@
+{
+  "auditDate": "2027-01-01",
+  "catalogCount": 118,
+  "format": "Dates are MM-DD or inclusive MM-DD/MM-DD. Year 2027 or 2028 is occurrence year; if end month/day earlier than start month/day, end next year except new_year_2027 whose end is occurrence year. Keep prior year active cross-year windows when projecting. Date ranges are event/observance dates, not lead/trail; mark E as display windows and don't apply festival duration claims. null means not confirmed; skip until verified or use clearly labeled thematic range with explicit decision. P/R includes provisional future rule instances.",
+  "statusLegend": {
+    "P": "Primary institution/organizer or official calendar confirms date/range",
+    "R": "Rule-based computed or authoritative astronomical/lunar date; not guarantee of a local announced event programme",
+    "C": "Religious calendar or community date supported by stated source; regional variation possible. Not necessarily an official state holiday.",
+    "E": "Editorial/themed display window; seasonal anchor may be supported but range is not a verified exact festival duration",
+    "M": "Predicted lunar date; may change on actual moon sighting",
+    "TBA": "No verified date; never auto-publish a made-up date",
+    "P/TBA": "2027 organizer confirmed, 2028 date not announced",
+    "P/R": "2027 official, 2028 rule/computed forecast; future local programme may differ",
+    "C/TBA": "2027 culturally supported date, 2028 not verified"
+  },
+  "sources": {
+    "editorial": {
+      "description": "Intentional existing ToolsMaya theme or informal celebration; not an externally verified exact festival date."
+    },
+    "tradition": {
+      "description": "Established cultural convention; not independently verified against a primary calendar during this audit."
+    },
+    "un": "https://www.un.org/observances/list-days-weeks",
+    "usa": "https://www.usa.gov/holidays",
+    "drik": [
+      "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2027",
+      "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2028"
+    ],
+    "music": "https://www.culture.gouv.fr/evenements-nationaux/fete-de-la-musique",
+    "who": "https://www.who.int/campaigns/world-mental-health-day",
+    "uicc": "https://www.uicc.org/what-we-do/convening/world-cancer-day",
+    "unesco": "https://www.unesco.org/en/days/world-book-and-copyright",
+    "emoji": "https://blog.emojipedia.org/july-17-is-world-emoji-day-everywhere-now/",
+    "photo": "https://www.worldphotographyday.com/",
+    "tourism": "https://www.untourism.int/world-tourism-day",
+    "nfl": [
+      "https://www.nfl.com/news/super-bowl-lxi-event-info-overview",
+      "https://www.nfl.com/news/mercedes-benz-stadium-in-atlanta-to-host-super-bowl-lxii-in-2028"
+    ],
+    "easter": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2028",
+    "rio": [
+      "https://www.riotur.rio/noticias/carnaval-2027-ingressos-para-arquibancadas-e-cadeiras-da-sapucai-ja-estao-a",
+      "https://www.riotur.rio/noticias/serie-ouro-2027-venda-de-ingressos-para-a-comeca-nesta-terca-feira"
+    ],
+    "mexico": [
+      "https://www.inehrm.gob.mx/es/inehrm/Efemerides",
+      "https://www.profedet.gob.mx/micrositio/index.php/dias-de-descanso"
+    ],
+    "canada": "https://www.canada.ca/en/canadian-heritage/campaigns/canada-day/about.html",
+    "brazil": "https://www.gov.br/turismo/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/portal-de-investimento/arquivos/investment-guide-to-brazil-2019-final-5-mb-1.pdf",
+    "india": "https://cgca.gov.in/CCAPB/list-of-holiday",
+    "kerala": "https://www.keralatourism.org/event/thiruvonam-onam-festival/41/",
+    "venice": "https://carnevale.venezia.it/en/full-program/",
+    "nl": "https://www.netherlandsworldwide.nl/contact/embassies-consulates-general/india/embassy-new-delhi",
+    "sweden": "https://visitsweden.com/what-to-do/culture-history-and-art/swedish-traditions/midsummer-tradition/midsummer/",
+    "spain": "https://www.spain.info/en/calendar/la-tomatina/",
+    "munich": "https://www.oktoberfest.de/en/information/service-for-visitors/faqs-for-wiesn-visitors",
+    "uk": "https://www.gov.uk/bank-holidays",
+    "au": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays",
+    "hko": [
+      "https://www.hko.gov.hk/en/gts/time/calendar/pdf/files/2027e.pdf",
+      "https://www.hko.gov.hk/en/gts/time/calendar/pdf/files/2028e.pdf"
+    ],
+    "korea": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=372&vcontsId=140038",
+    "vietnam": "https://en.baochinhphu.vn/viet-nam-announces-2027-public-holiday-schedule-111261012155048477.htm",
+    "thai": [
+      "https://image.mfa.go.th/mfa/0/nrpgTpGLMX/Holidays/RTE_Official_Holidays_for_2027.pdf",
+      "https://image.mfa.go.th/mfa/0/z3EQ95LzoF/15_of_the_most_colourful_festivals_in_Thailand.pdf"
+    ],
+    "mcb": "https://mcb.org.uk/wp-content/uploads/2026/01/Ramadan-Guide.pdf",
+    "umm": "https://ummulqura.org.sa/en/annual-reference?year=1448",
+    "nowruz": "https://ask.un.org/faq?qid=112514",
+    "chabad": [
+      "https://www.chabad.org/holidays/default_cdo/year/2027/jewish/holidays-2027.htm",
+      "https://www.chabad.org/holidays/default_cdo/year/2028/jewish/holidays-2028.htm"
+    ],
+    "seasons": "https://aa.usno.navy.mil/data/Earth_Seasons",
+    "coffee": "https://www.un.org/en/observances/coffee-day",
+    "groundhog": "https://www.groundhog.org/about/",
+    "stpatrick": "https://source.museum.ie/en-IE/Collections-Research/Folklife-Collections/Folklife-Collections-List-%281%29/Religion-and-Calendar-Customs/St-Patrick",
+    "halloween": "https://guides.loc.gov/chronicling-america-halloween/introduction",
+    "daydead": [
+      "https://www.gob.mx/agricultura/articulos/dia-de-muertos-una-celebracion-de-vida",
+      "https://www.unesco.org/es/articles/el-retorno-de-lo-querido-celebracion-del-dia-de-muertos-en-mexico"
+    ],
+    "epiphany": "https://www.vaticannews.va/en/liturgical-holidays/feast-of-the-baptism-of-the-lord.html",
+    "orthodox": "https://www.vatican.va/content/benedict-xvi/en/angelus/2006/documents/hf_ben-xvi_ang_20060106_epifania.html",
+    "burns": "https://www.visitscotland.com/things-to-do/events/burns-night",
+    "bastille": "https://www.elysee.fr/en/french-presidency/bastille-day-14-july",
+    "german": "https://www.berlin.de/en/events/specials/october-3/",
+    "bonfire": "https://www.parliament.uk/about/faqs/house-of-commons-faqs/gunpowder-plot/",
+    "nicholas": "https://www.vaticannews.va/en/saints/12/06/saint-nicholas-of-bari--bishop-of-myra.html",
+    "hinamatsuri": "https://www.japan.travel/en/us/news-jnto/send-in-the-dolls-japan-s-girl-s-day-celebration/",
+    "golden": "https://faq.japan-travel.jnto.go.jp/en/plan/business-hours-and-holidays/",
+    "tanabata": "https://www.japan.travel/en/us/news-jnto/its-matsuri-time-fantastic-summer-festivals-and-fireworks-in-japan/",
+    "obon": "https://www.japan.travel/en/sg/story/how-much-do-you-know-about-summer-traditions-japan/",
+    "kwanzaa": "https://nmaahc.si.edu/explore/moments/kwanzaa",
+    "pi": "https://www.idm314.org/about",
+    "pride": "https://www.loc.gov/lgbt-pride-month/about/",
+    "starwars": "https://www.starwars.com/news/star-wars-50-campaign/",
+    "chocolate": [
+      "https://speech-repository.webcloud.ec.europa.eu/news/world-chocolate-day-2021",
+      "https://reports.lindt-spruengli.com/annual-report-2021/focus-topic/we-enchant-the-world-with-chocolate.html"
+    ],
+    "harbin": "https://www.hlj.gov.cn/hljapp/c116059/202610/c00_31990058.shtml",
+    "sakura": "https://www.japan.travel/en/guide/march/",
+    "loy": [
+      "https://www.pttep.com/storage/document/pttep-calendar/desk-calendar/pttep-calendar-2027.pdf#page=25",
+      "https://www.tatnews.org/2019/01/experience-thai-traditions-and-cultural-values-in-thailands-annual-events-and-festivals/"
+    ]
+  },
+  "records": [
+    {
+      "id": "new_year_2027",
+      "d27": "12-28/01-01",
+      "d28": "12-28/01-01",
+      "source": "editorial",
+      "status": "E",
+      "note": "year ending; previous December then January; badge year dynamic Existing editorial celebration window; preserve separate festive style or alias only if owner requested."
+    },
+    {
+      "id": "new_years_day",
+      "d27": "01-01",
+      "d28": "01-01",
+      "source": "usa",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "valentines_day",
+      "d27": "02-14",
+      "d28": "02-14",
+      "source": "drik",
+      "status": "C",
+      "note": "common calendar observance"
+    },
+    {
+      "id": "womens_day",
+      "d27": "03-08",
+      "d28": "03-08",
+      "source": "un",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "earth_day",
+      "d27": "04-22",
+      "d28": "04-22",
+      "source": "un",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "mothers_day",
+      "d27": "05-09",
+      "d28": "05-14",
+      "source": "drik",
+      "status": "R",
+      "note": "second Sunday in May; US/India convention, some countries differ"
+    },
+    {
+      "id": "environment_day",
+      "d27": "06-05",
+      "d28": "06-05",
+      "source": "un",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "pride_month",
+      "d27": "06-01/06-30",
+      "d28": "06-01/06-30",
+      "source": "pride",
+      "status": "C",
+      "note": "Library of Congress official observance June; individual parades/celebrations and country dates vary. June is an observance month, not a single universal Pride Day."
+    },
+    {
+      "id": "fathers_day",
+      "d27": "06-20",
+      "d28": "06-18",
+      "source": "drik",
+      "status": "R",
+      "note": "third Sunday in June; US/India convention, local dates differ"
+    },
+    {
+      "id": "yoga_day",
+      "d27": "06-21",
+      "d28": "06-21",
+      "source": "un",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "music_day",
+      "d27": "06-21",
+      "d28": "06-21",
+      "source": "music",
+      "status": "P",
+      "note": "Fete de la musique"
+    },
+    {
+      "id": "friendship_day",
+      "d27": "07-30",
+      "d28": "07-30",
+      "source": "un",
+      "status": "P",
+      "note": "UN global International Day of Friendship; regional India first Sunday Aug optional"
+    },
+    {
+      "id": "peace_day",
+      "d27": "09-21",
+      "d28": "09-21",
+      "source": "un",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "mental_health_day",
+      "d27": "10-10",
+      "d28": "10-10",
+      "source": "who",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "world_cancer_day",
+      "d27": "02-04",
+      "d28": "02-04",
+      "source": "uicc",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "world_water_day",
+      "d27": "03-22",
+      "d28": "03-22",
+      "source": "un",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "world_health_day",
+      "d27": "04-07",
+      "d28": "04-07",
+      "source": "un",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "world_book_day",
+      "d27": "04-23",
+      "d28": "04-23",
+      "source": "unesco",
+      "status": "P",
+      "note": "Alias of book_day with same exact festival; retain both preset keys, canonicalize only without overriding owner preferences."
+    },
+    {
+      "id": "world_oceans_day",
+      "d27": "06-08",
+      "d28": "06-08",
+      "source": "un",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "world_chocolate_day",
+      "d27": "07-07",
+      "d28": "07-07",
+      "source": "chocolate",
+      "status": "C",
+      "note": "EU Speech Repository and Lindt annual report support informal July7 observance; not statutory."
+    },
+    {
+      "id": "world_emoji_day",
+      "d27": "07-17",
+      "d28": "07-17",
+      "source": "emoji",
+      "status": "C",
+      "note": "founder-confirmed unofficial day"
+    },
+    {
+      "id": "world_photography_day",
+      "d27": "08-19",
+      "d28": "08-19",
+      "source": "photo",
+      "status": "C",
+      "note": "community observance; organizer confirms"
+    },
+    {
+      "id": "world_tourism_day",
+      "d27": "09-27",
+      "d28": "09-27",
+      "source": "tourism",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "world_teachers_day",
+      "d27": "10-05",
+      "d28": "10-05",
+      "source": "un",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "christmas_eve",
+      "d27": "12-24",
+      "d28": "12-24",
+      "source": "india",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "christmas",
+      "d27": "12-25",
+      "d28": "12-25",
+      "source": "usa",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "mlk_day",
+      "d27": "01-18",
+      "d28": "01-17",
+      "source": "usa",
+      "status": "R",
+      "note": "third Monday January"
+    },
+    {
+      "id": "groundhog_day",
+      "d27": "02-02",
+      "d28": "02-02",
+      "source": "groundhog",
+      "status": "P",
+      "note": "Punxsutawney organizer confirms Feb2 annual; 2027 event listed."
+    },
+    {
+      "id": "super_bowl",
+      "d27": "02-14",
+      "d28": null,
+      "source": "nfl",
+      "status": "P/TBA",
+      "note": "2028 host only known; do not auto-publish guessed date"
+    },
+    {
+      "id": "presidents_day",
+      "d27": "02-15",
+      "d28": "02-21",
+      "source": "usa",
+      "status": "R",
+      "note": "third Monday February; Washington’s Birthday federal holiday"
+    },
+    {
+      "id": "mardi_gras",
+      "d27": "02-09",
+      "d28": "02-29",
+      "source": "easter",
+      "status": "R",
+      "note": "Western Easter minus 47 days, Shrove Tuesday"
+    },
+    {
+      "id": "rio_carnival",
+      "d27": "02-05/02-09",
+      "d28": null,
+      "source": "rio",
+      "status": "P/TBA",
+      "note": "main scheduled parades; 2028 official programme pending; Carnival Tuesday itself calculable"
+    },
+    {
+      "id": "st_patricks_usa",
+      "d27": "03-17",
+      "d28": "03-17",
+      "source": "stpatrick",
+      "status": "C",
+      "note": "National Museum and official Irish festival confirm annual March17; local US parade dates vary."
+    },
+    {
+      "id": "easter_sunday",
+      "d27": "03-28",
+      "d28": "04-16",
+      "source": "drik",
+      "status": "R",
+      "note": "Western Gregorian computus"
+    },
+    {
+      "id": "cinco_de_mayo",
+      "d27": "05-05",
+      "d28": "05-05",
+      "source": "mexico",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "memorial_day",
+      "d27": "05-31",
+      "d28": "05-29",
+      "source": "usa",
+      "status": "R",
+      "note": "last Monday May"
+    },
+    {
+      "id": "juneteenth",
+      "d27": "06-19",
+      "d28": "06-19",
+      "source": "usa",
+      "status": "P",
+      "note": "actual rather than observed business holiday"
+    },
+    {
+      "id": "canada_day",
+      "d27": "07-01",
+      "d28": "07-01",
+      "source": "canada",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "july_4th",
+      "d27": "07-04",
+      "d28": "07-04",
+      "source": "usa",
+      "status": "P",
+      "note": "actual rather than observed business holiday"
+    },
+    {
+      "id": "labor_day",
+      "d27": "09-06",
+      "d28": "09-04",
+      "source": "usa",
+      "status": "R",
+      "note": "first Monday September"
+    },
+    {
+      "id": "brazil_indep",
+      "d27": "09-07",
+      "d28": "09-07",
+      "source": "brazil",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "mexico_indep",
+      "d27": "09-15/09-16",
+      "d28": "09-15/09-16",
+      "source": "mexico",
+      "status": "P",
+      "note": "Grito eve and national day"
+    },
+    {
+      "id": "halloween",
+      "d27": "10-31",
+      "d28": "10-31",
+      "source": "halloween",
+      "status": "C",
+      "note": "Library of Congress confirms October31."
+    },
+    {
+      "id": "dia_muertos",
+      "d27": "11-01/11-02",
+      "d28": "11-01/11-02",
+      "source": "daydead",
+      "status": "P",
+      "note": "Mexico government and UNESCO confirm Nov1–2 main dates; regional celebrations may span more days."
+    },
+    {
+      "id": "veterans_day",
+      "d27": "11-11",
+      "d28": "11-11",
+      "source": "usa",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "thanksgiving",
+      "d27": "11-25",
+      "d28": "11-23",
+      "source": "usa",
+      "status": "R",
+      "note": "fourth Thursday November"
+    },
+    {
+      "id": "lohri",
+      "d27": "01-13/01-14",
+      "d28": "01-13/01-14",
+      "source": "drik",
+      "status": "C",
+      "note": "traditional Jan13; Panchang lists Jan14 in both years"
+    },
+    {
+      "id": "makar_sankranti",
+      "d27": "01-14/01-15",
+      "d28": "01-15",
+      "source": "india+drik",
+      "status": "C",
+      "note": "2027 GOI holiday Jan14 versus Panchang Jan15; cover both"
+    },
+    {
+      "id": "pongal",
+      "d27": "01-14/01-17",
+      "d28": "01-14/01-17",
+      "source": "india+drik",
+      "status": "C",
+      "note": "main Thai Pongal Jan15"
+    },
+    {
+      "id": "republic_day_in",
+      "d27": "01-26",
+      "d28": "01-26",
+      "source": "india",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "vasant_panchami",
+      "d27": "02-11",
+      "d28": "01-31",
+      "source": "india+drik",
+      "status": "C",
+      "note": ""
+    },
+    {
+      "id": "mahashivratri",
+      "d27": "03-06",
+      "d28": "02-23",
+      "source": "india+drik",
+      "status": "C",
+      "note": ""
+    },
+    {
+      "id": "holi",
+      "d27": "03-21/03-23",
+      "d28": "03-10/03-11",
+      "source": "india+drik",
+      "status": "C",
+      "note": "2027 Holika/colour dates vary by tradition and govt holiday Mar23"
+    },
+    {
+      "id": "ugadi_gudi",
+      "d27": "04-07",
+      "d28": "03-27",
+      "source": "india+drik",
+      "status": "C",
+      "note": ""
+    },
+    {
+      "id": "ram_navami",
+      "d27": "04-15",
+      "d28": "04-03/04-04",
+      "source": "india+drik",
+      "status": "C",
+      "note": "2028 Smarta vs ISKCON"
+    },
+    {
+      "id": "baisakhi",
+      "d27": "04-14",
+      "d28": "04-13/04-14",
+      "source": "india+drik",
+      "status": "C",
+      "note": "solar and Sikh conventions"
+    },
+    {
+      "id": "buddha_purnima",
+      "d27": "05-20",
+      "d28": "05-08",
+      "source": "india+drik",
+      "status": "C",
+      "note": "Indian festival, not all countries"
+    },
+    {
+      "id": "independence_day_in",
+      "d27": "08-15",
+      "d28": "08-15",
+      "source": "india",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "raksha_bandhan",
+      "d27": "08-17",
+      "d28": "08-05",
+      "source": "india+drik",
+      "status": "C",
+      "note": ""
+    },
+    {
+      "id": "onam",
+      "d27": "09-03/09-12",
+      "d28": "08-23/09-01",
+      "source": "kerala+drik",
+      "status": "C",
+      "note": "Atham through Thiruvonam; main dates confirmed Kerala 2027/calculated 2028"
+    },
+    {
+      "id": "janmashtami",
+      "d27": "08-25",
+      "d28": "08-13",
+      "source": "india+drik",
+      "status": "C",
+      "note": "Vaishnav date"
+    },
+    {
+      "id": "ganesh_chaturthi",
+      "d27": "09-04/09-14",
+      "d28": "08-23/09-02",
+      "source": "india+drik",
+      "status": "C",
+      "note": "Ganesh Visarjan end"
+    },
+    {
+      "id": "navratri",
+      "d27": "09-30/10-08",
+      "d28": "09-19/09-27",
+      "source": "drik",
+      "status": "C",
+      "note": "2028 region-specific Durga Puja extends into Sep28; Dussehra separate card"
+    },
+    {
+      "id": "dussehra",
+      "d27": "10-09",
+      "d28": "09-27",
+      "source": "india+drik",
+      "status": "C",
+      "note": "regional Sep28 2028 also occurs; separate from Maha Navami"
+    },
+    {
+      "id": "diwali",
+      "d27": "10-27/10-31",
+      "d28": "10-15/10-19",
+      "source": "india+drik",
+      "status": "C",
+      "note": "main Lakshmi Puja Oct29 2027/Oct17 2028; Dhanteras to Bhai Dooj"
+    },
+    {
+      "id": "chhath_puja",
+      "d27": "11-02/11-05",
+      "d28": "10-21/10-24",
+      "source": "india+drik",
+      "status": "C",
+      "note": "main evening offering Nov4/Oct23"
+    },
+    {
+      "id": "epiphany",
+      "d27": "01-06",
+      "d28": "01-06",
+      "source": "epiphany",
+      "status": "C",
+      "note": "Vatican liturgical date Jan6; some local jurisdictions move it to Sunday."
+    },
+    {
+      "id": "orthodox_christmas",
+      "d27": "01-07",
+      "d28": "01-07",
+      "source": "orthodox",
+      "status": "C",
+      "note": "Vatican confirms Eastern churches using Julian calendar celebrate Jan7; other Orthodox churches use Dec25."
+    },
+    {
+      "id": "venice_carnival",
+      "d27": "01-23/02-09",
+      "d28": null,
+      "source": "venice",
+      "status": "P/TBA",
+      "note": "official 2027 programme; 2028 start not yet confirmed"
+    },
+    {
+      "id": "burns_night",
+      "d27": "01-25",
+      "d28": "01-25",
+      "source": "burns",
+      "status": "C",
+      "note": "Scotland official tourism confirms annual Jan25."
+    },
+    {
+      "id": "kings_day_nl",
+      "d27": "04-27",
+      "d28": "04-27",
+      "source": "nl",
+      "status": "R",
+      "note": "if Apr27 Sunday, celebrations Apr26"
+    },
+    {
+      "id": "may_day_eu",
+      "d27": "05-01",
+      "d28": "05-01",
+      "source": "drik",
+      "status": "P",
+      "note": "International Workers' Day"
+    },
+    {
+      "id": "midsummer",
+      "d27": "06-25/06-26",
+      "d28": "06-23/06-24",
+      "source": "sweden",
+      "status": "R",
+      "note": "Swedish Friday June19–25 and next day"
+    },
+    {
+      "id": "bastille_day",
+      "d27": "07-14",
+      "d28": "07-14",
+      "source": "bastille",
+      "status": "P",
+      "note": "French presidency confirms July14 national holiday."
+    },
+    {
+      "id": "la_tomatina",
+      "d27": "08-25",
+      "d28": "08-30",
+      "source": "spain",
+      "status": "R",
+      "note": "last Wednesday August"
+    },
+    {
+      "id": "oktoberfest",
+      "d27": "09-18/10-03",
+      "d28": "09-16/10-03",
+      "source": "munich",
+      "status": "P/R",
+      "note": "2027 official; 2028 usual festival rule expected, verify official programme"
+    },
+    {
+      "id": "german_unity",
+      "d27": "10-03",
+      "d28": "10-03",
+      "source": "german",
+      "status": "P",
+      "note": "Berlin government confirms October3 national holiday."
+    },
+    {
+      "id": "guy_fawkes",
+      "d27": "11-05",
+      "d28": "11-05",
+      "source": "bonfire",
+      "status": "C",
+      "note": "UK Parliament confirms November5 traditional Bonfire Night; local events adjacent weekends."
+    },
+    {
+      "id": "st_nicholas",
+      "d27": "12-06",
+      "d28": "12-06",
+      "source": "nicholas",
+      "status": "C",
+      "note": "Vatican confirms memorial Dec6; Sinterklaas eve Dec5 in some regions."
+    },
+    {
+      "id": "boxing_day",
+      "d27": "12-26",
+      "d28": "12-26",
+      "source": "uk",
+      "status": "P",
+      "note": "actual day not substitute holiday"
+    },
+    {
+      "id": "harbin_ice",
+      "d27": "01-05/01-15",
+      "d28": "01-05/01-15",
+      "source": "harbin",
+      "status": "E",
+      "note": "Provincial government confirms 2027 Jan5 opening; Jan5–15 is intentional display window not actual official duration. 2028 event programme TBA; theme approximate."
+    },
+    {
+      "id": "australia_day",
+      "d27": "01-26",
+      "d28": "01-26",
+      "source": "au",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "lunar_new_year",
+      "d27": "02-06",
+      "d28": "01-26",
+      "source": "hko",
+      "status": "R",
+      "note": "Chinese lunar 1/1; not necessarily Korean date"
+    },
+    {
+      "id": "seollal",
+      "d27": "02-06/02-08",
+      "d28": "01-26/01-28",
+      "source": "korea",
+      "status": "P/R",
+      "note": "2027 official public tourism dates; 2028 astronomical forecast, official annual notice pending"
+    },
+    {
+      "id": "tet_vietnam",
+      "d27": "02-04/02-10",
+      "d28": "01-26",
+      "source": "vietnam+hko",
+      "status": "P/R",
+      "note": "2027 official break; 2028 lunar anchor, holiday break TBA"
+    },
+    {
+      "id": "lantern_festival",
+      "d27": "02-20",
+      "d28": "02-09",
+      "source": "hko",
+      "status": "R",
+      "note": "Chinese lunar 1/15"
+    },
+    {
+      "id": "hinamatsuri",
+      "d27": "03-03",
+      "d28": "03-03",
+      "source": "hinamatsuri",
+      "status": "C",
+      "note": "JNTO and Chiba prefecture confirm March3."
+    },
+    {
+      "id": "sakura_hanami",
+      "d27": "03-25/04-15",
+      "d28": "03-25/04-15",
+      "source": "sakura",
+      "status": "E",
+      "note": "JNTO supports late March/April central Japan seasonal range; specific blooming weather-dependent and no single exact date."
+    },
+    {
+      "id": "songkran",
+      "d27": "04-13/04-15",
+      "d28": "04-13/04-15",
+      "source": "thai",
+      "status": "P",
+      "note": "traditional Thai New Year standard date"
+    },
+    {
+      "id": "golden_week",
+      "d27": "04-29/05-05",
+      "d28": "04-29/05-05",
+      "source": "golden",
+      "status": "C",
+      "note": "JNTO confirms Apr29–May5 cluster, substitute holidays vary."
+    },
+    {
+      "id": "dragon_boat",
+      "d27": "06-09",
+      "d28": "05-28",
+      "source": "hko",
+      "status": "R",
+      "note": "Chinese lunar 5/5, before leap month in 2028"
+    },
+    {
+      "id": "tanabata",
+      "d27": "07-07",
+      "d28": "07-07",
+      "source": "tanabata",
+      "status": "C",
+      "note": "JNTO explicitly confirms July7 usual date, Sendai/other regions August."
+    },
+    {
+      "id": "obon_jp",
+      "d27": "08-13/08-16",
+      "d28": "08-13/08-16",
+      "source": "obon",
+      "status": "C",
+      "note": "JNTO confirms August13–16 in most parts of Japan; region varies."
+    },
+    {
+      "id": "mid_autumn",
+      "d27": "09-15",
+      "d28": "10-03",
+      "source": "hko",
+      "status": "R",
+      "note": "Chinese lunar 8/15"
+    },
+    {
+      "id": "chuseok",
+      "d27": "09-14/09-16",
+      "d28": "10-02/10-04",
+      "source": "korea",
+      "status": "P/R",
+      "note": "2027 official; 2028 astronomical forecast, annual official notice pending"
+    },
+    {
+      "id": "loy_krathong",
+      "d27": "11-13",
+      "d28": null,
+      "source": "loy",
+      "status": "C/TBA",
+      "note": "PTTEP Thai 2027 published calendar explicitly marks November13; TAT lunar rule. 2028 November1 calculated only, await verified calendar; local event programme may vary. PTTEP date is a published Thai calendar (not a local event schedule)."
+    },
+    {
+      "id": "ramadan",
+      "d27": "02-08/03-09",
+      "d28": "01-28/02-26",
+      "source": "mcb+umm",
+      "status": "M",
+      "note": "calculated calendar range; moon-sighting +/-1 day, preliminary"
+    },
+    {
+      "id": "eid_al_fitr",
+      "d27": "03-10",
+      "d28": "02-27",
+      "source": "india+mcb",
+      "status": "M",
+      "note": "moon sighting may vary +/-1"
+    },
+    {
+      "id": "nowruz",
+      "d27": "03-21",
+      "d28": "03-20",
+      "source": "nowruz+seasons",
+      "status": "R",
+      "note": "Persian civil new year; UN observance always March21"
+    },
+    {
+      "id": "eid_al_adha",
+      "d27": "05-17",
+      "d28": "05-05",
+      "source": "india+drik",
+      "status": "M",
+      "note": "India calendar dates, actual moon sighting varies"
+    },
+    {
+      "id": "purim",
+      "d27": "03-22/03-23",
+      "d28": "03-11/03-12",
+      "source": "chabad",
+      "status": "C",
+      "note": "Diaspora begins prior sunset"
+    },
+    {
+      "id": "passover",
+      "d27": "04-21/04-29",
+      "d28": "04-10/04-18",
+      "source": "chabad",
+      "status": "C",
+      "note": "Diaspora begins prior sunset"
+    },
+    {
+      "id": "rosh_hashanah",
+      "d27": "10-01/10-03",
+      "d28": "09-20/09-22",
+      "source": "chabad",
+      "status": "C",
+      "note": "begins prior sunset"
+    },
+    {
+      "id": "yom_kippur",
+      "d27": "10-10/10-11",
+      "d28": "09-29/09-30",
+      "source": "chabad",
+      "status": "C",
+      "note": "begins prior sunset; solemn"
+    },
+    {
+      "id": "hanukkah",
+      "d27": "12-24/01-01",
+      "d28": "12-12/12-20",
+      "source": "chabad",
+      "status": "C",
+      "note": "2027 start Dec24 end Jan1 2028; occurrence year is start year"
+    },
+    {
+      "id": "kwanzaa",
+      "d27": "12-26/01-01",
+      "d28": "12-26/01-01",
+      "source": "kwanzaa",
+      "status": "C",
+      "note": "Smithsonian confirms Dec26–Jan1; start year, include prior year's active occurrence in January."
+    },
+    {
+      "id": "winter_wonder",
+      "d27": "01-10/01-31",
+      "d28": "01-10/01-31",
+      "source": "editorial",
+      "status": "E",
+      "note": "intentional northern hemisphere seasonal theme, not holiday"
+    },
+    {
+      "id": "pi_day",
+      "d27": "03-14",
+      "d28": "03-14",
+      "source": "pi",
+      "status": "C",
+      "note": "International Mathematical Union and UNESCO confirm annual March14."
+    },
+    {
+      "id": "spring_equinox",
+      "d27": "03-21",
+      "d28": "03-20",
+      "source": "seasons",
+      "status": "R",
+      "note": "IST, northern hemisphere terms"
+    },
+    {
+      "id": "book_day",
+      "d27": "04-23",
+      "d28": "04-23",
+      "source": "unesco",
+      "status": "P",
+      "note": "alias world_book_day; dedup rotation"
+    },
+    {
+      "id": "star_wars_day",
+      "d27": "05-04",
+      "d28": "05-04",
+      "source": "starwars",
+      "status": "C",
+      "note": "Official StarWars.com confirms fan holiday every May4; not statutory."
+    },
+    {
+      "id": "summer_solstice",
+      "d27": "06-21",
+      "d28": "06-21",
+      "source": "seasons",
+      "status": "R",
+      "note": "IST, northern hemisphere terms"
+    },
+    {
+      "id": "autumn_equinox",
+      "d27": "09-23",
+      "d28": "09-22",
+      "source": "seasons",
+      "status": "R",
+      "note": "IST, northern hemisphere terms"
+    },
+    {
+      "id": "coffee_day",
+      "d27": "10-01",
+      "d28": "10-01",
+      "source": "coffee",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "space_week",
+      "d27": "10-04/10-10",
+      "d28": "10-04/10-10",
+      "source": "un",
+      "status": "P",
+      "note": ""
+    },
+    {
+      "id": "black_friday",
+      "d27": "11-26",
+      "d28": "11-24",
+      "source": "usa",
+      "status": "R",
+      "note": "day following US Thanksgiving, commercial not holiday"
+    },
+    {
+      "id": "cyber_monday",
+      "d27": "11-29",
+      "d28": "11-27",
+      "source": "usa",
+      "status": "R",
+      "note": "Monday following US Thanksgiving, commercial not holiday"
+    },
+    {
+      "id": "winter_solstice",
+      "d27": "12-22",
+      "d28": "12-21",
+      "source": "seasons",
+      "status": "R",
+      "note": "IST, northern hemisphere terms"
+    }
+  ],
+  "recordCount": 118,
+  "auditSummary": {
+    "statusCounts": {
+      "E": 4,
+      "P": 38,
+      "C": 42,
+      "R": 23,
+      "P/TBA": 3,
+      "P/R": 4,
+      "C/TBA": 1,
+      "M": 3
+    },
+    "no2027Date": [],
+    "no2028Date": [
+      "super_bowl",
+      "rio_carnival",
+      "venice_carnival",
+      "loy_krathong"
+    ],
+    "aliases": [
+      {
+        "ids": [
+          "world_book_day",
+          "book_day"
+        ],
+        "note": "Same Apr23 observance; preserve both preset keys. Publish single canonical if no explicit differing custom preset; prefer owner-customized alias when exactly one; if both custom, preserve both intentionally or request owner choice."
+      },
+      {
+        "ids": [
+          "new_year_2027",
+          "new_years_day"
+        ],
+        "note": "Related but deliberate distinct decoration themes/window (fireworks and confetti), retain both keys and use dynamic year badge."
+      }
+    ]
+  }
+}

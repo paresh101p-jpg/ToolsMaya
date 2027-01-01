@@ -153,6 +153,7 @@ jobs:
           node scripts/stats-snapshot-selftest.mjs
           node scripts/stats-snapshot-integration-selftest.mjs
           node scripts/pages-festival-snapshot-selftest.mjs
+          node scripts/generate-navigation-calendar.mjs --check
           node cloudflare/navigation-worker/selftest.mjs
           node scripts/owner-auth-token-selftest.mjs
           node scripts/test-suggestion-approval.mjs
