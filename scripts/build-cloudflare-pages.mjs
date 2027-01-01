@@ -144,12 +144,12 @@ if(authStaging){
   const authCsp=previewCsp.replace(/connect-src[^;]+;/,"connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://toolsmaya-web-46cb8.firebaseapp.com;")
     .replace(/frame-src[^;]+;/,"frame-src 'self' https://toolsmaya-web-46cb8.firebaseapp.com https://accounts.google.com;");
   add('/cloudflare-auth-check',['! Content-Security-Policy','Content-Security-Policy: '+authCsp,'! Cross-Origin-Opener-Policy','Cross-Origin-Opener-Policy: same-origin-allow-popups','! Cache-Control','Cache-Control: private, no-store']);
-  write('cloudflare-auth-check.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,nofollow"><title>ToolsMaya Auth-only Staging Check</title><link rel="stylesheet" href="/styles.css"><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" defer></script><script src="/assets/js/cloudflare-auth-check.js" defer></script></head><body><main style="padding:2rem"><h1>Auth-only staging check</h1><p>Sign-in checks the existing Firebase Auth project. Firestore access and all data writes are blocked.</p><button id="popup" disabled>Sign in with Google (popup)</button> <button id="redirect" disabled>Sign in with Google (redirect)</button> <button id="signout" disabled>Sign out</button><p id="result" role="status" aria-live="polite">Loading verified web configuration...</p></main></body></html>`);
+  write('cloudflare-auth-check.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,nofollow"><title>ToolsMaya Auth-only Staging Check</title><link rel="stylesheet" href="/styles.css"><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" defer></script><script src="/assets/js/cloudflare-auth-check-v3.js" defer></script></head><body><main style="padding:2rem"><h1>Auth-only staging check</h1><p>Sign-in checks the existing Firebase Auth project. Firestore access and all data writes are blocked.</p><button id="popup" disabled>Sign in with Google (popup)</button> <button id="redirect" disabled>Sign in with Google (redirect)</button> <button id="signout" disabled>Sign out</button><p id="result" role="status" aria-live="polite">Loading verified web configuration...</p></main></body></html>`);
   const ownerSource=fs.readFileSync(file('assets/js/admin-login.js'),'utf8').match(/const ADMIN_EMAILS\s*=\s*(\[[^\]]+\])/);
   assert.ok(ownerSource,'Existing admin owner allowlist missing');
   const owners=JSON.parse(ownerSource[1]);
   assert.ok(Array.isArray(owners)&&owners.length>0&&owners.every(x=>typeof x==='string'&&x.includes('@')),'Invalid existing admin allowlist');
-  write('assets/js/cloudflare-auth-check.js',`'use strict';
+  write('assets/js/cloudflare-auth-check-v3.js',`'use strict';
 (async()=>{const message=document.getElementById('result'),popup=document.getElementById('popup'),redirect=document.getElementById('redirect'),out=document.getElementById('signout');
 const report=(code)=>{message.textContent='Sign-in unavailable: '+(typeof code==='string'&&code.startsWith('auth/')&&/^[a-z-]+$/.test(code.slice(5))?code:'configuration or network error');};
 try{const r=await fetch('/__/firebase/init.json',{cache:'no-store'});if(!r.ok)throw Error('config');const c=await r.json();
@@ -160,7 +160,7 @@ auth.onAuthStateChanged(async u=>{popup.disabled=redirect.disabled=!!u;out.disab
  if(!u){message.textContent='Ready for owner sign-in.';return;}
  message.textContent='Checking verified owner authorization...';
  try{const {claims}=await u.getIdTokenResult(true);const authorized=u.emailVerified===true&&claims.email_verified===true&&owners.includes(String(claims.email||'').toLowerCase())&&claims.aud===c.projectId&&claims.firebase?.sign_in_provider==='google.com';
- if(auth.currentUser===u)message.textContent=authorized?'PASS: verified authorized owner signed in to existing Firebase project. No Firestore request made.':'NOT AUTHORIZED: sign out and choose the verified owner account.';
+ if(auth.currentUser&&auth.currentUser.uid===u.uid)message.textContent=authorized?'PASS: verified authorized owner signed in to existing Firebase project. No Firestore request made.':'NOT AUTHORIZED: sign out and choose the verified owner account.';
  }catch(e){report(e.code);}
 },e=>report(e.code));
 popup.onclick=()=>auth.signInWithPopup(provider()).catch(e=>report(e.code));
@@ -168,7 +168,7 @@ redirect.onclick=()=>auth.signInWithRedirect(provider()).catch(e=>report(e.code)
 out.onclick=()=>auth.signOut().catch(e=>report(e.code));
 await auth.getRedirectResult().catch(e=>report(e.code));
 }catch(e){report(e.code)}})();`);
-  const syntax=spawnSync(process.execPath,['--check',path.join(out,'assets/js/cloudflare-auth-check.js')],{stdio:'inherit'});assert.equal(syntax.status,0,'Generated auth helper JS syntax invalid');
+  const syntax=spawnSync(process.execPath,['--check',path.join(out,'assets/js/cloudflare-auth-check-v3.js')],{stdio:'inherit'});assert.equal(syntax.status,0,'Generated auth helper JS syntax invalid');
 }
 
 const override=(p,v,more=[])=>add(p,['! Cache-Control','Cache-Control: '+v,...more]);
@@ -200,7 +200,7 @@ if(!production)write('robots.txt','User-agent: *\nDisallow: /\n');
 function inventory(d,out=[]){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())inventory(p,out);else if(e.isFile())out.push({name:path.relative(absOut,p),bytes:fs.statSync(p).size});else throw Error('Non-regular artifact file');}return out;}
 const absOut=out;
 if(!production){
- const paths=['index.html','app.js','sw.js','tools_catalog.json','tools_catalog_lite.json','assets/stats-snapshot.json','assets/reviews-snapshot.json','assets/suggestions-status.json','assets/festival-nav.json','__/firebase/init.json','.well-known/assetlinks.json','robots.txt',...(authStaging?['cloudflare-auth-check.html','assets/js/cloudflare-auth-check.js']:[])];
+ const paths=['index.html','app.js','sw.js','tools_catalog.json','tools_catalog_lite.json','assets/stats-snapshot.json','assets/reviews-snapshot.json','assets/suggestions-status.json','assets/festival-nav.json','__/firebase/init.json','.well-known/assetlinks.json','robots.txt',...(authStaging?['cloudflare-auth-check.html','assets/js/cloudflare-auth-check-v3.js']:[])];
  const source=spawnSync('git',['rev-parse','HEAD'],{cwd,encoding:'utf8'}).stdout.trim();
  assert.match(source,/^[a-f0-9]{40}$/);
  put('staging-proof.json',{source,mode,entries:Object.fromEntries(paths.map(p=>['/'+p,createHash('sha256').update(fs.readFileSync(path.join(out,p))).digest('hex')]))});

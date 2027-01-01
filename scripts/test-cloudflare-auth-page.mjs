@@ -45,7 +45,7 @@ try{
  }finally{await ctx.close();}
  const owner=JSON.parse(fs.readFileSync('assets/js/admin-login.js','utf8').match(/const ADMIN_EMAILS\s*=\s*(\[[^\]]+\])/)[1])[0].toLowerCase();
  for(const candidate of [{email:owner,verified:true,pass:true},{email:'fixture@example.invalid',verified:true,pass:false},{email:owner,verified:false,pass:false}]){
-  const fixture=`(()=>{const u={emailVerified:${candidate.verified},getIdTokenResult:async()=>({claims:{email:${JSON.stringify(candidate.email)},email_verified:${candidate.verified},aud:'toolsmaya-web-46cb8',firebase:{sign_in_provider:'google.com'}}})};const a={currentUser:u,onAuthStateChanged:f=>{Promise.resolve().then(()=>f(u));return ()=>{}},getRedirectResult:async()=>({}),signOut:async()=>{}};window.firebase={initializeApp:()=>{},auth:()=>a};})();`;
+  const fixture=`(()=>{const u={uid:'fixture-user',emailVerified:${candidate.verified},getIdTokenResult:async()=>({claims:{email:${JSON.stringify(candidate.email)},email_verified:${candidate.verified},aud:'toolsmaya-web-46cb8',firebase:{sign_in_provider:'google.com'}}})};const a={currentUser:u,onAuthStateChanged:f=>{Promise.resolve().then(()=>f(u));return ()=>{}},getRedirectResult:async()=>({}),signOut:async()=>{}};window.firebase={initializeApp:()=>{},auth:()=>a};})();`;
   const {ctx,page,errors}=await visit(fixture);
   try{
     const prefix=candidate.pass?'PASS: verified authorized owner':'NOT AUTHORIZED';

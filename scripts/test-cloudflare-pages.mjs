@@ -13,7 +13,10 @@ const canonical=h=>h.match(/<link\s+[^>]*rel=["']canonical["'][^>]*href=["']([^"
 let checks=0;
 function check(v,msg){assert.ok(v,msg);checks++}
 async function ok(p){const r=await req(p);check(r.status===200,p+' HTTP '+r.status);check(/noindex/.test(r.headers.get('x-robots-tag')||''),p+' exposed to indexing');return r}
-const catalog=JSON.parse(fs.readFileSync('tools_catalog.json','utf8')).tools.filter(t=>t.status==='live');
+const allCatalog=JSON.parse(fs.readFileSync('tools_catalog.json','utf8')).tools.filter(t=>t.status==='live');
+const scope=JSON.parse(process.argv.find(x=>x.startsWith('--scope='))?.slice(8)||'[]');
+assert.ok(Array.isArray(scope)&&new Set(scope).size===scope.length&&scope.every(slug=>allCatalog.some(t=>t.slug===slug)),'Invalid selected scope');
+const catalog=scope.length?allCatalog.filter(t=>scope.includes(t.slug)):allCatalog;
 for(let i=0;i<catalog.length;i+=12)await Promise.all(catalog.slice(i,i+12).map(async t=>{
  const p='/tools/'+t.slug,h=await ok(p);
  check(canonical(await h.text())==='https://toolsmaya.com'+p,p+' canonical mismatch');
@@ -72,8 +75,8 @@ if(authStaging){
  const auth=await ok('/cloudflare-auth-check'),csp=auth.headers.get('content-security-policy')||'',html=await auth.text();
  check(/connect-src 'self' https:\/\/identitytoolkit\.googleapis\.com https:\/\/securetoken\.googleapis\.com/.test(csp),'Auth-only allowed origins missing');
  check(!/connect-src[^;]+(?:firestore| https:;)/.test(csp),'Auth-only preview exposes Firestore');
- check(html.includes('Auth-only staging check')&&html.includes('cloudflare-auth-check.js'),'Auth-only page absent');
- const js=await ok('/assets/js/cloudflare-auth-check.js');check(!(await js.text()).includes('firestore.googleapis.com'),'Auth helper contains Firestore endpoint');
+ check(html.includes('Auth-only staging check')&&html.includes('cloudflare-auth-check-v3.js'),'Auth-only page absent');
+ const js=await ok('/assets/js/cloudflare-auth-check-v3.js');check(!(await js.text()).includes('firestore.googleapis.com'),'Auth helper contains Firestore endpoint');
 }else { const r=await req('/cloudflare-auth-check');check(r.status===404,'Auth-only page leaked into non-auth artifact'); }
 
 const cat=await ok('/tools_catalog.json');check(cat.headers.get('access-control-allow-origin')==='*','catalog CORS changed');
