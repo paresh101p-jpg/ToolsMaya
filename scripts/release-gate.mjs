@@ -155,6 +155,20 @@ const ownerAuthCompatTransition={
 export function isOwnerAuthCompatMaintenanceOnly(changed,beforeDigest,afterDigest){
   return Object.entries(ownerAuthCompatTransition).every(([file,hashes])=>changed.includes(file)&&beforeDigest(file)===hashes[0]&&afterDigest(file)===hashes[1]);
 }
+// Exact private Character Manager HTML and JS pair only. Any unrelated shared-runtime bytes keep normal scope.
+const characterManagerTransition={
+  "assets/js/admin-festival-studio.js": [
+    "39ecffb9b5d347db8f42ad5942a68c08d073113c1d0965a483ff5831933d3d6c",
+    "95981e7993e86aebc210a5b8f63b0e20f0c16bd72209ab12051bc253c94f64e4"
+  ],
+  "admin-panels/festival.html": [
+    "3e32fd059cc982da9d6518a279e6b49950ee9783c6a244f611d906fcb2b4e514",
+    "626115169739201821620cebf527bb3944a352527c7e9a169ee0fc775ca98a02"
+  ]
+};
+export function isCharacterManagerMaintenanceOnly(changed,beforeDigest,afterDigest){
+  return Object.entries(characterManagerTransition).every(([file,hashes])=>changed.includes(file)&&beforeDigest(file)===hashes[0]&&afterDigest(file)===hashes[1]);
+}
 const digestBytes=bytes=>createHash('sha256').update(bytes).digest('hex');
 function priorFileDigest(base,file){
   const tree=git('ls-tree',base,'--',file);
@@ -189,6 +203,9 @@ export function affectedReleaseSlugs(base,allManaged=false){
   }
   if(isOwnerAuthCompatMaintenanceOnly(changed,f=>priorFileDigest(base,f),workingFileDigest)){
     for(const file of Object.keys(ownerAuthCompatTransition))changed.splice(changed.indexOf(file),1);
+  }
+  if(isCharacterManagerMaintenanceOnly(changed,f=>priorFileDigest(base,f),workingFileDigest)){
+    for(const file of Object.keys(characterManagerTransition))changed.splice(changed.indexOf(file),1);
   }
   // Package scripts-only changes do not change the installed dependency graph.
   // A lockfile or any other manifest change remains full-runtime scope.

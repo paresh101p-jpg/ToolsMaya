@@ -129,6 +129,31 @@
   .auth-card h2 { margin: 0; font-size: 20px; }
   .auth-card input { width: 100%; padding: 11px 13px; }
   .auth-err { color: #fca5a5; font-size: 12px; min-height: 16px; }
+  .media-manager h2 { margin:0; font-size:20px; }
+  .media-manager h3 { margin:0 0 10px; font-size:15px; }
+  .media-heading { justify-content:space-between; align-items:flex-start; }
+  .media-heading p { margin:6px 0; }
+  .media-actions { margin:12px 0; }
+  .media-actions label { display:grid; gap:4px; min-width:0; }
+  .media-editor { display:grid; grid-template-columns:minmax(0,1fr) minmax(170px,230px); gap:14px; padding:14px; border:1px solid var(--border); border-radius:14px; background:var(--panel2); }
+  .media-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:10px; margin:10px 0; align-items:end; }
+  .media-fields label { display:grid; gap:5px; min-width:0; font-size:12px; color:var(--muted); }
+  .media-fields input,.media-fields select,.media-actions select { width:100%; min-width:0; }
+  .media-preview { min-width:0; display:grid; justify-items:center; align-content:center; border:1px solid var(--border); border-radius:14px; background:var(--bg); padding:8px; }
+  .media-preview img { width:100%; max-width:220px; height:160px; object-fit:contain; }
+  .media-checklist { gap:6px; margin:10px 0; }
+  .media-checklist span { border:1px solid var(--border); border-radius:999px; padding:4px 8px; font-size:11px; color:var(--muted); }
+  .media-checklist span.complete { color:#6ee7b7; border-color:var(--accent); }
+  .media-clip-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:10px; }
+  .media-clip { border:1px solid var(--border); border-radius:14px; padding:10px; min-width:0; background:var(--panel2); }
+  .media-clip img { display:block; width:100%; height:100px; object-fit:contain; background:var(--bg); border-radius:9px; }
+  .media-clip p { margin:5px 0; overflow-wrap:anywhere; }
+  .media-clip .row { gap:5px; }
+  .media-clip button { padding:6px 8px; }
+  .media-preset { margin-top:16px; border-top:1px solid var(--border); padding-top:14px; }
+  .media-manager button:disabled { opacity:.45; cursor:not-allowed; }
+  #mediaMessage.warn { color:#fcd34d; }
+  @media(max-width:650px) { body { padding:10px; } .media-editor { grid-template-columns:1fr; } .media-heading>button { width:100%; } .media-actions>label { width:100%; } .grid { grid-template-columns:minmax(0,1fr); } #searchBox { min-width:0!important; width:100%; } }
   .hidden { display: none !important; }
   textarea { width: 100%; min-height: 100px; background: #0a1019; color: #93c5fd; border: 1px solid var(--border); border-radius: 12px; padding: 10px; font-family: ui-monospace, monospace; font-size: 12px; }
 </style>
@@ -143,52 +168,72 @@
     </div>
     <div class="row">
       <span class="sync-pill" id="syncPill">Auto-Sync Ready</span>
+    </div>
+  </header>
+
+  <section class="card media-manager" id="characterManager" aria-labelledby="characterHeading">
+    <div class="row media-heading"><div><h2 id="characterHeading">Character &amp; Animation Manager</h2><p class="sub">Change Maya’s look or create a new character for the app. Changes are saved as a draft until you publish.</p></div><button id="publishNavBtn" class="primary">Publish to App</button></div>
+    <div class="row"><span id="mediaDraftState" class="sync-pill" role="status">Checking saved draft…</span><button id="refreshNavBtn">Reload Published Version</button></div>
+    <p id="navPublishStatus" class="sub" role="status">Dynamic app publication not checked.</p>
+    <p id="mediaMessage" class="sub" role="status" aria-live="polite"></p>
+    <div class="row media-actions">
+      <button id="importMayaBtn" class="primary">Change Maya Look</button>
+      <button id="newCharacterBtn">Add New Character</button>
+      <label>Choose character <select id="characterSelect"></select></label>
+      <button id="defaultMediaBtn">Set as Main Character</button>
+      <button id="deleteCharacterBtn" class="danger">Delete Character</button>
+    </div>
+    <div class="media-editor">
+      <div>
+        <h3 id="mediaEditorTitle">Character details</h3>
+        <div class="media-fields">
+          <label>Character ID (optional for new characters)<input id="mediaCharacter" placeholder="Created from display name" maxlength="48"></label>
+          <label>Display name<input id="mediaLabel" placeholder="My character" maxlength="60"></label>
+          <button id="saveCharacterBtn">Save Character Name</button>
+          <label>Animation<select id="mediaRole"></select></label>
+          <label>Animation length (milliseconds)<input id="mediaDuration" type="number" min="250" max="15000" value="3000"></label>
+          <label>Facing direction<select id="mediaFacing"><option>right</option><option>left</option><option>front</option></select></label>
+          <label>Choose animated WebP file<input id="mediaFile" type="file" accept="image/webp"></label>
+        </div>
+        <div class="row"><button id="uploadClipBtn" class="primary">Add or Replace Animation</button><button id="saveClipBtn">Save Animation Details</button></div>
+        <p class="sub">Use an animated WebP (64–1024 px, max 2 MB). Walk and Wave are required. For a consistent new look, replace all desired animations. Uploading never publishes the draft.</p>
+      </div>
+      <div class="media-preview"><img id="mediaPreview" alt="Selected animation preview" width="220" height="160"><p id="mediaPreviewLabel" class="sub">Choose an animation to preview.</p></div>
+    </div>
+    <p id="mediaSummary" class="sub"></p>
+    <div id="mediaChecklist" class="row media-checklist" aria-label="Animation completion checklist"></div>
+    <div id="mediaClipList" class="media-clip-list" aria-label="Character animation list"></div>
+    <div class="media-preset">
+      <h3>Festival character and animations</h3>
+      <div class="media-fields">
+        <label>Festival<select id="mediaFestival"></select></label>
+        <label>Animations (comma separated IDs)<input id="mediaActions" placeholder="walk,wave,dance"></label>
+        <label>Animation pace<select id="mediaPace"><option>normal</option><option>gentle</option><option>festive</option></select></label>
+      </div>
+      <p id="mediaPresetStatus" class="sub"></p>
+      <div class="row"><button id="applyPresetBtn">Set Character for Festival</button><button id="removePresetBtn">Clear Festival Character</button></div>
+    </div>
+    <p class="sub">Deleting removes only the editable draft reference; published content stays unchanged until you publish. Built-in Maya files remain available as app fallback. Older app versions use the static festival snapshot.</p>
+  </section>
+  <div class="card">
+    <h2 style="font-size:18px;margin:0 0 10px">Festival Schedule Controls</h2>
+    <div class="row" style="margin-bottom:12px">
       <button class="primary" id="autoAllBtn" title="Enable all festivals with 3 days before to 1 day after (local draft first)">⚡ Auto-Tick All (3d Before → 1d After)</button>
       <button id="retryDraftBtn">Save Legacy Firebase</button>
-      <button id="publishNavBtn" class="primary">Publish Navigation to App</button>
-      <button id="refreshNavBtn">Reload App Publication</button>
       <button id="reloadCloudBtn">Reload Cloud</button>
       <button id="refreshPublishedBtn">Refresh Published Status</button>
       <button id="themeBtn">Light / Dark Pill</button>
       <button class="danger" id="logoutBtn">Logout</button>
     </div>
-  </header>
-
-  <div class="card">
     <div class="row" style="justify-content:space-between;">
       <b>All Festival Cards (<span id="catCount">0</span>) | Scheduled: <span id="schedCount">0</span></b>
       <input id="searchBox" placeholder="Search Diwali, New Year, July 4th, Eid, Christmas..." style="min-width:280px;" />
     </div>
     <div class="live-summary" id="liveSummary"></div>
     <p id="publishedStatus" class="sub" role="status">Published configuration not checked.</p>
-    <p id="navPublishStatus" class="sub" role="status">Dynamic app publication not checked.</p>
+
     <div class="chips" id="regionChips"></div>
     <div class="grid" id="catalogGrid"></div>
-  </div>
-
-  <div class="card">
-    <h2>Navigation characters &amp; animation clips</h2>
-    <p class="sub">Upload animated WebP only (64–1024 px, up to 2 MB each). Add at least walk and wave per character. Uploading a clip does not publish a character; review and use Publish Navigation to App. New app versions use authenticated published configuration; older apps retain the static festival snapshot.</p>
-    <div class="row">
-      <label>Character ID <input id="mediaCharacter" placeholder="maya-new" maxlength="48"></label>
-      <label>Display label <input id="mediaLabel" placeholder="Maya" maxlength="60"></label>
-      <label>Role <select id="mediaRole"></select></label>
-      <label>Duration (ms) <input id="mediaDuration" type="number" min="250" max="15000" value="3000"></label>
-      <label>Facing <select id="mediaFacing"><option>right</option><option>left</option><option>front</option></select></label>
-      <label>WebP clip <input id="mediaFile" type="file" accept="image/webp"></label>
-      <button id="uploadClipBtn">Upload Immutable Clip</button>
-      <button id="importMayaBtn">Use Existing Maya Clips (no upload)</button>
-    </div>
-    <img id="mediaPreview" alt="Character preview" style="max-width:160px;max-height:160px" src="/assets/maya-3d/walk.webp">
-    <p id="mediaSummary" class="sub"></p>
-    <div class="row">
-      <label>Festival <select id="mediaFestival"></select></label>
-      <label>Actions (comma separated roles) <input id="mediaActions" placeholder="walk,wave,dance"></label>
-      <label>Pace <select id="mediaPace"><option>normal</option><option>gentle</option><option>festive</option></select></label>
-      <button id="applyPresetBtn">Set Festival Character</button>
-      <button id="removePresetBtn">Clear Festival Character</button>
-      <button id="defaultMediaBtn">Set Default Character</button>
-    </div>
   </div>
 
   <div class="card">
@@ -201,6 +246,6 @@
 </div>
 
 <script src="/assets/js/admin-owner-auth-v1.js"></script>
-<script src="/assets/js/admin-festival-studio.js?v=20270101b"></script>
+<script src="/assets/js/admin-festival-studio.js?v=20270101c"></script>
 </body>
 </html>

@@ -148,7 +148,7 @@ let localDirty = localStorage.getItem("tm_admin_pending_sync") === "1";
 let sessionEpoch = 0, initialLoad=null;
 let navigationEtag=null,navigationReady=false,navigationBusy=false,navigationPublishedAt=0,navigationRead=null;
 let mediaDraft=null;
-try {const raw=JSON.parse(localStorage.getItem("tm_admin_navigation_media")||"null");if(raw&&raw.version===1)mediaDraft=raw;}catch{}
+try {const raw=JSON.parse(localStorage.getItem("tm_admin_navigation_media")||"null");if(raw&&raw.version===1&&raw.characters&&raw.presets&&typeof raw.characters==="object"&&typeof raw.presets==="object")mediaDraft=raw;}catch{}
 let navigationDraftRot=120, navPublishedSchedules=null, navPublishedRotationSec=120, navConfirmedAt=0;
 const allowedRoles="walk walk2 walk3 run wave namaste point hair dance dancestep spin dupatta sit lotus sitfloor smilewalk fall1 fall2 idle jump".split(" ");
 // Exact immutable baseline digests of the already-hosted Maya clips.
@@ -156,20 +156,188 @@ const existingMayaClips={"walk":{"url":"/assets/maya-3d/walk.webp","sha256":"f5a
 const validMediaId=x=>typeof x==="string"&&/^[a-z0-9_-]{1,48}$/.test(x)&&!["__proto__","constructor","prototype"].includes(x);
 const canonicalOrigin=location.origin==="https://toolsmaya.com";
 const mediaUrl=x=>typeof x==="string"&&(/^\/assets\/maya-3d\/[a-z0-9_/-]+\.webp$/.test(x)||/^\/api\/navigation-media\/[a-z0-9_-]{1,48}\/[a-f0-9]{32}\/[a-z0-9_-]{1,48}\.webp$/.test(x));
+const mediaEl=id=>document.getElementById(id);
+const roleNames={walk:"Walk",walk2:"Walk (style 2)",walk3:"Walk (style 3)",run:"Run",wave:"Wave hello",namaste:"Namaste",point:"Point",hair:"Hair movement",dance:"Dance",dancestep:"Dance step",spin:"Spin",dupatta:"Dupatta movement",sit:"Sit",lotus:"Lotus pose",sitfloor:"Sit on floor",smilewalk:"Smile and walk",fall1:"Fall (style 1)",fall2:"Fall (style 2)",idle:"Idle",jump:"Jump"};
+let selectedMedia="maya";
+const completeCharacter=c=>!!c?.clips?.walk&&!!c?.clips?.wave;
+const characterFor=id=>mediaDraft&&Object.hasOwn(mediaDraft.characters,id)?mediaDraft.characters[id]:null;
+const displayedCharacter=id=>characterFor(id)||(id==="maya"?{label:"Maya (built-in)",clips:existingMayaClips}:null);
 function mediaForDraft(){
   if(!mediaDraft)mediaDraft={version:1,updatedAtMs:Date.now(),defaultCharacter:"maya",characters:{},presets:{}};
   return mediaDraft;
 }
+function mediaMessage(message,warn=false){
+  mediaEl("mediaMessage").textContent=message;
+  mediaEl("mediaMessage").classList.toggle("warn",warn);
+}
+function repairDefault(){
+  if(!mediaDraft)return;
+  const ids=Object.keys(mediaDraft.characters);
+  if(!ids.length){mediaDraft=null;return;}
+  if(completeCharacter(characterFor(mediaDraft.defaultCharacter)))return;
+  mediaDraft.defaultCharacter=completeCharacter(characterFor("maya"))?"maya":ids.find(id=>completeCharacter(characterFor(id)))||ids[0];
+}
+function validateMedia(m){
+  if(m===null)return "";
+  if(!m||m.version!==1||!m.characters||!m.presets||Array.isArray(m.characters)||Array.isArray(m.presets))return "Invalid character manifest.";
+  const ids=Object.keys(m.characters),presets=Object.entries(m.presets);
+  if(!ids.length||ids.length>8||!ids.includes(m.defaultCharacter))return "Choose a valid main character (maximum 8 characters).";
+  for(const id of ids){
+    const c=m.characters[id];
+    if(!validMediaId(id)||!c||typeof c.label!=="string"||!c.label||c.label.length>60||!completeCharacter(c))return "Add Walk and Wave to "+(c?.label||id)+" before publishing, or delete that incomplete character.";
+    const clips=Object.entries(c.clips);
+    if(clips.length>20)return "Maximum 20 animations per character.";
+    for(const [role,a] of clips){
+      if(!allowedRoles.includes(role)||!a||!mediaUrl(a.url)||!/^([a-f0-9]{64})$/.test(a.sha256)||a.mime!=="image/webp"||!Number.isInteger(a.bytes)||a.bytes<1||a.bytes>2000000||!Number.isInteger(a.width)||a.width<64||a.width>1024||!Number.isInteger(a.height)||a.height<64||a.height>1024||!Number.isInteger(a.durationMs)||a.durationMs<250||a.durationMs>15000||!["right","left","front"].includes(a.facing))return "Invalid animation details for "+role+".";
+    }
+  }
+  if(presets.length>128)return "Maximum 128 festival character settings.";
+  for(const [festival,p] of presets){const c=m.characters[p?.characterId];if(!validMediaId(festival)||!c||!Array.isArray(p.actions)||new Set(p.actions).size!==p.actions.length||p.actions.some(a=>!Object.hasOwn(c.clips,a)||["fall1","fall2"].includes(a))||!["gentle","normal","festive"].includes(p.pace))return "Review festival character settings before publishing.";}
+  return new TextEncoder().encode(JSON.stringify(m)).length>96*1024?"Character manifest is too large.":"";
+}
+function refreshMediaState(){
+  const invalid=validateMedia(mediaDraft),busy=navigationBusy||!!navigationRead;
+  const pill=mediaEl("mediaDraftState");
+  pill.textContent=localDirty?(invalid?"Draft saved · incomplete":"Draft saved · not published"):"No unpublished changes";
+  pill.classList.toggle("warn",localDirty||!!invalid);
+  mediaEl("publishNavBtn").disabled=busy||!adminIdToken||!navigationReady||!!invalid;
+  mediaEl("publishNavBtn").title=invalid||(!navigationReady?"Reload published version first.":"Publish all festival and character draft changes");
+  mediaEl("uploadClipBtn").disabled=busy||!adminIdToken||!navigationReady;
+  mediaEl("refreshNavBtn").disabled=busy||!adminIdToken;
+  for(const id of ["importMayaBtn","newCharacterBtn","saveCharacterBtn","saveClipBtn","applyPresetBtn","removePresetBtn","defaultMediaBtn","deleteCharacterBtn","characterSelect"])mediaEl(id).disabled=busy||!adminIdToken;
+  mediaEl("deleteCharacterBtn").disabled=busy||!adminIdToken||!characterFor(selectedMedia);
+  mediaEl("defaultMediaBtn").disabled=busy||!adminIdToken||!completeCharacter(characterFor(selectedMedia));
+  if(invalid&&localDirty&&!mediaEl("mediaMessage").textContent)mediaMessage(invalid,true);
+}
 function rememberMedia(){
+  repairDefault();
+  if(mediaDraft)mediaDraft.updatedAtMs=Date.now();
   localStorage.setItem("tm_admin_navigation_media",JSON.stringify(mediaDraft));
   saveAndAutoSync();refreshMediaUI();renderCatalog();
 }
+function showPreview(id,role){
+  const a=displayedCharacter(id)?.clips?.[role],img=mediaEl("mediaPreview");
+  if(a&&mediaUrl(a.url)){img.src=a.url;img.alt=(roleNames[role]||role)+" preview";mediaEl("mediaPreviewLabel").textContent=(roleNames[role]||role)+" · "+a.durationMs+" ms · "+a.facing;}
+  else{img.removeAttribute("src");img.alt="No animation selected";mediaEl("mediaPreviewLabel").textContent="Choose an animation to preview.";}
+}
+function showPreset(){
+  const p=mediaDraft?.presets?.[mediaEl("mediaFestival").value];
+  mediaEl("mediaActions").value=p?.actions?.join(",")||"";
+  mediaEl("mediaPace").value=p?.pace||"normal";
+  mediaEl("mediaPresetStatus").textContent=p?"Current draft: "+(characterFor(p.characterId)?.label||p.characterId):"No custom character for this festival; main character is used.";
+}
+function selectMedia(id,{reset=true}={}){
+  selectedMedia=id;
+  const c=displayedCharacter(id);
+  if(reset){mediaEl("mediaCharacter").value=id;mediaEl("mediaLabel").value=id==="maya"&&!characterFor(id)?"Maya":c?.label||"";mediaEl("mediaRole").value="walk";mediaEl("mediaDuration").value=c?.clips?.walk?.durationMs||3000;mediaEl("mediaFacing").value=c?.clips?.walk?.facing||"right";mediaEl("mediaFile").value="";showPreview(id,"walk");}
+  refreshMediaUI();showPreset();
+}
+function editClip(id,role,replace=false){
+  if(navigationBusy||navigationRead)return;
+  if(id==="maya"&&!characterFor(id))importExistingMaya();
+  if(id)selectMedia(id);
+  const a=displayedCharacter(id)?.clips?.[role];
+  mediaEl("mediaRole").value=role;
+  mediaEl("mediaDuration").value=a?.durationMs||3000;
+  mediaEl("mediaFacing").value=a?.facing||"front";
+  showPreview(id,role);
+  mediaMessage(replace?"Choose your new animated WebP and click Add or Replace Animation. Existing animation stays until the upload succeeds.":"Change animation length or facing direction, then click Save Animation Details.");
+  (replace?mediaEl("mediaFile"):mediaEl("mediaDuration")).focus();
+}
 function refreshMediaUI(){
-  const summary=document.getElementById("mediaSummary"),preset=document.getElementById("mediaFestival");
-  summary.textContent=mediaDraft?Object.entries(mediaDraft.characters).map(([id,c])=>id+" ("+Object.keys(c.clips).length+" clips)").join(", ")||"No remote character; bundled Maya remains." :"No remote character; bundled Maya remains.";
+  const summary=mediaEl("mediaSummary"),preset=mediaEl("mediaFestival"),rows=mediaEl("mediaRole"),selector=mediaEl("characterSelect");
   if(!preset.options.length)for(const f of FESTIVALS){const o=document.createElement("option");o.value=f.id;o.textContent=f.name;preset.appendChild(o);}
-  const rows=document.getElementById("mediaRole");
-  if(!rows.options.length)for(const role of allowedRoles){const o=document.createElement("option");o.value=role;o.textContent=role;rows.appendChild(o);}
+  if(!rows.options.length)for(const role of allowedRoles){const o=document.createElement("option");o.value=role;o.textContent=roleNames[role]+" ("+role+")";rows.appendChild(o);}
+  const options=["maya",...Object.keys(mediaDraft?.characters||{}).filter(id=>id!=="maya")];
+  if(selectedMedia&&!options.includes(selectedMedia))options.push(selectedMedia);
+  if(!selectedMedia)options.push("");
+  selector.replaceChildren();
+  for(const id of options){const o=document.createElement("option");o.value=id;o.textContent=characterFor(id)?.label||(id==="maya"?"Maya (built-in fallback)":id||"New character");selector.appendChild(o);}
+  selector.value=selectedMedia;
+  const c=displayedCharacter(selectedMedia),clips=c?.clips||{},count=Object.keys(clips).length;
+  summary.textContent=(c?c.label+" ("+count+" clips)":"New character: add animations")+(characterFor(selectedMedia)?(mediaDraft.defaultCharacter===selectedMedia?" · Main character":" · Editable draft"):(selectedMedia==="maya"?" · Built-in fallback (not a custom publication)":""))+" · "+Object.keys(mediaDraft?.characters||{}).length+"/8 custom characters";
+  mediaEl("mediaEditorTitle").textContent=selectedMedia==="maya"&&!characterFor("maya")?"Maya built-in look":c?"Edit "+c.label:"Create a new character";
+  const checklist=mediaEl("mediaChecklist"),list=mediaEl("mediaClipList");checklist.replaceChildren();list.replaceChildren();
+  for(const role of allowedRoles){
+    const a=clips[role],required=role==="walk"||role==="wave",badge=document.createElement("span");
+    badge.textContent=(a?"✓ ":"○ ")+roleNames[role]+(required?" *":"");if(a)badge.className="complete";checklist.appendChild(badge);
+    const tile=document.createElement("article");tile.className="media-clip";tile.dataset.role=role;
+    const heading=document.createElement("b");heading.textContent=roleNames[role]+(required?" (required)":"");tile.appendChild(heading);
+    if(a&&mediaUrl(a.url)){const img=document.createElement("img");img.src=a.url;img.alt=roleNames[role];img.loading="lazy";img.width=160;img.height=100;tile.appendChild(img);}
+    const meta=document.createElement("p");meta.className="sub";meta.textContent=a?a.durationMs+" ms · "+a.facing+" · "+(a.url.startsWith("/assets/")?"Built-in asset":"Uploaded"):"Not added";tile.appendChild(meta);
+    const actions=document.createElement("div");actions.className="row";
+    const button=(name,fn,disabled=false,danger=false)=>{const b=document.createElement("button");b.type="button";b.textContent=name;b.disabled=disabled||navigationBusy||!!navigationRead||!adminIdToken;if(danger)b.className="danger";b.onclick=fn;actions.appendChild(b);return b;};
+    if(a){button("Preview",()=>showPreview(selectedMedia,role));button("Edit",()=>editClip(selectedMedia,role));button("Replace",()=>editClip(selectedMedia,role,true));const del=button("Delete",()=>deleteClip(selectedMedia,role),required,true);if(required)del.title="Walk and Wave are required. Replace this animation or delete the whole custom character.";}
+    else button("Add",()=>editClip(selectedMedia,role,true));
+    if(selectedMedia==="maya"&&characterFor("maya")&&existingMayaClips[role]&&JSON.stringify(a)!==JSON.stringify(existingMayaClips[role]))button("Restore Original",()=>restoreOriginal(role));
+    tile.appendChild(actions);list.appendChild(tile);
+  }
+  refreshMediaState();
+}
+function canEditMedia(){if(navigationBusy||navigationRead||!adminIdToken){mediaMessage("Wait for the current operation to finish.",true);return false;}return true;}
+function newCharacter(){
+  if(!canEditMedia())return;
+  selectMedia("");mediaEl("mediaCharacter").focus();mediaMessage("Enter a display name (we can create the ID), then add Walk, Wave and the other animations you want.");
+}
+function formCharacter(){
+  let id=mediaEl("mediaCharacter").value.trim();const label=mediaEl("mediaLabel").value.trim();
+  if(!id&&!selectedMedia&&label){
+    const base=label.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"character";
+    id=base;let n=2;while(id==="maya"||characterFor(id)||!validMediaId(id))id=base+"-"+n++;
+    mediaEl("mediaCharacter").value=id;
+  }
+  if(!selectedMedia&&(id==="maya"||characterFor(id))){mediaMessage("That character already exists. Select it from the character list instead.",true);return null;}
+  if(!validMediaId(id)||!label||label.length>60){mediaMessage("Enter a short character ID (letters, numbers, hyphens) and display name.",true);return null;}
+  if(selectedMedia&&selectedMedia!==id&&characterFor(selectedMedia)){mediaMessage("Character IDs cannot be renamed. Choose Add New Character instead.",true);return null;}
+  if(!characterFor(id)&&Object.keys(mediaDraft?.characters||{}).length>=8){mediaMessage("Maximum 8 custom characters.",true);return null;}
+  return {id,label};
+}
+function editableCharacter(id,label){
+  const draft=mediaForDraft();
+  if(!Object.hasOwn(draft.characters,id))draft.characters[id]={label,clips:id==="maya"?structuredClone(existingMayaClips):{}};
+  return draft.characters[id];
+}
+function saveCharacterName(){
+  if(!canEditMedia())return;
+  const f=formCharacter();if(!f)return;
+  editableCharacter(f.id,f.label).label=f.label;selectedMedia=f.id;rememberMedia();mediaMessage("Character name saved to draft.");
+}
+function formClip(){
+  const f=formCharacter(),role=mediaEl("mediaRole").value,durationMs=Number(mediaEl("mediaDuration").value),facing=mediaEl("mediaFacing").value;
+  if(!f)return null;
+  if(!allowedRoles.includes(role)||!Number.isInteger(durationMs)||durationMs<250||durationMs>15000||!["right","left","front"].includes(facing)){mediaMessage("Choose an animation, duration from 250–15000 ms, and facing direction.",true);return null;}
+  return {...f,role,durationMs,facing};
+}
+function saveClipDetails(){
+  if(!canEditMedia())return;
+  const f=formClip();if(!f)return;
+  if(!displayedCharacter(f.id)?.clips?.[f.role])return mediaMessage("Add a WebP animation first.",true);
+  const c=editableCharacter(f.id,f.label);c.label=f.label;Object.assign(c.clips[f.role],{durationMs:f.durationMs,facing:f.facing});
+  selectedMedia=f.id;rememberMedia();showPreview(f.id,f.role);mediaMessage("Animation details saved to draft.");
+}
+function deleteClip(id,role){
+  if(!canEditMedia())return;
+  if(["walk","wave"].includes(role))return mediaMessage("Walk and Wave are required. Replace them or delete the whole character.",true);
+  if(!displayedCharacter(id)?.clips?.[role])return;
+  if(!confirm("Delete "+roleNames[role]+" from this character draft? Any festival using it will have that action removed. Published content stays unchanged until you publish."))return;
+  const c=editableCharacter(id,displayedCharacter(id).label==="Maya (built-in)"?"Maya":displayedCharacter(id).label);delete c.clips[role];
+  for(const p of Object.values(mediaDraft.presets))if(p.characterId===id)p.actions=p.actions.filter(a=>a!==role);
+  rememberMedia();showPreset();showPreview(id,"walk");mediaMessage("Animation removed from draft; published animation and stored file are unchanged.");
+}
+function restoreOriginal(role){
+  if(!canEditMedia()||!characterFor("maya")||!existingMayaClips[role])return;
+  if(!confirm("Restore Maya’s original "+roleNames[role]+" animation in this draft?"))return;
+  characterFor("maya").clips[role]=structuredClone(existingMayaClips[role]);
+  rememberMedia();showPreview("maya",role);mediaMessage("Maya’s original animation restored locally.");
+}
+function deleteCharacter(){
+  if(!canEditMedia())return;
+  const id=selectedMedia,c=characterFor(id);if(!c)return;
+  if(!confirm("Delete "+c.label+" from the draft? Its festival selections will be cleared. The app uses another main character or built-in Maya after publishing."))return;
+  delete mediaDraft.characters[id];
+  for(const [f,p] of Object.entries(mediaDraft.presets))if(p.characterId===id)delete mediaDraft.presets[f];
+  repairDefault();selectedMedia=mediaDraft?.defaultCharacter||"maya";rememberMedia();selectMedia(selectedMedia);
+  mediaMessage("Character removed from draft. No stored animation files were deleted.");
 }
 async function loadNavigationConfig({force=false}={}){
   if(!canonicalOrigin||!adminIdToken||navigationReady&&!force)return;
@@ -183,29 +351,30 @@ async function loadNavigationConfig({force=false}={}){
       if(!r.ok)throw Error("HTTP "+r.status);
       const data=await r.json(),tag=r.headers.get("etag");
       if(epoch!==sessionEpoch)return;
-      if(!tag||data.version!==1||!validPayload(data.festival)||!Number.isSafeInteger(data.updatedAtMs)||data.updatedAtMs<navigationPublishedAt)throw Error("Invalid or regressed publication");
+      if(!tag||data.version!==1||!validPayload(data.festival)||validateMedia(data.media)||!Number.isSafeInteger(data.updatedAtMs)||data.updatedAtMs<navigationPublishedAt)throw Error("Invalid or regressed publication");
       navigationEtag=tag;navigationReady=true;navigationPublishedAt=data.updatedAtMs;
       navPublishedSchedules=data.festival.schedules.map(x=>({...x,enabled:x.enabled!==false}));navPublishedRotationSec=data.festival.rotationIntervalSeconds;navConfirmedAt=data.updatedAtMs;
-      navigationDraftRot=data.festival.rotationIntervalSeconds;
       if(!localDirty){
+        navigationDraftRot=data.festival.rotationIntervalSeconds;
         schedules=data.festival.schedules.map(x=>({...x,enabled:x.enabled!==false}));
         mediaDraft=data.media||null;
         localStorage.setItem("tm_admin_fest_schedules",JSON.stringify(schedules));
         localStorage.setItem("tm_admin_navigation_media",JSON.stringify(mediaDraft));
-        renderCatalog();refreshDraftUI();refreshMediaUI();
+        selectMedia(mediaDraft?.defaultCharacter||"maya");renderCatalog();refreshDraftUI();
       }
       refreshStatusBadges();
       document.getElementById("navPublishStatus").textContent="New app configuration published: "+new Date(navigationPublishedAt).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST. Devices update on their next cached refresh.";
     }catch{navigationReady=false;document.getElementById("navPublishStatus").textContent="Dynamic publishing endpoint unavailable. Draft retained; static CDN fallback unchanged.";}
-  })().finally(()=>{navigationRead=null;});
+  })().finally(()=>{navigationRead=null;refreshMediaUI();});
   return navigationRead;
 }
 async function publishNavigation(){
-  if(navigationBusy||!canonicalOrigin||!adminIdToken||!navigationReady)return setSyncStatus("Dynamic publisher unavailable; reload status first.",true);
+  if(navigationBusy||navigationRead||!canonicalOrigin||!adminIdToken||!navigationReady)return mediaMessage("App publishing is unavailable; reload published version first.",true);
   const saved=revision,epoch=sessionEpoch,now=Date.now(),festival=buildPayload(now);
-  const media=mediaDraft&&Object.keys(mediaDraft.characters).length?{...mediaDraft,updatedAtMs:now}:null;
+  const media=mediaDraft?{...structuredClone(mediaDraft),updatedAtMs:now}:null;
+  const invalid=validateMedia(media);if(invalid)return mediaMessage(invalid,true);
   if(!validPayload(festival))return setSyncStatus("Invalid festival configuration; no publish.",true);
-  navigationBusy=true;document.getElementById("publishNavBtn").disabled=true;
+  navigationBusy=true;refreshMediaUI();
   try{
     const token=await currentToken();
     if(!token||epoch!==sessionEpoch)throw Error("Owner authorization required");
@@ -216,19 +385,17 @@ async function publishNavigation(){
     if(!r.ok||!data.accepted||typeof data.etag!=="string")throw Error(data.error||"Publish failed");
     navigationEtag=data.etag;navigationPublishedAt=data.updatedAtMs;
     if(saved===revision){localDirty=false;localStorage.removeItem("tm_admin_pending_sync");}
-    setSyncStatus("Publication accepted. Devices refresh on their next cache check.",false);
+    setSyncStatus("Publication accepted. Devices refresh on their next cache check.",false);mediaMessage("Publication accepted. Devices refresh on their next cache check.");
     document.getElementById("navPublishStatus").textContent="Publication accepted: "+new Date(data.updatedAtMs).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST. Global propagation and app refresh are not instantaneous.";
-  }catch(e){navigationReady=false;setSyncStatus("Publish not confirmed: "+String(e.message||"retry after reload").slice(0,160),true);}
-  finally{navigationBusy=false;document.getElementById("publishNavBtn").disabled=false;}
+  }catch(e){navigationReady=false;mediaMessage("Publish not confirmed: "+String(e.message||"retry after reload").slice(0,160),true);setSyncStatus("Publish not confirmed; reload published version.",true);}
+  finally{navigationBusy=false;refreshMediaUI();}
 }
 async function uploadClip(){
-  if(navigationBusy||!canonicalOrigin||!adminIdToken||!navigationReady)return setSyncStatus("Dynamic publisher unavailable; reload status first.",true);
-  const char=document.getElementById("mediaCharacter").value.trim(),label=document.getElementById("mediaLabel").value.trim(),role=document.getElementById("mediaRole").value;
-  const durationMs=Number(document.getElementById("mediaDuration").value),facing=document.getElementById("mediaFacing").value,file=document.getElementById("mediaFile").files[0];
-  if(!validMediaId(char)||!label||label.length>60||!allowedRoles.includes(role)||!Number.isInteger(durationMs)||durationMs<250||durationMs>15000||!file||file.size>2000000||file.size<30)return setSyncStatus("Choose a valid character, animation role and WebP under 2 MB.",true);
-  const draft=mediaForDraft();
-  if(!Object.hasOwn(draft.characters,char)&&Object.keys(draft.characters).length>=8)return setSyncStatus("Maximum 8 remote characters.",true);
-  const epoch=sessionEpoch;navigationBusy=true;document.getElementById("uploadClipBtn").disabled=true;
+  if(!canEditMedia()||!canonicalOrigin||!navigationReady)return mediaMessage("Upload unavailable; reload published version first.",true);
+  const f=formClip(),file=mediaEl("mediaFile").files[0];
+  if(!f)return;
+  if(!file||file.size>2000000||file.size<30)return mediaMessage("Choose an animated WebP file under 2 MB.",true);
+  const {id:char,label,role,durationMs,facing}=f,epoch=sessionEpoch;navigationBusy=true;refreshMediaUI();
   try{
     const bytes=await file.arrayBuffer();
     const sha=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
@@ -237,37 +404,32 @@ async function uploadClip(){
     const r=await fetch(url,{method:"PUT",headers:{Authorization:"Bearer "+token,"Content-Type":"image/webp"},body:bytes});
     const x=await r.json();
     if(epoch!==sessionEpoch)return;
-    if(!r.ok||x.url!==url||x.sha256!==sha||x.bytes!==bytes.byteLength||x.mime!=="image/webp")throw Error(x.error||"Upload not confirmed");
-    const c=Object.hasOwn(draft.characters,char)?draft.characters[char]:{label,clips:{}};c.label=label;
+    if(!r.ok||x.url!==url||x.sha256!==sha||x.bytes!==bytes.byteLength||x.mime!=="image/webp"||!Number.isInteger(x.width)||x.width<64||x.width>1024||!Number.isInteger(x.height)||x.height<64||x.height>1024)throw Error(x.error||"Upload not confirmed");
+    const c=editableCharacter(char,label);c.label=label;
     c.clips[role]={url,sha256:sha,mime:x.mime,bytes:x.bytes,width:x.width,height:x.height,durationMs,facing};
-    draft.characters[char]=c;
-    if(!Object.hasOwn(draft.characters,draft.defaultCharacter))draft.defaultCharacter=char;
-    document.getElementById("mediaPreview").src=url;rememberMedia();
-    setSyncStatus("Clip uploaded to immutable storage. Add walk and wave, then publish draft.",false);
-  }catch(e){setSyncStatus("Upload not confirmed: "+String(e.message||"unknown error").slice(0,160),true);}
-  finally{navigationBusy=false;document.getElementById("uploadClipBtn").disabled=false;}
+    selectedMedia=char;rememberMedia();mediaEl("mediaFile").value="";showPreview(char,role);
+    mediaMessage("Animation saved to draft. Publish when ready.");
+  }catch(e){mediaMessage("Upload not confirmed: "+String(e.message||"unknown error").slice(0,160),true);}
+  finally{navigationBusy=false;refreshMediaUI();}
 }
 function applyMediaPreset(){
-  const draft=mediaForDraft(),characterId=document.getElementById("mediaCharacter").value.trim(),festival=document.getElementById("mediaFestival").value;
-  const actions=document.getElementById("mediaActions").value.split(",").map(x=>x.trim()).filter(Boolean);
-  const pace=document.getElementById("mediaPace").value;
-  const c=Object.hasOwn(draft.characters,characterId)?draft.characters[characterId]:null;
-  if(!c||!c.clips.walk||!c.clips.wave||actions.some(a=>!allowedRoles.includes(a)||["fall1","fall2"].includes(a)||!Object.hasOwn(c.clips,a))||new Set(actions).size!==actions.length)return setSyncStatus("Character needs walk and wave; select uploaded action roles only.",true);
-  draft.presets[festival]={characterId,actions,pace};rememberMedia();
+  if(!canEditMedia())return;
+  const characterId=selectedMedia,festival=mediaEl("mediaFestival").value,c=characterFor(characterId);
+  const actions=mediaEl("mediaActions").value.split(",").map(x=>x.trim()).filter(Boolean),pace=mediaEl("mediaPace").value;
+  if(!completeCharacter(c)||!validMediaId(festival)||actions.some(a=>!allowedRoles.includes(a)||["fall1","fall2"].includes(a)||!Object.hasOwn(c.clips,a))||new Set(actions).size!==actions.length||!["normal","gentle","festive"].includes(pace))return mediaMessage("Select a saved character with Walk and Wave and enter its available animation IDs (no fall actions).",true);
+  if(!Object.hasOwn(mediaDraft.presets,festival)&&Object.keys(mediaDraft.presets).length>=128)return mediaMessage("Maximum 128 festival character settings.",true);
+  mediaDraft.presets[festival]={characterId,actions,pace};rememberMedia();showPreset();mediaMessage("Festival character saved to draft.");
 }
 function importExistingMaya(){
-  const draft=mediaForDraft();
-  if(!Object.hasOwn(draft.characters,"maya")&&Object.keys(draft.characters).length>=8)return setSyncStatus("Maximum 8 remote characters.",true);
-  const old=Object.hasOwn(draft.characters,"maya")?draft.characters.maya:{label:"Maya",clips:{}};
-  draft.characters.maya={label:old.label,clips:{...existingMayaClips,...old.clips}};
-  if(!Object.hasOwn(draft.characters,draft.defaultCharacter))draft.defaultCharacter="maya";
-  document.getElementById("mediaCharacter").value="maya";document.getElementById("mediaLabel").value="Maya";
-  rememberMedia();setSyncStatus("Existing static Maya clips added locally; no upload needed.",false);
+  if(!canEditMedia())return;
+  if(!characterFor("maya")&&Object.keys(mediaDraft?.characters||{}).length>=8)return mediaMessage("Maximum 8 custom characters.",true);
+  if(!characterFor("maya")){editableCharacter("maya","Maya");selectedMedia="maya";rememberMedia();}
+  selectMedia("maya");
+  mediaMessage("Maya's existing animations are ready to edit. Choose Replace to change a look, or Edit for timing and direction.");
 }
 function setDefaultMedia(){
-  const draft=mediaForDraft(),id=document.getElementById("mediaCharacter").value.trim(),c=Object.hasOwn(draft.characters,id)?draft.characters[id]:null;
-  if(!c||!c.clips.walk||!c.clips.wave)return setSyncStatus("Default character needs walk and wave.",true);
-  draft.defaultCharacter=id;rememberMedia();
+  if(!canEditMedia()||!completeCharacter(characterFor(selectedMedia)))return mediaMessage("Main character needs Walk and Wave.",true);
+  mediaDraft.defaultCharacter=selectedMedia;rememberMedia();mediaMessage("Main character saved to draft.");
 }
 function previewMedia(festivalId){
   const m=mediaDraft,choice=m?.presets?.[festivalId]?.characterId||m?.defaultCharacter;
@@ -357,7 +519,7 @@ function setSyncStatus(text, isWarn) {
 function refreshDraftUI() {
   document.getElementById("jsonOut").value=JSON.stringify(buildPayload(),null,2);
   document.getElementById("schedCount").textContent=schedules.filter(x=>x.enabled).length;
-  refreshStatusBadges();
+  refreshStatusBadges();refreshMediaState();
 }
 async function loadPublishedSchedules() {
   if(publishedRead)return publishedRead;
@@ -875,7 +1037,7 @@ function unlockStudio(token,apiKey) {
   adminIdToken=token||"";adminApiKey=apiKey||"";
   document.getElementById("authGate").classList.add("hidden");
   document.getElementById("adminApp").classList.remove("hidden");
-  setSyncStatus("Owner verified. Edits stay local until published.",false);
+  setSyncStatus("Owner verified. Edits stay local until published.",false);refreshMediaUI();
 }
 function lockStudio(msg) {
   ++sessionEpoch;cloudReady=false;navigationReady=false;initialLoad=null;clearTimeout(syncTimer);
@@ -928,9 +1090,16 @@ document.getElementById("uploadClipBtn").onclick=uploadClip;
 document.getElementById("applyPresetBtn").onclick=applyMediaPreset;
 document.getElementById("defaultMediaBtn").onclick=setDefaultMedia;
 document.getElementById("importMayaBtn").onclick=importExistingMaya;
-document.getElementById("removePresetBtn").onclick=()=>{if(mediaDraft){delete mediaDraft.presets[document.getElementById("mediaFestival").value];rememberMedia();}};
+document.getElementById("removePresetBtn").onclick=()=>{if(canEditMedia()&&mediaDraft){delete mediaDraft.presets[mediaEl("mediaFestival").value];rememberMedia();showPreset();mediaMessage("Festival character cleared in draft.");}};
+mediaEl("newCharacterBtn").onclick=newCharacter;
+mediaEl("characterSelect").onchange=e=>selectMedia(e.target.value);
+mediaEl("saveCharacterBtn").onclick=saveCharacterName;
+mediaEl("saveClipBtn").onclick=saveClipDetails;
+mediaEl("deleteCharacterBtn").onclick=deleteCharacter;
+mediaEl("mediaFestival").onchange=showPreset;
+mediaEl("mediaRole").onchange=e=>{const a=displayedCharacter(selectedMedia)?.clips?.[e.target.value];if(a){mediaEl("mediaDuration").value=a.durationMs;mediaEl("mediaFacing").value=a.facing;}showPreview(selectedMedia,e.target.value);};
 document.getElementById("refreshNavBtn").onclick=()=>loadNavigationConfig({force:true});
-refreshMediaUI();
+selectMedia(mediaDraft?.defaultCharacter||"maya");
 document.getElementById("reloadCloudBtn").onclick=()=>{if(!syncInFlight)loadCloudSchedules({force:true});};
 document.getElementById("refreshPublishedBtn").onclick=loadPublishedSchedules;
 renderRegions();

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {affectedReleaseSlugs,isSuggestionPrivacyMaintenanceOnly,isFestivalStudioMaintenanceOnly,isOwnerPortalMaintenanceOnly,isOwnerAuthCompatMaintenanceOnly} from './release-gate.mjs';
+import {affectedReleaseSlugs,isSuggestionPrivacyMaintenanceOnly,isFestivalStudioMaintenanceOnly,isOwnerPortalMaintenanceOnly,isOwnerAuthCompatMaintenanceOnly,isCharacterManagerMaintenanceOnly} from './release-gate.mjs';
 export function assertSingleScope(scope) {
   assert.ok(Array.isArray(scope)&&scope.every(slug=>typeof slug==='string'&&/^[a-z0-9-]+$/.test(slug)), 'Release scope must contain valid slugs');
   assert.ok(scope.length<=1, 'Multiple unpublished or shared-runtime tools detected. Stop before browser tests/deployment; split the approved release or authorize separate infrastructure maintenance.');
@@ -70,6 +70,14 @@ else {
     assert.equal(isOwnerAuthCompatMaintenanceOnly(compatFiles.filter(x=>x!==f),compatBefore,compatAfter),false);
     assert.equal(isOwnerAuthCompatMaintenanceOnly(compatFiles,x=>x===f?'mutation':compatBefore(x),compatAfter),false);
     assert.equal(isOwnerAuthCompatMaintenanceOnly(compatFiles,compatBefore,x=>x===f?'mutation':compatAfter(x)),false);
+  }
+  const manager={"assets/js/admin-festival-studio.js": ["39ecffb9b5d347db8f42ad5942a68c08d073113c1d0965a483ff5831933d3d6c", "95981e7993e86aebc210a5b8f63b0e20f0c16bd72209ab12051bc253c94f64e4"], "admin-panels/festival.html": ["3e32fd059cc982da9d6518a279e6b49950ee9783c6a244f611d906fcb2b4e514", "626115169739201821620cebf527bb3944a352527c7e9a169ee0fc775ca98a02"]};
+  const managerFiles=Object.keys(manager),managerBefore=f=>manager[f][0],managerAfter=f=>manager[f][1];
+  assert.equal(isCharacterManagerMaintenanceOnly(managerFiles,managerBefore,managerAfter),true);
+  for(const f of managerFiles){
+    assert.equal(isCharacterManagerMaintenanceOnly(managerFiles.filter(x=>x!==f),managerBefore,managerAfter),false);
+    assert.equal(isCharacterManagerMaintenanceOnly(managerFiles,x=>x===f?'mutation':managerBefore(x),managerAfter),false);
+    assert.equal(isCharacterManagerMaintenanceOnly(managerFiles,managerBefore,x=>x===f?'mutation':managerAfter(x)),false);
   }
   const cwd=process.cwd(),temp=fs.mkdtempSync(path.join(os.tmpdir(),'maya-release-scope-'));
   try{
