@@ -48,5 +48,13 @@
     "url": "/assets/og/tool-markdown-to-html-converter.webp",
     "fallback": "/assets/og/tool-markdown-to-html-converter.webp",
     "status": "local-fallback"
+  },
+  "assets/og/tool-mortgage-hoa-simulator.webp": {
+    "version": 2,
+    "sha256": "5292876a7d7e3e01a3d3f9dd9649e2989aa06d07e7e9e44b4c73585be8702219",
+    "url": "/assets/og/tool-mortgage-hoa-simulator.webp",
+    "fallback": "/assets/og/tool-mortgage-hoa-simulator.webp",
+    "status": "local-fallback",
+    "catboxRetryAfterMs": 1798912519580
   }
 }

@@ -1,0 +1,44 @@
+{
+  "input-1280.png": {
+    "version": 2,
+    "sha256": "104f3ce3aebc7b59a3a378625d8db33c0ae7614c5cce1e3cf60884c7d6f895c6",
+    "url": "/assets/story/mortgage-hoa-simulator/input-1280.png",
+    "fallback": "/assets/story/mortgage-hoa-simulator/input-1280.png",
+    "status": "local-fallback"
+  },
+  "result-1280.png": {
+    "version": 2,
+    "sha256": "4de9f0a09f921e64e316f4d2f1fe79a8874da2b921c8f0f6c1695266c6d670ca",
+    "url": "/assets/story/mortgage-hoa-simulator/result-1280.png",
+    "fallback": "/assets/story/mortgage-hoa-simulator/result-1280.png",
+    "status": "local-fallback"
+  },
+  "input-390.png": {
+    "version": 2,
+    "sha256": "a212cbedb6805e483c5632a01d9ab0e9ebdaf848a208aa7d402d5b4837303600",
+    "url": "/assets/story/mortgage-hoa-simulator/input-390.png",
+    "fallback": "/assets/story/mortgage-hoa-simulator/input-390.png",
+    "status": "local-fallback"
+  },
+  "result-390.png": {
+    "version": 2,
+    "sha256": "9176219bbbf2a6a8955ca5b3ac24a32fc8bce950c1fc4809aada58c729cc73fc",
+    "url": "/assets/story/mortgage-hoa-simulator/result-390.png",
+    "fallback": "/assets/story/mortgage-hoa-simulator/result-390.png",
+    "status": "local-fallback"
+  },
+  "story-equity-table-390.png": {
+    "version": 2,
+    "sha256": "5c40708e5caf14477fe3539c90b03dd8aef58b7aaa479bb580aff50f3eceded8",
+    "url": "/assets/story/mortgage-hoa-simulator/story-equity-table-390.png",
+    "fallback": "/assets/story/mortgage-hoa-simulator/story-equity-table-390.png",
+    "status": "local-fallback"
+  },
+  "poster-portrait.png": {
+    "version": 2,
+    "sha256": "2b80909688c1ede9f0a18bffea4f2886e5be4ae89dcae48ad15557b802995889",
+    "url": "/assets/story/mortgage-hoa-simulator/poster-portrait.png",
+    "fallback": "/assets/story/mortgage-hoa-simulator/poster-portrait.png",
+    "status": "local-fallback"
+  }
+}
