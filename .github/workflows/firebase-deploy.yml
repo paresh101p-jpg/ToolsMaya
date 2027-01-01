@@ -135,6 +135,8 @@ jobs:
           node scripts/responsive-guide-screenshots-selftest.mjs
           node scripts/mobile-story-selftest.mjs
           node scripts/story-v3-browser-selftest.mjs --static-only
+          node scripts/stats-snapshot-selftest.mjs
+          node scripts/stats-snapshot-integration-selftest.mjs
           node scripts/catbox-media-selftest.mjs
           AFFECTED="$(node scripts/release-gate.mjs --base "$BASE" --list)"
           SCOPE="$AFFECTED"
@@ -146,6 +148,9 @@ jobs:
           npm ci
           npm install --no-save --package-lock=false playwright@1.62.1 amphtml-validator@1.0.38
           npx playwright install --with-deps chromium
+          if git diff --name-only "$BASE" HEAD | grep -Eq '^(app\.js|scripts/native-view-browser-selftest\.mjs)$'; then
+            node scripts/native-view-browser-selftest.mjs
+          fi
           if git diff --name-only "$BASE" HEAD | grep -Eq '^scripts/(story-content|story-v3-browser-selftest|release-gate-browser-selftest)\.mjs$'; then
             node scripts/story-v3-browser-selftest.mjs
           fi
@@ -199,10 +204,29 @@ jobs:
         with:
           node-version: '22'
 
+      # Keep last-good public snapshots and attempt timestamps between
+      # deploys, including failures; never cache credentials.
+      - name: Restore snapshot read-budget state
+        uses: actions/cache/restore@v4
+        with:
+          path: scripts/.snapshot-state/state.json
+          key: toolsmaya-snapshot-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: toolsmaya-snapshot-v2-
+
       - name: Build Lite Catalog (serve committed, validated stories)
+        env:
+          FIRESTORE_SNAPSHOT_SERVICE_ACCOUNT_JSON: ${{ secrets.FIRESTORE_SNAPSHOT_SERVICE_ACCOUNT_JSON }}
+          FIRESTORE_SNAPSHOT_AUTH_REQUIRED: ${{ vars.FIRESTORE_SNAPSHOT_AUTH_REQUIRED }}
         run: |
           node scripts/build_lite_catalog.mjs
           node scripts/sync_stats_snapshot.mjs
+
+      - name: Save snapshot read-budget state
+        if: always() && hashFiles('scripts/.snapshot-state/state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: scripts/.snapshot-state/state.json
+          key: toolsmaya-snapshot-v2-${{ github.run_id }}-${{ github.run_attempt }}
 
       - uses: actions/setup-python@v5
         with:
