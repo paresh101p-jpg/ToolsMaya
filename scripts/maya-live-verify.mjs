@@ -14,6 +14,8 @@ import {FIREBASE,PAGES,PAGES_ORIGIN} from './hosting-release-policy.mjs';
 
 const SITE='https://toolsmaya.com',FIREBASE_ORIGIN='https://toolsmaya-web-46cb8.web.app',MANIFEST='release-proof.json';
 const APPROVAL_PAGE='/admin-suggestion-approve',APPROVAL_JS='/assets/js/admin-suggestion-approve-v1.js';
+const OWNER_PAGE='/Paresh101p',FESTIVAL_PAGE='/admin-panels/festival',ANALYTICS_PAGE='/admin-panels/analytics';
+const OWNER_ASSETS=['/assets/js/admin-owner-auth-v1.js','/assets/js/admin-owner-portal-v1.js','/assets/js/admin-google-analytics-v1.js','/assets/js/admin-festival-studio.js?v=20270101b','/assets/js/admin-analytics.js?v=20270101a'];
 let provider=FIREBASE,artifactRoot=process.cwd();
 const assetFile=p=>{const f=path.resolve(artifactRoot,p);assert.ok(f.startsWith(artifactRoot+path.sep),'Unsafe public artifact file');return f;};
 const artifactRead=(p,encoding)=>fs.readFileSync(assetFile(p),encoding);
@@ -38,6 +40,8 @@ function manifest(sha,slugs){
     entries.push({file:'app.js',route:'/app.js?v='+runtimeVersion});
     for(const slug of slugs)entries.push({file:'tools/'+slug+'.html',route:'/tools/'+slug});
     for(const file of ['assets/stats-snapshot.json','assets/reviews-snapshot.json','assets/suggestions-status.json','assets/festival-nav.json','sw.js','tools_catalog.json','tools_catalog_lite.json','robots.txt','__/firebase/init.json','.well-known/assetlinks.json'])entries.push({file,route:'/'+file});
+    for(const route of [OWNER_PAGE,FESTIVAL_PAGE,ANALYTICS_PAGE])entries.push({file:route.slice(1)+'.html',route});
+    for(const route of OWNER_ASSETS)entries.push({file:route.slice(1).split('?')[0],route});
     const adminFiles=[{file:'admin-suggestion-approve.html',route:APPROVAL_PAGE},{file:APPROVAL_JS.slice(1),route:APPROVAL_JS}];
     // A source or artifact containing either approval file requires both in the
     // exact production proof. Omission cannot silently bypass the checks.
@@ -146,6 +150,7 @@ async function verifyOrdinaryNavigation(expected,{readBytes=ordinaryBytes,sleep=
         assert.equal(digest,entry.sha256,'Public navigation returned stale HTML/media '+entry.route);
       }
       assert.equal(sha256(await readBytes('/app.js?v='+version)),app,'Public runtime app.js bytes differ');
+      for(const route of OWNER_ASSETS){const item=expected.entries.find(x=>x.route===route);if(item)assert.equal(sha256(await readBytes(route)),item.sha256,'Public owner asset differs '+route);}
       const approval=expected.entries.find(x=>x.route===APPROVAL_JS);
       if(approval)assert.equal(sha256(await readBytes(APPROVAL_JS)),approval.sha256,'Public approval script differs');
 
@@ -231,23 +236,39 @@ export function assertApprovalSecurityHeaders(page,script,isAlias){
     assert.match(page.get('content-security-policy')||'',/frame-src[^;]+toolsmaya-web-46cb8\.firebaseapp\.com/,'Approval auth frame unavailable');
   }
 }
-async function verifyApprovalHeaders(base,isAlias){
+async function verifyApprovalHeaders(base,isAlias,pagePath=APPROVAL_PAGE,scriptPath=APPROVAL_JS){
   // Invalid/absent ID does not initialize auth or issue Firestore requests.
-  const headers=await Promise.all([APPROVAL_PAGE,APPROVAL_JS].map(async route=>{
+  const headers=await Promise.all([pagePath,scriptPath].map(async route=>{
     const r=await fetch(base+route,{redirect:'error',signal:AbortSignal.timeout(15000)});
     assert.ok(r.ok,'Approval route unavailable '+route);
     return r.headers;
   }));
   assertApprovalSecurityHeaders(...headers,isAlias);
 }
+async function verifyOwnerPortal(base,isAlias){
+ const get=async route=>{const r=await fetch(base+route,{redirect:'error',signal:AbortSignal.timeout(15000)});assert.ok(r.ok,'Owner portal asset unavailable '+route);return r.headers;};
+ for(const route of [OWNER_PAGE,FESTIVAL_PAGE,ANALYTICS_PAGE,...OWNER_ASSETS]){
+  const h=await get(route);assert.match(h.get('cache-control')||'',/no-store/i,'Private asset cacheable '+route);assert.match(h.get('x-robots-tag')||'',/noindex/i);
+  if(isAlias)assertAliasHeaders(h);
+  else if(route===OWNER_PAGE){assert.match(h.get('x-robots-tag')||'',/noarchive/i);assert.equal(h.get('cross-origin-opener-policy'),'same-origin-allow-popups');assert.equal(h.get('referrer-policy'),'no-referrer');assert.match(h.get('content-security-policy')||'',/frame-ancestors 'none'/);}
+  else if([FESTIVAL_PAGE,ANALYTICS_PAGE].includes(route)){assert.match(h.get('x-robots-tag')||'',/noarchive/i);assert.match(h.get('content-security-policy')||'',/frame-ancestors 'self'/);assert.ok(!/connect-src[^;]+ https:;/.test(h.get('content-security-policy')||''),'Panel CSP too broad');}
+ }
+ for(const route of ['/admin','/admin.html','/admin-login','/admin-login.html','/admin-festival','/admin-festival-studio','/admin-festival-studio.html','/admin-analytics','/admin-analytics.html','/paresh101p']){
+  const r=await fetch(base+route,{redirect:'manual',signal:AbortSignal.timeout(15000)});
+  assert.ok(r.status>=300&&r.status<400,'Old admin route not redirected '+route);
+  assert.equal(new URL(r.headers.get('location'),base).pathname,OWNER_PAGE,'Old admin route target '+route);
+  assert.match(r.headers.get('x-robots-tag')||'',/noindex/i,'Old admin redirect indexable '+route);assert.match(r.headers.get('x-robots-tag')||'',/noarchive/i,'Old admin redirect archiveable '+route);assert.match(r.headers.get('cache-control')||'',/no-store/i,'Old admin redirect cacheable '+route);
+ }
+}
 async function verifyPagesAliasOnly(expected){
  const direct=await fetch(origin()+'/',{redirect:'error',signal:AbortSignal.timeout(15000)});assert.ok(direct.ok);assertAliasHeaders(direct.headers);
  assert.deepEqual(JSON.parse((await liveBytes('/'+MANIFEST,expected.commit,origin())).toString('utf8')),expected,'Pages alias manifest differs');
  for(const x of expected.entries){assert.equal(sha256(await liveBytes(x.route,expected.commit,origin())),x.sha256,'Pages alias bytes differ '+x.route);const r=await fetch(new URL(x.route,origin()),{redirect:'follow',signal:AbortSignal.timeout(15000)});assert.equal(new URL(r.url).origin,origin());assert.ok(r.ok);assert.equal(sha256(Buffer.from(await r.arrayBuffer())),x.sha256,'Ordinary Pages alias bytes differ '+x.route);}
  if(approvalInProof(expected))await verifyApprovalHeaders(origin(),true);
+ if(expected.entries.some(x=>x.route===OWNER_PAGE))await verifyOwnerPortal(origin(),true);
  console.log('PAGES ALIAS CANDIDATE VERIFIED '+expected.commit+' — canonical site not yet switched or verified');
 }
-async function verifyPagesHeaders(expected){const [direct,live]=await Promise.all([origin(),SITE].map(async base=>{const r=await fetch(base+'/',{redirect:'error',signal:AbortSignal.timeout(15000)});assert.ok(r.ok);return r.headers;}));assertPagesSecurityHeaders(direct,live);if(approvalInProof(expected))await Promise.all([verifyApprovalHeaders(origin(),true),verifyApprovalHeaders(SITE,false)]);}
+async function verifyPagesHeaders(expected){const [direct,live]=await Promise.all([origin(),SITE].map(async base=>{const r=await fetch(base+'/',{redirect:'error',signal:AbortSignal.timeout(15000)});assert.ok(r.ok);return r.headers;}));assertPagesSecurityHeaders(direct,live);if(approvalInProof(expected))await Promise.all([verifyApprovalHeaders(origin(),true),verifyApprovalHeaders(SITE,false)]);if(expected.entries.some(x=>x.route===OWNER_PAGE))await Promise.all([verifyOwnerPortal(origin(),true),verifyOwnerPortal(SITE,false)]);}
 async function main(){
   const args=process.argv.slice(2),val=k=>args.find(x=>x.startsWith(k+'='))?.slice(k.length+1);
   if(args.includes('--self-test')){

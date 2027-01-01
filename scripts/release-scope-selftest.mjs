@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {affectedReleaseSlugs,isSuggestionPrivacyMaintenanceOnly} from './release-gate.mjs';
+import {affectedReleaseSlugs,isSuggestionPrivacyMaintenanceOnly,isFestivalStudioMaintenanceOnly,isOwnerPortalMaintenanceOnly} from './release-gate.mjs';
 export function assertSingleScope(scope) {
   assert.ok(Array.isArray(scope)&&scope.every(slug=>typeof slug==='string'&&/^[a-z0-9-]+$/.test(slug)), 'Release scope must contain valid slugs');
   assert.ok(scope.length<=1, 'Multiple unpublished or shared-runtime tools detected. Stop before browser tests/deployment; split the approved release or authorize separate infrastructure maintenance.');
@@ -45,6 +45,23 @@ else {
     assert.equal(match(privacyFiles.filter(f=>f!==file),privacyBefore,privacyAfter),false);
     assert.equal(match(privacyFiles,{...privacyBefore,[file]:'changed-before'},privacyAfter),false);
     assert.equal(match(privacyFiles,privacyBefore,{...privacyAfter,[file]:'changed-after'}),false);
+  }
+  const festivalBefore={'assets/js/admin-festival-studio.js':'582c6fa767201afe84c798c498f76dda2db872d42ffef7d40239006b91952ba4','assets/js/admin-login.js':'702b4eaa36b72f6e8d3ba9d3ca3a8cd78f76e05cdaff26de6254cdfcbb5d9472'};
+  const festivalAfter={'assets/js/admin-festival-studio.js':'93e95d59a43e85df0b3350bddf1a62fce42bc04f287b7525b60ab676b3f8515d','assets/js/admin-login.js':'eb82a3681fa51105ef96289f0a3f3f90cfe8b50b9501b62ed8906e1249313000'};
+  const festivalFiles=Object.keys(festivalBefore),fm=(files,before,after)=>isFestivalStudioMaintenanceOnly(files,f=>before[f],f=>after[f]);
+  assert.equal(fm(festivalFiles,festivalBefore,festivalAfter),true);
+  for(const f of festivalFiles){assert.equal(fm(festivalFiles.filter(x=>x!==f),festivalBefore,festivalAfter),false);assert.equal(fm(festivalFiles,{...festivalBefore,[f]:'mutated'},festivalAfter),false);assert.equal(fm(festivalFiles,festivalBefore,{...festivalAfter,[f]:'mutated'}),false);}
+  const portalTransitions={"assets/js/admin-festival-studio.js":["582c6fa767201afe84c798c498f76dda2db872d42ffef7d40239006b91952ba4","93e95d59a43e85df0b3350bddf1a62fce42bc04f287b7525b60ab676b3f8515d","39ecffb9b5d347db8f42ad5942a68c08d073113c1d0965a483ff5831933d3d6c"],"assets/js/admin-login.js":["702b4eaa36b72f6e8d3ba9d3ca3a8cd78f76e05cdaff26de6254cdfcbb5d9472","eb82a3681fa51105ef96289f0a3f3f90cfe8b50b9501b62ed8906e1249313000","9e6e61fd62595271d9c5fa760870727f81e876368c590068ca1b4919365189bc"],"assets/js/admin-hub.js":["d546d25f9b208b8392879ff328f5ad58fa04eb95f1e6e670ba9556d8df81c8ec","d546d25f9b208b8392879ff328f5ad58fa04eb95f1e6e670ba9556d8df81c8ec","8585c49716ac68551f1a116d0ab922249a76498d7e41e8ba166483ecaf2baa21"],"assets/js/admin-analytics.js":["08ced298c36a1a6b76506d2044fe3d25813bfecdfff135f6919b8bc60616ea80","08ced298c36a1a6b76506d2044fe3d25813bfecdfff135f6919b8bc60616ea80","2ff040324efc837bda5e6b4c7ea759f30fb202b5039d61abe7bc402f7a7cecf2"],"assets/js/admin-owner-auth-v1.js":[null,null,"7b19734d90418e759d0d06c6aa93454bba38020030d9cfcdbb97b8ce054204f6"],"assets/js/admin-owner-portal-v1.js":[null,null,"dd4aa3e4551241996c14898425ce917e3a1a495117eeb1a2c00da95676a09917"],"assets/js/admin-google-analytics-v1.js":[null,null,"ab9254ee971bd816abc92679b231784c4cc1c53daa055e4621944e9c3a308e60"],"sw.js":["0892626eb5bc319c9706af06bba1424501bfb8a6e3cf3f9062234f7deb14eb67","0892626eb5bc319c9706af06bba1424501bfb8a6e3cf3f9062234f7deb14eb67","f9e06d13b3eb051dccfd180ef68263e3eac417abfc1ec4e17ae9fe835238e34d"]};
+  const portalFiles=Object.keys(portalTransitions);
+  const portalAfter=f=>portalTransitions[f][2];
+  for(const prior of [0,1]){
+    const before=f=>portalTransitions[f][prior];
+    assert.equal(isOwnerPortalMaintenanceOnly(portalFiles,before,portalAfter),true);
+    for(const f of portalFiles){
+      assert.equal(isOwnerPortalMaintenanceOnly(portalFiles.filter(x=>x!==f),before,portalAfter),false);
+      assert.equal(isOwnerPortalMaintenanceOnly(portalFiles,x=>x===f?'mutation':before(x),portalAfter),false);
+      assert.equal(isOwnerPortalMaintenanceOnly(portalFiles,before,x=>x===f?'mutation':portalAfter(x)),false);
+    }
   }
   const cwd=process.cwd(),temp=fs.mkdtempSync(path.join(os.tmpdir(),'maya-release-scope-'));
   try{

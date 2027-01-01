@@ -1,0 +1,10 @@
+# Copy to wrangler.toml ONLY after approval. No production deployment by default.
+name = "toolsmaya-navigation-config"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+# Set exact narrow routes only after the owner approves and the app is ready:
+# routes = [{ pattern = "toolsmaya.com/api/navigation-config", zone_name = "toolsmaya.com" }, { pattern = "toolsmaya.com/api/navigation-media/*", zone_name = "toolsmaya.com" }]
+# [[kv_namespaces]]
+# binding = "NAVIGATION_KV"
+# id = "<owner-approved KV namespace ID>"

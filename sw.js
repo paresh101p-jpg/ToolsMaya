@@ -119,7 +119,7 @@ self.addEventListener('fetch', (e) => {
 
   // Never cache admin documents, authorization scripts, or Firebase config.
   // Old emailed links also bypass the shell cache and cannot approve offline.
-  if (url.startsWith('/admin') || url.startsWith('/assets/js/admin-') ||
+  if (url.startsWith('/admin') || /^\/paresh101p(?:[./]|$)/i.test(url) || url.startsWith('/assets/js/admin-') ||
       url === '/__/firebase/init.json' ||
       new URL(e.request.url).searchParams.has('approve_sug')) {
     e.respondWith(fetch(e.request, { cache: 'no-store' }));
