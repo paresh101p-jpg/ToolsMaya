@@ -1318,10 +1318,16 @@ body {
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  min-height: 54px;
+  min-height: 116px;
   margin: 10px 0 14px;
   padding: 8px 12px;
   background: var(--surface);
+}
+@media (min-width: 900px) {
+  .view-controls { min-height: 54px; }
+}
+.cat-layout { min-height: 600px; }
+main.hs-root-content { min-height: 85vh; }
   border: 1px solid var(--border-outer);
   border-radius: 10px;
 }
