@@ -1,0 +1,71 @@
+name: One-time read-only Firestore auth probe
+on:
+  push:
+    branches: [maya/firestore-auth-probe-20270101]
+permissions:
+  contents: read
+jobs:
+  auth-probe:
+    if: github.repository == 'paresh101p-jpg/ToolsMaya'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify service-account query authorization without reading user records
+        env:
+          SNAPSHOT_ACCOUNT: ${{ secrets.FIRESTORE_SNAPSHOT_SERVICE_ACCOUNT_JSON }}
+          HOSTING_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {createSign,randomUUID} from 'node:crypto';
+          const project='toolsmaya-web-46cb8';
+          const base='projects/'+project+'/databases/(default)/documents';
+          const audience='https://oauth2.googleapis.com/token';
+          const encode=x=>Buffer.from(JSON.stringify(x)).toString('base64url');
+          async function probe(label,raw){
+            if(!raw){console.log(label+': not configured');return false;}
+            try{
+              const account=JSON.parse(raw);
+              if(account.project_id!==project||!account.client_email||!account.private_key){
+                console.log(label+': credential is not a valid same-project service account');
+                return false;
+              }
+              const iat=Math.floor(Date.now()/1000);
+              const input=encode({alg:'RS256',typ:'JWT'})+'.'+encode({iss:account.client_email,scope:'https://www.googleapis.com/auth/datastore',aud:audience,iat,exp:iat+300});
+              const signer=createSign('RSA-SHA256');signer.update(input);
+              const assertion=input+'.'+signer.sign(account.private_key).toString('base64url');
+              const tokenResponse=await fetch(audience,{method:'POST',signal:AbortSignal.timeout(15000),
+                headers:{'Content-Type':'application/x-www-form-urlencoded'},
+                body:new URLSearchParams({grant_type:'urn:ietf:params:oauth:grant-type:jwt-bearer',assertion})});
+              if(!tokenResponse.ok){console.log(label+': token HTTP '+tokenResponse.status);return false;}
+              const {access_token}=await tokenResponse.json();
+              if(typeof access_token!=='string'||!access_token){console.log(label+': token unavailable');return false;}
+              let readTime;
+              for(const collection of ['tool_stats','suggestions']){
+                const fake='maya-auth-check-'+randomUUID();
+                const body={structuredQuery:{from:[{collectionId:collection}],
+                    select:{fields:[{fieldPath:'__name__'}]},
+                    where:{fieldFilter:{field:{fieldPath:'__name__'},op:'EQUAL',value:{referenceValue:base+'/'+collection+'/'+fake}}},
+                    limit:1},...(readTime?{readTime}:{})};
+                const r=await fetch('https://firestore.googleapis.com/v1/'+base+':runQuery',{
+                  method:'POST',signal:AbortSignal.timeout(15000),
+                  headers:{Authorization:'Bearer '+access_token,'Content-Type':'application/json'},body:JSON.stringify(body)});
+                if(!r.ok){console.log(label+' '+collection+': query HTTP '+r.status);return false;}
+                const rows=await r.json();
+                if(!Array.isArray(rows)||rows.some(x=>x.document||x.error)){
+                  console.log(label+' '+collection+': unexpected query result; no contents logged');return false;
+                }
+                readTime=rows.filter(x=>x.readTime).at(-1)?.readTime?.replace(/(\.\d{6})\d+Z$/,'$1Z');
+                if(!readTime){console.log(label+': no server readTime');return false;}
+                console.log(label+' '+collection+': authenticated empty query PASS');
+              }
+              return true;
+            }catch{console.log(label+': credential or network error (details withheld)');return false;}
+          }
+          const dedicated=await probe('dedicated-snapshot',process.env.SNAPSHOT_ACCOUNT);
+          const hosting=await probe('existing-hosting',process.env.HOSTING_ACCOUNT);
+          if(!dedicated&&!hosting){console.log('No authenticated snapshot credential verified');process.exitCode=1;}
+          else console.log('Authenticated snapshot access verified; no writes or data contents read');
+          NODE
