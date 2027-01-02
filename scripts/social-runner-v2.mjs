@@ -3,11 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import { CRONS, executeSlot, plan, slotAt, assertProbe, TemporaryStatus, publicMediaUrl } from './social-slot-engine.mjs';
 import { createMetaClient } from './social-meta-client.mjs';
 import { prepareSlotInventory } from './social-pages-manifest.mjs';
 import { CANARY_SLOT, canaryAuthorized, prepareCanary, verifyLegacyPaused } from './social-canary-guard.mjs';
+import { verifyApprovedJpeg } from './social-jpeg-probe.mjs';
 const branch='social-publish-ledger-v2';
 const cleanEnv=()=>Object.fromEntries(Object.entries(process.env).filter(([k])=>!['META_ACCESS_TOKEN','GEMINI_API_KEY','GH_TOKEN','GITHUB_TOKEN'].includes(k)));
 function run(command,args,cwd=undefined){
@@ -49,7 +49,8 @@ async function boundedFetch(url,max,expectedType){
  if(!n||len&&n!==len)throw Error('Asset incomplete; retry preflight later');
  return Buffer.concat(chunks);
 }
-function probe(buf,kind){
+function probeReel(buf){
+ const kind='reel';
  const d=fs.mkdtempSync(path.join(os.tmpdir(),'toolsmaya-social-probe-'));
  try {
    const file=path.join(d,kind==='reel'?'input.mp4':'input.jpg');fs.writeFileSync(file,buf,{mode:0o600});
@@ -70,13 +71,12 @@ function probe(buf,kind){
 }
 async function preflightMedia(item){
  if(item.type==='reel'){
-   const b=await boundedFetch(item.url,100*1024*1024,'video/mp4');probe(b,'reel');
+   const b=await boundedFetch(item.url,100*1024*1024,'video/mp4');probeReel(b);
  }else{
    for(const [field,hash,ratio,key] of [['feedUrl','feedSha256',[4,5],'feed'],['storyUrl','storySha256',[9,16],'story']]){
      const b=await boundedFetch(item[field],8*1024*1024,'image/jpeg');
-     if(createHash('sha256').update(b).digest('hex')!==item[hash])throw Error('Approved image CDN byte hash mismatch');
-     const meta=probe(b,'image');
-     if(meta.width*ratio[1]!==meta.height*ratio[0]||meta.width!==item[key]?.width||meta.height!==item[key]?.height||b.length!==item[key]?.bytes)throw Error('Approved image dimensions/byte count invalid');
+     const meta=verifyApprovedJpeg(b,{...item[key],sha256:item[hash]});
+     if(meta.width*ratio[1]!==meta.height*ratio[0])throw Error('Approved image aspect ratio invalid');
    }
  }
 }
@@ -87,6 +87,18 @@ async function main(){
  const catalog=new Map(json(path.join(repo,'tools_catalog.json')).tools.filter(t=>t.status==='live').map(t=>[t.slug,t]));
  const ledgerPath=process.env.MAYA_SOCIAL_LEDGER_DIR;
  const ledger=ledgerPath?json(path.join(ledgerPath,'state.json')):{version:2,slots:{},quarantine:{}};
+ // Secret-free guard can validate all real approved JPEG variants before any
+ // ledger write or Meta access. This branch never constructs a publisher.
+ if(mode==='--verify-canary-media'){
+   if(!canaryAuthorized(process.env))throw Error('Canary image precheck unauthorized');
+   await verifyLegacyPaused({credential:process.env.GITHUB_TOKEN});
+   const selected=await prepareCanary({queue,ledger,catalog});
+   const image=selected.approvedImages[0];
+   const original=await boundedFetch(image.url,8*1024*1024,'image/jpeg');
+   verifyApprovedJpeg(original,{...image.original,sha256:image.sha256});
+   await preflightMedia(selected.record.item);
+   console.log('Exact original/feed/Story JPEG bytes, SHA and dimensions PASS; zero mutation, no Meta credential consulted.');return;
+ }
  const requested=CRONS[process.env.MAYA_SOCIAL_CRON]||process.env.MAYA_SOCIAL_SLOT||'morning';
  const canary=mode==='--canary';
  const slot=canary?{key:CANARY_SLOT,eligible:true}:slotAt(new Date(),requested);
