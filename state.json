@@ -89,6 +89,9 @@
             "verified": true,
             "id": "18148031626755855"
           }
+        },
+        "fbStory:prepare": {
+          "status": "inflight"
         }
       }
     }
