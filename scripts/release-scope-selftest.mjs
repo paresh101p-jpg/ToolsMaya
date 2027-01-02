@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {affectedReleaseSlugs,isSuggestionPrivacyMaintenanceOnly,isFestivalStudioMaintenanceOnly,isOwnerPortalMaintenanceOnly,isOwnerAuthCompatMaintenanceOnly,isCharacterManagerMaintenanceOnly,isAutomaticCalendarMaintenanceOnly} from './release-gate.mjs';
+import {affectedReleaseSlugs,isSuggestionPrivacyMaintenanceOnly,isFestivalStudioMaintenanceOnly,isOwnerPortalMaintenanceOnly,isOwnerAuthCompatMaintenanceOnly,isCharacterManagerMaintenanceOnly,isAutomaticCalendarMaintenanceOnly,isAnalyticsDashboardMaintenanceOnly} from './release-gate.mjs';
 export function assertSingleScope(scope) {
   assert.ok(Array.isArray(scope)&&scope.every(slug=>typeof slug==='string'&&/^[a-z0-9-]+$/.test(slug)), 'Release scope must contain valid slugs');
   assert.ok(scope.length<=1, 'Multiple unpublished or shared-runtime tools detected. Stop before browser tests/deployment; split the approved release or authorize separate infrastructure maintenance.');
@@ -86,6 +86,14 @@ else {
     assert.equal(isAutomaticCalendarMaintenanceOnly(calendarFiles.filter(x=>x!==f),calendarBefore,calendarAfter),false);
     assert.equal(isAutomaticCalendarMaintenanceOnly(calendarFiles,x=>x===f?'mutation':calendarBefore(x),calendarAfter),false);
     assert.equal(isAutomaticCalendarMaintenanceOnly(calendarFiles,calendarBefore,x=>x===f?'mutation':calendarAfter(x)),false);
+  }
+  const analytics={"admin-panels/analytics.html":["a2fb6750db434e67d44aa221acb9617d3fe6a1458f829a46b96c9a3b7608eb2f","a8deb41289b302a2b5fc1964380f5780f0a67bd8e236041fee4ff49baeef7d74"],"assets/js/admin-analytics.js":["bbbaaa9672ae7f5876d3bdc82a6305532e94916fc1f44561096df60908fc07fc","d8aacfb8b21675f36a87ab78993358d3f17c5b63bc0357dbaa33f687704b8ec9"],"assets/js/admin-google-analytics-v1.js":["c5bf977824014d33e4399b5111579c8cc3a6c14b0fffd75912758f753a797204","62f4690399fe0569558455e73c14f79d143318c5594e91733e770d771a5679e4"],"assets/analytics.js":["44705bc6242e24c3e306172fc48c5a60775946d3cf2ac4794d23c81973ad8e1c","15654616c8882030007f128b1e488d6bcaa93f0224c3fcf3a9744c1e706928bd"],"privacy-policy.html":["8deb0330947ccbd8e38d48d0d39363c6b8cd4aa86cd88e95db90f01cf9072852","3a704008e4c25b472189063ed6587b7709940d1cb7a17ae9aeadbd57b2927b91"]};
+  const analyticsFiles=Object.keys(analytics),ab=f=>analytics[f][0],aa=f=>analytics[f][1];
+  assert.equal(isAnalyticsDashboardMaintenanceOnly(analyticsFiles,ab,aa),true);
+  for(const f of analyticsFiles){
+    assert.equal(isAnalyticsDashboardMaintenanceOnly(analyticsFiles.filter(x=>x!==f),ab,aa),false);
+    assert.equal(isAnalyticsDashboardMaintenanceOnly(analyticsFiles,x=>x===f?'mutation':ab(x),aa),false);
+    assert.equal(isAnalyticsDashboardMaintenanceOnly(analyticsFiles,ab,x=>x===f?'mutation':aa(x)),false);
   }
   const cwd=process.cwd(),temp=fs.mkdtempSync(path.join(os.tmpdir(),'maya-release-scope-'));
   try{

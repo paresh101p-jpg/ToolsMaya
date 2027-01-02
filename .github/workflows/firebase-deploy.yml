@@ -157,6 +157,7 @@ jobs:
           node scripts/generate-navigation-calendar.mjs --check
           node cloudflare/navigation-worker/selftest.mjs
           node scripts/owner-auth-token-selftest.mjs
+          node scripts/admin-analytics-api-selftest.mjs
           node scripts/test-suggestion-approval.mjs
           node scripts/catbox-media-selftest.mjs
           AFFECTED="$(node scripts/release-gate.mjs --base "$BASE" --list)"

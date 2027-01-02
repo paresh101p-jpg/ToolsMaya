@@ -1,14 +1,16 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import vm from 'node:vm';
 import {chromium} from 'playwright';
 import {validateConfig,projectCalendar} from '../cloudflare/navigation-worker/worker.mjs';
 const base='https://toolsmaya.com',now=Date.now();
+const setup={window:{}};vm.runInNewContext(fs.readFileSync('assets/js/admin-google-analytics-v1.js','utf8'),setup);const appCfg=setup.window.ToolsMayaGoogleAnalytics.targets.app;
 const fixture={version:1,rotationIntervalSeconds:120,updatedAtMs:now,schedules:[{id:'new_years_day_demo',festivalId:'new_years_day',startMs:Date.parse('2026-12-31T18:30:00Z'),endMs:Date.parse('2027-01-02T18:29:59.999Z'),enabled:true,effectStyle:'CONFETTI_RAIN',name:"New Year's Day",primaryColor:'#EAB308',palette:['#FDE047']}]};
 const webp=Buffer.from('UklGRmAAAABXRUJQVlA4IFQAAADQBACdASpgAGAAPm02mUmkIyKhIOgAgA2JaQB2AAAO7Kr5e4095N9OnTp06dOm+AD+8JtD//6gz/yDP/IM/VS//q7E+FDtu0rFpRlAxMIAAAAAAAA=','base64');
 const sha=crypto.createHash('sha256').update(webp).digest('hex');
 const browser=await chromium.launch({headless:true,...(process.env.FESTIVAL_CHROMIUM?{executablePath:process.env.FESTIVAL_CHROMIUM,args:['--no-sandbox']}:{})});
-let publications=[],uploads=[],mediaDeletes=0,firestore=0,dynamicReads=0,staticReads=0,googleReads=0,configReads=0,errors=[],scriptLoads=0;
+let publications=[],uploads=[],mediaDeletes=0,firestore=0,dynamicReads=0,staticReads=0,googleReads=0,configReads=0,errors=[],scriptLoads=0,googleMode="normal";
 let stored={version:1,updatedAtMs:now,festival:fixture,media:null};
 const tag=()=>'"'+crypto.createHash('sha256').update(JSON.stringify(stored)).digest('hex')+'"';
 const asDraft=()=>stored.version===2?structuredClone(stored):{version:2,updatedAtMs:stored.updatedAtMs,rotationIntervalSeconds:stored.festival.rotationIntervalSeconds,disabledFestivalIds:[],overrides:structuredClone(stored.festival.schedules),media:structuredClone(stored.media)};
@@ -35,13 +37,23 @@ window.firebase={apps:[],initializeApp(){this.apps.push({});},auth:getAuth};`:''
    if(url.hostname==='firestore.googleapis.com'){firestore++;return json({error:'test forbids all Firebase data calls'},403);}
    if(['analyticsdata.googleapis.com','www.googleapis.com'].includes(url.hostname)){
      googleReads++;assert.equal(request.headers()['authorization'],'Bearer mock-google-token');const b=request.postDataJSON();
+     if(googleMode==='denied')return json({error:'denied'},403);
+     if(googleMode==='expired')return json({error:'expired'},401);
      if(url.hostname==='analyticsdata.googleapis.com'){
-      if(p.endsWith(':runRealtimeReport'))return json({rows:[row(['page_view','Demo','India','mobile'],[7])]});
+      assert.ok(p.includes('/properties/568287714:')||(appCfg.property&&p.includes('/properties/'+appCfg.property+':')));
+      const vals={activeUsers:123,totalUsers:130,newUsers:80,sessions:162,engagedSessions:100,screenPageViews:456,averageSessionDuration:90,userEngagementDuration:7380,engagementRate:.617,eventCount:7};
+      const report=r=>{
+        const dims=r.dimensions.map(x=>x.name),ms=r.metrics.map(x=>googleMode==='zero'?0:vals[x.name]??0);
+        const labels={date:'20270101',yearMonth:'202701',dateHour:'2027010109',country:'India',deviceCategory:'mobile',appVersion:'1.2.3','customEvent:tool_slug':'demo',sessionDefaultChannelGroup:'Organic Search',sessionSourceMedium:'google / organic',pagePath:'/tools/demo',eventName:'page_view',unifiedScreenName:'Demo'};
+        const metadata={timeZone:'Asia/Kolkata'};
+        if(r.dateRanges?.length===2)return {metadata,rows:[row(['current'],ms),row(['previous'],ms.map(x=>x*.8))]};
+        return {metadata,rows:googleMode==='empty'?[]:[row(dims.map(x=>labels[x]??'fixture'),ms)]};
+      };
+      if(p.endsWith(':runRealtimeReport'))return json(report(b));
       assert.ok(p.endsWith(':batchRunReports'));
-      if(b.requests.length===5)return json({reports:[{rows:[row(['date_range_0'],[123,456,162]),row(['date_range_1'],[100,400,150])]},{rows:[row(['20270101'],[30])]},{rows:[row(['Search'],[100])]},{rows:[row(['India'],[90])]},{rows:[row(['/tools/demo'],[50,500])]}]});
-      return json({reports:[{rows:[row([],[11,22])]},{rows:[row(['Search'],[10,20])]}]});
+      return json({reports:b.requests.map(report)});
      }
-     return json({rows:[{keys:b.dimensions?.length?['fixture']:[],clicks:12,impressions:34,position:5}]});
+     return json({rows:googleMode==='empty'?[]:[{keys:b.dimensions?.map(x=>({country:'ind',page:'https://toolsmaya.com/tools/demo',date:'2026-12-30',device:'MOBILE',query:'demo tool'})[x])??[],clicks:googleMode==='zero'?0:12,impressions:googleMode==='zero'?0:34,ctr:googleMode==='zero'?0:12/34,position:5}]});
    }
    if(url.origin!==base)return route.fulfill({status:404,body:'blocked'});
    if(html[p])return route.fulfill({contentType:'text/html',body:fs.readFileSync(html[p],'utf8')});
@@ -153,13 +165,36 @@ window.firebase={apps:[],initializeApp(){this.apps.push({});},auth:getAuth};`:''
  // Reload published fallback configuration and keep 19 bundled originals.
  await fest.locator('#refreshNavBtn').click();await page.waitForTimeout(500);assert.equal(await fest.locator('#mediaClipList .media-clip img').count(),19);
  // Analytics lazily requests fixed direct Google APIs once, no duplicate auth.
- await page.locator('[data-panel="analytics"]').click();const analytics=page.frameLocator('iframe[title="Analytics"]');await analytics.locator('#kUsers').getByText('123',{exact:true}).waitFor().catch(async()=>{await page.waitForTimeout(800);});
+ await page.locator('[data-panel="analytics"]').click();const analytics=page.frameLocator('iframe[title="Analytics"]');await analytics.locator('#kUsers').filter({hasText:/^123$/}).waitFor().catch(async()=>{await page.waitForTimeout(800);});
  assert.equal(await analytics.locator('#kUsers').textContent(),'123');assert.equal(await analytics.locator('#kViews').textContent(),'456');
- assert.equal(googleReads,9);assert.equal(await page.evaluate(()=>window.__compatFallbackCalls),0,'compat credential preferred over truthy modular helper');const popups=await page.evaluate(()=>window.__popupCount);assert.equal(configReads,1);assert.equal(scriptLoads,2);
- await page.locator('[data-panel="festival"]').click();await page.locator('[data-panel="analytics"]').click();await page.waitForTimeout(500);assert.equal(googleReads,9);assert.equal(await page.evaluate(()=>window.__popupCount),popups);assert.equal(page.url(),base+'/Paresh101p');
+ assert.equal(googleReads,15);assert.equal(await page.evaluate(()=>window.__compatFallbackCalls),0,'compat credential preferred over truthy modular helper');const popups=await page.evaluate(()=>window.__popupCount);assert.equal(configReads,1);assert.equal(scriptLoads,2);
+ await page.locator('[data-panel="festival"]').click();await page.locator('[data-panel="analytics"]').click();await page.waitForTimeout(500);assert.equal(googleReads,15);assert.equal(await page.evaluate(()=>window.__popupCount),popups);assert.equal(page.url(),base+'/Paresh101p');
+ // Native Android is independent: disconnected makes no calls; a verified
+ // configured stream requests only its own reports on selection, never GSC.
+ await analytics.locator('[data-target="app"]').click();
+ if(appCfg.property){
+   await analytics.locator('#appVersionsTable').filter({hasText:'1.2.3'}).waitFor();
+   assert.equal(await analytics.locator('#websiteOnly').isVisible(),false);
+   assert.equal(await analytics.locator('#appToolCount').textContent(),'7');
+   if(appCfg.toolDimension)assert.match(await analytics.locator('#appToolsTable').textContent(),/demo/);
+   assert.equal(googleReads,15+(appCfg.toolDimension?8:7));
+ }else{
+   await analytics.locator('#connectionEmpty').waitFor({state:'visible'});assert.equal(googleReads,15);
+ }
+ const afterAppReads=googleReads;await analytics.locator('[data-target="website"]').click();await analytics.locator('#kUsers').filter({hasText:/^123$/}).waitFor();assert.equal(googleReads,afterAppReads);
+ assert.equal(await analytics.locator('#k24Users').textContent(),'130');assert.equal(await analytics.locator('#kClicks').textContent(),'12');
+ assert.equal(await analytics.locator('#toolsTable').getByText('demo',{exact:true}).count(),1);assert.match(await analytics.locator('#rollingNote').textContent(),/24 completed/);
+ if(process.env.ANALYTICS_FIXTURE_SCREENSHOT)await page.screenshot({path:process.env.ANALYTICS_FIXTURE_SCREENSHOT});
+ googleMode='zero';await analytics.locator('[data-range="daily"]').click();await analytics.locator('#kUsers').filter({hasText:/^0$/}).waitFor();assert.equal(await analytics.locator('#kViews').textContent(),'0');
+ googleMode='denied';await analytics.locator('[data-range="yearly"]').click();await analytics.locator('#liveStatus').filter({hasText:/Google reports unavailable/}).waitFor();assert.equal(await analytics.locator('#kUsers').textContent(),'—');
+ assert.equal(await analytics.locator('#reconnectBtn').isDisabled(),false);
+ googleMode='expired';await analytics.locator('#reconnectBtn').click();await analytics.locator('#liveStatus').filter({hasText:/Google access expired/}).waitFor();assert.equal(await analytics.locator('#kUsers').textContent(),'—');
+ assert.equal(await analytics.locator('#fetchLiveBtn').isDisabled(),true);
+ googleMode='normal';await analytics.locator('#reconnectBtn').click();await analytics.locator('#kUsers').filter({hasText:/^123$/}).waitFor();
  // Mobile width, two sidebar buttons remain usable; no horizontal scroll.
  await page.setViewportSize({width:390,height:844});assert.ok(await page.locator('[data-panel="festival"]').isVisible());assert.ok(await page.locator('[data-panel="analytics"]').isVisible());
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ assert.equal(await analytics.locator('body').evaluate(el=>el.scrollWidth<=innerWidth),true);
  await page.locator('[data-panel="festival"]').click();await page.waitForTimeout(250);assert.equal(await fest.locator("#characterManager").evaluate(el=>el.scrollWidth<=el.clientWidth),true);
  await page.locator('#logout').click();await page.locator('#gate').waitFor({state:'visible'});assert.equal(await page.locator('iframe').count(),0);assert.equal(firestore,0);
  assert.equal(errors.length,0,errors.join('\n'));console.log('PASS actual Chromium portal: wrong/unverified owner denied, one verified Google login, lazy panels, navigation retains same URL, no duplicate SDK/auth/data requests, Festival manager first, built-in clips, preview/edit/replace/add/delete, automatic calendar activation leaves unpublished character draft, default ON, OFF/manual/rebase conflict and reload, safe required-role/default/preset handling, validated stub publish, IST, OAuth-only Google data, desktop/mobile, signout clears frames; zero Firestore');

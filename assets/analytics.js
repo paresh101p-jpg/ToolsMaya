@@ -1,19 +1,23 @@
 /**
  * Dedicated Tools Maya GA4 property (G-LGFWSSTLJ3, paresh10p@gmail.com)
- * Also keeps legacy property (G-92DVV1X949) for continuity.
  * Only loads on real toolsmaya.com pages (skips localhost / file:// / embeds).
  */
 (function () {
-  var IDS = ['G-LGFWSSTLJ3', 'G-92DVV1X949'];
+  var ID = 'G-LGFWSSTLJ3';
   var host = String(location.hostname || '').toLowerCase();
   if (host !== 'toolsmaya.com' && host !== 'www.toolsmaya.com') return;
+  // Native ToolRunner sets this Android UA marker and registers ToolsMayaBridge.
+  // Native collection is separately opt-in; never start website GA or Clarity
+  // inside the app. Normal Android browsers and independent UI IIFEs are unchanged.
+  var ua = String(navigator.userAgent || '');
+  if (/Android/i.test(ua) && (/\bToolsMayaNativeApp\/1\b/.test(ua) || window.ToolsMayaBridge != null)) return;
   if (window.__tmGaLoaded) return;
   window.__tmGaLoaded = true;
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = window.gtag || gtag;
   gtag('js', new Date());
-  IDS.forEach(function(id){ gtag('config', id, { anonymize_ip: true }); });
+  gtag('config', ID, { anonymize_ip: true });
 
   var injected = false;
   function injectGtag() {
@@ -21,7 +25,7 @@
     injected = true;
     var s = document.createElement('script');
     s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(IDS[0]);
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ID);
     document.head.appendChild(s);
 
     // Microsoft Clarity tracking (zwgr6t7jpf)
@@ -47,9 +51,10 @@
     var payload = {
       event_category: 'engagement',
       event_label: label,
-      page_path: location.pathname
+      page_path: location.pathname,
+      send_to: ID
     };
-    IDS.forEach(function(id){ gtag('event', 'tm_click', payload); });
+    gtag('event', 'tm_click', payload);
   }, true);
 })();
 

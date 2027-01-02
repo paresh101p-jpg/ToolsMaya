@@ -183,6 +183,11 @@ const automaticCalendarTransition={
 export function isAutomaticCalendarMaintenanceOnly(changed,beforeDigest,afterDigest){
   return Object.entries(automaticCalendarTransition).every(([file,hashes])=>changed.includes(file)&&beforeDigest(file)===hashes[0]&&afterDigest(file)===hashes[1]);
 }
+// Exact dashboard and single verified collector update only; other shared changes retain normal scope.
+const analyticsDashboardTransition={"admin-panels/analytics.html":["a2fb6750db434e67d44aa221acb9617d3fe6a1458f829a46b96c9a3b7608eb2f","a8deb41289b302a2b5fc1964380f5780f0a67bd8e236041fee4ff49baeef7d74"],"assets/js/admin-analytics.js":["bbbaaa9672ae7f5876d3bdc82a6305532e94916fc1f44561096df60908fc07fc","d8aacfb8b21675f36a87ab78993358d3f17c5b63bc0357dbaa33f687704b8ec9"],"assets/js/admin-google-analytics-v1.js":["c5bf977824014d33e4399b5111579c8cc3a6c14b0fffd75912758f753a797204","62f4690399fe0569558455e73c14f79d143318c5594e91733e770d771a5679e4"],"assets/analytics.js":["44705bc6242e24c3e306172fc48c5a60775946d3cf2ac4794d23c81973ad8e1c","15654616c8882030007f128b1e488d6bcaa93f0224c3fcf3a9744c1e706928bd"],"privacy-policy.html":["8deb0330947ccbd8e38d48d0d39363c6b8cd4aa86cd88e95db90f01cf9072852","3a704008e4c25b472189063ed6587b7709940d1cb7a17ae9aeadbd57b2927b91"]};
+export function isAnalyticsDashboardMaintenanceOnly(changed,beforeDigest,afterDigest){
+  return Object.entries(analyticsDashboardTransition).every(([file,hashes])=>changed.includes(file)&&beforeDigest(file)===hashes[0]&&afterDigest(file)===hashes[1]);
+}
 const digestBytes=bytes=>createHash('sha256').update(bytes).digest('hex');
 function priorFileDigest(base,file){
   const tree=git('ls-tree',base,'--',file);
@@ -223,6 +228,9 @@ export function affectedReleaseSlugs(base,allManaged=false){
   }
   if(isAutomaticCalendarMaintenanceOnly(changed,f=>priorFileDigest(base,f),workingFileDigest)){
     for(const file of Object.keys(automaticCalendarTransition))changed.splice(changed.indexOf(file),1);
+  }
+  if(isAnalyticsDashboardMaintenanceOnly(changed,f=>priorFileDigest(base,f),workingFileDigest)){
+    for(const file of Object.keys(analyticsDashboardTransition))changed.splice(changed.indexOf(file),1);
   }
   // Package scripts-only changes do not change the installed dependency graph.
   // A lockfile or any other manifest change remains full-runtime scope.

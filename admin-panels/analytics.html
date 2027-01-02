@@ -1,380 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex,nofollow,noarchive" />
-  <link rel="icon" href="/favicon.ico?v=20261221" sizes="any" />
-  <link rel="icon" href="/favicon-32x32.png?v=20261221" type="image/png" sizes="32x32" />
-  <title>Tools Maya - Private Admin Analytics</title>
-  <style>
-    :root {
-      --bg: #0b0f19;
-      --surface: #131927;
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #f3f4f6;
-      --muted: #94a3b8;
-      --accent: #6366f1;
-      --green: #22c55e;
-      --red: #ef4444;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 18px;
-    }
-
-    .wrap {
-      max-width: 1080px;
-      margin: 0 auto;
-      display: grid;
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-
-    .lock-box {
-      max-width: 440px;
-      margin: 60px auto;
-      display: grid;
-      gap: 12px;
-      text-align: center;
-    }
-
-    input,
-    select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.92rem;
-    }
-
-    .btn {
-      padding: 9px 14px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .header {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 12px;
-    }
-
-    .kpi-lbl {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .kpi-val {
-      font-size: 1.5rem;
-      font-weight: 800;
-    }
-
-    .kpi-delta {
-      font-size: 0.74rem;
-      font-weight: 700;
-      margin-top: 5px;
-      min-height: 16px;
-    }
-    .kpi-delta.up { color: var(--green); }
-    .kpi-delta.down { color: var(--red); }
-    .kpi-delta.flat { color: var(--muted); }
-
-    .grid2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-    }
-
-    .bar-row {
-      display: grid;
-      gap: 5px;
-      margin-bottom: 10px;
-    }
-
-    .bar-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-    }
-
-    .bar-track {
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
-      min-width: 460px;
-    }
-
-    th,
-    td {
-      padding: 9px 8px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-
-    th {
-      color: var(--muted);
-      font-size: 0.78rem;
-    }
-
-    td.num,
-    th.num {
-      text-align: right;
-    }
-
-    canvas {
-      width: 100%;
-      height: 210px;
-      display: block;
-    }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>ToolsMaya Analytics Studio · Private</title>
+<style>
+:root{color-scheme:dark;--bg:#080d19;--panel:#121e34;--line:#314761;--text:#f1f5fb;--muted:#b0c2da;--blue:#6ee7ff;--green:#5ae7b2;--purple:#a2a5ff;--orange:#ffbf7b}
+*{box-sizing:border-box}body{margin:0;padding:clamp(10px,2.3vw,28px);font:15px/1.5 system-ui,-apple-system,sans-serif;color:var(--text);background:radial-gradient(ellipse at 12% 0%,#17365a 0,transparent 33%),radial-gradient(ellipse at 90% 15%,#241c55 0,transparent 30%),var(--bg);min-height:100vh}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}button:disabled{opacity:.55;cursor:not-allowed}a{color:var(--blue)}[hidden]{display:none!important}
+.wrap{display:grid;gap:20px;max-width:1400px;margin:auto;min-width:0}.card{min-width:0;background:linear-gradient(138deg,#192a43e8,#101b30ee);border:1px solid var(--line);border-radius:17px;padding:clamp(13px,2vw,22px);box-shadow:0 9px 0 -5px #040812,0 20px 45px #0004,inset 0 1px 0 #ffffff0b}.hero{background:linear-gradient(115deg,#183855,#23264b);position:relative;overflow:hidden}.hero::before{content:"";position:absolute;inset:auto -70px -130px auto;width:290px;height:290px;border-radius:50%;background:radial-gradient(#3bd9ff26,transparent 72%);pointer-events:none}.eyebrow{font-size:.7rem;font-weight:750;letter-spacing:.13em;color:var(--blue);text-transform:uppercase}.live-tag{font-size:.75rem;display:inline-flex;gap:6px;align-items:center;border:1px solid #56718b;border-radius:100px;padding:4px 10px;color:var(--muted)}.live-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+h1{font-size:clamp(1.55rem,3vw,2.35rem);letter-spacing:-.04em;margin:.18rem 0 .2rem;line-height:1.2}h2{font-size:1.1rem;letter-spacing:-.018em;margin:0}p{margin:0}.muted{color:var(--muted);font-size:.82rem}.small{font-size:.72rem;color:var(--muted)}.head{display:flex;justify-content:space-between;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:10px}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.btn{border:1px solid #45617f;color:var(--text);background:#12223b;border-radius:9px;padding:9px 13px;font-weight:650;font-size:.84rem;box-shadow:0 2px 0 #0004}.btn.primary,.btn.active{background:linear-gradient(130deg,#237ab4,#6556c5);border-color:#88bcff;color:#fff}.btn.danger{border-color:#69495e}.status{min-height:2.2em;padding-top:11px;overflow-wrap:anywhere}.headbox{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.selector{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.selector button{flex:1 1 140px;text-align:left}.selector .tab-note{display:block;font-size:.7rem;color:#d9e9fc;font-weight:500}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-width:0}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,154px),1fr));gap:11px}.kpi{min-width:0;position:relative;padding:15px;background:linear-gradient(145deg,#22374d,#132239);border:1px solid #3f5974;border-radius:13px;box-shadow:0 5px 0 -2px #08111f,inset 0 1px 0 #fff1}.kpi::after{content:"";position:absolute;top:0;left:14px;right:14px;height:2px;background:linear-gradient(90deg,var(--blue),transparent);opacity:.75;border-radius:0 0 6px 6px}.search-kpis .kpi::after{background:linear-gradient(90deg,var(--green),transparent)}.kpi-lbl{color:var(--muted);font-size:.75rem;line-height:1.3}.kpi-val{font-size:clamp(1.25rem,2.3vw,1.85rem);font-weight:800;letter-spacing:-.055em;line-height:1.2;font-variant-numeric:tabular-nums;margin:8px 0;overflow-wrap:anywhere}.kpi-delta{color:var(--muted);font-size:.72rem;font-weight:600;min-height:1.1em}.up{color:var(--green)}.down{color:#ffa49e}.overview-note{margin-top:9px}.subline{display:grid;gap:12px}
+.table-wrap{overflow:auto;max-width:100%;max-height:420px;border-radius:8px;scrollbar-color:#405973 transparent}.table-wrap:focus-visible{outline:2px solid var(--blue)}table{width:100%;border-collapse:collapse;font-size:.81rem;min-width:265px;font-variant-numeric:tabular-nums}th,td{padding:9px 7px;border-bottom:1px solid #3b506949;text-align:left;overflow-wrap:anywhere}td:first-child{min-width:100px;max-width:300px}th{color:var(--muted);font-weight:650;font-size:.71rem;position:sticky;top:0;background:#16253b;z-index:1}.num{text-align:right;white-space:nowrap}tbody tr:hover{background:#4c75a61c}.nodata{text-align:center!important;color:var(--muted);padding:20px 8px}.chart{min-height:160px;width:100%;overflow:hidden}.chart svg{width:100%;height:auto;display:block}.chart-empty{min-height:160px;display:grid;place-items:center;color:var(--muted)}.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.72rem}.legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:5px;background:var(--blue)}.legend span:nth-child(2)::before{background:var(--purple)}.section-title{display:flex;align-items:center;gap:10px}.section-title::before{content:"";width:5px;height:20px;border-radius:4px;background:var(--blue)}.search-title::before{background:var(--green)}.pill{color:var(--muted);font-size:.72rem;border:1px solid var(--line);border-radius:20px;padding:3px 7px}
+#lockScreen{max-width:440px;margin:8vh auto;text-align:center}.locked{font-weight:630;font-size:1.05rem}.note-box{display:grid;gap:7px;background:#102b3c;border-color:#34637e}.footer{font-size:.75rem;color:var(--muted);text-align:center;padding:7px;overflow-wrap:anywhere}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:880px){.grid2{grid-template-columns:1fr}}@media(max-width:400px){body{padding:8px}.wrap{gap:13px}.card{border-radius:12px;padding:12px}.btn{padding:8px 10px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:10px}.kpi-lbl{font-size:.7rem}.head{align-items:start}.hero h1{font-size:1.5rem}.selector button{flex:1 1 100%}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-
 <body>
-  <div id="lockScreen" class="card lock-box"><h2>Verified owner required</h2><a href="/Paresh101p" target="_top">Open owner portal</a><p id="lockErr" role="status"></p></div>
-
-  <div id="app" class="wrap" style="display:none;">
-    <div class="card header">
-      <div>
-        <div style="font-size:1.15rem;font-weight:800;">Tools Maya - Live Admin Analytics</div>
-        <div style="font-size:0.8rem;color:var(--muted);">GA4: G-LGFWSSTLJ3 (568287714) | Search
-          Console: toolsmaya.com</div>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <button class="btn" data-range="daily">Daily</button>
-        <button class="btn active" data-range="monthly">Monthly</button>
-        <button class="btn" data-range="yearly">Yearly</button>
-<button type="button" class="btn" id="lockNowBtn">Sign out</button>
-      </div>
-    </div>
-    <div class="card" style="display:grid;gap:10px;">
-      <div style="font-size:0.88rem;font-weight:700;">Private Google Analytics &amp; Search Console data</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;"><button id="fetchLiveBtn" class="btn primary" type="button">Refresh Live Data</button><button id="reconnectBtn" class="btn" type="button">Reconnect Google Analytics</button></div>
-      <div id="liveStatus" role="status" style="font-size:0.78rem;color:var(--muted);">No live requests until the verified owner opens this panel.</div>
-    </div>
-
-    <div class="kpis">
-      <div class="card">
-        <div class="kpi-lbl">Total Users</div>
-        <div class="kpi-val" id="kUsers">-</div>
-        <div class="kpi-delta" id="kUsersDelta"></div>
-        <div style="font-size:0.72rem;color:var(--muted);margin-top:2px;" id="rangeNote">Last 7 days</div>
-      </div>
-      <div class="card">
-        <div class="kpi-lbl">Total Page Views</div>
-        <div class="kpi-val" id="kViews">-</div>
-        <div class="kpi-delta" id="kViewsDelta"></div>
-        <div style="font-size:0.72rem;color:var(--muted);margin-top:2px;" id="viewsRangeNote">Last 30 days</div>
-      </div>
-      <div class="card">
-        <div class="kpi-lbl">Google Clicks (GSC)</div>
-        <div class="kpi-val" id="kClicks">-</div>
-        <div class="kpi-delta" id="kClicksDelta"></div>
-      </div>
-      <div class="card">
-        <div class="kpi-lbl">Google Impressions (GSC)</div>
-        <div class="kpi-val" id="kImpr">-</div>
-        <div class="kpi-delta" id="kImprDelta"></div>
-      </div>
-      <div class="card">
-        <div class="kpi-lbl">Avg. Engagement Time / User</div>
-        <div class="kpi-val" id="kTime">-</div>
-        <div class="kpi-delta" id="kTimeDelta"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;">
-        <div style="font-weight:700;">Live Event / Click Log</div>
-        <div style="font-size:0.72rem;color:var(--muted);">GA4 Realtime | refresh on demand</div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Event</th>
-              <th>Page title</th>
-              <th>Country</th>
-              <th>Device</th>
-              <th class="num">Events</th>
-            </tr>
-          </thead>
-          <tbody id="liveBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="grid2">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;">
-          <div style="font-weight:700;">Traffic Trend</div>
-          <div id="lastUpdated" style="font-size:0.72rem;color:var(--muted);">No live data loaded.</div>
-        </div>
-        <canvas id="trendCanvas" width="600" height="210"></canvas>
-      </div>
-      <div class="card">
-        <div style="font-weight:700;margin-bottom:10px;">Traffic by Platform</div>
-        <div id="platformsWrap"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">
-        <div style="font-weight:700;">Web Stories Analytics (Last 30 Days)</div>
-        <div style="font-size:0.72rem;color:var(--muted);">/stories/ | GSC Impressions/Clicks + GA4 Platforms</div>
-      </div>
-      <div class="kpis" style="margin-bottom:14px;">
-        <div class="card"><div class="kpi-lbl">Stories Impressions (GSC)</div><div class="kpi-val" id="wsImpr">0</div></div>
-        <div class="card"><div class="kpi-lbl">Stories Clicks (GSC)</div><div class="kpi-val" id="wsClicks">0</div></div>
-        <div class="card"><div class="kpi-lbl">Stories Views (GA4)</div><div class="kpi-val" id="wsViews">0</div></div>
-        <div class="card"><div class="kpi-lbl">Stories Users (GA4)</div><div class="kpi-val" id="wsUsers">0</div></div>
-      </div>
-      <div class="grid2">
-        <div>
-          <div style="font-weight:600;font-size:0.9rem;margin-bottom:8px;">Web Stories by Platform / Source</div>
-          <div class="table-wrap"><table><thead><tr><th>Platform / Source</th><th class="num">Users</th><th class="num">Views</th></tr></thead><tbody id="wsPlatformsBody"></tbody></table></div>
-        </div>
-        <div>
-          <div style="font-weight:600;font-size:0.9rem;margin-bottom:8px;">Web Stories by Country (GSC)</div>
-          <div class="table-wrap"><table><thead><tr><th>Country</th><th class="num">Impr.</th><th class="num">Clicks</th></tr></thead><tbody id="wsCountriesBody"></tbody></table></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="grid2">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;">
-          <div style="font-weight:700;">Top Countries - All Traffic (GA4)</div>
-          <div style="font-size:0.72rem;color:var(--muted);">Direct + Search + Testing</div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Country</th>
-                <th class="num">Users</th>
-              </tr>
-            </thead>
-            <tbody id="countriesBody"></tbody>
-          </table>
-        </div>
-      </div>
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;">
-          <div style="font-weight:700;">Top Google Search Countries (GSC)</div>
-          <div style="font-size:0.72rem;color:var(--muted);">Organic Search Only</div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Country</th>
-                <th class="num">Impr.</th>
-                <th class="num">Clicks</th>
-              </tr>
-            </thead>
-            <tbody id="gscCountriesBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div style="font-weight:700;margin-bottom:10px;">Top Google Keywords (Position, Impressions & Clicks)</div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Keyword</th>
-              <th class="num">Pos.</th>
-              <th class="num">Impr.</th>
-              <th class="num">Clicks</th>
-            </tr>
-          </thead>
-          <tbody id="keywordsBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card">
-      <div style="font-weight:700;margin-bottom:10px;">Top Performing Tools</div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Tool / Page</th>
-              <th class="num">Views</th>
-              <th class="num">Avg. engagement / view</th>
-            </tr>
-          </thead>
-          <tbody id="toolsBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <script src="/assets/js/admin-owner-auth-v1.js"></script>
-  <script src="/assets/js/admin-google-analytics-v1.js"></script>
-  <script src="/assets/js/admin-analytics.js?v=20270101a"></script>
-</body>
-
-</html>
+<div id="lockScreen" class="card"><div class="eyebrow">ToolsMaya · Private</div><p class="locked">Verified owner required</p><p id="lockErr" role="status" class="muted"></p><a href="/Paresh101p" target="_top">Open owner portal</a></div>
+<main id="app" class="wrap" hidden>
+<section class="card hero">
+  <div class="headbox"><div><div class="eyebrow">Private analytics studio</div><h1>ToolsMaya Analytics</h1><p class="muted">Real Google Analytics + Search Console reports · aggregated, read-only</p></div><span class="live-tag">Owner session verified</span></div>
+  <div class="selector" aria-label="Analytics target"><button type="button" class="btn active" data-target="website" aria-pressed="true">Website<span class="tab-note">toolsmaya.com</span></button><button type="button" class="btn" data-target="app" aria-pressed="false">Android App<span class="tab-note" id="appConnection">Checking connection</span></button></div>
+  <div class="toolbar"><div class="bar" aria-label="Report date range"><button class="btn" data-range="daily" aria-pressed="false">7 days</button><button class="btn active" data-range="monthly" aria-pressed="true">30 days</button><button class="btn" data-range="yearly" aria-pressed="false">12 months</button></div><button id="fetchLiveBtn" class="btn primary">Refresh data</button><button id="reconnectBtn" class="btn">Reconnect Google</button><button id="lockNowBtn" class="btn danger">Sign out</button></div>
+  <p id="propertyNote" class="small overview-note"></p><p id="appReadinessNote" class="small overview-note" hidden>Native reports appear after an Analytics-enabled app version is installed and users opt in. New or low-traffic periods may contain no data.</p><p id="liveStatus" class="muted status" role="status">Waiting for owner authorization.</p>
+</section>
+<div id="connectionEmpty" class="card note-box" hidden><h2>Analytics is not connected for this stream</h2><p class="muted">Native Android Analytics needs its own verified GA4 property and stream. Website and app are never combined here.</p></div>
+<div id="reportContent" class="wrap">
+<section class="card"><div class="head"><h2 class="section-title">Recent visitors & activity</h2><span class="pill">GA4 reporting delays apply</span></div><div id="recentKpis" class="kpis"></div><div class="overview-note small" id="rollingNote"></div><div class="chart" id="hourTrend"></div><p class="small">Recent activity and 24-hour estimate are separate reports. No individual user tracking; 24-hour users are not summed from hourly rows.</p></section>
+<section class="card"><div class="head"><h2 class="section-title">Traffic overview · Google Analytics</h2><span id="rangeNote" class="pill"></span></div><div id="gaKpis" class="kpis"></div><p id="gaRangeNote" class="small overview-note"></p></section>
+<section class="grid2">
+  <div class="card"><div class="head"><h2>Traffic trend</h2><span class="small" id="lastUpdated">Not loaded</span></div><div id="trendChart" class="chart"></div><div class="legend"><span>Page / screen views</span><span>Active users</span></div><p class="small">Each point is a period total; users are not added across periods.</p></div>
+  <div class="card"><div class="head"><h2>Traffic by channel</h2><span class="small">Sessions · Active users</span></div><div id="channelsTable"></div></div>
+</section>
+<section class="grid2"><div class="card"><div class="head"><h2>Top countries</h2><span class="small">GA4 · active users</span></div><div id="countriesTable"></div></div><div class="card"><div class="head"><h2>Devices</h2><span class="small">Sessions · Active users</span></div><div id="devicesTable"></div></div></section>
+<section class="grid2"><div class="card"><div class="head"><h2>Traffic sources / medium</h2><span class="small">GA4 · sessions</span></div><div id="sourcesTable"></div></div><div class="card"><div class="head"><h2 id="pageTitle">Top pages</h2><span class="small">Views, users & engagement</span></div><div id="pagesTable"></div></div></section>
+<section class="card" id="toolSection"><div class="head"><h2>Top website tools</h2><span class="small">Recorded canonical /tools/ pages</span></div><div id="toolsTable"></div><p class="small">Tool pages are ranked separately from blog and story pages. Older legacy URL views may not be attributable to a particular tool.</p></section>
+<section class="grid2" id="appOnly" hidden><div class="card"><div class="head"><h2>App versions</h2><span class="small">Active users · Sessions</span></div><div id="appVersionsTable"></div></div><div class="card"><div class="head"><h2>App tool opens</h2><span class="small">Aggregate tool-open events</span></div><div id="appToolKpis" class="kpis"></div><p class="small overview-note" id="appToolNote"></p><div id="appToolsTable"></div></div></section>
+<section class="card"><div class="head"><h2>Realtime event summary</h2><span class="pill">Last 30 minutes · refresh on request</span></div><div id="liveTable"></div><p class="small">Aggregated event counts, not an individual click log. Availability depends on Google access.</p></section>
+<div class="wrap" id="websiteOnly">
+<section class="card"><div class="head"><h2 class="section-title search-title">Google Search Console</h2><span id="searchRangeNote" class="pill">Final search data</span></div><div id="searchKpis" class="kpis search-kpis"></div><p class="small overview-note">Search-only results. Google’s finalized data normally lags by several days. Average position is lower-is-better, CTR is clicks/impressions.</p><div id="searchChart" class="chart"></div><div class="legend"><span>Clicks</span></div></section>
+<section class="grid2"><div class="card"><div class="head"><h2>Top Google search queries</h2><span class="small">Search Console</span></div><div id="keywordsTable"></div></div><div class="card"><div class="head"><h2>Top search landing pages</h2><span class="small">Search Console</span></div><div id="searchPagesTable"></div></div></section>
+<section class="grid2"><div class="card"><div class="head"><h2>Google Search countries</h2><span class="small">Search Console</span></div><div id="gscCountriesTable"></div></div><div class="card"><div class="head"><h2>Google Search devices</h2><span class="small">Search Console</span></div><div id="gscDevicesTable"></div></div></section>
+<section class="card"><div class="head"><h2 class="section-title">Web Stories performance</h2><span class="pill">Same selected date range</span></div><div id="storyKpis" class="kpis"></div><div class="grid2 overview-note"><div><h2>Stories traffic channels</h2><div id="wsPlatformsTable"></div></div><div><h2>Stories search countries</h2><div id="wsCountriesTable"></div></div></div><p class="small">Google Search web results only; these are not separately attributed Discover impressions.</p></section>
+</div></div>
+<div class="card note-box" id="reportNotices"><h2>Data quality & privacy</h2><p class="muted">On-demand, five-minute in-memory cache. No Firestore queries and no report or Google token persistence. Google reports may omit data for privacy, consent, reporting lag or access restrictions.</p><p id="qualityNotice" class="small"></p></div>
+<p class="footer">ToolsMaya · Private owner portal · Google GA4 & Search Console · no invented metrics</p>
+</main>
+<script src="/assets/js/admin-owner-auth-v1.js"></script>
+<script src="/assets/js/admin-google-analytics-v1.js?v=20270102a"></script>
+<script src="/assets/js/admin-analytics.js?v=20270102a"></script>
+</body></html>
