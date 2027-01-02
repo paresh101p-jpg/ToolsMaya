@@ -49,7 +49,7 @@ window.firebase={apps:[],initializeApp(){this.apps.push({});},auth:getAuth};`:''
         if(r.dateRanges?.length===2)return {metadata,rows:[row(['current'],ms),row(['previous'],ms.map(x=>x*.8))]};
         return {metadata,rows:googleMode==='empty'?[]:[row(dims.map(x=>labels[x]??'fixture'),ms)]};
       };
-      if(p.endsWith(':runRealtimeReport'))return json(report(b));
+      if(p.endsWith(':runRealtimeReport')){if(b.dimensions.some(d=>d.name==='eventName')&&b.dimensions.length!==1)return json({error:'Unsupported realtime event dimension combination'},400);return json(report(b));}
       assert.ok(p.endsWith(':batchRunReports'));
       return json({reports:b.requests.map(report)});
      }
@@ -182,7 +182,7 @@ window.firebase={apps:[],initializeApp(){this.apps.push({});},auth:getAuth};`:''
    await analytics.locator('#connectionEmpty').waitFor({state:'visible'});assert.equal(googleReads,15);
  }
  const afterAppReads=googleReads;await analytics.locator('[data-target="website"]').click();await analytics.locator('#kUsers').filter({hasText:/^123$/}).waitFor();assert.equal(googleReads,afterAppReads);
- assert.equal(await analytics.locator('#k24Users').textContent(),'130');assert.equal(await analytics.locator('#kClicks').textContent(),'12');
+ assert.equal(await analytics.locator('#liveTable tbody tr td').count(),2);assert.match(await analytics.locator('#liveTable').textContent(),/page_view/);assert.equal(await analytics.locator('#k24Users').textContent(),'130');assert.equal(await analytics.locator('#kClicks').textContent(),'12');
  assert.equal(await analytics.locator('#toolsTable').getByText('demo',{exact:true}).count(),1);assert.match(await analytics.locator('#rollingNote').textContent(),/24 completed/);
  if(process.env.ANALYTICS_FIXTURE_SCREENSHOT)await page.screenshot({path:process.env.ANALYTICS_FIXTURE_SCREENSHOT});
  googleMode='zero';await analytics.locator('[data-range="daily"]').click();await analytics.locator('#kUsers').filter({hasText:/^0$/}).waitFor();assert.equal(await analytics.locator('#kViews').textContent(),'0');

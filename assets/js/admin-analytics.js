@@ -88,7 +88,7 @@
     const tableHeaders=[isWeb?'Page path':'Screen name','Views','Users','Avg. engaged/view'];
     table('pagesTable',tableHeaders,pageRows(liveData?.pages),[safeText,fmtNum,fmtNum,time]);
     table('toolsTable',['Tool','Views','Users','Avg. engaged/view'],pageRows(liveData?.tools),[toolLabel,fmtNum,fmtNum,time]);
-    table('liveTable',['Event','Page / screen','Country','Device','Count'],liveData?.live,[safeText,safeText,niceCountry,safeText,fmtNum]);
+    table('liveTable',['Event','Count'],liveData?.live,[safeText,fmtNum]);
     $('searchRangeNote').textContent=liveData?.searchEndDate?(liveData.searchStartDate+' → '+liveData.searchEndDate):'Final search data';
     cards('searchKpis',[
       ['Search clicks',g.clicks,fmtNum,gp.clicks,'kClicks'],['Search impressions',g.impressions,fmtNum,gp.impressions,'kImpr'],['Average CTR',g.ctr,fmtPct,gp.ctr],['Avg. position',g.position,fixed,undefined,undefined,'Lower is better']

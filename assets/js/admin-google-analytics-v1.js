@@ -100,7 +100,10 @@
         report({startDate:'2daysAgo',endDate:'today'},['dateHour'],['screenPageViews'],{dimensionFilter:rolling,limit:'24',orderBys:dateOrder('dateHour')})
       ])):null,
       job('30-minute realtime totals',()=>rt([],['activeUsers','screenPageViews','eventCount'])),
-      job('30-minute realtime events',()=>rt(['eventName','unifiedScreenName','country','deviceCategory'],['eventCount'],{orderBys:order('eventCount')})),
+      // Realtime accepts fewer dimension combinations than Core reports.
+      // Event-only grouping keeps the same stream restriction and avoids
+      // incompatible title/geography/device joins in the realtime backend.
+      job('30-minute realtime events',()=>rt(['eventName'],['eventCount'],{orderBys:order('eventCount')})),
       isWeb?job('Search Console comparison',()=>s(searchPrev)):null
     ]);
     const [keywords,searchPages,searchCountries,searchDevices]=isWeb?await Promise.all([
@@ -134,13 +137,21 @@
     const gscTotals=r=>r?{clicks:number(r.rows?.[0]?.clicks),impressions:number(r.rows?.[0]?.impressions),ctr:number(r.rows?.[0]?.ctr),position:number(r.rows?.[0]?.position)}:null;
     const gscRows=r=>r?rows(r).map(row=>[String(row.keys?.[0]??'(not set)'),number(row.clicks),number(row.impressions),number(row.ctr),number(row.position)]):null;
     const rtRows=rows(realtime)[0],hourRow=rows(checkMetadata(hourData?.reports?.[0]))[0],storyRow=rows(checkMetadata(storyReport?.reports?.[1]))[0];
+    // A successful real empty realtime response is zero, not unavailable.
+    // Preserve null for HTTP failure, malformed/incomplete response or metric.
+    const realtimeEmpty=!!realtime&&!rtRows&&(
+      realtime.rowCount===0||
+      (Array.isArray(realtime.rows)&&realtime.rows.length===0&&!(realtime.rowCount>0))||
+      (!('rows' in realtime)&&!(realtime.rowCount>0)&&['activeUsers','screenPageViews','eventCount'].every(name=>realtime.metricHeaders?.some(h=>h.name===name)))
+    );
+    const realtimeMetric=i=>realtimeEmpty?0:metric(rtRows,i);
     return {
       [range]:getTotals(a),previous:getTotals(b),range,target,days,timeZone:tz,searchStartDate:isWeb?search.startDate:null,searchEndDate:isWeb?search.endDate:null,periodState:total?(a?'reported':'empty'):'unavailable',
       trend:table(core?.reports?.[1],1,3),channels:table(categories?.reports?.[0]),countries:table(categories?.reports?.[1]),devices:table(categories?.reports?.[2]),sources:table(categories?.reports?.[3]),
       pages:table(categories?.reports?.[4],1,3),tools:table(storyReport?.reports?.[0],1,3),
       rolling:hourData?{users:metric(hourRow,0),activeUsers:metric(hourRow,1),views:metric(hourRow,2),sessions:metric(hourRow,3),hours:hours.length,start:hours[0],end:hours.at(-1),trend:table(hourData?.reports?.[1],1,1)}:null,
-      realtime:realtime?{activeUsers:metric(rtRows,0),views:metric(rtRows,1),events:metric(rtRows,2)}:null,
-      live:table(events,4,1),realtimeStreamVerified:true,
+      realtime:realtime?{activeUsers:realtimeMetric(0),views:realtimeMetric(1),events:realtimeMetric(2)}:null,
+      live:table(events,1,1),realtimeStreamVerified:true,
       search:gscTotals(searchNow),searchPrevious:gscTotals(searchPrevious),keywords:gscRows(keywords),searchPages:gscRows(searchPages),gscCountries:gscRows(searchCountries),gscDevices:gscRows(searchDevices),searchTrend:gscRows(searchTrend),
       webStories:{users:metric(storyRow,0),views:metric(storyRow,1),search:gscTotals(storySearch),platforms:table(storyReport?.reports?.[2]),countries:gscRows(storyCountries)},
       appVersions:table(appVersionReport?.reports?.[0]),appToolEventCount:metric(rows(checkMetadata(appEventReport?.reports?.[0]))[0]),appToolEventState:!appEventReport?'unavailable':rows(appEventReport.reports?.[0]).length?'reported':'empty',
