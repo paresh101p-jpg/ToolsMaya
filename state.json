@@ -29,7 +29,10 @@
       },
       "operations": {
         "igFeed:prepare": {
-          "status": "inflight"
+          "status": "done",
+          "value": {
+            "id": "17993243435932884"
+          }
         }
       }
     }
