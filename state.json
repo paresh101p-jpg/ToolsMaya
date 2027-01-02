@@ -3,7 +3,7 @@
   "slots": {
     "2027-01-02:morning": {
       "slotKey": "2027-01-02:morning",
-      "status": "reserved",
+      "status": "complete",
       "item": {
         "type": "image",
         "url": "https://toolsmaya-social-media.pages.dev/media/maya/image-compressor/original_3x4-edc46e053f09.jpg",
@@ -102,6 +102,16 @@
           "value": {
             "id": "3258768674320243",
             "confirmed": "response"
+          }
+        },
+        "fbStory:verify": {
+          "status": "done",
+          "value": {
+            "verified": true,
+            "id": "3258768674320243",
+            "publishedContentId": "3258768677653576",
+            "method": "meta-business-suite-active-story",
+            "publishedAt": "2027-01-02T17:45:00+05:30"
           }
         }
       }
