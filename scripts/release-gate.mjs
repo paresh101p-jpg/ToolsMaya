@@ -229,7 +229,7 @@ const desktopActionsTransition={
   ],
   "scripts/desktop-actions-browser-selftest.mjs": [
     null,
-    "a0f4db12df5ce0d1e39ae418928d706d41a49770f9e2e2767f8baef0429c38ea"
+    "cb558a8bf85e88d84e4a47a5a6732fb9c53edac3666683991773ca1f461c9832"
   ]
 };
 export function isDesktopActionsMaintenanceOnly(changed,beforeDigest,afterDigest){

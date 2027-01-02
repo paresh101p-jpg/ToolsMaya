@@ -113,6 +113,9 @@ try {
     await page.locator('#maya-suggest-modal').waitFor();
     await page.locator('#maya-suggest-modal').getByRole('button', { name: '✕' }).click();
     await page.locator('#maya-suggest-modal').waitFor({ state: 'detached' });
+    // Copy feedback intentionally replaces the label for two seconds.
+    // Require its normal label to return before checking it across layouts.
+    await actions.getByRole('button', { name: /Copy Result Link/ }).waitFor();
     console.log('PASS: desktop Age Calculator real result, Copy Result Link, Bookmark, Share, Bug / Idea and guide URL');
 
     await page.locator('.hs-maximize').click();
