@@ -57,6 +57,8 @@ async function prepare(){
  git('commit','--allow-empty','-m','Prepare verified assets and pages for '+slug);
  const prepared=git('rev-parse','HEAD');
  assertPrepared(input,prepared);
+ // Same HTML/added-line Vale gate as PR CI, before any branch publication.
+ js('vale-selected.mjs','--base='+input.base,'--slug='+slug);
  // Existing independent mobile preflight, now on GitHub. Browser verification
  // also runs here so the branch is not published before the selected gate passes.
  run(node,['scripts/maya-preflight.mjs','--base','origin/master','--slug',slug],600000);

@@ -2,25 +2,48 @@ name: Vale Prose Linter
 
 on:
   workflow_dispatch:
+    inputs:
+      slug:
+        description: Exact article slug to check manually
+        required: true
+        type: string
   pull_request:
     paths:
       - 'blog/*.html'
       - '.vale.ini'
       - 'styles/**'
+      - 'scripts/vale-selected*.mjs'
+      - 'scripts/install-vale-ci.sh'
+      - 'scripts/editorial-content.mjs'
+      - '.github/workflows/vale.yml'
 
 permissions:
   contents: read
 
 jobs:
   vale:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Run Vale on blog HTML
-        uses: errata-ai/vale-action@v2
         with:
-          files: blog/
-          fail_on_error: true
-          reporter: github-check
-          filter_mode: added
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned shared Vale linter
+        run: bash scripts/install-vale-ci.sh
+      - name: Validate scoped gate and reference punctuation
+        run: node --test scripts/vale-selected.test.mjs
+      - name: Run Vale on changed or explicitly selected blog HTML
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          SLUG: ${{ inputs.slug }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            node scripts/vale-selected.mjs --base="$BASE"
+          else
+            node scripts/vale-selected.mjs --slug="$SLUG"
+          fi
