@@ -82,6 +82,9 @@
             "id": "18148031626755855",
             "confirmed": "response"
           }
+        },
+        "igStory:verify": {
+          "status": "inflight"
         }
       }
     }
