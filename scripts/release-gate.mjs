@@ -39,7 +39,7 @@ export function affectedTools(before,after,changed,managed=[]){
       else if(!now.has(tool[1])) shared=true; // possible helper; don't silently ignore
     }else if(editor||spec){const s=(editor||spec)[1];if(live(now.get(s)))targets.add(s);}
     else if(blog||story||visual||toolPage){const s=(blog||story||visual||toolPage)[1];if(live(now.get(s)))targets.add(s);}
-    else if(/^tools\/.+\.(?:js|mjs|wasm|css)$/.test(f)||/^(?:app\.js|styles\.css|sw\.js|ai-provider\.js|package(?:-lock)?\.json|firebase\.json)$/.test(f)||/^assets\/.+\.(?:js|mjs|wasm|css)$/.test(f)||(/^scripts\/release-tests\/(?![^/]+\.mjs$).+/.test(f)&&f!=='scripts/release-tests/README.md'))shared=true;
+    else if(/^tools\/.+\.(?:js|mjs|wasm|css)$/.test(f)||/^(?:app\.js|hyperspace\.(?:js|css)|styles\.css|sw\.js|ai-provider\.js|package(?:-lock)?\.json|firebase\.json)$/.test(f)||/^assets\/.+\.(?:js|mjs|wasm|css)$/.test(f)||(/^scripts\/release-tests\/(?![^/]+\.mjs$).+/.test(f)&&f!=='scripts/release-tests/README.md'))shared=true;
   }
   if(shared){
     const pool=managed.length?new Set(managed):null;
@@ -199,6 +199,46 @@ const analyticsChartTransition={"admin-panels/analytics.html":["b8999a17f347a04e
 export function isAnalyticsChartMaintenanceOnly(changed,beforeDigest,afterDigest){
   return Object.entries(analyticsChartTransition).every(([file,hashes])=>changed.includes(file)&&beforeDigest(file)===hashes[0]&&afterDigest(file)===hashes[1]);
 }
+// Exact separately approved desktop-only popup maintenance, with the tested
+// UI bytes and mandatory browser selftest pinned together. No blanket
+// exception for app.js, a service worker, or any future HyperSpace changes.
+const desktopActionsTransition={
+  "app.js": [
+    "9d6ed1e22a3488deb6f66b27374e77475e624a432e161583763e8df13e6486ee",
+    "d775321b045f4bc47e12ac19e232f2ab0420dad294da30095b0b803e71de7f38"
+  ],
+  "hyperspace.css": [
+    "0737134347983cb7869edac2f77973a20ebc4913e319df97df621d1dbe164aee",
+    "9f115525ffb0aaaf1cd7b7f64ddef798efab16fdda26fa508ff7871d08e1d10e"
+  ],
+  "hyperspace.js": [
+    "9ee8bc9df275be926babaa72162a6a5e50f7db53caf6537af71fb3821c7a3bed",
+    "fd6ab974cc87df4dc569ab8a14c7e90b28947de25125592fa87a87d9444d3bd4"
+  ],
+  "index.html": [
+    "c549eb93373cfa906da2020ec86a03ff3a17ba4449087e51002d822d606ae018",
+    "bacc46ea817f7986222f59d26eaad1f5890eb2e5b32ae98202ca4135a87d2c1a"
+  ],
+  "sw.js": [
+    "f9e06d13b3eb051dccfd180ef68263e3eac417abfc1ec4e17ae9fe835238e34d",
+    "6d35b1208b585d891171187ae9368651af000d29bf8c9ed8fabea7460488d60e"
+  ],
+  "scripts/site-shell-browser-test.mjs": [
+    "4cf208437b1737ffb494bbfcf80b413c1b8371d3bb5f75336318713791f7c470",
+    "49346abe655476d197ba608e901771e42ec4a517f0604ba97469e58cdc3c4b7f"
+  ],
+  "scripts/desktop-actions-browser-selftest.mjs": [
+    null,
+    "e4957724c3c0fe1714c4da981d7d481041e2782d7f59d473f29eeae044b0925c"
+  ]
+};
+export function isDesktopActionsMaintenanceOnly(changed,beforeDigest,afterDigest){
+  const transitionPaths=Object.keys(desktopActionsTransition);
+  const allowed=new Set([...transitionPaths,'scripts/release-gate.mjs','scripts/release-scope-selftest.mjs']);
+  return changed.every(file=>allowed.has(file))&&
+    Object.entries(desktopActionsTransition).every(([file,[before,after]])=>
+      changed.includes(file)&&beforeDigest(file)===before&&afterDigest(file)===after);
+}
 const digestBytes=bytes=>createHash('sha256').update(bytes).digest('hex');
 function priorFileDigest(base,file){
   const tree=git('ls-tree',base,'--',file);
@@ -248,6 +288,9 @@ export function affectedReleaseSlugs(base,allManaged=false){
   }
   if(isAnalyticsChartMaintenanceOnly(changed,f=>priorFileDigest(base,f),workingFileDigest)){
     for(const file of Object.keys(analyticsChartTransition))changed.splice(changed.indexOf(file),1);
+  }
+  if(isDesktopActionsMaintenanceOnly(changed,f=>priorFileDigest(base,f),workingFileDigest)){
+    for(const file of Object.keys(desktopActionsTransition))changed.splice(changed.indexOf(file),1);
   }
   // Package scripts-only changes do not change the installed dependency graph.
   // A lockfile or any other manifest change remains full-runtime scope.

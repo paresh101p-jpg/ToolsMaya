@@ -1053,6 +1053,43 @@ body[data-hyper] .badge-local {
   min-width: 0
 }
 
+/* Desktop actions live outside the scrolling body, so they reserve space
+   instead of overlaying tool inputs, results, reviews or related cards. */
+.hs-window .hs-action-dock {
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 0 clamp(10px, 2vw, 22px) 10px;
+}
+
+.hs-window .hs-action-dock[hidden] {
+  display: none
+}
+
+.hs-window .hs-action-dock > .maya-share-bar {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  position: static;
+  margin: 0;
+  padding: 8px;
+  gap: 6px;
+  border: 1px solid var(--border-outer);
+  border-radius: 14px;
+  background: var(--surface-variant, var(--surface));
+  box-shadow: 0 -3px 12px #0f172a1a, 0 5px 14px #0f172a26;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-theme="dark"] .hs-window .hs-action-dock > .maya-share-bar {
+  background: var(--surface-variant, var(--surface));
+  border-color: var(--border-outer);
+  box-shadow: 0 -3px 14px #0004, 0 6px 16px #0005
+}
+
+html[data-theme="dark"] .hs-window .hs-action-dock .maya-share-bar a {
+  color: #b7e1f4 !important
+}
+
 .hs-dock {
   position: fixed;
   bottom: max(12px, env(safe-area-inset-bottom));

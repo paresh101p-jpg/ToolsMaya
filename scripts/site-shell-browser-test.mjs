@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {chromium} from 'playwright';
 import {startServer,runBrowser} from './release-gate.mjs';
 import {createHash} from 'node:crypto';
@@ -12,6 +13,14 @@ import {verifyMobileStoryScreenshots} from './story-content.mjs';
 assert.ok(process.env.RELEASE_SCOPE!==undefined,'Explicit diff-derived RELEASE_SCOPE required');
  const scope=assertCompleteScope(JSON.parse(process.env.RELEASE_SCOPE));
  if(process.env.AFFECTED_SCOPE!==undefined)assertCompleteScope(scope,JSON.parse(process.env.AFFECTED_SCOPE));
+// The existing required shell CI covers shared popup changes without a full
+// inventory traversal or any new privileged workflow. CI supplies RELEASE_BASE.
+const popupFiles = process.env.RELEASE_BASE
+ ? execFileSync('git',['diff','--name-only',process.env.RELEASE_BASE,'HEAD'],{encoding:'utf8'}).split(/\r?\n/)
+ : [];
+if (!process.env.RELEASE_BASE || popupFiles.some(f=>/^(hyperspace\.(js|css)|scripts\/(desktop-actions-browser-selftest|site-shell-browser-test)\.mjs)$/.test(f))) {
+ await import('./desktop-actions-browser-selftest.mjs');
+}
 const screenshotSlugs=screenshotCheckScope(scope);
 const dirs=fs.existsSync('blog/page')?fs.readdirSync('blog/page').filter(n=>/^\d+$/.test(n)).map(Number).sort((a,b)=>a-b):[];
 const pages=[1,...dirs];

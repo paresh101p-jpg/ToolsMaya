@@ -15,8 +15,8 @@ const TOOLS_CACHE = 'toolsmaya-tools-v73';
 const SHELL_URLS = [
   './index.html',
   './styles.css?v=20261227d',
-  './hyperspace.css?v=neon-v7f',
-  './hyperspace.js?v=neon-v7f',
+  './hyperspace.css?v=desktop-actions-v1',
+  './hyperspace.js?v=desktop-actions-v1',
   './maya-magic-scroll.css?v=7',
   './maya-magic-scroll.js?v=7',
   './app.js?v=neon-v7f',

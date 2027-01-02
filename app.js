@@ -1,4 +1,4 @@
-import { createHyperspace } from './hyperspace.js?v=neon-v7f';
+import { createHyperspace } from './hyperspace.js?v=desktop-actions-v1';
 // Hosting assigns a new content-derived version to the app for each runtime change.
 const RUNTIME_VERSION = new URL(import.meta.url).searchParams.get('v');
 const PAGE_SIZE = 12;
