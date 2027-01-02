@@ -77,7 +77,11 @@
           }
         },
         "igStory:publish": {
-          "status": "inflight"
+          "status": "done",
+          "value": {
+            "id": "18148031626755855",
+            "confirmed": "response"
+          }
         }
       }
     }
