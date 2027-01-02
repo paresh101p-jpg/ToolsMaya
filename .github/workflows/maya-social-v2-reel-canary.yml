@@ -1,0 +1,104 @@
+# Deliberately no schedule or pull_request publishing event.
+name: One real normal evening URL Encoder Reel canary (one-time)
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Explicitly approved genuine normal-evening URL Encoder Reel and Stories'
+        type: choice
+        options: [OFFLINE_ONLY, PUBLISH_URL_ENCODER_REEL_ONCE]
+        default: OFFLINE_ONLY
+      expected_sha:
+        description: 'Exact reviewed master SHA for this one canary'
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: maya-social-publish-exclusive
+  cancel-in-progress: false
+jobs:
+  guard:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'paresh101p-jpg/ToolsMaya' && github.actor == 'paresh101p-jpg' && github.triggering_actor == 'paresh101p-jpg' && github.ref == 'refs/heads/master' && github.run_attempt == 1 && inputs.confirmation == 'PUBLISH_URL_ENCODER_REEL_ONCE' && inputs.expected_sha == github.sha
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      reel_sha256: ${{ steps.reel-media.outputs.reel_sha256 }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: social-publish-ledger-v2
+          path: _social-ledger
+          persist-credentials: false
+      - name: Install ffmpeg and ffprobe from signed Ubuntu repositories
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y ffmpeg
+          command -v ffprobe
+      - run: node --test scripts/social-slot-engine.test.mjs scripts/social-pages-manifest.test.mjs scripts/maya-meta-permission-check.test.mjs scripts/social-canary-guard.test.mjs scripts/social-jpeg-probe.test.mjs scripts/social-reel-canary-guard.test.mjs scripts/social-reel-probe.test.mjs
+      - id: reel-media
+        name: Validate exact scoped owner/date and paused legacy workflow with no Meta access
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MAYA_SOCIAL_CANARY_CONFIRMATION: ${{ inputs.confirmation }}
+          MAYA_SOCIAL_CANARY_EXPECTED_SHA: ${{ inputs.expected_sha }}
+          MAYA_SOCIAL_CANARY_ENVIRONMENT: maya-social-canary
+          MAYA_SOCIAL_IG_BUSINESS_VERIFIED: 'true'
+          MAYA_SOCIAL_SCOPES_VERIFIED: 'true'
+          MAYA_SOCIAL_LEDGER_DIR: _social-ledger
+        run: |
+          node --input-type=module -e 'import {reelAuthorized,verifyLegacyPaused} from "./scripts/social-reel-canary-guard.mjs"; if (!reelAuthorized(process.env)) throw Error("Canary guard blocked"); await verifyLegacyPaused({credential:process.env.GITHUB_TOKEN}); console.log("Exact one-time canary guard PASS; no Meta credential used");'
+          node scripts/social-runner-v2.mjs --verify-reel-media .
+  canary:
+    needs: guard
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'paresh101p-jpg/ToolsMaya' && github.actor == 'paresh101p-jpg' && github.triggering_actor == 'paresh101p-jpg' && github.ref == 'refs/heads/master' && github.run_attempt == 1 && inputs.confirmation == 'PUBLISH_URL_ENCODER_REEL_ONCE' && inputs.expected_sha == github.sha
+    environment: maya-social-canary
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: social-publish-ledger-v2
+          path: _social-ledger
+          persist-credentials: true
+      - name: Install ffmpeg and ffprobe from signed Ubuntu repositories
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y ffmpeg
+          command -v ffprobe
+      - name: Verify video metadata path with synthetic silent fixture (offline)
+        run: node --test scripts/social-reel-probe.test.mjs
+      - name: One normal approved URL Encoder Reel and separate Stories (no retry)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          MAYA_SOCIAL_CANARY_CONFIRMATION: ${{ inputs.confirmation }}
+          MAYA_SOCIAL_CANARY_EXPECTED_SHA: ${{ inputs.expected_sha }}
+          MAYA_SOCIAL_CANARY_ENVIRONMENT: maya-social-canary
+          # Independent owner UI and GET-only evidence verified for this one
+          # separately approved real canary; these are not global repo flags.
+          MAYA_SOCIAL_IG_BUSINESS_VERIFIED: 'true'
+          MAYA_SOCIAL_SCOPES_VERIFIED: 'true'
+          MAYA_SOCIAL_LEDGER_DIR: _social-ledger
+          MAYA_SOCIAL_REEL_SHA256: ${{ needs.guard.outputs.reel_sha256 }}
+        run: node scripts/social-runner-v2.mjs --reel-canary .

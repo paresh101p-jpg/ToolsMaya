@@ -7,6 +7,9 @@ import { CRONS, executeSlot, plan, slotAt, assertProbe, TemporaryStatus, publicM
 import { createMetaClient } from './social-meta-client.mjs';
 import { prepareSlotInventory } from './social-pages-manifest.mjs';
 import { CANARY_SLOT, canaryAuthorized, prepareCanary, verifyLegacyPaused } from './social-canary-guard.mjs';
+import { createHash } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
+import { REEL_SLOT, SOURCE, PINNED_REEL_SHA256, reelAuthorized, prepareReel } from './social-reel-canary-guard.mjs';
 import { verifyApprovedJpeg } from './social-jpeg-probe.mjs';
 const branch='social-publish-ledger-v2';
 const cleanEnv=()=>Object.fromEntries(Object.entries(process.env).filter(([k])=>!['META_ACCESS_TOKEN','GEMINI_API_KEY','GH_TOKEN','GITHUB_TOKEN'].includes(k)));
@@ -49,7 +52,7 @@ async function boundedFetch(url,max,expectedType){
  if(!n||len&&n!==len)throw Error('Asset incomplete; retry preflight later');
  return Buffer.concat(chunks);
 }
-function probeReel(buf){
+export function probeReel(buf){
  const kind='reel';
  const d=fs.mkdtempSync(path.join(os.tmpdir(),'toolsmaya-social-probe-'));
  try {
@@ -69,9 +72,12 @@ function probeReel(buf){
    return x;
  } finally {fs.rmSync(d,{recursive:true,force:true});}
 }
-async function preflightMedia(item){
+async function preflightMedia(item,reelHash=null){
  if(item.type==='reel'){
-   const b=await boundedFetch(item.url,100*1024*1024,'video/mp4');probeReel(b);
+   const b=await boundedFetch(item.url,100*1024*1024,'video/mp4');const meta=probeReel(b);
+   const hash=createHash('sha256').update(b).digest('hex');
+   if(reelHash&&hash!==reelHash)throw Error('Exact reel bytes changed; no publication');
+   return {...meta,sha256:hash};
  }else{
    for(const [field,hash,ratio,key] of [['feedUrl','feedSha256',[4,5],'feed'],['storyUrl','storySha256',[9,16],'story']]){
      const b=await boundedFetch(item[field],8*1024*1024,'image/jpeg');
@@ -99,18 +105,40 @@ async function main(){
    await preflightMedia(selected.record.item);
    console.log('Exact original/feed/Story JPEG bytes, SHA and dimensions PASS; zero mutation, no Meta credential consulted.');return;
  }
+ if(mode==='--verify-reel-source-only'){
+   // One bounded GET technical check of the existing user-owned queue asset;
+   // no Meta client, ledger access or publication. No retries or other URLs.
+   const entries=queue.queue.filter(x=>Object.entries(SOURCE).every(([k,v])=>x[k]===v));
+   if(entries.length!==1||!catalog.has(SOURCE.slug)||queue.posted.some(x=>x.url===SOURCE.url||x.file===SOURCE.file))throw Error('Exact unused reel source unavailable');
+   try{
+    const meta=await preflightMedia({...SOURCE,feedUrl:SOURCE.url,storyUrl:SOURCE.url});
+    console.log(JSON.stringify({asset:SOURCE.slug,result:'available',...meta,mutations:0}));
+   }catch(e){console.log(JSON.stringify({asset:SOURCE.slug,result:'unavailable',reason:e.message,mutations:0}));}
+   return;
+ }
+ if(mode==='--verify-reel-media'){
+   if(!ledgerPath||!reelAuthorized(process.env))throw Error('Evening reel guard unauthorized');
+   await verifyLegacyPaused({credential:process.env.GITHUB_TOKEN});
+   const selected=prepareReel({queue,ledger,catalog});
+   if(!/^[a-f0-9]{64}$/.test(PINNED_REEL_SHA256||''))throw Error('Draft dormant: no separately approved pinned reel SHA');
+   const meta=await preflightMedia(selected.record.item,PINNED_REEL_SHA256);
+   if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,'reel_sha256='+meta.sha256+'\n');
+   console.log(JSON.stringify({asset:selected.record.item.slug,...meta,mutations:0}));return;
+ }
  const requested=CRONS[process.env.MAYA_SOCIAL_CRON]||process.env.MAYA_SOCIAL_SLOT||'morning';
- const canary=mode==='--canary';
- const slot=canary?{key:CANARY_SLOT,eligible:true}:slotAt(new Date(),requested);
+ const reelCanary=mode==='--reel-canary';
+ const canary=mode==='--canary'||reelCanary;
+ const authorized=()=>reelCanary?reelAuthorized(process.env):canaryAuthorized(process.env);
+ const slot=canary?{key:reelCanary?REEL_SLOT:CANARY_SLOT,eligible:true}:slotAt(new Date(),requested);
  // Do not make any request for an unauthorized live invocation, and do not
  // let an unavailable image host block a real evening reel or a pinned retry.
- if(canary&&(!ledgerPath||!canaryAuthorized(process.env)))throw Error('Single-image canary authorization invalid');
+ if(canary&&(!ledgerPath||!authorized()))throw Error('One-time canary authorization invalid');
  if(mode!=='--dry-run'&&!canary&&(mode!=='--live'||process.env.CI!=='true'||process.env.GITHUB_EVENT_NAME!=='schedule'||process.env.GITHUB_REF!=='refs/heads/master'||
     process.env.MAYA_SOCIAL_V2_ENABLED!=='true'||!CRONS[process.env.MAYA_SOCIAL_CRON]||!ledgerPath))throw Error('Live social activation not authorized');
  if(mode==='--live'&&!slot.eligible){console.log('Skipped delayed run outside its intended IST window');return;}
  const checkLegacy=()=>verifyLegacyPaused({credential:process.env.GITHUB_TOKEN});
  if(canary)await checkLegacy();
- const {generation,approvedImages,snapshot}=canary?await prepareCanary({queue,ledger,catalog}):await prepareSlotInventory({queue,ledger,catalog,slotKey:slot.key,planFn:plan});
+ const {generation,approvedImages,snapshot}=reelCanary?prepareReel({queue,ledger,catalog}):canary?await prepareCanary({queue,ledger,catalog}):await prepareSlotInventory({queue,ledger,catalog,slotKey:slot.key,planFn:plan});
  // Persist cumulative catalog identity atomically with any reserved image.
  if(snapshot)ledger.approvedImageCatalog=snapshot;
  if(mode==='--dry-run'){
@@ -120,20 +148,28 @@ async function main(){
    return;
  }
  let result;
+ const reelHash=process.env.MAYA_SOCIAL_REEL_SHA256;
+ if(reelCanary){
+   if(!/^[a-f0-9]{64}$/.test(reelHash||'')||reelHash!==PINNED_REEL_SHA256)throw Error('Missing exact separately approved pinned reel hash');
+   const selected=prepareReel({queue,ledger,catalog});
+   await preflightMedia(selected.record.item,reelHash);
+ }
+ // Enrich the in-memory queue only: persist the verified hash in the slot ledger, never edit legacy queue.
+ if(reelCanary){const exact=prepareReel({queue,ledger,catalog}).record.item; for(const q of queue.queue)if(q.url===exact.url&&q.file===exact.file)q.sha256=reelHash;}
  const store=durableStore(ledgerPath);
  const api=createMetaClient({fetchImpl:fetch,token:process.env.META_ACCESS_TOKEN,pageId:'1569577212896516',igId:'17841457986517414',
    businessConfirmed:process.env.MAYA_SOCIAL_IG_BUSINESS_VERIFIED==='true',scopeEvidenceConfirmed:process.env.MAYA_SOCIAL_SCOPES_VERIFIED==='true'});
  const originalPublish=api.publish,originalPrepare=api.prepare;
  const guardPublicMutation=async()=>{
-   if(canary){if(!canaryAuthorized(process.env))throw new TemporaryStatus('Canary window ended; stop');await checkLegacy();}
+   if(canary){if(!authorized())throw new TemporaryStatus('Canary window ended; stop');await checkLegacy();}
    else {const now=slotAt(new Date(),requested);if(!now.eligible||now.key!==slot.key)throw new TemporaryStatus('Slot window ended; no external publication attempted');}
  };
  api.publish=async(...args)=>{await guardPublicMutation();return originalPublish(...args);};
  if(canary)api.prepare=async(...args)=>{await guardPublicMutation();return originalPrepare(...args);};
  result=await executeSlot({queue,approvedImages,ledger,catalog,generation,slotKey:slot.key,store,api,
-    preflight:async item=>{await api.preflightAccount();await preflightMedia(item);},verifyReceipt:canary?api.verifyImageReceipt:null});
+    preflight:async item=>{await api.preflightAccount();if(!reelCanary)await preflightMedia(item);},verifyReceipt:canary?api.verifyReceipt:null});
  console.log(JSON.stringify({slot:slot.key,status:result.status,reason:result.reason,kind:result.record?.item?.type,
     slug:result.record?.item?.slug,confirmed:Object.entries(result.record?.operations||{}).filter(([n,r])=>n.endsWith(canary?':verify':':publish')&&r.status==='done').map(([n,r])=>({name:n,receipt:r.value}))},null,2));
  if(result.status==='blocked'||(canary&&result.status!=='complete'))process.exitCode=1;
 }
-main().catch(e=>{console.error(e.message);process.exitCode=1});
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)main().catch(e=>{console.error(e.message);process.exitCode=1});
