@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Lightweight mobile handoff: validate the source contract, push exact source,
-// dispatch trusted-master preparation, then open the owner PR. No local
+// dispatch trusted-master preparation; GitHub App opens verified PR when enabled. No local
 // Chromium, Python, npm install, screenshot download, rendering or heavy tests.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -32,7 +32,9 @@ async function main(){
    const input={slug,branch,base,source:head,name};
    validateInputs(input);await checkSource(input);
    git('diff','--check',base,head);
-   state={...input,releaseBranch,dispatchRequested:false,runId:null,prepared:null};
+   const variables=JSON.parse(gh('variable','list','--json','name,value'));
+   const automatic=variables.some(v=>v.name==='MAYA_RELEASE_AUTOMATION_ENABLED'&&v.value==='true');
+   state={...input,releaseBranch,automatic,dispatchRequested:false,runId:null,prepared:null};
    save();
    // Push source only to separate staging (never an open PR branch).
    if(remote(branch)!==head)git('push','-u','origin','HEAD:refs/heads/'+branch);
@@ -63,6 +65,13 @@ async function main(){
  assert.ok(selected,'Exact preparation run did not appear; inspect the existing dispatch, do not start another');
  state.runId=selected.databaseId;save();
  console.log('GitHub preparing '+slug+' '+selected.url+'; resume this same command if host stops');
+ // The authorized App job on trusted master owns every remaining step.
+ // Return only after GitHub acknowledges the exact dispatch. No local polling,
+ // receipt download, branch changes or duplicate owner PR in automatic mode.
+ if(state.automatic&&(selected.status!=='completed'||selected.conclusion==='success')){
+   console.log(JSON.stringify({status:'PREPARATION_QUEUED',slug,source:input.source,run:selected.url,note:'GitHub will prepare, open its verified PR, run checks, merge and deploy after all required gates PASS. This is not a verified release.'},null,2));
+   return;
+ }
  let last='';
  while(Date.now()<deadline){
    selected=JSON.parse(gh('run','view',String(state.runId),'--json',fields));

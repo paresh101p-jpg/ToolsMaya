@@ -184,3 +184,55 @@ jobs:
           path: ${{ runner.temp }}/maya-prepared/receipt.json
           if-no-files-found: error
           retention-days: 7
+  auto-handoff:
+    name: Open verified prepared PR on GitHub
+    needs: publish
+    if: vars.MAYA_RELEASE_AUTOMATION_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: maya-release-handoff
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      # Fresh runner, trusted master checkout only. Candidate code never has App key.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.base_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: maya-prepared-receipt
+          path: ${{ runner.temp }}/maya-receipt
+      - name: Mint repository-only short-lived GitHub App token
+        id: app
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        with:
+          app-id: '6505934'
+          private-key: ${{ secrets.MAYA_RELEASE_APP_PRIVATE_KEY }}
+          owner: paresh101p-jpg
+          repositories: ToolsMaya
+          permission-contents: write
+          permission-pull-requests: write
+          permission-actions: read
+      - name: Open or resume exact prepared PR
+        uses: actions/github-script@v7
+        env:
+          SHA: ${{ inputs.candidate_sha }}
+          BASE: ${{ inputs.base_sha }}
+          BRANCH: ${{ inputs.branch }}
+          SLUG: ${{ inputs.slug }}
+          CASE_NAME: ${{ inputs.case_name }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          RECEIPT_FILE: ${{ runner.temp }}/maya-receipt/receipt.json
+        with:
+          github-token: ${{ steps.app.outputs.token }}
+          script: |
+            const assert = require('node:assert/strict');
+            assert.equal(process.env.APP_SLUG,'toolsmaya-release-handoff');
+            const {openPreparedPR,readReceipt} = await import(process.env.GITHUB_WORKSPACE+'/scripts/maya-auto-handoff.mjs');
+            await openPreparedPR({github,context,core,appSlug:process.env.APP_SLUG,
+              record:readReceipt(process.env.RECEIPT_FILE),
+              expected:{slug:process.env.SLUG,base:process.env.BASE,source:process.env.SHA,branch:process.env.BRANCH,name:process.env.CASE_NAME}});
