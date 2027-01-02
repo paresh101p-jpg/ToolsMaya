@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {validateSelection} from './opportunity-score.mjs';
+import {checkEditorialVariety,checkEditorialSimilarity} from './editorial-variety.mjs';
 
 const text=v=>typeof v==='string'&&v.trim().length>0;
 const normalize=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -28,6 +29,7 @@ export function checkQuality(slug,a,{directory='blog',editorialDirectory='script
   }
   if(fs.existsSync(editorialDirectory))for(const f of fs.readdirSync(editorialDirectory).filter(f=>f.endsWith('.json')&&f!==slug+'.json')){
     const old=JSON.parse(fs.readFileSync(editorialDirectory+'/'+f,'utf8'));
+    checkEditorialSimilarity(a,old,f);
     if(old.research?.keyword)assert.notEqual(normalize(old.research.keyword),normalize(a.research.keyword),'Duplicate primary intent keyword: '+f+'; improve existing page instead');
   }
   return chosen;
@@ -89,4 +91,5 @@ export function checkAdvancedReview(a,cases){
     if(example.split(' ').length>=6)assert.ok(!prose.some(p=>p.includes(example)),'Repeated worked example '+key+'; the renderer adds the dedicated illustrated example automatically');
   }
   for(let i=0;i<prose.length;i++)for(let j=i+1;j<prose.length;j++)assert.ok(overlap(prose[i],prose[j])<.8&&overlap(prose[j],prose[i])<.8,'Near-duplicate paragraphs in article');
+  checkEditorialVariety(a);
 }

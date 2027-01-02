@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import './opportunity-rotation-selftest.mjs';
+import './editorial-variety-selftest.mjs';
 import {selectTools} from './run_tool_tests.mjs';
 import {assertCompleteScope} from './managed-release-scope.mjs';
 import { affectedTools, validateCases,snapshotRuntimeResponse,inspectorCacheEvicted,isNativeViewGuardOnly } from './release-gate.mjs';
