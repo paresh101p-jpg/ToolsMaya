@@ -35,7 +35,11 @@
           }
         },
         "igFeed:publish": {
-          "status": "inflight"
+          "status": "done",
+          "value": {
+            "id": "18005299784825295",
+            "confirmed": "response"
+          }
         }
       }
     }
