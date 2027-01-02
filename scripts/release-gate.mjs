@@ -213,7 +213,7 @@ const desktopActionsTransition={
   ],
   "hyperspace.js": [
     "9ee8bc9df275be926babaa72162a6a5e50f7db53caf6537af71fb3821c7a3bed",
-    "4b4a109f52539d2da36028627c0cef5dec89ff2b787198a45020c3bfaefe7d59"
+    "fd6ab974cc87df4dc569ab8a14c7e90b28947de25125592fa87a87d9444d3bd4"
   ],
   "index.html": [
     "c549eb93373cfa906da2020ec86a03ff3a17ba4449087e51002d822d606ae018",
@@ -229,7 +229,7 @@ const desktopActionsTransition={
   ],
   "scripts/desktop-actions-browser-selftest.mjs": [
     null,
-    "cb558a8bf85e88d84e4a47a5a6732fb9c53edac3666683991773ca1f461c9832"
+    "e4957724c3c0fe1714c4da981d7d481041e2782d7f59d473f29eeae044b0925c"
   ]
 };
 export function isDesktopActionsMaintenanceOnly(changed,beforeDigest,afterDigest){

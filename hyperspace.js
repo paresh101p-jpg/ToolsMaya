@@ -63,6 +63,9 @@ export function createHyperspace({ open, home, getCatColors }) {
   actionsDock.setAttribute('role', 'group');
   actionsDock.setAttribute('aria-label', 'Tool actions');
   const desktopActions = matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)');
+  // The app canonicalizes deep-link query parameters before selecting a tool.
+  // Capture this initial embed signal now; a real iframe is also an embed.
+  const embeddedPage = new URLSearchParams(location.search).get('embed') === '1' || window.self !== window.top;
   let dockedActions = null;
   function restoreActions() {
     if (dockedActions) {
@@ -82,7 +85,7 @@ export function createHyperspace({ open, home, getCatColors }) {
     const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     const native = /\bToolsMayaNativeApp\/1\b/.test(ua) || globalThis.ToolsMayaBridge != null;
-    if (!workspace || !desktopActions.matches || mobile || native || stage.classList.contains('is-embedded')) {
+    if (!workspace || !desktopActions.matches || mobile || native || embeddedPage || stage.classList.contains('is-embedded')) {
       restoreActions(); return;
     }
     if (dockedActions?.workspace === workspace) return;

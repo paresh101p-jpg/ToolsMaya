@@ -12,6 +12,9 @@ const waitBar = async page => {
 async function goto(page, slug = 'age-calculator', suffix = '') {
   assert.ok((await page.goto(baseURL + '/?tool=' + slug + suffix, { waitUntil: 'domcontentloaded' }))?.ok());
   await waitBar(page);
+  const canonical = new URL(page.url());
+  assert.equal(canonical.pathname, '/tools/' + slug, 'deep-link canonical path changed');
+  if (suffix.includes('embed=1')) assert.equal(canonical.searchParams.has('embed'), false, 'embed query canonicalization changed');
 }
 const position = page => page.evaluate(() => {
   const rect = selector => {
@@ -184,6 +187,25 @@ try {
       console.log('PASS: ' + fixture.name + (fixture.desktop ? ' desktop layout' : ' existing inline layout'));
     } finally { await context.close(); }
   }
+  const framed = await makeContext();
+  try {
+    // Actual iframe without an explicit query parameter must also stay inline,
+    // even when the desktop host gives it a wide, fine-pointer viewport.
+    const host = baseURL + '/desktop-actions-embed-fixture';
+    await framed.route(host, r => r.fulfill({
+      contentType: 'text/html',
+      body: '<!doctype html><meta charset="utf-8"><iframe title="Tool" width="1100" height="740" src="/?tool=age-calculator"></iframe>'
+    }));
+    const page = await framed.newPage();
+    await page.goto(host);
+    const frame = await (await page.locator('iframe').elementHandle()).contentFrame();
+    assert.ok(frame, 'Missing framed tool');
+    await waitBar(frame);
+    assert.equal(new URL(frame.url()).pathname, '/tools/age-calculator', 'iframe canonical path changed');
+    assert.equal((await position(frame)).pointer, true, 'desktop iframe fixture must simulate mouse');
+    await assertInline(frame, 'desktop iframe');
+    console.log('PASS: desktop iframe existing inline layout');
+  } finally { await framed.close(); }
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
