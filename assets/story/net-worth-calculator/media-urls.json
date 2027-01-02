@@ -1,0 +1,37 @@
+{
+  "input-1280.png": {
+    "version": 2,
+    "sha256": "01b1f3c796d458997e0ea579c1554ef221cf45cd8821914fb44a5949d420fd69",
+    "url": "/assets/story/net-worth-calculator/input-1280.png",
+    "fallback": "/assets/story/net-worth-calculator/input-1280.png",
+    "status": "local-fallback"
+  },
+  "result-1280.png": {
+    "version": 2,
+    "sha256": "b36874610490b1326c293582e4627927efbcbff1751b1de44a46ab9696a6805e",
+    "url": "/assets/story/net-worth-calculator/result-1280.png",
+    "fallback": "/assets/story/net-worth-calculator/result-1280.png",
+    "status": "local-fallback"
+  },
+  "input-390.png": {
+    "version": 2,
+    "sha256": "8782c91b8df887fb424a4732c5096e7cd76b5f8504ef61b0f2c9c96f1484f014",
+    "url": "/assets/story/net-worth-calculator/input-390.png",
+    "fallback": "/assets/story/net-worth-calculator/input-390.png",
+    "status": "local-fallback"
+  },
+  "result-390.png": {
+    "version": 2,
+    "sha256": "85e103d7decfa289629c09a33c92364d08419d717b110996ad307546a175fa86",
+    "url": "/assets/story/net-worth-calculator/result-390.png",
+    "fallback": "/assets/story/net-worth-calculator/result-390.png",
+    "status": "local-fallback"
+  },
+  "poster-portrait.png": {
+    "version": 2,
+    "sha256": "15e5577b8d28b26d5e8dec1e99793d8242264a9cc884c7fafe8a53e946e5d182",
+    "url": "/assets/story/net-worth-calculator/poster-portrait.png",
+    "fallback": "/assets/story/net-worth-calculator/poster-portrait.png",
+    "status": "local-fallback"
+  }
+}
