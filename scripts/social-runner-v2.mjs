@@ -6,6 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { CRONS, executeSlot, plan, slotAt, assertProbe, TemporaryStatus, publicMediaUrl } from './social-slot-engine.mjs';
 import { createMetaClient } from './social-meta-client.mjs';
+import { prepareSlotInventory } from './social-pages-manifest.mjs';
 const branch='social-publish-ledger-v2';
 const cleanEnv=()=>Object.fromEntries(Object.entries(process.env).filter(([k])=>!['META_ACCESS_TOKEN','GEMINI_API_KEY','GH_TOKEN','GITHUB_TOKEN'].includes(k)));
 function run(command,args,cwd=undefined){
@@ -41,7 +42,7 @@ async function boundedFetch(url,max,expectedType){
  const len=Number(r.headers.get('content-length')||0);
  if(len>max)throw Error('Asset exceeds Meta size limit: retain for review');
  const mime=(r.headers.get('content-type')||'').toLowerCase();
- if(mime.startsWith('text/')||mime.includes('html'))throw Error('Asset is not valid media');
+ if(expectedType==='image/jpeg'?mime.split(';')[0].trim()!=='image/jpeg':!/^(video\/mp4|application\/octet-stream)(?:;|$)/.test(mime))throw Error('Asset has unexpected media MIME');
  let n=0;const chunks=[];
  for await (const chunk of r.body){n+=chunk.length;if(n>max)throw Error('Asset exceeds Meta size limit: retain for review');chunks.push(chunk);}
  if(!n||len&&n!==len)throw Error('Asset incomplete; retry preflight later');
@@ -70,11 +71,11 @@ async function preflightMedia(item){
  if(item.type==='reel'){
    const b=await boundedFetch(item.url,100*1024*1024,'video/mp4');probe(b,'reel');
  }else{
-   for(const [field,hash,ratio] of [['feedUrl','feedSha256',[4,5]],['storyUrl','storySha256',[9,16]]]){
+   for(const [field,hash,ratio,key] of [['feedUrl','feedSha256',[4,5],'feed'],['storyUrl','storySha256',[9,16],'story']]){
      const b=await boundedFetch(item[field],8*1024*1024,'image/jpeg');
      if(createHash('sha256').update(b).digest('hex')!==item[hash])throw Error('Approved image CDN byte hash mismatch');
      const meta=probe(b,'image');
-     if(meta.width*ratio[1]!==meta.height*ratio[0]||meta.width<320||meta.width>1440)throw Error('Approved image dimensions invalid');
+     if(meta.width*ratio[1]!==meta.height*ratio[0]||meta.width!==item[key]?.width||meta.height!==item[key]?.height||b.length!==item[key]?.bytes)throw Error('Approved image dimensions/byte count invalid');
    }
  }
 }
@@ -83,23 +84,24 @@ async function main(){
  const repo=path.resolve(process.argv[3]||'.');
  const queue=json(path.join(repo,'social_queue.json'));
  const catalog=new Map(json(path.join(repo,'tools_catalog.json')).tools.filter(t=>t.status==='live').map(t=>[t.slug,t]));
- const manifest=json(path.join(repo,'social-maya-approved.json'),true);
- const generation=manifest?.generation||'pending-owner-approval';
- const approvedImages=manifest?.images||[];
  const ledgerPath=process.env.MAYA_SOCIAL_LEDGER_DIR;
  const ledger=ledgerPath?json(path.join(ledgerPath,'state.json')):{version:2,slots:{},quarantine:{}};
  const requested=CRONS[process.env.MAYA_SOCIAL_CRON]||process.env.MAYA_SOCIAL_SLOT||'morning';
  const slot=slotAt(new Date(),requested);
+ // Do not make any request for an unauthorized live invocation, and do not
+ // let an unavailable image host block a real evening reel or a pinned retry.
+ if(mode!=='--dry-run'&&(mode!=='--live'||process.env.CI!=='true'||process.env.GITHUB_EVENT_NAME!=='schedule'||process.env.GITHUB_REF!=='refs/heads/master'||
+    process.env.MAYA_SOCIAL_V2_ENABLED!=='true'||!CRONS[process.env.MAYA_SOCIAL_CRON]||!ledgerPath))throw Error('Live social activation not authorized');
+ if(mode==='--live'&&!slot.eligible){console.log('Skipped delayed run outside its intended IST window');return;}
+ const {generation,approvedImages,snapshot}=await prepareSlotInventory({queue,ledger,catalog,slotKey:slot.key,planFn:plan});
+ // Persist cumulative catalog identity atomically with any reserved image.
+ if(snapshot)ledger.approvedImageCatalog=snapshot;
  if(mode==='--dry-run'){
    const result=plan({queue,approvedImages,ledger,catalog,generation,slotKey:slot.key});
    console.log(JSON.stringify({slot:slot.key,inWindow:slot.eligible,result:result.status,reason:result.reason,
       candidate:result.record?.item?{type:result.record.item.type,slug:result.record.item.slug}:null,mutations:0},null,2));
    return;
  }
- if(mode!=='--live'||process.env.CI!=='true'||process.env.GITHUB_EVENT_NAME!=='schedule'||process.env.GITHUB_REF!=='refs/heads/master'||
-    process.env.MAYA_SOCIAL_V2_ENABLED!=='true'||!CRONS[process.env.MAYA_SOCIAL_CRON]||!ledgerPath||
-    !manifest?.approvedGeneration||!approvedImages.length)throw Error('Live social activation not authorized or approved catalog/ledger missing');
- if(!slot.eligible){console.log('Skipped delayed run outside its intended IST window');return;}
  let result;
  const store=durableStore(ledgerPath);
  const api=createMetaClient({fetchImpl:fetch,token:process.env.META_ACCESS_TOKEN,pageId:'1569577212896516',igId:'17841457986517414',

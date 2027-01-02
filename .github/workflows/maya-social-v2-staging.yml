@@ -7,6 +7,8 @@ on:
     paths:
       - '.github/workflows/maya-social-v2-staging.yml'
       - 'scripts/social-slot-engine.mjs'
+      - 'scripts/social-pages-manifest.mjs'
+      - 'scripts/social-pages-manifest.test.mjs'
       - 'scripts/social-meta-client.mjs'
       - 'scripts/social-runner-v2.mjs'
       - 'scripts/social-slot-engine.test.mjs'
@@ -50,11 +52,12 @@ jobs:
       - name: Syntax-check candidate without secrets
         run: |
           node --check scripts/social-slot-engine.mjs
+          node --check scripts/social-pages-manifest.mjs
           node --check scripts/social-meta-client.mjs
           node --check scripts/social-runner-v2.mjs
           node --check scripts/maya-meta-permission-check.mjs
       - name: Run isolated no-network mocked publisher and permission tests
-        run: node --test scripts/social-slot-engine.test.mjs scripts/maya-meta-permission-check.test.mjs
+        run: node --test scripts/social-slot-engine.test.mjs scripts/social-pages-manifest.test.mjs scripts/maya-meta-permission-check.test.mjs
 
   permission-dispatch-guard:
     if: github.event_name == 'workflow_dispatch' && inputs.confirmation == 'READ_ONLY_META_PERMISSIONS'

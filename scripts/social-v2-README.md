@@ -6,7 +6,7 @@ new staging workflow contains no schedule or live publisher job, and opening/mer
 this PR cannot publish new photos, videos or Stories.
 
 ## Checks
-`node --test scripts/social-slot-engine.test.mjs scripts/maya-meta-permission-check.test.mjs`
+`node --test scripts/social-slot-engine.test.mjs scripts/social-pages-manifest.test.mjs scripts/maya-meta-permission-check.test.mjs`
 runs only mock transports and synthetic fixtures, no credentials.
 
 One optional owner-authorized workflow dispatch uses `READ_ONLY_META_PERMISSIONS`
@@ -32,9 +32,18 @@ prove real publication success.
 1. User approves the samples first, then the full approved original image
    generation. Build exact current-tool catalogue manifest with approved
    generation, one unique image per slug, source hashes and the exact verified
-   public Catbox JPEG delivery URLs. Original 3:4 retained; pad, not crop, to
-   4:5 for documented Meta feed API and 9:16 Story. No automatic upload
-   or deletion of existing files from this PR.
+   public JPEG delivery URLs from the dedicated Cloudflare Pages host
+   `https://toolsmaya-social-media.pages.dev/manifest.json`. Original 3:4
+   retained; 4:5 feed and 9:16 Story use independently hashed immutable
+   paths. The original approved 18 are pinned; the cumulative manifest must
+   preserve their hashes and every previously accepted entry recorded in the
+   ledger. Newly approved images append to the same generation; neither batch
+   names nor retries reset used slugs. Schema, duplicate paths/hashes, known
+   live tool, exact dimensions/MIME/bytes and downloaded feed/Story hashes
+   are checked. Reject malformed/rollback data; an outage is never exhaustion.
+   An adequate reel can proceed without fetching the image manifest. Legacy
+   reel URLs remain unchanged; image posting does not depend on Catbox,
+   ChatGPT, paid APIs, or Firebase. No upload or deletion from this PR.
 2. Existing reel inventory needs verified catalog mapping and media metadata.
    Unknown or unsupported reels remain reviewable, not silently discarded.
    Permanent exclusion requires explicit owner approval and evidence;
