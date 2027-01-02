@@ -207,15 +207,42 @@ test('canary exact public verification for all four image destinations, receipt 
   if(u.pathname.endsWith('/123')&&u.search.includes('permalink')){seen.push('igFeed');return {ok:true,status:200,json:async()=>({id:'123',media_type:'IMAGE',caption:wrong?'wrong':item.caption,permalink:'https://www.instagram.com/p/mock/'})};}
   if(u.pathname.endsWith('/11_456')){seen.push('fbFeed');return {ok:true,status:200,json:async()=>({id:'11_456',is_published:true,message:item.caption,permalink_url:'https://www.facebook.com/mock'})};}
   if(u.pathname.endsWith('/22/stories')&&u.search.includes('media_type')){seen.push('igStory');return {ok:true,status:200,json:async()=>({data:[{id:'789',media_type:'IMAGE'}]})};}
-  if(u.pathname.endsWith('/11/stories')&&u.search.includes('limit=100')){seen.push('fbStory');return {ok:true,status:200,json:async()=>({data:[{post_id:'11_999',media_id:'777',status:'PUBLISHED',media_type:'photo'}]})};}
+  if(u.pathname.endsWith('/11/stories')&&u.search.includes('limit=100')){seen.push('fbStory');return {ok:true,status:200,json:async()=>({data:[{post_id:'11_999',media_id:'777',status:'PUBLISHED',media_type:'photo',creation_time:Math.floor(Date.now()/1000)}]})};}
   return m.fetchImpl(raw,opts);
  };
  const api=createMetaClient({fetchImpl,token:'mock',pageId:'11',igId:'22',businessConfirmed:true,scopeEvidenceConfirmed:true,sleep:async()=>{}});
  await api.preflightAccount();
- for(const [dest,handle,receipt] of [['igFeed',{}, {id:'123'}],['fbFeed',{}, {id:'11_456',postId:'11_456'}],['igStory',{}, {id:'789'}],['fbStory',{id:'777'}, {id:'11_999'}]])
+ for(const [dest,handle,receipt] of [['igFeed',{}, {id:'123'}],['fbFeed',{}, {id:'11_456',postId:'11_456'}],['igStory',{}, {id:'789'}],['fbStory',{id:'777'}, {id:'11_999',acceptedAt:Date.now()}]])
   assert.equal((await api.verifyImageReceipt(dest,handle,receipt,item)).verified,true);
  assert.deepEqual(seen,['igFeed','fbFeed','igStory','fbStory']);
  wrong=true;await assert.rejects(api.verifyImageReceipt('igFeed',{}, {id:'123'},item),TemporaryStatus);
  await assert.rejects(api.verifyImageReceipt('fbFeed',{}, {id:'456'},item),/without Page post ID/);
  assert.equal(m.calls.some(x=>x.method==='POST'),false);
+});
+
+test('FB reel finish stores success immediately and video Story readback identifies unique exact uploaded media, not receipt ID',async()=>{
+ const m=mockTransport(), f=fixture([reel()]);f.slotKey='2027-01-02:evening';
+ const item=plan(f).record.item;
+ let mode='valid';const some=Date.now();
+ const fetchImpl=async(raw,o)=>{
+  const u=new URL(raw);
+  if(o.method==='GET'&&u.pathname.endsWith('/11/stories')&&u.search.includes('limit=100')){
+   const row={post_id:'11_4321',media_id:'777',status:'PUBLISHED',media_type:'video',creation_time:Math.floor(some/1000)};
+   return {ok:true,status:200,json:async()=>({data:mode==='valid'?[row]:mode==='ambiguous'?[row,{...row,post_id:'11_4322'}]:[{...row,media_id:'888'}]})};
+  }
+  if(o.method==='GET'&&u.pathname.endsWith('/11/video_reels'))return {ok:true,status:200,json:async()=>({data:[{id:'776'}]})};
+  if(o.method==='GET'&&u.pathname.endsWith('/776'))return {ok:true,status:200,json:async()=>({status:{publishing_phase:{publish_status:'published'}}})};
+  if(o.method==='GET'&&u.pathname.endsWith('/900')&&u.search.includes('permalink'))return {ok:true,status:200,json:async()=>({id:'900',media_type:'VIDEO',caption:item.caption,permalink:'https://www.instagram.com/reel/mock/'})};
+  if(o.method==='GET'&&u.pathname.endsWith('/22/stories')&&u.search.includes('media_type'))return {ok:true,status:200,json:async()=>({data:[{id:'901',media_type:'VIDEO'}]})};
+  return m.fetchImpl(raw,o);
+ };
+ const api=createMetaClient({fetchImpl,token:'mock',pageId:'11',igId:'22',businessConfirmed:true,scopeEvidenceConfirmed:true,sleep:async()=>{}});
+ await api.preflightAccount();
+ const receipt=await api.publish('fbStory',{id:'777',suffix:'video_stories'},item);
+ assert.equal(receipt.confirmed,'response');assert.equal(receipt.videoId,'777');assert.ok(receipt.acceptedAt);
+ const verified=await api.verifyReceipt('fbStory',{id:'777'},receipt,item);
+ assert.equal(verified.publishedPostId,'11_4321');assert.equal(verified.id,receipt.id);assert.equal(verified.mediaId,'777');
+ for(const bad of ['ambiguous','wrong']){mode=bad;await assert.rejects(api.verifyReceipt('fbStory',{id:'777'},receipt,item),TemporaryStatus);}
+ for(const [d,h,r] of [['igFeed',{}, {id:'900'}],['fbFeed',{id:'776'},{id:'776',videoId:'776'}],['igStory',{}, {id:'901'}]])assert.equal((await api.verifyReceipt(d,h,r,item)).verified,true);
+ assert.equal(m.calls.filter(x=>x.method==='POST').length,1);
 });

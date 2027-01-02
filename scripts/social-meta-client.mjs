@@ -112,17 +112,14 @@ export function createMetaClient({fetchImpl,token,pageId,igId,sleep=sleepDefault
     if(handle.suffix==='photo_stories'){
       const out=await metaPage('POST',pathFor(pageId,'photo_stories'),{photo_id:handle.id});
       if(out.success!==true)throw Error('FB Story publish not confirmed');
-      return {id:reqPostId(out.post_id),confirmed:'response'};
+      return {id:reqPostId(out.post_id),confirmed:'response',acceptedAt:Date.now()};
     }
     const out=await metaPage('POST',pathFor(pageId,handle.suffix),{video_id:handle.id,upload_phase:'finish',is_ai_generated:true,
       ...(handle.suffix==='video_reels'?{video_state:'PUBLISHED',description:item.caption}:{})});
     if(out.success!==true)throw Error('FB video finish not confirmed');
-    for(let i=0;i<5;i++){
-      const observed=await reconcile(dest,handle);
-      if(observed)return {...observed,...(out.post_id?{id:reqPostId(out.post_id)}:{})};
-      if(i<4)await sleep(15000);
-    }
-    throw Error('FB publish accepted but final public status remains unknown');
+    // Store successful finish immediately; GET verification is a different
+    // durable stage. A readback miss must never erase the provider receipt.
+    return {id:out.post_id?reqPostId(out.post_id):reqId(handle.id),videoId:reqId(handle.id),confirmed:'response',acceptedAt:Date.now()};
   }
   async function reconcile(dest,handle){
     if(dest.startsWith('ig')){
@@ -147,29 +144,40 @@ export function createMetaClient({fetchImpl,token,pageId,igId,sleep=sleepDefault
 
   // Canary-only authoritative readback. Public receipt already persisted by
   // the coordinator before this function runs; a miss never re-publishes.
-  async function verifyImageReceipt(dest,handle,receipt,item){
-    if(item.type!=='image'||!allowedDests.has(dest)||!pageToken||!igToken)throw Error('Invalid canary receipt verification');
-    if(dest==='fbFeed'&&!receipt.postId)throw Error('FB photo returned without Page post ID; reconcile, do not retry');
+  async function verifyReceipt(dest,handle,receipt,item){
+    if(!['image','reel'].includes(item.type)||!allowedDests.has(dest)||!pageToken||!igToken)throw Error('Invalid canary receipt verification');
+    const reel=item.type==='reel';
+    if(dest==='fbFeed'&&!reel&&!receipt.postId)throw Error('FB photo returned without Page post ID; reconcile, do not retry');
     for(let i=0;i<5;i++){
       let match=false;
       try{if(dest==='igFeed'){
         const x=await graph('GET',pathFor(receipt.id)+'?fields=id,media_type,caption,permalink',{auth:igToken});
-        match=String(x.id)===String(receipt.id)&&x.media_type==='IMAGE'&&x.caption===item.caption&&typeof x.permalink==='string';
+        match=String(x.id)===String(receipt.id)&&x.media_type===(reel?'VIDEO':'IMAGE')&&x.caption===item.caption&&typeof x.permalink==='string';
+      }else if(dest==='fbFeed'&&reel){
+        const [x,list]=await Promise.all([metaPage('GET',pathFor(handle.id)+'?fields=status'),metaPage('GET',pathFor(pageId,'video_reels')+'?limit=100')]);
+        match=String(receipt.videoId)===String(handle.id)&&x.status?.publishing_phase?.publish_status==='published'&&Array.isArray(list.data)&&list.data.some(z=>String(z.id)===String(handle.id));
       }else if(dest==='fbFeed'){
         // A bare photo ID cannot prove a public Page post.
         const x=await metaPage('GET','/'+reqPostId(receipt.postId)+'?fields=id,message,is_published,permalink_url');
         match=String(x.id)===String(receipt.postId)&&x.is_published===true&&x.message===item.caption&&typeof x.permalink_url==='string';
       }else if(dest==='igStory'){
         const x=await graph('GET',pathFor(igId,'stories')+'?fields=id,media_type&limit=100',{auth:igToken});
-        match=Array.isArray(x.data)&&x.data.some(z=>String(z.id)===String(receipt.id)&&z.media_type==='IMAGE');
+        match=Array.isArray(x.data)&&x.data.some(z=>String(z.id)===String(receipt.id)&&z.media_type===(reel?'VIDEO':'IMAGE'));
       }else{
         const x=await metaPage('GET',pathFor(pageId,'stories')+'?limit=100');
-        match=Array.isArray(x.data)&&x.data.some(z=>String(z.post_id)===String(receipt.id)&&String(z.media_id)===String(handle.id)&&z.status==='PUBLISHED'&&z.media_type==='photo');
+        // Meta Stories API documents media_id as the uploaded photo/video,
+        // and post_id as the separate published story post identifier. The
+        // real image canary proved these IDs can differ from the finish receipt.
+        // Require unique exact uploaded-media match, published status, expected
+        // type and recent creation time; record BOTH IDs, no equality guess.
+        const matchRows=Array.isArray(x.data)?x.data.filter(z=>String(z.media_id)===String(handle.id)&&z.status==='PUBLISHED'&&z.media_type===(reel?'video':'photo')&&/^\d+(?:_\d+)?$/.test(String(z.post_id||''))&&Number.isFinite(Number(z.creation_time))&&Number.isFinite(receipt.acceptedAt)&&Math.abs(Number(z.creation_time)*1000-receipt.acceptedAt)<=5*60*1000):[];
+        if(matchRows.length===1)return {verified:true,id:receipt.id,publishedPostId:String(matchRows[0].post_id),mediaId:String(handle.id),evidence:'exact uploaded media ID on Page Stories edge'};
+        match=false;
       }}catch{/* A bounded read-only retry; never repeat a publication. */}
       if(match)return {verified:true,id:receipt.id};
       if(i<4)await sleep(15000);
     }
     throw new TemporaryStatus('Publication receipt exists, but exact public readback is not yet visible; stop and reconcile');
   }
-  return {preflightAccount,prepare,waitReady,publish,reconcile,verifyImageReceipt};
+  return {preflightAccount,prepare,waitReady,publish,reconcile,verifyReceipt,verifyImageReceipt:verifyReceipt};
 }

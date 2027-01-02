@@ -1,0 +1,34 @@
+name: Social evening draft offline QA (no publication)
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'scripts/social-reel-canary-guard*'
+      - 'scripts/social-reel-probe.test.mjs'
+      - 'scripts/social-runner-v2.mjs'
+      - 'scripts/social-meta-client.mjs'
+      - 'scripts/social-slot-engine.test.mjs'
+      - '.github/workflows/maya-social-v2-reel-canary.yml'
+      - '.github/workflows/maya-social-reel-offline-qa.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install ffmpeg from signed Ubuntu repositories
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y ffmpeg
+          command -v ffprobe
+      - run: node --test scripts/social-slot-engine.test.mjs scripts/social-pages-manifest.test.mjs scripts/maya-meta-permission-check.test.mjs scripts/social-canary-guard.test.mjs scripts/social-jpeg-probe.test.mjs scripts/social-reel-canary-guard.test.mjs scripts/social-reel-probe.test.mjs
+      - name: One bounded technical metadata GET of existing exact owner reel
+        if: github.event.action == 'opened' && github.run_attempt == 1 && github.repository == 'paresh101p-jpg/ToolsMaya' && github.event.pull_request.head.repo.full_name == 'paresh101p-jpg/ToolsMaya' && github.head_ref == 'social-evening-reel-draft-20270102' && github.actor == 'paresh101p-jpg'
+        run: node scripts/social-runner-v2.mjs --verify-reel-source-only .
