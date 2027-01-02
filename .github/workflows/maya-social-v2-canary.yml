@@ -1,0 +1,83 @@
+# Deliberately no schedule or pull_request publishing event.
+name: One real approved Image Compressor canary (one-time)
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Explicitly approved genuine one-time Image Compressor feed and Stories'
+        type: choice
+        options: [OFFLINE_ONLY, PUBLISH_IMAGE_COMPRESSOR_ONCE]
+        default: OFFLINE_ONLY
+      expected_sha:
+        description: 'Exact reviewed master SHA for this one canary'
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: maya-social-publish-exclusive
+  cancel-in-progress: false
+jobs:
+  guard:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'paresh101p-jpg/ToolsMaya' && github.actor == 'paresh101p-jpg' && github.triggering_actor == 'paresh101p-jpg' && github.ref == 'refs/heads/master' && github.run_attempt == 1 && inputs.confirmation == 'PUBLISH_IMAGE_COMPRESSOR_ONCE' && inputs.expected_sha == github.sha
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node --test scripts/social-slot-engine.test.mjs scripts/social-pages-manifest.test.mjs scripts/maya-meta-permission-check.test.mjs scripts/social-canary-guard.test.mjs
+      - name: Validate exact scoped owner/date and paused legacy workflow with no Meta access
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MAYA_SOCIAL_CANARY_CONFIRMATION: ${{ inputs.confirmation }}
+          MAYA_SOCIAL_CANARY_EXPECTED_SHA: ${{ inputs.expected_sha }}
+          MAYA_SOCIAL_CANARY_ENVIRONMENT: maya-social-canary
+          MAYA_SOCIAL_IG_BUSINESS_VERIFIED: 'true'
+          MAYA_SOCIAL_SCOPES_VERIFIED: 'true'
+        run: |
+          node --input-type=module -e 'import {canaryAuthorized,verifyLegacyPaused} from "./scripts/social-canary-guard.mjs"; if (!canaryAuthorized(process.env)) throw Error("Canary guard blocked"); await verifyLegacyPaused({credential:process.env.GITHUB_TOKEN}); console.log("Exact one-time canary guard PASS; no Meta credential used");'
+  canary:
+    needs: guard
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'paresh101p-jpg/ToolsMaya' && github.actor == 'paresh101p-jpg' && github.triggering_actor == 'paresh101p-jpg' && github.ref == 'refs/heads/master' && github.run_attempt == 1 && inputs.confirmation == 'PUBLISH_IMAGE_COMPRESSOR_ONCE' && inputs.expected_sha == github.sha
+    environment: maya-social-canary
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: social-publish-ledger-v2
+          path: _social-ledger
+          persist-credentials: true
+      - name: Verify image metadata reader
+        run: ffprobe -version > /dev/null
+      - name: One approved Image Compressor feed and separate Stories (no retry)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          MAYA_SOCIAL_CANARY_CONFIRMATION: ${{ inputs.confirmation }}
+          MAYA_SOCIAL_CANARY_EXPECTED_SHA: ${{ inputs.expected_sha }}
+          MAYA_SOCIAL_CANARY_ENVIRONMENT: maya-social-canary
+          # Independent owner UI and GET-only evidence verified for this one
+          # separately approved real canary; these are not global repo flags.
+          MAYA_SOCIAL_IG_BUSINESS_VERIFIED: 'true'
+          MAYA_SOCIAL_SCOPES_VERIFIED: 'true'
+          MAYA_SOCIAL_LEDGER_DIR: _social-ledger
+        run: node scripts/social-runner-v2.mjs --canary .

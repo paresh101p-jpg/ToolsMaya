@@ -107,7 +107,7 @@ export function createMetaClient({fetchImpl,token,pageId,igId,sleep=sleepDefault
     }
     if(handle.suffix==='photos'){
       const out=await metaPage('POST',pathFor(pageId,'photos'),{url:handle.url,message:item.caption,published:true});
-      return {id:reqPostId(out.post_id||out.id),confirmed:'response'};
+      return {id:reqPostId(out.post_id||out.id),...(out.post_id?{postId:reqPostId(out.post_id)}:{}),confirmed:'response'};
     }
     if(handle.suffix==='photo_stories'){
       const out=await metaPage('POST',pathFor(pageId,'photo_stories'),{photo_id:handle.id});
@@ -144,5 +144,32 @@ export function createMetaClient({fetchImpl,token,pageId,igId,sleep=sleepDefault
     // reliable dedupe key from Meta. Fail closed; owner reconciles manually.
     return null;
   }
-  return {preflightAccount,prepare,waitReady,publish,reconcile};
+
+  // Canary-only authoritative readback. Public receipt already persisted by
+  // the coordinator before this function runs; a miss never re-publishes.
+  async function verifyImageReceipt(dest,handle,receipt,item){
+    if(item.type!=='image'||!allowedDests.has(dest)||!pageToken||!igToken)throw Error('Invalid canary receipt verification');
+    if(dest==='fbFeed'&&!receipt.postId)throw Error('FB photo returned without Page post ID; reconcile, do not retry');
+    for(let i=0;i<5;i++){
+      let match=false;
+      try{if(dest==='igFeed'){
+        const x=await graph('GET',pathFor(receipt.id)+'?fields=id,media_type,caption,permalink',{auth:igToken});
+        match=String(x.id)===String(receipt.id)&&x.media_type==='IMAGE'&&x.caption===item.caption&&typeof x.permalink==='string';
+      }else if(dest==='fbFeed'){
+        // A bare photo ID cannot prove a public Page post.
+        const x=await metaPage('GET','/'+reqPostId(receipt.postId)+'?fields=id,message,is_published,permalink_url');
+        match=String(x.id)===String(receipt.postId)&&x.is_published===true&&x.message===item.caption&&typeof x.permalink_url==='string';
+      }else if(dest==='igStory'){
+        const x=await graph('GET',pathFor(igId,'stories')+'?fields=id,media_type&limit=100',{auth:igToken});
+        match=Array.isArray(x.data)&&x.data.some(z=>String(z.id)===String(receipt.id)&&z.media_type==='IMAGE');
+      }else{
+        const x=await metaPage('GET',pathFor(pageId,'stories')+'?limit=100');
+        match=Array.isArray(x.data)&&x.data.some(z=>String(z.post_id)===String(receipt.id)&&String(z.media_id)===String(handle.id)&&z.status==='PUBLISHED'&&z.media_type==='photo');
+      }}catch{/* A bounded read-only retry; never repeat a publication. */}
+      if(match)return {verified:true,id:receipt.id};
+      if(i<4)await sleep(15000);
+    }
+    throw new TemporaryStatus('Publication receipt exists, but exact public readback is not yet visible; stop and reconcile');
+  }
+  return {preflightAccount,prepare,waitReady,publish,reconcile,verifyImageReceipt};
 }
