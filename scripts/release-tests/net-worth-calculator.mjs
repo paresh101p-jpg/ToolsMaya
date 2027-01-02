@@ -152,3 +152,95 @@ export const cases = [
     }
   }
 ];
+
+const fields=['cash','invest','property','vehicles','other','cc','loan','mortgage','student','debt'];
+async function setFields(page,values) {
+  for(const [i,id] of fields.entries()) await page.locator('#nw-'+id).fill(String(values[i] ?? 0));
+}
+cases.push(
+  {kind:'boundary', name:'exact cents and zero assets with debt', async run({page,check}) {
+    await setFields(page,[0.1,0.2]);
+    check(await page.locator('#res-assets').innerText(),'$0.30','cents sum exactly');
+    check(await page.locator('#res-net').innerText(),'$0.30','net cents');
+    await setFields(page,[0,0,0,0,0,0.25]);
+    check(await page.locator('#res-ratio').innerText(),'N/A','zero assets with debt');
+    check(await page.locator('#res-net').innerText(),'-$0.25','negative cents');
+  }},
+  {kind:'invalid', name:'maximum values and overflow or excess precision recovery', async run({page,check}) {
+    await setFields(page,[1e12,1e12,1e12,1e12,1e12]);
+    check(await page.locator('#res-assets').innerText(),'$5,000,000,000,000','safe maximum asset sum');
+    await page.locator('#nw-cash').fill('1e308');
+    check(await page.locator('#res-net').innerText(),'—','overflow clears output');
+    await page.locator('#nw-cash').fill('0.001');
+    check(await page.locator('#res-assets').innerText(),'—','excess precision clears output');
+    await page.locator('#nw-cash').fill('0.01');
+    check(await page.locator('#res-assets').innerText(),'$4,000,000,000,000.01','recover exact cent on large sum');
+  }},
+  {kind:'normal', name:'currency and all category breakdown rows', async run({page,check}) {
+    await setFields(page,[15000,45000,0,12000,0,3000,8000]);
+    await page.locator('#nw-currency').selectOption('EUR');
+    check(await page.locator('#res-net').innerText(),'€61,000','currency format without conversion');
+    check(await page.locator('#nw-breakdown tr').count(),10,'all ten categories');
+    check(await page.locator('#nw-breakdown tr').first().locator('td').allInnerTexts(),['Cash & bank','Asset','€15,000','20.8%'],'independent asset share');
+    await page.locator('#nw-currency').selectOption('INR');
+    check(await page.locator('#res-net').innerText(),'₹61,000','INR remains same amount');
+  }},
+  {kind:'normal', name:'real clipboard and CSV contents with invalid output blocked', async run({page,context,baseURL,check}) {
+    await context.grantPermissions(['clipboard-read','clipboard-write'],{origin:baseURL});
+    await page.locator('#nw-currency').selectOption('EUR');
+    await page.locator('#btn-copy').click();
+    await page.waitForFunction(()=>document.querySelector('#nw-status')?.textContent.includes('copied'));
+    const copied=await page.evaluate(()=>navigator.clipboard.readText());
+    check(copied.includes('Net worth: €61,000'),true,'actual clipboard content');
+    const pending=page.waitForEvent('download');
+    await page.locator('#btn-download').click();
+    const dl=await pending;
+    const fs=await import('node:fs/promises');
+    const csv=await fs.readFile(await dl.path(),'utf8');
+    check(dl.suggestedFilename(),'net-worth-summary.csv','actual filename');
+    check(csv.includes('"Net worth","61000","","EUR"'),true,'actual CSV total');
+    check(csv.includes('"Cash & bank","Asset","15000","EUR"'),true,'actual CSV input row');
+    check(csv.split('\n').length,18,'full summary rows');
+    await page.locator('#nw-cash').fill('');
+    let downloads=0; page.on('download',()=>downloads++);
+    await page.locator('#btn-copy').click();
+    await page.locator('#btn-download').click();
+    check(await page.locator('#nw-status').innerText(),"Cash & bank is empty. Enter 0 if it doesn't apply.",'invalid export remains blocked');
+    check(await page.evaluate(()=>navigator.clipboard.readText()),copied,'invalid copy leaves clipboard unchanged');
+    check(downloads,0,'no invalid download');
+  }},
+  {kind:'normal', name:'print action and actual Chromium PDF with invalid print blocked', async run({page,check}) {
+    await page.evaluate(()=>{window.__printCalls=0; window.print=()=>window.__printCalls++;});
+    await page.locator('#btn-print').click();
+    check(await page.evaluate(()=>window.__printCalls),1,'print invokes browser boundary');
+    await page.emulateMedia({media:'print'});
+    check(await page.locator('#res-net').innerText(),'$61,000','correct printable result');
+    check(await page.locator('#res-net').isVisible(),true,'result visible in print media');
+    const pdf=await page.pdf({format:'A4'});
+    check(pdf.subarray(0,5).toString(),'%PDF-','Chromium generated PDF');
+    await page.emulateMedia({media:'screen'});
+    await page.locator('#nw-cash').fill('');
+    await page.locator('#btn-print').click();
+    check(await page.evaluate(()=>window.__printCalls),1,'invalid print blocked');
+  }}
+);
+export const featureCoverage={
+  version:1,
+  features:[
+    {name:'Balances, net worth and liquid net worth',cases:[cases[0].name,cases[4].name,cases[5].name,cases[6].name]},
+    {name:'Invalid values and boundaries',cases:[cases[1].name,cases[2].name,cases[3].name,cases[7].name]},
+    {name:'Debt ratio and category shares',cases:[cases[4].name,cases[6].name,cases[8].name]},
+    {name:'Currency format',cases:[cases[8].name]},
+    {name:'Clipboard and CSV',cases:[cases[9].name]},
+    {name:'Print',cases:[cases[10].name]},
+    {name:'Reset',cases:[cases[5].name]}
+  ],
+  controls:[
+    ...fields.map(id=>({selector:'#nw-'+id,cases:[cases[5].name]})),
+    {selector:'#nw-currency',cases:[cases[8].name]},
+    {selector:'#btn-copy',cases:[cases[9].name]},
+    {selector:'#btn-download',cases:[cases[9].name]},
+    {selector:'#btn-print',cases:[cases[10].name]},
+    {selector:'#btn-reset',cases:[cases[5].name]}
+  ]
+};

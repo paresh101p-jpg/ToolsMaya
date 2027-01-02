@@ -85,3 +85,4 @@ assert.equal((await snapshotRuntimeResponse({url:()=> 'https://example.com/app.j
 assert.ok(inspectorCacheEvicted(eviction));
 assert.ok(!inspectorCacheEvicted(new Error('Browser loaded different deployed bytes')));
 console.log('PASS immediate browser response snapshot and narrow inspector-cache retry classification');
+await import('./tool-feature-coverage-selftest.mjs');

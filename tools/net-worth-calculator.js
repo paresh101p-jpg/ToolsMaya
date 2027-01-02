@@ -17,11 +17,12 @@ const CURRENCIES = [
 ];
 
 let CUR = 'USD';
+const MAX_BALANCE = 1000000000000;
 
 function money(n) {
   try {
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 0 }).format(Number.isFinite(n) ? n : 0);
-  } catch { return CUR + ' ' + (Number.isFinite(n) ? n : 0).toFixed(0); }
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }).format(Number.isFinite(n) ? n : 0);
+  } catch { return CUR + ' ' + (Number.isFinite(n) ? n : 0).toFixed(Number.isInteger(n) ? 0 : 2); }
 }
 
 function pct(n, total) {
@@ -33,7 +34,7 @@ function fieldRow(label, id, value) {
   return `
     <div>
       <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">${label}</label>
-      <input id="${id}" type="number" min="0" step="100" value="${value}" style="${inputStyle}" inputmode="decimal" />
+      <input id="${id}" type="number" min="0" max="1000000000000" step="0.01" value="${value}" style="${inputStyle}" inputmode="decimal" />
     </div>
   `;
 }
@@ -87,23 +88,23 @@ export function mount(container) {
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;min-width:0;margin-bottom:14px;">
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
             <div style="font-size:0.8rem;color:var(--muted);">Total Assets</div>
-            <div style="font-size:1.55rem;font-weight:700;color:#10b981;" id="res-assets">$0</div>
+            <div style="font-size:1.55rem;font-weight:700;overflow-wrap:anywhere;color:#10b981;" id="res-assets">$0</div>
           </div>
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
             <div style="font-size:0.8rem;color:var(--muted);">Total Liabilities</div>
-            <div style="font-size:1.55rem;font-weight:700;color:#ef4444;" id="res-liab">$0</div>
+            <div style="font-size:1.55rem;font-weight:700;overflow-wrap:anywhere;color:#ef4444;" id="res-liab">$0</div>
           </div>
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
             <div style="font-size:0.8rem;color:var(--muted);">Net Worth</div>
-            <div style="font-size:1.75rem;font-weight:700;" id="res-net">$0</div>
+            <div style="font-size:1.75rem;font-weight:700;overflow-wrap:anywhere;" id="res-net">$0</div>
           </div>
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
             <div style="font-size:0.8rem;color:var(--muted);">Debt-to-Asset Ratio</div>
-            <div style="font-size:1.35rem;font-weight:700;color:var(--text);" id="res-ratio">0.0%</div>
+            <div style="font-size:1.35rem;font-weight:700;overflow-wrap:anywhere;color:var(--text);" id="res-ratio">0.0%</div>
           </div>
           <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
             <div style="font-size:0.8rem;color:var(--muted);">Liquid Net Worth</div>
-            <div style="font-size:1.35rem;font-weight:700;color:var(--text);" id="res-liquid">$0</div>
+            <div style="font-size:1.35rem;font-weight:700;overflow-wrap:anywhere;color:var(--text);" id="res-liquid">$0</div>
           </div>
         </div>
         <div style="height:10px;border-radius:999px;background:var(--bg);border:1px solid var(--border-outer);overflow:hidden;min-width:0;">
@@ -187,17 +188,23 @@ export function mount(container) {
         values[id] = NaN;
         continue;
       }
-      values[id] = n;
+      if (n > MAX_BALANCE || !/^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(raw)) {
+        errors.push(`${label}: enter up to 1 trillion with no more than two decimal places.`);
+        values[id] = NaN;
+        continue;
+      }
+      values[id] = Math.round(n * 100) / 100;
     }
     return { values, errors };
   }
 
   function compute(values) {
-    const assets = ASSETS.reduce((s, [id]) => s + (values[id] || 0), 0);
-    const liab = LIABS.reduce((s, [id]) => s + (values[id] || 0), 0);
-    const liquidAssets = (values['nw-cash'] || 0) + (values['nw-invest'] || 0);
-    const net = assets - liab;
-    const liquidNet = liquidAssets - liab;
+    const cents = id => Math.round(values[id] * 100);
+    const a = ASSETS.reduce((s, [id]) => s + cents(id), 0);
+    const l = LIABS.reduce((s, [id]) => s + cents(id), 0);
+    const liquid = cents('nw-cash') + cents('nw-invest') - l;
+    if (![a,l,a-l,liquid].every(Number.isSafeInteger)) throw new Error('Unsafe balance total');
+    const assets = a / 100, liab = l / 100, net = (a-l) / 100, liquidNet = liquid / 100;
     const ratio = assets > 0 ? (liab / assets) : (liab > 0 ? Infinity : 0);
     return { assets, liab, net, liquidNet, ratio };
   }
@@ -323,7 +330,7 @@ export function mount(container) {
   });
 
   q('#btn-print').addEventListener('click', () => {
-    window.print();
+    if (runAll()) window.print();
   });
 
   q('#btn-reset').addEventListener('click', () => {

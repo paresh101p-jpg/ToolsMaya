@@ -19,7 +19,7 @@ const run=(...args)=>spawnSync(process.execPath,[gate,'--base','HEAD',...args],{
 try{
   git('init','-q');git('config','user.email','fixture@example.com');git('config','user.name','Fixture');
   put('tools_catalog.json','{"tools":[]}');
-  put('index.html','<!doctype html><html><body><input id="n" type="number"><button id="calc">Double</button><button id="reset">Reset</button><output id="result"></output><script type="module" src="/tools/double.js"></script></body></html>');
+  put('index.html','<!doctype html><html><body><div id="tool-workspace"><input id="n" type="number"><button id="calc">Double</button><button id="reset">Reset</button><output id="result"></output></div><script type="module" src="/tools/double.js"></script></body></html>');
   git('add','tools_catalog.json','index.html');git('commit','-qm','baseline');
   const source="const n=document.querySelector('#n'),o=document.querySelector('#result');document.querySelector('#calc').onclick=()=>{o.textContent=n.value===''?'Invalid':String(Number(n.value)*2)};document.querySelector('#reset').onclick=()=>{n.value='';o.textContent=''};";
   put('tools/double.js',source);
@@ -74,14 +74,15 @@ try{
     {kind:'repeat',name:'repeat',async run({page,check}){await page.locator('#n').fill('4');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'8');await page.locator('#reset').click();check(await page.locator('#result').innerText(),'');await page.locator('#n').fill('-2');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'-4');}},
     {kind:'invalid',name:'invalid recovery',async run({page,check}){await page.locator('#n').fill('7');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'14');await page.locator('#n').fill('');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'Invalid');}},
     {kind:'boundary',name:'fractional',async run({page,check}){await page.locator('#n').fill('1.5');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'3');await page.locator('#n').fill('0.25');await page.locator('#calc').click();check(await page.locator('#result').innerText(),'0.5');}}
-  ];`;
+  ];
+  export const featureCoverage={version:1,features:[{name:'Doubling and reset',cases:cases.map(c=>c.name)}],controls:[{selector:'#n',cases:['normal']},{selector:'#calc',cases:['normal']},{selector:'#reset',cases:['repeat']}]};`;
   put('scripts/release-tests/double.mjs',spec);
   const guide=fs.readFileSync(path.join(root,'blog/double.html'),'utf8');
   put('blog/double.html',guide.replace('<title>'+a.title+'</title>','<title>Wrong title</title>').replace('width="1200"','width="1"'));
   const staticFail=run('--static-only');assert.equal(staticFail.status,1);assert.match(staticFail.stderr,/Stale title/);assert.match(staticFail.stderr,/Hero must have 1200 x 630/);
   put('blog/double.html',guide);
   const staticPass=run('--static-only');assert.equal(staticPass.status,0,staticPass.stderr);assert.match(staticPass.stdout,/STATIC GATE PASS/);assert.ok(!staticPass.stdout.includes('AMP PASS'));
-  const positive=run();assert.equal(positive.status,0,positive.stdout+'\n'+positive.stderr);assert.match(positive.stdout,/12 real-browser cases/);assert.match(positive.stdout,/AMP PASS/);assert.match(positive.stdout,/CONTENT PASS double 390px/);assert.match(positive.stdout,/DISCOVER STORY PASS double/);
+  const positive=run();assert.equal(positive.status,0,positive.stdout+'\n'+positive.stderr);assert.match(positive.stdout,/12 real-browser cases/);assert.match(positive.stdout,/FEATURE COVERAGE PASS 1280px/);assert.match(positive.stdout,/FEATURE COVERAGE PASS 390px/);assert.match(positive.stdout,/AMP PASS/);assert.match(positive.stdout,/CONTENT PASS double 390px/);assert.match(positive.stdout,/DISCOVER STORY PASS double/);
   const captureScript=fileURLToPath(new URL('./capture-tool-media.mjs',import.meta.url));
   const captured=spawnSync(process.execPath,[captureScript,'--slug=double','--case=normal'],{cwd:root,encoding:'utf8',timeout:120000});
   assert.equal(captured.status,0,captured.stdout+'\n'+captured.stderr);

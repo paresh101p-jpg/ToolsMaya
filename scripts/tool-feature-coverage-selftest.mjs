@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {validateFeatureCoverage,checkFeatureEvidence} from './tool-feature-coverage.mjs';
+const cases=[{name:'double'}];
+const plan={version:1,features:[{name:'Double',cases:['double']}],controls:[{selector:'#value',cases:['double']}]};
+validateFeatureCoverage(plan,cases);
+assert.throws(()=>validateFeatureCoverage(null,cases),/Missing/);
+assert.throws(()=>validateFeatureCoverage({...plan,controls:[{selector:'#value',cases:['missing']}]},cases),/Unknown/);
+const valid={name:'double',observed:['#value'],exercised:['#value'],unmapped:[]};
+checkFeatureEvidence(plan,[valid]);
+assert.throws(()=>checkFeatureEvidence(plan,[{...valid,unmapped:['#extra']}]),/unmapped #extra/);
+assert.throws(()=>checkFeatureEvidence(plan,[{...valid,exercised:[]}]),/not exercised #value/);
+console.log('PASS feature coverage: missing plan, unknown case, unmapped and unexercised control blocked');
