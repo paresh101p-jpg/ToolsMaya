@@ -56,7 +56,12 @@
           }
         },
         "fbFeed:publish": {
-          "status": "inflight"
+          "status": "done",
+          "value": {
+            "id": "1569577212896516_122110330629583302",
+            "postId": "1569577212896516_122110330629583302",
+            "confirmed": "response"
+          }
         }
       }
     }
