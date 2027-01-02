@@ -98,7 +98,11 @@
           }
         },
         "fbStory:publish": {
-          "status": "inflight"
+          "status": "done",
+          "value": {
+            "id": "3258768674320243",
+            "confirmed": "response"
+          }
         }
       }
     }
