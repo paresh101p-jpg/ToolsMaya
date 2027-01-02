@@ -33,6 +33,9 @@
           "value": {
             "id": "17993243435932884"
           }
+        },
+        "igFeed:publish": {
+          "status": "inflight"
         }
       }
     }
