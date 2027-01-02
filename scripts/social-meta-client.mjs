@@ -112,7 +112,7 @@ export function createMetaClient({fetchImpl,token,pageId,igId,sleep=sleepDefault
     if(handle.suffix==='photo_stories'){
       const out=await metaPage('POST',pathFor(pageId,'photo_stories'),{photo_id:handle.id});
       if(out.success!==true)throw Error('FB Story publish not confirmed');
-      return {id:reqPostId(out.post_id),confirmed:'response'};
+      return {id:reqPostId(out.post_id),confirmed:'response',acceptedAt:Date.now()};
     }
     const out=await metaPage('POST',pathFor(pageId,handle.suffix),{video_id:handle.id,upload_phase:'finish',is_ai_generated:true,
       ...(handle.suffix==='video_reels'?{video_state:'PUBLISHED',description:item.caption}:{})});
@@ -164,7 +164,13 @@ export function createMetaClient({fetchImpl,token,pageId,igId,sleep=sleepDefault
         match=Array.isArray(x.data)&&x.data.some(z=>String(z.id)===String(receipt.id)&&z.media_type==='IMAGE');
       }else{
         const x=await metaPage('GET',pathFor(pageId,'stories')+'?limit=100');
-        match=Array.isArray(x.data)&&x.data.some(z=>String(z.post_id)===String(receipt.id)&&String(z.media_id)===String(handle.id)&&z.status==='PUBLISHED'&&z.media_type==='photo');
+        // Page Stories API documents published story post_id separately from
+        // uploaded media_id. The Jan 2 actual image canary observed distinct
+        // finish response and published-content IDs. Verify the uniquely
+        // prepared photo on the exact Page's published Stories edge instead.
+        const rows=Array.isArray(x.data)?x.data.filter(z=>String(z.media_id)===String(handle.id)&&z.status==='PUBLISHED'&&z.media_type==='photo'&&/^\d+(?:_\d+)?$/.test(String(z.post_id||''))&&Number.isFinite(Number(z.creation_time))&&Number.isFinite(receipt.acceptedAt)&&Math.abs(Number(z.creation_time)*1000-receipt.acceptedAt)<=5*60*1000):[];
+        if(rows.length===1)return {verified:true,id:receipt.id,publishedPostId:String(rows[0].post_id),mediaId:String(handle.id),evidence:'exact uploaded media ID on published Page Stories edge'};
+        match=false;
       }}catch{/* A bounded read-only retry; never repeat a publication. */}
       if(match)return {verified:true,id:receipt.id};
       if(i<4)await sleep(15000);

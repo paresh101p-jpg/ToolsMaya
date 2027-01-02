@@ -1,0 +1,25 @@
+name: Morning social offline QA (no publication)
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'scripts/social-morning-*'
+      - 'scripts/social-meta-client.mjs'
+      - 'scripts/social-slot-engine.test.mjs'
+      - 'scripts/social-runner-v2.mjs'
+      - '.github/workflows/maya-social-morning.yml'
+      - '.github/workflows/maya-social-morning-offline.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node --test scripts/social-morning-guard.test.mjs scripts/social-morning-ledger.test.mjs scripts/social-slot-engine.test.mjs scripts/social-pages-manifest.test.mjs scripts/maya-meta-permission-check.test.mjs scripts/social-canary-guard.test.mjs scripts/social-jpeg-probe.test.mjs
