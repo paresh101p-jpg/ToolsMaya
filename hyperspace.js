@@ -54,7 +54,46 @@ export function createHyperspace({ open, home, getCatColors }) {
     }
   };
   document.addEventListener('tm:rating-updated', syncBarRating);
-  win.append(bar, view); stage.append(backdrop, win); document.body.append(stage);
+  // The scrolling tool workspace has its own overflow container (some tools
+  // need horizontal scrolling), so sticky positioning inside it cannot pin
+  // shared actions to the window. Keep the real bar in this non-scrolling
+  // flex sibling on desktop, and put it back in its original place elsewhere.
+  const actionsDock = make('div', 'hs-action-dock');
+  actionsDock.hidden = true;
+  actionsDock.setAttribute('role', 'group');
+  actionsDock.setAttribute('aria-label', 'Tool actions');
+  const desktopActions = matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)');
+  let dockedActions = null;
+  function restoreActions() {
+    if (dockedActions) {
+      const { anchor, actions } = dockedActions;
+      if (anchor.parentNode) anchor.replaceWith(actions);
+      else actions.remove();
+      dockedActions = null;
+    }
+    actionsDock.hidden = true;
+  }
+  function syncActions() {
+    const workspace = active && cache.get(active)?.node;
+    // Native WebViews and embeds retain the existing in-content layout even
+    // when a tablet/desktop-sized viewport has a mouse or keyboard.
+    const native = /Android/i.test(navigator.userAgent || '') &&
+      (/\bToolsMayaNativeApp\/1\b/.test(navigator.userAgent || '') || globalThis.ToolsMayaBridge != null);
+    if (!workspace || !desktopActions.matches || native || stage.classList.contains('is-embedded')) {
+      restoreActions(); return;
+    }
+    if (dockedActions?.workspace === workspace) return;
+    restoreActions();
+    const actions = workspace.querySelector(':scope > .maya-share-bar');
+    if (!actions) return;
+    const anchor = document.createComment('Tool actions return here on mobile');
+    actions.replaceWith(anchor);
+    actionsDock.append(actions);
+    dockedActions = { anchor, actions, workspace };
+    actionsDock.hidden = false;
+  }
+  desktopActions.addEventListener('change', syncActions);
+  win.append(bar, view, actionsDock); stage.append(backdrop, win); document.body.append(stage);
   const dock = make('nav', 'hs-dock'); dock.hidden = true; dock.setAttribute('aria-label', 'Minimized tools'); document.body.append(dock);
   const rootNodes = [...document.body.children].filter(n => !['SCRIPT', 'STYLE', 'LINK'].includes(n.tagName) && n !== stage && n !== dock && n.id !== 'tm-maya-drawer');
   rootNodes.forEach(n => n.classList.add('hs-root-content'));
@@ -251,6 +290,7 @@ export function createHyperspace({ open, home, getCatColors }) {
       item = { tool, node, loaded: false, scroll: 0, c1: cols.c1, c2: cols.c2 }; cache.set(slug, item);
     }
     saveDock();
+    restoreActions();
     if (current !== item.node) { if (active && cache.has(active)) cache.get(active).scroll = view.scrollTop; current.replaceWith(item.node) }
     const wasVisible = !stage.hidden;
     if (!wasVisible) { previous = document.activeElement; oldScroll = window.scrollY }
@@ -272,13 +312,13 @@ export function createHyperspace({ open, home, getCatColors }) {
     stage.hidden = false; view.classList.remove('hidden'); document.body.classList.add('hs-open'); document.dispatchEvent(new Event('hs:opening'));
     rootNodes.forEach(n => { n.inert = true }); stage.classList.toggle('is-embedded', new URLSearchParams(location.search).get('embed') === '1');
     if (!wasVisible) { requestAnimationFrame(() => { if (!stage.hidden && active) { stage.classList.add('is-visible'); springOpenFrom(slug); } }) } else stage.classList.add('is-visible');
-    draw(); view.scrollTop = item.scroll || 0; win.scrollTop = 0; close.focus({ preventScroll: true });
+    draw(); syncActions(); view.scrollTop = item.scroll || 0; win.scrollTop = 0; close.focus({ preventScroll: true });
     const selectedTab = findTab(dock, slug);
     pulseNeon(win); pulseNeon(dock); pulseNeon(selectedTab); pulseNeon(topbar);
     return { workspace: item.node, loaded: item.loaded, token: serial };
   }
   function isCurrent(token) { return token === serial && active !== null }
-  function loaded(token) { if (isCurrent(token)) { cache.get(active).loaded = true; } }
+  function loaded(token) { if (isCurrent(token)) { cache.get(active).loaded = true; syncActions(); } }
   function hide() {
     if (stage.hidden || active === null) return;
     const closingSlug = active;
@@ -296,7 +336,7 @@ export function createHyperspace({ open, home, getCatColors }) {
       if (pendingHide !== finish || active !== null) return;
       clearTimeout(timer);
       stage.hidden = true; view.classList.add('hidden');
-      cancelMinimize();
+      restoreActions(); cancelMinimize();
       document.body.classList.remove('hs-open'); rootNodes.forEach(n => { n.inert = false });
       document.dispatchEvent(new Event('hs:closed'));
       if (previous?.isConnected) previous.focus({ preventScroll: true }); window.scrollTo(0, oldScroll);
@@ -325,6 +365,7 @@ export function createHyperspace({ open, home, getCatColors }) {
   function closeActive() {
     if (!active) { hide(); return }
     const slug = active, item = cache.get(slug);
+    restoreActions();
     if (item) { item.node.replaceChildren(); cache.delete(slug) }
     saveDock();
     home(true);
@@ -389,7 +430,7 @@ export function createHyperspace({ open, home, getCatColors }) {
     if (!(target instanceof Element)) return;
     if (stage.hidden && target.closest('.topbar button,.topbar a,.topbar summary,#view-controls button,#category-tabs button,#pagination button,[data-hs-slug]')) {
       pulseNeon(topbar);
-    } else if (!stage.hidden && active && target.closest('#tool-workspace button,#tool-workspace input[type="button"],#tool-workspace input[type="submit"],#tool-workspace a[download],.tool-footer button,.tool-footer a')) {
+    } else if (!stage.hidden && active && target.closest('#tool-workspace button,#tool-workspace input[type="button"],#tool-workspace input[type="submit"],#tool-workspace a[download],.tool-footer button,.tool-footer a,.hs-action-dock button,.hs-action-dock a')) {
       pulseNeon(win);
       const action = target.closest('button,input[type="button"],input[type="submit"],a');
       pulseAction(action);
