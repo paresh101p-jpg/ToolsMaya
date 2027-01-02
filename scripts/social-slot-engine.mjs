@@ -122,7 +122,7 @@ export class TemporaryStatus extends Error {}
   steps are also journaled; API adapter can reconcile existing IDs using GET.
   Store must durably persist to an isolated branch before any real calls.
  */
-export async function executeSlot({queue,approvedImages,ledger,catalog,generation,slotKey,store,api,preflight}) {
+export async function executeSlot({queue,approvedImages,ledger,catalog,generation,slotKey,store,api,preflight,verifyReceipt=null}) {
   const planned=plan({queue,approvedImages,ledger,catalog,generation,slotKey});
   if(!['planned','resume'].includes(planned.status))return planned;
   const rec=planned.record;
@@ -154,16 +154,20 @@ export async function executeSlot({queue,approvedImages,ledger,catalog,generatio
   }
   // Each platform and Story has its own separate container/upload, and checkpoint.
   for(const destination of ['igFeed','fbFeed','igStory','fbStory']){
-    if(rec.operations[destination+':publish']?.status==='done')continue;
+    if(rec.operations[destination+':publish']?.status==='done'){
+      if(verifyReceipt&&rec.operations[destination+':verify']?.status!=='done')await stage(destination+':verify',()=>verifyReceipt(destination,rec.operations[destination+':prepare'].value,rec.operations[destination+':publish'].value,rec.item),{reconcile:async()=>null,canRetry:true});
+      continue;
+    }
     const handle=await stage(destination+':prepare',()=>api.prepare(destination,rec.item),{
       // Prep may create orphan unpublished containers but can't publish.
       reconcile:async()=>null,canRetry:true
     });
     if(!['inflight','uncertain'].includes(rec.operations[destination+':publish']?.status))
       await api.waitReady(destination,handle); // bounded read-only poll before a new publish only
-    await stage(destination+':publish',()=>api.publish(destination,handle,rec.item),{
+    const receipt=await stage(destination+':publish',()=>api.publish(destination,handle,rec.item),{
       reconcile:()=>api.reconcile(destination,handle,rec.item),canRetry:false
     });
+    if(verifyReceipt)await stage(destination+':verify',()=>verifyReceipt(destination,handle,receipt,rec.item),{reconcile:async()=>null,canRetry:true});
   }
   rec.status='complete';await durable();
   return {status:'complete',record:rec};

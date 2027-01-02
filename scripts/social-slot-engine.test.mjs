@@ -189,3 +189,33 @@ test('unverified scope evidence blocks before network; bad User grants or deriva
   await assert.rejects(api.preflightAccount());assert.equal(m.calls.some(c=>c.method==='POST'),false);
  }
 });
+
+test('canary saves receipt before per-destination verification and stops on partial result without another post',async()=>{
+ const f=fixture(),a=fakeApi(),saved=[];
+ await assert.rejects(executeSlot({...f,api:a.api,store:{save:async l=>saved.push(l)},preflight:async()=>{},verifyReceipt:async dest=>{
+  assert.equal(saved.at(-1).slots[f.slotKey].operations[dest+':publish'].status,'done');
+  throw new TemporaryStatus('not visible yet');
+ }}),TemporaryStatus);
+ assert.equal(a.calls.filter(x=>x.startsWith('publish:')).length,1);
+ assert.equal(f.ledger.slots[f.slotKey].operations['igFeed:publish'].status,'done');
+});
+test('canary exact public verification for all four image destinations, receipt mismatch fails without any POST',async()=>{
+ const m=mockTransport(),f=fixture(),item=plan(f).record.item;
+ let wrong=false;const seen=[];
+ const fetchImpl=async(raw,opts)=>{
+  const u=new URL(raw);
+  if(u.pathname.endsWith('/123')&&u.search.includes('permalink')){seen.push('igFeed');return {ok:true,status:200,json:async()=>({id:'123',media_type:'IMAGE',caption:wrong?'wrong':item.caption,permalink:'https://www.instagram.com/p/mock/'})};}
+  if(u.pathname.endsWith('/11_456')){seen.push('fbFeed');return {ok:true,status:200,json:async()=>({id:'11_456',is_published:true,message:item.caption,permalink_url:'https://www.facebook.com/mock'})};}
+  if(u.pathname.endsWith('/22/stories')&&u.search.includes('media_type')){seen.push('igStory');return {ok:true,status:200,json:async()=>({data:[{id:'789',media_type:'IMAGE'}]})};}
+  if(u.pathname.endsWith('/11/stories')&&u.search.includes('limit=100')){seen.push('fbStory');return {ok:true,status:200,json:async()=>({data:[{post_id:'11_999',media_id:'777',status:'PUBLISHED',media_type:'photo'}]})};}
+  return m.fetchImpl(raw,opts);
+ };
+ const api=createMetaClient({fetchImpl,token:'mock',pageId:'11',igId:'22',businessConfirmed:true,scopeEvidenceConfirmed:true,sleep:async()=>{}});
+ await api.preflightAccount();
+ for(const [dest,handle,receipt] of [['igFeed',{}, {id:'123'}],['fbFeed',{}, {id:'11_456',postId:'11_456'}],['igStory',{}, {id:'789'}],['fbStory',{id:'777'}, {id:'11_999'}]])
+  assert.equal((await api.verifyImageReceipt(dest,handle,receipt,item)).verified,true);
+ assert.deepEqual(seen,['igFeed','fbFeed','igStory','fbStory']);
+ wrong=true;await assert.rejects(api.verifyImageReceipt('igFeed',{}, {id:'123'},item),TemporaryStatus);
+ await assert.rejects(api.verifyImageReceipt('fbFeed',{}, {id:'456'},item),/without Page post ID/);
+ assert.equal(m.calls.some(x=>x.method==='POST'),false);
+});

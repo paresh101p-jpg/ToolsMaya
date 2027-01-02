@@ -103,3 +103,49 @@ Official sources:
 - https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-facebook-login
 - https://developers.facebook.com/documentation/instagram-platform/overview
 - https://developers.facebook.com/docs/graph-api/reference/page
+
+
+## 2027-01-02 one-time genuine approved image canary
+This addition makes **one** manual-only owner-confirmed Image Compressor test
+available; there is still no v2 schedule. No public test happens on merge.
+The original, feed and Story image byte hashes are pinned to the approved
+source, and the exact cumulative Pages manifest is validated. The canary
+occupies the 2027-01-02 morning image slot, despite the separately approved
+late one-time test window from 17:24 to before 23:00 IST. It cannot run outside
+that date or select a different source. It must not be re-run after any
+reservation, even a failed one.
+
+Before dispatch:
+- Confirm all PR CI passed and exact current master SHA; merge without a
+  production website deploy.
+- Verify `maya-social-canary` exists with deployment branch policy exactly
+  master and no new secrets (GitHub can auto-create an absent unprotected
+  environment, so independently check its policy).
+- Verify existing `social-publish-ledger-v2` branch and its exact state
+  (if absent, initialize state.json with version 2, empty slots/quarantine;
+  never overwrite existing receipts). One dedicated GitHub credential,
+  checkout limited to the ledger branch, writes only state.json via normal
+  non-force git push, with concurrency shared by the future publisher.
+- Manually disable the old `Daily ToolsMaya Insta & FB Auto Post` workflow and
+  confirm it has no unfinished jobs. Source/schedule is preserved for rollback;
+  the canary independently checks exact disabled state and active runs before
+  every preparation and publication.
+- The owner explicitly confirms the one genuine approved image and Stories.
+  Dispatch only the reviewed master SHA with `PUBLISH_IMAGE_COMPRESSOR_ONCE`.
+  The Business account and read-only permission evidence is scoped to this
+  canary. Underlying Page credential scopes are not introspectable; actual
+  publication is the only appropriate additional real test. Do not set any
+  global recurring activation/scopes flags based on this code.
+
+Public receipt is persisted **before** separate readback. Exact published
+IG media + caption, FB Page post + caption, IG active image Story, and FB
+PUBLISHED photo Story linked to its dedicated unpublished photo are verified.
+Any missing receipt or readback stops later destinations and preserves all
+done/uncertain records. No duplicate retries, deletion, rollback of a
+published item or automatic restoration of the legacy schedule. If no
+public operations were attempted, separately review a safe restoration;
+after partial public operations, reconcile exact records before any further
+schedule change. After successful canary, enable the new recurring workflow
+only once its separately reviewed scheduling/cutover and Reel Story path
+are ready, keeping legacy disabled to prevent duplicates. The canary expires
+today even if it never ran.
