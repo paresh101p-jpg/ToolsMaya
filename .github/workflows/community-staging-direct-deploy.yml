@@ -1,0 +1,227 @@
+name: Deploy isolated community staging Worker (direct one shot)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/community-staging-direct-deploy.yml'
+      - 'cloudflare/community-worker/staging-direct-*.mjs'
+  workflow_dispatch:
+    inputs:
+      expected_master_sha:
+        description: Exact merged master SHA approved for this staging deployment
+        required: true
+        type: string
+      confirmation:
+        description: Type DEPLOY_COMMUNITY_DIRECT_STAGE_ONCE
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: community-staging-one-shot
+  cancel-in-progress: false
+
+env:
+  STAGE_SOURCE_SHA: b86d94791ceeab5906ed965ec7f1c64156df6813
+  STAGE_WORKER: toolsmaya-community-staging
+  STAGE_ORIGIN: https://toolsmaya-community-staging.paresh101p7744.workers.dev
+  STAGE_PUBLIC_SITEKEY: 0x4AAAAAAHN1iHFYdYwvVu9z
+
+jobs:
+  verify:
+    name: Verify exact owner dispatch and immutable stage source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      master_sha: ${{ steps.guard.outputs.master_sha || steps.pr_guard.outputs.master_sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify PR test exact immutable source (no credentials or deploy)
+        if: github.event_name == 'pull_request'
+        id: pr_guard
+        run: |
+          set -euo pipefail
+          head=$(git rev-parse HEAD)
+          git merge-base --is-ancestor "$STAGE_SOURCE_SHA" "$head"
+          test "$(git rev-parse "$head:tools_catalog_lite.json")" = cad870066cfd744a25a14190dbaac1ec53851b27
+          test "$(git rev-parse "$head:cloudflare/community-worker/core.mjs")" = 4f8584eb3cbcac6e0a64aa84a32e4410543527e4
+          test "$(git rev-parse "$head:cloudflare/community-worker/staging-client.mjs")" = 92502d67ededb6cafd9cd1bd71e08a03c6d7d87d
+          test "$(git rev-parse "$head:cloudflare/community-worker/worker.mjs")" = 9d46e724bd5283ae869155f24ca34ded8cfc8346
+          test "$(git rev-parse "$head:cloudflare/navigation-worker/worker.mjs")" = 70ea0741ea19c3d41f6478f2699d714719d36c00
+          printf 'master_sha=%s\n' "$head" >> "$GITHUB_OUTPUT"
+      - name: Reject other refs, actors, reruns and prior attempts
+        if: github.event_name == 'workflow_dispatch'
+        id: guard
+        env:
+          EXPECTED_MASTER_SHA: ${{ inputs.expected_master_sha }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = paresh101p-jpg/ToolsMaya
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          test "$GITHUB_REF" = refs/heads/master
+          test "$GITHUB_ACTOR" = paresh101p-jpg
+          test "$GITHUB_TRIGGERING_ACTOR" = paresh101p-jpg
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$CONFIRMATION" = DEPLOY_COMMUNITY_DIRECT_STAGE_ONCE
+          [[ "$EXPECTED_MASTER_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$EXPECTED_MASTER_SHA" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_MASTER_SHA"
+          test "$(gh api repos/paresh101p-jpg/ToolsMaya/git/ref/heads/master --jq .object.sha)" = "$EXPECTED_MASTER_SHA"
+          git merge-base --is-ancestor "$STAGE_SOURCE_SHA" "$EXPECTED_MASTER_SHA"
+          git diff --exit-code "$STAGE_SOURCE_SHA" "$EXPECTED_MASTER_SHA" -- \
+            cloudflare/community-worker/worker.mjs \
+            cloudflare/community-worker/core.mjs \
+            cloudflare/community-worker/staging-client.mjs \
+            cloudflare/navigation-worker/worker.mjs \
+            tools_catalog_lite.json
+          test "$(git rev-parse "$EXPECTED_MASTER_SHA:tools_catalog_lite.json")" = cad870066cfd744a25a14190dbaac1ec53851b27
+          test "$(git rev-parse "$EXPECTED_MASTER_SHA:cloudflare/community-worker/core.mjs")" = 4f8584eb3cbcac6e0a64aa84a32e4410543527e4
+          test "$(git rev-parse "$EXPECTED_MASTER_SHA:cloudflare/community-worker/staging-client.mjs")" = 92502d67ededb6cafd9cd1bd71e08a03c6d7d87d
+          test "$(git rev-parse "$EXPECTED_MASTER_SHA:cloudflare/community-worker/worker.mjs")" = 9d46e724bd5283ae869155f24ca34ded8cfc8346
+          test "$(git rev-parse "$EXPECTED_MASTER_SHA:cloudflare/navigation-worker/worker.mjs")" = 70ea0741ea19c3d41f6478f2699d714719d36c00
+          # A previous dispatch of this one-use workflow blocks all automatic
+          # retries, even if its outcome was uncertain. Never rerun a deployment.
+          prior="$RUNNER_TEMP/community-prior-runs.json"
+          gh api --method GET repos/paresh101p-jpg/ToolsMaya/actions/workflows/community-staging-direct-deploy.yml/runs \
+            -f event=workflow_dispatch -f branch=master -F per_page=100 > "$prior"
+          jq -e --argjson id "$GITHUB_RUN_ID" \
+            '.total_count <= 100 and ([.workflow_runs[] | select(.id < $id)] | length == 0)' \
+            "$prior" >/dev/null
+          rm -f "$prior"
+          printf 'master_sha=%s\n' "$EXPECTED_MASTER_SHA" >> "$GITHUB_OUTPUT"
+          echo 'Exact master, stage source and one-shot manual dispatch verified.'
+
+  build:
+    name: Reproducible single-module bundle without credentials
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ needs.verify.outputs.master_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Prepare exact credential-free isolated stage bundle
+        env:
+          EXPECTED_MASTER_SHA: ${{ needs.verify.outputs.master_sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_MASTER_SHA"
+          git merge-base --is-ancestor "$STAGE_SOURCE_SHA" "$EXPECTED_MASTER_SHA"
+          stage="$RUNNER_TEMP/community-stage"
+          test ! -e "$stage"
+          mkdir -p "$stage/cloudflare/community-worker/stage-assets" "$stage/cloudflare/navigation-worker"
+          for file in tools_catalog_lite.json cloudflare/navigation-worker/worker.mjs \
+            cloudflare/community-worker/worker.mjs cloudflare/community-worker/core.mjs \
+            cloudflare/community-worker/staging-client.mjs; do
+            git show "$STAGE_SOURCE_SHA:$file" > "$stage/$file"
+          done
+          grep -Fq 'const PRODUCTION_ALLOWED=false;' "$stage/cloudflare/community-worker/worker.mjs"
+          assets="$stage/cloudflare/community-worker/stage-assets"
+          cp "$stage/tools_catalog_lite.json" "$assets/tools_catalog_lite.json"
+          cp "$stage/cloudflare/community-worker/staging-client.mjs" "$assets/staging-client.mjs"
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const [dir, sitekey]=process.argv.slice(1);
+            const catalog=JSON.parse(fs.readFileSync(dir+"/tools_catalog_lite.json","utf8"));
+            const slug=catalog.tools.find(x=>x.status==="live")?.slug;
+            if(!/^[a-z0-9-]+$/.test(slug||"")) throw Error("Invalid fixture slug");
+            fs.writeFileSync(dir+"/config.js","export const SITEKEY="+JSON.stringify(sitekey)+";export const TEST_SLUG="+JSON.stringify(slug)+";\n");
+          ' "$assets" "$STAGE_PUBLIC_SITEKEY"
+          cat > "$assets/index.html" <<'HTML'
+          <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Isolated community verification</title><body style="font:16px system-ui;padding:24px;max-width:680px;margin:auto"><h1>Isolated ToolsMaya community verification</h1><p>Test data only. No live website, app, Firebase, production analytics or email is connected. Buttons submit synthetic events to this separate disposable stage.</p><button id="view">1. Test view</button> <button id="replay" disabled>2. Replay exact view</button> <button id="rating">3. Test rating</button> <button id="suggest">4. Test suggestion</button><pre id="result" role="status">Ready</pre><script type="module" src="./browser.js"></script></body></html>
+          HTML
+          cat > "$assets/browser.js" <<'JS'
+          import {createCommunityClient} from './staging-client.mjs';
+          import {SITEKEY,TEST_SLUG} from './config.js';
+          const output=document.querySelector('#result');let lastView=null;
+          const client=createCommunityClient({sitekey:SITEKEY});
+          function show(v){output.textContent=JSON.stringify(v,null,2);}
+          async function run(id,fn){const b=document.getElementById(id);b.disabled=true;try{show(await fn());}catch(e){show({error:e.message});}finally{b.disabled=false;}}
+          document.querySelector('#view').onclick=()=>run('view',async()=>{const x=await client('view',{slug:TEST_SLUG});lastView=x.id;document.querySelector('#replay').disabled=false;return x;});
+          document.querySelector('#replay').onclick=()=>run('replay',async()=>{if(!lastView)throw Error('Submit view first');const r=await fetch('/api/community/event',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'content-type':'application/json'},body:JSON.stringify({event:{event:lastView,kind:'view',slug:TEST_SLUG},challenge:''})});return {status:r.status,result:await r.json()};});
+          document.querySelector('#rating').onclick=()=>run('rating',()=>client('rating',{slug:TEST_SLUG,rating:4,name:'STAGING FIXTURE',comment:'Synthetic verification only'}));
+          document.querySelector('#suggest').onclick=()=>run('suggest',()=>client('suggestion',{toolName:'STAGING FIXTURE',type:'update',email:'',message:'Synthetic verification only'}));
+          JS
+          echo 'Exact reviewed fixture source prepared, no provider access.'
+      - name: Build pinned esbuild standalone module and verify offline
+        run: |
+          set -euo pipefail
+          unset CLOUDFLARE_API_TOKEN CLOUDFLARE_API_KEY CLOUDFLARE_EMAIL CLOUDFLARE_ACCOUNT_ID
+          npm install --prefix "$RUNNER_TEMP/community-direct-build-tools" --no-save --ignore-scripts --no-audit --no-fund esbuild@0.28.2
+          COMMUNITY_BUILD_TOOLS="$RUNNER_TEMP/community-direct-build-tools" node cloudflare/community-worker/staging-direct-build.mjs "$RUNNER_TEMP/community-stage" "$RUNNER_TEMP/community-direct-out"
+          node cloudflare/community-worker/staging-direct-upload.mjs selftest "$RUNNER_TEMP/community-direct-out"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: exact-community-direct-stage-bundle
+          path: |
+            ${{ runner.temp }}/community-direct-out/worker.mjs
+            ${{ runner.temp }}/community-direct-out/metadata.json
+          if-no-files-found: error
+          retention-days: 1
+  deploy:
+    if: github.event_name == 'workflow_dispatch'
+    name: Direct scoped stage PUT once and verify
+    needs: [verify, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: toolsmaya-community-staging
+      url: https://toolsmaya-community-staging.paresh101p7744.workers.dev
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ needs.verify.outputs.master_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: exact-community-direct-stage-bundle
+          path: ${{ runner.temp }}/community-direct-out
+      - name: Recheck exact master and standalone bundle before using credentials
+        env:
+          EXPECTED_MASTER_SHA: ${{ needs.verify.outputs.master_sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_REF" = refs/heads/master
+          test "$(git rev-parse HEAD)" = "$EXPECTED_MASTER_SHA"
+          test "$(gh api repos/paresh101p-jpg/ToolsMaya/git/ref/heads/master --jq .object.sha)" = "$EXPECTED_MASTER_SHA"
+          node cloudflare/community-worker/staging-direct-upload.mjs selftest "$RUNNER_TEMP/community-direct-out"
+      - name: Require a fresh stage-only snapshot verification secret
+        env:
+          STAGE_SNAPSHOT_SECRET: ${{ secrets.CF_COMMUNITY_STAGING_DIRECT_SNAPSHOT_SECRET }}
+        run: |
+          set -euo pipefail
+          set +x
+          test "${#STAGE_SNAPSHOT_SECRET}" -ge 32
+      - name: Verify scoped account token and exact blank stage, then upload once
+        env:
+          STAGE_EDITOR_TOKEN: ${{ secrets.CF_COMMUNITY_STAGING_DIRECT_EDITOR_TOKEN }}
+          STAGE_ACCOUNT_ID: ${{ vars.CF_COMMUNITY_STAGING_ACCOUNT_ID }}
+          STAGE_CONFIRMATION: ${{ inputs.confirmation }}
+        run: |
+          set -euo pipefail
+          set +x
+          node cloudflare/community-worker/staging-direct-upload.mjs upload "$RUNNER_TEMP/community-direct-out"
+      - name: Verify isolated stage after propagation delay
+        env:
+          STAGE_SNAPSHOT_SECRET: ${{ secrets.CF_COMMUNITY_STAGING_DIRECT_SNAPSHOT_SECRET }}
+        run: |
+          set -euo pipefail
+          set +x
+          sleep 15
+          node cloudflare/community-worker/staging-direct-upload.mjs verify
