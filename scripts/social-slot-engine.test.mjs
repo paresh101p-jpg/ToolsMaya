@@ -4,9 +4,9 @@ import { CRONS,slotAt,plan,executeSlot,assertProbe,AmbiguousPublish,TemporarySta
 import { createMetaClient } from './social-meta-client.mjs';
 const baseGeneration='2027-maya-style';
 const clone=x=>JSON.parse(JSON.stringify(x));
-const img=(n=1,slug='age-calculator')=>({type:'image',url:'https://files.catbox.moe/orig'+n+'.jpg',feedUrl:'https://files.catbox.moe/feed'+n+'.jpg',storyUrl:'https://files.catbox.moe/story'+n+'.jpg',
-  file:'tool-'+n+'.jpg',slug,generation:baseGeneration,approved:true,sha256:String(n).padStart(64,'0'),feedSha256:'a'+String(n).padStart(63,'0'),storySha256:'b'+String(n).padStart(63,'0'),original:{width:1080,height:1440,bytes:200000},
-  feed:{width:1152,height:1440,bytes:210000,format:'jpeg'},story:{width:1080,height:1920,bytes:300000,format:'jpeg'}});
+const img=(n=1,slug='age-calculator')=>{const h=(prefix)=>prefix+String(n).padStart(11,'0')+'0'.repeat(52);const url=(key,hash)=>'https://toolsmaya-social-media.pages.dev/media/maya/'+slug+'/'+key+'-'+hash.slice(0,12)+'.jpg';return {type:'image',url:url('original_3x4',h('c')),feedUrl:url('feed_4x5',h('a')),storyUrl:url('story_9x16',h('b')),
+  file:'tool-'+n+'.jpg',slug,generation:baseGeneration,approved:true,sha256:h('c'),feedSha256:h('a'),storySha256:h('b'),original:{width:1080,height:1440,bytes:200000},
+  feed:{width:1152,height:1440,bytes:210000,format:'jpeg'},story:{width:1080,height:1920,bytes:300000,format:'jpeg'}};};
 const reel=(n=1,slug='age-calculator')=>({type:'reel',url:'https://files.catbox.moe/video'+n+'.mp4',file:'reel'+n+'.mp4',slug});
 const catalog=new Map(['age-calculator','net-worth-calculator'].map(slug=>[slug,{name:slug,description:'Verified tool description',features:['Example feature']}]));
 const fixture=(q=[],images=[img()],posted=[])=>({queue:{queue:q,posted},approvedImages:images,ledger:{version:2,slots:{}},catalog,generation:baseGeneration,slotKey:'2027-01-02:morning'});

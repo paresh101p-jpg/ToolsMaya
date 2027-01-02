@@ -4,6 +4,7 @@
  * by default. This is a local staging candidate, not a deployed workflow.
  */
 import { createHash } from 'node:crypto';
+import { approvedImageUrl } from './social-pages-manifest.mjs';
 export const CRONS = Object.freeze({
   '47 2 * * *':'morning', '47 4 * * *':'morning',
   '47 12 * * *':'evening', '47 14 * * *':'evening'
@@ -12,11 +13,13 @@ const sha = x => createHash('sha256').update(String(x)).digest('hex');
 const clone = x => JSON.parse(JSON.stringify(x));
 export const MEDIA_HOST = 'files.catbox.moe';
 export function publicMediaUrl(raw) {
+  const approvedImage=approvedImageUrl(raw);
+  if(approvedImage)return approvedImage;
   try {
     const u = new URL(raw);
     return u.protocol === 'https:' && u.hostname === MEDIA_HOST &&
       u.port === '' && !u.username && !u.password && !u.search && !u.hash &&
-      /^\/[a-z0-9]+\.(jpe?g|png|mp4)$/i.test(u.pathname) ? u.href : null;
+      /^\/[a-z0-9]+\.mp4$/i.test(u.pathname) ? u.href : null;
   } catch { return null; }
 }
 export function slotAt(now, requestedSlot) {
@@ -52,7 +55,8 @@ function confirmedQuarantine(x,ledger) {
 function validNewImage(x, catalog, generation) {
   if (x.type!=='image' || x.generation!==generation || x.approved!==true || !catalog.has(x.slug)) return false;
   if (![x.sha256,x.feedSha256,x.storySha256].every(h=>/^[0-9a-f]{64}$/.test(h||''))) return false;
-  if (!publicMediaUrl(x.url)||!publicMediaUrl(x.feedUrl)||!publicMediaUrl(x.storyUrl)) return false;
+  if (![x.url,x.feedUrl,x.storyUrl].every(approvedImageUrl)) return false;
+  if (![x.url,x.feedUrl,x.storyUrl].every((u,i)=>u.endsWith([x.sha256,x.feedSha256,x.storySha256][i].slice(0,12)+'.jpg'))) return false;
   if (!/\.jpe?g$/i.test(x.feedUrl)||!/\.jpe?g$/i.test(x.storyUrl)) return false;
   if (x.original?.width*4!==x.original?.height*3) return false;
   if (x.feed?.width*5!==x.feed?.height*4||x.story?.width*16!==x.story?.height*9) return false;
@@ -75,8 +79,8 @@ export function plan({queue,approvedImages,ledger,catalog,generation,slotKey}) {
   const used=usedAssets(queue,ledger);
   const isUsed=x=>assetIdentity(x).some(y=>used.has(y));
   const unusedImages=approvedImages.filter(x=>x.generation===generation && x.approved===true && !isUsed(x));
-  // One creative per tool per approved generation and no repeat across slots.
-  const slugsUsed=new Set(Object.values(ledger.slots).filter(x=>x.item?.type==='image'&&x.item.generation===generation).map(x=>x.item.slug));
+  // A manifest update never resets the used poster slugs, including reservations.
+  const slugsUsed=new Set(Object.values(ledger.slots).filter(x=>x.item?.type==='image').map(x=>x.item.slug));
   const images=unusedImages.filter(x=>!slugsUsed.has(x.slug));
   const unusedReels=queue.queue.filter(x=>itemKind(x)==='reel'&&!isUsed(x)&&!confirmedQuarantine(x,ledger));
   const pendingReels=Object.values(ledger.slots).filter(x=>x.item?.type==='reel'&&x.status!=='complete');
@@ -97,6 +101,7 @@ export function plan({queue,approvedImages,ledger,catalog,generation,slotKey}) {
     'Try it: https://toolsmaya.com/tools/'+selected.slug,'AI-generated Maya visual.','#ToolsMaya #FreeTools'].filter(Boolean).join('\n\n');
   if (caption.length>2150)caption=tool.name+'\n\nTry it: https://toolsmaya.com/tools/'+selected.slug+'\n\nAI-generated Maya visual. #ToolsMaya #FreeTools';
   let item={type:kind,url:selected.url,slug:selected.slug,file:selected.file||'',sha256:selected.sha256||'',feedSha256:selected.feedSha256||'',storySha256:selected.storySha256||'',generation:selected.generation||'legacy-reel',caption,feedUrl:selected.feedUrl||selected.url,storyUrl:selected.storyUrl||selected.url};
+  if(kind==='image') { item.feed={width:selected.feed.width,height:selected.feed.height,bytes:selected.feed.bytes};item.story={width:selected.story.width,height:selected.story.height,bytes:selected.story.bytes}; }
   return {status:'planned',reason,record:{slotKey,status:'reserved',item,operations:{}}};
 }
 export function assertProbe(meta,kind) {
