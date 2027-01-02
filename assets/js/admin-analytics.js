@@ -39,23 +39,80 @@
     else for(const row of data){const tr=create('tr');headers.forEach((_,i)=>{const f=formats[i]??(i===0?safeText:fmtNum),cell=create('td',f(row[i]),i===0||[safeText,searchPath,niceCountry,toolLabel].includes(f)?'':'num');tr.append(cell);});body.append(tr);}
     t.append(head,body);wrap.append(t);parent.replaceChildren(wrap);
   }
-  function chart(id,data,series,aria){
+  // Preserve gaps as null; never invent zero activity for a bucket Google omitted.
+  function chartBuckets(data,start,end){
+    if(!Array.isArray(data)||!data.length)return data;
+    const keys=data.map(r=>String(r[0])),first=String(start||keys[0]),last=String(end||keys.at(-1));
+    const size=first.length,pattern=size===10?/^\d{10}$/:size===8?/^\d{8}$/:size===6?/^\d{6}$/:null;
+    // Search Console dates are ISO days. GA4 uses compact civil hour/day/month labels.
+    const iso=/^\d{4}-\d{2}-\d{2}$/.test(first),compact=key=>iso?key.replaceAll('-',''):key;
+    const n=iso?8:size,validKey=key=>key.length===size&&(iso?/^\d{4}-\d{2}-\d{2}$/.test(key):pattern?.test(key));
+    if(!validKey(last)||!keys.every(validKey)||!validKey(first)||![6,8,10].includes(n))return data;
+    const parse=key=>{const k=compact(key);return new Date(Date.UTC(+k.slice(0,4),+k.slice(4,6)-1,n>=8?+k.slice(6,8):1,n===10?+k.slice(8,10):0));};
+    const stamp=d=>{const x=d.toISOString();return iso?x.slice(0,10):x.slice(0,13).replace(/[-T]/g,'').slice(0,n);};
+    const result=[],map=new Map(data.map(r=>[String(r[0]),r])),cursor=parse(first),endAt=parse(last).getTime();
+    if(!Number.isFinite(+cursor)||!Number.isFinite(endAt)||+cursor>endAt)return data;
+    while(+cursor<=endAt&&result.length<370){
+      const k=stamp(cursor);result.push(map.get(k)||[k]);if(n===10)cursor.setUTCHours(cursor.getUTCHours()+1);else if(n===8)cursor.setUTCDate(cursor.getUTCDate()+1);else cursor.setUTCMonth(cursor.getUTCMonth()+1);
+    }
+    return +cursor>endAt&&result.length>=data.length&&keys.every(key=>result.some(row=>String(row[0])===key))?result:data;
+  }
+  function chartDate(key,zone){
+    const s=String(key??'');if(/^\d{10}$/.test(s))return s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8)+' '+s.slice(8,10)+':00'+(zone?' ('+zone+')':'');
+    if(/^\d{8}$/.test(s))return s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8);
+    if(/^\d{6}$/.test(s))return s.slice(0,4)+'-'+s.slice(4,6);
+    return s;
+  }
+  function chart(id,input,series,aria,{start,end,zone}={}){
     const target=$(id);target.replaceChildren();
+    const data=chartBuckets(input,start,end);
     if(!data?.length||!data.some(row=>series.some(s=>valid(row[s.index])))){target.append(create('div',data?'No trend data for this period.':'Trend unavailable or not loaded.','chart-empty'));return;}
     const NS='http://www.w3.org/2000/svg',svg=(tag,attrs={},content)=>{const el=document.createElementNS(NS,tag);for(const [name,value] of Object.entries(attrs))el.setAttribute(name,String(value));if(content!==undefined)el.textContent=content;return el;};
-    const W=680,H=190,X=52,Y=14,R=12,B=34,max=Math.max(1,...data.flatMap(r=>series.map(s=>valid(r[s.index])?r[s.index]:0)));
+    const W=680,H=190,X=52,Y=14,R=12,B=34,plotted=series.filter(s=>s.plot!==false),max=Math.max(1,...data.flatMap(r=>plotted.map(s=>valid(r[s.index])?r[s.index]:0)));
+    const viewport=create('div',undefined,'chart-interactive');viewport.tabIndex=0;viewport.setAttribute('role','slider');viewport.setAttribute('aria-label',aria+'; use left and right arrows to inspect dates, Home or End to jump, Escape to dismiss');viewport.setAttribute('aria-valuemin','1');viewport.setAttribute('aria-valuemax',String(data.length));viewport.setAttribute('aria-valuenow','1');
     const node=svg('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':aria});
     node.append(svg('title',{},aria));
-    const px=i=>X+(W-X-R)*i/Math.max(1,data.length-1),py=v=>H-B-(H-Y-B)*v/max;
+    const px=i=>data.length===1?(X+W-R)/2:X+(W-X-R)*i/(data.length-1),py=v=>H-B-(H-Y-B)*v/max;
     for(let i=0;i<=4;i++){const value=max*i/4,y=py(value);node.append(svg('line',{x1:X,y1:y,x2:W-R,y2:y,stroke:'#314761','stroke-width':1}));node.append(svg('text',{x:X-8,y:y+4,'text-anchor':'end',fill:'#b0c2da','font-size':12},fmtNum(value)));}
-    for(const seriesItem of series){
+    for(const seriesItem of plotted){
       let path='',started=false;
       data.forEach((row,i)=>{const v=row[seriesItem.index];if(!valid(v)){started=false;return;}path+=(started?'L':'M')+px(i).toFixed(1)+','+py(v).toFixed(1)+' ';started=true;});
       node.append(svg('path',{d:path,fill:'none',stroke:seriesItem.color,'stroke-width':2.5,'stroke-linejoin':'round','stroke-linecap':'round'}));
-      data.forEach((row,i)=>{const v=row[seriesItem.index];if(!valid(v))return;const dot=svg('circle',{cx:px(i),cy:py(v),r:data.length<=30?3:1.6,fill:seriesItem.color});dot.append(svg('title',{},formatDate(row[0])+': '+fmtNum(v)));node.append(dot);});
+      data.forEach((row,i)=>{const v=row[seriesItem.index];if(!valid(v))return;node.append(svg('circle',{cx:px(i),cy:py(v),r:data.length<=30?3:1.6,fill:seriesItem.color}));});
     }
-    const step=Math.max(1,Math.ceil(data.length/5));data.forEach((row,i)=>{if(i%step!==0&&i!==data.length-1)return;if(i!==data.length-1&&data.length-1-i<step/2)return;node.append(svg('text',{x:px(i),y:H-7,'text-anchor':i===0?'start':i===data.length-1?'end':'middle',fill:'#b0c2da','font-size':12},formatDate(row[0])));});
-    target.append(node);
+    const step=Math.max(1,Math.ceil(data.length/5));data.forEach((row,i)=>{if(i%step!==0&&i!==data.length-1)return;if(i!==data.length-1&&data.length-1-i<step/2)return;node.append(svg('text',{x:px(i),y:H-7,'text-anchor':data.length===1?'middle':i===0?'start':i===data.length-1?'end':'middle',fill:'#b0c2da','font-size':12},formatDate(row[0])));});
+    const marker=svg('g',{'aria-hidden':'true','pointer-events':'none',visibility:'hidden'}),hair=svg('line',{y1:Y,y2:H-B,stroke:'#debfff','stroke-dasharray':'4 4','stroke-width':1.3});marker.append(hair);node.append(marker);
+    const tip=create('div',undefined,'chart-tooltip');tip.hidden=true;tip.setAttribute('aria-hidden','true');tip.dataset.chartTooltip=id;
+    const hint=create('p','Hover, tap, or use arrow keys to inspect exact values.','chart-hint');
+    viewport.append(node,tip);target.append(viewport,hint);
+    let selected=0,touchPinned=false;const display=(s,value)=>valid(value)?(s.format||fmtNum)(value):'Not reported',describe=i=>chartDate(data[i][0],zone)+' · '+series.map(s=>s.label+': '+display(s,data[i][s.index])).join(' · ');
+    viewport.setAttribute('aria-valuetext',describe(0));
+    function show(i){
+      selected=Math.max(0,Math.min(data.length-1,i));const row=data[selected],x=px(selected);
+      viewport.setAttribute('aria-valuenow',String(selected+1));viewport.setAttribute('aria-valuetext',describe(selected));
+      tip.replaceChildren(create('strong',chartDate(row[0],zone),'chart-tip-date'));
+      marker.replaceChildren(hair);hair.setAttribute('x1',x);hair.setAttribute('x2',x);
+      for(const s of series){
+        const value=row[s.index],line=create('div',undefined,'chart-tip-row'),dot=create('span',undefined,'chart-tip-dot');dot.style.backgroundColor=s.color;
+        line.append(dot,create('span',s.label),create('b',display(s,value)));tip.append(line);
+        if(s.plot!==false&&valid(value))marker.append(svg('circle',{cx:x,cy:py(value),r:5,fill:s.color,stroke:'#0e172a','stroke-width':2}));
+      }
+      marker.setAttribute('visibility','visible');tip.hidden=false;
+      const left=viewport.clientWidth*x/W,limit=Math.max(0,viewport.clientWidth-tip.offsetWidth-4);
+      tip.style.left=Math.max(4,Math.min(limit,left-tip.offsetWidth/2))+'px';
+    }
+    function hide(){tip.hidden=true;marker.setAttribute('visibility','hidden');}
+    function nearest(event){const box=node.getBoundingClientRect(),x=(event.clientX-box.left)*W/Math.max(box.width,1);return data.length===1?0:Math.round((x-X)*(data.length-1)/(W-X-R));}
+    node.addEventListener('pointermove',event=>{if(event.pointerType!=='touch'){touchPinned=false;show(nearest(event));}});
+    node.addEventListener('pointerdown',event=>{touchPinned=event.pointerType==='touch';show(nearest(event));});
+    node.addEventListener('pointerleave',()=>{if(!touchPinned&&document.activeElement!==viewport)hide();});
+    viewport.addEventListener('focus',()=>show(selected));
+    viewport.addEventListener('blur',()=>{touchPinned=false;hide();});
+    viewport.addEventListener('keydown',event=>{
+      if(event.key==='Escape'){touchPinned=false;hide();return;}
+      const i=event.key==='ArrowLeft'||event.key==='ArrowDown'?selected-1:event.key==='ArrowRight'||event.key==='ArrowUp'?selected+1:event.key==='Home'?0:event.key==='End'?data.length-1:null;
+      if(i!==null){event.preventDefault();show(i);}
+    });
   }
   let currentRange='monthly',target='website',authorized=false,available=false,active=true,inFlight=null,controller=null,epoch=0,permissionIssue=false,reconnectFlight=false,refreshAt=0,liveData=null;
   const cache=new Map(),status=$('liveStatus'),TTL=5*60*1000;
@@ -78,8 +135,8 @@
     cards('gaKpis',[
       ['Active users',d.activeUsers,fmtNum,p.activeUsers,'kUsers'],['Total distinct users',d.totalUsers,fmtNum,p.totalUsers],['New users',d.newUsers,fmtNum,p.newUsers],['Views',d.screenPageViews,fmtNum,p.screenPageViews,'kViews'],['Sessions',d.sessions,fmtNum,p.sessions],['Engaged sessions',d.engagedSessions,fmtNum,p.engagedSessions],['Engagement rate',d.engagementRate,fmtPct,p.engagementRate],['Avg. session duration',d.averageSessionDuration,time,p.averageSessionDuration],['Avg. engagement / active user',ratio(d.userEngagementDuration,d.activeUsers),time,ratio(p.userEngagementDuration,p.activeUsers),'kTime']
     ]);
-    chart('hourTrend',r.trend,[{index:1,color:'#6ee7ff'}],'Recent 24-hour reported views by completed hour');
-    chart('trendChart',liveData?.trend,[{index:2,color:'#6ee7ff'},{index:1,color:'#a2a5ff'}],'Traffic trend: page views and active users');
+    chart('hourTrend',r.trend,[{index:1,color:'#6ee7ff',label:'Views'}],'Recent 24-hour reported views by completed hour',{start:r.start,end:r.end,zone:liveData?.timeZone});
+    chart('trendChart',liveData?.trend,[{index:2,color:'#6ee7ff',label:'Views'},{index:1,color:'#a2a5ff',label:'Active users'},{index:3,color:'#5ae7b2',label:'Sessions',plot:false}],'Traffic trend: page views and active users');
     table('channelsTable',['Channel','Sessions','Active users'],liveData?.channels);
     table('countriesTable',['Country','Active users','Sessions'],liveData?.countries,[niceCountry]);
     table('devicesTable',['Device','Sessions','Active users'],liveData?.devices);
@@ -93,7 +150,7 @@
     cards('searchKpis',[
       ['Search clicks',g.clicks,fmtNum,gp.clicks,'kClicks'],['Search impressions',g.impressions,fmtNum,gp.impressions,'kImpr'],['Average CTR',g.ctr,fmtPct,gp.ctr],['Avg. position',g.position,fixed,undefined,undefined,'Lower is better']
     ]);
-    chart('searchChart',liveData?.searchTrend?.slice().sort((a,b)=>String(a[0]).localeCompare(String(b[0]))),[{index:1,color:'#6ee7ff'}],'Google Search clicks by day');
+    chart('searchChart',liveData?.searchTrend?.slice().sort((a,b)=>String(a[0]).localeCompare(String(b[0]))),[{index:1,color:'#6ee7ff',label:'Clicks'},{index:2,color:'#a2a5ff',label:'Impressions',plot:false},{index:3,color:'#5ae7b2',label:'CTR',format:v=>(v*100).toFixed(2)+'%',plot:false},{index:4,color:'#ffbf7b',label:'Avg. position',format:v=>v.toFixed(2),plot:false}],'Google Search clicks by day',{start:liveData?.searchStartDate,end:liveData?.searchEndDate});
     const searchHeaders=label=>[label,'Clicks','Impr.','CTR','Position'],searchFormats=first=>[first,fmtNum,fmtNum,fmtPct,fixed];
     table('keywordsTable',searchHeaders('Query'),liveData?.keywords,searchFormats(safeText));
     table('searchPagesTable',searchHeaders('Page'),liveData?.searchPages,searchFormats(searchPath));

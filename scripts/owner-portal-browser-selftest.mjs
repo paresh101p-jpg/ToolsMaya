@@ -46,6 +46,10 @@ window.firebase={apps:[],initializeApp(){this.apps.push({});},auth:getAuth};`:''
         const dims=r.dimensions.map(x=>x.name),ms=r.metrics.map(x=>googleMode==='zero'?0:vals[x.name]??0);
         const labels={date:'20270101',yearMonth:'202701',dateHour:'2027010109',country:'India',deviceCategory:'mobile',appVersion:'1.2.3','customEvent:tool_slug':'demo',sessionDefaultChannelGroup:'Organic Search',sessionSourceMedium:'google / organic',pagePath:'/tools/demo',eventName:'page_view',unifiedScreenName:'Demo'};
         const metadata={timeZone:'Asia/Kolkata'};
+        if(dims.includes('dateHour')){
+          const keys=r.dimensionFilter.andGroup.expressions.find(x=>x.filter?.fieldName==='dateHour')?.filter?.inListFilter?.values;
+          if(keys?.length>=3)return {metadata,rows:googleMode==='empty'?[]:[row([keys[0]],[googleMode==='zero'?0:3]),row([keys[2]],[googleMode==='zero'?0:7])]};
+        }
         if(r.dateRanges?.length===2)return {metadata,rows:[row(['current'],ms),row(['previous'],ms.map(x=>x*.8))]};
         return {metadata,rows:googleMode==='empty'?[]:[row(dims.map(x=>labels[x]??'fixture'),ms)]};
       };
@@ -53,7 +57,7 @@ window.firebase={apps:[],initializeApp(){this.apps.push({});},auth:getAuth};`:''
       assert.ok(p.endsWith(':batchRunReports'));
       return json({reports:b.requests.map(report)});
      }
-     return json({rows:googleMode==='empty'?[]:[{keys:b.dimensions?.map(x=>({country:'ind',page:'https://toolsmaya.com/tools/demo',date:'2026-12-30',device:'MOBILE',query:'demo tool'})[x])??[],clicks:googleMode==='zero'?0:12,impressions:googleMode==='zero'?0:34,ctr:googleMode==='zero'?0:12/34,position:5}]});
+     return json({rows:googleMode==='empty'?[]:[{keys:b.dimensions?.map(x=>({country:'ind',page:'https://toolsmaya.com/tools/demo',date:b.startDate,device:'MOBILE',query:'demo tool'})[x])??[],clicks:googleMode==='zero'?0:12,impressions:googleMode==='zero'?0:34,ctr:googleMode==='zero'?0:12/34,position:5}]});
    }
    if(url.origin!==base)return route.fulfill({status:404,body:'blocked'});
    if(html[p])return route.fulfill({contentType:'text/html',body:fs.readFileSync(html[p],'utf8')});
@@ -184,6 +188,17 @@ window.firebase={apps:[],initializeApp(){this.apps.push({});},auth:getAuth};`:''
  const afterAppReads=googleReads;await analytics.locator('[data-target="website"]').click();await analytics.locator('#kUsers').filter({hasText:/^123$/}).waitFor();assert.equal(googleReads,afterAppReads);
  assert.equal(await analytics.locator('#liveTable tbody tr td').count(),2);assert.match(await analytics.locator('#liveTable').textContent(),/page_view/);assert.equal(await analytics.locator('#k24Users').textContent(),'130');assert.equal(await analytics.locator('#kClicks').textContent(),'12');
  assert.equal(await analytics.locator('#toolsTable').getByText('demo',{exact:true}).count(),1);assert.match(await analytics.locator('#rollingNote').textContent(),/24 completed/);
+ // Every SVG chart shares the accessible nearest-bucket value inspector.
+ const chartCount=googleReads,hour=analytics.locator('#hourTrend .chart-interactive'),hourSvg=hour.locator('svg'),hourTip=hour.locator('.chart-tooltip');
+ await hour.waitFor({state:'visible'});assert.equal(await hour.getAttribute('aria-valuemax'),'24');
+ const hourBox=await hourSvg.boundingBox();await hourSvg.hover({position:{x:hourBox.width*52/680,y:hourBox.height/2}});
+ await hourTip.waitFor({state:'visible'});assert.match(await hourTip.textContent(),/Asia\/Kolkata/);assert.match(await hour.getAttribute('aria-valuetext'),/Views: 3/);
+ await hour.focus();await hour.press('Home');await hour.press('ArrowRight');assert.match(await hourTip.textContent(),/Not reported/);assert.match(await hour.getAttribute('aria-valuetext'),/Not reported/);
+ await hour.press('ArrowRight');assert.match(await hour.getAttribute('aria-valuetext'),/Views: 7/);
+ await hour.press('Escape');assert.equal(await hourTip.isVisible(),false);
+ const trend=analytics.locator('#trendChart .chart-interactive');await trend.focus();assert.match(await trend.getAttribute('aria-valuetext'),/Views: 456.*Active users: 123.*Sessions: 162/);
+ const search=analytics.locator('#searchChart .chart-interactive');await search.focus();await search.press('Home');assert.match(await search.getAttribute('aria-valuetext'),/Clicks: 12.*Impressions: 34.*CTR: 35.29%.*Avg. position: 5.00/);
+ assert.equal(googleReads,chartCount);
  if(process.env.ANALYTICS_FIXTURE_SCREENSHOT)await page.screenshot({path:process.env.ANALYTICS_FIXTURE_SCREENSHOT});
  googleMode='zero';await analytics.locator('[data-range="daily"]').click();await analytics.locator('#kUsers').filter({hasText:/^0$/}).waitFor();assert.equal(await analytics.locator('#kViews').textContent(),'0');
  googleMode='denied';await analytics.locator('[data-range="yearly"]').click();await analytics.locator('#liveStatus').filter({hasText:/Google reports unavailable/}).waitFor();assert.equal(await analytics.locator('#kUsers').textContent(),'—');
@@ -195,6 +210,11 @@ window.firebase={apps:[],initializeApp(){this.apps.push({});},auth:getAuth};`:''
  await page.setViewportSize({width:390,height:844});assert.ok(await page.locator('[data-panel="festival"]').isVisible());assert.ok(await page.locator('[data-panel="analytics"]').isVisible());
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  assert.equal(await analytics.locator('body').evaluate(el=>el.scrollWidth<=innerWidth),true);
+ const mobileSvg=analytics.locator('#hourTrend svg'),mobileTip=analytics.locator('#hourTrend .chart-tooltip');
+ await mobileSvg.dispatchEvent('pointerdown',{pointerType:'touch',clientX:await mobileSvg.evaluate(el=>el.getBoundingClientRect().left+el.getBoundingClientRect().width*52/680),clientY:await mobileSvg.evaluate(el=>el.getBoundingClientRect().top+10)});
+ await mobileTip.waitFor({state:'visible'});assert.match(await mobileTip.textContent(),/Views3/);
+ assert.ok(await mobileTip.evaluate(el=>{const a=el.getBoundingClientRect(),b=el.parentElement.getBoundingClientRect();return a.left>=b.left&&a.right<=b.right+1;}));
+
  await page.locator('[data-panel="festival"]').click();await page.waitForTimeout(250);assert.equal(await fest.locator("#characterManager").evaluate(el=>el.scrollWidth<=el.clientWidth),true);
  await page.locator('#logout').click();await page.locator('#gate').waitFor({state:'visible'});assert.equal(await page.locator('iframe').count(),0);assert.equal(firestore,0);
  assert.equal(errors.length,0,errors.join('\n'));console.log('PASS actual Chromium portal: wrong/unverified owner denied, one verified Google login, lazy panels, navigation retains same URL, no duplicate SDK/auth/data requests, Festival manager first, built-in clips, preview/edit/replace/add/delete, automatic calendar activation leaves unpublished character draft, default ON, OFF/manual/rebase conflict and reload, safe required-role/default/preset handling, validated stub publish, IST, OAuth-only Google data, desktop/mobile, signout clears frames; zero Firestore');
