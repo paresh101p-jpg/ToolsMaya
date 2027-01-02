@@ -84,7 +84,11 @@
           }
         },
         "igStory:verify": {
-          "status": "inflight"
+          "status": "done",
+          "value": {
+            "verified": true,
+            "id": "18148031626755855"
+          }
         }
       }
     }
