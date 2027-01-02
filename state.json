@@ -96,6 +96,9 @@
             "id": "122110330989583302",
             "suffix": "photo_stories"
           }
+        },
+        "fbStory:publish": {
+          "status": "inflight"
         }
       }
     }
