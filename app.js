@@ -1,4 +1,5 @@
 import { createHyperspace } from './hyperspace.js?v=desktop-actions-v1';
+import { shouldUseCommunity, sendCommunity } from './assets/js/community-client.js?v=phase1-disabled-v1';
 // Hosting assigns a new content-derived version to the app for each runtime change.
 const RUNTIME_VERSION = new URL(import.meta.url).searchParams.get('v');
 const PAGE_SIZE = 12;
@@ -1078,6 +1079,13 @@ function isNativeMayaWebView() {
   } catch { return false; }
 }
 
+const useCommunityGateway = () => shouldUseCommunity({native:isNativeMayaWebView()});
+function rememberCommunitySuggestion(id,name) {
+  const saved=readLocal('tm_my_suggestions',[]);
+  if(!saved.some(x=>x?.id===id))saveLocal('tm_my_suggestions',[...saved,{id,name}].slice(-20));
+}
+let communityCachedTotals=readLocal('tm_cached_community_totals',{stats:{},ratings:{}});
+if(!validMap(communityCachedTotals?.stats,n=>Number.isSafeInteger(n)&&n>=0)||!validMap(communityCachedTotals?.ratings,r=>Number.isSafeInteger(r?.count)&&r.count>0&&Number.isSafeInteger(r.sum)&&r.sum>=r.count&&r.sum<=5*r.count))communityCachedTotals={stats:{},ratings:{}};
 let statsSnapshotPromise = null;
 async function loadStatsSnapshot() {
   if (!statsSnapshotPromise) {
@@ -1085,6 +1093,8 @@ async function loadStatsSnapshot() {
       if (!validMap(data.stats, n => Number.isSafeInteger(n) && n >= 0) ||
           !validMap(data.ratings, v => Number.isSafeInteger(v?.count) && v.count > 0 &&
             Number.isFinite(v.sum) && v.sum >= v.count && v.sum <= 5 * v.count)) return null;
+      const component=data.sources?.community;
+      if(component&&validMap(component.stats,n=>Number.isSafeInteger(n)&&n>=0)&&validMap(component.ratings,r=>Number.isSafeInteger(r?.count)&&r.count>0&&Number.isSafeInteger(r.sum)&&r.sum>=r.count&&r.sum<=5*r.count)){communityCachedTotals={stats:component.stats,ratings:component.ratings};saveLocal('tm_cached_community_totals',communityCachedTotals);}
       for (const [slug, views] of Object.entries(data.stats)) {
         sharedToolViews[slug] = Math.max(sharedToolViews[slug] || 0, views);
       }
@@ -1516,14 +1526,14 @@ function attachToolReviews(tool, workspace) {
     const nameInput = document.createElement('input');
     nameInput.type = 'text';
     nameInput.maxLength = 60;
-    nameInput.placeholder = 'Your name (optional)';
+    nameInput.placeholder = 'Public display name (optional)';
     nameInput.style.cssText = 'padding:9px 12px;border-radius:8px;border:1px solid var(--border-outer,rgba(148,163,184,0.35));background:var(--surface,#ffffff);color:inherit;font-size:0.88rem;';
 
     const commentInput = document.createElement('textarea');
     commentInput.maxLength = 500;
     commentInput.rows = 2;
     commentInput.dataset.kiloGrammarAttached = '1';
-    commentInput.placeholder = 'Write a short review (optional)...';
+    commentInput.placeholder = 'Public review (no personal contact details)...';
     commentInput.style.cssText = 'padding:9px 12px;border-radius:8px;border:1px solid var(--border-outer,rgba(148,163,184,0.35));background:var(--surface,#ffffff);color:inherit;font-size:0.88rem;resize:vertical;';
 
     const actionRow = document.createElement('div');
@@ -1562,6 +1572,13 @@ function attachToolReviews(tool, workspace) {
       const statDoc = `projects/${FS_PROJECT}/databases/(default)/documents/tool_rating_stats/${tool.slug}`;
 
       try {
+        if (useCommunityGateway()) {
+          await sendCommunity('rating', {slug:tool.slug,rating:selected,name:cleanName,comment:cleanComment});
+          try { localStorage.setItem(ratedKey, '1'); } catch {}
+          formWrap.textContent='';
+          const notice=document.createElement('p');notice.textContent='Thank you! Your review was received. Public totals update with the next verified snapshot.';notice.style.color='#10b981';formWrap.appendChild(notice);
+          return;
+        }
         const res = await fetch(`${FS_BASE}:commit?key=${encodeURIComponent(FS_KEY)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1600,9 +1617,13 @@ function attachToolReviews(tool, workspace) {
         try { localStorage.setItem(ratedKey, '1'); } catch {}
         const prev = sharedToolRatings[tool.slug] || { sum: 0, count: 0 };
         const [sum, count] = await committedTotals(res, 1);
+        // Firestore returns legacy totals; merge the separately known gateway component.
+        // Retain a larger last-good total rather than inventing another increment.
+        const overlay=communityCachedTotals.ratings[tool.slug]||{sum:0,count:0};
+        const mergedCount=count+overlay.count,mergedSum=sum+overlay.sum;
         const next = sum > 0 && count > 0
-          ? { sum, count }
-          : { sum: prev.sum + selected, count: prev.count + 1 };
+          ? (mergedCount>=prev.count?{sum:mergedSum,count:mergedCount}:prev)
+          : (prev.count>0?prev:{sum:selected,count:1});
         reviewVersion++;
         reviewRequests.delete(tool.slug);
 
@@ -1750,6 +1771,11 @@ async function reserveWrite(key, limit) {
 }
 async function incrementSharedWebView(slug) {
   if (!slug || isBotVisitor() || isNativeMayaWebView() || !(await reserveWrite('tm_view_ts_' + slug, 1))) return;
+  if (useCommunityGateway()) {
+    // Counts refresh from the merged CDN snapshot. Never fall back to a public database write.
+    try { await sendCommunity('view',{slug}); } catch {}
+    return;
+  }
   const docName = `projects/${FS_PROJECT}/databases/(default)/documents/tool_stats/${slug}`;
   fetch(`${FS_BASE}:commit?key=${encodeURIComponent(FS_KEY)}`, {
     method: 'POST',
@@ -1767,8 +1793,9 @@ async function incrementSharedWebView(slug) {
     })
   }).then(async (res) => {
     if (!res.ok) return;
-    const [views] = await committedTotals(res, 0);
-    if (!Number.isSafeInteger(views) || views < 1) return;
+    const [legacyViews] = await committedTotals(res, 0);
+    if (!Number.isSafeInteger(legacyViews) || legacyViews < 1) return;
+    const views=Math.max(legacyViews+(communityCachedTotals.stats[slug]||0),sharedToolViews[slug]||0);
     sharedToolViews[slug] = views;
     localStorage.setItem('tm_cached_stats', JSON.stringify(sharedToolViews));
     sessionStorage.setItem('tm_views_' + slug, String(views));
@@ -2120,7 +2147,7 @@ function openSuggestModal(tool) {
 
   const emailInput = document.createElement('input');
   emailInput.type = 'email';
-  emailInput.placeholder = "Your email (get notified when it's live!)";
+  emailInput.placeholder = "Optional email (for owner contact)";
   emailInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:2px solid #475569;font-weight:600;background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:14px;';
 
   const statusMsg = document.createElement('div');
@@ -2178,6 +2205,11 @@ function openSuggestModal(tool) {
     const subject = `[Tools Maya] ${mode === 'new' ? 'New Tool' : mode === 'bug' ? 'Bug Report' : 'Update Tool'}: ${tName}`;
 
     try {
+      if (useCommunityGateway()) {
+        const result=await sendCommunity('suggestion',{toolName:tName,type:mode==='this'?'update':mode,email:userEmail,message:details});
+        rememberCommunitySuggestion('gw_'+result.id,tName);
+        statusMsg.style.color='#10b981';statusMsg.textContent='Submitted to the owner for review.';submitBtn.textContent='Submitted ✓';setTimeout(()=>overlay.remove(),1800);return;
+      }
       const sugId = 'sug_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
       const approveUrl = `https://toolsmaya.com/admin-suggestion-approve?id=${encodeURIComponent(sugId)}`;
       const payload = {
@@ -2262,7 +2294,7 @@ function openReportModal(tool) {
 
   const emailInput = document.createElement('input');
   emailInput.type = 'email';
-  emailInput.placeholder = "Your email (get notified when it's live!)";
+  emailInput.placeholder = "Optional email (for owner contact)";
   emailInput.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:2px solid #475569;font-weight:600;background:var(--card-bg,rgba(255,255,255,0.05));color:var(--text,#f9fafb);font-size:0.92rem;margin-bottom:14px;';
 
   const statusMsg = document.createElement('div');
@@ -2286,6 +2318,11 @@ function openReportModal(tool) {
     statusMsg.textContent = '';
 
     try {
+      if (useCommunityGateway()) {
+        const result=await sendCommunity('suggestion',{toolName:tool.name,type:'bug',email:userEmail,message:details});
+        rememberCommunitySuggestion('gw_'+result.id,tool.name);
+        statusMsg.style.color='#10b981';statusMsg.textContent='Bug report submitted to the owner.';submitBtn.textContent='Submitted ✓';setTimeout(()=>overlay.remove(),1800);return;
+      }
       const res = await fetch('https://formsubmit.co/ajax/Paresh101p@gmail.com', {
         method: 'POST',
         headers: {
@@ -2435,7 +2472,7 @@ async function backupSuggestion(id, name, type, email, message) {
     const res = await fetch(`${FS_BASE}/suggestions?documentId=${encodeURIComponent(id)}&key=${encodeURIComponent(FS_KEY)}`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ fields: {
-        toolName: { stringValue: name }, type: { stringValue: type },
+        toolName: { stringValue: name }, type: { stringValue: type === 'this' ? 'update' : type },
         status: { stringValue: 'pending' }, email: { stringValue: email || '' }, message: { stringValue: message }
       } })
     });
