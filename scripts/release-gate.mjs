@@ -188,6 +188,11 @@ const analyticsDashboardTransition={"admin-panels/analytics.html":["a2fb6750db43
 export function isAnalyticsDashboardMaintenanceOnly(changed,beforeDigest,afterDigest){
   return Object.entries(analyticsDashboardTransition).every(([file,hashes])=>changed.includes(file)&&beforeDigest(file)===hashes[0]&&afterDigest(file)===hashes[1]);
 }
+// Exact private realtime compatibility correction; unrelated shared runtime stays scoped.
+const analyticsRealtimeTransition={"admin-panels/analytics.html":["a8deb41289b302a2b5fc1964380f5780f0a67bd8e236041fee4ff49baeef7d74","b8999a17f347a04e00eb0b784271738638150699c422456dbbaa292563300f7f"],"assets/js/admin-analytics.js":["d8aacfb8b21675f36a87ab78993358d3f17c5b63bc0357dbaa33f687704b8ec9","3656c7a6b983586d1a1a5b494017ec9df430aa2d578c2f69c9e91944724804ed"],"assets/js/admin-google-analytics-v1.js":["62f4690399fe0569558455e73c14f79d143318c5594e91733e770d771a5679e4","dfefa1b5e17e9033478e37bed572237df2a16ce66c31aed8e550c3ee16363c98"],"privacy-policy.html":["3a704008e4c25b472189063ed6587b7709940d1cb7a17ae9aeadbd57b2927b91","63077ab95eea74c4a821e51278aa0469b963b6ee4338e69dda365fd1892c31f5"]};
+export function isAnalyticsRealtimeMaintenanceOnly(changed,beforeDigest,afterDigest){
+  return Object.entries(analyticsRealtimeTransition).every(([file,hashes])=>changed.includes(file)&&beforeDigest(file)===hashes[0]&&afterDigest(file)===hashes[1]);
+}
 const digestBytes=bytes=>createHash('sha256').update(bytes).digest('hex');
 function priorFileDigest(base,file){
   const tree=git('ls-tree',base,'--',file);
@@ -231,6 +236,9 @@ export function affectedReleaseSlugs(base,allManaged=false){
   }
   if(isAnalyticsDashboardMaintenanceOnly(changed,f=>priorFileDigest(base,f),workingFileDigest)){
     for(const file of Object.keys(analyticsDashboardTransition))changed.splice(changed.indexOf(file),1);
+  }
+  if(isAnalyticsRealtimeMaintenanceOnly(changed,f=>priorFileDigest(base,f),workingFileDigest)){
+    for(const file of Object.keys(analyticsRealtimeTransition))changed.splice(changed.indexOf(file),1);
   }
   // Package scripts-only changes do not change the installed dependency graph.
   // A lockfile or any other manifest change remains full-runtime scope.

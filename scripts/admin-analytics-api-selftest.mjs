@@ -11,6 +11,11 @@ const context={window:{},AbortSignal,Intl,Date,Error,fetch:async(url,config)=>{
   calls.push({url,body:JSON.parse(config.body),headers:config.headers});assert.equal(config.headers.Authorization,'Bearer '+token);assert.equal(config.cache,'no-store');assert.equal(config.redirect,'error');
   inFlight++;maxInFlight=Math.max(maxInFlight,inFlight);await new Promise(r=>setTimeout(r,3));inFlight--;
   const body=JSON.parse(config.body);
+  if(mode==='realtime-empty-omitted'&&url.endsWith(':runRealtimeReport')&&!body.dimensions.length)return {ok:true,json:async()=>({metricHeaders:body.metrics,rowCount:0})};
+  if(mode==='realtime-malformed'&&url.endsWith(':runRealtimeReport')&&!body.dimensions.length)return {ok:true,json:async()=>({})};
+  if(mode==='realtime-denied'&&url.endsWith(':runRealtimeReport')&&!body.dimensions.length)return {ok:false,status:403};
+  // Reproduce real realtime event HTTP 400 for unsupported combinations.
+  if(url.endsWith(':runRealtimeReport')&&body.dimensions.some(x=>x.name==='eventName')&&body.dimensions.length!==1)return {ok:false,status:400};
   if(mode==='expired'||mode==='denied'||(mode==='partial'&&url.includes('googleapis.com/webmasters')))return {ok:false,status:mode==='expired'?401:403};
   const rep=r=>({metadata:{timeZone:'Asia/Kolkata'},rows:mode==='empty'?[]:r.dateRanges?.length===2?[row(['current'],r.metrics.map(x=>mode==='zero'?0:sample[x.name])),row(['previous'],r.metrics.map(x=>mode==='zero'?0:sample[x.name]*.5))]:[row(r.dimensions.map(d=>d.name==='pagePath'?'/tools/test':d.name==='country'?'India':'fixture'),r.metrics.map(x=>mode==='zero'?0:sample[x.name]))]});
   const result=url.endsWith(':batchRunReports')?{reports:body.requests.map(rep)}:url.endsWith(':runRealtimeReport')?rep(body):{rows:mode==='empty'?[]:[{keys:body.dimensions.map(x=>x==='country'?'ind':x),clicks:mode==='zero'?0:5,impressions:mode==='zero'?0:20,ctr:mode==='zero'?0:.25,position:6}]};
@@ -23,7 +28,7 @@ let data=await api.load('monthly',token,{now});
 assert.equal(calls.length,15);assert.equal(maxInFlight,4);
 assert.equal(data.monthly.activeUsers,12);assert.equal(data.monthly.totalUsers,13);assert.equal(data.realtime.activeUsers,12);
 assert.equal(data.rolling.users,13);assert.equal(data.rolling.hours,24);assert.equal(data.rolling.start,'2027010109');assert.equal(data.rolling.end,'2027010208');assert.equal(data.search.clicks,5);
-assert.equal(data.tools[0][0],'/tools/test');assert.equal(data.webStories.views,25);assert.equal(data.errors.length,0);
+assert.equal(data.live[0].length,2);assert.equal(data.live[0][1],2);assert.equal(data.tools[0][0],'/tools/test');assert.equal(data.webStories.views,25);assert.equal(data.errors.length,0);
 const gaCalls=calls.filter(c=>c.url.includes('analyticsdata'));assert.ok(gaCalls.every(c=>c.url.includes('properties/568287714:')));
 assert.ok(calls.filter(c=>!c.url.includes('analyticsdata')).every(c=>c.url.includes('sc-domain%3Atoolsmaya.com')&&c.body.dataState==='final'&&c.body.type==='web'));
 const hour=gaCalls.find(c=>c.body.requests?.[0]?.dateRanges[0].startDate==='2daysAgo').body.requests;
@@ -40,11 +45,15 @@ for(const c of actualCalls){
    assert.equal(get('hostName'),undefined);
  }
 }
-assert.equal(actualNative.search,null);assert.equal(actualNative.appToolEventCount,2);
+assert.equal(actualNative.search,null);assert.equal(actualNative.appToolEventCount,2);assert.equal(actualNative.live[0].length,2);assert.equal(actualNative.live[0][1],2);
 const initialCalls=calls.length;
 if(!api.targets.app.property){await assert.rejects(api.load('monthly',token,{target:'app'}),/not connected/);assert.equal(calls.length,initialCalls);}
 mode='zero';data=await api.load('daily',token,{now});assert.equal(data.daily.activeUsers,0);assert.equal(data.search.clicks,0);
 mode='empty';data=await api.load('daily',token,{now});assert.equal(data.daily.activeUsers,null);assert.equal(data.trend.length,0);assert.equal(data.search.clicks,null);
+assert.equal(data.realtime.activeUsers,0);assert.equal(data.realtime.views,0);assert.equal(data.realtime.events,0);
+mode='realtime-empty-omitted';data=await api.load('daily',token,{now});assert.equal(data.realtime.activeUsers,0);assert.equal(data.realtime.events,0);
+mode='realtime-malformed';data=await api.load('daily',token,{now});assert.equal(data.realtime.activeUsers,null);
+mode='realtime-denied';data=await api.load('daily',token,{now});assert.equal(data.realtime,null);assert.equal(data.permissionIssue,true);
 mode='partial';data=await api.load('daily',token,{now});assert.equal(data.daily.activeUsers,12);assert.equal(data.search,null);assert.equal(data.permissionIssue,true);assert.equal(data.errors.length,9);
 // Separate mock app property: exact app stream in every report, never GSC
 // or web property. Mock IDs are only injected in the isolated VM test.
@@ -85,7 +94,7 @@ for(const options of [
 }
 const privacy=fs.readFileSync('privacy-policy.html','utf8');
 assert.match(privacy,/<link rel="canonical" href="https:\/\/toolsmaya\.com\/privacy-policy"/);
-for(const required of ['off by default','does not automatically delete data already received','pseudonymous app-instance identifier','advertising identifiers','approximate location inferred','Microsoft Clarity','Google Analytics 4','network connection','mailto:support@toolsmaya.com'])assert.ok(privacy.includes(required),required);
+for(const required of ['off by default','does not automatically delete data already received','pseudonymous app-instance identifier','advertising identifiers','approximate location inferred','Microsoft Clarity','Google Analytics 4','network connection','mailto:support@toolsmaya.com','FormSubmit','Cloud Firestore','Google Gemini','may be reviewed by people','Do not enter sensitive','some installed apps','device integrity information','Firebase Installations','may be unable to identify aggregate','microphone audio','speech recognition provider','does not guarantee offline processing','cloud text-to-speech'])assert.ok(privacy.includes(required),required);
 for(const misleading of ['100% Local','Zero File Uploads','Zero uploads','Every calculator'])assert.ok(!privacy.includes(misleading),misleading);
 for(const match of privacy.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs))JSON.parse(match[1]);
 console.log('PASS privacy policy: accurate disclosures, conditional native consent, deletion request, canonical and valid JSON-LD');
