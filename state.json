@@ -42,7 +42,11 @@
           }
         },
         "igFeed:verify": {
-          "status": "inflight"
+          "status": "done",
+          "value": {
+            "verified": true,
+            "id": "18005299784825295"
+          }
         }
       }
     }
