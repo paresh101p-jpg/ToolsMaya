@@ -62,6 +62,9 @@
             "postId": "1569577212896516_122110330629583302",
             "confirmed": "response"
           }
+        },
+        "fbFeed:verify": {
+          "status": "inflight"
         }
       }
     }
