@@ -105,7 +105,7 @@ async function main(){
  let result;
  const store=durableStore(ledgerPath);
  const api=createMetaClient({fetchImpl:fetch,token:process.env.META_ACCESS_TOKEN,pageId:'1569577212896516',igId:'17841457986517414',
-   businessConfirmed:process.env.MAYA_SOCIAL_IG_BUSINESS_VERIFIED==='true'});
+   businessConfirmed:process.env.MAYA_SOCIAL_IG_BUSINESS_VERIFIED==='true',scopeEvidenceConfirmed:process.env.MAYA_SOCIAL_SCOPES_VERIFIED==='true'});
  const originalPublish=api.publish;
  api.publish=async(...args)=>{
    const now=slotAt(new Date(),requested);

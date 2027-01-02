@@ -109,13 +109,18 @@ test('post crash after durable inflight never blindly retries',async()=>{
  f.ledger.slots[f.slotKey].operations={'igFeed:prepare':{status:'done',value:{id:'123'}},'igFeed:publish':{status:'inflight'}};
  await assert.rejects(execFixture(f,a.api,async()=>{}),AmbiguousPublish);assert.equal(a.calls.filter(x=>x.startsWith('publish:')).length,0);
 });
-function mockTransport(fault) {
+function mockTransport(fault,options={}) {
  const calls=[];let i=100;const published=new Map();
  const fetchImpl=async(raw,opts)=>{
   const u=new URL(raw);const path=u.pathname;const body=opts.body?JSON.parse(opts.body):null;calls.push({host:u.hostname,path,query:u.search,method:opts.method,body,headers:opts.headers});
   let json;
-  if(opts.method==='GET'&&path.endsWith('/11')&&u.search.includes('instagram_business'))json={id:'11',access_token:'mock-page-token',instagram_business_account:{id:'22'}};
-  else if(opts.method==='GET'&&path.endsWith('/22')&&u.search.includes('username'))json={id:'22',username:'mock'};
+  if(opts.method==='GET'&&path.endsWith('/me'))json={id:options.user?(opts.headers.Authorization==='Bearer mock-page-credential'?(options.wrongDerivative?'99':'11'):'77'):'11'};
+  else if(opts.method==='GET'&&path.endsWith('/me/permissions'))json={data:['instagram_basic','instagram_content_publish','pages_manage_posts','pages_read_engagement','pages_show_list'].map(permission=>({permission,status:options.scopesMissing&&permission==='pages_manage_posts'?'declined':'granted'}))};
+  else if(opts.method==='GET'&&path.endsWith('/me/accounts'))json={data:[{id:'11',tasks:['PROFILE_PLUS_FULL_CONTROL']}]};
+  else if(opts.method==='GET'&&path.endsWith('/11')&&u.search.includes('access_token'))json={id:'11',access_token:'mock-page-credential'};
+  else if(opts.method==='GET'&&path.endsWith('/11')&&u.search.includes('instagram_business'))json={id:'11',instagram_business_account:{id:'22'}};
+  else if(opts.method==='GET'&&path.endsWith('/11')&&u.search.includes('can_post'))json={id:'11',can_post:true};
+  else if(opts.method==='GET'&&path.endsWith('/22')&&u.search.includes('fields=id'))json={id:'22'};
   else if(opts.method==='GET'&&path.endsWith('content_publishing_limit'))json={data:[{quota_usage:0,config:{quota_total:100}}]};
   else if(opts.method==='GET'&&u.search.includes('status_code'))json={status_code:fault==='processing'?'IN_PROGRESS':'FINISHED'};
   else if(opts.method==='GET'&&u.search.includes('status'))json={status:{uploading_phase:{status:'complete'},publishing_phase:{publish_status:published.has(path.split('/').at(-1))?'published':'not_published'}}};
@@ -132,7 +137,7 @@ function mockTransport(fault) {
  return {fetchImpl,calls};
 }
 test('official IG image/story and FB photo/story endpoints: separate unpublished Story asset',async()=>{
- const m=mockTransport();const api=createMetaClient({fetchImpl:m.fetchImpl,token:'mock',pageId:'11',igId:'22',businessConfirmed:true,sleep:async()=>{}});
+ const m=mockTransport();const api=createMetaClient({fetchImpl:m.fetchImpl,token:'mock',pageId:'11',igId:'22',businessConfirmed:true,scopeEvidenceConfirmed:true,sleep:async()=>{}});
  await api.preflightAccount();const f=fixture();await execFixture(f,api,async()=>{});
  const ig=m.calls.filter(x=>x.path.endsWith('/media'));
  assert.equal(ig.length,2);assert.equal(ig[0].body.image_url,img().feedUrl);assert.equal(ig[1].body.image_url,img().storyUrl);assert.equal(ig[1].body.media_type,'STORIES');
@@ -142,7 +147,7 @@ test('official IG image/story and FB photo/story endpoints: separate unpublished
  assert.ok(m.calls.some(x=>x.path.endsWith('/photo_stories')));
 });
 test('dedicated FB Reel+video stories and IG media_type REELS/STORIES',async()=>{
- const m=mockTransport();const api=createMetaClient({fetchImpl:m.fetchImpl,token:'mock',pageId:'11',igId:'22',businessConfirmed:true,sleep:async()=>{}});
+ const m=mockTransport();const api=createMetaClient({fetchImpl:m.fetchImpl,token:'mock',pageId:'11',igId:'22',businessConfirmed:true,scopeEvidenceConfirmed:true,sleep:async()=>{}});
  await api.preflightAccount();const f=fixture([reel()]);f.slotKey='2027-01-02:evening';await execFixture(f,api,async()=>{});
  assert.equal(m.calls.filter(x=>x.path.endsWith('video_reels')&&x.body.upload_phase==='start').length,1);
  assert.equal(m.calls.filter(x=>x.path.endsWith('video_stories')&&x.body.upload_phase==='start').length,1);
@@ -152,7 +157,7 @@ test('dedicated FB Reel+video stories and IG media_type REELS/STORIES',async()=>
  assert.equal(m.calls.filter(x=>x.path.endsWith('/media')&&x.body.media_type==='STORIES').length,1);
 });
 test('Instagram IN_PROGRESS timeout no publish, bounded polling',async()=>{
- const m=mockTransport('processing');const api=createMetaClient({fetchImpl:m.fetchImpl,token:'mock',pageId:'11',igId:'22',businessConfirmed:true,sleep:async()=>{}});
+ const m=mockTransport('processing');const api=createMetaClient({fetchImpl:m.fetchImpl,token:'mock',pageId:'11',igId:'22',businessConfirmed:true,scopeEvidenceConfirmed:true,sleep:async()=>{}});
  await api.preflightAccount();const f=fixture();await assert.rejects(execFixture(f,api,async()=>{}),TemporaryStatus);
  assert.equal(m.calls.filter(x=>x.path.endsWith('/media_publish')).length,0);
  assert.equal(m.calls.filter(x=>x.query.includes('status_code')).length,6);
@@ -160,4 +165,27 @@ test('Instagram IN_PROGRESS timeout no publish, bounded polling',async()=>{
 test('Business account eligibility gate prevents unauthorized story API',async()=>{
  const m=mockTransport();const api=createMetaClient({fetchImpl:m.fetchImpl,token:'mock',pageId:'11',igId:'22'});
  await assert.rejects(api.preflightAccount(),/Business/);assert.equal(m.calls.length,0);
+});
+
+test('exact Page credential used directly for both networks, no token extraction or new scopes',async()=>{
+ const m=mockTransport();const api=createMetaClient({fetchImpl:m.fetchImpl,token:'mock',pageId:'11',igId:'22',businessConfirmed:true,scopeEvidenceConfirmed:true,sleep:async()=>{}});
+ await api.preflightAccount();const f=fixture();await execFixture(f,api,async()=>{});
+ assert.equal(m.calls.some(x=>x.query.includes('access_token')||x.path.includes('/me/accounts')||x.path.includes('/me/permissions')),false);
+ for(const c of m.calls.filter(x=>x.method==='POST'))assert.equal(c.headers.Authorization,'Bearer mock');
+});
+test('verified User route reads only exact authorized derivative for Facebook; Instagram retains original credential',async()=>{
+ const m=mockTransport(null,{user:true});const api=createMetaClient({fetchImpl:m.fetchImpl,token:'mock',pageId:'11',igId:'22',businessConfirmed:true,scopeEvidenceConfirmed:true,sleep:async()=>{}});
+ await api.preflightAccount();await execFixture(fixture(),api,async()=>{});
+ const extracts=m.calls.filter(x=>x.query.includes('access_token'));assert.equal(extracts.length,1);assert.ok(extracts[0].path.endsWith('/11'));
+ assert.ok(m.calls.some(x=>x.path.endsWith('/me')&&x.headers.Authorization==='Bearer mock-page-credential'));
+ for(const c of m.calls.filter(x=>x.method==='POST'&&x.path.includes('/22/')))assert.equal(c.headers.Authorization,'Bearer mock');
+ for(const c of m.calls.filter(x=>x.method==='POST'&&x.path.includes('/11/')))assert.equal(c.headers.Authorization,'Bearer mock-page-credential');
+});
+test('unverified scope evidence blocks before network; bad User grants or derivative identity block without any post',async()=>{
+ const a=mockTransport();const initial=createMetaClient({fetchImpl:a.fetchImpl,token:'mock',pageId:'11',igId:'22',businessConfirmed:true});
+ await assert.rejects(initial.preflightAccount(),/permissions/);assert.equal(a.calls.length,0);
+ for(const options of [{user:true,scopesMissing:true},{user:true,wrongDerivative:true}]){
+  const m=mockTransport(null,options);const api=createMetaClient({fetchImpl:m.fetchImpl,token:'mock',pageId:'11',igId:'22',businessConfirmed:true,scopeEvidenceConfirmed:true});
+  await assert.rejects(api.preflightAccount());assert.equal(m.calls.some(c=>c.method==='POST'),false);
+ }
 });

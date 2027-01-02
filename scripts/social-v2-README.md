@@ -9,7 +9,7 @@ this PR cannot publish new photos, videos or Stories.
 `node --test scripts/social-slot-engine.test.mjs scripts/social-pages-manifest.test.mjs scripts/maya-meta-permission-check.test.mjs`
 runs only mock transports and synthetic fixtures, no credentials.
 
-One optional owner-authorized workflow dispatch uses `READ_ONLY_META_PERMISSIONS`
+One optional owner-authorized workflow dispatch uses `READ_ONLY_META_TRANSPORT_V2`
 and the exact reviewed master commit SHA. Its first-run-only guards
 require the owner, exact repository, master ref and SHA, before
 passing the existing encrypted Meta token to a fixed GET-only script. Output is
@@ -22,11 +22,24 @@ master**, no tags or wildcard branches; no new environment secrets or tokens are
 needed. GitHub may auto-create a missing environment with no protection, so
 its existence and branch policy must be independently confirmed before use. This
 does not restrict the existing repository secret in other authorized workflows.
-If the environment policy, Business account type, task/scope, Story access, account identity or
-quota cannot be established via read-only checks, stop and report it. In
-particular, an API may omit `account_type`; a connected account or successful
-Reel is not proof of Instagram Business Story eligibility. A GET test cannot
-prove real publication success.
+The new diagnostic begins with existing credential /me?fields=id. If it
+identifies the exact Facebook Page, we skip User-only permission and task
+edges. If it identifies another numeric subject, the User route must prove
+existing permissions and exact target Page Content task; a different ID alone
+does not identify a User. Page can_post, linked account, Story read and quota
+are checked without requesting token fields or any raw logging. Conditional
+Business Manager ads grants are reported but not requested. User routes need
+a separately verified Page credential for Facebook Story read at publisher
+runtime. Diagnostic completion is not activation: Page token exact scopes are
+not available on User edges and the v27 IG User reference does not expose
+account_type. Instagram Stories require a Business, not Creator, account.
+Only direct account settings or equivalent authoritative evidence can confirm
+that. Both the Business and scope-evidence flags remain off; no actual
+publication is proven by GET. Runtime uses an original exact Page credential
+directly; only a verified User route can read its existing derivative Page
+credential in memory, after the separate approved rollout, and must prove its
+/me identity before Facebook requests. No new credentials or scopes are
+requested by this preflight.
 
 ## Separate later activation approval
 1. User approves the samples first, then the full approved original image
@@ -59,7 +72,7 @@ prove real publication success.
    image only once all reels consumed/permanently classified. One independent
    feed and 24-hour Story per platform each slot. Slot limits and exact queued
    item receipts prevent duplicates; ambiguous publish stops for reconciliation.
-5. Explicit owner-approved activation flag and Business-verification flag
+5. Explicit owner-approved activation flag, Business-verification flag and scope-evidence flag
    remain unset in this PR. Monitor first actual scheduled publications after
    activation; do not publish a disposable test post or manually duplicate a Pin.
 
@@ -86,3 +99,7 @@ Official sources:
 - https://developers.facebook.com/documentation/video-api/guides/reels-publishing
 - https://developers.facebook.com/docs/page-stories-api/
 - https://developers.facebook.com/docs/graph-api/changelog/versions
+
+- https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-facebook-login
+- https://developers.facebook.com/documentation/instagram-platform/overview
+- https://developers.facebook.com/docs/graph-api/reference/page

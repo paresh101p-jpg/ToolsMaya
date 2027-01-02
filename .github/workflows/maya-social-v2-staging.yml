@@ -22,7 +22,7 @@ on:
         type: choice
         options:
           - OFFLINE_ONLY
-          - READ_ONLY_META_PERMISSIONS
+          - READ_ONLY_META_TRANSPORT_V2
         default: OFFLINE_ONLY
       expected_sha:
         description: 'Exact reviewed master SHA for read-only Meta check'
@@ -60,7 +60,7 @@ jobs:
         run: node --test scripts/social-slot-engine.test.mjs scripts/social-pages-manifest.test.mjs scripts/maya-meta-permission-check.test.mjs
 
   permission-dispatch-guard:
-    if: github.event_name == 'workflow_dispatch' && inputs.confirmation == 'READ_ONLY_META_PERMISSIONS'
+    if: github.event_name == 'workflow_dispatch' && inputs.confirmation == 'READ_ONLY_META_TRANSPORT_V2'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -86,7 +86,7 @@ jobs:
       github.triggering_actor == 'paresh101p-jpg' &&
       github.ref == 'refs/heads/master' &&
       github.run_attempt == 1 &&
-      inputs.confirmation == 'READ_ONLY_META_PERMISSIONS' &&
+      inputs.confirmation == 'READ_ONLY_META_TRANSPORT_V2' &&
       inputs.expected_sha == github.sha
     # Verify this exact master-only environment exists before dispatch.
     environment: maya-social-permission-check
@@ -100,7 +100,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - name: GET-only Meta capability and existing scope check (redacted output, zero mutation)
+      - name: GET-only Meta transport and existing scope check (redacted output, zero mutation)
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           META_PERMISSION_ENVIRONMENT: maya-social-permission-check
