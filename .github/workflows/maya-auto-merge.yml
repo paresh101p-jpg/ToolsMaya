@@ -23,8 +23,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: scripts
+          persist-credentials: false
       - name: Verify exact approved candidate, merge, and trigger master deployment
         uses: actions/github-script@v7
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APP_ENABLED: ${{ vars.MAYA_RELEASE_AUTOMATION_ENABLED }}
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
@@ -49,12 +57,17 @@ jobs:
               p.base.ref === 'master' &&
               p.head.repo?.full_name === owner + '/' + repo &&
               p.head.sha === sha &&
-              p.user?.login === owner &&
+              (p.user?.login === owner || (process.env.APP_ENABLED === 'true' && p.user?.login === 'toolsmaya-release-handoff[bot]')) &&
               !p.draft
             );
             if (!pr) {
-              core.info('No eligible, non-draft, exact-SHA owner PR; no merge');
+              core.info('No eligible, non-draft, exact-SHA authorized PR; no merge');
               return;
+            }
+            if (pr.user?.login !== owner) {
+              const {verifyAppPR} = await import(process.env.GITHUB_WORKSPACE+'/scripts/maya-auto-handoff.mjs');
+              await verifyAppPR({github,pr,owner,repo,appSlug:'toolsmaya-release-handoff'});
+              core.info('Verified owner-dispatched GitHub preparation receipt for exact App PR');
             }
             // Require named passing jobs AND real gate steps; a skipped job or
             // a success with omitted tests must never publish a Maya candidate.
@@ -73,7 +86,7 @@ jobs:
               return;
             }
             const { data: fresh } = await github.rest.pulls.get({owner, repo, pull_number: pr.number});
-            if (fresh.head.sha !== sha || fresh.draft || fresh.mergeable !== true ||
+            if (fresh.head.sha !== sha || fresh.body !== pr.body || fresh.user?.login !== pr.user?.login || (pr.user?.login !== owner && fresh.base.sha !== pr.base.sha) || fresh.draft || fresh.mergeable !== true ||
                 fresh.mergeable_state !== 'clean') {
               core.setFailed('PR is stale, draft, conflicted, or blocked');
               return;

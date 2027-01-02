@@ -141,6 +141,7 @@ jobs:
           node scripts/maya-capture-ci.mjs --self-test
           node scripts/maya-prepared-contract.mjs --self-test
           node scripts/maya-github-release.mjs --self-test
+          node scripts/maya-auto-handoff-selftest.mjs
           node scripts/maya-release-ci.mjs --self-test
           node scripts/maya-preflight.mjs --self-test
           node scripts/render-approved-guide-selftest.mjs
@@ -528,7 +529,7 @@ jobs:
             const {owner,repo}=context.repo;
             if(owner!=='paresh101p-jpg'||repo!=='ToolsMaya')return;
             const sha=context.sha;
-            const allowed=p=>p.base?.ref==='master'&&p.base?.repo?.full_name===owner+'/'+repo&&p.head?.repo?.full_name===owner+'/'+repo&&p.head?.ref?.startsWith('maya/')&&p.user?.login===owner&&!p.draft&&p.merged_at&&p.merge_commit_sha===sha;
+            const allowed=p=>p.base?.ref==='master'&&p.base?.repo?.full_name===owner+'/'+repo&&p.head?.repo?.full_name===owner+'/'+repo&&p.head?.ref?.startsWith('maya/')&&(p.user?.login===owner||p.user?.login==='toolsmaya-release-handoff[bot]')&&!p.draft&&p.merged_at&&p.merge_commit_sha===sha;
             const {data:prs}=await github.rest.pulls.list({owner,repo,state:'closed',base:'master',sort:'updated',direction:'desc',per_page:100});
             const pr=prs.find(allowed);
             if(!pr)return;

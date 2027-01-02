@@ -1,0 +1,40 @@
+name: Maya Release App authorization check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-installation:
+    if: github.actor == 'paresh101p-jpg' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: maya-release-handoff
+    steps:
+      - name: Mint scoped App token
+        id: app
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        with:
+          app-id: '6505934'
+          private-key: ${{ secrets.MAYA_RELEASE_APP_PRIVATE_KEY }}
+          owner: paresh101p-jpg
+          repositories: ToolsMaya
+          permission-contents: write
+          permission-pull-requests: write
+          permission-actions: read
+      - name: Verify exact installation and permissions without writing
+        uses: actions/github-script@v7
+        env:
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+        with:
+          github-token: ${{ steps.app.outputs.token }}
+          script: |
+            const assert = require('node:assert/strict');
+            assert.equal(process.env.APP_SLUG,'toolsmaya-release-handoff');
+            const {data}=await github.request('GET /installation/repositories');
+            assert.equal(data.total_count,1);
+            assert.equal(data.repositories[0].full_name,'paresh101p-jpg/ToolsMaya');
+            const {data:repo}=await github.rest.repos.get(context.repo);
+            assert.equal(repo.full_name,'paresh101p-jpg/ToolsMaya');
+            await github.rest.pulls.list({...context.repo,state:'open',per_page:1});
+            await github.rest.actions.listWorkflowRuns({...context.repo,workflow_id:'maya-prepare-release.yml',per_page:1});
+            core.info('APP AUTHORIZATION PASS: one intended repo, pull requests and Actions accessible; no write or deploy');
