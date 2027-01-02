@@ -10,13 +10,19 @@ this PR cannot publish new photos, videos or Stories.
 runs only mock transports and synthetic fixtures, no credentials.
 
 One optional owner-authorized workflow dispatch uses `READ_ONLY_META_PERMISSIONS`
-and the exact reviewed protected master commit SHA. Its first-run-only guards
-require the owner, exact repository, default protected ref and SHA, before
+and the exact reviewed master commit SHA. Its first-run-only guards
+require the owner, exact repository, master ref and SHA, before
 passing the existing encrypted Meta token to a fixed GET-only script. Output is
 an allowlisted set of pass/unverified checks and generic HTTP error codes — no
 tokens, page/account IDs, raw API data, personal information or media. No new
-scope, token exchange, media/container creation or publication. If branch
-protection, Business account type, task/scope, Story access, account identity or
+scope, token exchange, media/container creation or publication. The credential
+job requires the named GitHub environment `maya-social-permission-check`. Before
+any dispatch the owner must verify its deployment branch policy allows **exactly
+master**, no tags or wildcard branches; no new environment secrets or tokens are
+needed. GitHub may auto-create a missing environment with no protection, so
+its existence and branch policy must be independently confirmed before use. This
+does not restrict the existing repository secret in other authorized workflows.
+If the environment policy, Business account type, task/scope, Story access, account identity or
 quota cannot be established via read-only checks, stop and report it. In
 particular, an API may omit `account_type`; a connected account or successful
 Reel is not proof of Instagram Business Story eligibility. A GET test cannot

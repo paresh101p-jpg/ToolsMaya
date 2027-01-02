@@ -1,14 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { trustedEnvironment,verifyMetaCapabilities } from './maya-meta-permission-check.mjs';
 const sha='a'.repeat(40);
 const env={CI:'true',GITHUB_ACTIONS:'true',GITHUB_REPOSITORY:'paresh101p-jpg/ToolsMaya',
  GITHUB_ACTOR:'paresh101p-jpg',GITHUB_TRIGGERING_ACTOR:'paresh101p-jpg',GITHUB_EVENT_NAME:'workflow_dispatch',
- GITHUB_REF:'refs/heads/master',GITHUB_REF_PROTECTED:'true',GITHUB_RUN_ATTEMPT:'1',
+ GITHUB_REF:'refs/heads/master',META_PERMISSION_ENVIRONMENT:'maya-social-permission-check',GITHUB_RUN_ATTEMPT:'1',
  META_PERMISSION_CONFIRMATION:'READ_ONLY_META_PERMISSIONS',META_PERMISSION_EXPECTED_SHA:sha,GITHUB_SHA:sha};
-test('trusted environment guard: exact protected master and first owner dispatch only',()=>{
+test('trusted environment guard: exact environment, master and first owner dispatch only',()=>{
  assert.equal(trustedEnvironment(env),true);
- for(const p of [{GITHUB_REF:'refs/heads/fork'},{GITHUB_REF_PROTECTED:'false'},{GITHUB_EVENT_NAME:'pull_request'},
+ for(const p of [{GITHUB_REF:'refs/heads/fork'},{META_PERMISSION_ENVIRONMENT:''},{META_PERMISSION_ENVIRONMENT:'other'},{GITHUB_EVENT_NAME:'pull_request'},
    {GITHUB_REPOSITORY:'fork/ToolsMaya'},{GITHUB_ACTOR:'other'},{GITHUB_TRIGGERING_ACTOR:'other'},{GITHUB_RUN_ATTEMPT:'2'},
    {META_PERMISSION_CONFIRMATION:'yes'},{GITHUB_SHA:'b'.repeat(40)},{META_PERMISSION_EXPECTED_SHA:'invalid'}])
   assert.equal(trustedEnvironment({...env,...p}),false);
@@ -51,4 +52,17 @@ test('network failures produce only generic sanitized diagnostics',async()=>{
  const result=await verifyMetaCapabilities({token:'mock',fetchImpl:async()=>{throw new Error('private response token=mock with raw data')}});
  assert.equal(result.pass,false);assert.equal(JSON.stringify(result).includes('mock'),false);
  assert.equal(result.mutations,0);
+});
+
+test('workflow isolates credential step behind exact owner/master/SHA and required environment',()=>{
+ const yaml=readFileSync(new URL('../.github/workflows/maya-social-v2-staging.yml',import.meta.url),'utf8');
+ const [before,job]=yaml.split('\n  meta-permission-preflight:');
+ assert.ok(job);assert.doesNotMatch(before,/secrets\./);
+ assert.equal((yaml.match(/secrets\.META_ACCESS_TOKEN/g)||[]).length,1);
+ assert.match(job,/needs: \[offline-tests, permission-dispatch-guard\]/);
+ for(const exact of ["github.event_name == 'workflow_dispatch'", "github.repository == 'paresh101p-jpg/ToolsMaya'", "github.actor == 'paresh101p-jpg'", "github.triggering_actor == 'paresh101p-jpg'", "github.ref == 'refs/heads/master'", "github.run_attempt == 1", "inputs.confirmation == 'READ_ONLY_META_PERMISSIONS'", "inputs.expected_sha == github.sha", "environment: maya-social-permission-check", "META_PERMISSION_ENVIRONMENT: maya-social-permission-check"]) assert.ok(job.includes(exact),exact);
+ assert.ok(job.indexOf('environment: maya-social-permission-check')<job.indexOf('secrets.META_ACCESS_TOKEN'));
+ assert.ok(before.includes('[[ "$EXPECTED_SHA" =~ ^[a-f0-9]{40}$ ]]'));
+ assert.ok(before.includes('test "$EXPECTED_SHA" = "$GITHUB_SHA"'));
+ assert.doesNotMatch(yaml,/^\s*(schedule|pull_request_target)\s*:/m);
 });

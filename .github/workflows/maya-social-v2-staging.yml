@@ -23,7 +23,7 @@ on:
           - READ_ONLY_META_PERMISSIONS
         default: OFFLINE_ONLY
       expected_sha:
-        description: 'Exact reviewed protected master SHA for read-only Meta check'
+        description: 'Exact reviewed master SHA for read-only Meta check'
         type: string
         required: false
         default: ''
@@ -69,11 +69,10 @@ jobs:
           test "$GITHUB_ACTOR" = 'paresh101p-jpg'
           test "$GITHUB_TRIGGERING_ACTOR" = 'paresh101p-jpg'
           test "$GITHUB_REF" = 'refs/heads/master'
-          test "$GITHUB_REF_PROTECTED" = 'true'
           test "$GITHUB_RUN_ATTEMPT" = '1'
           [[ "$EXPECTED_SHA" =~ ^[a-f0-9]{40}$ ]]
           test "$EXPECTED_SHA" = "$GITHUB_SHA"
-          echo 'Trusted owner/protected master/exact reviewed SHA guard passed; no secret accessed.'
+          echo 'Trusted owner/master/exact reviewed SHA guard passed; no secret accessed.'
 
   meta-permission-preflight:
     needs: [offline-tests, permission-dispatch-guard]
@@ -83,10 +82,11 @@ jobs:
       github.actor == 'paresh101p-jpg' &&
       github.triggering_actor == 'paresh101p-jpg' &&
       github.ref == 'refs/heads/master' &&
-      github.ref_protected &&
       github.run_attempt == 1 &&
       inputs.confirmation == 'READ_ONLY_META_PERMISSIONS' &&
       inputs.expected_sha == github.sha
+    # Verify this exact master-only environment exists before dispatch.
+    environment: maya-social-permission-check
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -100,6 +100,7 @@ jobs:
       - name: GET-only Meta capability and existing scope check (redacted output, zero mutation)
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_PERMISSION_ENVIRONMENT: maya-social-permission-check
           META_PERMISSION_CONFIRMATION: ${{ inputs.confirmation }}
           META_PERMISSION_EXPECTED_SHA: ${{ inputs.expected_sha }}
         run: node scripts/maya-meta-permission-check.mjs

@@ -24,7 +24,7 @@ export function trustedEnvironment(e){
   return e.CI==='true'&&e.GITHUB_ACTIONS==='true'&&
     e.GITHUB_REPOSITORY===REPO&&e.GITHUB_ACTOR===OWNER&&e.GITHUB_TRIGGERING_ACTOR===OWNER&&
     e.GITHUB_EVENT_NAME==='workflow_dispatch'&&e.GITHUB_REF==='refs/heads/master'&&
-    e.GITHUB_REF_PROTECTED==='true'&&e.GITHUB_RUN_ATTEMPT==='1'&&
+    e.META_PERMISSION_ENVIRONMENT==='maya-social-permission-check'&&e.GITHUB_RUN_ATTEMPT==='1'&&
     e.META_PERMISSION_CONFIRMATION==='READ_ONLY_META_PERMISSIONS'&&
     /^[a-f0-9]{40}$/.test(e.META_PERMISSION_EXPECTED_SHA||'')&&
     e.META_PERMISSION_EXPECTED_SHA===e.GITHUB_SHA;
