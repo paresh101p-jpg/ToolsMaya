@@ -1,23 +1,24 @@
 import { publicMediaUrl, TemporaryStatus } from './social-slot-engine.mjs';
+import { verifyMetaCapabilities } from './maya-meta-permission-check.mjs';
 const GRAPH = 'https://graph.facebook.com/v27.0'; // verify locked version before activating
 const validId = data => /^\d+$/.test(String(data||''));
 const reqPostId=v=>{if(!/^\d+(?:_\d+)?$/.test(String(v||'')))throw Error('Meta did not supply post ID');return String(v);};
 const reqId = v => { if(!validId(v))throw Error('Meta did not supply numeric ID'); return String(v); };
 const sleepDefault = ms=>new Promise(r=>setTimeout(r,ms));
 const allowedDests = new Set(['igFeed','fbFeed','igStory','fbStory']);
-export function createMetaClient({fetchImpl,token,pageId,igId,sleep=sleepDefault,businessConfirmed=false}) {
+export function createMetaClient({fetchImpl,token,pageId,igId,sleep=sleepDefault,businessConfirmed=false,scopeEvidenceConfirmed=false}) {
   // No default global fetch: tests must supply an explicit fake transport; real
   // authorized CLI after review may supply fetch only on the trusted master.
   if(typeof fetchImpl!=='function'||!token||!validId(pageId)||!validId(igId)) throw Error('invalid Meta transport/account');
-  let pageToken;
+  let pageToken,igToken;
   const pathFor=(id,suffix='')=>'/'+reqId(id)+(suffix?'/'+suffix:'');
   async function request(method,url,{body,auth=token,headers={},fileUrl}={}) {
     const u=new URL(url);
     if(u.protocol!=='https:'||!['graph.facebook.com','rupload.facebook.com'].includes(u.hostname)||u.port||u.username||u.password)throw Error('untrusted Meta endpoint');
     const isUpload=u.hostname==='rupload.facebook.com';
-    const r=await fetchImpl(url,{method,redirect:'error',
+    let r;try{r=await fetchImpl(url,{method,redirect:'error',
       headers:{Authorization:(isUpload?'OAuth ':'Bearer ')+auth,...(body?{'Content-Type':'application/json'}:{}),...headers,...(fileUrl?{file_url:fileUrl}:{})},
-      body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(30000)});
+      body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(30000)});}catch{throw Error('Meta transport failed; no credential details');}
     const j=await r.json().catch(()=>null);
     if(!r.ok||!j||j.error){throw Error('Meta request failed HTTP '+r.status+' code '+(Number(j?.error?.code)||'unknown'));}
     return j;
@@ -30,26 +31,36 @@ export function createMetaClient({fetchImpl,token,pageId,igId,sleep=sleepDefault
     return parsed.href;
   };
   async function preflightAccount() {
-    if(!businessConfirmed)throw Error('IG Business (not creator) and Page permissions must be confirmed before Stories');
-    const p=await graph('GET',pathFor(pageId)+'?fields=id,access_token,instagram_business_account');
-    if(String(p.id)!==String(pageId)||String(p.instagram_business_account?.id)!==String(igId)||!p.access_token)throw Error('existing Meta Page/token mapping not verified');
-    pageToken=p.access_token;
-    // Confirm Instagram account and publishing quota with current supported version.
-    const ig=await graph('GET',pathFor(igId)+'?fields=id,username',{auth:pageToken});
-    if(String(ig.id)!==String(igId)||!ig.username)throw Error('IG mismatch');
-    const limit=await graph('GET',pathFor(igId,'content_publishing_limit')+'?fields=quota_usage,config',{auth:pageToken});
-    const quota=limit.data?.[0];
-    if(!Number.isInteger(quota?.quota_usage)||!(quota?.config?.quota_total>quota?.quota_usage+3))throw Error('Instagram publishing quota not verified');
+    pageToken=undefined;igToken=undefined;
+    if(!businessConfirmed||!scopeEvidenceConfirmed)throw Error('IG Business type and Page publishing permissions must be independently confirmed before Stories');
+    const report=await verifyMetaCapabilities({fetchImpl,token,pageId,igId});
+    if(!report.diagnosticPass)throw Error('Existing Meta account/transport capabilities not verified');
+    if(report.actor==='expected-page'){
+      // Original Page credential is already bound to the exact Page. The
+      // Facebook Login publishing guide lists Page tokens for Instagram.
+      pageToken=token;igToken=token;
+    }else if(report.actor==='user-with-expected-page-task'){
+      // Publisher runtime only, after all existing User scope/task checks and
+      // separate rollout approval. Read the already-authorized exact Page
+      // credential in memory; no token exchange, new scope or other pages.
+      const p=await graph('GET',pathFor(pageId)+'?fields=id,access_token');
+      if(String(p.id)!==String(pageId)||typeof p.access_token!=='string'||!p.access_token.trim())throw Error('Existing Page credential could not be verified');
+      const me=await graph('GET','/me?fields=id',{auth:p.access_token});
+      if(String(me.id)!==String(pageId))throw Error('Derived Page credential identity mismatch');
+      const stories=await graph('GET',pathFor(pageId,'stories')+'?limit=1',{auth:p.access_token});
+      if(!Array.isArray(stories.data))throw Error('Facebook Story access not verified');
+      pageToken=p.access_token;igToken=token;
+    }else throw Error('Unexpected Meta credential type');
     return {verified:true};
   }
   async function prepare(dest,item){
-    if(!allowedDests.has(dest)||!pageToken)throw Error('invalid destination/preflight');
+    if(!allowedDests.has(dest)||!pageToken||!igToken)throw Error('invalid destination/preflight');
     const isStory=dest.endsWith('Story'),reel=item.type==='reel';
     const url=publicMediaUrl(isStory?item.storyUrl:item.feedUrl);
     if(!url)throw Error('asset URL invalid');
     if(dest.startsWith('ig')){
       const body={...(reel?{video_url:url}:{image_url:url}),...(isStory?{media_type:'STORIES'}:reel?{media_type:'REELS',share_to_feed:true}:{}),...(!isStory?{caption:item.caption}:{}),is_ai_generated:true};
-      const out=await graph('POST',pathFor(igId,'media'),{body,auth:pageToken});
+      const out=await graph('POST',pathFor(igId,'media'),{body,auth:igToken});
       return {id:reqId(out.id)};
     }
     if(reel){
@@ -71,7 +82,7 @@ export function createMetaClient({fetchImpl,token,pageId,igId,sleep=sleepDefault
   async function waitReady(dest,handle){
     if(dest.startsWith('ig')){
       for(let i=0;i<=5;i++){
-        const x=await graph('GET',pathFor(handle.id)+'?fields=status_code',{auth:pageToken});
+        const x=await graph('GET',pathFor(handle.id)+'?fields=status_code',{auth:igToken});
         if(['FINISHED','PUBLISHED'].includes(x.status_code))return;
         if(['ERROR','EXPIRED'].includes(x.status_code))throw Error('IG container '+x.status_code);
         if(i<5)await sleep(60000);
@@ -91,7 +102,7 @@ export function createMetaClient({fetchImpl,token,pageId,igId,sleep=sleepDefault
   }
   async function publish(dest,handle,item){
     if(dest.startsWith('ig')){
-      const out=await graph('POST',pathFor(igId,'media_publish'),{body:{creation_id:handle.id},auth:pageToken});
+      const out=await graph('POST',pathFor(igId,'media_publish'),{body:{creation_id:handle.id},auth:igToken});
       return {id:reqId(out.id),confirmed:'response'};
     }
     if(handle.suffix==='photos'){
@@ -115,7 +126,7 @@ export function createMetaClient({fetchImpl,token,pageId,igId,sleep=sleepDefault
   }
   async function reconcile(dest,handle){
     if(dest.startsWith('ig')){
-      const out=await graph('GET',pathFor(handle.id)+'?fields=status_code',{auth:pageToken});
+      const out=await graph('GET',pathFor(handle.id)+'?fields=status_code',{auth:igToken});
       // Meta's published status is authoritative; ID here is the container,
       // not the media ID. Never call publish again when it is PUBLISHED.
       return out.status_code==='PUBLISHED'?{containerId:handle.id,confirmed:'IG container PUBLISHED'}:null;
