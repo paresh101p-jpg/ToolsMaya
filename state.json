@@ -75,6 +75,9 @@
           "value": {
             "id": "17993243591932884"
           }
+        },
+        "igStory:publish": {
+          "status": "inflight"
         }
       }
     }
