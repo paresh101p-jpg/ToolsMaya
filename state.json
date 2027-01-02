@@ -1,1 +1,78 @@
-{"version":2,"slots":{},"quarantine":{}}
+{
+  "version": 2,
+  "slots": {
+    "2027-01-02:morning": {
+      "slotKey": "2027-01-02:morning",
+      "status": "reserved",
+      "item": {
+        "type": "image",
+        "url": "https://toolsmaya-social-media.pages.dev/media/maya/image-compressor/original_3x4-edc46e053f09.jpg",
+        "slug": "image-compressor",
+        "file": "media/maya/image-compressor/original_3x4-edc46e053f09.jpg",
+        "sha256": "edc46e053f098809032512a22cc6b2c8e9944718a7f877e8866e8054e78fba93",
+        "feedSha256": "d89348977825518009badfd553bf69f87d5fa2971013a23299d8e6550503aaa1",
+        "storySha256": "1cda8bcb7dae21023f470f2bc934886101211d3c04834ef29c58332cbae5e57e",
+        "generation": "maya-pages-approved-v1",
+        "caption": "Image Compressor\n\nCompress images locally on canvas — target max file size (KB) mode, adjustable quality, optional max dimensions and output format (PNG/JPG/WEBP) — 100% client-side, no uploads, no watermark.\n\n✓ Target max file size (KB) binary-search mode for JPG and WEBP with 50/100/200/500 KB presets.\n\n✓ Reduce file size with a quality slider (JPG/WEBP) or dimension downscale (PNG).\n\n✓ Optional max width/height to shrink large images before compression.\n\nTry it: https://toolsmaya.com/tools/image-compressor\n\nAI-generated Maya visual.\n\n#ToolsMaya #FreeTools",
+        "feedUrl": "https://toolsmaya-social-media.pages.dev/media/maya/image-compressor/feed_4x5-d89348977825.jpg",
+        "storyUrl": "https://toolsmaya-social-media.pages.dev/media/maya/image-compressor/story_9x16-1cda8bcb7dae.jpg",
+        "feed": {
+          "width": 1080,
+          "height": 1350,
+          "bytes": 317626
+        },
+        "story": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 352629
+        }
+      },
+      "operations": {}
+    }
+  },
+  "quarantine": {},
+  "approvedImageCatalog": {
+    "image-compressor": "8743a3eb0fa1e046296af61c325a28e1b9e56201cb5595123354a486fd84a352",
+    "qr-code-generator": "6c75e05d17db804431aa51996c62e13fe97c5c679771165e9e02d2a4c66600dd",
+    "strong-password-generator": "6c6212332e184b73b6bc4d3ebc932071c06a8786fa5c14128f37f58d53e152cf",
+    "color-palette-generator": "56657f5d799f934e72d9b417371d248c3f3861194c55ef05db3b1157016feeb3",
+    "recipe-scaler-unit-converter": "8a2610eea1fba7509fcad1fd1fcf6e200c658681d61341f4bb987a7163881d93",
+    "wedding-budget-calculator": "e3e66291f7f471babf1845794dffba5de3c6b4e8cb05d25aea03d9cabefed66e",
+    "age-calculator": "1dfe794309719ad2c3fdf030571d7e5bfb3f98a5a09a455c4307a49a658ec195",
+    "net-worth-calculator": "299ae44eca83f1a964ede70632c5a7b708356de32f24895eaa99e727c2e2ebb1",
+    "world-time-converter": "2b76d1e863543cb933bd11cffa379a719d0def5bc5c43f8fb65b11b65140f26b",
+    "us-freelance-invoice-generator": "8fa1d20e8338a7ae5fc5d408e187b7d5535b33751cf28a52b2900763487deb34",
+    "mortgage-calculator": "d41f020e28984cd118b4e159b28df186279c2990f7f30051bbb803cf7ea59991",
+    "gpa-grade-calculator": "4a05af75725d9a2dc3ab63b683e5f1c84d60c7dacc7d4dfad3886b4ea3cbd9ee",
+    "unit-converter": "5558c1963d6276fb8b0e5472ce3959e9ca170357d34509c4f9c2caa5fc1db8cb",
+    "pdf-merger": "a3f887db4766b90ed55006a6a50e295ff009ed8097760b164abd018dc6198481",
+    "word-counter": "cae75cdd89f68d606b410b5f516829755d501e81da6735ad8f11e9f91cb310de",
+    "image-resizer": "90cee2d065e4f707c0bbc3cb82856a412bc4df3d6ef7d847936a072846cba979",
+    "trip-fuel-cost-calculator": "7119f7ff28bd726992ab0cda877b83237a819dd664678bb185733720fb7344ea",
+    "room-area-square-footage-calculator": "0868cb23d45126fe7557378d4ed6957b2e957383699b8b1c609b63c9b2ec9b1a",
+    "tip-calculator": "338bd566dfe2d1e5a35c962460cee5f85da4b5160b1c793055d5cc0258465271",
+    "discount-calculator": "49c4819edaf1abe64c36510a92bd9d3380c3f61cb78ef3ef773717ec7c89af42",
+    "paint-wall-coverage-calculator": "543265378a7e425a57f991c70b5e7d27c1067992602f0401ac689fdd819b7d52",
+    "video-bitrate-storage-calculator": "fe4a2e3ede155d2da03ea70d39fd68078becbe65b7ee048f5ac1035fbe4d882e",
+    "cycling-ftp-power-zones-calculator": "7d385636db6702bea847a29e6efa29ad367b62c8c0497427a2de7e3d3a556110",
+    "travel-packing-list-generator": "8564d34280aee98b46c6c8cae87fefacffb48b88965dd0eb72fa9beab8c5bbbd",
+    "step-count-calories-distance-calculator": "9474f07defc5c73e7daf708f4ec6d1bb94c8312e3740c4cd9f3461c3705eaa72",
+    "currency-converter-exchange-fee-calculator": "c7efe7927f68dc29ab1b5310e675ed1b9fce8cb31a5406aa347e2fe44803979d",
+    "emi-calculator": "af3855fdb716a526c5cdc36b77970c931c6018cbc4deb54657425f26fca5c0c0",
+    "gst-calculator": "baaabb274ef3a880ac39a78b82dae9c13b00b3e0e9817acdf27dd637c73d6b08",
+    "international-clothing-size-converter": "bde8dec0e5d83e26483f17973c72807342805792b4a22f2c34d25b8817a7176d",
+    "exam-countdown-study-planner": "dbf72b196ed66e6ea040296de98d143be72d8d983f7a0a9cb27003e533f7e779",
+    "savings-goal-calculator": "f132facab246a251c3efad84de4d7ecb1d7a0a739bad0e52b237444fca0c78b8",
+    "subscription-expense-tracker": "63e84198d4ab3801a8c4a484b476f9bcf76e4bfec51e86a3ed49748e53e4c192",
+    "number-to-words-currency-converter": "d1cdef3aec9bbe5299bd69da2850a9eb316b6c14c954c13a949555b334e07524",
+    "early-payment-discount-calculator": "a922b1efd33fa8d9fb3c690d1ac1202aa8c3473e24a63bfe65a6541d36be42ad",
+    "json-formatter": "82df12026251eed52b2ead0fd24ca60a2bcc0aad13a1504a9b656a46f84b3bfb",
+    "image-to-pdf": "7da3bf76600a1706f43b4d56184168a705bc0ef73b3fa3ebe7b114baab45a3ee",
+    "percentage-calculator": "8d5429cbe9e7d372e7942663f5558626e34a9d1df3c2f1b37b462043a4d5c296",
+    "markdown-to-html-converter": "aaa7fdd75f3fa975bba8e5d62cb4f2be0b7b187601f257c141bc81e95a8e32d5",
+    "free-printable-flashcard-maker-with-spaced-repetition-study": "823b0042c5bb84aa3a3154a0a3f7c81149aa27ce44926f9c6f6f6c12435ed14f",
+    "shoe-size-converter-us-uk-eu-cm": "aeb235a094ae6c03b96457f782bfcd992d2b642b2f8699dc2890155c00dab31a",
+    "wallpaper-roll-calculator": "ffbcef065d9fcd69c3577983ab47ed1c3453f7f697e5e3c9356117886227bddb",
+    "raised-bed-soil-plant-spacing-calculator": "e53cbd44b3532113c79382e5e412f0ea2e5ec24a9b41678c9475829bb8b4ade1"
+  }
+}
