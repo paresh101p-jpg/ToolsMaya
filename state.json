@@ -64,7 +64,11 @@
           }
         },
         "fbFeed:verify": {
-          "status": "inflight"
+          "status": "done",
+          "value": {
+            "verified": true,
+            "id": "1569577212896516_122110330629583302"
+          }
         }
       }
     }
