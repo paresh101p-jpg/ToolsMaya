@@ -1,8 +1,9 @@
 /*
  * Net Worth Calculator — 100% client-side.
  * Add assets (cash, investments, property, vehicles, other) and liabilities
- * (credit card, loan, mortgage, other) to compute total assets, total debt and
- * net worth with a simple breakdown. No uploads, no sign-up.
+ * (credit card, loan, mortgage, other) to compute total assets, total debt,
+ * net worth, debt-to-asset ratio, and a liquid net worth snapshot.
+ * No uploads, no sign-up.
  */
 
 const inputStyle = 'width:100%;padding:10px;margin-top:6px;border:1px solid var(--border-outer);border-radius:8px;background:var(--bg);color:var(--text);font-size:0.9rem;box-sizing:border-box;';
@@ -24,7 +25,7 @@ function money(n) {
 }
 
 function pct(n, total) {
-  if (!total) return '0%';
+  if (!total) return '0.0%';
   return new Intl.NumberFormat('en-US', { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 }).format((Number.isFinite(n) ? n : 0) / total);
 }
 
@@ -32,7 +33,7 @@ function fieldRow(label, id, value) {
   return `
     <div>
       <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px;">${label}</label>
-      <input id="${id}" type="number" min="0" step="100" value="${value}" style="${inputStyle}" />
+      <input id="${id}" type="number" min="0" step="100" value="${value}" style="${inputStyle}" inputmode="decimal" />
     </div>
   `;
 }
@@ -41,9 +42,9 @@ export function mount(container) {
   container.innerHTML = `
     <div style="display:grid;gap:16px;width:100%;min-width:0;">
       <!-- Currency -->
-      <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap;">
         <label style="font-size:0.82rem;color:var(--muted);white-space:nowrap;">Currency</label>
-        <select id="nw-currency" style="${inputStyle}"></select>
+        <select id="nw-currency" style="${inputStyle};max-width:260px;margin-top:0;"></select>
       </div>
 
       <!-- Assets -->
@@ -59,6 +60,7 @@ export function mount(container) {
           ${fieldRow('Vehicles', 'nw-vehicles', '12000')}
           ${fieldRow('Other assets', 'nw-other', '0')}
         </div>
+        <p style="font-size:0.78rem;color:var(--muted);margin:10px 0 0;">Tip: use 0 for categories that don't apply. Leave no field blank.</p>
       </section>
 
       <!-- Liabilities -->
@@ -95,13 +97,37 @@ export function mount(container) {
             <div style="font-size:0.8rem;color:var(--muted);">Net Worth</div>
             <div style="font-size:1.75rem;font-weight:700;" id="res-net">$0</div>
           </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+            <div style="font-size:0.8rem;color:var(--muted);">Debt-to-Asset Ratio</div>
+            <div style="font-size:1.35rem;font-weight:700;color:var(--text);" id="res-ratio">0.0%</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border-outer);border-radius:8px;padding:14px;text-align:center;">
+            <div style="font-size:0.8rem;color:var(--muted);">Liquid Net Worth</div>
+            <div style="font-size:1.35rem;font-weight:700;color:var(--text);" id="res-liquid">$0</div>
+          </div>
         </div>
         <div style="height:10px;border-radius:999px;background:var(--bg);border:1px solid var(--border-outer);overflow:hidden;min-width:0;">
           <div id="res-bar" style="height:100%;width:0%;background:#2563eb;transition:width .2s ease;"></div>
         </div>
         <p id="nw-status" style="font-size:0.8rem;color:var(--muted);margin-top:10px;min-height:1.2em;"></p>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;min-width:0;">
-          <button id="btn-copy" class="btn-ghost btn-sm">Copy</button>
+
+        <div style="margin-top:14px;overflow:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.84rem;min-width:420px;">
+            <thead>
+              <tr style="text-align:left;color:var(--muted);">
+                <th style="padding:8px;border-bottom:1px solid var(--border-outer);">Category</th>
+                <th style="padding:8px;border-bottom:1px solid var(--border-outer);">Type</th>
+                <th style="padding:8px;border-bottom:1px solid var(--border-outer);">Amount</th>
+                <th style="padding:8px;border-bottom:1px solid var(--border-outer);">Share</th>
+              </tr>
+            </thead>
+            <tbody id="nw-breakdown"></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;min-width:0;">
+          <button id="btn-copy" class="btn-ghost btn-sm">Copy summary</button>
+          <button id="btn-download" class="btn-ghost btn-sm">Download CSV</button>
           <button id="btn-print" class="btn-ghost btn-sm">Print</button>
           <button id="btn-reset" class="btn-ghost btn-sm">Clear</button>
         </div>
@@ -112,6 +138,7 @@ export function mount(container) {
 
   const q = (sel) => container.querySelector(sel);
   const status = q('#nw-status');
+  const breakdownBody = q('#nw-breakdown');
 
   // Populate currency selector
   const curSel = q('#nw-currency');
@@ -121,39 +148,119 @@ export function mount(container) {
     curSel.appendChild(o);
   });
   curSel.value = CUR;
-  curSel.addEventListener('change', () => { CUR = curSel.value; render(compute()); });
+  curSel.addEventListener('change', () => { CUR = curSel.value; runAll(); });
 
-  function sum(ids) {
-    let s = 0;
-    ids.forEach((id) => { s += Number(q(id).value) || 0; });
-    return s;
+  const ASSETS = [
+    ['nw-cash', 'Cash & bank', 'Asset', true],
+    ['nw-invest', 'Investments', 'Asset', true],
+    ['nw-property', 'Property value', 'Asset', false],
+    ['nw-vehicles', 'Vehicles', 'Asset', false],
+    ['nw-other', 'Other assets', 'Asset', false]
+  ];
+  const LIABS = [
+    ['nw-cc', 'Credit card', 'Liability', false],
+    ['nw-loan', 'Personal / car loan', 'Liability', false],
+    ['nw-mortgage', 'Mortgage', 'Liability', false],
+    ['nw-student', 'Student loan', 'Liability', false],
+    ['nw-debt', 'Other debt', 'Liability', false]
+  ];
+  const ALL = [...ASSETS, ...LIABS];
+
+  function readValues() {
+    const values = {};
+    const errors = [];
+    for (const [id, label] of ALL) {
+      const raw = q('#' + id).value;
+      if (raw === '' || raw === null) {
+        errors.push(`${label} is empty. Enter 0 if it doesn't apply.`);
+        values[id] = NaN;
+        continue;
+      }
+      const n = Number(raw);
+      if (!Number.isFinite(n)) {
+        errors.push(`${label} must be a valid number.`);
+        values[id] = NaN;
+        continue;
+      }
+      if (n < 0) {
+        errors.push(`${label} can't be negative.`);
+        values[id] = NaN;
+        continue;
+      }
+      values[id] = n;
+    }
+    return { values, errors };
   }
 
-  function compute() {
-    const assets = sum(['#nw-cash','#nw-invest','#nw-property','#nw-vehicles','#nw-other']);
-    const liab = sum(['#nw-cc','#nw-loan','#nw-mortgage','#nw-student','#nw-debt']);
+  function compute(values) {
+    const assets = ASSETS.reduce((s, [id]) => s + (values[id] || 0), 0);
+    const liab = LIABS.reduce((s, [id]) => s + (values[id] || 0), 0);
+    const liquidAssets = (values['nw-cash'] || 0) + (values['nw-invest'] || 0);
     const net = assets - liab;
-    return { assets, liab, net };
+    const liquidNet = liquidAssets - liab;
+    const ratio = assets > 0 ? (liab / assets) : (liab > 0 ? Infinity : 0);
+    return { assets, liab, net, liquidNet, ratio };
   }
 
-  function render(r) {
+  function clearOutputs() {
+    q('#res-assets').textContent = '—';
+    q('#res-liab').textContent = '—';
+    q('#res-net').textContent = '—';
+    q('#res-net').style.color = 'var(--text)';
+    q('#res-ratio').textContent = '—';
+    q('#res-liquid').textContent = '—';
+    q('#res-liquid').style.color = 'var(--text)';
+    q('#res-bar').style.width = '0%';
+    breakdownBody.innerHTML = '<tr><td colspan="4" style="padding:10px;color:var(--muted);">Fix the highlighted input to see the breakdown.</td></tr>';
+  }
+
+  function render(values, r) {
     q('#res-assets').textContent = money(r.assets);
     q('#res-liab').textContent = money(r.liab);
     q('#res-net').textContent = money(r.net);
     q('#res-net').style.color = r.net >= 0 ? 'var(--badge-text, #065f46)' : '#ef4444';
+    q('#res-ratio').textContent = Number.isFinite(r.ratio) ? pct(r.ratio, 1) : 'N/A';
+    q('#res-liquid').textContent = money(r.liquidNet);
+    q('#res-liquid').style.color = r.liquidNet >= 0 ? 'var(--badge-text, #065f46)' : '#ef4444';
     const denom = r.assets > 0 ? r.assets : 1;
     q('#res-bar').style.width = Math.min(100, Math.max(0, (r.liab / denom) * 100)).toFixed(1) + '%';
 
+    const rows = [];
+    for (const [id, label, type] of ASSETS) {
+      rows.push({ label, type, amount: values[id] || 0, share: pct(values[id] || 0, r.assets) });
+    }
+    for (const [id, label, type] of LIABS) {
+      rows.push({ label, type, amount: values[id] || 0, share: pct(values[id] || 0, r.liab) });
+    }
+    breakdownBody.innerHTML = rows.map((row) => `
+      <tr>
+        <td style="padding:8px;border-bottom:1px solid var(--border-outer);">${row.label}</td>
+        <td style="padding:8px;border-bottom:1px solid var(--border-outer);color:${row.type === 'Asset' ? '#10b981' : '#ef4444'};">${row.type}</td>
+        <td style="padding:8px;border-bottom:1px solid var(--border-outer);">${money(row.amount)}</td>
+        <td style="padding:8px;border-bottom:1px solid var(--border-outer);">${row.share}</td>
+      </tr>
+    `).join('');
+
     status.style.color = 'var(--badge-text, #065f46)';
+    const ratioText = Number.isFinite(r.ratio) ? pct(r.ratio, 1) : 'N/A';
     if (r.net >= 0) {
-      status.textContent = 'Positive net worth of ' + money(r.net) + '. Assets: ' + money(r.assets) + ', Debt: ' + money(r.liab) + '.';
+      status.textContent = 'Positive net worth: ' + money(r.net) + '. Debt-to-asset ratio: ' + ratioText + '. Liquid net worth: ' + money(r.liquidNet) + '.';
     } else {
-      status.textContent = 'Negative net worth of ' + money(r.net) + ' — debt exceeds assets by ' + money(-r.net) + '.';
+      status.textContent = 'Negative net worth: ' + money(r.net) + ' (debt exceeds assets by ' + money(-r.net) + '). Debt-to-asset ratio: ' + ratioText + '.';
     }
   }
 
   function runAll() {
-    render(compute());
+    const { values, errors } = readValues();
+    if (errors.length) {
+      status.style.color = '#ef4444';
+      status.textContent = errors[0];
+      clearOutputs();
+      return null;
+    }
+    const r = compute(values);
+    render(values, r);
+    return { values, r };
   }
 
   container.querySelectorAll('input').forEach((inp) => {
@@ -161,11 +268,58 @@ export function mount(container) {
     inp.addEventListener('change', runAll);
   });
 
-  q('#btn-copy').addEventListener('click', () => {
-    const txt = 'Net worth: ' + q('#res-net').textContent + ' | Assets: ' + q('#res-assets').textContent + ' | Liabilities: ' + q('#res-liab').textContent;
-    navigator.clipboard.writeText(txt).then(() => {
-      status.textContent = 'Result copied to clipboard.';
-    });
+  q('#btn-copy').addEventListener('click', async () => {
+    const out = runAll();
+    if (!out) return;
+    const { r } = out;
+    const ratioText = Number.isFinite(r.ratio) ? pct(r.ratio, 1) : 'N/A';
+    const txt = [
+      'Net worth summary',
+      'Total assets: ' + money(r.assets),
+      'Total liabilities: ' + money(r.liab),
+      'Net worth: ' + money(r.net),
+      'Debt-to-asset ratio: ' + ratioText,
+      'Liquid net worth (cash + investments - liabilities): ' + money(r.liquidNet)
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(txt);
+      status.style.color = 'var(--badge-text, #065f46)';
+      status.textContent = 'Summary copied to clipboard.';
+    } catch {
+      status.style.color = '#ef4444';
+      status.textContent = 'Could not copy automatically. Please copy the summary manually.';
+    }
+  });
+
+  q('#btn-download').addEventListener('click', () => {
+    const out = runAll();
+    if (!out) return;
+    const { values, r } = out;
+    const ratioText = Number.isFinite(r.ratio) ? pct(r.ratio, 1) : 'N/A';
+    const lines = [
+      ['Category', 'Type', 'Amount', 'Currency'],
+      ...ASSETS.map(([id, label]) => [label, 'Asset', String(values[id] || 0), CUR]),
+      ...LIABS.map(([id, label]) => [label, 'Liability', String(values[id] || 0), CUR]),
+      [],
+      ['Metric', 'Value', '', CUR],
+      ['Total assets', String(r.assets), '', CUR],
+      ['Total liabilities', String(r.liab), '', CUR],
+      ['Net worth', String(r.net), '', CUR],
+      ['Debt-to-asset ratio', ratioText, '', ''],
+      ['Liquid net worth', String(r.liquidNet), '', CUR]
+    ];
+    const csv = lines.map((row) => row.map((cell) => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'net-worth-summary.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    status.style.color = 'var(--badge-text, #065f46)';
+    status.textContent = 'CSV summary downloaded.';
   });
 
   q('#btn-print').addEventListener('click', () => {
@@ -184,7 +338,6 @@ export function mount(container) {
     q('#nw-student').value = '0';
     q('#nw-debt').value = '0';
     runAll();
-    status.textContent = '';
   });
 
   runAll();

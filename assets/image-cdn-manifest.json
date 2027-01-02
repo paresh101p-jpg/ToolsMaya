@@ -56,5 +56,13 @@
     "fallback": "/assets/og/tool-mortgage-hoa-simulator.webp",
     "status": "local-fallback",
     "catboxRetryAfterMs": 1798912519580
+  },
+  "assets/og/tool-net-worth-calculator.webp": {
+    "version": 2,
+    "sha256": "17e7d74683a15a3faebe5ff8c375c030dc650c61ae3a772a95895ae4c1376def",
+    "url": "/assets/og/tool-net-worth-calculator.webp",
+    "fallback": "/assets/og/tool-net-worth-calculator.webp",
+    "status": "local-fallback",
+    "catboxRetryAfterMs": 1798912519580
   }
 }
