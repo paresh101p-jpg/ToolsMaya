@@ -75,11 +75,14 @@ export function createHyperspace({ open, home, getCatColors }) {
   }
   function syncActions() {
     const workspace = active && cache.get(active)?.node;
-    // Native WebViews and embeds retain the existing in-content layout even
-    // when a tablet/desktop-sized viewport has a mouse or keyboard.
-    const native = /Android/i.test(navigator.userAgent || '') &&
-      (/\bToolsMayaNativeApp\/1\b/.test(navigator.userAgent || '') || globalThis.ToolsMayaBridge != null);
-    if (!workspace || !desktopActions.matches || native || stage.classList.contains('is-embedded')) {
+    // Phones/tablets remain in-content even with an attached mouse. iPadOS
+    // may advertise a Mac desktop UA but identifies itself by touch points;
+    // Windows touchscreen PCs can still use the dock with a fine pointer.
+    const ua = navigator.userAgent || '';
+    const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const native = /\bToolsMayaNativeApp\/1\b/.test(ua) || globalThis.ToolsMayaBridge != null;
+    if (!workspace || !desktopActions.matches || mobile || native || stage.classList.contains('is-embedded')) {
       restoreActions(); return;
     }
     if (dockedActions?.workspace === workspace) return;
@@ -92,7 +95,8 @@ export function createHyperspace({ open, home, getCatColors }) {
     dockedActions = { anchor, actions, workspace };
     actionsDock.hidden = false;
   }
-  desktopActions.addEventListener('change', syncActions);
+  if (desktopActions.addEventListener) desktopActions.addEventListener('change', syncActions);
+  else desktopActions.addListener?.(syncActions);
   win.append(bar, view, actionsDock); stage.append(backdrop, win); document.body.append(stage);
   const dock = make('nav', 'hs-dock'); dock.hidden = true; dock.setAttribute('aria-label', 'Minimized tools'); document.body.append(dock);
   const rootNodes = [...document.body.children].filter(n => !['SCRIPT', 'STYLE', 'LINK'].includes(n.tagName) && n !== stage && n !== dock && n.id !== 'tm-maya-drawer');

@@ -157,17 +157,28 @@ try {
   for (const fixture of [
     { name: 'real touch mobile', options: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
     { name: 'touch tablet landscape', options: { viewport: { width: 1024, height: 768 }, isMobile: true, hasTouch: true } },
+    { name: 'Android tablet external mouse', options: { userAgent: 'Mozilla/5.0 (Linux; Android 14; Tablet) AppleWebKit/537.36 Chrome/125.0 Safari/537.36' }, mustFine: true },
+    { name: 'iPadOS desktop UA external mouse', options: { userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/17.0 Safari/605.1.15' }, platform: 'MacIntel', touchPoints: 5, mustFine: true },
+    { name: 'touchscreen Windows PC with mouse', options: { userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/125.0 Safari/537.36' }, platform: 'Win32', touchPoints: 5, mustFine: true, desktop: true },
     { name: 'desktop-sized native WebView', options: { userAgent: 'Mozilla/5.0 (Linux; Android 14; wv) AppleWebKit/537.36 Chrome/125.0 Mobile Safari/537.36 ToolsMayaNativeApp/1' } },
     { name: 'legacy native bridge', options: { userAgent: 'Mozilla/5.0 (Linux; Android 14; wv) AppleWebKit/537.36 Chrome/125.0 Mobile Safari/537.36' }, bridge: true },
     { name: 'embedded tool desktop', options: {}, suffix: '&embed=1' }
   ]) {
     const context = await makeContext(fixture.options);
     try {
-      if (fixture.bridge) await context.addInitScript(() => { window.ToolsMayaBridge = {}; });
+      if (fixture.bridge || fixture.platform) await context.addInitScript(({bridge, platform, touchPoints}) => {
+        if (bridge) window.ToolsMayaBridge = {};
+        if (platform) {
+          Object.defineProperty(navigator, 'platform', { configurable: true, value: platform });
+          Object.defineProperty(navigator, 'maxTouchPoints', { configurable: true, value: touchPoints });
+        }
+      }, { bridge: Boolean(fixture.bridge), platform: fixture.platform, touchPoints: fixture.touchPoints });
       const page = await context.newPage();
       await goto(page, 'age-calculator', fixture.suffix || '');
-      await assertInline(page, fixture.name);
-      console.log('PASS: ' + fixture.name + ' existing inline layout');
+      if (fixture.mustFine) assert.equal((await position(page)).pointer, true, fixture.name + ': fixture must simulate mouse');
+      if (fixture.desktop) await assertPinned(page, fixture.name);
+      else await assertInline(page, fixture.name);
+      console.log('PASS: ' + fixture.name + (fixture.desktop ? ' desktop layout' : ' existing inline layout'));
     } finally { await context.close(); }
   }
 } finally {
