@@ -2,6 +2,8 @@ import { publicMediaUrl, TemporaryStatus } from './social-slot-engine.mjs';
 import { verifyMetaCapabilities } from './maya-meta-permission-check.mjs';
 const GRAPH = 'https://graph.facebook.com/v27.0'; // verify locked version before activating
 const validId = data => /^\d+$/.test(String(data||''));
+// Meta documents creation_time as UNIX seconds, example decimal string.
+const unixStorySeconds=v=>{const n=typeof v==='number'?v:typeof v==='string'&&/^\d+$/.test(v)?Number(v):NaN;return Number.isSafeInteger(n)&&n>0?n:null;};
 const reqPostId=v=>{if(!/^\d+(?:_\d+)?$/.test(String(v||'')))throw Error('Meta did not supply post ID');return String(v);};
 const reqId = v => { if(!validId(v))throw Error('Meta did not supply numeric ID'); return String(v); };
 const sleepDefault = ms=>new Promise(r=>setTimeout(r,ms));
@@ -112,7 +114,7 @@ export function createMetaClient({fetchImpl,token,pageId,igId,sleep=sleepDefault
     if(handle.suffix==='photo_stories'){
       const out=await metaPage('POST',pathFor(pageId,'photo_stories'),{photo_id:handle.id});
       if(out.success!==true)throw Error('FB Story publish not confirmed');
-      return {id:reqPostId(out.post_id),confirmed:'response'};
+      return {id:reqPostId(out.post_id),confirmed:'response',acceptedAt:Date.now()};
     }
     const out=await metaPage('POST',pathFor(pageId,handle.suffix),{video_id:handle.id,upload_phase:'finish',is_ai_generated:true,
       ...(handle.suffix==='video_reels'?{video_state:'PUBLISHED',description:item.caption}:{})});
@@ -164,7 +166,13 @@ export function createMetaClient({fetchImpl,token,pageId,igId,sleep=sleepDefault
         match=Array.isArray(x.data)&&x.data.some(z=>String(z.id)===String(receipt.id)&&z.media_type==='IMAGE');
       }else{
         const x=await metaPage('GET',pathFor(pageId,'stories')+'?limit=100');
-        match=Array.isArray(x.data)&&x.data.some(z=>String(z.post_id)===String(receipt.id)&&String(z.media_id)===String(handle.id)&&z.status==='PUBLISHED'&&z.media_type==='photo');
+        // Page Stories API documents published story post_id separately from
+        // uploaded media_id. The Jan 2 actual image canary observed distinct
+        // finish response and published-content IDs. Verify the uniquely
+        // prepared photo on the exact Page's published Stories edge instead.
+        const rows=Array.isArray(x.data)?x.data.filter(z=>String(z.media_id)===String(handle.id)&&z.status==='PUBLISHED'&&z.media_type==='photo'&&/^\d+(?:_\d+)?$/.test(String(z.post_id||''))&&unixStorySeconds(z.creation_time)!==null&&Number.isFinite(receipt.acceptedAt)&&Math.abs(unixStorySeconds(z.creation_time)*1000-receipt.acceptedAt)<=5*60*1000):[];
+        if(rows.length===1)return {verified:true,id:receipt.id,publishedPostId:String(rows[0].post_id),mediaId:String(handle.id),evidence:'exact uploaded media ID on published Page Stories edge'};
+        match=false;
       }}catch{/* A bounded read-only retry; never repeat a publication. */}
       if(match)return {verified:true,id:receipt.id};
       if(i<4)await sleep(15000);

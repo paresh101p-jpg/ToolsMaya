@@ -1,0 +1,83 @@
+# Daily approved image only. No evening, no manual dispatch, default OFF.
+name: ToolsMaya daily morning image and Stories
+on:
+  schedule:
+    - cron: '47 2 * * *'
+    - cron: '47 4 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: maya-social-publish-exclusive
+  cancel-in-progress: false
+jobs:
+  guard:
+    if: vars.MAYA_SOCIAL_MORNING_ENABLED == 'true' && github.event_name == 'schedule' && github.repository == 'paresh101p-jpg/ToolsMaya' && github.ref == 'refs/heads/master' && github.actor == 'paresh101p-jpg' && github.triggering_actor == 'paresh101p-jpg' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+      plan_digest: ${{ steps.check.outputs.plan_digest }}
+      ledger_head: ${{ steps.check.outputs.ledger_head }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: social-publish-ledger-v2
+          path: _social-ledger
+          persist-credentials: false
+      - run: node --test scripts/social-morning-guard.test.mjs scripts/social-morning-ledger.test.mjs scripts/social-jpeg-probe.test.mjs
+      - id: check
+        name: Verify dedicated ledger, paused legacy and exact approved image with no Meta access
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MAYA_SOCIAL_MORNING_ENABLED: ${{ vars.MAYA_SOCIAL_MORNING_ENABLED }}
+          MAYA_SOCIAL_CRON: ${{ github.event.schedule }}
+          MAYA_SOCIAL_MORNING_ENVIRONMENT: maya-social-canary
+          MAYA_SOCIAL_IG_BUSINESS_VERIFIED: 'true'
+          MAYA_SOCIAL_SCOPES_VERIFIED: 'true'
+          MAYA_SOCIAL_LEDGER_DIR: _social-ledger
+        run: node scripts/social-runner-v2.mjs --morning-guard .
+  publish:
+    needs: guard
+    if: needs.guard.outputs.ready == 'true' && vars.MAYA_SOCIAL_MORNING_ENABLED == 'true' && github.event_name == 'schedule' && github.repository == 'paresh101p-jpg/ToolsMaya' && github.ref == 'refs/heads/master' && github.actor == 'paresh101p-jpg' && github.triggering_actor == 'paresh101p-jpg' && github.run_attempt == 1
+    environment: maya-social-canary
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: social-publish-ledger-v2
+          path: _social-ledger
+          persist-credentials: true
+      - name: Send exactly one approved morning image to four destinations
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          MAYA_SOCIAL_MORNING_ENABLED: ${{ vars.MAYA_SOCIAL_MORNING_ENABLED }}
+          MAYA_SOCIAL_CRON: ${{ github.event.schedule }}
+          MAYA_SOCIAL_MORNING_ENVIRONMENT: maya-social-canary
+          MAYA_SOCIAL_IG_BUSINESS_VERIFIED: 'true'
+          MAYA_SOCIAL_SCOPES_VERIFIED: 'true'
+          MAYA_SOCIAL_LEDGER_DIR: _social-ledger
+          MAYA_SOCIAL_MORNING_PLAN_DIGEST: ${{ needs.guard.outputs.plan_digest }}
+          MAYA_SOCIAL_MORNING_LEDGER_HEAD: ${{ needs.guard.outputs.ledger_head }}
+        run: node scripts/social-runner-v2.mjs --morning-live .

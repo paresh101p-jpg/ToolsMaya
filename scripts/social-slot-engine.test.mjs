@@ -207,15 +207,32 @@ test('canary exact public verification for all four image destinations, receipt 
   if(u.pathname.endsWith('/123')&&u.search.includes('permalink')){seen.push('igFeed');return {ok:true,status:200,json:async()=>({id:'123',media_type:'IMAGE',caption:wrong?'wrong':item.caption,permalink:'https://www.instagram.com/p/mock/'})};}
   if(u.pathname.endsWith('/11_456')){seen.push('fbFeed');return {ok:true,status:200,json:async()=>({id:'11_456',is_published:true,message:item.caption,permalink_url:'https://www.facebook.com/mock'})};}
   if(u.pathname.endsWith('/22/stories')&&u.search.includes('media_type')){seen.push('igStory');return {ok:true,status:200,json:async()=>({data:[{id:'789',media_type:'IMAGE'}]})};}
-  if(u.pathname.endsWith('/11/stories')&&u.search.includes('limit=100')){seen.push('fbStory');return {ok:true,status:200,json:async()=>({data:[{post_id:'11_999',media_id:'777',status:'PUBLISHED',media_type:'photo'}]})};}
+  if(u.pathname.endsWith('/11/stories')&&u.search.includes('limit=100')){seen.push('fbStory');return {ok:true,status:200,json:async()=>({data:[{post_id:'11_999',media_id:'777',status:'PUBLISHED',media_type:'photo',creation_time:Math.floor(Date.now()/1000)}]})};}
   return m.fetchImpl(raw,opts);
  };
  const api=createMetaClient({fetchImpl,token:'mock',pageId:'11',igId:'22',businessConfirmed:true,scopeEvidenceConfirmed:true,sleep:async()=>{}});
  await api.preflightAccount();
- for(const [dest,handle,receipt] of [['igFeed',{}, {id:'123'}],['fbFeed',{}, {id:'11_456',postId:'11_456'}],['igStory',{}, {id:'789'}],['fbStory',{id:'777'}, {id:'11_999'}]])
+ for(const [dest,handle,receipt] of [['igFeed',{}, {id:'123'}],['fbFeed',{}, {id:'11_456',postId:'11_456'}],['igStory',{}, {id:'789'}],['fbStory',{id:'777'}, {id:'11_1000',acceptedAt:Date.now()}]])
   assert.equal((await api.verifyImageReceipt(dest,handle,receipt,item)).verified,true);
  assert.deepEqual(seen,['igFeed','fbFeed','igStory','fbStory']);
  wrong=true;await assert.rejects(api.verifyImageReceipt('igFeed',{}, {id:'123'},item),TemporaryStatus);
  await assert.rejects(api.verifyImageReceipt('fbFeed',{}, {id:'456'},item),/without Page post ID/);
+ assert.equal(m.calls.some(x=>x.method==='POST'),false);
+});
+
+test('FB photo Story readback uniquely matches dedicated exact image media, preserves both distinct receipt and public ID',async()=>{
+ const m=mockTransport(),f=fixture(),item=plan(f).record.item;
+ const acceptedAt=Date.now(),fresh={post_id:'11_999',media_id:'777',status:'PUBLISHED',media_type:'photo',creation_time:Math.floor(acceptedAt/1000)};
+ let rows=[fresh];const fetchImpl=async(raw,opts)=>{
+  const u=new URL(raw);
+  if(opts.method==='GET'&&u.pathname.endsWith('/11/stories')&&u.search.includes('limit=100'))return {ok:true,status:200,json:async()=>({data:rows})};
+  return m.fetchImpl(raw,opts);
+ };
+ const api=createMetaClient({fetchImpl,token:'mock',pageId:'11',igId:'22',businessConfirmed:true,scopeEvidenceConfirmed:true,sleep:async()=>{}});
+ await api.preflightAccount();
+ const receipt={id:'11_123',acceptedAt};
+ assert.deepEqual(await api.verifyImageReceipt('fbStory',{id:'777'},receipt,item),{verified:true,id:'11_123',publishedPostId:'11_999',mediaId:'777',evidence:'exact uploaded media ID on published Page Stories edge'});
+ rows=[{...fresh,creation_time:String(fresh.creation_time)}];assert.equal((await api.verifyImageReceipt('fbStory',{id:'777'},receipt,item)).publishedPostId,'11_999');
+ for(const bad of [[{...fresh,media_id:'888'}],[{...fresh,status:'ARCHIVED'}],[{...fresh,media_type:'video'}],[{...fresh,creation_time:Math.floor(acceptedAt/1000)-600}],[fresh,{...fresh,post_id:'11_998'}],[{...fresh,creation_time:undefined}],[{...fresh,creation_time:new Date(acceptedAt).toISOString()}]]){ rows=bad;await assert.rejects(api.verifyImageReceipt('fbStory',{id:'777'},receipt,item),TemporaryStatus); }
  assert.equal(m.calls.some(x=>x.method==='POST'),false);
 });

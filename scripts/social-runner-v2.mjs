@@ -3,10 +3,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 import { CRONS, executeSlot, plan, slotAt, assertProbe, TemporaryStatus, publicMediaUrl } from './social-slot-engine.mjs';
 import { createMetaClient } from './social-meta-client.mjs';
 import { prepareSlotInventory } from './social-pages-manifest.mjs';
 import { CANARY_SLOT, canaryAuthorized, prepareCanary, verifyLegacyPaused } from './social-canary-guard.mjs';
+import { morningAuthorized, morningWindow, prepareMorning, morningPlanDigest, assertCompleteSlot } from './social-morning-guard.mjs';
+import { verifiedLedgerHead, createMorningLedgerStore } from './social-morning-ledger.mjs';
 import { verifyApprovedJpeg } from './social-jpeg-probe.mjs';
 const branch='social-publish-ledger-v2';
 const cleanEnv=()=>Object.fromEntries(Object.entries(process.env).filter(([k])=>!['META_ACCESS_TOKEN','GEMINI_API_KEY','GH_TOKEN','GITHUB_TOKEN'].includes(k)));
@@ -87,6 +90,7 @@ async function main(){
  const catalog=new Map(json(path.join(repo,'tools_catalog.json')).tools.filter(t=>t.status==='live').map(t=>[t.slug,t]));
  const ledgerPath=process.env.MAYA_SOCIAL_LEDGER_DIR;
  const ledger=ledgerPath?json(path.join(ledgerPath,'state.json')):{version:2,slots:{},quarantine:{}};
+ if(mode==='--morning-guard'||mode==='--morning-live'){await runMorning({mode,queue,catalog,ledger,ledgerPath});return;}
  // Secret-free guard can validate all real approved JPEG variants before any
  // ledger write or Meta access. This branch never constructs a publisher.
  if(mode==='--verify-canary-media'){
@@ -136,4 +140,65 @@ async function main(){
     slug:result.record?.item?.slug,confirmed:Object.entries(result.record?.operations||{}).filter(([n,r])=>n.endsWith(canary?':verify':':publish')&&r.status==='done').map(([n,r])=>({name:n,receipt:r.value}))},null,2));
  if(result.status==='blocked'||(canary&&result.status!=='complete'))process.exitCode=1;
 }
-main().catch(e=>{console.error(e.message);process.exitCode=1});
+export async function runMorning({mode,queue,catalog,ledger,ledgerPath,env=process.env,now=()=>new Date(),legacyCheck=verifyLegacyPaused,ledgerHead=verifiedLedgerHead,prepare=prepareMorning,assetCheck=null,clientFactory=createMetaClient,storeFactory=createMorningLedgerStore,execute=executeSlot}){
+ const window=()=>morningWindow(now());
+ const authorized=()=>morningAuthorized(env,now());
+ const local=window();
+ if(!local.eligible){console.log('Morning run arrived outside allowed IST window; no posting');return;}
+ if(!ledgerPath||!authorized())throw Error('Morning schedule is not authorized or enabled');
+ const checkLegacy=()=>legacyCheck({credential:env.GITHUB_TOKEN});
+ await checkLegacy();
+ const root=fs.realpathSync(ledgerPath),head=ledgerHead(run,root);
+ const selected=await prepare({queue,ledger,catalog,slotKey:local.key});
+ if(['empty','already-complete'].includes(selected.status)){
+  if(mode==='--morning-live')throw Error('Verified guard plan changed; no posting');
+  console.log(JSON.stringify({slot:local.key,status:selected.status,mutations:0}));return;
+ }
+ const digest=morningPlanDigest(selected,head);
+ const verifyAssets=assetCheck?()=>assetCheck(selected):async()=>{
+   const original=await boundedFetch(selected.image.url,8*1024*1024,'image/jpeg');
+   verifyApprovedJpeg(original,{...selected.image.original,sha256:selected.image.sha256});
+   await preflightMedia(selected.record.item);
+ };
+ if(mode==='--morning-guard'){
+  await verifyAssets();
+  if(ledgerHead(run,root)!==head)throw Error('Ledger changed while verifying selected image');
+  await checkLegacy();
+  if(!authorized()||window().key!==local.key)throw Error('Morning window ended before authorization');
+  if(!env.GITHUB_OUTPUT)throw Error('Missing protected runner job output');
+  fs.appendFileSync(env.GITHUB_OUTPUT,'ready=true\nplan_digest='+digest+'\nledger_head='+head+'\n');
+  console.log(JSON.stringify({slot:local.key,status:'guard passed',slug:selected.record.item.slug,mutations:0}));return;
+ }
+ if(mode!=='--morning-live'||env.MAYA_SOCIAL_MORNING_PLAN_DIGEST!==digest||env.MAYA_SOCIAL_MORNING_LEDGER_HEAD!==head)throw Error('Guard plan or remote ledger changed; no publication');
+ await verifyAssets();
+ const api=clientFactory({fetchImpl:fetch,token:env.META_ACCESS_TOKEN,pageId:'1569577212896516',igId:'17841457986517414',
+   businessConfirmed:env.MAYA_SOCIAL_IG_BUSINESS_VERIFIED==='true',scopeEvidenceConfirmed:env.MAYA_SOCIAL_SCOPES_VERIFIED==='true'});
+ // All network/media/account checks precede reservation. Recovery may select
+ // only when no reservation exists; after reservation any partial locks all slots.
+ await api.preflightAccount();
+ const store=storeFactory({ledgerDir:ledgerPath,run,expectedHead:head});
+ const checkBeforeMutation=async()=>{
+  if(!authorized()||window().key!==local.key)throw new TemporaryStatus('Morning slot window ended; no additional publication');
+  await checkLegacy();store.assertCurrent();
+ };
+ await checkBeforeMutation();
+ const p=api.prepare,b=api.publish;
+ api.prepare=async(...args)=>{await checkBeforeMutation();return p(...args);};
+ api.publish=async(...args)=>{await checkBeforeMutation();return b(...args);};
+ ledger.approvedImageCatalog=selected.snapshot;
+ const validatedStore={async save(value){
+  if(value.slots[local.key]?.status==='complete')assertCompleteSlot(value.slots[local.key],local.key);
+  await store.save(value);
+ }};
+ const result=await execute({queue,approvedImages:selected.approvedImages,ledger,catalog,generation:selected.generation,slotKey:local.key,
+  store:validatedStore,api,preflight:async()=>{},verifyReceipt:async(dest,handle,receipt,item)=>{
+   const result=await api.verifyImageReceipt(dest,handle,receipt,item);
+   if(result?.verified!==true||String(result.id)!==String(receipt.id))throw Error('Exact public receipt not verified');
+   return result;
+  }});
+ if(result.status!=='complete')throw Error('Morning publication did not complete; no automatic replay');
+ assertCompleteSlot(result.record,local.key);
+ console.log(JSON.stringify({slot:local.key,slug:result.record.item.slug,status:result.status,confirmed:Object.entries(result.record.operations).filter(([n,v])=>n.endsWith(':verify')&&v.status==='done').map(([name,v])=>({name,receipt:v.value}))}));
+}
+
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)main().catch(e=>{console.error(e.message);process.exitCode=1});
