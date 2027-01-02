@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {affectedReleaseSlugs,isSuggestionPrivacyMaintenanceOnly,isFestivalStudioMaintenanceOnly,isOwnerPortalMaintenanceOnly,isOwnerAuthCompatMaintenanceOnly,isCharacterManagerMaintenanceOnly,isAutomaticCalendarMaintenanceOnly,isAnalyticsDashboardMaintenanceOnly,isAnalyticsRealtimeMaintenanceOnly,isAnalyticsChartMaintenanceOnly} from './release-gate.mjs';
+import {affectedReleaseSlugs,isSuggestionPrivacyMaintenanceOnly,isFestivalStudioMaintenanceOnly,isOwnerPortalMaintenanceOnly,isOwnerAuthCompatMaintenanceOnly,isCharacterManagerMaintenanceOnly,isAutomaticCalendarMaintenanceOnly,isAnalyticsDashboardMaintenanceOnly,isAnalyticsRealtimeMaintenanceOnly,isAnalyticsChartMaintenanceOnly,isDesktopActionsMaintenanceOnly} from './release-gate.mjs';
 export function assertSingleScope(scope) {
   assert.ok(Array.isArray(scope)&&scope.every(slug=>typeof slug==='string'&&/^[a-z0-9-]+$/.test(slug)), 'Release scope must contain valid slugs');
   assert.ok(scope.length<=1, 'Multiple unpublished or shared-runtime tools detected. Stop before browser tests/deployment; split the approved release or authorize separate infrastructure maintenance.');
@@ -111,6 +111,48 @@ else {
     assert.equal(isAnalyticsChartMaintenanceOnly(chartFiles,x=>x===f?'mutation':cb(x),ca),false);
     assert.equal(isAnalyticsChartMaintenanceOnly(chartFiles,cb,x=>x===f?'mutation':ca(x)),false);
   }
+  const desktopActions={
+  "app.js": [
+    "9d6ed1e22a3488deb6f66b27374e77475e624a432e161583763e8df13e6486ee",
+    "d775321b045f4bc47e12ac19e232f2ab0420dad294da30095b0b803e71de7f38"
+  ],
+  "hyperspace.css": [
+    "0737134347983cb7869edac2f77973a20ebc4913e319df97df621d1dbe164aee",
+    "9f115525ffb0aaaf1cd7b7f64ddef798efab16fdda26fa508ff7871d08e1d10e"
+  ],
+  "hyperspace.js": [
+    "9ee8bc9df275be926babaa72162a6a5e50f7db53caf6537af71fb3821c7a3bed",
+    "4b4a109f52539d2da36028627c0cef5dec89ff2b787198a45020c3bfaefe7d59"
+  ],
+  "index.html": [
+    "c549eb93373cfa906da2020ec86a03ff3a17ba4449087e51002d822d606ae018",
+    "bacc46ea817f7986222f59d26eaad1f5890eb2e5b32ae98202ca4135a87d2c1a"
+  ],
+  "sw.js": [
+    "f9e06d13b3eb051dccfd180ef68263e3eac417abfc1ec4e17ae9fe835238e34d",
+    "6d35b1208b585d891171187ae9368651af000d29bf8c9ed8fabea7460488d60e"
+  ],
+  "scripts/site-shell-browser-test.mjs": [
+    "4cf208437b1737ffb494bbfcf80b413c1b8371d3bb5f75336318713791f7c470",
+    "49346abe655476d197ba608e901771e42ec4a517f0604ba97469e58cdc3c4b7f"
+  ],
+  "scripts/desktop-actions-browser-selftest.mjs": [
+    null,
+    "a0f4db12df5ce0d1e39ae418928d706d41a49770f9e2e2767f8baef0429c38ea"
+  ]
+};
+  const desktopFiles=Object.keys(desktopActions),db=f=>desktopActions[f][0],da=f=>desktopActions[f][1];
+  const approvedDesktopFiles=[...desktopFiles,'scripts/release-gate.mjs','scripts/release-scope-selftest.mjs'];
+  assert.equal(isDesktopActionsMaintenanceOnly(approvedDesktopFiles,db,da),true);
+  for(const f of desktopFiles){
+    assert.equal(isDesktopActionsMaintenanceOnly(approvedDesktopFiles.filter(x=>x!==f),db,da),false);
+    assert.equal(isDesktopActionsMaintenanceOnly(approvedDesktopFiles,x=>x===f?'mutation':db(x),da),false);
+    assert.equal(isDesktopActionsMaintenanceOnly(approvedDesktopFiles,db,x=>x===f?'mutation':da(x)),false);
+  }
+  for(const extra of ['tools/selected-tool.js','assets/analytics.js','styles.css','tools_catalog.json','.github/workflows/firebase-deploy.yml']){
+    assert.equal(isDesktopActionsMaintenanceOnly([...approvedDesktopFiles,extra],db,da),false);
+  }
+  console.log('PASS exact desktop-only actions maintenance; partial, mutated, or unrelated runtime changes rejected');
   const cwd=process.cwd(),temp=fs.mkdtempSync(path.join(os.tmpdir(),'maya-release-scope-'));
   try{
     process.chdir(temp);
@@ -129,6 +171,9 @@ else {
     fs.writeFileSync('stories/older-tool.html','unpublished other update');
     assert.throws(()=>assertSingleScope(affectedReleaseSlugs(base)),/Multiple unpublished/);
     fs.unlinkSync('stories/older-tool.html');
+    fs.writeFileSync('hyperspace.js','unrelated popup runtime update');
+    assert.throws(()=>assertSingleScope(affectedReleaseSlugs(base)),/Multiple unpublished/);
+    fs.unlinkSync('hyperspace.js');
     baseConfig.hosting.rewrites.push({source:'/other',destination:'/index.html'});fs.writeFileSync('firebase.json',JSON.stringify(baseConfig));
     assert.throws(()=>assertSingleScope(affectedReleaseSlugs(base)),/Multiple unpublished/);
   }finally{process.chdir(cwd);fs.rmSync(temp,{recursive:true,force:true});}
