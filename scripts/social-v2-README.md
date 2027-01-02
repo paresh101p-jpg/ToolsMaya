@@ -1,0 +1,73 @@
+# ToolsMaya social v2 — offline/staging only
+
+This PR contains **no live cutover**. The existing `.github/workflows/daily-insta-fb.yml`,
+`scripts/auto_post_ig_fb.mjs` and `social_queue.json` are unchanged. The
+new staging workflow contains no schedule or live publisher job, and opening/merging
+this PR cannot publish new photos, videos or Stories.
+
+## Checks
+`node --test scripts/social-slot-engine.test.mjs scripts/maya-meta-permission-check.test.mjs`
+runs only mock transports and synthetic fixtures, no credentials.
+
+One optional owner-authorized workflow dispatch uses `READ_ONLY_META_PERMISSIONS`
+and the exact reviewed protected master commit SHA. Its first-run-only guards
+require the owner, exact repository, default protected ref and SHA, before
+passing the existing encrypted Meta token to a fixed GET-only script. Output is
+an allowlisted set of pass/unverified checks and generic HTTP error codes — no
+tokens, page/account IDs, raw API data, personal information or media. No new
+scope, token exchange, media/container creation or publication. If branch
+protection, Business account type, task/scope, Story access, account identity or
+quota cannot be established via read-only checks, stop and report it. In
+particular, an API may omit `account_type`; a connected account or successful
+Reel is not proof of Instagram Business Story eligibility. A GET test cannot
+prove real publication success.
+
+## Separate later activation approval
+1. User approves the samples first, then the full approved original image
+   generation. Build exact current-tool catalogue manifest with approved
+   generation, one unique image per slug, source hashes and the exact verified
+   public Catbox JPEG delivery URLs. Original 3:4 retained; pad, not crop, to
+   4:5 for documented Meta feed API and 9:16 Story. No automatic upload
+   or deletion of existing files from this PR.
+2. Existing reel inventory needs verified catalog mapping and media metadata.
+   Unknown or unsupported reels remain reviewable, not silently discarded.
+   Permanent exclusion requires explicit owner approval and evidence;
+   transient Catbox/network/API errors never mean reel exhaustion.
+3. Create a dedicated reviewed journal branch `social-publish-ledger-v2` with
+   `state.json` beginning `{"version":2,"slots":{},"quarantine":{}}`. The
+   candidate journal uses normal fast-forward commits of that file only,
+   durable reservation and operation checkpoints. No branch is created now.
+4. After verified read-only capability and approved catalogue, separately
+   review actual deployment workflow replacing old schedule (not adding a
+   concurrent publisher). Proposed IST primary/recovery times 08:17/10:17
+   and 18:17/20:17. One morning image and one evening reel; an evening
+   image only once all reels consumed/permanently classified. One independent
+   feed and 24-hour Story per platform each slot. Slot limits and exact queued
+   item receipts prevent duplicates; ambiguous publish stops for reconciliation.
+5. Explicit owner-approved activation flag and Business-verification flag
+   remain unset in this PR. Monitor first actual scheduled publications after
+   activation; do not publish a disposable test post or manually duplicate a Pin.
+
+## Cost and limitations
+The candidate recurring engine uses only deterministic captions from the
+existing catalogue, standard free GitHub-hosted runners on this public repo,
+the existing authorised Catbox media URLs, and direct Meta APIs. No OpenAI,
+ChatGPT, Dot scheduler, Gemini, additional paid AI, paid queues or paid runners
+are required for recurrence. No new paid service or fallback. GitHub schedules
+can be delayed/dropped; public scheduled workflows may disable after 60 days
+inactivity. Late runs skip rather than publish in the wrong slot. GitHub may
+change free-tier terms; do not purchase paid capacity. Direct Meta API
+usage is quota- and permission-limited (planned maximum four Instagram
+publications/24h and one FB Reel/24h per account; existing activity counts too).
+If any capability, quota, token or CDN fails, stop slot safely rather than
+switching to paid infrastructure or double publishing. Meta Stories do not
+receive API link stickers/music; use the prepared visual.
+
+Official sources:
+- https://docs.github.com/en/actions/concepts/billing-and-usage
+- https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+- https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media
+- https://developers.facebook.com/documentation/instagram-platform/content-publishing
+- https://developers.facebook.com/documentation/video-api/guides/reels-publishing
+- https://developers.facebook.com/docs/page-stories-api/
+- https://developers.facebook.com/docs/graph-api/changelog/versions

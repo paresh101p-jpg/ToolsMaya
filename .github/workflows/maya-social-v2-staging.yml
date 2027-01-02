@@ -1,0 +1,105 @@
+# Staging only. The existing daily-insta-fb workflow and queue remain untouched.
+# There is deliberately NO schedule, publish job or live activation in this file.
+name: Maya social v2 offline QA and read-only Meta permissions
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/maya-social-v2-staging.yml'
+      - 'scripts/social-slot-engine.mjs'
+      - 'scripts/social-meta-client.mjs'
+      - 'scripts/social-runner-v2.mjs'
+      - 'scripts/social-slot-engine.test.mjs'
+      - 'scripts/maya-meta-permission-check.mjs'
+      - 'scripts/maya-meta-permission-check.test.mjs'
+      - 'scripts/social-v2-README.md'
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Offline only, or explicitly authorized read-only Meta check (never publishes)'
+        type: choice
+        options:
+          - OFFLINE_ONLY
+          - READ_ONLY_META_PERMISSIONS
+        default: OFFLINE_ONLY
+      expected_sha:
+        description: 'Exact reviewed protected master SHA for read-only Meta check'
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maya-social-v2-staging-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Syntax-check candidate without secrets
+        run: |
+          node --check scripts/social-slot-engine.mjs
+          node --check scripts/social-meta-client.mjs
+          node --check scripts/social-runner-v2.mjs
+          node --check scripts/maya-meta-permission-check.mjs
+      - name: Run isolated no-network mocked publisher and permission tests
+        run: node --test scripts/social-slot-engine.test.mjs scripts/maya-meta-permission-check.test.mjs
+
+  permission-dispatch-guard:
+    if: github.event_name == 'workflow_dispatch' && inputs.confirmation == 'READ_ONLY_META_PERMISSIONS'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Reject unreviewed ref, actor or SHA before any secret access
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          test "$GITHUB_REPOSITORY" = 'paresh101p-jpg/ToolsMaya'
+          test "$GITHUB_ACTOR" = 'paresh101p-jpg'
+          test "$GITHUB_TRIGGERING_ACTOR" = 'paresh101p-jpg'
+          test "$GITHUB_REF" = 'refs/heads/master'
+          test "$GITHUB_REF_PROTECTED" = 'true'
+          test "$GITHUB_RUN_ATTEMPT" = '1'
+          [[ "$EXPECTED_SHA" =~ ^[a-f0-9]{40}$ ]]
+          test "$EXPECTED_SHA" = "$GITHUB_SHA"
+          echo 'Trusted owner/protected master/exact reviewed SHA guard passed; no secret accessed.'
+
+  meta-permission-preflight:
+    needs: [offline-tests, permission-dispatch-guard]
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'paresh101p-jpg/ToolsMaya' &&
+      github.actor == 'paresh101p-jpg' &&
+      github.triggering_actor == 'paresh101p-jpg' &&
+      github.ref == 'refs/heads/master' &&
+      github.ref_protected &&
+      github.run_attempt == 1 &&
+      inputs.confirmation == 'READ_ONLY_META_PERMISSIONS' &&
+      inputs.expected_sha == github.sha
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: GET-only Meta capability and existing scope check (redacted output, zero mutation)
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_PERMISSION_CONFIRMATION: ${{ inputs.confirmation }}
+          META_PERMISSION_EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: node scripts/maya-meta-permission-check.mjs

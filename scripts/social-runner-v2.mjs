@@ -1,0 +1,119 @@
+/** LOCAL CANDIDATE. Live requires explicit approved workflow activation and master schedule. */
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { CRONS, executeSlot, plan, slotAt, assertProbe, TemporaryStatus, publicMediaUrl } from './social-slot-engine.mjs';
+import { createMetaClient } from './social-meta-client.mjs';
+const branch='social-publish-ledger-v2';
+const cleanEnv=()=>Object.fromEntries(Object.entries(process.env).filter(([k])=>!['META_ACCESS_TOKEN','GEMINI_API_KEY','GH_TOKEN','GITHUB_TOKEN'].includes(k)));
+function run(command,args,cwd=undefined){
+ const p=spawnSync(command,args,{cwd,env:{...cleanEnv(),GIT_TERMINAL_PROMPT:'0'},encoding:'utf8',timeout:120000});
+ if(p.status!==0||p.error)throw Error(command+' exited unsuccessfully; no publication retry');
+ return p.stdout;
+}
+const json=(p,optional=false)=>{try{return JSON.parse(fs.readFileSync(p,'utf8'))}catch(e){if(optional&&e.code==='ENOENT')return null;throw e;}};
+function durableStore(ledgerDir) {
+ const root=fs.realpathSync(ledgerDir), state=path.join(root,'state.json');
+ if(run('git',['branch','--show-current'],root).trim()!==branch)throw Error('dedicated ledger branch not checked out');
+ // No secrets or source code in this file; only item identities and confirmed receipts.
+ let prior=run('git',['rev-parse','HEAD'],root).trim();
+ return {async save(value){
+   if(run('git',['rev-parse','HEAD'],root).trim()!==prior||run('git',['status','--porcelain'],root).trim()!=='')throw Error('unexpected ledger checkout state');
+   const temp=path.join(root,'.state-tmp');
+   fs.writeFileSync(temp,JSON.stringify(value,null,2)+'\n',{mode:0o600});fs.renameSync(temp,state);
+   run('git',['add','--','state.json'],root);
+   const diff=run('git',['diff','--cached','--name-only'],root).trim();
+   if(diff==='')return; // state already durably committed
+   if(diff!=='state.json')throw Error('ledger commit scope mismatch');
+   run('git',['-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','chore: persist social publish receipt [skip ci]'],root);
+   // Normal fast-forward only; if the branch changed, fail closed rather than
+   // retry or force. Already published stages remain uncertain, never duplicated.
+   run('git',['push','--porcelain','origin','HEAD:refs/heads/'+branch],root);
+   prior=run('git',['rev-parse','HEAD'],root).trim();
+ }};
+}
+async function boundedFetch(url,max,expectedType){
+ if(!publicMediaUrl(url))throw Error('media host not allowed');
+ const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(45000)});
+ if(!r.ok)throw Error('Asset temporarily unavailable or needs review, HTTP '+r.status);
+ const len=Number(r.headers.get('content-length')||0);
+ if(len>max)throw Error('Asset exceeds Meta size limit: retain for review');
+ const mime=(r.headers.get('content-type')||'').toLowerCase();
+ if(mime.startsWith('text/')||mime.includes('html'))throw Error('Asset is not valid media');
+ let n=0;const chunks=[];
+ for await (const chunk of r.body){n+=chunk.length;if(n>max)throw Error('Asset exceeds Meta size limit: retain for review');chunks.push(chunk);}
+ if(!n||len&&n!==len)throw Error('Asset incomplete; retry preflight later');
+ return Buffer.concat(chunks);
+}
+function probe(buf,kind){
+ const d=fs.mkdtempSync(path.join(os.tmpdir(),'toolsmaya-social-probe-'));
+ try {
+   const file=path.join(d,kind==='reel'?'input.mp4':'input.jpg');fs.writeFileSync(file,buf,{mode:0o600});
+   const j=JSON.parse(run('ffprobe',['-v','error','-protocol_whitelist','file,pipe','-show_streams','-show_format','-of','json',file]));
+   const v=j.streams?.find(s=>s.codec_type==='video');
+   if(!v)throw Error('No video/image stream; retain for review');
+   const [a,b]=String(v.avg_frame_rate||'0/1').split('/').map(Number);
+   const x={format:v.codec_name==='mjpeg'?'jpeg':j.format?.format_name,width:v.width,height:v.height,codec:v.codec_name,duration:Number(j.format?.duration),fps:a/b,bytes:buf.length};
+   if(kind==='reel'){
+     assertProbe(x,'reel');
+     if(v.pix_fmt!=='yuv420p')throw Error('Reel chroma not verified');
+     const audio=j.streams.find(s=>s.codec_type==='audio');
+     if(audio&&(audio.codec_name!=='aac'||Number(audio.sample_rate)>48000||audio.channels>2))throw Error('Reel audio codec metadata not supported');
+     // No audio extraction or content transformation.
+   }else assertProbe(x,'image');
+   return x;
+ } finally {fs.rmSync(d,{recursive:true,force:true});}
+}
+async function preflightMedia(item){
+ if(item.type==='reel'){
+   const b=await boundedFetch(item.url,100*1024*1024,'video/mp4');probe(b,'reel');
+ }else{
+   for(const [field,hash,ratio] of [['feedUrl','feedSha256',[4,5]],['storyUrl','storySha256',[9,16]]]){
+     const b=await boundedFetch(item[field],8*1024*1024,'image/jpeg');
+     if(createHash('sha256').update(b).digest('hex')!==item[hash])throw Error('Approved image CDN byte hash mismatch');
+     const meta=probe(b,'image');
+     if(meta.width*ratio[1]!==meta.height*ratio[0]||meta.width<320||meta.width>1440)throw Error('Approved image dimensions invalid');
+   }
+ }
+}
+async function main(){
+ const mode=process.argv[2]||'--dry-run';
+ const repo=path.resolve(process.argv[3]||'.');
+ const queue=json(path.join(repo,'social_queue.json'));
+ const catalog=new Map(json(path.join(repo,'tools_catalog.json')).tools.filter(t=>t.status==='live').map(t=>[t.slug,t]));
+ const manifest=json(path.join(repo,'social-maya-approved.json'),true);
+ const generation=manifest?.generation||'pending-owner-approval';
+ const approvedImages=manifest?.images||[];
+ const ledgerPath=process.env.MAYA_SOCIAL_LEDGER_DIR;
+ const ledger=ledgerPath?json(path.join(ledgerPath,'state.json')):{version:2,slots:{},quarantine:{}};
+ const requested=CRONS[process.env.MAYA_SOCIAL_CRON]||process.env.MAYA_SOCIAL_SLOT||'morning';
+ const slot=slotAt(new Date(),requested);
+ if(mode==='--dry-run'){
+   const result=plan({queue,approvedImages,ledger,catalog,generation,slotKey:slot.key});
+   console.log(JSON.stringify({slot:slot.key,inWindow:slot.eligible,result:result.status,reason:result.reason,
+      candidate:result.record?.item?{type:result.record.item.type,slug:result.record.item.slug}:null,mutations:0},null,2));
+   return;
+ }
+ if(mode!=='--live'||process.env.CI!=='true'||process.env.GITHUB_EVENT_NAME!=='schedule'||process.env.GITHUB_REF!=='refs/heads/master'||
+    process.env.MAYA_SOCIAL_V2_ENABLED!=='true'||!CRONS[process.env.MAYA_SOCIAL_CRON]||!ledgerPath||
+    !manifest?.approvedGeneration||!approvedImages.length)throw Error('Live social activation not authorized or approved catalog/ledger missing');
+ if(!slot.eligible){console.log('Skipped delayed run outside its intended IST window');return;}
+ let result;
+ const store=durableStore(ledgerPath);
+ const api=createMetaClient({fetchImpl:fetch,token:process.env.META_ACCESS_TOKEN,pageId:'1569577212896516',igId:'17841457986517414',
+   businessConfirmed:process.env.MAYA_SOCIAL_IG_BUSINESS_VERIFIED==='true'});
+ const originalPublish=api.publish;
+ api.publish=async(...args)=>{
+   const now=slotAt(new Date(),requested);
+   if(!now.eligible||now.key!==slot.key)throw new TemporaryStatus('Slot window ended; no external publication attempted');
+   return originalPublish(...args);
+ };
+ result=await executeSlot({queue,approvedImages,ledger,catalog,generation,slotKey:slot.key,store,api,
+    preflight:async item=>{await api.preflightAccount();await preflightMedia(item);}});
+ console.log(JSON.stringify({slot:slot.key,status:result.status,reason:result.reason,kind:result.record?.item?.type,
+    slug:result.record?.item?.slug,confirmed:Object.entries(result.record?.operations||{}).filter(([n,r])=>n.endsWith(':publish')&&r.status==='done').map(([n,r])=>({name:n,receipt:r.value}))},null,2));
+ if(result.status==='blocked')process.exitCode=1;
+}
+main().catch(e=>{console.error(e.message);process.exitCode=1});
