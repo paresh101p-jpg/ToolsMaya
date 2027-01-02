@@ -49,7 +49,11 @@
           }
         },
         "fbFeed:prepare": {
-          "status": "inflight"
+          "status": "done",
+          "value": {
+            "url": "https://toolsmaya-social-media.pages.dev/media/maya/image-compressor/feed_4x5-d89348977825.jpg",
+            "suffix": "photos"
+          }
         }
       }
     }
