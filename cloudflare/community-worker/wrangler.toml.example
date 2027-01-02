@@ -1,0 +1,16 @@
+# Example only. No deployment/route by default. Use a separate staging Worker and DO namespace.
+name = "toolsmaya-community-staging"
+main = "worker.mjs"
+compatibility_date = "2026-12-31"
+workers_dev = false
+[vars]
+COMMUNITY_MODE = "staging"
+COMMUNITY_ORIGIN = "https://staging.invalid"
+[[durable_objects.bindings]]
+name = "COMMUNITY_STATE"
+class_name = "CommunityState"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CommunityState"]
+# Required secrets: COMMUNITY_SESSION_SECRET, COMMUNITY_SNAPSHOT_SECRET, TURNSTILE_SECRET.
+# No paid plan or routes enabled. Production configuration requires explicit owner approval.

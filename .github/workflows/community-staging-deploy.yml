@@ -1,0 +1,253 @@
+name: Deploy isolated community staging Worker (one shot)
+on:
+  workflow_dispatch:
+    inputs:
+      expected_master_sha:
+        description: Exact merged master SHA approved for this staging deployment
+        required: true
+        type: string
+      confirmation:
+        description: Type DEPLOY_COMMUNITY_STAGE_ONCE
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: community-staging-one-shot
+  cancel-in-progress: false
+
+env:
+  STAGE_SOURCE_SHA: b86d94791ceeab5906ed965ec7f1c64156df6813
+  STAGE_WORKER: toolsmaya-community-staging
+  STAGE_ORIGIN: https://toolsmaya-community-staging.paresh101p7744.workers.dev
+  STAGE_PUBLIC_SITEKEY: 0x4AAAAAAHN1iHFYdYwvVu9z
+  WRANGLER_SEND_METRICS: 'false'
+
+jobs:
+  verify:
+    name: Verify exact owner dispatch and immutable stage source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      master_sha: ${{ steps.guard.outputs.master_sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reject other refs, actors, reruns and prior attempts
+        id: guard
+        env:
+          EXPECTED_MASTER_SHA: ${{ inputs.expected_master_sha }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = paresh101p-jpg/ToolsMaya
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          test "$GITHUB_REF" = refs/heads/master
+          test "$GITHUB_ACTOR" = paresh101p-jpg
+          test "$GITHUB_TRIGGERING_ACTOR" = paresh101p-jpg
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$CONFIRMATION" = DEPLOY_COMMUNITY_STAGE_ONCE
+          [[ "$EXPECTED_MASTER_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$EXPECTED_MASTER_SHA" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_MASTER_SHA"
+          test "$(gh api repos/paresh101p-jpg/ToolsMaya/git/ref/heads/master --jq .object.sha)" = "$EXPECTED_MASTER_SHA"
+          git merge-base --is-ancestor "$STAGE_SOURCE_SHA" "$EXPECTED_MASTER_SHA"
+          git diff --exit-code "$STAGE_SOURCE_SHA" "$EXPECTED_MASTER_SHA" -- \
+            cloudflare/community-worker/worker.mjs \
+            cloudflare/community-worker/core.mjs \
+            cloudflare/community-worker/staging-client.mjs \
+            cloudflare/navigation-worker/worker.mjs \
+            tools_catalog_lite.json
+          # A previous dispatch of this one-use workflow blocks all automatic
+          # retries, even if its outcome was uncertain. Never rerun a deployment.
+          prior="$RUNNER_TEMP/community-prior-runs.json"
+          gh api --method GET repos/paresh101p-jpg/ToolsMaya/actions/workflows/community-staging-deploy.yml/runs \
+            -f event=workflow_dispatch -f branch=master -F per_page=100 > "$prior"
+          jq -e --argjson id "$GITHUB_RUN_ID" \
+            '.total_count <= 100 and ([.workflow_runs[] | select(.id < $id)] | length == 0)' \
+            "$prior" >/dev/null
+          rm -f "$prior"
+          printf 'master_sha=%s\n' "$EXPECTED_MASTER_SHA" >> "$GITHUB_OUTPUT"
+          echo 'Exact master, stage source and one-shot manual dispatch verified.'
+
+  deploy:
+    name: Deploy only isolated workers.dev staging and verify
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: toolsmaya-community-staging
+      url: https://toolsmaya-community-staging.paresh101p7744.workers.dev
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ needs.verify.outputs.master_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Prepare exact credential-free isolated stage bundle
+        env:
+          EXPECTED_MASTER_SHA: ${{ needs.verify.outputs.master_sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_MASTER_SHA"
+          git merge-base --is-ancestor "$STAGE_SOURCE_SHA" "$EXPECTED_MASTER_SHA"
+          stage="$RUNNER_TEMP/community-stage"
+          test ! -e "$stage"
+          mkdir -p "$stage/cloudflare/community-worker/stage-assets" "$stage/cloudflare/navigation-worker"
+          for file in tools_catalog_lite.json cloudflare/navigation-worker/worker.mjs \
+            cloudflare/community-worker/worker.mjs cloudflare/community-worker/core.mjs \
+            cloudflare/community-worker/staging-client.mjs; do
+            git show "$STAGE_SOURCE_SHA:$file" > "$stage/$file"
+          done
+          grep -Fq 'const PRODUCTION_ALLOWED=false;' "$stage/cloudflare/community-worker/worker.mjs"
+          assets="$stage/cloudflare/community-worker/stage-assets"
+          cp "$stage/tools_catalog_lite.json" "$assets/tools_catalog_lite.json"
+          cp "$stage/cloudflare/community-worker/staging-client.mjs" "$assets/staging-client.mjs"
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const [dir, sitekey]=process.argv.slice(1);
+            const catalog=JSON.parse(fs.readFileSync(dir+"/tools_catalog_lite.json","utf8"));
+            const slug=catalog.tools.find(x=>x.status==="live")?.slug;
+            if(!/^[a-z0-9-]+$/.test(slug||"")) throw Error("Invalid fixture slug");
+            fs.writeFileSync(dir+"/config.js","export const SITEKEY="+JSON.stringify(sitekey)+";export const TEST_SLUG="+JSON.stringify(slug)+";\n");
+          ' "$assets" "$STAGE_PUBLIC_SITEKEY"
+          cat > "$assets/index.html" <<'HTML'
+          <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Isolated community verification</title><body style="font:16px system-ui;padding:24px;max-width:680px;margin:auto"><h1>Isolated ToolsMaya community verification</h1><p>Test data only. No live website, app, Firebase, production analytics or email is connected. Buttons submit synthetic events to this separate disposable stage.</p><button id="view">1. Test view</button> <button id="replay" disabled>2. Replay exact view</button> <button id="rating">3. Test rating</button> <button id="suggest">4. Test suggestion</button><pre id="result" role="status">Ready</pre><script type="module" src="./browser.js"></script></body></html>
+          HTML
+          cat > "$assets/browser.js" <<'JS'
+          import {createCommunityClient} from './staging-client.mjs';
+          import {SITEKEY,TEST_SLUG} from './config.js';
+          const output=document.querySelector('#result');let lastView=null;
+          const client=createCommunityClient({sitekey:SITEKEY});
+          function show(v){output.textContent=JSON.stringify(v,null,2);}
+          async function run(id,fn){const b=document.getElementById(id);b.disabled=true;try{show(await fn());}catch(e){show({error:e.message});}finally{b.disabled=false;}}
+          document.querySelector('#view').onclick=()=>run('view',async()=>{const x=await client('view',{slug:TEST_SLUG});lastView=x.id;document.querySelector('#replay').disabled=false;return x;});
+          document.querySelector('#replay').onclick=()=>run('replay',async()=>{if(!lastView)throw Error('Submit view first');const r=await fetch('/api/community/event',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'content-type':'application/json'},body:JSON.stringify({event:{event:lastView,kind:'view',slug:TEST_SLUG},challenge:''})});return {status:r.status,result:await r.json()};});
+          document.querySelector('#rating').onclick=()=>run('rating',()=>client('rating',{slug:TEST_SLUG,rating:4,name:'STAGING FIXTURE',comment:'Synthetic verification only'}));
+          document.querySelector('#suggest').onclick=()=>run('suggest',()=>client('suggestion',{toolName:'STAGING FIXTURE',type:'update',email:'',message:'Synthetic verification only'}));
+          JS
+          cat > "$assets/_headers" <<'HEADERS'
+          /*
+            X-Robots-Tag: noindex, nofollow, noarchive
+            Cache-Control: private, no-store
+            X-Content-Type-Options: nosniff
+            Referrer-Policy: no-referrer
+            Content-Security-Policy: default-src 'none'; script-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+          HEADERS
+          cat > "$stage/cloudflare/community-worker/wrangler.staging.jsonc" <<'JSON'
+          {
+            "name": "toolsmaya-community-staging",
+            "main": "worker.mjs",
+            "compatibility_date": "2026-12-31",
+            "workers_dev": true,
+            "preview_urls": false,
+            "vars": {
+              "COMMUNITY_MODE": "staging",
+              "COMMUNITY_ORIGIN": "https://toolsmaya-community-staging.paresh101p7744.workers.dev"
+            },
+            "durable_objects": {
+              "bindings": [
+                {"name": "COMMUNITY_STATE", "class_name": "CommunityState"}
+              ]
+            },
+            "exports": {
+              "CommunityState": {"type": "durable-object", "storage": "sqlite"}
+            },
+            "assets": {"directory": "./stage-assets", "run_worker_first": ["/api/community/*"]},
+            "observability": {"enabled": false}
+          }
+          JSON
+          test "$STAGE_WORKER" = toolsmaya-community-staging
+          test "$STAGE_ORIGIN" = https://toolsmaya-community-staging.paresh101p7744.workers.dev
+          echo 'Exact stage-only files prepared without credentials.'
+      - name: Install pinned Wrangler and prove dry run without credentials
+        run: |
+          set -euo pipefail
+          unset CLOUDFLARE_API_TOKEN CLOUDFLARE_API_KEY CLOUDFLARE_EMAIL CLOUDFLARE_ACCOUNT_ID
+          npm install --prefix "$RUNNER_TEMP/community-wrangler" --no-save --ignore-scripts --no-audit --no-fund wrangler@4.177.0
+          "$RUNNER_TEMP/community-wrangler/node_modules/.bin/wrangler" deploy \
+            --dry-run --config "$RUNNER_TEMP/community-stage/cloudflare/community-worker/wrangler.staging.jsonc" \
+            --outdir "$RUNNER_TEMP/community-stage-dry-run"
+      - name: Recheck master before any provider credential use
+        env:
+          EXPECTED_MASTER_SHA: ${{ needs.verify.outputs.master_sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_REF" = refs/heads/master
+          test "$(git rev-parse HEAD)" = "$EXPECTED_MASTER_SHA"
+          test "$(gh api repos/paresh101p-jpg/ToolsMaya/git/ref/heads/master --jq .object.sha)" = "$EXPECTED_MASTER_SHA"
+          # Only the pre-existing blank staging Worker may be changed.
+          status=$(curl --silent --show-error --max-time 20 --output "$RUNNER_TEMP/community-before.html" --write-out '%{http_code}' "$STAGE_ORIGIN/")
+          test "$status" = 200
+          if grep -Fq 'Isolated ToolsMaya community verification' "$RUNNER_TEMP/community-before.html"; then
+            echo 'Stage already contains this deployment; refusing another publish.'
+            exit 1
+          fi
+          rm -f "$RUNNER_TEMP/community-before.html"
+      - name: Deploy exact isolated Worker once
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_COMMUNITY_STAGING_EDITOR_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CF_COMMUNITY_STAGING_ACCOUNT_ID || secrets.CF_COMMUNITY_STAGING_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          set +x
+          test -n "$CLOUDFLARE_API_TOKEN"
+          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-fA-F]{32}$ ]]
+          cfg="$RUNNER_TEMP/community-stage/cloudflare/community-worker/wrangler.staging.jsonc"
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const c=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));
+            if(c.name!=="toolsmaya-community-staging" || c.vars.COMMUNITY_MODE!=="staging" ||
+              c.vars.COMMUNITY_ORIGIN!=="https://toolsmaya-community-staging.paresh101p7744.workers.dev" ||
+              c.workers_dev!==true || c.preview_urls!==false || c.routes || c.route || c.env ||
+              c.exports.CommunityState.storage!=="sqlite") throw Error("Unexpected target");
+          ' "$cfg"
+          # No retry. Existing Worker-specific token; keep dashboard runtime secrets.
+          "$RUNNER_TEMP/community-wrangler/node_modules/.bin/wrangler" deploy --config "$cfg" --keep-vars
+      - name: Verify isolated route and authenticated empty snapshot
+        env:
+          CF_COMMUNITY_STAGING_SNAPSHOT_SECRET: ${{ secrets.CF_COMMUNITY_STAGING_SNAPSHOT_SECRET }}
+        run: |
+          set -euo pipefail
+          set +x
+          test -n "$CF_COMMUNITY_STAGING_SNAPSHOT_SECRET"
+          page="$RUNNER_TEMP/community-stage-landing.html"
+          snapshot="$RUNNER_TEMP/community-stage-snapshot.json"
+          trap 'rm -f "$page" "$snapshot"' EXIT
+          matched=0
+          for attempt in 1 2 3 4 5; do
+            if curl --silent --show-error --fail --max-time 20 --output "$page" "$STAGE_ORIGIN/" &&
+              grep -Fq 'Isolated ToolsMaya community verification' "$page"; then matched=1; break; fi
+            sleep 3
+          done
+          test "$matched" = 1
+          test "$(curl --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}' "$STAGE_ORIGIN/api/community/snapshot")" = 403
+          test "$(curl --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}' \
+            --header 'Origin: https://invalid.example' --header 'Content-Type: application/json' \
+            --data '{"challenge":"never-used"}' "$STAGE_ORIGIN/api/community/session")" = 403
+          test "$(curl --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}' \
+            --header "Origin: $STAGE_ORIGIN" --header 'Content-Type: application/json' \
+            --data '{"event":{},"challenge":""}' "$STAGE_ORIGIN/api/community/event")" = 401
+          curl --silent --show-error --fail --max-time 20 --output "$snapshot" \
+            --header "Authorization: Bearer $CF_COMMUNITY_STAGING_SNAPSHOT_SECRET" "$STAGE_ORIGIN/api/community/snapshot"
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const s=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));
+            if(s.schema!==1 || !Number.isSafeInteger(s.generatedAt) ||
+              Object.keys(s).sort().join(",")!=="generatedAt,live,ratings,reviews,schema,stats" ||
+              [s.stats,s.ratings,s.reviews,s.live].some(x=>!x||Array.isArray(x)||typeof x!=="object"||Object.keys(x).length!==0))
+              throw Error("Expected fresh isolated stage snapshot");
+          ' "$snapshot"
+          echo 'PASS: isolated workers.dev landing, denied requests, authenticated empty stage snapshot. Real Turnstile synthetic browser event tests remain manual.'
