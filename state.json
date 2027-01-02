@@ -91,7 +91,11 @@
           }
         },
         "fbStory:prepare": {
-          "status": "inflight"
+          "status": "done",
+          "value": {
+            "id": "122110330989583302",
+            "suffix": "photo_stories"
+          }
         }
       }
     }
