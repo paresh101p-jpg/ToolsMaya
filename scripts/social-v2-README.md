@@ -149,3 +149,10 @@ schedule change. After successful canary, enable the new recurring workflow
 only once its separately reviewed scheduling/cutover and Reel Story path
 are ready, keeping legacy disabled to prevent duplicates. The canary expires
 today even if it never ran.
+
+Image metadata checks use a dependency-free Node JPEG marker/dimension reader,
+with exact SHA/byte count and framing validation. Before canary credentials or
+ledger writes, the owner/date/SHA guarded job reads all three real approved
+image variants and verifies their bytes. The publisher rechecks the feed and
+Story assets. No ffmpeg or ffprobe is required for image publishing; the
+future Reel workflow must explicitly provide ffprobe for video metadata.

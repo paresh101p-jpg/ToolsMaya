@@ -33,7 +33,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: node --test scripts/social-slot-engine.test.mjs scripts/social-pages-manifest.test.mjs scripts/maya-meta-permission-check.test.mjs scripts/social-canary-guard.test.mjs
+      - run: node --test scripts/social-slot-engine.test.mjs scripts/social-pages-manifest.test.mjs scripts/maya-meta-permission-check.test.mjs scripts/social-canary-guard.test.mjs scripts/social-jpeg-probe.test.mjs
       - name: Validate exact scoped owner/date and paused legacy workflow with no Meta access
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -44,6 +44,7 @@ jobs:
           MAYA_SOCIAL_SCOPES_VERIFIED: 'true'
         run: |
           node --input-type=module -e 'import {canaryAuthorized,verifyLegacyPaused} from "./scripts/social-canary-guard.mjs"; if (!canaryAuthorized(process.env)) throw Error("Canary guard blocked"); await verifyLegacyPaused({credential:process.env.GITHUB_TOKEN}); console.log("Exact one-time canary guard PASS; no Meta credential used");'
+          node scripts/social-runner-v2.mjs --verify-canary-media .
   canary:
     needs: guard
     if: github.event_name == 'workflow_dispatch' && github.repository == 'paresh101p-jpg/ToolsMaya' && github.actor == 'paresh101p-jpg' && github.triggering_actor == 'paresh101p-jpg' && github.ref == 'refs/heads/master' && github.run_attempt == 1 && inputs.confirmation == 'PUBLISH_IMAGE_COMPRESSOR_ONCE' && inputs.expected_sha == github.sha
@@ -66,8 +67,8 @@ jobs:
           ref: social-publish-ledger-v2
           path: _social-ledger
           persist-credentials: true
-      - name: Verify image metadata reader
-        run: ffprobe -version > /dev/null
+      - name: Verify dependency-free JPEG metadata reader (offline)
+        run: node --test scripts/social-jpeg-probe.test.mjs
       - name: One approved Image Compressor feed and separate Stories (no retry)
         env:
           GITHUB_TOKEN: ${{ github.token }}
