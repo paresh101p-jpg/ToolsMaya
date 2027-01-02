@@ -12,13 +12,13 @@ const bundle=await build({entryPoints:[fileURLToPath(new URL('./worker.mjs',impo
 const store=fs.mkdtempSync(path.join(os.tmpdir(),'community-worker-emulator-'));
 const {privateKey,publicKey}=generateKeyPairSync('rsa',{modulusLength:2048});
 const jwk={...publicKey.export({format:'jwk'}),kid:'local-emulator-fixture',alg:'RS256',use:'sig'};
-const secret='isolated-emulator-only-secret-not-production-abcdef';
+const secret=crypto.randomUUID()+crypto.randomUUID(),challengeFixture=crypto.randomUUID();
 const used=new Set();let intercepted=0,catalogFetches=0;
 const catalog=JSON.parse(fs.readFileSync(fileURLToPath(new URL('../../tools_catalog_lite.json',import.meta.url)),'utf8')),future='isolated-future-tool-fixture';
 const outboundService=async request=>{
  intercepted++;
  if(request.url==='https://challenges.cloudflare.com/turnstile/v0/siteverify'){
-  const p=await request.json();assert.equal(p.secret,'fixture-only-turnstile');const [action,id]=p.response.split(':');
+  const p=await request.json();assert.equal(p.secret,challengeFixture);const [action,id]=p.response.split(':');
   if(!id||used.has(id))return Response.json({success:false,'error-codes':['timeout-or-duplicate']});
   used.add(id);return Response.json({success:true,hostname:'staging.invalid',action});
  }
@@ -26,7 +26,7 @@ const outboundService=async request=>{
  if(request.url==='https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com')return Response.json({keys:[jwk]},{headers:{'cache-control':'max-age=300'}});
  throw Error('Unexpected outbound request blocked: '+request.url);
 };
-const opts={workers:[{name:'community-local-only',modules:true,script:bundle.outputFiles[0].text,compatibilityDate:'2026-12-31',bindings:{COMMUNITY_MODE:'staging',COMMUNITY_ORIGIN:'https://staging.invalid',COMMUNITY_SESSION_SECRET:secret,COMMUNITY_SNAPSHOT_SECRET:secret,TURNSTILE_SECRET:'fixture-only-turnstile'},durableObjects:{COMMUNITY_STATE:{className:'CommunityState',useSQLite:true}},outboundService}],resourcePersistencePath:store,telemetry:{enabled:false}};
+const opts={workers:[{name:'community-local-only',modules:true,script:bundle.outputFiles[0].text,compatibilityDate:'2026-12-31',bindings:{COMMUNITY_MODE:'staging',COMMUNITY_ORIGIN:'https://staging.invalid',COMMUNITY_SESSION_SECRET:secret,COMMUNITY_SNAPSHOT_SECRET:secret,TURNSTILE_SECRET:challengeFixture},durableObjects:{COMMUNITY_STATE:{className:'CommunityState',useSQLite:true}},outboundService}],resourcePersistencePath:store,telemetry:{enabled:false}};
 let mf=new Miniflare(convertV4MiniflareOptions(opts));
 const request=(p,data,headers={},method=data?'POST':'GET')=>mf.dispatchFetch('https://staging.invalid/api/community/'+p,{method,headers:{origin:'https://staging.invalid','content-type':'application/json','cf-connecting-ip':'192.0.2.1',...headers},...(data?{body:JSON.stringify(data)}:{})});
 const jwt=(email='paresh10p@gmail.com')=>{const now=Math.floor(Date.now()/1000),enc=o=>Buffer.from(JSON.stringify(o)).toString('base64url'),body=enc({alg:'RS256',kid:jwk.kid})+'.'+enc({iss:'https://securetoken.google.com/toolsmaya-web-46cb8',aud:'toolsmaya-web-46cb8',email,email_verified:true,sub:'fixture-owner',user_id:'fixture-owner',iat:now,auth_time:now,exp:now+1800,firebase:{sign_in_provider:'google.com'}});return body+'.'+createSign('RSA-SHA256').update(body).sign(privateKey).toString('base64url');};

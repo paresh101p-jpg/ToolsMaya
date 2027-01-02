@@ -2,6 +2,7 @@
 import catalogData from '../../tools_catalog_lite.json' with {type:'json'};
 import {verifyOwner} from '../navigation-worker/worker.mjs';
 import {CommunityStore,normalizeEvent,readBody,response,verifyTurnstile,mintSession,verifySession,hmac,equal} from './core.mjs';
+const PRODUCTION_ALLOWED=false; // Staging PR cannot accept production routes.
 const CATALOG=new Set(catalogData.tools.map(x=>x.slug));
 const syntaxCatalog={has:s=>typeof s==='string'&&/^[a-z0-9-]{1,120}$/.test(s)};
 const validCatalog=raw=>{if(!Array.isArray(raw?.tools)||!raw.tools.length||raw.tools.length>5000)return null;const values=raw.tools.filter(x=>x?.status==='live').map(x=>x.slug);return values.length&&values.every(s=>syntaxCatalog.has(s))&&new Set(values).size===values.length?values:null;};
@@ -11,7 +12,7 @@ const auth=req=>/^Bearer (.+)$/.exec(req.headers.get('authorization')||'')?.[1]|
 const cookie=req=>(req.headers.get('cookie')||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(COOKIE+'='))?.slice(COOKIE.length+1)||'';
 const same=req=>req.headers.get('content-type')?.split(';')[0].trim().toLowerCase()==='application/json';
 const post=req=>req.method==='POST'&&same(req);
-function config(env){const {COMMUNITY_ORIGIN:origin,COMMUNITY_MODE:mode}=env;if(!['staging','production'].includes(mode)||typeof origin!=='string'||new URL(origin).origin!==origin||!origin.startsWith('https://')||mode==='production'&&origin!=='https://toolsmaya.com'||mode==='staging'&&origin==='https://toolsmaya.com')throw Error('configuration unavailable');return {origin,mode,hostname:new URL(origin).hostname};}
+function config(env){const {COMMUNITY_ORIGIN:origin,COMMUNITY_MODE:mode}=env;if(!['staging','production'].includes(mode)||typeof origin!=='string'||new URL(origin).origin!==origin||!origin.startsWith('https://')||mode==='production'&&(!PRODUCTION_ALLOWED||origin!=='https://toolsmaya.com')||mode==='staging'&&origin==='https://toolsmaya.com')throw Error('configuration unavailable');return {origin,mode,hostname:new URL(origin).hostname};}
 export function createHandler({fetcher=fetch,verifyOwnerFn=verifyOwner,now=Date.now}={}){
  return async function handle(req,env){
   try{

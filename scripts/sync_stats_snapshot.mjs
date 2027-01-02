@@ -8,7 +8,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createSign } from 'node:crypto';
 import { validSnapshot, normalizeReadTime, fullRefresh, optionsFor, mergeSnapshot, mayAttempt, REFRESH_MS } from './stats-snapshot-core.mjs';
-import { validGateway, monotonicGateway, sourceParts, recoverGateway, mergeCommunity, COMMUNITY_HISTORY_REQUIRED } from './community-snapshot-overlay.mjs';
 
 const FS_PROJECT = 'toolsmaya-web-46cb8';
 const pagesProduction=process.env.MAYA_HOSTING_PROVIDER==='cloudflare-pages';
@@ -16,8 +15,6 @@ if(pagesProduction&&process.env.FIRESTORE_SNAPSHOT_AUTH_REQUIRED!=='true')throw 
 const FS_KEY = process.env.FIREBASE_API_KEY || '';
 const FS_BASE = `https://firestore.googleapis.com/v1/projects/${FS_PROJECT}/databases/(default)/documents`;
 const OUT_FILE = path.resolve(process.cwd(), 'assets/stats-snapshot.json');
-const gatewayRequested=pagesProduction&&(COMMUNITY_HISTORY_REQUIRED||process.env.MAYA_COMMUNITY_SNAPSHOT_ENABLED==='true');
-const gatewayParts=Object.create(null);
 
 const STATE_FILE=path.resolve('scripts/.snapshot-state/state.json');
 const state=(()=>{try{const x=JSON.parse(fs.readFileSync(STATE_FILE,'utf8'));return x&&typeof x==='object'&&!Array.isArray(x)?x:{};}catch{return {};}})();
@@ -109,21 +106,15 @@ async function runQuery(collection, fields, options = {}, readTime) {
 async function previousSnapshot(file,field,valid,interval){
   let prior;
   const accept=value=>{
-    try {
-      const {legacy,gateway}=sourceParts(field,value);
-      if(!valid(legacy))return;
-      if(gateway&&(!gatewayParts[field]||gateway.generatedAt>gatewayParts[field].generatedAt))gatewayParts[field]=gateway;
-      if(!prior||legacy.generatedAt>prior.generatedAt||(legacy.generatedAt===prior.generatedAt&&legacy.schema===2&&prior.schema!==2))prior=legacy;
-    } catch { /* Corrupt overlay is never used as Firebase baseline. */ }
+    if(valid(value)&&(!prior||value.generatedAt>prior.generatedAt||
+      (value.generatedAt===prior.generatedAt&&value.schema===2&&prior.schema!==2)))prior=value;
   };
   try{accept(JSON.parse(fs.readFileSync(file,'utf8')));}catch{}
   accept(state[field]?.snapshot);
   const relative=path.relative(process.cwd(),file).split(path.sep).join('/');
   for(const origin of pagesProduction?['https://toolsmaya.com']:['https://toolsmaya.com','https://'+FS_PROJECT+'.web.app']){
     // Cloudflare first. Only contact origin if local/CDN copies are stale/missing.
-    // Once activated, Pages reads the CDN on approved builds to recover separated overlay state,
-    // even if CI cache was discarded. No extra Firestore queries.
-    if(prior&&Date.now()-prior.generatedAt<interval&&!gatewayRequested&&!state.gateway?.snapshot&&!Object.keys(gatewayParts).length)break;
+    if(prior&&Date.now()-prior.generatedAt<interval)break;
     try{
       const res=await fetch(origin+'/'+relative,{redirect:'error',signal:AbortSignal.timeout(8000)});
       if(res.ok)accept(await res.json());
@@ -281,37 +272,9 @@ async function festival(){
  }
  if(!previous)throw Error('No valid festival snapshot during cooldown');publish(out,previous);console.log('festival snapshot: '+previous.schedules.length+' schedules');
 }
-async function publishCommunityOverlay(){
- const recovered=recoverGateway(gatewayParts,slugs),cached=state.gateway?.snapshot;
- let prior=validGateway(cached,slugs)?cached:null;
- if(recovered&&(!prior||recovered.generatedAt>=prior.generatedAt))prior=monotonicGateway(prior,recovered,slugs);
- if(!prior&&Object.keys(gatewayParts).length)throw Error('Cannot safely recover all prior community snapshot components');
- let gateway=prior,now=Date.now();
- if(gatewayRequested&&mayAttempt(prior,state.gateway?.attemptedAt,REFRESH_MS,now)){
-  record('gateway',prior,now);
-  try{
-   const token=process.env.MAYA_COMMUNITY_SNAPSHOT_SECRET;
-   if(typeof token!=='string'||token.length<32)throw Error('Missing community export credential');
-   const r=await fetch('https://toolsmaya.com/api/community/snapshot',{headers:{Authorization:'Bearer '+token},cache:'no-store',signal:AbortSignal.timeout(8000),redirect:'error'});
-   if(!r.ok)throw Error('Community export unavailable');
-   const raw=await r.text();if(Buffer.byteLength(raw)>8*1024*1024)throw Error('Community export size limit');
-   gateway=monotonicGateway(prior,JSON.parse(raw),slugs);
-  } catch { if(!prior)throw Error('Protected community export required; activation blocked');console.warn('Community export unavailable; retaining last verified data'); }
-  record('gateway',gateway,now);
- }
- if(gatewayRequested&&!gateway)throw Error('Protected community data is missing');
- if(!gateway)return;
- // Existing top-level file shape stays compatible with old Android versions.
- // Even after disabling new submissions, preserve verified historical overlay totals.
- for(const [field,file] of [['stats','stats-snapshot'],['reviews','reviews-snapshot'],['live','suggestions-status']]){
-  const out=path.resolve('assets',file+'.json'),legacy=JSON.parse(fs.readFileSync(out,'utf8'));
-  publish(out,mergeCommunity(field,legacy,gateway));
- }
- console.log('Verified community overlay merged without Firestore writes');
-}
 if(process.argv.includes('--auth-check-only')){
  if(!pagesProduction||process.env.FIRESTORE_SNAPSHOT_AUTH_REQUIRED!=='true')throw Error('Explicit Pages authenticated bootstrap required');
  const headers=await authHeaders();if(!headers.Authorization)throw Error('No authenticated snapshot access');await serverReadTime();console.log('Authenticated Pages snapshot probe passed (one bounded read)');
 }else{
- await main();await community('reviews-snapshot', 'reviews', buildReviews);await community('suggestions-status', 'live', buildLive);await publishCommunityOverlay();if(pagesProduction)await festival();
+ await main();await community('reviews-snapshot', 'reviews', buildReviews);await community('suggestions-status', 'live', buildLive);if(pagesProduction)await festival();
 }

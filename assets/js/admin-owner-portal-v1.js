@@ -2,19 +2,16 @@
 (() => {
   const session=window.ToolsMayaOwnerSession,gate=document.getElementById('gate'),portal=document.getElementById('portal'),status=document.getElementById('status'),login=document.getElementById('login'),host=document.getElementById('panels');
   if(!session)return status.textContent='Secure owner portal is available only on the canonical URL.';
-  const communityInboxEnabled=false; // Activate only with verified gateway and snapshot integration.
-  const panelNames=communityInboxEnabled?['festival','analytics','suggestions']:['festival','analytics'];
-  const inboxButton=document.querySelector('[data-panel=suggestions]');if(inboxButton)inboxButton.hidden=!communityInboxEnabled;
   const requested=new URLSearchParams(location.search).get('panel');
-  let initialPanel=panelNames.includes(requested)?requested:null,authorized=false;
+  let initialPanel=['festival','analytics'].includes(requested)?requested:null,authorized=false;
   if(location.search||location.hash)history.replaceState(null,'','/Paresh101p');
   const frames=new Map();
   function openPanel(name){
-    if(!authorized||!panelNames.includes(name))return;
+    if(!authorized||!['festival','analytics'].includes(name))return;
     document.getElementById('empty').hidden=true;
     for(const b of document.querySelectorAll('[data-panel]'))b.setAttribute('aria-selected',String(b.dataset.panel===name));
     if(!frames.has(name)){
-      const f=document.createElement('iframe');f.title=name==='festival'?'Festival Studio':name==='analytics'?'Analytics':'Suggestions';f.referrerPolicy='no-referrer';
+      const f=document.createElement('iframe');f.title=name==='festival'?'Festival Studio':'Analytics';f.referrerPolicy='no-referrer';
       f.src='/admin-panels/'+name;frames.set(name,f);host.appendChild(f);
     }
     for(const [key,f] of frames){f.hidden=key!==name;try{f.contentWindow?.postMessage({type:'toolsmaya-panel-visibility',active:key===name},location.origin);}catch{}}

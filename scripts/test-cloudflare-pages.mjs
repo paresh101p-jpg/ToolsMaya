@@ -48,13 +48,13 @@ for(const p of ['/assets/story/world-time-converter/input-390.png','/assets/stor
 const settings=await (await ok('/__/firebase/init.json')).json();
 check(settings.projectId==='toolsmaya-web-46cb8'&&settings.authDomain==='toolsmaya-web-46cb8.firebaseapp.com','admin auth project changed');
 const portal=await ok('/Paresh101p');check((await portal.text()).includes('admin-owner-portal-v1.js'),'Owner portal absent');
-for(const p of ['/admin-panels/festival','/admin-panels/analytics','/admin-panels/suggestions']){const r=await ok(p);check(/noarchive/.test(r.headers.get('x-robots-tag')||''),'Private panel noarchive missing '+p);check(/no-store/.test(r.headers.get('cache-control')||''),'Private panel cacheable '+p);}
+for(const p of ['/admin-panels/festival','/admin-panels/analytics']){const r=await ok(p);check(/noarchive/.test(r.headers.get('x-robots-tag')||''),'Private panel noarchive missing '+p);check(/no-store/.test(r.headers.get('cache-control')||''),'Private panel cacheable '+p);}
 for(const p of ['/admin-login','/admin-login.html','/admin-festival','/admin-festival-studio','/admin-festival-studio.html','/admin','/admin.html','/admin-analytics','/admin-analytics.html','/paresh101p']){
  const r=await req(p);check(r.status>=300&&r.status<400,'Old admin route not redirected '+p);
  const location=new URL(r.headers.get('location'),base);check(location.pathname==='/Paresh101p','Old admin route does not target portal '+p);
  check(/noindex/.test(r.headers.get('x-robots-tag')||'')&&/noarchive/.test(r.headers.get('x-robots-tag')||''),'Old admin redirect indexing policy '+p);check(/no-store/.test(r.headers.get('cache-control')||''),'Old admin redirect cacheable '+p);
 }
-for(const p of ['/assets/js/admin-festival-studio.js','/assets/js/admin-analytics.js','/assets/js/admin-owner-auth-v1.js','/assets/js/admin-owner-portal-v1.js','/assets/js/admin-google-analytics-v1.js','/assets/js/admin-community-suggestions-v1.js']){const r=await ok(p);check(/no-store/.test(r.headers.get('cache-control')||''),'Admin script cacheable '+p);}
+for(const p of ['/assets/js/admin-festival-studio.js','/assets/js/admin-analytics.js','/assets/js/admin-owner-auth-v1.js','/assets/js/admin-owner-portal-v1.js','/assets/js/admin-google-analytics-v1.js']){const r=await ok(p);check(/no-store/.test(r.headers.get('cache-control')||''),'Admin script cacheable '+p);}
 if(fs.existsSync('admin-suggestion-approve.html')){
  const r=await ok('/admin-suggestion-approve?id=demo'),html=await r.text();
  check(html.includes('Confirm: mark this suggestion live')&&html.includes('admin-suggestion-approve-v1.js'),'Approval UI missing');
@@ -90,10 +90,6 @@ else{
   check(h.status===200&&/noindex/.test(h.headers.get('x-robots-tag')||'')&&/noarchive/.test(h.headers.get('x-robots-tag')||''),'Panel indexing '+p);
   check(c.includes(api)&&/frame-ancestors 'self'/.test(c)&&!/connect-src[^;]+ https:;/.test(c),'Private panel CSP '+p);
  }
- const suggestionsPanel=await hostReq('toolsmaya.com','/admin-panels/suggestions'),suggestionCsp=suggestionsPanel.headers.get('content-security-policy')||'';
- check(suggestionsPanel.status===200&&/noindex/.test(suggestionsPanel.headers.get('x-robots-tag')||'')&&/no-store/.test(suggestionsPanel.headers.get('cache-control')||''),'Private suggestions panel policy');
- check(/connect-src 'self'\s*;/.test(suggestionCsp)&&/frame-ancestors 'self'/.test(suggestionCsp),'Suggestions panel must be same-origin only');
-
  if(fs.existsSync('admin-suggestion-approve.html')){
   const review=await hostReq('toolsmaya.com','/admin-suggestion-approve?id=demo');
   check(review.status===200&&/noindex/.test(review.headers.get('x-robots-tag')||''),'Canonical approval page index policy');
