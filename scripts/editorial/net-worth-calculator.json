@@ -5,7 +5,7 @@
   "headline": "How to Calculate Net Worth and Read the Number Clearly",
   "published": "2026-12-07",
   "updated": "2027-01-02",
-  "sourceSha256": "61fa94641b03ccc1e2621905ff7ca7111e424df992dc27718190a8f285324116",
+  "sourceSha256": "5f68d158cfeda7e700dd159db57efdcc0ea972bc3395ca8c3e8dae4ef535e3f8",
   "landing": {
     "title": "Net Worth Calculator",
     "description": "Calculate net worth, debt-to-asset ratio, and liquid net worth from your assets and debts. Private, browser-based, and free.",
@@ -58,62 +58,57 @@
   },
   "sections": [
     {
-      "heading": "What net worth means in plain terms",
+      "heading": "What belongs on your balance sheet?",
       "paragraphs": [
-        "Net worth is the gap between what you own and what you owe. If your assets are worth more than your debts, your net worth is positive. If your debts are larger, the number is negative.",
-        "The Federal Reserve tracks household assets and liabilities in its Financial Accounts data, which is the same basic idea behind a personal net worth snapshot. Our calculator uses your numbers to show that snapshot clearly, without storing them on a server.",
-        "A single net worth number is useful, but it can hide details. That's why this tool also shows your debt-to-asset ratio and a liquid net worth view."
+        "A car in the driveway is an asset. The loan you took out to buy it is a debt. Enter both, not just the difference between them. Otherwise your net worth might look right while your debt-to-asset ratio tells the wrong story.",
+        "Use current balances rather than what you originally paid. Check your bank and investment statements, estimate what your car or home could sell for, and look up the outstanding principal on each loan. The Federal Reserve uses the same assets-and-liabilities distinction in its household balance sheets."
       ]
     },
     {
-      "heading": "How to use this net worth calculator",
+      "heading": "Make the first snapshot easy to check",
       "paragraphs": [
-        "Start with the asset fields: cash and bank balances, investments, property value, vehicles, and other assets. Then enter liabilities such as credit cards, personal or car loans, a mortgage, student loans, and other debt.",
-        "Use 0 for any category that doesn't apply. If a field is blank or negative, the tool stops and asks you to fix it so the result stays honest.",
-        "After you enter the numbers, you'll see total assets, total liabilities, net worth, debt-to-asset ratio, and liquid net worth. The breakdown table shows how much each category contributes."
+        "Pick a currency first. The menu changes how amounts are displayed, not their exchange value. If you hold accounts in different currencies, convert each balance into one currency before entering it.",
+        "Type a zero into any category you do not use. You can enter two decimal places and up to one trillion in each field. Leaving a box empty, entering a negative balance, or using too many decimal places removes the old result until you correct the entry.",
+        "Check the category table before saving anything. Its share column shows each asset as a percentage of all assets, and each debt as a percentage of all liabilities. That makes it easier to spot a misplaced digit."
       ]
     },
     {
-      "heading": "A tested example",
+      "heading": "Why three numbers can tell different stories",
       "paragraphs": [
-        "Let's use a simple US-style example. You enter cash $15,000, investments $45,000, property $0, vehicles $12,000, and other assets $0. That gives total assets of $72,000.",
-        "Then you enter a credit card balance of $3,000, a personal or car loan of $8,000, and $0 for mortgage, student loan, and other debt. Total liabilities come out to $11,000.",
-        "The result is a net worth of $61,000. The debt-to-asset ratio is 15.3% because $11,000 divided by $72,000 is 0.1528. Liquid net worth is $49,000 because cash plus investments ($60,000) minus total liabilities ($11,000) leaves $49,000."
+        "Imagine that most of your wealth is in your home. Your overall net worth can be positive even if your bank account is nearly empty. The liquid figure uses only cash and investments, less all of your listed debts. It excludes the home and vehicle values.",
+        "A debt-to-asset ratio above 100% means debts exceed assets. If you have no assets but still owe money, there is no meaningful finite ratio. The tool displays N/A rather than inventing a percentage."
       ]
     },
     {
-      "heading": "How to read the result",
+      "heading": "Keep a record you can compare next time",
       "paragraphs": [
-        "Net worth tells you your overall position. Debt-to-asset ratio tells you how much debt sits against your assets. A lower ratio usually means less pressure from debt, but the right number depends on your situation.",
-        "Liquid net worth is a practical check. It uses cash and investments, then subtracts total liabilities. It can help you see how much flexible value you have compared with money tied up in things like a car or home.",
-        "If your net worth is negative, it doesn't mean you're stuck. It means your debts are currently bigger than your assets. The breakdown table can help you spot which balances matter most."
+        "Copy summary puts the five headline results on your clipboard. The CSV includes the ten input categories, the selected currency and the calculated metrics, so a spreadsheet can preserve the underlying balances as well. Use Print if you prefer a paper or PDF snapshot. Clear restores the example values rather than leaving empty boxes."
       ]
     },
     {
-      "heading": "Limits and smart next steps",
+      "heading": "Where a quick estimate stops helping",
       "paragraphs": [
-        "This is a planning snapshot, not a formal financial statement. Property and vehicle values change, and investment balances move with the market. Use numbers you trust, and update them when your situation changes.",
-        "The calculator does not estimate taxes, selling costs, early payoff penalties, or future returns. If you need decisions about debt payoff, investing, or retirement, use this snapshot as a starting point and check official or professional guidance.",
-        "For a clean record, use the Copy summary or Download CSV button after you review the numbers."
+        "A home estimate does not include the cost of selling it. Investment balances can change overnight, and withdrawing retirement funds might involve taxes or restrictions. This tool does not estimate any of those costs or predict returns.",
+        "Use a consistent date and valuation method if you want to compare snapshots month to month. The CFPB Your Money, Your Goals toolkit is a useful reference for organizing balances and debts. For decisions involving taxes or investments, a qualified professional can help with details a calculator cannot account for."
       ]
     }
   ],
   "faqs": [
     [
-      "How do we calculate net worth?",
-      "We add your asset values, add your liabilities, then subtract total liabilities from total assets. The formula is net worth = total assets minus total liabilities."
+      "Do I enter the full home value or just my equity?",
+      "Enter the full estimated property value and put the outstanding mortgage in its own debt field. Entering only equity and then subtracting the mortgage would count that debt twice."
     ],
     [
-      "What is debt-to-asset ratio?",
-      "It's total liabilities divided by total assets. In our tested example, $11,000 in debt divided by $72,000 in assets gives a 15.3% debt-to-asset ratio."
+      "Does changing USD to EUR convert my savings?",
+      "No. The amount stays the same; the currency display changes. Convert balances separately before adding them together."
     ],
     [
-      "What does liquid net worth mean here?",
-      "Liquid net worth uses cash and investments, then subtracts total liabilities. It gives you a quick view of flexible assets compared with what you owe."
+      "Why are my results blank?",
+      "One or more entries are missing or outside the accepted range. Correct the message below the result and the calculator will recalculate automatically."
     ],
     [
-      "Do you store my financial numbers?",
-      "No. The calculator runs in your browser. Your entries stay on your device unless you choose to copy or download the summary."
+      "Can I save a copy without creating an account?",
+      "Yes. Copy the summary, download the CSV, or print your result. The calculator processes your input on your device."
     ]
   ],
   "sources": [
@@ -135,7 +130,7 @@
     "originalValue": "The page gives a simple local calculator with a tested example, plus ratio and liquid net worth so the number is easier to understand.",
     "limitations": "Values are user-entered estimates and the tool does not provide financial advice or track market changes.",
     "intentDifference": "This is a hands-on calculator and explanation, not a generic personal finance article or a bank sign-up page.",
-    "testEvidence": "Six browser release-test cases cover the default snapshot, empty-field validation, negative-input recovery, zero boundary, debt-heavy ratio, and reset.",
+    "testEvidence": "Eleven specified browser cases cover exact arithmetic, all ten input categories, invalid and boundary values, currency display, breakdown, actual clipboard and CSV output, Chromium print/PDF, and reset.",
     "verifiedClaims": [
       {
         "claim": "Net worth equals total assets minus total liabilities.",
@@ -150,7 +145,7 @@
       "problem": "I want to know my net worth and whether my debts are too heavy compared with what I own.",
       "practicalAction": "Enter each asset and debt category, review the totals and ratio, then copy or download the summary.",
       "limitations": "The result depends on the values you type and does not replace professional advice.",
-      "troubleshooting": "If a field is empty or negative, enter 0 or a valid positive number. The calculator clears stale results until the inputs are valid.",
+      "troubleshooting": "Correct missing, negative, over-limit or overly precise amounts; invalid input clears output and prevents export.",
       "sources": [
         {
           "url": "https://www.federalreserve.gov/releases/z1/dataviz/z1/balance_sheet/table/",
@@ -167,7 +162,12 @@
         "negative input is rejected and recovery restores correct results",
         "all-zero values return zero totals without bogus ratio",
         "debt-heavy case shows negative net worth and over-100 percent ratio",
-        "reset restores defaults after edits and recalculates cleanly"
+        "reset restores defaults after edits and recalculates cleanly",
+        "exact cents and zero assets with debt",
+        "maximum values and overflow or excess precision recovery",
+        "currency and all category breakdown rows",
+        "real clipboard and CSV contents with invalid output blocked",
+        "print action and actual Chromium PDF with invalid print blocked"
       ]
     }
   },

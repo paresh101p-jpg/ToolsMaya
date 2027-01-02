@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {validateFeatureCoverage,installFeatureObserver,checkFeatureEvidence} from './tool-feature-coverage.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
@@ -344,9 +345,10 @@ export async function snapshotRuntimeResponse(response){
 export function inspectorCacheEvicted(error){
   return /Network\.getResponseBody[^\n]*Request content was evicted from inspector cache/i.test(error?.message??'');
 }
-export async function runBrowser(browser,slug,cases,baseURL,{minChecks=1,runtime=null,collectFailures=false}={}){
+export async function runBrowser(browser,slug,cases,baseURL,{minChecks=1,runtime=null,collectFailures=false,featureCoverage=null}={}){
   let n=0;const failures=[];
   for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
+    const featureRows=[];
     for(const c of cases){
       for(let attempt=1;attempt<=2;attempt++){
       const context=await browser.newContext({viewport,acceptDownloads:true,serviceWorkers:'block'});
@@ -368,6 +370,7 @@ export async function runBrowser(browser,slug,cases,baseURL,{minChecks=1,runtime
       let checks=0;
       const check=(actual,expected,message)=>{assert.deepEqual(actual,expected,message);checks++;};
       try{
+        if(featureCoverage)await installFeatureObserver(page,featureCoverage);
         const r=await page.goto(baseURL+'/?tool='+slug,{waitUntil:'domcontentloaded'});
         assert.ok(r?.ok(),'Tool route failed');
         // SPA tool modules mount asynchronously. Wait for the actual input instead
@@ -413,6 +416,7 @@ export async function runBrowser(browser,slug,cases,baseURL,{minChecks=1,runtime
         assert.deepEqual(errors,[],'Browser runtime/network errors');
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
         assert.equal(overflow,false,'Page overflows viewport');
+        if(featureCoverage)featureRows.push({name:c.name,...await page.evaluate(()=>window.__tmFeatureEvidence())});
         n++;console.log('PASS '+slug+' '+viewport.width+'px '+c.name+' ('+checks+' assertions)');
         break;
       }catch(e){
@@ -429,6 +433,10 @@ export async function runBrowser(browser,slug,cases,baseURL,{minChecks=1,runtime
         break;
       }finally{await context.close();}
       }
+    }
+    if(featureCoverage){
+      try{checkFeatureEvidence(featureCoverage,featureRows);console.log('FEATURE COVERAGE PASS '+viewport.width+'px');}
+      catch(e){failures.push(slug+' '+viewport.width+'px: '+e.message);}
     }
   }
   if(failures.length)throw Error('Browser cases failed:\n - '+failures.join('\n - '));
@@ -489,7 +497,7 @@ async function main(){
     const article=check(slug,'editorial source and digest',()=>readEditorial(slug,{required:true}));
     if(!article)continue;
     const chosen=check(slug,'editorial and research quality',()=>checkQuality(slug,article));
-    let advanced=Boolean(article.qualityReview?.readerReview);
+    let advanced=Boolean(article.qualityReview?.readerReview), requireFeatures=false;
     if(i>=0&&args[i+1])check(slug,'approval and history',()=>{
       const base=args[i+1],prior=catalog(git('show',base+':tools_catalog.json'));
       const wasLive=prior.some(t=>t.slug===slug&&live(t));
@@ -502,7 +510,7 @@ async function main(){
       if(!previousEditor||!same(previousEditor,article))advanced=true;
       const changedSpec=git('diff','--name-only',base,'--','scripts/release-tests/'+slug+'.mjs').trim();
       const changedTool=git('diff','--name-only',base,'--','tools/'+slug+'.js').trim();
-      if(changedSpec||changedTool)advanced=true;
+      if(!wasLive||changedSpec||changedTool){advanced=true;requireFeatures=true;}
       if(!previousEditor||!same(previousEditor,article)){
         if(chosen)assert.equal(chosen.mode==='new',!wasLive,'Approved mode disagrees with existing tool status '+slug);
         if(previousEditor){
@@ -524,10 +532,11 @@ async function main(){
     const spec='scripts/release-tests/'+slug+'.mjs';
     try{
       if(!fs.existsSync(spec))throw Error('BLOCKED: missing real-browser test contract '+spec);
-      const {cases}=await import(pathToFileURL(path.resolve(spec)).href);
+      const {cases,featureCoverage}=await import(pathToFileURL(path.resolve(spec)).href);
       validateCases(cases);
       if(advanced)checkAdvancedReview(article,cases);
-      tests.push({slug,cases,article,advanced});
+      if(requireFeatures||featureCoverage)validateFeatureCoverage(featureCoverage,cases);
+      tests.push({slug,cases,article,advanced,featureCoverage});
     }catch(e){failures.push(slug+' / test contract: '+e.message);}
   }
   const isCssMaint=(()=>{
@@ -551,7 +560,7 @@ async function main(){
     browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{})});
     let passed=0;const browserFailures=[];
     for(const t of tests){
-      try{passed+=await runBrowser(browser,t.slug,t.cases,baseURL,{minChecks:t.advanced?2:1,collectFailures:true});}catch(e){browserFailures.push(t.slug+' tool: '+e.message);}
+      try{passed+=await runBrowser(browser,t.slug,t.cases,baseURL,{minChecks:t.advanced?2:1,collectFailures:true,featureCoverage:t.featureCoverage});}catch(e){browserFailures.push(t.slug+' tool: '+e.message);}
       try{await runContentBrowser(browser,t.slug,t.article,baseURL);}catch(e){browserFailures.push(t.slug+' content: '+e.message);}
     }
     if(browserFailures.length)throw Error('BROWSER GATE BLOCKED; fix all failed cases before next upload:\n - '+browserFailures.join('\n - '));

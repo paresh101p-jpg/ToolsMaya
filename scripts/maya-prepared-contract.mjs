@@ -1,3 +1,4 @@
+import {validateFeatureCoverage} from './tool-feature-coverage.mjs';
 // Shared source/receipt contract. No browser, AI, secrets or network.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -58,6 +59,7 @@ export async function checkSource(input,{deep=false}={}){
  assert.equal(a.research?.selection?.approval,'approved','Missing actual one-tool approval');
  const spec=await import(pathToFileURL(path.resolve('scripts/release-tests/'+slug+'.mjs')).href);
  assertCaseContract(spec.cases,name);
+ validateFeatureCoverage(spec.featureCoverage,spec.cases);
  checkAdvancedReview(a,spec.cases);
  assert.equal(a.story?.presentationVersion,3,'Use the approved eight-slide Story format');
  assert.deepEqual(a.story.pages?.map(p=>p.kind),['hook','step','step','result','tip','step','step','next']);
