@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {affectedReleaseSlugs,isSuggestionPrivacyMaintenanceOnly,isFestivalStudioMaintenanceOnly,isOwnerPortalMaintenanceOnly,isOwnerAuthCompatMaintenanceOnly,isCharacterManagerMaintenanceOnly,isAutomaticCalendarMaintenanceOnly,isAnalyticsDashboardMaintenanceOnly,isAnalyticsRealtimeMaintenanceOnly} from './release-gate.mjs';
+import {affectedReleaseSlugs,isSuggestionPrivacyMaintenanceOnly,isFestivalStudioMaintenanceOnly,isOwnerPortalMaintenanceOnly,isOwnerAuthCompatMaintenanceOnly,isCharacterManagerMaintenanceOnly,isAutomaticCalendarMaintenanceOnly,isAnalyticsDashboardMaintenanceOnly,isAnalyticsRealtimeMaintenanceOnly,isAnalyticsChartMaintenanceOnly} from './release-gate.mjs';
 export function assertSingleScope(scope) {
   assert.ok(Array.isArray(scope)&&scope.every(slug=>typeof slug==='string'&&/^[a-z0-9-]+$/.test(slug)), 'Release scope must contain valid slugs');
   assert.ok(scope.length<=1, 'Multiple unpublished or shared-runtime tools detected. Stop before browser tests/deployment; split the approved release or authorize separate infrastructure maintenance.');
@@ -102,6 +102,14 @@ else {
     assert.equal(isAnalyticsRealtimeMaintenanceOnly(realtimeFiles.filter(x=>x!==f),rb,ra),false);
     assert.equal(isAnalyticsRealtimeMaintenanceOnly(realtimeFiles,x=>x===f?'mutation':rb(x),ra),false);
     assert.equal(isAnalyticsRealtimeMaintenanceOnly(realtimeFiles,rb,x=>x===f?'mutation':ra(x)),false);
+  }
+  const chart={"admin-panels/analytics.html":["b8999a17f347a04e00eb0b784271738638150699c422456dbbaa292563300f7f","831ef21c556e91c09672ade04bfc7c2e215ff17ca51140e49685400172060594"],"assets/js/admin-analytics.js":["3656c7a6b983586d1a1a5b494017ec9df430aa2d578c2f69c9e91944724804ed","e5a7e8ac955642af272da2952b6204be998060d81e81a8378665d4081c895b8d"]};
+  const chartFiles=Object.keys(chart),cb=f=>chart[f][0],ca=f=>chart[f][1];
+  assert.equal(isAnalyticsChartMaintenanceOnly(chartFiles,cb,ca),true);
+  for(const f of chartFiles){
+    assert.equal(isAnalyticsChartMaintenanceOnly(chartFiles.filter(x=>x!==f),cb,ca),false);
+    assert.equal(isAnalyticsChartMaintenanceOnly(chartFiles,x=>x===f?'mutation':cb(x),ca),false);
+    assert.equal(isAnalyticsChartMaintenanceOnly(chartFiles,cb,x=>x===f?'mutation':ca(x)),false);
   }
   const cwd=process.cwd(),temp=fs.mkdtempSync(path.join(os.tmpdir(),'maya-release-scope-'));
   try{

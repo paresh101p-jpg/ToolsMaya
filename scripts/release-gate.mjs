@@ -193,6 +193,11 @@ const analyticsRealtimeTransition={"admin-panels/analytics.html":["a8deb41289b30
 export function isAnalyticsRealtimeMaintenanceOnly(changed,beforeDigest,afterDigest){
   return Object.entries(analyticsRealtimeTransition).every(([file,hashes])=>changed.includes(file)&&beforeDigest(file)===hashes[0]&&afterDigest(file)===hashes[1]);
 }
+// Exact private chart interaction update; any unrelated shared runtime remains scoped.
+const analyticsChartTransition={"admin-panels/analytics.html":["b8999a17f347a04e00eb0b784271738638150699c422456dbbaa292563300f7f","831ef21c556e91c09672ade04bfc7c2e215ff17ca51140e49685400172060594"],"assets/js/admin-analytics.js":["3656c7a6b983586d1a1a5b494017ec9df430aa2d578c2f69c9e91944724804ed","e5a7e8ac955642af272da2952b6204be998060d81e81a8378665d4081c895b8d"]};
+export function isAnalyticsChartMaintenanceOnly(changed,beforeDigest,afterDigest){
+  return Object.entries(analyticsChartTransition).every(([file,hashes])=>changed.includes(file)&&beforeDigest(file)===hashes[0]&&afterDigest(file)===hashes[1]);
+}
 const digestBytes=bytes=>createHash('sha256').update(bytes).digest('hex');
 function priorFileDigest(base,file){
   const tree=git('ls-tree',base,'--',file);
@@ -239,6 +244,9 @@ export function affectedReleaseSlugs(base,allManaged=false){
   }
   if(isAnalyticsRealtimeMaintenanceOnly(changed,f=>priorFileDigest(base,f),workingFileDigest)){
     for(const file of Object.keys(analyticsRealtimeTransition))changed.splice(changed.indexOf(file),1);
+  }
+  if(isAnalyticsChartMaintenanceOnly(changed,f=>priorFileDigest(base,f),workingFileDigest)){
+    for(const file of Object.keys(analyticsChartTransition))changed.splice(changed.indexOf(file),1);
   }
   // Package scripts-only changes do not change the installed dependency graph.
   // A lockfile or any other manifest change remains full-runtime scope.

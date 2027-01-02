@@ -16,7 +16,7 @@ import {validSnapshot,hasWatermark} from './stats-snapshot-core.mjs';
 const SITE='https://toolsmaya.com',FIREBASE_ORIGIN='https://toolsmaya-web-46cb8.web.app',MANIFEST='release-proof.json';
 const APPROVAL_PAGE='/admin-suggestion-approve',APPROVAL_JS='/assets/js/admin-suggestion-approve-v1.js';
 const OWNER_PAGE='/Paresh101p',FESTIVAL_PAGE='/admin-panels/festival',ANALYTICS_PAGE='/admin-panels/analytics';
-const OWNER_ASSETS=['/assets/js/admin-owner-auth-v1.js','/assets/js/admin-owner-portal-v1.js','/assets/js/admin-google-analytics-v1.js?v=20270102b','/assets/js/admin-festival-studio.js?v=20270101d','/assets/js/admin-analytics.js?v=20270102b'];
+const OWNER_ASSETS=['/assets/js/admin-owner-auth-v1.js','/assets/js/admin-owner-portal-v1.js','/assets/js/admin-google-analytics-v1.js?v=20270102b','/assets/js/admin-festival-studio.js?v=20270101d','/assets/js/admin-analytics.js?v=20270102c'];
 let provider=FIREBASE,artifactRoot=process.cwd();
 const assetFile=p=>{const f=path.resolve(artifactRoot,p);assert.ok(f.startsWith(artifactRoot+path.sep),'Unsafe public artifact file');return f;};
 const artifactRead=(p,encoding)=>fs.readFileSync(assetFile(p),encoding);
